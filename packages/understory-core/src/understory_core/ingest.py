@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
+from typing import cast
 
 import h5py
 import numpy as np
@@ -42,6 +43,13 @@ COHERENCE_DATASET = "coherenceMagnitude"
 X_COORDS = "xCoordinates"
 Y_COORDS = "yCoordinates"
 PROJECTION = "projection"
+
+# Multilook factors, as named in the GUNW processingInformation tree. Nominal
+# looks are what the processor claims; the *effective* looks that statistics
+# need are measured empirically (understory_core.radiometry) because an
+# oversampled grid makes neighbouring looks correlated.
+AZIMUTH_LOOKS = "numberOfAzimuthLooks"
+RANGE_LOOKS = "numberOfRangeLooks"
 
 
 def extract_coherence(
@@ -279,6 +287,57 @@ def _find_coherence_dataset(
             f"'{COHERENCE_DATASET}' dataset, found {len(selected)}; available: {available}"
         )
     return selected[0]
+
+
+def read_nominal_looks(h5: h5py.File, dataset_path: str) -> dict[str, int | None]:
+    """Azimuth/range multilook factors the processor recorded, if it did.
+
+    Walked up from the coherence layer like the coordinates are, because the
+    factors live in the processing-information tree whose exact path differs
+    across maturity tiers. Returns None entries rather than raising: nominal
+    looks are provenance, and their absence is itself worth recording. The
+    product of the two is the nominal look count — which
+    ``understory_core.radiometry`` exists to correct, never to trust.
+    """
+    looks: dict[str, int | None] = {"azimuth": None, "range": None}
+    for name, key in ((AZIMUTH_LOOKS, "azimuth"), (RANGE_LOOKS, "range")):
+        for group_path in _ancestor_groups(dataset_path):
+            group = _as_group(h5[group_path]) if group_path else h5
+            if name in group:
+                try:
+                    dataset = cast("h5py.Dataset", group[name])
+                    looks[key] = int(np.asarray(dataset[()]).ravel()[0])
+                except (TypeError, ValueError, IndexError):
+                    looks[key] = None
+                break
+    return looks
+
+
+def read_layer_grid(
+    path: Path | str,
+    *,
+    resolution_m: int = 20,
+    polarization: str = "HH",
+    frequency: str = "frequencyA",
+) -> tuple[np.ndarray, np.ndarray, str, dict[str, int | None]]:
+    """(x, y, crs, nominal_looks) for one granule's selected coherence layer.
+
+    The cheap half of ``extract_coherence``: geometry screening needs the grid
+    and its CRS to place ground targets, and the nominal looks for provenance,
+    but never the coherence array itself.
+    """
+    with h5py.File(path, "r") as h5:
+        dataset_path = _find_coherence_dataset(
+            h5,
+            resolution_m=resolution_m,
+            polarization=polarization.upper(),
+            frequency=frequency,
+        )
+        shape = cast("h5py.Dataset", h5[dataset_path]).shape
+        x, y = _find_coordinates(h5, dataset_path, shape)
+        epsg = _find_epsg(h5, dataset_path)
+        looks = read_nominal_looks(h5, dataset_path)
+    return x, y, f"EPSG:{epsg}" if epsg else "unknown", looks
 
 
 def _find_coordinates(

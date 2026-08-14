@@ -1,0 +1,150 @@
+"""Predicted coherence: the decorrelation budget a pair is expected to spend.
+
+Observed coherence alone cannot say whether a scene changed. A pine-oak pixel
+at gamma = 0.45 is unremarkable on a 300 m baseline and alarming on a 40 m one,
+and the difference is geometry, not forest. So the pipeline predicts what
+coherence a pair *should* show from metadata it already carries, and the
+detection statistic becomes a normalized residual rather than a raw level:
+
+    gamma_pred = gamma_geometric * gamma_temporal * gamma_class
+    z = (gamma_pred - gamma_obs) / sigma_gamma,  sigma_gamma = (1-gamma^2)/sqrt(2 L_eff)
+
+Each factor is deliberately the simplest defensible form (CLAUDE.md: legible
+statistics before ML), and every coefficient is a named constant here rather
+than a magic number in a detector:
+
+- **Geometric**: the standard baseline-decorrelation ratio, gamma_geo =
+  max(0, 1 - |B_perp| / B_critical), with B_critical from the radar
+  parameters. At L-band B_critical is several kilometres, so on NISAR's
+  orbital tube this term is a small correction — which is exactly why a
+  kilometre-scale baseline is a defect signal (understory_core.geometry) and
+  not a hard case to model.
+- **Temporal**: exponential decay exp(-dt / tau) with a per-class time
+  constant. Forest decorrelates in weeks, bare ground in months.
+- **Class**: an asymptotic per-class coherence ceiling — volume scattering in
+  canopy never reaches the coherence of bare rock however short the baseline.
+
+The band is a *prediction with an uncertainty*, not a point value: predicting
+gamma exactly would be a physics claim this project has not earned. The
+uncertainty travels with it so a residual can be honest about what it does not
+know, and the whole thing is re-fit against real data once a stack exists
+(that fit is the paper's contribution; these priors are the starting point).
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from pydantic import BaseModel, Field
+
+# NISAR L-band: 1257.5 MHz center frequency (24 cm wavelength).
+L_BAND_WAVELENGTH_M = 0.238
+# Critical baseline at L-band for a ~20 m ground range resolution and typical
+# incidence — the baseline at which geometric decorrelation is total.
+CRITICAL_BASELINE_M = 6000.0
+
+# Per-land-cover priors: (temporal decay constant in days, asymptotic ceiling).
+# Values are literature-scale starting points for L-band HH, deliberately
+# coarse; the benchmark re-fits them and the report records which set was used.
+CLASS_PRIORS: dict[str, tuple[float, float]] = {
+    "tree-cover": (18.0, 0.72),
+    "shrubland": (30.0, 0.80),
+    "grassland": (22.0, 0.78),
+    "cropland": (12.0, 0.70),
+    "built-up": (400.0, 0.95),
+    "bare-sparse": (250.0, 0.92),
+    "water": (0.5, 0.05),
+    "herbaceous-wetland": (10.0, 0.55),
+    "mangroves": (16.0, 0.68),
+    "moss-lichen": (60.0, 0.85),
+    "snow-ice": (2.0, 0.20),
+}
+DEFAULT_CLASS = "tree-cover"
+
+# One-sigma spread on the prediction itself, per class, before measurement
+# noise. Wide on purpose: these are priors, not a fitted model.
+PREDICTION_SIGMA = 0.10
+
+PRIORS_VERSION = "v0-literature-priors"
+
+
+class PredictedCoherence(BaseModel):
+    """A predicted-coherence band for one pair and land-cover class."""
+
+    gamma_pred: float = Field(ge=0.0, le=1.0)
+    gamma_pred_low: float = Field(ge=0.0, le=1.0)
+    gamma_pred_high: float = Field(ge=0.0, le=1.0)
+    geometric_term: float
+    temporal_term: float
+    class_ceiling: float
+    land_cover_class: str
+    priors_version: str = PRIORS_VERSION
+
+    model_config = {"frozen": True}
+
+
+def geometric_coherence(b_perp_m: float, critical_baseline_m: float = CRITICAL_BASELINE_M) -> float:
+    """Baseline-decorrelation factor, clamped to [0, 1]."""
+    if critical_baseline_m <= 0:
+        raise ValueError("critical baseline must be positive")
+    return float(max(0.0, 1.0 - abs(b_perp_m) / critical_baseline_m))
+
+
+def temporal_coherence(days: float, tau_days: float) -> float:
+    """Exponential temporal-decorrelation factor."""
+    if tau_days <= 0:
+        raise ValueError("temporal decay constant must be positive")
+    return float(math.exp(-abs(days) / tau_days))
+
+
+def predict_coherence(
+    *,
+    b_perp_m: float,
+    temporal_baseline_days: float,
+    land_cover_class: str = DEFAULT_CLASS,
+    critical_baseline_m: float = CRITICAL_BASELINE_M,
+) -> PredictedCoherence:
+    """Predicted coherence band for one pair over one land-cover class.
+
+    Unknown classes fall back to the forest prior rather than raising: an
+    unmodelled class should widen nothing silently, and the returned record
+    names the class actually used.
+    """
+    resolved = land_cover_class if land_cover_class in CLASS_PRIORS else DEFAULT_CLASS
+    tau, ceiling = CLASS_PRIORS[resolved]
+    geometric = geometric_coherence(b_perp_m, critical_baseline_m)
+    temporal = temporal_coherence(temporal_baseline_days, tau)
+    gamma = geometric * temporal * ceiling
+    return PredictedCoherence(
+        gamma_pred=round(min(max(gamma, 0.0), 1.0), 4),
+        gamma_pred_low=round(min(max(gamma - PREDICTION_SIGMA, 0.0), 1.0), 4),
+        gamma_pred_high=round(min(max(gamma + PREDICTION_SIGMA, 0.0), 1.0), 4),
+        geometric_term=round(geometric, 4),
+        temporal_term=round(temporal, 4),
+        class_ceiling=ceiling,
+        land_cover_class=resolved,
+    )
+
+
+def residual_z(
+    gamma_observed: float | np.ndarray,
+    gamma_predicted: float | np.ndarray,
+    looks_effective: float,
+) -> float | np.ndarray:
+    """The physics-normalized detection statistic.
+
+    z = (gamma_pred - gamma_obs) / sigma_gamma, positive where the scene is
+    *less* coherent than its decorrelation budget predicts — the sign
+    convention of ``understory_detect.baseline.anomaly_deficit``, so the two
+    statistics stay comparable.
+
+    sigma_gamma uses the observed coherence (the value whose uncertainty is
+    being asked about) and the *effective* looks; passing nominal looks here
+    is the mistake this module and ``radiometry`` exist to prevent, so a
+    non-positive looks count is an error rather than a silently huge z.
+    """
+    from understory_core.radiometry import coherence_sigma
+
+    sigma = coherence_sigma(gamma_observed, looks_effective)
+    return (np.asarray(gamma_predicted) - np.asarray(gamma_observed)) / sigma

@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.3 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
+**Version 0.1.4 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
 
 ## 1. Question
 
@@ -9,6 +9,16 @@
 ## 2. Signal
 
 Repeat-pass interferometric coherence change detection on NISAR L2 products, 12-day repeat cycle, consecutive-pass pairs only (longer temporal baselines decorrelate too heavily in forest to be usable in v0).
+
+## 2b. Product provenance
+
+Every emitted coherence product carries the metadata required to interpret it —
+effective looks, per-pair baseline geometry, DEM identity, and a predicted
+coherence band — under report/stack schema 2. Field-by-field rationale and the
+two ingest gates are in [`PROVENANCE.md`](PROVENANCE.md). The normalized
+residual `z = (gamma_pred - gamma_obs) / sigma_gamma` defined there is the
+statistic the v1 physics-normalized detector is built on; the v0 detector below
+remains the raw-coherence baseline it is compared against.
 
 ## 3. Detector under test (v0)
 
@@ -54,6 +64,18 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.4** (2026-08): every coherence product carries the metadata needed to
+  interpret it — report schema 2 and stack schema 2 add a provenance block
+  (`docs/PROVENANCE.md`): effective looks measured empirically over a
+  zero-coherence reference rather than assumed from window size, per-pair
+  perpendicular baseline at near/mid/far computed from orbit ephemeris, the DEM
+  identifier asserted identical across each pair, and a predicted-coherence
+  band `gamma_pred` supporting the normalized residual
+  `z = (gamma_pred - gamma_obs) / sigma_gamma` with
+  `sigma_gamma = (1 - gamma^2)/sqrt(2 L_eff)`. Two ingest gates disqualify
+  pairs with a recorded reason: DEM mismatch, and `|B_perp| > 1 km` — which on
+  this mission's orbital tube is a pairing/parsing defect, not data.
 
 - **0.1.3** (2026-08): report schema change — the never-enforced `tolerances.min_spatial_iou` field is removed from reports (spatial IoU is reported via `mean_match_iou`, not gated); document the scene-wide anomaly guard as detector stage 5; `max_scene_fraction` joins the serialized thresholds in every benchmark config; comparison-baseline plan (optical alert record + Sentinel-1 coherence) recorded in RESEARCH.md.
 

@@ -17,7 +17,15 @@ from shapely.ops import transform as shapely_transform
 
 from understory_core.aoi import AreaOfInterest
 from understory_core.discovery import GunwPair, dedupe_pairs
-from understory_core.ingest import extract_coherence
+from understory_core.geometry import (
+    B_PERP_DEFECT_METERS,
+    GeometryDefectError,
+    PairGeometry,
+    pair_geometry_from_granule,
+)
+from understory_core.ingest import extract_coherence, read_layer_grid
+from understory_core.manifest import IngestManifest
+from understory_core.radiometry import estimate_effective_looks
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +33,11 @@ logger = logging.getLogger(__name__)
 # offset is a geometry error, not an invitation to silently resample the data.
 GRID_TOLERANCE_FRACTION = 0.01
 DEFAULT_SPATIAL_CHUNK = 512
+
+# The stack's own attrs schema. 2 adds radiometric and geometric provenance:
+# looks_nominal / looks_effective, per-pair ephemeris-derived geometry, and
+# the pair-disqualification record (see docs/PROVENANCE.md).
+STACK_SCHEMA_VERSION = "2"
 
 
 class CoherenceStack:
@@ -100,7 +113,15 @@ class CoherenceStack:
                 "tiers can resemble landscape change, so build a separate stack per tier"
             )
 
+        cache = Path(cache_dir) if cache_dir else Path("data/scratch/granules")
         ordered = sorted(dedupe_pairs(pairs), key=lambda pair: pair.midpoint)
+        ordered, geometries, disqualifications = _screen_pair_geometry(
+            ordered,
+            cache,
+            resolution_m=resolution_m,
+            polarization=polarization,
+            frequency=frequency,
+        )
         midpoints = cast("list[pd.Timestamp]", [pd.Timestamp(pair.midpoint) for pair in ordered])
         duplicates = {timestamp for timestamp in midpoints if midpoints.count(timestamp) > 1}
         if duplicates:
@@ -110,7 +131,6 @@ class CoherenceStack:
             )
 
         store_path = Path(store)
-        cache = Path(cache_dir) if cache_dir else Path("data/scratch/granules")
         frame_key = next(iter(frame_keys))
         tier = next(iter(tiers))
         layer = {
@@ -130,6 +150,7 @@ class CoherenceStack:
 
         attrs.update(
             {
+                "stack_schema_version": STACK_SCHEMA_VERSION,
                 "aoi": aoi.name,
                 "track": ordered[0].track,
                 "frame": ordered[0].frame,
@@ -140,6 +161,7 @@ class CoherenceStack:
                 "polarization": polarization.upper(),
                 "frequency": frequency,
                 "granule_ids": [pair.granule_id for pair in ordered],
+                **_provenance_attrs(ordered, geometries, disqualifications),
             }
         )
 
@@ -185,12 +207,198 @@ class CoherenceStack:
             )
             logger.info("stacked %d/%d %s", index + 1, len(ordered), pair.granule_id)
 
+        # Second screening pass. The up-front screen can only read granules the
+        # cache already held; by now every granule is on disk, so geometry that
+        # was unavailable is computable — and a defect that was invisible up
+        # front becomes visible. A defect found here fails the build loudly
+        # rather than leaving a stack that silently contains a bad pair; the
+        # granule is cached now, so the rebuild's up-front screen excludes it.
+        _, resolved, late_defects = _screen_pair_geometry(
+            ordered,
+            cache,
+            resolution_m=resolution_m,
+            polarization=polarization,
+            frequency=frequency,
+        )
+        if late_defects:
+            raise GeometryDefectError(
+                f"{store_path}: {len(late_defects)} stacked pair(s) are disqualified on "
+                f"full metadata: {late_defects}. The granules are cached now, so re-running "
+                "this build excludes them; the stack as written must not be trusted."
+            )
+        attrs.update(_provenance_attrs(ordered, resolved, disqualifications))
+        _update_stack_attrs(store_path, attrs)
+
         return cls.open(store_path, aoi)
 
     @classmethod
     def open(cls, store: Path | str, aoi: AreaOfInterest) -> CoherenceStack:
         """Open an existing stack without recomputing."""
         return cls(xr.open_zarr(store), aoi)
+
+    def with_effective_looks(
+        self, water_mask: xr.DataArray, *, store: Path | str | None = None
+    ) -> CoherenceStack:
+        """Measure and attach effective looks from a zero-coherence region.
+
+        ``water_mask`` is a (y, x) boolean selecting open water — the only
+        surface whose true coherence is known a priori (zero), which is what
+        makes the estimate an inversion rather than an assumption. Samples are
+        pooled across every pair. When ``store`` is given the measurement is
+        persisted into the stack on disk so downstream products inherit it.
+        """
+        aligned = water_mask.astype(bool).reindex_like(self.coherence.isel(time=0), method=None)
+        samples = self.coherence.where(aligned.fillna(False)).values
+        estimate = estimate_effective_looks(samples[np.isfinite(samples)])
+        dataset = self.dataset.copy()
+        dataset.attrs.update(
+            {
+                "looks_effective": estimate.looks_effective,
+                "looks_effective_n_samples": estimate.n_samples,
+                "looks_effective_mean_zero_coherence": estimate.mean_zero_coherence,
+                "looks_effective_method": estimate.method,
+                "looks_effective_reason": None,
+            }
+        )
+        if store is not None:
+            _update_stack_attrs(Path(store), dataset.attrs)
+        return CoherenceStack(dataset, self.aoi)
+
+
+def _screen_pair_geometry(
+    pairs: list[GunwPair],
+    cache: Path,
+    *,
+    resolution_m: int,
+    polarization: str,
+    frequency: str,
+) -> tuple[list[GunwPair], PairScreening, list[dict[str, str]]]:
+    """Compute per-pair geometry and drop pairs the metadata disqualifies.
+
+    Reads only granules the ingest manifest already vouches for; it never
+    initiates a fetch, so screening cannot turn a metadata question into a
+    download. A pair whose granule is not yet cached is kept with geometry
+    recorded as unavailable — absence of metadata is not evidence of a defect
+    — and the post-build pass revisits it once the bytes are local.
+
+    Returns (surviving pairs, geometry by granule id, disqualifications).
+    """
+    manifest = IngestManifest.for_cache(cache)
+    kept: list[GunwPair] = []
+    geometries: dict[str, PairGeometry] = {}
+    nominal_looks: dict[str, int | None] = {}
+    disqualifications: list[dict[str, str]] = []
+    for pair in pairs:
+        path = manifest.intact(pair.granule_id)
+        if path is None:
+            kept.append(pair)
+            continue
+        try:
+            x, y, crs, looks = read_layer_grid(
+                path,
+                resolution_m=resolution_m,
+                polarization=polarization,
+                frequency=frequency,
+            )
+            geometry, reason = pair_geometry_from_granule(
+                path,
+                granule_id=pair.granule_id,
+                temporal_baseline_days=pair.temporal_baseline_days,
+                grid_x=x,
+                grid_y=y,
+                crs=crs,
+            )
+        except (KeyError, OSError, ValueError) as error:
+            # Unreadable metadata is recorded, not fatal: the coherence layer
+            # may still be perfectly good, and the provenance record says the
+            # geometry could not be derived.
+            logger.warning("geometry unavailable for %s: %s", pair.granule_id, error)
+            kept.append(pair)
+            continue
+        if reason is not None:
+            logger.warning("disqualified %s: %s", pair.granule_id, reason)
+            disqualifications.append({"granule_id": pair.granule_id, "reason": reason})
+            continue
+        nominal_looks[pair.granule_id] = _nominal_look_count(looks)
+        if geometry is not None:
+            geometries[pair.granule_id] = geometry
+        kept.append(pair)
+    if not kept and pairs:
+        raise GeometryDefectError(
+            f"every pair was disqualified by geometry screening: {disqualifications}"
+        )
+    return (
+        kept,
+        PairScreening(geometries=geometries, nominal_looks=nominal_looks),
+        disqualifications,
+    )
+
+
+def _nominal_look_count(looks: dict[str, int | None]) -> int | None:
+    """Azimuth x range multilook factors, or None when the product is silent."""
+    azimuth, range_looks = looks.get("azimuth"), looks.get("range")
+    if azimuth is None or range_looks is None:
+        return None
+    return int(azimuth) * int(range_looks)
+
+
+@dataclass(frozen=True)
+class PairScreening:
+    """What screening learned per granule: geometry and nominal looks."""
+
+    geometries: dict[str, PairGeometry]
+    nominal_looks: dict[str, int | None]
+
+
+def _provenance_attrs(
+    pairs: list[GunwPair],
+    screening: PairScreening,
+    disqualifications: list[dict[str, str]],
+) -> dict:
+    """Radiometric and geometric provenance, as JSON-safe stack attributes.
+
+    Per-pair geometry is stored as a list parallel to ``granule_ids`` so a
+    reader can join them positionally without parsing granule names.
+    """
+    per_pair = [
+        screening.geometries[pair.granule_id].model_dump(mode="json")
+        if pair.granule_id in screening.geometries
+        else {"granule_id": pair.granule_id, "source": "unavailable"}
+        for pair in pairs
+    ]
+    dem_ids = sorted({g.dem_id for g in screening.geometries.values() if g.dem_id})
+    looks = sorted({v for v in screening.nominal_looks.values() if v is not None})
+    return {
+        "pair_geometry": json.dumps(per_pair),
+        "disqualified_pairs": json.dumps(disqualifications),
+        "dem_ids": dem_ids,
+        "b_perp_gate_m": B_PERP_DEFECT_METERS,
+        "looks_nominal": looks[0] if len(looks) == 1 else None,
+        "looks_nominal_per_granule": json.dumps(screening.nominal_looks),
+        # Effective looks are measured against a zero-coherence reference, which
+        # stack construction does not have; `with_effective_looks` fills them
+        # in. Recorded as null-with-reason so a downstream consumer can never
+        # mistake "not measured" for "measured and absent" — and never silently
+        # substitute the nominal count, which oversampling inflates.
+        "looks_effective": None,
+        "looks_effective_reason": (
+            "no zero-coherence (open water) reference supplied; call "
+            "CoherenceStack.with_effective_looks to measure it"
+        ),
+    }
+
+
+def _update_stack_attrs(store: Path, attrs: dict) -> None:
+    """Write group attributes onto an existing Zarr store.
+
+    Attributes are set when the first timestep is written, but provenance that
+    only becomes knowable after every granule is local has to be written back.
+    """
+    import zarr
+
+    # Written verbatim, nulls included: "measured and absent" and "not
+    # measured" are different claims, and both have to survive the round trip.
+    zarr.open_group(str(store), mode="a").attrs.update(dict(attrs))
 
 
 def _marker_path(store: Path) -> Path:

@@ -124,6 +124,58 @@ export interface KillCriteriaVerdict {
   alive: boolean
 }
 
+/**
+ * cli._provenance_block — the radiometric and geometric metadata without which
+ * a coherence value cannot be interpreted (docs/PROVENANCE.md).
+ *
+ * Every field is nullable on purpose: a null paired with its `*_reason` means
+ * "not measured", which is a different claim from "measured as zero". The
+ * viewer must render the reason rather than a zero. Names stay snake_case
+ * because the `run` block is written as raw JSON, like AlertProperties.
+ */
+export interface StackProvenance {
+  looks_nominal: number | null
+  looks_effective: number | null
+  looks_effective_reason: string | null
+  looks_effective_method?: string | null
+  looks_effective_n_samples?: number | null
+  dem_ids: string[]
+  b_perp_gate_m: number | null
+  pair_geometry: PairGeometry[]
+  disqualified_pairs: DisqualifiedPair[]
+  predicted_coherence: PredictedCoherenceBand[]
+}
+
+/** geometry.PairGeometry — ephemeris-derived, never a trusted summary field. */
+export interface PairGeometry {
+  granule_id: string
+  source: string
+  b_perp_near_m?: number
+  b_perp_mid_m?: number
+  b_perp_far_m?: number
+  temporal_baseline_days?: number
+  dem_id?: string | null
+}
+
+/** A pair excluded by an ingest gate, with the reason it was excluded. */
+export interface DisqualifiedPair {
+  granule_id: string
+  reason: string
+}
+
+/** decorrelation.PredictedCoherence — the band a residual is normalised against. */
+export interface PredictedCoherenceBand {
+  granule_id: string
+  gamma_pred: number
+  gamma_pred_low: number
+  gamma_pred_high: number
+  geometric_term: number
+  temporal_term: number
+  class_ceiling: number
+  land_cover_class: string
+  priors_version: string
+}
+
 /** A machine-generated benchmark report (never hand-assembled). */
 export interface BenchmarkReport {
   benchmark: string

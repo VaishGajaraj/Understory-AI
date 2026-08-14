@@ -20,6 +20,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, Field
 from understory_core.aoi import AreaOfInterest
+from understory_core.decorrelation import DEFAULT_CLASS, predict_coherence
 from understory_core.logutil import setup_logging
 from understory_core.stack import CoherenceStack
 from understory_labels import __version__ as labels_version
@@ -30,8 +31,12 @@ from understory_detect.detectors import build_detector
 from understory_detect.report import render_markdown
 from understory_detect.scoring import score
 
-METHODOLOGY_VERSION = "0.1.2"
-REPORT_SCHEMA_VERSION = "1"
+METHODOLOGY_VERSION = "0.1.4"
+# 2 adds the radiometric and geometric provenance block: without looks,
+# baseline, and DEM identity a coherence number cannot be interpreted, so the
+# report carries them rather than referring to a stack that may move.
+# See docs/PROVENANCE.md.
+REPORT_SCHEMA_VERSION = "2"
 
 
 class BenchmarkConfig(BaseModel):
@@ -133,6 +138,7 @@ def _json_safe(value: Any) -> Any:
 
 def _stack_manifest(stack: CoherenceStack) -> dict[str, Any]:
     fields = (
+        "stack_schema_version",
         "aoi",
         "track",
         "frame",
@@ -146,7 +152,69 @@ def _stack_manifest(stack: CoherenceStack) -> dict[str, Any]:
         "granule_ids",
     )
     attrs = stack.dataset.attrs
-    return {field: _json_safe(attrs[field]) for field in fields if field in attrs}
+    manifest = {field: _json_safe(attrs[field]) for field in fields if field in attrs}
+    manifest["provenance"] = _provenance_block(attrs)
+    return manifest
+
+
+def _provenance_block(attrs: dict[str, Any]) -> dict[str, Any]:
+    """Radiometry and geometry, copied into the report rather than referenced.
+
+    A report that points at a stack for its looks and baselines is only as
+    durable as that stack's filesystem path. These are the numbers a reader
+    needs to interpret every coherence value behind the metrics, so they are
+    embedded — including the nulls, which say "not measured", never "zero".
+    """
+    geometry = _json_loads(attrs.get("pair_geometry"), default=[])
+    block: dict[str, Any] = {
+        "looks_nominal": _json_safe(attrs.get("looks_nominal")),
+        "looks_nominal_per_granule": _json_loads(
+            attrs.get("looks_nominal_per_granule"), default={}
+        ),
+        "looks_effective": _json_safe(attrs.get("looks_effective")),
+        "looks_effective_reason": _json_safe(attrs.get("looks_effective_reason")),
+        "looks_effective_method": _json_safe(attrs.get("looks_effective_method")),
+        "looks_effective_n_samples": _json_safe(attrs.get("looks_effective_n_samples")),
+        "dem_ids": _json_safe(attrs.get("dem_ids")),
+        "b_perp_gate_m": _json_safe(attrs.get("b_perp_gate_m")),
+        "pair_geometry": geometry,
+        "disqualified_pairs": _json_loads(attrs.get("disqualified_pairs"), default=[]),
+        "predicted_coherence": _predicted_coherence(geometry),
+    }
+    return block
+
+
+def _predicted_coherence(geometry: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The gamma_pred band per pair, for the benchmark's forest class.
+
+    Computed here rather than stored on the stack because it is a *derived*
+    quantity: the priors behind it are versioned and re-fit, and a stack built
+    last month must not silently carry last month's physics. The class is
+    named in every record so a reader knows which prior produced the band.
+    """
+    bands = []
+    for record in geometry:
+        if record.get("source") != "computed-from-orbit-ephemeris":
+            continue
+        predicted = predict_coherence(
+            b_perp_m=float(record["b_perp_mid_m"]),
+            temporal_baseline_days=float(record["temporal_baseline_days"]),
+            land_cover_class=DEFAULT_CLASS,
+        )
+        bands.append({"granule_id": record["granule_id"], **predicted.model_dump(mode="json")})
+    return bands
+
+
+def _json_loads(raw: Any, *, default: Any) -> Any:
+    """Attrs are stored as JSON strings in Zarr; report them as real JSON."""
+    if raw is None:
+        return default
+    if isinstance(raw, str):
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return default
+    return _json_safe(raw)
 
 
 def _atomic_write_text(path: Path, content: str) -> None:

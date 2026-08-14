@@ -15,6 +15,7 @@ truth only.
 
 from __future__ import annotations
 
+import json
 from datetime import date, timedelta
 from typing import Literal
 
@@ -22,6 +23,8 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, Field
+from understory_core.geometry import B_PERP_DEFECT_METERS
+from understory_core.stack import STACK_SCHEMA_VERSION
 
 # Shared with the detector's own event extraction: identical lon/lat pixel-area
 # math, kept in one place. events.py is the natural home — it is the pipeline
@@ -104,8 +107,41 @@ def generate_scene(config: SceneConfig) -> xr.Dataset:
             "crs": "EPSG:4326",
             "generator": "understory_detect.synthetic",
             "seed": config.seed,
+            **_synthetic_provenance(config),
         },
     )
+
+
+def _synthetic_provenance(config: SceneConfig) -> dict:
+    """Schema-2 provenance for a generated scene: present, and honestly empty.
+
+    A synthetic product has to answer the same questions a real one does, and
+    for a generated scene every answer is "there is no instrument here". Saying
+    so explicitly is what stops a synthetic stack from being read as if its
+    coherence carried a real error model — the fields are null *with reasons*,
+    never absent and never filled with plausible-looking numbers.
+    """
+    no_instrument = (
+        "synthetic scene: coherence is drawn from a Gaussian noise model "
+        f"(pixel sigma {config.pixel_sigma}, temporal sigma {config.temporal_sigma}), "
+        "not estimated from multilook speckle"
+    )
+    return {
+        "stack_schema_version": STACK_SCHEMA_VERSION,
+        "looks_nominal": None,
+        "looks_nominal_reason": no_instrument,
+        "looks_effective": None,
+        "looks_effective_reason": no_instrument,
+        "pair_geometry": json.dumps(
+            [
+                {"granule_id": f"synthetic-{i:03d}", "source": "no-ephemeris"}
+                for i in range(config.n_steps)
+            ]
+        ),
+        "disqualified_pairs": json.dumps([]),
+        "dem_ids": [],
+        "b_perp_gate_m": B_PERP_DEFECT_METERS,
+    }
 
 
 def truth_features(config: SceneConfig) -> list[dict]:
