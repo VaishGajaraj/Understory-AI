@@ -34,6 +34,18 @@ GUNW_COLLECTIONS = {
     "validated": "NISAR_L2_GUNW_V1",
 }
 
+# The default tier for every code path. Provisional is the first tier fit for
+# any real measurement; beta is pre-calibration and kept only for archaeology.
+DEFAULT_TIER = "provisional"
+
+# Provisional production starts at acquisitions from this date forward. Earlier
+# acquisitions exist only as BETA, so a provisional search window that opens
+# before this date is not "no coverage" — it is a window asking for products
+# that were never produced. This cost a benchmark AOI its whole first pass:
+# amazon-para read as zero granules on the beta default while the provisional
+# collection held seven.
+PROVISIONAL_EPOCH = date(2026, 6, 17)
+
 _TIMESTAMP = re.compile(r"\d{8}T\d{6}")
 
 
@@ -168,11 +180,37 @@ def _md5sum(properties: dict) -> str | None:
     return None
 
 
+def check_tier_window(tier: str, start: date, end: date) -> None:
+    """Warn when a search window cannot return what the tier can produce.
+
+    An empty result set has two very different causes — the archive has no
+    coverage, or the query asked the wrong collection for the wrong epoch — and
+    they are indistinguishable downstream. Naming the second one at search time
+    is the difference between "no data over this AOI" and a lost afternoon.
+    """
+    if tier == "provisional" and start < PROVISIONAL_EPOCH:
+        logger.warning(
+            "provisional window opens %s, before the %s provisional epoch — "
+            "acquisitions earlier than that exist only as BETA, so results "
+            "will start at the epoch regardless of the window",
+            start,
+            PROVISIONAL_EPOCH,
+        )
+    if tier == "beta" and end >= PROVISIONAL_EPOCH:
+        logger.warning(
+            "searching the BETA collection for a window ending %s — beta is "
+            "pre-calibration and stops at the %s epoch; pass tier='provisional' "
+            "for anything that will be measured",
+            end,
+            PROVISIONAL_EPOCH,
+        )
+
+
 def search_gunw_pairs(
     aoi: AreaOfInterest,
     start: date,
     end: date,
-    tier: str = "beta",
+    tier: str = DEFAULT_TIER,
     max_results: int | None = None,
 ) -> list[GunwPair]:
     """Search ASF for GUNW pairs intersecting the AOI in the date window.
@@ -183,6 +221,7 @@ def search_gunw_pairs(
 
     if tier not in GUNW_COLLECTIONS:
         raise KeyError(f"unknown calibration tier '{tier}' (known: {sorted(GUNW_COLLECTIONS)})")
+    check_tier_window(tier, start, end)
     # asf_search.search is a function shadowing a submodule of the same name,
     # which the type checker resolves to the module; getattr sidesteps that.
     search_fn = getattr(asf, "search")  # noqa: B009
@@ -196,6 +235,16 @@ def search_gunw_pairs(
         )
     )
     pairs = [pair_from_asf_properties(r.properties, tier) for r in results]
+    if not pairs:
+        logger.warning(
+            "no %s GUNW granules intersect AOI '%s' in %s..%s — before concluding "
+            "the archive is empty here, confirm the tier: the same AOI can hold "
+            "zero beta granules and a usable provisional series",
+            tier,
+            aoi.name,
+            start,
+            end,
+        )
     return sorted(pairs, key=lambda p: (p.frame_key, p.reference_start))
 
 
@@ -277,16 +326,60 @@ def _dedupe_rank(pair: GunwPair) -> tuple[int, str]:
     return (full_coverage, pair.granule_id)
 
 
+def consecutive_runs(pairs: list[GunwPair]) -> list[list[GunwPair]]:
+    """Split one frame's pairs into maximal unbroken chains.
+
+    Two 12-day pairs chain when the first's secondary acquisition *is* the
+    second's reference acquisition, so the pair sequence walks one continuous
+    set of passes: 06-21/07-03, 07-03/07-15, 07-15/07-27 is a chain of three
+    spanning four acquisitions.
+
+    This is the distinction between a count and a time series. The rolling
+    baseline in ``understory_detect`` is per-pixel along time and assumes
+    evenly spaced timesteps; a missed pass leaves a hole that the baseline
+    happily averages across, quietly comparing observations 24 days apart with
+    a model calibrated on 12. Three pairs with a gap are two chains of one and
+    a chain of one, not a three-step series, and only the chain length predicts
+    whether a frame can actually be scored.
+
+    Pairs must all belong to one frame — mixing geometries is meaningless here.
+    """
+    frame_keys = {pair.frame_key for pair in pairs}
+    if len(frame_keys) > 1:
+        raise ValueError(
+            f"consecutive_runs expects one frame, got {len(frame_keys)}: "
+            f"{sorted(frame_keys)} — call group_by_frame first"
+        )
+    runs: list[list[GunwPair]] = []
+    for pair in sorted(pairs, key=lambda p: p.reference_start):
+        if runs and runs[-1][-1].secondary_start.date() == pair.reference_start.date():
+            runs[-1].append(pair)
+        else:
+            runs.append([pair])
+    return runs
+
+
+def longest_run(pairs: list[GunwPair]) -> list[GunwPair]:
+    """The longest unbroken chain in one frame's pairs (earliest wins ties)."""
+    runs = consecutive_runs(pairs)
+    return max(runs, key=len) if runs else []
+
+
 def summarize_coverage(pairs: list[GunwPair], tier: str) -> dict[str, Any]:
     """Return a stable, JSON-ready view of usable archive coverage.
 
     The summary is intentionally independent of terminal formatting so other
     tools can use archive discovery without scraping ``understory inventory``
     output.
+
+    Frames are recommended by longest unbroken chain rather than raw pair
+    count, because the chain is what the rolling baseline can consume — see
+    ``consecutive_runs``.
     """
     usable = dedupe_pairs(single_cycle_pairs(pairs))
     frames: list[dict[str, Any]] = []
     for (track, frame, direction), frame_pairs in sorted(group_by_frame(usable).items()):
+        run = longest_run(frame_pairs)
         frames.append(
             {
                 "track": track,
@@ -296,6 +389,13 @@ def summarize_coverage(pairs: list[GunwPair], tier: str) -> dict[str, Any]:
                 "first_reference": frame_pairs[0].reference_start.date().isoformat(),
                 "last_secondary": frame_pairs[-1].secondary_start.date().isoformat(),
                 "granule_ids": [pair.granule_id for pair in frame_pairs],
+                # The stackable subset: contiguous, so the baseline sees evenly
+                # spaced timesteps.
+                "longest_run_pairs": len(run),
+                "longest_run_first_reference": run[0].reference_start.date().isoformat(),
+                "longest_run_last_secondary": run[-1].secondary_start.date().isoformat(),
+                "longest_run_granule_ids": [pair.granule_id for pair in run],
+                "has_gaps": len(run) < len(frame_pairs),
             }
         )
 
@@ -304,18 +404,19 @@ def summarize_coverage(pairs: list[GunwPair], tier: str) -> dict[str, Any]:
         recommended = max(
             frames,
             key=lambda item: (
-                item["pair_count"],
-                item["last_secondary"],
+                item["longest_run_pairs"],
+                item["longest_run_last_secondary"],
                 -item["track"],
                 -item["frame"],
             ),
         )
     return {
-        "schema_version": "1",
+        "schema_version": "2",
         "tier": tier,
         "pair_count": len(pairs),
         "single_cycle_pair_count": len(usable),
         "frame_count": len(frames),
+        "longest_run_pairs": max((f["longest_run_pairs"] for f in frames), default=0),
         "recommended_frame": recommended,
         "frames": frames,
     }

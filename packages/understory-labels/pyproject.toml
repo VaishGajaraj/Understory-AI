@@ -9,10 +9,12 @@ dependencies = [
     "pydantic>=2.6",
     "shapely>=2.0",
     "jsonschema>=4.21",
+    "pyyaml>=6.0",
 ]
 
 [project.scripts]
 understory-labels-validate = "understory_labels.validate:main"
+understory-labels-import-deter = "understory_labels.deter:main"
 
 [build-system]
 requires = ["hatchling"]

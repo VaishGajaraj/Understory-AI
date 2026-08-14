@@ -18,6 +18,7 @@ from understory_core.discovery import (
     GunwPair,
     dedupe_pairs,
     group_by_frame,
+    longest_run,
     search_gunw_pairs,
     single_cycle_pairs,
     summarize_coverage,
@@ -113,15 +114,22 @@ def _render_inventory(aoi: AreaOfInterest, summary: dict[str, Any]) -> str:
     ]
     for frame in summary["frames"]:
         marker = "*" if frame == summary["recommended_frame"] else " "
+        gap_note = "  (gapped)" if frame["has_gaps"] else ""
         lines.append(
             f"{marker} track {frame['track']:3d} frame {frame['frame']:3d} "
-            f"{frame['direction'][:4]:4s}: {frame['pair_count']:3d} pairs  "
-            f"{frame['first_reference']} .. {frame['last_secondary']}"
+            f"{frame['direction'][:4]:4s}: {frame['pair_count']:3d} pairs, "
+            f"{frame['longest_run_pairs']:3d} contiguous  "
+            f"{frame['longest_run_first_reference']} .. "
+            f"{frame['longest_run_last_secondary']}{gap_note}"
         )
     if not summary["frames"]:
         lines.append("  no usable 12-day frame series found")
     elif summary["recommended_frame"]:
-        lines.append("* longest current series; freeze track/frame before a benchmark run")
+        lines.append(
+            "* longest unbroken series; freeze track/frame before a benchmark run. "
+            "Dates span the contiguous run, not the whole frame — a gapped frame "
+            "cannot feed the rolling baseline."
+        )
     return "\n".join(lines)
 
 
@@ -136,13 +144,27 @@ def _select_frame(
     track: int | None,
     frame: int | None,
     direction: str | None,
-) -> tuple[tuple[int, int, str], list[GunwPair], bool]:
+) -> tuple[tuple[int, int, str], list[GunwPair], bool, int]:
+    """Pick one frame and reduce it to its longest contiguous pair chain.
+
+    Returns (frame key, contiguous pairs, whether the frame was auto-selected,
+    how many 12-day pairs the frame holds in total).
+
+    The reduction matters: the rolling baseline is per-pixel along time and
+    assumes evenly spaced timesteps, so a stack built across a missed pass
+    compares a 24-day observation against a 12-day model without saying so.
+    Dropping to the chain makes the frozen series honest, and returning the
+    total lets the caller report what was left out.
+    """
     grouped = group_by_frame(dedupe_pairs(single_cycle_pairs(pairs)))
     if not grouped:
         raise ValueError("no usable 12-day GUNW frame series found")
     if track is None:
-        key, selected = max(grouped.items(), key=lambda item: len(item[1]))
-        return key, selected, True
+        # Rank by longest unbroken chain, matching summarize_coverage. Ranking by
+        # raw pair count here would let `inventory` recommend one frame and
+        # `build-stack` silently auto-select a different, gappier one.
+        key, frame_pairs = max(grouped.items(), key=lambda item: len(longest_run(item[1])))
+        return key, longest_run(frame_pairs), True, len(frame_pairs)
 
     matches = [
         (key, value)
@@ -154,8 +176,8 @@ def _select_frame(
         raise ValueError(
             f"requested track/frame/direction matched {len(matches)} series; available: {available}"
         )
-    key, selected = matches[0]
-    return key, selected, False
+    key, frame_pairs = matches[0]
+    return key, longest_run(frame_pairs), False, len(frame_pairs)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -255,15 +277,23 @@ def main(argv: list[str] | None = None) -> int:
                 end=date.fromisoformat(args.end),
                 tier=args.tier,
             )
-            frame_key, selected, auto_selected = _select_frame(
+            frame_key, selected, auto_selected, frame_total = _select_frame(
                 pairs,
                 track=args.track,
                 frame=args.frame,
                 direction=args.direction,
             )
+            if frame_total > len(selected):
+                print(
+                    f"note: frame holds {frame_total} 12-day pairs but only "
+                    f"{len(selected)} are contiguous; stacking the unbroken run "
+                    "so the rolling baseline sees evenly spaced timesteps",
+                    file=sys.stderr,
+                )
             if len(selected) < args.min_pairs:
                 raise ValueError(
-                    f"selected series has {len(selected)} pairs; need at least {args.min_pairs}. "
+                    f"selected series has {len(selected)} contiguous pairs "
+                    f"(frame total {frame_total}); need at least {args.min_pairs}. "
                     "Use --min-pairs 1 only for an engineering smoke test."
                 )
             CoherenceStack.build(
@@ -294,6 +324,8 @@ def main(argv: list[str] | None = None) -> int:
             "frame": frame,
             "direction": direction,
             "pair_count": len(selected),
+            "frame_pair_count": frame_total,
+            "contiguous": frame_total == len(selected),
             "auto_selected": auto_selected,
             "resolution_m": args.resolution_m,
             "polarization": args.polarization,

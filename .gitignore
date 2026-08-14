@@ -29,6 +29,12 @@ benchmarks/*/data/
 benchmarks/*/reports/
 !packages/understory-labels/data/**
 
+# Derived label collections built from third-party sources whose licence differs
+# from the label library's CC-BY 4.0 (INPE DETER/PRODES are CC-BY-SA 4.0).
+# Regenerate with `understory-labels-import-deter`: the recipe is committed, the
+# derived data is not.
+data/derived/
+
 # Load-harness reports are machine- and moment-specific: regenerate with
 # `make load-test-full`. The numbers worth keeping are transcribed into
 # docs/PERFORMANCE.md alongside the hardware they were measured on.

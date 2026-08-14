@@ -1,10 +1,18 @@
-from datetime import datetime
+import logging
+from datetime import date, datetime
 
+import pytest
 from understory_core.discovery import (
+    DEFAULT_TIER,
+    PROVISIONAL_EPOCH,
     GunwPair,
+    check_tier_window,
+    consecutive_runs,
     group_by_frame,
+    longest_run,
     pair_from_asf_properties,
     parse_pair_times,
+    search_gunw_pairs,
     single_cycle_pairs,
     summarize_coverage,
 )
@@ -89,12 +97,195 @@ def test_coverage_summary_is_json_ready_and_recommends_longest_frame():
     ]
     summary = summarize_coverage(pairs, "provisional")
 
-    assert summary["schema_version"] == "1"
+    assert summary["schema_version"] == "2"
     assert summary["pair_count"] == 4
     assert summary["single_cycle_pair_count"] == 3
     assert summary["recommended_frame"]["track"] == 10
     assert summary["recommended_frame"]["pair_count"] == 2
     assert len(summary["recommended_frame"]["granule_ids"]) == 2
+
+
+# --- tier defaults ----------------------------------------------------------
+#
+# The beta default cost amazon-para its first pass: the AOI read as zero
+# granules on beta while the provisional collection held seven (verified
+# against the live archive 2026-08-05). watch.py already defaulted to
+# provisional, so the two entry points disagreed about what "no arguments"
+# meant.
+
+
+def test_default_tier_is_provisional_not_beta():
+    assert DEFAULT_TIER == "provisional"
+    assert search_gunw_pairs.__defaults__ is not None
+    assert DEFAULT_TIER in search_gunw_pairs.__defaults__
+
+
+def test_provisional_window_before_the_epoch_warns(caplog):
+    with caplog.at_level(logging.WARNING, logger="understory_core.discovery"):
+        check_tier_window("provisional", date(2025, 7, 1), date(2026, 12, 31))
+    assert "provisional epoch" in caplog.text
+
+
+def test_beta_search_into_the_provisional_era_warns(caplog):
+    with caplog.at_level(logging.WARNING, logger="understory_core.discovery"):
+        check_tier_window("beta", date(2026, 1, 1), date(2026, 12, 31))
+    assert "pre-calibration" in caplog.text
+
+
+def test_in_window_provisional_search_is_quiet(caplog):
+    with caplog.at_level(logging.WARNING, logger="understory_core.discovery"):
+        check_tier_window("provisional", PROVISIONAL_EPOCH, date(2026, 12, 31))
+    assert caplog.text == ""
+
+
+# --- contiguity -------------------------------------------------------------
+#
+# A pair count is not a time series. The rolling baseline is per-pixel along
+# time and assumes even spacing, so a stack spanning a missed pass silently
+# compares a 24-day observation against a 12-day model.
+
+
+def test_consecutive_runs_chains_pairs_that_share_an_acquisition():
+    """The real Novo Progresso track-103 series: 06-21/07-03, 07-03/07-15,
+    07-15/07-27 walks one continuous set of four passes."""
+    chain = [
+        make_pair(103, 174, "2026-06-21T09:28", "2026-07-03T09:28"),
+        make_pair(103, 174, "2026-07-03T09:28", "2026-07-15T09:28"),
+        make_pair(103, 174, "2026-07-15T09:28", "2026-07-27T09:28"),
+    ]
+    runs = consecutive_runs(chain)
+    assert len(runs) == 1
+    assert len(runs[0]) == 3
+
+
+def test_a_missed_pass_splits_the_chain():
+    pairs = [
+        make_pair(103, 174, "2026-06-21T09:28", "2026-07-03T09:28"),
+        # 07-03/07-15 never produced: gap.
+        make_pair(103, 174, "2026-07-15T09:28", "2026-07-27T09:28"),
+        make_pair(103, 174, "2026-07-27T09:28", "2026-08-08T09:28"),
+    ]
+    runs = consecutive_runs(pairs)
+    assert [len(run) for run in runs] == [1, 2]
+    assert len(longest_run(pairs)) == 2
+
+
+def test_consecutive_runs_refuses_mixed_frames():
+    with pytest.raises(ValueError, match="one frame"):
+        consecutive_runs(
+            [
+                make_pair(103, 174, "2026-06-21T09:00", "2026-07-03T09:00"),
+                make_pair(2, 174, "2026-06-26T09:00", "2026-07-08T09:00"),
+            ]
+        )
+
+
+def test_summary_recommends_the_longest_chain_not_the_biggest_pile():
+    """Four gapped pairs beat three contiguous ones on raw count and lose on
+    the only metric the baseline can use."""
+    gapped = [
+        make_pair(50, 1, "2026-06-21T09:00", "2026-07-03T09:00"),
+        make_pair(50, 1, "2026-07-15T09:00", "2026-07-27T09:00"),
+        make_pair(50, 1, "2026-08-08T09:00", "2026-08-20T09:00"),
+        make_pair(50, 1, "2026-09-01T09:00", "2026-09-13T09:00"),
+    ]
+    contiguous = [
+        make_pair(103, 174, "2026-06-21T09:00", "2026-07-03T09:00"),
+        make_pair(103, 174, "2026-07-03T09:00", "2026-07-15T09:00"),
+        make_pair(103, 174, "2026-07-15T09:00", "2026-07-27T09:00"),
+    ]
+    summary = summarize_coverage(gapped + contiguous, "provisional")
+
+    recommended = summary["recommended_frame"]
+    assert recommended["track"] == 103, "must not prefer the frame with more, gappier pairs"
+    assert recommended["longest_run_pairs"] == 3
+    assert recommended["has_gaps"] is False
+    assert summary["longest_run_pairs"] == 3
+
+    gapped_frame = next(f for f in summary["frames"] if f["track"] == 50)
+    assert gapped_frame["pair_count"] == 4
+    assert gapped_frame["longest_run_pairs"] == 1
+    assert gapped_frame["has_gaps"] is True
+
+
+def test_real_amazon_para_provisional_series_reads_as_one_three_pair_chain():
+    """The live archive over amazon-para (Novo Progresso), verified 2026-08-05.
+
+    Nine provisional granules across four frames; track 103 frame 174
+    ascending is the only three-pair unbroken chain. Real scene names, so this
+    test also covers the parse path end to end — a name-format drift shows up
+    here rather than in a benchmark run.
+    """
+    scenes = [
+        # track 103 / frame 174 ascending — the chain
+        "NISAR_L2_PR_GUNW_023_103_A_174_024_2000_SH_20260621T092837_20260621T092911_"
+        "20260703T092836_20260703T092910_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_024_103_A_174_025_2000_SH_20260703T092836_20260703T092910_"
+        "20260715T092835_20260715T092910_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_025_103_A_174_026_2000_SH_20260715T092835_20260715T092910_"
+        "20260727T092835_20260727T092909_P05023_N_F_J_001",
+        # track 2 / frame 174 ascending — two pairs
+        "NISAR_L2_PR_GUNW_024_002_A_174_025_2000_SH_20260626T092017_20260626T092051_"
+        "20260708T092016_20260708T092050_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_025_002_A_174_026_2000_SH_20260708T092016_20260708T092050_"
+        "20260720T092015_20260720T092050_P05023_N_F_J_001",
+        # track 111 / frame 92 descending — two pairs
+        "NISAR_L2_PR_GUNW_023_111_D_092_024_2000_SH_20260621T220101_20260621T220135_"
+        "20260703T220100_20260703T220135_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_024_111_D_092_025_2000_SH_20260703T220100_20260703T220135_"
+        "20260715T220100_20260715T220134_P05023_N_F_J_001",
+        # track 10 / frame 92 descending — two pairs
+        "NISAR_L2_PR_GUNW_024_010_D_092_025_2000_SH_20260626T215241_20260626T215315_"
+        "20260708T215240_20260708T215315_P05023_N_F_J_001",
+        "NISAR_L2_PR_GUNW_025_010_D_092_026_2000_SH_20260708T215240_20260708T215315_"
+        "20260720T215239_20260720T215314_P05023_N_F_J_001",
+    ]
+    tracks = {"103": 103, "002": 2, "111": 111, "010": 10}
+    pairs = []
+    for scene in scenes:
+        fields = scene.split("_")
+        pairs.append(
+            pair_from_asf_properties(
+                {
+                    "sceneName": scene,
+                    "pathNumber": tracks[fields[5]],
+                    "frameNumber": int(fields[7]),
+                    "flightDirection": "ASCENDING" if fields[6] == "A" else "DESCENDING",
+                    "url": "https://example.invalid/g.h5",
+                },
+                "provisional",
+            )
+        )
+
+    assert all(p.temporal_baseline_days == 12 for p in pairs)
+    summary = summarize_coverage(pairs, "provisional")
+    assert summary["single_cycle_pair_count"] == 9
+    assert summary["frame_count"] == 4
+    recommended = summary["recommended_frame"]
+    assert (recommended["track"], recommended["frame"], recommended["direction"]) == (
+        103,
+        174,
+        "ASCENDING",
+    )
+    assert recommended["longest_run_pairs"] == 3
+    assert recommended["has_gaps"] is False
+    assert recommended["longest_run_first_reference"] == "2026-06-21"
+    assert recommended["longest_run_last_secondary"] == "2026-07-27"
+    assert all(f["longest_run_pairs"] == 2 for f in summary["frames"] if f["track"] != 103)
+
+
+def test_summary_run_dates_describe_the_run_not_the_whole_frame():
+    pairs = [
+        make_pair(7, 7, "2026-06-21T09:00", "2026-07-03T09:00"),
+        make_pair(7, 7, "2026-08-08T09:00", "2026-08-20T09:00"),
+        make_pair(7, 7, "2026-08-20T09:00", "2026-09-01T09:00"),
+    ]
+    frame = summarize_coverage(pairs, "provisional")["frames"][0]
+    assert frame["first_reference"] == "2026-06-21"
+    assert frame["last_secondary"] == "2026-09-01"
+    assert frame["longest_run_first_reference"] == "2026-08-08"
+    assert frame["longest_run_last_secondary"] == "2026-09-01"
+    assert frame["longest_run_granule_ids"] == [p.granule_id for p in pairs[1:]]
 
 
 # --- catalog checksum -------------------------------------------------------
