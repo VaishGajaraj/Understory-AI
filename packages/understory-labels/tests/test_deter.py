@@ -180,9 +180,7 @@ def test_window_filter_keeps_events_overlapping_the_stack_window():
 def test_tiny_polygons_below_the_detectable_size_are_dropped():
     tiny = deter_feature(area_km=0.0001, id_field="tiny")  # 0.01 ha
     ok = deter_feature(area_km=0.5, id_field="ok")
-    _, tally = convert_collection(
-        [tiny, ok], aoi_name="a", biome="b", release="r", min_area_ha=0.5
-    )
+    _, tally = convert_collection([tiny, ok], aoi_name="a", biome="b", release="r", min_area_ha=0.5)
     assert tally["dropped_too_small"] == 1
     assert tally["kept"] == 1
 

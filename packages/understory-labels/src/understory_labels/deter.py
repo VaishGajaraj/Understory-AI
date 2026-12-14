@@ -91,6 +91,7 @@ DEFAULT_LOOKBACK_DAYS = 15
 # be scored against a 20 m stack — see the minimum-detectable-size spec.
 DEFAULT_MIN_AREA_HA = 0.5
 
+
 def _is_cc_by_collection_dir(path: Path) -> bool:
     """True when path lands inside this library's CC-BY 4.0 event collection."""
     parts = path.resolve().parts
