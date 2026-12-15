@@ -1,0 +1,69 @@
+# Scope and tunables for the Sudan ledger. Thresholds live here, not in code.
+
+[scope]
+country_name = "Sudan"
+iso3 = "SDN"           # USAspending place of performance, ForeignAssistance.gov Country Code
+iso2 = "SD"            # IATI recipient-country
+first_fiscal_year = 2015
+last_fiscal_year = 2026
+# USAspending toptier awarding agency names
+agencies = ["Agency for International Development", "Department of State"]
+
+[sources.usaspending]
+bulk_download_api = "https://api.usaspending.gov/api/v2/bulk_download/awards/"
+# Contracts (A-D), IDVs are left out because they are vehicles, not awards to a place.
+# Assistance: grants and cooperative agreements (02-05), direct payments (06, 10), loans (07, 08), other (09, 11).
+prime_award_types = ["A", "B", "C", "D", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]
+license = "US federal government data, public domain (17 U.S.C. 105)"
+
+[sources.fagov]
+# ForeignAssistance.gov stopped updating after FY2024 data; the community mirror
+# keeps the last complete dataset. The live site is tried first.
+complete_dataset_urls = [
+  "https://foreignassistance.gov/downloads/data/us_foreign_aid_complete.csv",
+  "https://www.dropbox.com/scl/fi/btzeaaq84wdpahb7c033g/data-raw_2025-02-03.zip?rlkey=atqpr633ayy4ya9p428vi6lon&dl=1",
+]
+license = "US federal government data, public domain (17 U.S.C. 105)"
+
+[sources.iati]
+registry_package_api = "https://iatiregistry.org/api/3/action/package_show?id="
+# USAID publishes one activity file per recipient country on the IATI Registry.
+packages = ["usaid-sd"]
+license = "Per the IATI Registry dataset record; USAID data is US government work"
+
+[match]
+# Fellegi-Sunter prior: share of candidate pairs (after blocking) that are true matches.
+prior_match_rate = 0.05
+# Bands on the posterior match probability.
+accept_at = 0.90
+review_at = 0.50
+# Blocking: candidate pairs must share a partner block and overlap in fiscal years
+# (with this much slack on either side).
+fiscal_year_slack = 1
+
+# m = P(level | true match), u = P(level | non-match), one row per comparison level.
+# Starting priors, to be re-estimated against the 200 hand labels in weekend 2.
+[match.levels.award_id]
+exact = { m = 0.70, u = 0.0005 }
+close = { m = 0.15, u = 0.005 }   # one id contains the other, or edit distance 1
+none  = { m = 0.15, u = 0.9945 }
+
+[match.levels.partner]
+same     = { m = 0.80, u = 0.05 }  # same canonical partner or same UEI
+similar  = { m = 0.15, u = 0.15 }  # name similarity >= 0.88
+different = { m = 0.05, u = 0.80 }
+
+[match.levels.amount]
+within_10pct = { m = 0.55, u = 0.05 }
+within_50pct = { m = 0.30, u = 0.20 }
+far          = { m = 0.10, u = 0.70 }
+missing      = { m = 0.05, u = 0.05 }
+
+[match.levels.dates]
+same_start = { m = 0.50, u = 0.05 }  # start dates within 90 days
+overlap    = { m = 0.45, u = 0.55 }
+apart      = { m = 0.05, u = 0.40 }
+
+[ledger]
+# Two sources "agree" on an award's dollars when they are within this share of each other.
+amount_agreement_tolerance = 0.10
