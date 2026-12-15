@@ -1,0 +1,154 @@
+"""The physics-normalized statistic and the v1-physics detector."""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pytest
+from understory_core.aoi import AreaOfInterest
+from understory_core.stack import CoherenceStack
+from understory_detect.baseline import BaselineConfig, anomaly_deficit
+from understory_detect.detectors import V1PhysicsDetector, build_detector
+from understory_detect.physics import pair_factors_from_attrs, physics_residual, resolve_looks
+from understory_detect.scoring import score
+from understory_detect.synthetic import (
+    PlantedDisturbance,
+    SceneConfig,
+    generate_scene,
+    truth_features,
+)
+from understory_labels.events import DisturbanceEvent
+
+AOI = AreaOfInterest.model_validate(
+    {
+        "name": "physics-test",
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+                [
+                    [-55.025, -7.025],
+                    [-54.975, -7.025],
+                    [-54.975, -6.975],
+                    [-55.025, -6.975],
+                    [-55.025, -7.025],
+                ]
+            ],
+        },
+    }
+)
+
+# A small stress scene: one missed acquisition at pair 6 with a clearing that
+# starts on it, plus an untouched control region.
+DAYS = [12] * 10
+DAYS[6] = 24
+STRESS = SceneConfig(
+    n_pixels=60,
+    n_steps=10,
+    looks=50,
+    base_coherence=0.62,
+    temporal_sigma=0.02,
+    b_perp_m=[40.0] * 10,
+    temporal_baseline_days=DAYS,
+    disturbances=[
+        PlantedDisturbance(
+            id="clearing", shape="blob", center=(0.5, 0.5), size_px=8, coherence=0.2, from_step=6
+        )
+    ],
+)
+
+
+def stack_of(scene: SceneConfig) -> CoherenceStack:
+    return CoherenceStack(generate_scene(scene), AOI)
+
+
+def residual_of(stack: CoherenceStack, config: BaselineConfig | None = None):
+    attrs = stack.dataset.attrs
+    factors = pair_factors_from_attrs(attrs, stack.coherence.sizes["time"], "tree-cover")
+    return physics_residual(
+        stack.coherence.load(),
+        factors,
+        config or BaselineConfig(),
+        looks_effective=resolve_looks(attrs, None),
+        environmental_sigma=0.03,
+    )
+
+
+def test_a_missed_acquisition_is_scene_wide_for_v0_and_invisible_to_v1():
+    stack = stack_of(STRESS)
+    v0 = anomaly_deficit(stack.coherence.load(), BaselineConfig())
+    v1 = residual_of(stack)
+    assert float((v0.isel(time=6) > 3).mean()) > 0.5
+    assert float((v1.isel(time=6) > 3).mean()) < 0.01
+
+
+def test_v1_residual_is_roughly_standard_normal_on_quiet_pixels():
+    stack = stack_of(STRESS.model_copy(update={"disturbances": []}))
+    z = residual_of(stack).isel(time=slice(5, None)).values.ravel()
+    z = z[np.isfinite(z)]
+    assert abs(float(np.median(z))) < 0.3
+    assert 0.6 < float(np.std(z)) < 1.4
+
+
+def test_tiled_and_untiled_residuals_are_bit_identical():
+    stack = stack_of(STRESS.model_copy(update={"n_pixels": 150}))
+    whole = residual_of(stack, BaselineConfig(max_working_bytes=1 << 60))
+    tiled = residual_of(stack, BaselineConfig(max_working_bytes=64 * 1024))
+    assert whole.attrs["n_tiles"] == 1
+    assert tiled.attrs["n_tiles"] > 1
+    np.testing.assert_array_equal(whole.values, tiled.values)
+
+
+def test_v1_finds_the_clearing_on_the_stressed_pass_and_v0_loses_the_pass():
+    stack = stack_of(STRESS)
+    labels = [
+        DisturbanceEvent.model_validate({**f["properties"], "geometry": f["geometry"]})
+        for f in truth_features(STRESS)
+    ]
+    results = {}
+    for name in ("v0-filters", "v1-physics"):
+        detector = build_detector(name, {"filters": {"bridge_pixels": 1}})
+        detections = detector.detect(stack)
+        report = score(
+            detections,
+            labels,
+            benchmark="physics-test",
+            detector=name,
+            detector_version=detector.version,
+            labels_version="test",
+            methodology_version="test",
+        )
+        results[name] = (report, detector.diagnostics)
+    v1_report, v1_diag = results["v1-physics"]
+    _, v0_diag = results["v0-filters"]
+    assert v1_report.event_recall == 1.0
+    assert v1_report.false_positives == 0
+    assert v1_diag.suppressed_passes == []
+    assert len(v0_diag.suppressed_passes) >= 1
+
+
+def test_geometry_count_must_match_the_time_axis():
+    attrs = generate_scene(STRESS).attrs
+    with pytest.raises(ValueError, match="geometry for 10 pairs"):
+        pair_factors_from_attrs(attrs, 9, "tree-cover")
+
+
+def test_pairs_without_ephemeris_are_refused_not_defaulted():
+    attrs = {"pair_geometry": json.dumps([{"granule_id": "g1", "source": "no-ephemeris"}])}
+    with pytest.raises(ValueError, match="no usable geometry"):
+        pair_factors_from_attrs(attrs, 1, "tree-cover")
+
+
+def test_measured_looks_win_over_the_configured_override():
+    assert resolve_looks({"looks_effective": 31.0}, 99.0) == 31.0
+    assert resolve_looks({"looks_effective": None}, 99.0) == 99.0
+    with pytest.raises(ValueError, match="looks_effective"):
+        resolve_looks({}, None)
+
+
+def test_registry_builds_v1_with_validated_config():
+    detector = build_detector("v1-physics", {"environmental_sigma": 0.05})
+    assert isinstance(detector, V1PhysicsDetector)
+    assert detector.config.environmental_sigma == 0.05
+    with pytest.raises(ValueError):
+        build_detector("v1-physics", {"environmental_sigma": 0.0})

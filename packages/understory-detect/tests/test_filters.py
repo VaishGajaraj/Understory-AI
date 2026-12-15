@@ -68,3 +68,28 @@ def test_scene_guard_denominator_uses_valid_mask():
     guarded, suppressed = scene_guard(mask_from(values), max_fraction=0.3, valid=valid_da)
     assert len(suppressed) == 1
     assert not guarded.values.any()
+
+
+def test_bridge_gaps_joins_a_one_pixel_break_in_a_line():
+    from understory_detect.filters import bridge_gaps, label_components
+
+    values = np.zeros((1, 9, 9), dtype=bool)
+    values[0, 4, 0:4] = True
+    values[0, 4, 5:9] = True  # one-pixel hole at x=4
+    bridged = bridge_gaps(mask_from(values), 1)
+    _, n = label_components(bridged.values[0])
+    assert n == 1
+
+
+def test_bridge_gaps_radius_zero_is_identity_and_never_removes_pixels():
+    from understory_detect.filters import bridge_gaps
+
+    values = np.zeros((2, 9, 9), dtype=bool)
+    values[:, 2:5, 2:5] = True
+    values[1, 8, 8] = True
+    mask = mask_from(values)
+    assert bridge_gaps(mask, 0) is mask
+    bridged = bridge_gaps(mask, 1).values
+    assert np.array_equal(bridged & values, values)
+    # An isolated blob is closed, not dilated: no growth beyond its extent.
+    assert bridged[0].sum() == values[0].sum()

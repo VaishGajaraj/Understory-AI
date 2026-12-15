@@ -11,18 +11,22 @@ from __future__ import annotations
 import logging
 import warnings
 
-from pydantic import BaseModel
+import xarray as xr
+from pydantic import BaseModel, Field
+from understory_core.decorrelation import DEFAULT_CLASS
 from understory_core.stack import CoherenceStack
 
 from understory_detect.baseline import BaselineConfig, anomaly_candidates, anomaly_deficit
 from understory_detect.events import extract_events
 from understory_detect.filters import (
     FilterConfig,
+    bridge_gaps,
     cluster_filter,
     persistence_filter,
     scene_guard,
 )
 from understory_detect.interface import Detection
+from understory_detect.physics import pair_factors_from_attrs, physics_residual, resolve_looks
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +44,7 @@ class V0FilterDetector:
 
     def __init__(self, config: V0Config | None = None):
         self.config = config or V0Config()
+        self.diagnostics: DetectionDiagnostics | None = None
 
     def detect(self, stack: CoherenceStack) -> list[Detection]:
         cfg = self.config
@@ -51,48 +56,156 @@ class V0FilterDetector:
             warnings.filterwarnings("ignore", message="All-NaN slice encountered")
             deficit = anomaly_deficit(coherence, cfg.baseline)
         candidates = anomaly_candidates(deficit, cfg.baseline)
-
-        # Optional forest/terrain validity mask joined at stack-build time.
-        valid = stack.valid.load() if stack.valid is not None else None
-        if valid is not None:
-            candidates = candidates.where(valid, other=False)
-
-        candidates, suppressed = scene_guard(
-            candidates, cfg.filters.max_scene_fraction, valid=valid
+        detections, self.diagnostics = filter_and_extract(
+            stack, candidates, deficit, cfg.filters, name=self.name
         )
-        if suppressed:
-            logger.warning(
-                "scene guard suppressed %d pass(es) as environmental: %s",
-                len(suppressed),
-                ", ".join(suppressed),
-            )
+        return detections
 
-        persistent = persistence_filter(candidates, cfg.filters.min_persistence_pairs)
-        clustered = cluster_filter(persistent, cfg.filters.min_cluster_pixels)
 
-        events = extract_events(
-            clustered,
-            deficit,
-            id_prefix=f"{self.name}-{stack.aoi.name}",
-            crs=stack.crs,
+class V1Config(BaseModel):
+    """Configuration of the physics-normalized detector.
+
+    ``baseline`` reuses the v0 window/history/threshold knobs so the two
+    detectors are compared at the same history depth and the same sigma
+    threshold; only the statistic differs.
+    """
+
+    baseline: BaselineConfig = BaselineConfig()
+    filters: FilterConfig = FilterConfig()
+    # Prior class for the temporal-decorrelation constant (see
+    # understory_core.decorrelation.CLASS_PRIORS). One class per stack until
+    # per-pixel land cover travels with stacks.
+    land_cover_class: str = DEFAULT_CLASS
+    environmental_sigma: float = Field(default=0.03, gt=0.0)
+    # Only for stacks that cannot carry a measurement. A real stack's
+    # looks_effective attribute always wins, and a stack with neither is an
+    # error: substituting nominal looks would overstate every z-score.
+    looks_effective: float | None = Field(default=None, gt=1.0)
+
+
+class V1PhysicsDetector:
+    """Physics-normalized residual -> the same persistence/cluster/geometry filters.
+
+    See ``understory_detect.physics`` for the statistic. Everything after the
+    candidate mask is shared with v0 so a head-to-head comparison isolates the
+    detection statistic.
+    """
+
+    name = "v1-physics"
+    version = "0.1.0"
+
+    def __init__(self, config: V1Config | None = None):
+        self.config = config or V1Config()
+        self.diagnostics: DetectionDiagnostics | None = None
+
+    def detect(self, stack: CoherenceStack) -> list[Detection]:
+        cfg = self.config
+        coherence = stack.coherence.load()
+        factors = pair_factors_from_attrs(
+            stack.dataset.attrs, coherence.sizes["time"], cfg.land_cover_class
         )
-        return [
-            Detection(
-                id=e["id"],
-                geometry=e["geometry"],
-                first_seen=e["first_seen"],
-                last_seen=e["last_seen"],
-                score=e["score"],
-                persistence_passes=e["persistence_passes"],
-                area_ha=e["area_ha"],
+        looks = resolve_looks(stack.dataset.attrs, cfg.looks_effective)
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message="All-NaN slice encountered")
+            z = physics_residual(
+                coherence,
+                factors,
+                cfg.baseline,
+                looks_effective=looks,
+                environmental_sigma=cfg.environmental_sigma,
             )
-            for e in events
-            if e["linearity"] >= cfg.filters.min_linearity
-        ]
+        candidates = (z > cfg.baseline.anomaly_sigma).fillna(False)
+        detections, self.diagnostics = filter_and_extract(
+            stack, candidates, z, cfg.filters, name=self.name
+        )
+        return detections
+
+
+class DetectionDiagnostics(BaseModel):
+    """What the filters did on the last run — reported, never silently dropped.
+
+    ``suppressed_passes`` are whole passes the scene guard discarded as
+    environmental. A detector that loses passes on pair geometry rather than on
+    weather is losing real observations, and a benchmark report has to show it.
+    """
+
+    n_passes: int
+    suppressed_passes: list[str]
+    candidate_fraction_by_pass: list[float]
+
+    model_config = {"frozen": True}
+
+
+def filter_and_extract(
+    stack: CoherenceStack,
+    candidates: xr.DataArray,
+    depth: xr.DataArray,
+    filters: FilterConfig,
+    *,
+    name: str,
+) -> tuple[list[Detection], DetectionDiagnostics]:
+    """Validity mask -> scene guard -> persistence -> clustering -> events.
+
+    ``depth`` is the detector's anomaly statistic in sigmas (positive = less
+    coherent than expected); it sets each event's score.
+    """
+    # Optional forest/terrain validity mask joined at stack-build time.
+    valid = stack.valid.load() if stack.valid is not None else None
+    if valid is not None:
+        candidates = candidates.where(valid, other=False)
+    n_scored = (
+        int(valid.sum()) if valid is not None else candidates.sizes["y"] * candidates.sizes["x"]
+    )
+    fractions = (candidates.sum(("y", "x")) / max(n_scored, 1)).values
+
+    candidates, suppressed = scene_guard(candidates, filters.max_scene_fraction, valid=valid)
+    if suppressed:
+        logger.warning(
+            "%s: scene guard suppressed %d pass(es) as environmental: %s",
+            name,
+            len(suppressed),
+            ", ".join(suppressed),
+        )
+
+    persistent = persistence_filter(candidates, filters.min_persistence_pairs)
+    bridged = bridge_gaps(persistent, filters.bridge_pixels)
+    clustered = cluster_filter(bridged, filters.min_cluster_pixels)
+
+    events = extract_events(
+        clustered,
+        depth,
+        id_prefix=f"{name}-{stack.aoi.name}",
+        crs=stack.crs,
+    )
+    detections = [
+        Detection(
+            id=e["id"],
+            geometry=e["geometry"],
+            first_seen=e["first_seen"],
+            last_seen=e["last_seen"],
+            score=e["score"],
+            persistence_passes=e["persistence_passes"],
+            area_ha=e["area_ha"],
+        )
+        for e in events
+        if e["linearity"] >= filters.min_linearity
+    ]
+    diagnostics = DetectionDiagnostics(
+        n_passes=int(candidates.sizes["time"]),
+        suppressed_passes=suppressed,
+        candidate_fraction_by_pass=[round(float(f), 4) for f in fractions],
+    )
+    return detections, diagnostics
 
 
 REGISTRY: dict[str, type] = {
     V0FilterDetector.name: V0FilterDetector,
+    V1PhysicsDetector.name: V1PhysicsDetector,
+}
+
+_CONFIGS: dict[type, type[BaseModel]] = {
+    V0FilterDetector: V0Config,
+    V1PhysicsDetector: V1Config,
 }
 
 
@@ -101,8 +214,8 @@ def build_detector(name: str, config: dict | None = None):
         known = ", ".join(sorted(REGISTRY))
         raise KeyError(f"unknown detector '{name}' (known: {known})")
     detector_type = REGISTRY[name]
-    if detector_type is V0FilterDetector:
-        return detector_type(V0Config.model_validate(config or {}))
+    if detector_type in _CONFIGS:
+        return detector_type(_CONFIGS[detector_type].model_validate(config or {}))
     if config:
         raise ValueError(f"detector '{name}' does not accept configuration")
     return detector_type()

@@ -98,6 +98,64 @@ def temporal_coherence(days: float, tau_days: float) -> float:
     return float(math.exp(-abs(days) / tau_days))
 
 
+def resolve_class(land_cover_class: str) -> str:
+    """The prior class actually used: unknown classes fall back to forest."""
+    return land_cover_class if land_cover_class in CLASS_PRIORS else DEFAULT_CLASS
+
+
+def pair_decorrelation_factor(
+    *,
+    b_perp_m: float,
+    temporal_baseline_days: float,
+    land_cover_class: str = DEFAULT_CLASS,
+    critical_baseline_m: float = CRITICAL_BASELINE_M,
+) -> float:
+    """The pair-dependent part of the budget: gamma_geometric * gamma_temporal.
+
+    This is what changes from one pair to the next over the same pixel, and so
+    what a per-pixel baseline must divide out before comparing pairs. The class
+    ceiling is deliberately excluded: it is a property of the pixel, not of the
+    pair, and the physics-normalized detector estimates it per pixel from the
+    pixel's own history rather than trusting a land-cover prior.
+    """
+    tau, _ = CLASS_PRIORS[resolve_class(land_cover_class)]
+    return geometric_coherence(b_perp_m, critical_baseline_m) * temporal_coherence(
+        temporal_baseline_days, tau
+    )
+
+
+def null_sigma(
+    gamma_predicted: float | np.ndarray,
+    looks_effective: float,
+    *,
+    n_history: float | np.ndarray,
+    environmental_sigma: float,
+) -> float | np.ndarray:
+    """Standard deviation of observed coherence under "nothing happened".
+
+    Three independent terms, added in quadrature:
+
+    - estimator noise at the predicted coherence, (1 - gamma^2)/sqrt(2 L_eff):
+      under the null hypothesis the observation is drawn around the
+      prediction, so the prediction (not the observation) sets the spread;
+    - the uncertainty of a per-pixel ceiling estimated as a median of
+      ``n_history`` prior pairs, which inflates the estimator term by
+      pi / (2 n) (asymptotic variance of a sample median, relative to a mean);
+    - an environmental term for real coherence fluctuation the estimator model
+      does not describe (moisture, wind, phenology). It is a prior, re-fit
+      from data like the class priors above, and must be positive so a pixel
+      predicted at gamma = 1 never yields an infinite z.
+    """
+    if environmental_sigma <= 0:
+        raise ValueError("environmental_sigma must be positive")
+    if looks_effective <= 0:
+        raise ValueError("looks_effective must be positive")
+    gamma = np.clip(np.asarray(gamma_predicted, dtype=float), 0.0, 1.0)
+    n = np.maximum(np.asarray(n_history, dtype=float), 1.0)
+    estimator = (1.0 - gamma**2) / math.sqrt(2.0 * looks_effective)
+    return np.sqrt(estimator**2 * (1.0 + math.pi / (2.0 * n)) + environmental_sigma**2)
+
+
 def predict_coherence(
     *,
     b_perp_m: float,
@@ -111,7 +169,7 @@ def predict_coherence(
     unmodelled class should widen nothing silently, and the returned record
     names the class actually used.
     """
-    resolved = land_cover_class if land_cover_class in CLASS_PRIORS else DEFAULT_CLASS
+    resolved = resolve_class(land_cover_class)
     tau, ceiling = CLASS_PRIORS[resolved]
     geometric = geometric_coherence(b_perp_m, critical_baseline_m)
     temporal = temporal_coherence(temporal_baseline_days, tau)

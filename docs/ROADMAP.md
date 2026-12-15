@@ -19,13 +19,15 @@ Honest sequencing for the **open** NISAR forest-degradation benchmark. Dates are
 - [x] Synthetic NISAR-scale capacity/SLO harness and a local report/alert review viewer
 - [x] Production and NISAR opportunity strategy grounded in official product boundaries
 
+Staged build plan with industry research and sources: [`BUILD_PLAN.md`](BUILD_PLAN.md).
+
 ## Now — THE short-term goal: the JSTARS paper ([RESEARCH.md](RESEARCH.md))
 
 Primary AOI: `benchmarks/sierra-madre-t99` (Golden Triangle pine-oak, track 99 — live-verified, gate 2 passed). The Amazon is future work; `amazonas-first-light` stays as the engineering shakeout.
 
 1. **Gate 3 (credential-free, this week)** — overlay OPERA DIST-ALERT + Hansen GFC on the sierra-madre AOI, Jun–Aug 2026; confirm real events exist in-window. Kill/repick if quiet.
 2. **First real stack** (needs Earthdata `~/.netrc`) — build track 99 frame 75; gates 4–5 (pine-oak coherence vs the ~0.15–0.2 estimator floor; ionosphere check at 26°N) + per-land-cover coherence statistics (the characterization spine, and an AGU/CCAI abstract on its own).
-3. **Physics-normalized detector (v1)** — predicted-coherence budget (γ_SNR·γ_geom·γ_reg·γ_vol·γ_temporal) from granule metadata; residual z-score vs σ_γ=(1−γ²)/√(2L); registered as a second detector through the same harness. *The methods contribution.*
+3. **Physics-normalized detector (v1)** — *first cut merged as `v1-physics` (geometric + temporal terms; ceiling learned per pixel; METHODOLOGY §3b). SNR/volume terms from metadata still open.* predicted-coherence budget (γ_SNR·γ_geom·γ_reg·γ_vol·γ_temporal) from granule metadata; residual z-score vs σ_γ=(1−γ²)/√(2L); registered as a second detector through the same harness. *The methods contribution.*
 4. **DIST-ALERT ground-truth join** — AOI/window events → label records (`published-record`), confusion tables in scoring.
 5. **Sentinel-1 C-band coherence baseline** through the same harness; raw-coherence and intensity baselines from what exists.
 6. **Synthetic injection into real granules** — ROC / minimum-detectable-clearing-size, presented as characterization bounded by the eval-mirror caveat.
