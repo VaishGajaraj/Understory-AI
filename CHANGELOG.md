@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **How to set a local threshold, tested on real data.**
+  `understory-local-calibration` measures the false alarms a threshold
+  gives when it is set from different samples of known-stable forest.
+  About a thousand stable cells scattered across a region set it within a
+  factor of two of 1 % nearly every time; a block of intact forest, even
+  200 km², overshoots three- to eleven-fold at most sites, because false
+  alarms come from stable forest next to past clearing. Whitepaper
+  section 4.11.
 - **A season watch, tested on real data.** `understory-season-watch` ranks
   each season's coherence against its own stable forest and flags a cell
   by its most unusual season. At 1 % false alarms it roughly doubles

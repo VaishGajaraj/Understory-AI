@@ -1,0 +1,2828 @@
+{
+  "interval_days": 12,
+  "target_false_alarm_rate": 0.01,
+  "tolerance": [
+    0.005,
+    0.02
+  ],
+  "min_stable_share": 0.5,
+  "distance_note": "distance in cells to the nearest cell with any Hansen loss 2001-2023 above 5 %",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "season": "fall",
+      "cell_area_ha": 0.85,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 25,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0126,
+              0.0609,
+              0.0794
+            ],
+            "share_within_tolerance": 0.285,
+            "recall_p10_p50_p90": [
+              0.8726,
+              0.9266,
+              0.9301
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0048,
+              0.0179,
+              0.0702
+            ],
+            "share_within_tolerance": 0.46
+          },
+          "patch_area_km2": 0.21
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 99,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0065,
+              0.0241,
+              0.0732
+            ],
+            "share_within_tolerance": 0.345,
+            "recall_p10_p50_p90": [
+              0.8329,
+              0.8855,
+              0.9289
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0039,
+              0.0118,
+              0.0239
+            ],
+            "share_within_tolerance": 0.64
+          },
+          "patch_area_km2": 0.85
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 385,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0061,
+              0.0203,
+              0.0356
+            ],
+            "share_within_tolerance": 0.42,
+            "recall_p10_p50_p90": [
+              0.8301,
+              0.8813,
+              0.8983
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0055,
+              0.0118,
+              0.0161
+            ],
+            "share_within_tolerance": 0.9
+          },
+          "patch_area_km2": 3.4
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1432,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0072,
+              0.0189,
+              0.0279
+            ],
+            "share_within_tolerance": 0.455,
+            "recall_p10_p50_p90": [
+              0.8378,
+              0.8797,
+              0.8898
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0075,
+              0.0103,
+              0.0136
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 13.6
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 5112,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0069,
+              0.02,
+              0.0251
+            ],
+            "share_within_tolerance": 0.41,
+            "recall_p10_p50_p90": [
+              0.8358,
+              0.8809,
+              0.8867
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0086,
+              0.01,
+              0.012
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 54.41
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 19977,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.011,
+              0.0199,
+              0.0251
+            ],
+            "share_within_tolerance": 0.475,
+            "recall_p10_p50_p90": [
+              0.8662,
+              0.8808,
+              0.8866
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0092,
+              0.0102,
+              0.011
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 217.64
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 362,
+          "false_alarm_p10_p50_p90": [
+            0.0068,
+            0.017,
+            0.0297
+          ],
+          "share_within_tolerance": 0.58
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1440,
+          "false_alarm_p10_p50_p90": [
+            0.0073,
+            0.0146,
+            0.0204
+          ],
+          "share_within_tolerance": 0.83
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 5799,
+          "false_alarm_p10_p50_p90": [
+            0.0102,
+            0.014,
+            0.0176
+          ],
+          "share_within_tolerance": 0.98
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 172602,
+          "false_alarm": 0.02425
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 211294,
+          "false_alarm": 0.00752
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 194177,
+          "false_alarm": 0.00534
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 135233,
+          "false_alarm": 0.00424
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 33094,
+          "false_alarm": 0.00234
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "season": "fall",
+      "cell_area_ha": 0.601,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 21,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0254,
+              0.1334,
+              0.2668
+            ],
+            "share_within_tolerance": 0.06,
+            "recall_p10_p50_p90": [
+              0.8409,
+              0.9473,
+              0.9719
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0063,
+              0.0411,
+              0.1334
+            ],
+            "share_within_tolerance": 0.24
+          },
+          "patch_area_km2": 0.15
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 77,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0094,
+              0.0722,
+              0.1639
+            ],
+            "share_within_tolerance": 0.135,
+            "recall_p10_p50_p90": [
+              0.7096,
+              0.9164,
+              0.9534
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0048,
+              0.0166,
+              0.0411
+            ],
+            "share_within_tolerance": 0.465
+          },
+          "patch_area_km2": 0.6
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 296,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0091,
+              0.0411,
+              0.0964
+            ],
+            "share_within_tolerance": 0.185,
+            "recall_p10_p50_p90": [
+              0.7049,
+              0.8815,
+              0.9286
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0048,
+              0.0105,
+              0.0194
+            ],
+            "share_within_tolerance": 0.78
+          },
+          "patch_area_km2": 2.4
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1145,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0095,
+              0.0311,
+              0.0723
+            ],
+            "share_within_tolerance": 0.235,
+            "recall_p10_p50_p90": [
+              0.7109,
+              0.8555,
+              0.9165
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0068,
+              0.01,
+              0.0141
+            ],
+            "share_within_tolerance": 0.985
+          },
+          "patch_area_km2": 9.62
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 4128,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0142,
+              0.028,
+              0.0489
+            ],
+            "share_within_tolerance": 0.31,
+            "recall_p10_p50_p90": [
+              0.771,
+              0.8475,
+              0.8902
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0085,
+              0.0101,
+              0.0122
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 38.46
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 15704,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0139,
+              0.026,
+              0.042
+            ],
+            "share_within_tolerance": 0.29,
+            "recall_p10_p50_p90": [
+              0.7677,
+              0.8426,
+              0.8825
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0091,
+              0.01,
+              0.011
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 153.86
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 314,
+          "false_alarm_p10_p50_p90": [
+            0.0083,
+            0.0298,
+            0.063
+          ],
+          "share_within_tolerance": 0.225
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1259,
+          "false_alarm_p10_p50_p90": [
+            0.0117,
+            0.0223,
+            0.0418
+          ],
+          "share_within_tolerance": 0.385
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 5035,
+          "false_alarm_p10_p50_p90": [
+            0.0153,
+            0.0221,
+            0.0285
+          ],
+          "share_within_tolerance": 0.325
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 214115,
+          "false_alarm": 0.01545
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 180153,
+          "false_alarm": 0.00775
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 91351,
+          "false_alarm": 0.00441
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 34710,
+          "false_alarm": 0.0031
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 1091,
+          "false_alarm": 0.00092
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "season": "fall",
+      "cell_area_ha": 0.68,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 18,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0248,
+              0.1126,
+              0.5302
+            ],
+            "share_within_tolerance": 0.075,
+            "recall_p10_p50_p90": [
+              0.7799,
+              0.9099,
+              0.9843
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0078,
+              0.0358,
+              0.1573
+            ],
+            "share_within_tolerance": 0.21
+          },
+          "patch_area_km2": 0.17
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 70,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.006,
+              0.0514,
+              0.2235
+            ],
+            "share_within_tolerance": 0.215,
+            "recall_p10_p50_p90": [
+              0.583,
+              0.8518,
+              0.9519
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0048,
+              0.0182,
+              0.0423
+            ],
+            "share_within_tolerance": 0.475
+          },
+          "patch_area_km2": 0.68
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 251,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0047,
+              0.0255,
+              0.1087
+            ],
+            "share_within_tolerance": 0.31,
+            "recall_p10_p50_p90": [
+              0.5439,
+              0.7839,
+              0.9079
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.006,
+              0.0111,
+              0.0201
+            ],
+            "share_within_tolerance": 0.79
+          },
+          "patch_area_km2": 2.72
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1032,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0032,
+              0.0118,
+              0.0526
+            ],
+            "share_within_tolerance": 0.46,
+            "recall_p10_p50_p90": [
+              0.4697,
+              0.6838,
+              0.8532
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0068,
+              0.0104,
+              0.0146
+            ],
+            "share_within_tolerance": 0.98
+          },
+          "patch_area_km2": 10.88
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 4318,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.003,
+              0.0077,
+              0.0158
+            ],
+            "share_within_tolerance": 0.635,
+            "recall_p10_p50_p90": [
+              0.4573,
+              0.6199,
+              0.7234
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0081,
+              0.0102,
+              0.012
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 43.54
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 16598,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0046,
+              0.0071,
+              0.0116
+            ],
+            "share_within_tolerance": 0.885,
+            "recall_p10_p50_p90": [
+              0.5405,
+              0.6079,
+              0.6808
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.009,
+              0.0099,
+              0.0112
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 174.15
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 280,
+          "false_alarm_p10_p50_p90": [
+            0.0028,
+            0.0193,
+            0.0537
+          ],
+          "share_within_tolerance": 0.305
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1124,
+          "false_alarm_p10_p50_p90": [
+            0.0034,
+            0.0104,
+            0.0265
+          ],
+          "share_within_tolerance": 0.605
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 4498,
+          "false_alarm_p10_p50_p90": [
+            0.0049,
+            0.0095,
+            0.018
+          ],
+          "share_within_tolerance": 0.85
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 227584,
+          "false_alarm": 0.00889
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 164042,
+          "false_alarm": 0.00898
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 43427,
+          "false_alarm": 0.01631
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 7364,
+          "false_alarm": 0.02882
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 1359,
+          "false_alarm": 0.01578
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "season": "spring",
+      "cell_area_ha": 0.857,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 20,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0412,
+              0.1034,
+              0.293
+            ],
+            "share_within_tolerance": 0.04,
+            "recall_p10_p50_p90": [
+              0.5613,
+              0.6387,
+              0.7445
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0057,
+              0.0412,
+              0.1059
+            ],
+            "share_within_tolerance": 0.165
+          },
+          "patch_area_km2": 0.21
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 70,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0232,
+              0.0593,
+              0.1137
+            ],
+            "share_within_tolerance": 0.08,
+            "recall_p10_p50_p90": [
+              0.497,
+              0.585,
+              0.6444
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0044,
+              0.0162,
+              0.0412
+            ],
+            "share_within_tolerance": 0.465
+          },
+          "patch_area_km2": 0.86
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 266,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0121,
+              0.053,
+              0.0981
+            ],
+            "share_within_tolerance": 0.135,
+            "recall_p10_p50_p90": [
+              0.392,
+              0.5767,
+              0.6357
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0052,
+              0.0121,
+              0.0232
+            ],
+            "share_within_tolerance": 0.775
+          },
+          "patch_area_km2": 3.43
+        },
+        {
+          "side_cells": 40,
+          "placements": 145,
+          "median_stable_cells": 1012,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0066,
+              0.0469,
+              0.0675
+            ],
+            "share_within_tolerance": 0.255,
+            "recall_p10_p50_p90": [
+              0.2713,
+              0.5687,
+              0.5957
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0067,
+              0.01,
+              0.0145
+            ],
+            "share_within_tolerance": 0.985
+          },
+          "patch_area_km2": 13.72
+        },
+        {
+          "side_cells": 80,
+          "placements": 51,
+          "median_stable_cells": 3680,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0089,
+              0.0477,
+              0.0563
+            ],
+            "share_within_tolerance": 0.196,
+            "recall_p10_p50_p90": [
+              0.3294,
+              0.5697,
+              0.581
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0084,
+              0.0101,
+              0.0123
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 54.88
+        },
+        {
+          "status": "no-stable-patch"
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 154,
+          "median_stable_cells": 297,
+          "false_alarm_p10_p50_p90": [
+            0.0163,
+            0.0456,
+            0.074
+          ],
+          "share_within_tolerance": 0.162
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 181,
+          "median_stable_cells": 1198,
+          "false_alarm_p10_p50_p90": [
+            0.0195,
+            0.03,
+            0.0534
+          ],
+          "share_within_tolerance": 0.122
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 199,
+          "median_stable_cells": 4785,
+          "false_alarm_p10_p50_p90": [
+            0.0216,
+            0.0278,
+            0.0365
+          ],
+          "share_within_tolerance": 0.055
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 74313,
+          "false_alarm": 0.01629
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 42647,
+          "false_alarm": 0.00391
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 17953,
+          "false_alarm": 0.0003
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 3349,
+          "false_alarm": 0.0
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 33,
+          "false_alarm": 0.0
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "season": "fall",
+      "cell_area_ha": 0.857,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 22,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0278,
+              0.0928,
+              0.3124
+            ],
+            "share_within_tolerance": 0.06,
+            "recall_p10_p50_p90": [
+              0.7012,
+              0.8048,
+              0.906
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.005,
+              0.0298,
+              0.0936
+            ],
+            "share_within_tolerance": 0.235
+          },
+          "patch_area_km2": 0.21
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 74,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0146,
+              0.0551,
+              0.1109
+            ],
+            "share_within_tolerance": 0.135,
+            "recall_p10_p50_p90": [
+              0.6355,
+              0.7606,
+              0.817
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0045,
+              0.015,
+              0.0465
+            ],
+            "share_within_tolerance": 0.51
+          },
+          "patch_area_km2": 0.86
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 297,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0102,
+              0.0465,
+              0.0983
+            ],
+            "share_within_tolerance": 0.205,
+            "recall_p10_p50_p90": [
+              0.5943,
+              0.7494,
+              0.8086
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0063,
+              0.0131,
+              0.0196
+            ],
+            "share_within_tolerance": 0.835
+          },
+          "patch_area_km2": 3.43
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1122,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0091,
+              0.0415,
+              0.0863
+            ],
+            "share_within_tolerance": 0.245,
+            "recall_p10_p50_p90": [
+              0.578,
+              0.7364,
+              0.8005
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0073,
+              0.0105,
+              0.0145
+            ],
+            "share_within_tolerance": 0.99
+          },
+          "patch_area_km2": 13.71
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 4255,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0091,
+              0.0397,
+              0.085
+            ],
+            "share_within_tolerance": 0.27,
+            "recall_p10_p50_p90": [
+              0.5785,
+              0.7319,
+              0.7996
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0085,
+              0.0103,
+              0.012
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 54.86
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 16091,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.008,
+              0.0197,
+              0.057
+            ],
+            "share_within_tolerance": 0.475,
+            "recall_p10_p50_p90": [
+              0.5612,
+              0.6665,
+              0.763
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0092,
+              0.0101,
+              0.011
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 219.44
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 316,
+          "false_alarm_p10_p50_p90": [
+            0.0113,
+            0.0292,
+            0.0722
+          ],
+          "share_within_tolerance": 0.295
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1263,
+          "false_alarm_p10_p50_p90": [
+            0.0098,
+            0.0235,
+            0.041
+          ],
+          "share_within_tolerance": 0.37
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 5022,
+          "false_alarm_p10_p50_p90": [
+            0.0063,
+            0.0185,
+            0.0279
+          ],
+          "share_within_tolerance": 0.555
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 295382,
+          "false_alarm": 0.01363
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 172737,
+          "false_alarm": 0.00754
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 67361,
+          "false_alarm": 0.00333
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 20874,
+          "false_alarm": 0.00092
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 860,
+          "false_alarm": 0.0
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "season": "spring",
+      "cell_area_ha": 0.857,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 25,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0047,
+              0.0278,
+              0.1045
+            ],
+            "share_within_tolerance": 0.165,
+            "recall_p10_p50_p90": [
+              0.165,
+              0.2779,
+              0.4352
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0048,
+              0.0248,
+              0.0914
+            ],
+            "share_within_tolerance": 0.235
+          },
+          "patch_area_km2": 0.21
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 100,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0028,
+              0.0187,
+              0.0369
+            ],
+            "share_within_tolerance": 0.55,
+            "recall_p10_p50_p90": [
+              0.152,
+              0.2575,
+              0.2984
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0028,
+              0.0107,
+              0.0291
+            ],
+            "share_within_tolerance": 0.65
+          },
+          "patch_area_km2": 0.86
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 398,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0051,
+              0.0107,
+              0.0245
+            ],
+            "share_within_tolerance": 0.69,
+            "recall_p10_p50_p90": [
+              0.1671,
+              0.2043,
+              0.2706
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0059,
+              0.0098,
+              0.0187
+            ],
+            "share_within_tolerance": 0.9
+          },
+          "patch_area_km2": 3.43
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1585,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0066,
+              0.0111,
+              0.0187
+            ],
+            "share_within_tolerance": 0.9,
+            "recall_p10_p50_p90": [
+              0.1775,
+              0.2069,
+              0.2575
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.008,
+              0.0101,
+              0.0133
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 13.72
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 6315,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0074,
+              0.0105,
+              0.0157
+            ],
+            "share_within_tolerance": 0.92,
+            "recall_p10_p50_p90": [
+              0.1823,
+              0.2034,
+              0.2374
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0089,
+              0.01,
+              0.0115
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 54.88
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 24603,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0082,
+              0.0102,
+              0.0131
+            ],
+            "share_within_tolerance": 0.965,
+            "recall_p10_p50_p90": [
+              0.1878,
+              0.2014,
+              0.2202
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0093,
+              0.01,
+              0.0106
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 219.51
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 396,
+          "false_alarm_p10_p50_p90": [
+            0.005,
+            0.0107,
+            0.0212
+          ],
+          "share_within_tolerance": 0.77
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1545,
+          "false_alarm_p10_p50_p90": [
+            0.0076,
+            0.0102,
+            0.0146
+          ],
+          "share_within_tolerance": 0.98
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 6185,
+          "false_alarm_p10_p50_p90": [
+            0.0085,
+            0.0102,
+            0.0123
+          ],
+          "share_within_tolerance": 1.0
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 109642,
+          "false_alarm": 0.00945
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 210769,
+          "false_alarm": 0.00971
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 343257,
+          "false_alarm": 0.01012
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 385754,
+          "false_alarm": 0.00985
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 117755,
+          "false_alarm": 0.01116
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "season": "fall",
+      "cell_area_ha": 0.822,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 24,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0331,
+              0.154,
+              0.4247
+            ],
+            "share_within_tolerance": 0.025,
+            "recall_p10_p50_p90": [
+              0.6194,
+              0.8678,
+              0.9577
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0054,
+              0.0326,
+              0.0938
+            ],
+            "share_within_tolerance": 0.29
+          },
+          "patch_area_km2": 0.21
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 93,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0263,
+              0.0938,
+              0.2605
+            ],
+            "share_within_tolerance": 0.045,
+            "recall_p10_p50_p90": [
+              0.5588,
+              0.8033,
+              0.9195
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0065,
+              0.0184,
+              0.0326
+            ],
+            "share_within_tolerance": 0.49
+          },
+          "patch_area_km2": 0.82
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 358,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0228,
+              0.074,
+              0.1898
+            ],
+            "share_within_tolerance": 0.06,
+            "recall_p10_p50_p90": [
+              0.515,
+              0.7676,
+              0.8851
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0064,
+              0.0112,
+              0.0184
+            ],
+            "share_within_tolerance": 0.875
+          },
+          "patch_area_km2": 3.29
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1338,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0232,
+              0.063,
+              0.1552
+            ],
+            "share_within_tolerance": 0.055,
+            "recall_p10_p50_p90": [
+              0.5199,
+              0.7478,
+              0.8683
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0078,
+              0.0105,
+              0.0147
+            ],
+            "share_within_tolerance": 0.985
+          },
+          "patch_area_km2": 13.15
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 5047,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0184,
+              0.0577,
+              0.1206
+            ],
+            "share_within_tolerance": 0.04,
+            "recall_p10_p50_p90": [
+              0.4434,
+              0.7332,
+              0.832
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0081,
+              0.0099,
+              0.0115
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 52.62
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 19828,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0077,
+              0.0551,
+              0.1071
+            ],
+            "share_within_tolerance": 0.055,
+            "recall_p10_p50_p90": [
+              0.2079,
+              0.7238,
+              0.8175
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0091,
+              0.01,
+              0.011
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 210.47
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 349,
+          "false_alarm_p10_p50_p90": [
+            0.01,
+            0.0454,
+            0.0987
+          ],
+          "share_within_tolerance": 0.15
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1378,
+          "false_alarm_p10_p50_p90": [
+            0.0068,
+            0.0239,
+            0.0587
+          ],
+          "share_within_tolerance": 0.375
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 5528,
+          "false_alarm_p10_p50_p90": [
+            0.0086,
+            0.0194,
+            0.0347
+          ],
+          "share_within_tolerance": 0.495
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 230521,
+          "false_alarm": 0.01908
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 281867,
+          "false_alarm": 0.01076
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 188471,
+          "false_alarm": 0.00329
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 90317,
+          "false_alarm": 0.00034
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 17141,
+          "false_alarm": 6e-05
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "season": "fall",
+      "cell_area_ha": 0.498,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 20,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0195,
+              0.162,
+              0.5296
+            ],
+            "share_within_tolerance": 0.07,
+            "recall_p10_p50_p90": [
+              0.8197,
+              0.9742,
+              0.9953
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0075,
+              0.049,
+              0.1198
+            ],
+            "share_within_tolerance": 0.26
+          },
+          "patch_area_km2": 0.12
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 66,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0104,
+              0.1198,
+              0.3346
+            ],
+            "share_within_tolerance": 0.085,
+            "recall_p10_p50_p90": [
+              0.7439,
+              0.9632,
+              0.9891
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0052,
+              0.0195,
+              0.049
+            ],
+            "share_within_tolerance": 0.485
+          },
+          "patch_area_km2": 0.5
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 252,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0104,
+              0.0833,
+              0.2318
+            ],
+            "share_within_tolerance": 0.155,
+            "recall_p10_p50_p90": [
+              0.7439,
+              0.9433,
+              0.9825
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0053,
+              0.0114,
+              0.0214
+            ],
+            "share_within_tolerance": 0.81
+          },
+          "patch_area_km2": 1.99
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 948,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0038,
+              0.0514,
+              0.2028
+            ],
+            "share_within_tolerance": 0.175,
+            "recall_p10_p50_p90": [
+              0.6228,
+              0.9122,
+              0.9795
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0075,
+              0.0104,
+              0.0147
+            ],
+            "share_within_tolerance": 0.98
+          },
+          "patch_area_km2": 7.97
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 3539,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0039,
+              0.0258,
+              0.096
+            ],
+            "share_within_tolerance": 0.31,
+            "recall_p10_p50_p90": [
+              0.6251,
+              0.8511,
+              0.9511
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0086,
+              0.0104,
+              0.0124
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 31.87
+        },
+        {
+          "side_cells": 160,
+          "placements": 154,
+          "median_stable_cells": 13297,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0018,
+              0.0179,
+              0.0339
+            ],
+            "share_within_tolerance": 0.26,
+            "recall_p10_p50_p90": [
+              0.5304,
+              0.8085,
+              0.8777
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0089,
+              0.0099,
+              0.0111
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 127.47
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 286,
+          "false_alarm_p10_p50_p90": [
+            0.0075,
+            0.0409,
+            0.1292
+          ],
+          "share_within_tolerance": 0.22
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1130,
+          "false_alarm_p10_p50_p90": [
+            0.0053,
+            0.0195,
+            0.0512
+          ],
+          "share_within_tolerance": 0.42
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 4544,
+          "false_alarm_p10_p50_p90": [
+            0.0082,
+            0.0175,
+            0.0322
+          ],
+          "share_within_tolerance": 0.58
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 183470,
+          "false_alarm": 0.01091
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 166293,
+          "false_alarm": 0.01025
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 70844,
+          "false_alarm": 0.00732
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 16468,
+          "false_alarm": 0.00933
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 706,
+          "false_alarm": 0.0
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "season": "fall",
+      "cell_area_ha": 0.422,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 17,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0453,
+              0.2082,
+              0.6363
+            ],
+            "share_within_tolerance": 0.02,
+            "recall_p10_p50_p90": [
+              0.7689,
+              0.9532,
+              0.9983
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0097,
+              0.0453,
+              0.1249
+            ],
+            "share_within_tolerance": 0.23
+          },
+          "patch_area_km2": 0.11
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 60,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0175,
+              0.1249,
+              0.3347
+            ],
+            "share_within_tolerance": 0.125,
+            "recall_p10_p50_p90": [
+              0.6177,
+              0.9063,
+              0.9823
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0042,
+              0.0175,
+              0.0453
+            ],
+            "share_within_tolerance": 0.505
+          },
+          "patch_area_km2": 0.42
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 227,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0129,
+              0.0632,
+              0.1732
+            ],
+            "share_within_tolerance": 0.13,
+            "recall_p10_p50_p90": [
+              0.5716,
+              0.8195,
+              0.9387
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.005,
+              0.0129,
+              0.0237
+            ],
+            "share_within_tolerance": 0.765
+          },
+          "patch_area_km2": 1.69
+        },
+        {
+          "side_cells": 40,
+          "placements": 128,
+          "median_stable_cells": 849,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0197,
+              0.0402,
+              0.0832
+            ],
+            "share_within_tolerance": 0.102,
+            "recall_p10_p50_p90": [
+              0.6346,
+              0.7483,
+              0.8557
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0063,
+              0.0103,
+              0.0152
+            ],
+            "share_within_tolerance": 0.985
+          },
+          "patch_area_km2": 6.76
+        },
+        {
+          "side_cells": 80,
+          "placements": 37,
+          "median_stable_cells": 3384,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0253,
+              0.0397,
+              0.0532
+            ],
+            "share_within_tolerance": 0.0,
+            "recall_p10_p50_p90": [
+              0.6754,
+              0.7463,
+              0.7912
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0077,
+              0.01,
+              0.0119
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 27.02
+        },
+        {
+          "status": "no-stable-patch"
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 252,
+          "false_alarm_p10_p50_p90": [
+            0.0129,
+            0.0453,
+            0.1249
+          ],
+          "share_within_tolerance": 0.17
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1024,
+          "false_alarm_p10_p50_p90": [
+            0.0199,
+            0.0357,
+            0.0632
+          ],
+          "share_within_tolerance": 0.11
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 4108,
+          "false_alarm_p10_p50_p90": [
+            0.0258,
+            0.0346,
+            0.046
+          ],
+          "share_within_tolerance": 0.025
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 254809,
+          "false_alarm": 0.01172
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 110911,
+          "false_alarm": 0.00665
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 14898,
+          "false_alarm": 0.006
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 1644,
+          "false_alarm": 0.00554
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 12,
+          "false_alarm": 0.0
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "season": "fall",
+      "cell_area_ha": 0.731,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 18,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0364,
+              0.2518,
+              0.6265
+            ],
+            "share_within_tolerance": 0.035,
+            "recall_p10_p50_p90": [
+              0.54,
+              0.8199,
+              0.9468
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0051,
+              0.0441,
+              0.1306
+            ],
+            "share_within_tolerance": 0.16
+          },
+          "patch_area_km2": 0.18
+        },
+        {
+          "side_cells": 10,
+          "placements": 158,
+          "median_stable_cells": 68,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.026,
+              0.1705,
+              0.4683
+            ],
+            "share_within_tolerance": 0.032,
+            "recall_p10_p50_p90": [
+              0.4982,
+              0.7659,
+              0.9078
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0043,
+              0.0164,
+              0.0441
+            ],
+            "share_within_tolerance": 0.42
+          },
+          "patch_area_km2": 0.73
+        },
+        {
+          "side_cells": 20,
+          "placements": 85,
+          "median_stable_cells": 249,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0167,
+              0.0696,
+              0.3465
+            ],
+            "share_within_tolerance": 0.059,
+            "recall_p10_p50_p90": [
+              0.4499,
+              0.6273,
+              0.8659
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0051,
+              0.011,
+              0.0212
+            ],
+            "share_within_tolerance": 0.755
+          },
+          "patch_area_km2": 2.92
+        },
+        {
+          "side_cells": 40,
+          "placements": 51,
+          "median_stable_cells": 924,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0057,
+              0.0349,
+              0.2518
+            ],
+            "share_within_tolerance": 0.294,
+            "recall_p10_p50_p90": [
+              0.33,
+              0.5344,
+              0.8199
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0074,
+              0.011,
+              0.0146
+            ],
+            "share_within_tolerance": 0.99
+          },
+          "patch_area_km2": 11.7
+        },
+        {
+          "side_cells": 80,
+          "placements": 23,
+          "median_stable_cells": 3889,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0035,
+              0.0093,
+              0.0186
+            ],
+            "share_within_tolerance": 0.696,
+            "recall_p10_p50_p90": [
+              0.274,
+              0.3857,
+              0.4623
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.008,
+              0.01,
+              0.0121
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 46.79
+        },
+        {
+          "status": "no-stable-patch"
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 76,
+          "median_stable_cells": 278,
+          "false_alarm_p10_p50_p90": [
+            0.0069,
+            0.0466,
+            0.1528
+          ],
+          "share_within_tolerance": 0.197
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 40,
+          "median_stable_cells": 1107,
+          "false_alarm_p10_p50_p90": [
+            0.0063,
+            0.0269,
+            0.0572
+          ],
+          "share_within_tolerance": 0.375
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 9,
+          "median_stable_cells": 4479,
+          "false_alarm_p10_p50_p90": [
+            0.0055,
+            0.0174,
+            0.0377
+          ],
+          "share_within_tolerance": 0.444
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 110862,
+          "false_alarm": 0.01112
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 37637,
+          "false_alarm": 0.00646
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 6137,
+          "false_alarm": 0.01222
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 505,
+          "false_alarm": 0.0
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 0,
+          "false_alarm": NaN
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "season": "summer",
+      "cell_area_ha": 0.826,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 23,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.048,
+              0.1804,
+              0.29
+            ],
+            "share_within_tolerance": 0.015,
+            "recall_p10_p50_p90": [
+              0.5257,
+              0.7864,
+              0.8507
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0059,
+              0.0323,
+              0.1066
+            ],
+            "share_within_tolerance": 0.28
+          },
+          "patch_area_km2": 0.21
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 92,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0172,
+              0.1349,
+              0.207
+            ],
+            "share_within_tolerance": 0.055,
+            "recall_p10_p50_p90": [
+              0.359,
+              0.7389,
+              0.804
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0042,
+              0.0141,
+              0.036
+            ],
+            "share_within_tolerance": 0.53
+          },
+          "patch_area_km2": 0.83
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 331,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.026,
+              0.1148,
+              0.158
+            ],
+            "share_within_tolerance": 0.02,
+            "recall_p10_p50_p90": [
+              0.4178,
+              0.704,
+              0.7629
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.006,
+              0.0119,
+              0.0216
+            ],
+            "share_within_tolerance": 0.805
+          },
+          "patch_area_km2": 3.31
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1264,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0145,
+              0.1066,
+              0.1431
+            ],
+            "share_within_tolerance": 0.07,
+            "recall_p10_p50_p90": [
+              0.3369,
+              0.6899,
+              0.7475
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0069,
+              0.01,
+              0.0145
+            ],
+            "share_within_tolerance": 0.96
+          },
+          "patch_area_km2": 13.22
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 5113,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0391,
+              0.1135,
+              0.1372
+            ],
+            "share_within_tolerance": 0.07,
+            "recall_p10_p50_p90": [
+              0.4878,
+              0.7019,
+              0.7413
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0084,
+              0.0102,
+              0.012
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 52.88
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 19178,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0495,
+              0.109,
+              0.1266
+            ],
+            "share_within_tolerance": 0.03,
+            "recall_p10_p50_p90": [
+              0.5314,
+              0.694,
+              0.7245
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.009,
+              0.01,
+              0.0109
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 211.53
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 337,
+          "false_alarm_p10_p50_p90": [
+            0.0141,
+            0.0951,
+            0.1422
+          ],
+          "share_within_tolerance": 0.115
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1321,
+          "false_alarm_p10_p50_p90": [
+            0.0114,
+            0.0384,
+            0.0971
+          ],
+          "share_within_tolerance": 0.255
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 5292,
+          "false_alarm_p10_p50_p90": [
+            0.0127,
+            0.0257,
+            0.0541
+          ],
+          "share_within_tolerance": 0.33
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 206799,
+          "false_alarm": 0.01631
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 117287,
+          "false_alarm": 0.00838
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 66197,
+          "false_alarm": 0.00208
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 48220,
+          "false_alarm": 0.00021
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 11853,
+          "false_alarm": 0.0
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "season": "summer",
+      "cell_area_ha": 0.818,
+      "sizes": [
+        {
+          "side_cells": 5,
+          "placements": 200,
+          "median_stable_cells": 25,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0328,
+              0.0817,
+              0.1039
+            ],
+            "share_within_tolerance": 0.05,
+            "recall_p10_p50_p90": [
+              0.2822,
+              0.4571,
+              0.4902
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0056,
+              0.0328,
+              0.0906
+            ],
+            "share_within_tolerance": 0.325
+          },
+          "patch_area_km2": 0.2
+        },
+        {
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 99,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0218,
+              0.0426,
+              0.0897
+            ],
+            "share_within_tolerance": 0.075,
+            "recall_p10_p50_p90": [
+              0.214,
+              0.3172,
+              0.469
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0048,
+              0.0149,
+              0.0328
+            ],
+            "share_within_tolerance": 0.645
+          },
+          "patch_area_km2": 0.82
+        },
+        {
+          "side_cells": 20,
+          "placements": 200,
+          "median_stable_cells": 394,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0211,
+              0.036,
+              0.0719
+            ],
+            "share_within_tolerance": 0.08,
+            "recall_p10_p50_p90": [
+              0.2096,
+              0.2935,
+              0.4221
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0056,
+              0.0117,
+              0.0181
+            ],
+            "share_within_tolerance": 0.875
+          },
+          "patch_area_km2": 3.27
+        },
+        {
+          "side_cells": 40,
+          "placements": 200,
+          "median_stable_cells": 1555,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0232,
+              0.0352,
+              0.0628
+            ],
+            "share_within_tolerance": 0.06,
+            "recall_p10_p50_p90": [
+              0.2227,
+              0.2907,
+              0.3895
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0074,
+              0.0099,
+              0.0129
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 13.08
+        },
+        {
+          "side_cells": 80,
+          "placements": 200,
+          "median_stable_cells": 6231,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0227,
+              0.0344,
+              0.0583
+            ],
+            "share_within_tolerance": 0.055,
+            "recall_p10_p50_p90": [
+              0.2195,
+              0.2878,
+              0.3733
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0086,
+              0.01,
+              0.0117
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 52.34
+        },
+        {
+          "side_cells": 160,
+          "placements": 200,
+          "median_stable_cells": 23228,
+          "patch": {
+            "false_alarm_p10_p50_p90": [
+              0.0247,
+              0.0345,
+              0.0586
+            ],
+            "share_within_tolerance": 0.035,
+            "recall_p10_p50_p90": [
+              0.2317,
+              0.288,
+              0.3743
+            ]
+          },
+          "scattered": {
+            "false_alarm_p10_p50_p90": [
+              0.0093,
+              0.0099,
+              0.0108
+            ],
+            "share_within_tolerance": 1.0
+          },
+          "patch_area_km2": 209.35
+        }
+      ],
+      "spread": [
+        {
+          "patches": 4,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 370,
+          "false_alarm_p10_p50_p90": [
+            0.0188,
+            0.0359,
+            0.0531
+          ],
+          "share_within_tolerance": 0.1
+        },
+        {
+          "patches": 16,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 1456,
+          "false_alarm_p10_p50_p90": [
+            0.0195,
+            0.0334,
+            0.0417
+          ],
+          "share_within_tolerance": 0.125
+        },
+        {
+          "patches": 64,
+          "side_cells": 10,
+          "placements": 200,
+          "median_stable_cells": 5831,
+          "false_alarm_p10_p50_p90": [
+            0.0237,
+            0.0322,
+            0.0373
+          ],
+          "share_within_tolerance": 0.03
+        }
+      ],
+      "false_alarm_by_distance_to_loss": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "n": 143228,
+          "false_alarm": 0.03162
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "n": 118742,
+          "false_alarm": 0.00305
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "n": 121370,
+          "false_alarm": 0.00088
+        },
+        {
+          "cells_from": 10,
+          "cells_to": 20,
+          "n": 99012,
+          "false_alarm": 0.0003
+        },
+        {
+          "cells_from": 20,
+          "cells_to": null,
+          "n": 20591,
+          "false_alarm": 8e-05
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

@@ -271,6 +271,22 @@ held to exactly 1 % false alarms.
     points (Sweden 53 % to 45 %). Mean over twelve sites: 44 % year-end,
     48 % watch, 48 % for the best single season chosen after the fact.
 
+### Setting a threshold locally
+
+`local-calibration.json` (`understory-local-calibration`) sets the 1 %
+threshold from a reference sample of stable forest, 200 draws per design,
+and measures the false alarms it gives over all of the site's stable
+forest.
+
+24. **Scatter the reference; do not use a block.** 850–1,600 stable cells
+    drawn at random across the tile land within 0.5–2 % false alarms in
+    96–100 % of draws at every site. A single 7–14 km² block of mostly
+    stable forest gives a median of 3–11 % at nine sites, and a
+    130–220 km² block barely helps. Stable cells within two cells of any
+    Hansen loss since 2001 are flagged 1.1–3.2 % of the time under one
+    tile-wide threshold, against 0–0.4 % beyond ten cells, at eight
+    sites; Virginia and the Congo basin show no such gradient.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only
