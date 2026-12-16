@@ -29,6 +29,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   finite-look speckle (complex-look simulation), with legacy scenes unchanged.
 - `docs/BUILD_PLAN.md`: industry research (EUDR timeline, OPERA DIST-ALERT-S1,
   published S1 coherence results) and the staged plan this work follows.
+- `understory_core.l2_products`: GSLC pair coherence at the GSLC's own posting
+  (5 m to 10 m), for events too small for GUNW's 20 m coherence, and a GCOV
+  backscatter reader. Both walk the product tree and can read only a window of
+  a frame. GSLC coherence assumes topographic phase is already compensated;
+  confirm on a real pair before reporting numbers from it.
 
 ## v0.2.0 — 2026-07-30
 
