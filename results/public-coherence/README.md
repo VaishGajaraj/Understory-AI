@@ -315,6 +315,20 @@ the band covers, area-weighted, for 2020 and again for 2021.
     clearing needs a band spanning 47–87 % of the forest. In Sweden,
     Alberta, Georgia, Riau and Central Kalimantan it needs 83–98 %.
 
+### A threshold set next door
+
+`held-out.json` (`understory-held-out`) splits each tile into east and west
+halves, sets the year-end threshold and the season watch from 1,000 random
+stable cells in one half (50 draws), and scores the other half, both ways.
+
+27. **Thresholds carry 50 km at half the sites.** Oregon, Virginia, Riau,
+    Central Kalimantan, the Congo basin and Sweden stay at 0.5–2.1 % false
+    alarms against a 1 % target in both directions. Pará, Chiquitania,
+    Alberta, Georgia, Mosquitia and Petén reach 2.5–8.2 % in one direction,
+    mostly when the threshold comes from the half with less forest near
+    earlier loss. The season watch still lifts recall from 32 % to 61 % in
+    Riau and from 6 % to 24 % in the Congo basin.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only

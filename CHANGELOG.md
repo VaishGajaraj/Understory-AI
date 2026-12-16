@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The best recipe, tested on forest it never saw.**
+  `understory-held-out` sets the year-end threshold and the season watch
+  from 1,000 stable cells in one half of each tile and scores the other
+  half. Six sites hold near the 1 % target; at the other six one direction
+  gives 2.5–8.2 % false alarms, mostly when the threshold comes from the
+  less fragmented half. Whitepaper section 4.14.
 - **Where new clearing sits, from public labels.** `understory-frontier`
   measures how much of a year's clearing lies within a band around
   earlier loss, and how much forest that band covers, for 2020 and 2021.
