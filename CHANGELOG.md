@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Thresholds by distance to old clearings, tested on real data.**
+  `understory-edge-threshold` sets a separate 1 % threshold in each band of
+  distance to loss recorded before 2020. It finds 1–7 points fewer 2020
+  clearings at seven of twelve sites and no more at the rest, because
+  34–93 % of new clearing lies within about 180 m of earlier loss.
+  Whitepaper section 4.12.
 - **How to set a local threshold, tested on real data.**
   `understory-local-calibration` measures the false alarms a threshold
   gives when it is set from different samples of known-stable forest.

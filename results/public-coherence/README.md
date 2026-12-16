@@ -287,6 +287,20 @@ forest.
     tile-wide threshold, against 0–0.4 % beyond ten cells, at eight
     sites; Virginia and the Congo basin show no such gradient.
 
+### A stricter threshold next to old clearings
+
+`edge-threshold.json` (`understory-edge-threshold`) compares one 1 %
+threshold with a separate 1 % threshold in each band of distance to Hansen
+loss from 2001–2019 (within 2, 2–5, 5–10 and beyond 10 cells), at each
+site's best season.
+
+25. **Splitting the threshold loses clearings.** It finds 1–7 points
+    fewer 2020 clearings at seven sites (Chiquitania 27 % to 20 %, Petén
+    13 % to 10 %) and changes recall by less than 1.5 points at the other
+    five. 34–93 % of 2020 clearings lie within two cells of earlier loss,
+    1.8 to 12 times the share of stable forest there at six sites, so the
+    stricter band is where most new clearing is.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only
