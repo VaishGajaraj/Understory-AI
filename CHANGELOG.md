@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Sorting alerts with the radar alone.** `understory-alert-sorting`
+  fits "has 2020 loss" on twelve seasonal scores among each site's
+  alerts, within the tile and from the other eleven sites, and compares
+  it with dropping cells open in December–February at the same recall.
+  Trained elsewhere it does no better than that rule at ten sites, and
+  neither can sort the Congo basin. Whitepaper section 4.25 and finding
+  26; the recipe moves to section 4.26.
 - **Minimum patch size.** `understory-patch-filter` keeps only the
   two-signal watch's alerts in groups of 2–16 touching cells and lowers
   the threshold to hold 1 % false alarms on stable forest. A 4–8 cell

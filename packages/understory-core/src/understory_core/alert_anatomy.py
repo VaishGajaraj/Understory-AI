@@ -189,6 +189,7 @@ def site_inputs(site: Site) -> dict[str, Any]:
         "masks": masks,
         "coherence": coherence,
         "vh": vh,
+        "vv": vv,
         "valid": valid,
         "stable": stable,
         "cleared": cleared,
