@@ -624,6 +624,12 @@ earlier seasons.
     the top-1 % level, keeping confirmed and fall alerts cuts false
     alarms by 75 % in Pará and 67 % in Alberta for a point of recall,
     and costs the Congo basin 20 points (`confirm-watch.json`).
+74. **The decay time grades alerts at eight sites.** Splitting each
+    site's alerts at their median VV decay time τ, from the season the
+    alert was raised, gives a high grade that is 71–98 % clearing
+    against 31–79 % for the low grade, holding 53–71 % of found
+    clearings and 6–35 % of false alarms. It fails in the Congo basin,
+    Petén, the Mosquitia and the Chiquitania (`decay-grade.json`).
 
 ## What this means for the detector
 

@@ -149,6 +149,7 @@ public-coherence:
 	uv run understory-woodland-watch --dir results/public-coherence
 	uv run understory-terrain-watch --dir results/public-coherence
 	uv run understory-confirm-watch --dir results/public-coherence
+	uv run understory-decay-grade --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

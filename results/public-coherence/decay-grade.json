@@ -1,0 +1,243 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "values": "the coherence data set's fitted tau (days), rho and fit rmse, VV, in the season each alert was first raised",
+  "grade": "high when the alert's tau is at or above the median of the site's alerts",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "alerts on 2020 clearing": 6291,
+      "false alarms": 1808,
+      "share of alerts on 2020 clearing": 0.7768,
+      "AUC, clearing above false alarm": {
+        "tau": 0.926,
+        "rho": 0.696,
+        "rmse": 0.84
+      },
+      "grade by tau": {
+        "median": 3.511,
+        "share of alerts on 2020 clearing, high grade": 0.977,
+        "share of alerts on 2020 clearing, low grade": 0.5454,
+        "share of found clearings in the high grade": 0.6743,
+        "share of false alarms in the high grade": 0.0553
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "alerts on 2020 clearing": 3561,
+      "false alarms": 1943,
+      "share of alerts on 2020 clearing": 0.647,
+      "AUC, clearing above false alarm": {
+        "tau": 0.847,
+        "rho": 0.618,
+        "rmse": 0.749
+      },
+      "grade by tau": {
+        "median": 5.5845,
+        "share of alerts on 2020 clearing, high grade": 0.8786,
+        "share of alerts on 2020 clearing, low grade": 0.3997,
+        "share of found clearings in the high grade": 0.7012,
+        "share of false alarms in the high grade": 0.1776
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "alerts on 2020 clearing": 3664,
+      "false alarms": 1024,
+      "share of alerts on 2020 clearing": 0.7816,
+      "AUC, clearing above false alarm": {
+        "tau": 0.702,
+        "rho": 0.264,
+        "rmse": 0.479
+      },
+      "grade by tau": {
+        "median": 6.0835,
+        "share of alerts on 2020 clearing, high grade": 0.8858,
+        "share of alerts on 2020 clearing, low grade": 0.6715,
+        "share of found clearings in the high grade": 0.5822,
+        "share of false alarms in the high grade": 0.2686
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "alerts on 2020 clearing": 1541,
+      "false alarms": 223,
+      "share of alerts on 2020 clearing": 0.8736,
+      "AUC, clearing above false alarm": {
+        "tau": 0.831,
+        "rho": 0.069,
+        "rmse": 0.219
+      },
+      "grade by tau": {
+        "median": 6.9795,
+        "share of alerts on 2020 clearing, high grade": 0.9715,
+        "share of alerts on 2020 clearing, low grade": 0.7506,
+        "share of found clearings in the high grade": 0.6191,
+        "share of false alarms in the high grade": 0.1256
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "alerts on 2020 clearing": 3753,
+      "false alarms": 1355,
+      "share of alerts on 2020 clearing": 0.7347,
+      "AUC, clearing above false alarm": {
+        "tau": 0.767,
+        "rho": 0.611,
+        "rmse": 0.811
+      },
+      "grade by tau": {
+        "median": 7.172,
+        "share of alerts on 2020 clearing, high grade": 0.8357,
+        "share of alerts on 2020 clearing, low grade": 0.6055,
+        "share of found clearings in the high grade": 0.6384,
+        "share of false alarms in the high grade": 0.3476
+      }
+    },
+    {
+      "site": "congo-basin",
+      "alerts on 2020 clearing": 1096,
+      "false alarms": 9866,
+      "share of alerts on 2020 clearing": 0.1,
+      "AUC, clearing above false alarm": {
+        "tau": 0.51,
+        "rho": 0.622,
+        "rmse": 0.633
+      },
+      "grade by tau": {
+        "median": 3.098,
+        "share of alerts on 2020 clearing, high grade": 0.097,
+        "share of alerts on 2020 clearing, low grade": 0.103,
+        "share of found clearings in the high grade": 0.4909,
+        "share of false alarms in the high grade": 0.5077
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "alerts on 2020 clearing": 4959,
+      "false alarms": 3353,
+      "share of alerts on 2020 clearing": 0.5966,
+      "AUC, clearing above false alarm": {
+        "tau": 0.416,
+        "rho": 0.256,
+        "rmse": 0.651
+      },
+      "grade by tau": {
+        "median": 4.737,
+        "share of alerts on 2020 clearing, high grade": 0.5347,
+        "share of alerts on 2020 clearing, low grade": 0.6608,
+        "share of found clearings in the high grade": 0.4563,
+        "share of false alarms in the high grade": 0.5872
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "alerts on 2020 clearing": 4343,
+      "false alarms": 785,
+      "share of alerts on 2020 clearing": 0.8469,
+      "AUC, clearing above false alarm": {
+        "tau": 0.74,
+        "rho": 0.731,
+        "rmse": 0.712
+      },
+      "grade by tau": {
+        "median": 5.121,
+        "share of alerts on 2020 clearing, high grade": 0.9005,
+        "share of alerts on 2020 clearing, low grade": 0.7943,
+        "share of found clearings in the high grade": 0.5271,
+        "share of false alarms in the high grade": 0.3223
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "alerts on 2020 clearing": 2148,
+      "false alarms": 1994,
+      "share of alerts on 2020 clearing": 0.5186,
+      "AUC, clearing above false alarm": {
+        "tau": 0.762,
+        "rho": 0.499,
+        "rmse": 0.584
+      },
+      "grade by tau": {
+        "median": 3.4265,
+        "share of alerts on 2020 clearing, high grade": 0.7113,
+        "share of alerts on 2020 clearing, low grade": 0.3137,
+        "share of found clearings in the high grade": 0.7067,
+        "share of false alarms in the high grade": 0.3089
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "alerts on 2020 clearing": 1302,
+      "false alarms": 627,
+      "share of alerts on 2020 clearing": 0.675,
+      "AUC, clearing above false alarm": {
+        "tau": 0.843,
+        "rho": 0.529,
+        "rmse": 0.798
+      },
+      "grade by tau": {
+        "median": 7.2365,
+        "share of alerts on 2020 clearing, high grade": 0.8918,
+        "share of alerts on 2020 clearing, low grade": 0.4468,
+        "share of found clearings in the high grade": 0.6774,
+        "share of false alarms in the high grade": 0.1707
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "alerts on 2020 clearing": 2439,
+      "false alarms": 2156,
+      "share of alerts on 2020 clearing": 0.5308,
+      "AUC, clearing above false alarm": {
+        "tau": 0.482,
+        "rho": 0.421,
+        "rmse": 0.497
+      },
+      "grade by tau": {
+        "median": 6.444,
+        "share of alerts on 2020 clearing, high grade": 0.4886,
+        "share of alerts on 2020 clearing, low grade": 0.576,
+        "share of found clearings in the high grade": 0.4764,
+        "share of false alarms in the high grade": 0.564
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "alerts on 2020 clearing": 2031,
+      "false alarms": 2649,
+      "share of alerts on 2020 clearing": 0.434,
+      "AUC, clearing above false alarm": {
+        "tau": 0.55,
+        "rho": 0.431,
+        "rmse": 0.534
+      },
+      "grade by tau": {
+        "median": 3.381,
+        "share of alerts on 2020 clearing, high grade": 0.4832,
+        "share of alerts on 2020 clearing, low grade": 0.3817,
+        "share of found clearings in the high grade": 0.5736,
+        "share of false alarms in the high grade": 0.4704
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

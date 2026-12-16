@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.59.
+can start with the recipe in section 4.60.
 
 ## Abstract
 
@@ -363,6 +363,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     of recall or less, and costs the Congo basin 20 points (section
     4.58).
 
+60. The coherence data set's own decay time grades alerts. Splitting
+    a site's alerts at their median τ gives a high grade that is
+    71–98 % clearing against 31–79 % for the low grade at eight sites;
+    it does nothing in the smallholder and fire frontiers, and τ was
+    chosen after looking (section 4.59).
+
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
 things it can use before NISAR results exist: a public C-band comparison
@@ -638,6 +644,11 @@ What the real data has taught so far is mostly not obvious:
     sit on land that looks open all year. Confirmation is a useful
     grade in pasture and plantation frontiers; in smallholder farmland
     an unconfirmed alert is still likely real (section 4.58).
+35. **Sort alerts by how slowly they decorrelate.** The decay time τ
+    that the coherence fit already gives puts most real clearings in
+    the top half of the alert list in pasture, plantation, timber and
+    boreal frontiers. Use it to order an analyst's work, not to drop
+    alerts, and not in smallholder or fire frontiers (section 4.59).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3996,9 +4007,74 @@ next year's first season to confirm, which these data do not hold. The
 result is `results/public-coherence/confirm-watch.json`, written by
 `understory-confirm-watch`.
 
-### 4.59 Putting it together: a recipe, and what each choice costs
+### 4.59 Can the data set's own decay fit grade the watch's alerts?
 
-Sections 4.1–4.58 each answered one question. Together they give a recipe
+Section 4.58 found that most false alarms last all year, so a later
+season cannot weed them out. The coherence data set carries a second
+clue for free: for every season it fits a decay model to its coherence
+pairs and publishes the decay time τ, the long-term
+coherence ρ and the fit error (section 4.33). Our question was whether
+new clearing and land that is open all year decorrelate differently. We
+read each layer, for VV, in the season an alert of section 4.19's watch
+was first raised, and asked how well it tells alerts on 2020 clearing
+from alerts on stable forest [REAL].
+
+We looked at all three layers before choosing one, so the choice is
+not blind. τ was the only one that pointed the same way at most sites:
+ρ and the fit error flip direction between forests (ρ scores 0.07 in
+Riau and 0.73 in Alberta; the fit error 0.22 in Riau and 0.84 in
+Pará). The grade is then simple and needs no labels: an alert is high
+grade when its τ is at or above the median τ of that site's own
+alerts. The table gives each site:
+
+| Site | Chance a clearing alert has the longer decay time than a false alarm | Alerts on 2020 clearing: high grade / low grade | Found clearings in the high grade | False alarms in the high grade |
+|---|---|---|---|---|
+| Pará, Brazil | 0.93 | 98 % / 55 % | 67 % | 6 % |
+| Oregon Coast Range | 0.85 | 88 % / 40 % | 70 % | 18 % |
+| Georgia, pine | 0.84 | 89 % / 45 % | 68 % | 17 % |
+| Riau, Sumatra | 0.83 | 97 % / 75 % | 62 % | 13 % |
+| Central Kalimantan | 0.77 | 84 % / 61 % | 64 % | 35 % |
+| Sweden, boreal | 0.76 | 71 % / 31 % | 71 % | 31 % |
+| Alberta, boreal | 0.74 | 90 % / 79 % | 53 % | 32 % |
+| Virginia | 0.70 | 89 % / 67 % | 58 % | 27 % |
+| Petén, Guatemala | 0.55 | 48 % / 38 % | 57 % | 47 % |
+| Congo basin, DR Congo | 0.51 | 10 % / 10 % | 49 % | 51 % |
+| Mosquitia, Honduras | 0.48 | 49 % / 58 % | 48 % | 56 % |
+| Chiquitania, Bolivia | 0.42 | 53 % / 66 % | 46 % | 59 % |
+
+The second column is an area under the curve: 0.5 is a coin toss and
+1.0 a perfect split.
+
+What this shows:
+
+- **At eight sites the decay time grades alerts well.** The high
+  grade is 71–98 % clearing against 31–79 % for the low grade, and it
+  holds 53–71 % of the clearings the watch found but only 6–35 % of its
+  false alarms. In Pará 98 % of high-grade alerts are real.
+- **At four sites it does nothing, or points the wrong way.** In the
+  Congo basin, Petén, the Mosquitia and the Chiquitania the two grades
+  are within 13 points of each other, and in the Chiquitania and the
+  Mosquitia the low grade is the cleaner one. These are the smallholder
+  and fire frontiers, where a cleared plot is burned, planted or left
+  to regrow within the season (sections 4.21 and 4.51).
+- **The other two layers are not safe to use.** A layer that points
+  one way in Alberta and the other in Riau cannot be used without
+  labels from each site.
+
+**What it means.** A NISAR alert service can sort its alerts into two
+piles with nothing but the decay fit it would compute anyway, and in
+pasture, plantation, timber and boreal frontiers the top pile is
+mostly real. That lets an analyst with time for half the alerts check
+the right half. The grade should not be used to drop alerts, and not
+at all in smallholder or fire-driven frontiers until labels there say
+it works. τ was picked after looking at these twelve sites, so the
+fair test is a new site. The result is
+`results/public-coherence/decay-grade.json`, written by
+`understory-decay-grade`.
+
+### 4.60 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.59 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4045,6 +4121,7 @@ step measured on the twelve sites [REAL]:
 | Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (17 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
 | Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
 | Grading alerts | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
+| Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in the Congo basin, Petén, the Mosquitia and the Chiquitania; τ was chosen after looking at these sites | 4.59 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
