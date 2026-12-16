@@ -1,0 +1,6104 @@
+{
+  "season": "summer",
+  "baseline_season": "winter",
+  "interval_days": 12,
+  "positive": "cut-during-2020",
+  "negative": "stable-forest",
+  "cells": {
+    "amazon-para": {
+      "positive": 23318,
+      "negative": 746400
+    },
+    "oregon-coast-range": {
+      "positive": 8379,
+      "negative": 395571
+    },
+    "eastern-woodland": {
+      "positive": 7960,
+      "negative": 443776
+    },
+    "sumatra-riau": {
+      "positive": 13402,
+      "negative": 138295
+    },
+    "central-kalimantan": {
+      "positive": 8277,
+      "negative": 557214
+    },
+    "congo-basin": {
+      "positive": 2342,
+      "negative": 1167177
+    },
+    "bolivia-chiquitania": {
+      "positive": 9982,
+      "negative": 808317
+    },
+    "alberta-boreal": {
+      "positive": 12194,
+      "negative": 437781
+    },
+    "sweden-boreal": {
+      "positive": 10966,
+      "negative": 382274
+    },
+    "georgia-pine": {
+      "positive": 6635,
+      "negative": 155141
+    },
+    "honduras-moskitia": {
+      "positive": 10770,
+      "negative": 450356
+    },
+    "guatemala-peten": {
+      "positive": 23346,
+      "negative": 502943
+    }
+  },
+  "target_false_alarm_rate": 0.01,
+  "runs": [
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8584,
+          "local": {
+            "false_alarm_rate": 0.00842,
+            "recall": 0.4122
+          },
+          "carried": {
+            "false_alarm_rate": 0.00114,
+            "recall": 0.0885
+          }
+        },
+        "backscatter": {
+          "auc": 0.8237,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3633
+          },
+          "carried": {
+            "false_alarm_rate": 0.00474,
+            "recall": 0.2963
+          }
+        },
+        "both": {
+          "auc": 0.8954,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5598
+          },
+          "carried": {
+            "false_alarm_rate": 0.00184,
+            "recall": 0.3229
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.848,
+          "local": {
+            "false_alarm_rate": 0.00911,
+            "recall": 0.4462
+          },
+          "carried": {
+            "false_alarm_rate": 0.00378,
+            "recall": 0.3149
+          }
+        },
+        "backscatter": {
+          "auc": 0.7858,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0707
+          },
+          "carried": {
+            "false_alarm_rate": 0.00244,
+            "recall": 0.0148
+          }
+        },
+        "both": {
+          "auc": 0.8759,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3527
+          },
+          "carried": {
+            "false_alarm_rate": 0.00126,
+            "recall": 0.0502
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8515,
+          "local": {
+            "false_alarm_rate": 0.00914,
+            "recall": 0.3921
+          },
+          "carried": {
+            "false_alarm_rate": 0.00134,
+            "recall": 0.0633
+          }
+        },
+        "backscatter": {
+          "auc": 0.7704,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0356
+          },
+          "carried": {
+            "false_alarm_rate": 0.07795,
+            "recall": 0.3336
+          }
+        },
+        "both": {
+          "auc": 0.8165,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0864
+          },
+          "carried": {
+            "false_alarm_rate": 0.0404,
+            "recall": 0.318
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8574,
+          "local": {
+            "false_alarm_rate": 0.00913,
+            "recall": 0.4105
+          },
+          "carried": {
+            "false_alarm_rate": 0.00147,
+            "recall": 0.0951
+          }
+        },
+        "backscatter": {
+          "auc": 0.8041,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1449
+          },
+          "carried": {
+            "false_alarm_rate": 0.08861,
+            "recall": 0.4974
+          }
+        },
+        "both": {
+          "auc": 0.8661,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.412
+          },
+          "carried": {
+            "false_alarm_rate": 0.00313,
+            "recall": 0.2095
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8584,
+          "local": {
+            "false_alarm_rate": 0.00842,
+            "recall": 0.4122
+          },
+          "carried": {
+            "false_alarm_rate": 0.01387,
+            "recall": 0.491
+          }
+        },
+        "backscatter": {
+          "auc": 0.8843,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5672
+          },
+          "carried": {
+            "false_alarm_rate": 0.58661,
+            "recall": 0.9287
+          }
+        },
+        "both": {
+          "auc": 0.9169,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6196
+          },
+          "carried": {
+            "false_alarm_rate": 0.37788,
+            "recall": 0.9183
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8367,
+          "local": {
+            "false_alarm_rate": 0.00871,
+            "recall": 0.4439
+          },
+          "carried": {
+            "false_alarm_rate": 0.00037,
+            "recall": 0.0494
+          }
+        },
+        "backscatter": {
+          "auc": 0.8784,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3272
+          },
+          "carried": {
+            "false_alarm_rate": 0.01169,
+            "recall": 0.3534
+          }
+        },
+        "both": {
+          "auc": 0.8858,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.359
+          },
+          "carried": {
+            "false_alarm_rate": 0.00807,
+            "recall": 0.3196
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8584,
+          "local": {
+            "false_alarm_rate": 0.00842,
+            "recall": 0.4122
+          },
+          "carried": {
+            "false_alarm_rate": 0.00031,
+            "recall": 0.0192
+          }
+        },
+        "backscatter": {
+          "auc": 0.7964,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.161
+          },
+          "carried": {
+            "false_alarm_rate": 0.00468,
+            "recall": 0.093
+          }
+        },
+        "both": {
+          "auc": 0.8782,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4355
+          },
+          "carried": {
+            "false_alarm_rate": 0.0021,
+            "recall": 0.1877
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8586,
+          "local": {
+            "false_alarm_rate": 0.00864,
+            "recall": 0.4134
+          },
+          "carried": {
+            "false_alarm_rate": 0.00014,
+            "recall": 0.0102
+          }
+        },
+        "backscatter": {
+          "auc": 0.8901,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5362
+          },
+          "carried": {
+            "false_alarm_rate": 0.09227,
+            "recall": 0.7443
+          }
+        },
+        "both": {
+          "auc": 0.9175,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6385
+          },
+          "carried": {
+            "false_alarm_rate": 0.00857,
+            "recall": 0.6253
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8479,
+          "local": {
+            "false_alarm_rate": 0.00911,
+            "recall": 0.4461
+          },
+          "carried": {
+            "false_alarm_rate": 0.00032,
+            "recall": 0.0245
+          }
+        },
+        "backscatter": {
+          "auc": 0.7132,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0633
+          },
+          "carried": {
+            "false_alarm_rate": 0.00142,
+            "recall": 0.0067
+          }
+        },
+        "both": {
+          "auc": 0.8327,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2745
+          },
+          "carried": {
+            "false_alarm_rate": 0.00072,
+            "recall": 0.0197
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8109,
+          "local": {
+            "false_alarm_rate": 0.00942,
+            "recall": 0.4331
+          },
+          "carried": {
+            "false_alarm_rate": 0.00059,
+            "recall": 0.1124
+          }
+        },
+        "backscatter": {
+          "auc": 0.8395,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4415
+          },
+          "carried": {
+            "false_alarm_rate": 0.00368,
+            "recall": 0.3644
+          }
+        },
+        "both": {
+          "auc": 0.9022,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6008
+          },
+          "carried": {
+            "false_alarm_rate": 0.0011,
+            "recall": 0.3465
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8204,
+          "local": {
+            "false_alarm_rate": 0.00973,
+            "recall": 0.4455
+          },
+          "carried": {
+            "false_alarm_rate": 0.03539,
+            "recall": 0.5526
+          }
+        },
+        "backscatter": {
+          "auc": 0.8865,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5362
+          },
+          "carried": {
+            "false_alarm_rate": 0.24683,
+            "recall": 0.8394
+          }
+        },
+        "both": {
+          "auc": 0.9087,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5946
+          },
+          "carried": {
+            "false_alarm_rate": 0.25744,
+            "recall": 0.8717
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.848,
+          "local": {
+            "false_alarm_rate": 0.00911,
+            "recall": 0.4463
+          },
+          "carried": {
+            "false_alarm_rate": 0.00043,
+            "recall": 0.0311
+          }
+        },
+        "backscatter": {
+          "auc": 0.8408,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2508
+          },
+          "carried": {
+            "false_alarm_rate": 0.00568,
+            "recall": 0.173
+          }
+        },
+        "both": {
+          "auc": 0.9021,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5193
+          },
+          "carried": {
+            "false_alarm_rate": 0.00145,
+            "recall": 0.1861
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8754,
+          "local": {
+            "false_alarm_rate": 0.00988,
+            "recall": 0.4842
+          },
+          "carried": {
+            "false_alarm_rate": 0.14895,
+            "recall": 0.7689
+          }
+        },
+        "backscatter": {
+          "auc": 0.8345,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4207
+          },
+          "carried": {
+            "false_alarm_rate": 0.08441,
+            "recall": 0.6355
+          }
+        },
+        "both": {
+          "auc": 0.8795,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5585
+          },
+          "carried": {
+            "false_alarm_rate": 0.09946,
+            "recall": 0.7456
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8694,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5124
+          },
+          "carried": {
+            "false_alarm_rate": 0.0399,
+            "recall": 0.6429
+          }
+        },
+        "backscatter": {
+          "auc": 0.8074,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2015
+          },
+          "carried": {
+            "false_alarm_rate": 0.0207,
+            "recall": 0.3055
+          }
+        },
+        "both": {
+          "auc": 0.8739,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.457
+          },
+          "carried": {
+            "false_alarm_rate": 0.01177,
+            "recall": 0.4732
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.858,
+          "local": {
+            "false_alarm_rate": 0.00991,
+            "recall": 0.3429
+          },
+          "carried": {
+            "false_alarm_rate": 0.04819,
+            "recall": 0.5801
+          }
+        },
+        "backscatter": {
+          "auc": 0.7199,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1164
+          },
+          "carried": {
+            "false_alarm_rate": 0.35022,
+            "recall": 0.6741
+          }
+        },
+        "both": {
+          "auc": 0.8012,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2827
+          },
+          "carried": {
+            "false_alarm_rate": 0.31719,
+            "recall": 0.7547
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8682,
+          "local": {
+            "false_alarm_rate": 0.00996,
+            "recall": 0.4164
+          },
+          "carried": {
+            "false_alarm_rate": 0.03333,
+            "recall": 0.5806
+          }
+        },
+        "backscatter": {
+          "auc": 0.8566,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3321
+          },
+          "carried": {
+            "false_alarm_rate": 0.16518,
+            "recall": 0.7325
+          }
+        },
+        "both": {
+          "auc": 0.8917,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4497
+          },
+          "carried": {
+            "false_alarm_rate": 0.06427,
+            "recall": 0.6883
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.876,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.5055
+          },
+          "carried": {
+            "false_alarm_rate": 0.20708,
+            "recall": 0.8025
+          }
+        },
+        "backscatter": {
+          "auc": 0.8565,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4769
+          },
+          "carried": {
+            "false_alarm_rate": 0.10674,
+            "recall": 0.7183
+          }
+        },
+        "both": {
+          "auc": 0.8963,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5616
+          },
+          "carried": {
+            "false_alarm_rate": 0.17807,
+            "recall": 0.825
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.7906,
+          "local": {
+            "false_alarm_rate": 0.00966,
+            "recall": 0.4474
+          },
+          "carried": {
+            "false_alarm_rate": 0.0009,
+            "recall": 0.2549
+          }
+        },
+        "backscatter": {
+          "auc": 0.829,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.324
+          },
+          "carried": {
+            "false_alarm_rate": 0.09853,
+            "recall": 0.6406
+          }
+        },
+        "both": {
+          "auc": 0.8254,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3251
+          },
+          "carried": {
+            "false_alarm_rate": 0.0646,
+            "recall": 0.5655
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8759,
+          "local": {
+            "false_alarm_rate": 0.00987,
+            "recall": 0.4949
+          },
+          "carried": {
+            "false_alarm_rate": 0.00257,
+            "recall": 0.3158
+          }
+        },
+        "backscatter": {
+          "auc": 0.8668,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3652
+          },
+          "carried": {
+            "false_alarm_rate": 0.02375,
+            "recall": 0.4831
+          }
+        },
+        "both": {
+          "auc": 0.905,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5311
+          },
+          "carried": {
+            "false_alarm_rate": 0.02207,
+            "recall": 0.6201
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8718,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.4478
+          },
+          "carried": {
+            "false_alarm_rate": 0.00182,
+            "recall": 0.2117
+          }
+        },
+        "backscatter": {
+          "auc": 0.8619,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4856
+          },
+          "carried": {
+            "false_alarm_rate": 0.06722,
+            "recall": 0.6804
+          }
+        },
+        "both": {
+          "auc": 0.8834,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5655
+          },
+          "carried": {
+            "false_alarm_rate": 0.04352,
+            "recall": 0.6854
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8688,
+          "local": {
+            "false_alarm_rate": 0.00994,
+            "recall": 0.5109
+          },
+          "carried": {
+            "false_alarm_rate": 0.00132,
+            "recall": 0.2808
+          }
+        },
+        "backscatter": {
+          "auc": 0.8018,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1803
+          },
+          "carried": {
+            "false_alarm_rate": 0.01586,
+            "recall": 0.2308
+          }
+        },
+        "both": {
+          "auc": 0.8583,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3869
+          },
+          "carried": {
+            "false_alarm_rate": 0.00407,
+            "recall": 0.2948
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.7016,
+          "local": {
+            "false_alarm_rate": 0.00934,
+            "recall": 0.3811
+          },
+          "carried": {
+            "false_alarm_rate": 0.00176,
+            "recall": 0.2782
+          }
+        },
+        "backscatter": {
+          "auc": 0.8377,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3518
+          },
+          "carried": {
+            "false_alarm_rate": 0.11068,
+            "recall": 0.6185
+          }
+        },
+        "both": {
+          "auc": 0.8238,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5124
+          },
+          "carried": {
+            "false_alarm_rate": 0.00437,
+            "recall": 0.466
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.7426,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4125
+          },
+          "carried": {
+            "false_alarm_rate": 0.11389,
+            "recall": 0.5926
+          }
+        },
+        "backscatter": {
+          "auc": 0.794,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3233
+          },
+          "carried": {
+            "false_alarm_rate": 0.13419,
+            "recall": 0.6324
+          }
+        },
+        "both": {
+          "auc": 0.8252,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4514
+          },
+          "carried": {
+            "false_alarm_rate": 0.11713,
+            "recall": 0.6683
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8721,
+          "local": {
+            "false_alarm_rate": 0.0098,
+            "recall": 0.5107
+          },
+          "carried": {
+            "false_alarm_rate": 0.00233,
+            "recall": 0.344
+          }
+        },
+        "backscatter": {
+          "auc": 0.8657,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3989
+          },
+          "carried": {
+            "false_alarm_rate": 0.03509,
+            "recall": 0.5569
+          }
+        },
+        "both": {
+          "auc": 0.9043,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5628
+          },
+          "carried": {
+            "false_alarm_rate": 0.0129,
+            "recall": 0.5921
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8456,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.503
+          },
+          "carried": {
+            "false_alarm_rate": 0.33037,
+            "recall": 0.8156
+          }
+        },
+        "backscatter": {
+          "auc": 0.6953,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3172
+          },
+          "carried": {
+            "false_alarm_rate": 0.08698,
+            "recall": 0.4722
+          }
+        },
+        "both": {
+          "auc": 0.8267,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.547
+          },
+          "carried": {
+            "false_alarm_rate": 0.13126,
+            "recall": 0.7107
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8606,
+          "local": {
+            "false_alarm_rate": 0.00992,
+            "recall": 0.5281
+          },
+          "carried": {
+            "false_alarm_rate": 0.00774,
+            "recall": 0.5123
+          }
+        },
+        "backscatter": {
+          "auc": 0.723,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3774
+          },
+          "carried": {
+            "false_alarm_rate": 0.00263,
+            "recall": 0.2653
+          }
+        },
+        "both": {
+          "auc": 0.8455,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5704
+          },
+          "carried": {
+            "false_alarm_rate": 0.00324,
+            "recall": 0.4528
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.7656,
+          "local": {
+            "false_alarm_rate": 0.00994,
+            "recall": 0.277
+          },
+          "carried": {
+            "false_alarm_rate": 0.62467,
+            "recall": 0.8484
+          }
+        },
+        "backscatter": {
+          "auc": 0.8212,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0847
+          },
+          "carried": {
+            "false_alarm_rate": 0.27544,
+            "recall": 0.7834
+          }
+        },
+        "both": {
+          "auc": 0.8734,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.302
+          },
+          "carried": {
+            "false_alarm_rate": 0.38053,
+            "recall": 0.8876
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.806,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.3976
+          },
+          "carried": {
+            "false_alarm_rate": 0.30693,
+            "recall": 0.7563
+          }
+        },
+        "backscatter": {
+          "auc": 0.8399,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4172
+          },
+          "carried": {
+            "false_alarm_rate": 0.12741,
+            "recall": 0.6808
+          }
+        },
+        "both": {
+          "auc": 0.8423,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4546
+          },
+          "carried": {
+            "false_alarm_rate": 0.28978,
+            "recall": 0.7898
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8606,
+          "local": {
+            "false_alarm_rate": 0.00991,
+            "recall": 0.5281
+          },
+          "carried": {
+            "false_alarm_rate": 0.17995,
+            "recall": 0.7807
+          }
+        },
+        "backscatter": {
+          "auc": 0.6737,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3118
+          },
+          "carried": {
+            "false_alarm_rate": 0.06034,
+            "recall": 0.4396
+          }
+        },
+        "both": {
+          "auc": 0.8014,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.508
+          },
+          "carried": {
+            "false_alarm_rate": 0.21505,
+            "recall": 0.7296
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8383,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5221
+          },
+          "carried": {
+            "false_alarm_rate": 0.00077,
+            "recall": 0.216
+          }
+        },
+        "backscatter": {
+          "auc": 0.82,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3368
+          },
+          "carried": {
+            "false_alarm_rate": 0.23291,
+            "recall": 0.7435
+          }
+        },
+        "both": {
+          "auc": 0.8242,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3754
+          },
+          "carried": {
+            "false_alarm_rate": 0.03448,
+            "recall": 0.5139
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8519,
+          "local": {
+            "false_alarm_rate": 0.00987,
+            "recall": 0.5146
+          },
+          "carried": {
+            "false_alarm_rate": 0.00367,
+            "recall": 0.3634
+          }
+        },
+        "backscatter": {
+          "auc": 0.823,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4141
+          },
+          "carried": {
+            "false_alarm_rate": 0.00594,
+            "recall": 0.3589
+          }
+        },
+        "both": {
+          "auc": 0.8826,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5794
+          },
+          "carried": {
+            "false_alarm_rate": 0.00924,
+            "recall": 0.574
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8222,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.4459
+          },
+          "carried": {
+            "false_alarm_rate": 0.00356,
+            "recall": 0.2936
+          }
+        },
+        "backscatter": {
+          "auc": 0.7393,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3584
+          },
+          "carried": {
+            "false_alarm_rate": 0.04087,
+            "recall": 0.4671
+          }
+        },
+        "both": {
+          "auc": 0.7969,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4926
+          },
+          "carried": {
+            "false_alarm_rate": 0.01493,
+            "recall": 0.5173
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8749,
+          "local": {
+            "false_alarm_rate": 0.00985,
+            "recall": 0.5603
+          },
+          "carried": {
+            "false_alarm_rate": 0.00176,
+            "recall": 0.2807
+          }
+        },
+        "backscatter": {
+          "auc": 0.8325,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3774
+          },
+          "carried": {
+            "false_alarm_rate": 0.01092,
+            "recall": 0.3856
+          }
+        },
+        "both": {
+          "auc": 0.8946,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5637
+          },
+          "carried": {
+            "false_alarm_rate": 0.0017,
+            "recall": 0.4039
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.7777,
+          "local": {
+            "false_alarm_rate": 0.00962,
+            "recall": 0.4389
+          },
+          "carried": {
+            "false_alarm_rate": 0.00036,
+            "recall": 0.1749
+          }
+        },
+        "backscatter": {
+          "auc": 0.6692,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3216
+          },
+          "carried": {
+            "false_alarm_rate": 0.24801,
+            "recall": 0.5515
+          }
+        },
+        "both": {
+          "auc": 0.7906,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4721
+          },
+          "carried": {
+            "false_alarm_rate": 0.00048,
+            "recall": 0.2942
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8077,
+          "local": {
+            "false_alarm_rate": 0.00956,
+            "recall": 0.4765
+          },
+          "carried": {
+            "false_alarm_rate": 0.00139,
+            "recall": 0.3549
+          }
+        },
+        "backscatter": {
+          "auc": 0.6078,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1989
+          },
+          "carried": {
+            "false_alarm_rate": 0.12867,
+            "recall": 0.395
+          }
+        },
+        "both": {
+          "auc": 0.7712,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.416
+          },
+          "carried": {
+            "false_alarm_rate": 0.00216,
+            "recall": 0.3516
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8726,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.5441
+          },
+          "carried": {
+            "false_alarm_rate": 0.00314,
+            "recall": 0.3644
+          }
+        },
+        "backscatter": {
+          "auc": 0.8236,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4143
+          },
+          "carried": {
+            "false_alarm_rate": 0.01178,
+            "recall": 0.4329
+          }
+        },
+        "both": {
+          "auc": 0.8266,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4961
+          },
+          "carried": {
+            "false_alarm_rate": 0.0171,
+            "recall": 0.5464
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.8451,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.2483
+          },
+          "carried": {
+            "false_alarm_rate": 0.02566,
+            "recall": 0.4278
+          }
+        },
+        "backscatter": {
+          "auc": 0.5048,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3269
+          },
+          "carried": {
+            "false_alarm_rate": 0.00044,
+            "recall": 0.1805
+          }
+        },
+        "both": {
+          "auc": 0.5885,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3256
+          },
+          "carried": {
+            "false_alarm_rate": 0.00661,
+            "recall": 0.2819
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.8135,
+          "local": {
+            "false_alarm_rate": 0.0099,
+            "recall": 0.2341
+          },
+          "carried": {
+            "false_alarm_rate": 0.00692,
+            "recall": 0.1839
+          }
+        },
+        "backscatter": {
+          "auc": 0.3627,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1061
+          },
+          "carried": {
+            "false_alarm_rate": 0.63978,
+            "recall": 0.4003
+          }
+        },
+        "both": {
+          "auc": 0.5201,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2714
+          },
+          "carried": {
+            "false_alarm_rate": 0.01324,
+            "recall": 0.2846
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.7138,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.252
+          },
+          "carried": {
+            "false_alarm_rate": 0.01263,
+            "recall": 0.2823
+          }
+        },
+        "backscatter": {
+          "auc": 0.6761,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1593
+          },
+          "carried": {
+            "false_alarm_rate": 0.00112,
+            "recall": 0.0185
+          }
+        },
+        "both": {
+          "auc": 0.8925,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2944
+          },
+          "carried": {
+            "false_alarm_rate": 0.00218,
+            "recall": 0.1238
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.8676,
+          "local": {
+            "false_alarm_rate": 0.00994,
+            "recall": 0.2859
+          },
+          "carried": {
+            "false_alarm_rate": 0.00941,
+            "recall": 0.2625
+          }
+        },
+        "backscatter": {
+          "auc": 0.4925,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1311
+          },
+          "carried": {
+            "false_alarm_rate": 0.63383,
+            "recall": 0.4578
+          }
+        },
+        "both": {
+          "auc": 0.8624,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3163
+          },
+          "carried": {
+            "false_alarm_rate": 0.01459,
+            "recall": 0.4175
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.8135,
+          "local": {
+            "false_alarm_rate": 0.0099,
+            "recall": 0.2341
+          },
+          "carried": {
+            "false_alarm_rate": 0.03292,
+            "recall": 0.4473
+          }
+        },
+        "backscatter": {
+          "auc": 0.5008,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3227
+          },
+          "carried": {
+            "false_alarm_rate": 0.52219,
+            "recall": 0.505
+          }
+        },
+        "both": {
+          "auc": 0.5807,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3441
+          },
+          "carried": {
+            "false_alarm_rate": 0.27611,
+            "recall": 0.5226
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.5828,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2839
+          },
+          "carried": {
+            "false_alarm_rate": 0.00211,
+            "recall": 0.1333
+          }
+        },
+        "backscatter": {
+          "auc": 0.6921,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2302
+          },
+          "carried": {
+            "false_alarm_rate": 0.00233,
+            "recall": 0.0994
+          }
+        },
+        "both": {
+          "auc": 0.6566,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2723
+          },
+          "carried": {
+            "false_alarm_rate": 0.00176,
+            "recall": 0.1261
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.8349,
+          "local": {
+            "false_alarm_rate": 0.00992,
+            "recall": 0.2429
+          },
+          "carried": {
+            "false_alarm_rate": 0.00356,
+            "recall": 0.1054
+          }
+        },
+        "backscatter": {
+          "auc": 0.4567,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1149
+          },
+          "carried": {
+            "false_alarm_rate": 0.36622,
+            "recall": 0.2643
+          }
+        },
+        "both": {
+          "auc": 0.5423,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2379
+          },
+          "carried": {
+            "false_alarm_rate": 0.00519,
+            "recall": 0.2035
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.8634,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.2629
+          },
+          "carried": {
+            "false_alarm_rate": 0.00264,
+            "recall": 0.057
+          }
+        },
+        "backscatter": {
+          "auc": 0.525,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3397
+          },
+          "carried": {
+            "false_alarm_rate": 0.03678,
+            "recall": 0.3679
+          }
+        },
+        "both": {
+          "auc": 0.5398,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3715
+          },
+          "carried": {
+            "false_alarm_rate": 0.00345,
+            "recall": 0.317
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.7086,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.2606
+          },
+          "carried": {
+            "false_alarm_rate": 0.003,
+            "recall": 0.1089
+          }
+        },
+        "backscatter": {
+          "auc": 0.416,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0534
+          },
+          "carried": {
+            "false_alarm_rate": 0.0012,
+            "recall": 0.0171
+          }
+        },
+        "both": {
+          "auc": 0.6116,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2039
+          },
+          "carried": {
+            "false_alarm_rate": 0.00036,
+            "recall": 0.056
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.538,
+          "local": {
+            "false_alarm_rate": 0.00961,
+            "recall": 0.3037
+          },
+          "carried": {
+            "false_alarm_rate": 0.00114,
+            "recall": 0.168
+          }
+        },
+        "backscatter": {
+          "auc": 0.3009,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1174
+          },
+          "carried": {
+            "false_alarm_rate": 0.01231,
+            "recall": 0.1198
+          }
+        },
+        "both": {
+          "auc": 0.5095,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3244
+          },
+          "carried": {
+            "false_alarm_rate": 0.00091,
+            "recall": 0.1916
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.555,
+          "local": {
+            "false_alarm_rate": 0.00973,
+            "recall": 0.3004
+          },
+          "carried": {
+            "false_alarm_rate": 0.02519,
+            "recall": 0.3528
+          }
+        },
+        "backscatter": {
+          "auc": 0.5635,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.294
+          },
+          "carried": {
+            "false_alarm_rate": 0.00723,
+            "recall": 0.2828
+          }
+        },
+        "both": {
+          "auc": 0.5663,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3582
+          },
+          "carried": {
+            "false_alarm_rate": 0.01727,
+            "recall": 0.3758
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "sumatra-riau",
+      "sets": {
+        "coherence": {
+          "auc": 0.7065,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.2605
+          },
+          "carried": {
+            "false_alarm_rate": 0.00375,
+            "recall": 0.1328
+          }
+        },
+        "backscatter": {
+          "auc": 0.4647,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1768
+          },
+          "carried": {
+            "false_alarm_rate": 0.0679,
+            "recall": 0.2318
+          }
+        },
+        "both": {
+          "auc": 0.5684,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3284
+          },
+          "carried": {
+            "false_alarm_rate": 0.00345,
+            "recall": 0.2347
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8284,
+          "local": {
+            "false_alarm_rate": 0.00994,
+            "recall": 0.4931
+          },
+          "carried": {
+            "false_alarm_rate": 0.06794,
+            "recall": 0.6221
+          }
+        },
+        "backscatter": {
+          "auc": 0.6518,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3146
+          },
+          "carried": {
+            "false_alarm_rate": 0.00131,
+            "recall": 0.2242
+          }
+        },
+        "both": {
+          "auc": 0.7752,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4967
+          },
+          "carried": {
+            "false_alarm_rate": 0.01323,
+            "recall": 0.5082
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8236,
+          "local": {
+            "false_alarm_rate": 0.00991,
+            "recall": 0.4909
+          },
+          "carried": {
+            "false_alarm_rate": 0.00616,
+            "recall": 0.4516
+          }
+        },
+        "backscatter": {
+          "auc": 0.6802,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2868
+          },
+          "carried": {
+            "false_alarm_rate": 0.00079,
+            "recall": 0.1103
+          }
+        },
+        "both": {
+          "auc": 0.7864,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5049
+          },
+          "carried": {
+            "false_alarm_rate": 0.00274,
+            "recall": 0.4337
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8094,
+          "local": {
+            "false_alarm_rate": 0.00969,
+            "recall": 0.4864
+          },
+          "carried": {
+            "false_alarm_rate": 0.02453,
+            "recall": 0.532
+          }
+        },
+        "backscatter": {
+          "auc": 0.7267,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1282
+          },
+          "carried": {
+            "false_alarm_rate": 0.0014,
+            "recall": 0.0209
+          }
+        },
+        "both": {
+          "auc": 0.8225,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4754
+          },
+          "carried": {
+            "false_alarm_rate": 0.00368,
+            "recall": 0.3968
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8337,
+          "local": {
+            "false_alarm_rate": 0.00982,
+            "recall": 0.4765
+          },
+          "carried": {
+            "false_alarm_rate": 0.01123,
+            "recall": 0.4903
+          }
+        },
+        "backscatter": {
+          "auc": 0.649,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0632
+          },
+          "carried": {
+            "false_alarm_rate": 0.04786,
+            "recall": 0.1555
+          }
+        },
+        "both": {
+          "auc": 0.7907,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3448
+          },
+          "carried": {
+            "false_alarm_rate": 0.03405,
+            "recall": 0.4688
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8236,
+          "local": {
+            "false_alarm_rate": 0.00991,
+            "recall": 0.4909
+          },
+          "carried": {
+            "false_alarm_rate": 0.10332,
+            "recall": 0.6525
+          }
+        },
+        "backscatter": {
+          "auc": 0.6474,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.314
+          },
+          "carried": {
+            "false_alarm_rate": 0.02752,
+            "recall": 0.3625
+          }
+        },
+        "both": {
+          "auc": 0.7855,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5065
+          },
+          "carried": {
+            "false_alarm_rate": 0.0748,
+            "recall": 0.6107
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.7681,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.4747
+          },
+          "carried": {
+            "false_alarm_rate": 0.00163,
+            "recall": 0.3922
+          }
+        },
+        "backscatter": {
+          "auc": 0.6925,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1787
+          },
+          "carried": {
+            "false_alarm_rate": 0.00556,
+            "recall": 0.1354
+          }
+        },
+        "both": {
+          "auc": 0.7174,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3408
+          },
+          "carried": {
+            "false_alarm_rate": 0.00343,
+            "recall": 0.2823
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8262,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.4934
+          },
+          "carried": {
+            "false_alarm_rate": 0.003,
+            "recall": 0.3807
+          }
+        },
+        "backscatter": {
+          "auc": 0.7224,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2432
+          },
+          "carried": {
+            "false_alarm_rate": 0.00161,
+            "recall": 0.0557
+          }
+        },
+        "both": {
+          "auc": 0.8026,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4881
+          },
+          "carried": {
+            "false_alarm_rate": 0.00282,
+            "recall": 0.4044
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8331,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.4916
+          },
+          "carried": {
+            "false_alarm_rate": 0.00227,
+            "recall": 0.315
+          }
+        },
+        "backscatter": {
+          "auc": 0.6705,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3264
+          },
+          "carried": {
+            "false_alarm_rate": 0.00296,
+            "recall": 0.2486
+          }
+        },
+        "both": {
+          "auc": 0.7379,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4974
+          },
+          "carried": {
+            "false_alarm_rate": 0.0024,
+            "recall": 0.4316
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8084,
+          "local": {
+            "false_alarm_rate": 0.00959,
+            "recall": 0.4854
+          },
+          "carried": {
+            "false_alarm_rate": 0.0024,
+            "recall": 0.3824
+          }
+        },
+        "backscatter": {
+          "auc": 0.7172,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1624
+          },
+          "carried": {
+            "false_alarm_rate": 0.00117,
+            "recall": 0.0228
+          }
+        },
+        "both": {
+          "auc": 0.7919,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4537
+          },
+          "carried": {
+            "false_alarm_rate": 0.00103,
+            "recall": 0.2845
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.7321,
+          "local": {
+            "false_alarm_rate": 0.00934,
+            "recall": 0.4568
+          },
+          "carried": {
+            "false_alarm_rate": 0.00146,
+            "recall": 0.4076
+          }
+        },
+        "backscatter": {
+          "auc": 0.6562,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2822
+          },
+          "carried": {
+            "false_alarm_rate": 0.00482,
+            "recall": 0.2461
+          }
+        },
+        "both": {
+          "auc": 0.7355,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4841
+          },
+          "carried": {
+            "false_alarm_rate": 0.00138,
+            "recall": 0.4291
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.7497,
+          "local": {
+            "false_alarm_rate": 0.00863,
+            "recall": 0.4609
+          },
+          "carried": {
+            "false_alarm_rate": 0.10195,
+            "recall": 0.5758
+          }
+        },
+        "backscatter": {
+          "auc": 0.5859,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.169
+          },
+          "carried": {
+            "false_alarm_rate": 0.10152,
+            "recall": 0.3237
+          }
+        },
+        "both": {
+          "auc": 0.7232,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4602
+          },
+          "carried": {
+            "false_alarm_rate": 0.13456,
+            "recall": 0.584
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "central-kalimantan",
+      "sets": {
+        "coherence": {
+          "auc": 0.8127,
+          "local": {
+            "false_alarm_rate": 0.00994,
+            "recall": 0.4888
+          },
+          "carried": {
+            "false_alarm_rate": 0.00307,
+            "recall": 0.4016
+          }
+        },
+        "backscatter": {
+          "auc": 0.7157,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2685
+          },
+          "carried": {
+            "false_alarm_rate": 0.00167,
+            "recall": 0.0683
+          }
+        },
+        "both": {
+          "auc": 0.7994,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4969
+          },
+          "carried": {
+            "false_alarm_rate": 0.00239,
+            "recall": 0.3865
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7319,
+          "local": {
+            "false_alarm_rate": 0.0093,
+            "recall": 0.1866
+          },
+          "carried": {
+            "false_alarm_rate": 0.00318,
+            "recall": 0.1319
+          }
+        },
+        "backscatter": {
+          "auc": 0.8189,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5043
+          },
+          "carried": {
+            "false_alarm_rate": 1e-05,
+            "recall": 0.2054
+          }
+        },
+        "both": {
+          "auc": 0.8624,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5303
+          },
+          "carried": {
+            "false_alarm_rate": 1e-05,
+            "recall": 0.2143
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7319,
+          "local": {
+            "false_alarm_rate": 0.0093,
+            "recall": 0.1866
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0124
+          }
+        },
+        "backscatter": {
+          "auc": 0.7984,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3173
+          },
+          "carried": {
+            "false_alarm_rate": 0.00109,
+            "recall": 0.1358
+          }
+        },
+        "both": {
+          "auc": 0.8594,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4334
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0568
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7306,
+          "local": {
+            "false_alarm_rate": 0.00857,
+            "recall": 0.1853
+          },
+          "carried": {
+            "false_alarm_rate": 0.00024,
+            "recall": 0.0726
+          }
+        },
+        "backscatter": {
+          "auc": 0.7064,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1541
+          },
+          "carried": {
+            "false_alarm_rate": 0.00033,
+            "recall": 0.0056
+          }
+        },
+        "both": {
+          "auc": 0.7414,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2323
+          },
+          "carried": {
+            "false_alarm_rate": 1e-05,
+            "recall": 0.0064
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7145,
+          "local": {
+            "false_alarm_rate": 0.00858,
+            "recall": 0.1452
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0098
+          }
+        },
+        "backscatter": {
+          "auc": 0.7073,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1601
+          },
+          "carried": {
+            "false_alarm_rate": 0.0121,
+            "recall": 0.1798
+          }
+        },
+        "both": {
+          "auc": 0.738,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1874
+          },
+          "carried": {
+            "false_alarm_rate": 0.00566,
+            "recall": 0.1251
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7259,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1776
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0132
+          }
+        },
+        "backscatter": {
+          "auc": 0.7506,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2152
+          },
+          "carried": {
+            "false_alarm_rate": 0.01602,
+            "recall": 0.2716
+          }
+        },
+        "both": {
+          "auc": 0.7924,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2502
+          },
+          "carried": {
+            "false_alarm_rate": 3e-05,
+            "recall": 0.0337
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.723,
+          "local": {
+            "false_alarm_rate": 0.00834,
+            "recall": 0.1635
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0051
+          }
+        },
+        "backscatter": {
+          "auc": 0.7643,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3309
+          },
+          "carried": {
+            "false_alarm_rate": 0.00054,
+            "recall": 0.1153
+          }
+        },
+        "both": {
+          "auc": 0.7711,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.333
+          },
+          "carried": {
+            "false_alarm_rate": 0.00031,
+            "recall": 0.088
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7319,
+          "local": {
+            "false_alarm_rate": 0.0093,
+            "recall": 0.1866
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0009
+          }
+        },
+        "backscatter": {
+          "auc": 0.7581,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2148
+          },
+          "carried": {
+            "false_alarm_rate": 0.00097,
+            "recall": 0.047
+          }
+        },
+        "both": {
+          "auc": 0.8029,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3215
+          },
+          "carried": {
+            "false_alarm_rate": 7e-05,
+            "recall": 0.0337
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7298,
+          "local": {
+            "false_alarm_rate": 0.00988,
+            "recall": 0.1772
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0
+          }
+        },
+        "backscatter": {
+          "auc": 0.8345,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5149
+          },
+          "carried": {
+            "false_alarm_rate": 0.00037,
+            "recall": 0.3147
+          }
+        },
+        "both": {
+          "auc": 0.8628,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5709
+          },
+          "carried": {
+            "false_alarm_rate": 1e-05,
+            "recall": 0.2092
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7306,
+          "local": {
+            "false_alarm_rate": 0.00856,
+            "recall": 0.1853
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0021
+          }
+        },
+        "backscatter": {
+          "auc": 0.6108,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0594
+          },
+          "carried": {
+            "false_alarm_rate": 0.00035,
+            "recall": 0.0009
+          }
+        },
+        "both": {
+          "auc": 0.6857,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1418
+          },
+          "carried": {
+            "false_alarm_rate": 1e-05,
+            "recall": 0.0004
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.702,
+          "local": {
+            "false_alarm_rate": 0.00648,
+            "recall": 0.1383
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0128
+          }
+        },
+        "backscatter": {
+          "auc": 0.7153,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2528
+          },
+          "carried": {
+            "false_alarm_rate": 0.00098,
+            "recall": 0.1307
+          }
+        },
+        "both": {
+          "auc": 0.8275,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.389
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0487
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7102,
+          "local": {
+            "false_alarm_rate": 0.00669,
+            "recall": 0.1439
+          },
+          "carried": {
+            "false_alarm_rate": 0.02956,
+            "recall": 0.2383
+          }
+        },
+        "backscatter": {
+          "auc": 0.8159,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4419
+          },
+          "carried": {
+            "false_alarm_rate": 0.00225,
+            "recall": 0.3574
+          }
+        },
+        "both": {
+          "auc": 0.8491,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4347
+          },
+          "carried": {
+            "false_alarm_rate": 0.00723,
+            "recall": 0.4137
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "congo-basin",
+      "sets": {
+        "coherence": {
+          "auc": 0.7306,
+          "local": {
+            "false_alarm_rate": 0.00857,
+            "recall": 0.1853
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0026
+          }
+        },
+        "backscatter": {
+          "auc": 0.7902,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3228
+          },
+          "carried": {
+            "false_alarm_rate": 0.0004,
+            "recall": 0.0717
+          }
+        },
+        "both": {
+          "auc": 0.8624,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4846
+          },
+          "carried": {
+            "false_alarm_rate": 0.0,
+            "recall": 0.0312
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7621,
+          "local": {
+            "false_alarm_rate": 0.00973,
+            "recall": 0.2838
+          },
+          "carried": {
+            "false_alarm_rate": 0.28017,
+            "recall": 0.6587
+          }
+        },
+        "backscatter": {
+          "auc": 0.8503,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5231
+          },
+          "carried": {
+            "false_alarm_rate": 0.0199,
+            "recall": 0.556
+          }
+        },
+        "both": {
+          "auc": 0.8492,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4462
+          },
+          "carried": {
+            "false_alarm_rate": 0.15119,
+            "recall": 0.6979
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7621,
+          "local": {
+            "false_alarm_rate": 0.00974,
+            "recall": 0.2854
+          },
+          "carried": {
+            "false_alarm_rate": 0.03157,
+            "recall": 0.372
+          }
+        },
+        "backscatter": {
+          "auc": 0.8188,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3812
+          },
+          "carried": {
+            "false_alarm_rate": 0.00494,
+            "recall": 0.3248
+          }
+        },
+        "both": {
+          "auc": 0.8298,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3648
+          },
+          "carried": {
+            "false_alarm_rate": 0.03064,
+            "recall": 0.489
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7641,
+          "local": {
+            "false_alarm_rate": 0.00979,
+            "recall": 0.2969
+          },
+          "carried": {
+            "false_alarm_rate": 0.13471,
+            "recall": 0.5396
+          }
+        },
+        "backscatter": {
+          "auc": 0.8434,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3833
+          },
+          "carried": {
+            "false_alarm_rate": 0.00067,
+            "recall": 0.1876
+          }
+        },
+        "both": {
+          "auc": 0.8287,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3527
+          },
+          "carried": {
+            "false_alarm_rate": 0.01434,
+            "recall": 0.3891
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7558,
+          "local": {
+            "false_alarm_rate": 0.00977,
+            "recall": 0.2482
+          },
+          "carried": {
+            "false_alarm_rate": 0.03315,
+            "recall": 0.3636
+          }
+        },
+        "backscatter": {
+          "auc": 0.82,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3637
+          },
+          "carried": {
+            "false_alarm_rate": 0.31152,
+            "recall": 0.7723
+          }
+        },
+        "both": {
+          "auc": 0.8227,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3213
+          },
+          "carried": {
+            "false_alarm_rate": 0.32658,
+            "recall": 0.783
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7598,
+          "local": {
+            "false_alarm_rate": 0.0098,
+            "recall": 0.2641
+          },
+          "carried": {
+            "false_alarm_rate": 0.03777,
+            "recall": 0.3843
+          }
+        },
+        "backscatter": {
+          "auc": 0.837,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3798
+          },
+          "carried": {
+            "false_alarm_rate": 0.03307,
+            "recall": 0.5221
+          }
+        },
+        "both": {
+          "auc": 0.7913,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2785
+          },
+          "carried": {
+            "false_alarm_rate": 0.06175,
+            "recall": 0.4885
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7621,
+          "local": {
+            "false_alarm_rate": 0.00974,
+            "recall": 0.2854
+          },
+          "carried": {
+            "false_alarm_rate": 0.39988,
+            "recall": 0.7438
+          }
+        },
+        "backscatter": {
+          "auc": 0.8321,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4774
+          },
+          "carried": {
+            "false_alarm_rate": 0.31203,
+            "recall": 0.7789
+          }
+        },
+        "both": {
+          "auc": 0.8345,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3957
+          },
+          "carried": {
+            "false_alarm_rate": 0.61319,
+            "recall": 0.9153
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7621,
+          "local": {
+            "false_alarm_rate": 0.00974,
+            "recall": 0.2854
+          },
+          "carried": {
+            "false_alarm_rate": 0.00817,
+            "recall": 0.2711
+          }
+        },
+        "backscatter": {
+          "auc": 0.8282,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3572
+          },
+          "carried": {
+            "false_alarm_rate": 0.00418,
+            "recall": 0.2847
+          }
+        },
+        "both": {
+          "auc": 0.8424,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3826
+          },
+          "carried": {
+            "false_alarm_rate": 0.01881,
+            "recall": 0.4526
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7612,
+          "local": {
+            "false_alarm_rate": 0.00994,
+            "recall": 0.2732
+          },
+          "carried": {
+            "false_alarm_rate": 0.0023,
+            "recall": 0.1822
+          }
+        },
+        "backscatter": {
+          "auc": 0.8514,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4893
+          },
+          "carried": {
+            "false_alarm_rate": 0.0619,
+            "recall": 0.6309
+          }
+        },
+        "both": {
+          "auc": 0.855,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4794
+          },
+          "carried": {
+            "false_alarm_rate": 0.04844,
+            "recall": 0.6035
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7641,
+          "local": {
+            "false_alarm_rate": 0.00978,
+            "recall": 0.2969
+          },
+          "carried": {
+            "false_alarm_rate": 0.00837,
+            "recall": 0.2833
+          }
+        },
+        "backscatter": {
+          "auc": 0.8167,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3451
+          },
+          "carried": {
+            "false_alarm_rate": 0.00019,
+            "recall": 0.122
+          }
+        },
+        "both": {
+          "auc": 0.838,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4024
+          },
+          "carried": {
+            "false_alarm_rate": 0.00156,
+            "recall": 0.2667
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7542,
+          "local": {
+            "false_alarm_rate": 0.00966,
+            "recall": 0.3266
+          },
+          "carried": {
+            "false_alarm_rate": 0.01743,
+            "recall": 0.356
+          }
+        },
+        "backscatter": {
+          "auc": 0.8316,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.493
+          },
+          "carried": {
+            "false_alarm_rate": 0.0008,
+            "recall": 0.3703
+          }
+        },
+        "both": {
+          "auc": 0.8324,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.441
+          },
+          "carried": {
+            "false_alarm_rate": 0.02124,
+            "recall": 0.4905
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7584,
+          "local": {
+            "false_alarm_rate": 0.00984,
+            "recall": 0.3212
+          },
+          "carried": {
+            "false_alarm_rate": 0.47192,
+            "recall": 0.7779
+          }
+        },
+        "backscatter": {
+          "auc": 0.8163,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4636
+          },
+          "carried": {
+            "false_alarm_rate": 0.42961,
+            "recall": 0.8181
+          }
+        },
+        "both": {
+          "auc": 0.8206,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4599
+          },
+          "carried": {
+            "false_alarm_rate": 0.73747,
+            "recall": 0.9345
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "bolivia-chiquitania",
+      "sets": {
+        "coherence": {
+          "auc": 0.7641,
+          "local": {
+            "false_alarm_rate": 0.0098,
+            "recall": 0.2969
+          },
+          "carried": {
+            "false_alarm_rate": 0.01404,
+            "recall": 0.3144
+          }
+        },
+        "backscatter": {
+          "auc": 0.8489,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4345
+          },
+          "carried": {
+            "false_alarm_rate": 0.00708,
+            "recall": 0.4028
+          }
+        },
+        "both": {
+          "auc": 0.8385,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3825
+          },
+          "carried": {
+            "false_alarm_rate": 0.03122,
+            "recall": 0.5082
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9574,
+          "local": {
+            "false_alarm_rate": 0.00983,
+            "recall": 0.6767
+          },
+          "carried": {
+            "false_alarm_rate": 0.35301,
+            "recall": 0.9595
+          }
+        },
+        "backscatter": {
+          "auc": 0.5789,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1817
+          },
+          "carried": {
+            "false_alarm_rate": 9e-05,
+            "recall": 0.0016
+          }
+        },
+        "both": {
+          "auc": 0.9358,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6798
+          },
+          "carried": {
+            "false_alarm_rate": 0.00034,
+            "recall": 0.2977
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9569,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.6624
+          },
+          "carried": {
+            "false_alarm_rate": 0.04802,
+            "recall": 0.8829
+          }
+        },
+        "backscatter": {
+          "auc": 0.9359,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7018
+          },
+          "carried": {
+            "false_alarm_rate": 0.00026,
+            "recall": 0.1732
+          }
+        },
+        "both": {
+          "auc": 0.967,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7961
+          },
+          "carried": {
+            "false_alarm_rate": 0.00693,
+            "recall": 0.7557
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.955,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.659
+          },
+          "carried": {
+            "false_alarm_rate": 0.13276,
+            "recall": 0.9405
+          }
+        },
+        "backscatter": {
+          "auc": 0.9428,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7155
+          },
+          "carried": {
+            "false_alarm_rate": 0.01401,
+            "recall": 0.7468
+          }
+        },
+        "both": {
+          "auc": 0.9634,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7728
+          },
+          "carried": {
+            "false_alarm_rate": 0.03228,
+            "recall": 0.8909
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9517,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.6318
+          },
+          "carried": {
+            "false_alarm_rate": 0.11648,
+            "recall": 0.91
+          }
+        },
+        "backscatter": {
+          "auc": 0.8656,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2952
+          },
+          "carried": {
+            "false_alarm_rate": 0.98242,
+            "recall": 0.9916
+          }
+        },
+        "both": {
+          "auc": 0.9432,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5937
+          },
+          "carried": {
+            "false_alarm_rate": 0.99404,
+            "recall": 0.9989
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9567,
+          "local": {
+            "false_alarm_rate": 0.00984,
+            "recall": 0.667
+          },
+          "carried": {
+            "false_alarm_rate": 0.08692,
+            "recall": 0.9139
+          }
+        },
+        "backscatter": {
+          "auc": 0.9504,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7613
+          },
+          "carried": {
+            "false_alarm_rate": 0.37607,
+            "recall": 0.9501
+          }
+        },
+        "both": {
+          "auc": 0.9621,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7055
+          },
+          "carried": {
+            "false_alarm_rate": 0.43356,
+            "recall": 0.9676
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9569,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.6624
+          },
+          "carried": {
+            "false_alarm_rate": 0.45249,
+            "recall": 0.9624
+          }
+        },
+        "backscatter": {
+          "auc": 0.6978,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2787
+          },
+          "carried": {
+            "false_alarm_rate": 0.00019,
+            "recall": 0.013
+          }
+        },
+        "both": {
+          "auc": 0.9592,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7327
+          },
+          "carried": {
+            "false_alarm_rate": 0.00799,
+            "recall": 0.706
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9378,
+          "local": {
+            "false_alarm_rate": 0.0098,
+            "recall": 0.611
+          },
+          "carried": {
+            "false_alarm_rate": 0.01026,
+            "recall": 0.6194
+          }
+        },
+        "backscatter": {
+          "auc": 0.7647,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.257
+          },
+          "carried": {
+            "false_alarm_rate": 0.00033,
+            "recall": 0.0656
+          }
+        },
+        "both": {
+          "auc": 0.8124,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4015
+          },
+          "carried": {
+            "false_alarm_rate": 0.00021,
+            "recall": 0.151
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9574,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.6769
+          },
+          "carried": {
+            "false_alarm_rate": 0.00284,
+            "recall": 0.4717
+          }
+        },
+        "backscatter": {
+          "auc": 0.7891,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3525
+          },
+          "carried": {
+            "false_alarm_rate": 0.0002,
+            "recall": 0.0379
+          }
+        },
+        "both": {
+          "auc": 0.9209,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6456
+          },
+          "carried": {
+            "false_alarm_rate": 0.00015,
+            "recall": 0.1459
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9548,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.6588
+          },
+          "carried": {
+            "false_alarm_rate": 0.00968,
+            "recall": 0.6545
+          }
+        },
+        "backscatter": {
+          "auc": 0.9299,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6254
+          },
+          "carried": {
+            "false_alarm_rate": 0.01732,
+            "recall": 0.6782
+          }
+        },
+        "both": {
+          "auc": 0.9663,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.8485
+          },
+          "carried": {
+            "false_alarm_rate": 0.00095,
+            "recall": 0.658
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8725,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.5757
+          },
+          "carried": {
+            "false_alarm_rate": 0.01352,
+            "recall": 0.6143
+          }
+        },
+        "backscatter": {
+          "auc": 0.6959,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.153
+          },
+          "carried": {
+            "false_alarm_rate": 7e-05,
+            "recall": 0.0084
+          }
+        },
+        "both": {
+          "auc": 0.8695,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6557
+          },
+          "carried": {
+            "false_alarm_rate": 0.00035,
+            "recall": 0.3305
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9118,
+          "local": {
+            "false_alarm_rate": 0.00996,
+            "recall": 0.594
+          },
+          "carried": {
+            "false_alarm_rate": 0.16829,
+            "recall": 0.8661
+          }
+        },
+        "backscatter": {
+          "auc": 0.4318,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0644
+          },
+          "carried": {
+            "false_alarm_rate": 0.00011,
+            "recall": 0.0002
+          }
+        },
+        "both": {
+          "auc": 0.7794,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4328
+          },
+          "carried": {
+            "false_alarm_rate": 0.00125,
+            "recall": 0.2432
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "alberta-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.9557,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.6673
+          },
+          "carried": {
+            "false_alarm_rate": 0.01548,
+            "recall": 0.7493
+          }
+        },
+        "backscatter": {
+          "auc": 0.9354,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.6791
+          },
+          "carried": {
+            "false_alarm_rate": 0.00077,
+            "recall": 0.3609
+          }
+        },
+        "both": {
+          "auc": 0.968,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.7996
+          },
+          "carried": {
+            "false_alarm_rate": 0.00365,
+            "recall": 0.6952
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8309,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.1731
+          },
+          "carried": {
+            "false_alarm_rate": 0.82671,
+            "recall": 0.982
+          }
+        },
+        "backscatter": {
+          "auc": 0.8486,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2525
+          },
+          "carried": {
+            "false_alarm_rate": 0.00408,
+            "recall": 0.1661
+          }
+        },
+        "both": {
+          "auc": 0.8987,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3563
+          },
+          "carried": {
+            "false_alarm_rate": 0.10512,
+            "recall": 0.7319
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8271,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.1671
+          },
+          "carried": {
+            "false_alarm_rate": 0.21032,
+            "recall": 0.7047
+          }
+        },
+        "backscatter": {
+          "auc": 0.798,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3233
+          },
+          "carried": {
+            "false_alarm_rate": 0.00416,
+            "recall": 0.1888
+          }
+        },
+        "both": {
+          "auc": 0.8757,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3245
+          },
+          "carried": {
+            "false_alarm_rate": 0.04725,
+            "recall": 0.5492
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.813,
+          "local": {
+            "false_alarm_rate": 0.00992,
+            "recall": 0.1551
+          },
+          "carried": {
+            "false_alarm_rate": 0.55516,
+            "recall": 0.9126
+          }
+        },
+        "backscatter": {
+          "auc": 0.8124,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1549
+          },
+          "carried": {
+            "false_alarm_rate": 0.03377,
+            "recall": 0.4225
+          }
+        },
+        "both": {
+          "auc": 0.843,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2104
+          },
+          "carried": {
+            "false_alarm_rate": 0.33157,
+            "recall": 0.8322
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8247,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.1752
+          },
+          "carried": {
+            "false_alarm_rate": 0.31178,
+            "recall": 0.7961
+          }
+        },
+        "backscatter": {
+          "auc": 0.7536,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0908
+          },
+          "carried": {
+            "false_alarm_rate": 0.96923,
+            "recall": 0.9916
+          }
+        },
+        "both": {
+          "auc": 0.8225,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1886
+          },
+          "carried": {
+            "false_alarm_rate": 0.98134,
+            "recall": 0.9991
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8321,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.1776
+          },
+          "carried": {
+            "false_alarm_rate": 0.31619,
+            "recall": 0.8105
+          }
+        },
+        "backscatter": {
+          "auc": 0.8102,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2246
+          },
+          "carried": {
+            "false_alarm_rate": 0.31415,
+            "recall": 0.7636
+          }
+        },
+        "both": {
+          "auc": 0.8529,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.221
+          },
+          "carried": {
+            "false_alarm_rate": 0.60027,
+            "recall": 0.9502
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8271,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.1671
+          },
+          "carried": {
+            "false_alarm_rate": 0.88838,
+            "recall": 0.9903
+          }
+        },
+        "backscatter": {
+          "auc": 0.8801,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3377
+          },
+          "carried": {
+            "false_alarm_rate": 0.00545,
+            "recall": 0.2629
+          }
+        },
+        "both": {
+          "auc": 0.9039,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.351
+          },
+          "carried": {
+            "false_alarm_rate": 0.25041,
+            "recall": 0.876
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.7465,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.1292
+          },
+          "carried": {
+            "false_alarm_rate": 0.04984,
+            "recall": 0.3026
+          }
+        },
+        "backscatter": {
+          "auc": 0.8375,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2293
+          },
+          "carried": {
+            "false_alarm_rate": 0.09651,
+            "recall": 0.5946
+          }
+        },
+        "both": {
+          "auc": 0.8268,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2637
+          },
+          "carried": {
+            "false_alarm_rate": 0.09782,
+            "recall": 0.5816
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8293,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.1718
+          },
+          "carried": {
+            "false_alarm_rate": 0.03353,
+            "recall": 0.3333
+          }
+        },
+        "backscatter": {
+          "auc": 0.7995,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2381
+          },
+          "carried": {
+            "false_alarm_rate": 0.0256,
+            "recall": 0.4179
+          }
+        },
+        "both": {
+          "auc": 0.8757,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3271
+          },
+          "carried": {
+            "false_alarm_rate": 0.09561,
+            "recall": 0.6747
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8119,
+          "local": {
+            "false_alarm_rate": 0.00985,
+            "recall": 0.1543
+          },
+          "carried": {
+            "false_alarm_rate": 0.03553,
+            "recall": 0.3119
+          }
+        },
+        "backscatter": {
+          "auc": 0.7677,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1221
+          },
+          "carried": {
+            "false_alarm_rate": 0.02961,
+            "recall": 0.3221
+          }
+        },
+        "both": {
+          "auc": 0.847,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2536
+          },
+          "carried": {
+            "false_alarm_rate": 0.02868,
+            "recall": 0.4115
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.6534,
+          "local": {
+            "false_alarm_rate": 0.00965,
+            "recall": 0.118
+          },
+          "carried": {
+            "false_alarm_rate": 0.0863,
+            "recall": 0.3425
+          }
+        },
+        "backscatter": {
+          "auc": 0.8158,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1434
+          },
+          "carried": {
+            "false_alarm_rate": 0.00782,
+            "recall": 0.1269
+          }
+        },
+        "both": {
+          "auc": 0.7825,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2459
+          },
+          "carried": {
+            "false_alarm_rate": 0.02593,
+            "recall": 0.341
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.6998,
+          "local": {
+            "false_alarm_rate": 0.00951,
+            "recall": 0.1211
+          },
+          "carried": {
+            "false_alarm_rate": 0.63219,
+            "recall": 0.8005
+          }
+        },
+        "backscatter": {
+          "auc": 0.7589,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1835
+          },
+          "carried": {
+            "false_alarm_rate": 0.00295,
+            "recall": 0.1046
+          }
+        },
+        "both": {
+          "auc": 0.7698,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2102
+          },
+          "carried": {
+            "false_alarm_rate": 0.15948,
+            "recall": 0.5619
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "georgia-pine",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "sweden-boreal",
+      "sets": {
+        "coherence": {
+          "auc": 0.8173,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.1579
+          },
+          "carried": {
+            "false_alarm_rate": 0.11277,
+            "recall": 0.547
+          }
+        },
+        "backscatter": {
+          "auc": 0.8438,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2726
+          },
+          "carried": {
+            "false_alarm_rate": 0.02359,
+            "recall": 0.4345
+          }
+        },
+        "both": {
+          "auc": 0.896,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3438
+          },
+          "carried": {
+            "false_alarm_rate": 0.06214,
+            "recall": 0.6215
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.805,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2384
+          },
+          "carried": {
+            "false_alarm_rate": 0.42611,
+            "recall": 0.8307
+          }
+        },
+        "backscatter": {
+          "auc": 0.4892,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0493
+          },
+          "carried": {
+            "false_alarm_rate": 0.30664,
+            "recall": 0.3103
+          }
+        },
+        "both": {
+          "auc": 0.7194,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2907
+          },
+          "carried": {
+            "false_alarm_rate": 0.48783,
+            "recall": 0.7192
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.8061,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2671
+          },
+          "carried": {
+            "false_alarm_rate": 0.07356,
+            "recall": 0.4974
+          }
+        },
+        "backscatter": {
+          "auc": 0.6517,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1706
+          },
+          "carried": {
+            "false_alarm_rate": 0.004,
+            "recall": 0.1088
+          }
+        },
+        "both": {
+          "auc": 0.7821,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3498
+          },
+          "carried": {
+            "false_alarm_rate": 0.01621,
+            "recall": 0.4063
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.8007,
+          "local": {
+            "false_alarm_rate": 0.00996,
+            "recall": 0.295
+          },
+          "carried": {
+            "false_alarm_rate": 0.13953,
+            "recall": 0.6062
+          }
+        },
+        "backscatter": {
+          "auc": 0.8393,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1974
+          },
+          "carried": {
+            "false_alarm_rate": 0.04832,
+            "recall": 0.3748
+          }
+        },
+        "both": {
+          "auc": 0.8707,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3142
+          },
+          "carried": {
+            "false_alarm_rate": 0.13693,
+            "recall": 0.6648
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.7823,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.1179
+          },
+          "carried": {
+            "false_alarm_rate": 0.32047,
+            "recall": 0.7387
+          }
+        },
+        "backscatter": {
+          "auc": 0.7161,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0338
+          },
+          "carried": {
+            "false_alarm_rate": 0.66482,
+            "recall": 0.9168
+          }
+        },
+        "both": {
+          "auc": 0.7917,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0758
+          },
+          "carried": {
+            "false_alarm_rate": 0.66083,
+            "recall": 0.9631
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.7961,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.1733
+          },
+          "carried": {
+            "false_alarm_rate": 0.22775,
+            "recall": 0.6628
+          }
+        },
+        "backscatter": {
+          "auc": 0.8331,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2719
+          },
+          "carried": {
+            "false_alarm_rate": 0.19001,
+            "recall": 0.6867
+          }
+        },
+        "both": {
+          "auc": 0.8263,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2062
+          },
+          "carried": {
+            "false_alarm_rate": 0.29139,
+            "recall": 0.7771
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.8061,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2671
+          },
+          "carried": {
+            "false_alarm_rate": 0.4728,
+            "recall": 0.8512
+          }
+        },
+        "backscatter": {
+          "auc": 0.4464,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0178
+          },
+          "carried": {
+            "false_alarm_rate": 0.2722,
+            "recall": 0.2448
+          }
+        },
+        "both": {
+          "auc": 0.7006,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2217
+          },
+          "carried": {
+            "false_alarm_rate": 0.52781,
+            "recall": 0.7237
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.7705,
+          "local": {
+            "false_alarm_rate": 0.00991,
+            "recall": 0.3519
+          },
+          "carried": {
+            "false_alarm_rate": 0.00357,
+            "recall": 0.2639
+          }
+        },
+        "backscatter": {
+          "auc": 0.7294,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1623
+          },
+          "carried": {
+            "false_alarm_rate": 0.53702,
+            "recall": 0.8008
+          }
+        },
+        "both": {
+          "auc": 0.7641,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2107
+          },
+          "carried": {
+            "false_alarm_rate": 0.3009,
+            "recall": 0.6876
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.8055,
+          "local": {
+            "false_alarm_rate": 0.00993,
+            "recall": 0.2454
+          },
+          "carried": {
+            "false_alarm_rate": 0.02106,
+            "recall": 0.3236
+          }
+        },
+        "backscatter": {
+          "auc": 0.8211,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2867
+          },
+          "carried": {
+            "false_alarm_rate": 0.00732,
+            "recall": 0.2615
+          }
+        },
+        "both": {
+          "auc": 0.8653,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3822
+          },
+          "carried": {
+            "false_alarm_rate": 0.04323,
+            "recall": 0.5257
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.8006,
+          "local": {
+            "false_alarm_rate": 0.00987,
+            "recall": 0.1997
+          },
+          "carried": {
+            "false_alarm_rate": 0.01286,
+            "recall": 0.224
+          }
+        },
+        "backscatter": {
+          "auc": 0.5547,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.068
+          },
+          "carried": {
+            "false_alarm_rate": 0.2183,
+            "recall": 0.3239
+          }
+        },
+        "both": {
+          "auc": 0.667,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1992
+          },
+          "carried": {
+            "false_alarm_rate": 0.1439,
+            "recall": 0.4285
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.7229,
+          "local": {
+            "false_alarm_rate": 0.00972,
+            "recall": 0.3583
+          },
+          "carried": {
+            "false_alarm_rate": 0.00181,
+            "recall": 0.2455
+          }
+        },
+        "backscatter": {
+          "auc": 0.6362,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1769
+          },
+          "carried": {
+            "false_alarm_rate": 0.10304,
+            "recall": 0.3243
+          }
+        },
+        "both": {
+          "auc": 0.7144,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3652
+          },
+          "carried": {
+            "false_alarm_rate": 0.00381,
+            "recall": 0.3248
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.7479,
+          "local": {
+            "false_alarm_rate": 0.00984,
+            "recall": 0.3619
+          },
+          "carried": {
+            "false_alarm_rate": 0.04741,
+            "recall": 0.4775
+          }
+        },
+        "backscatter": {
+          "auc": 0.3375,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0029
+          },
+          "carried": {
+            "false_alarm_rate": 0.49723,
+            "recall": 0.293
+          }
+        },
+        "both": {
+          "auc": 0.5999,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1497
+          },
+          "carried": {
+            "false_alarm_rate": 0.28959,
+            "recall": 0.4479
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "honduras-moskitia",
+        "guatemala-peten"
+      ],
+      "test": "georgia-pine",
+      "sets": {
+        "coherence": {
+          "auc": 0.8024,
+          "local": {
+            "false_alarm_rate": 0.00996,
+            "recall": 0.2862
+          },
+          "carried": {
+            "false_alarm_rate": 0.01986,
+            "recall": 0.3462
+          }
+        },
+        "backscatter": {
+          "auc": 0.7717,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2342
+          },
+          "carried": {
+            "false_alarm_rate": 0.02205,
+            "recall": 0.2995
+          }
+        },
+        "both": {
+          "auc": 0.7968,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.279
+          },
+          "carried": {
+            "false_alarm_rate": 0.03631,
+            "recall": 0.4279
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8594,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.2526
+          },
+          "carried": {
+            "false_alarm_rate": 0.17271,
+            "recall": 0.7604
+          }
+        },
+        "backscatter": {
+          "auc": 0.6644,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2586
+          },
+          "carried": {
+            "false_alarm_rate": 0.01772,
+            "recall": 0.325
+          }
+        },
+        "both": {
+          "auc": 0.8886,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3716
+          },
+          "carried": {
+            "false_alarm_rate": 0.07158,
+            "recall": 0.6916
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8632,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.2863
+          },
+          "carried": {
+            "false_alarm_rate": 0.05752,
+            "recall": 0.5397
+          }
+        },
+        "backscatter": {
+          "auc": 0.7643,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2023
+          },
+          "carried": {
+            "false_alarm_rate": 0.03514,
+            "recall": 0.3639
+          }
+        },
+        "both": {
+          "auc": 0.8918,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4029
+          },
+          "carried": {
+            "false_alarm_rate": 0.03752,
+            "recall": 0.6097
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8736,
+          "local": {
+            "false_alarm_rate": 0.00991,
+            "recall": 0.3281
+          },
+          "carried": {
+            "false_alarm_rate": 0.0979,
+            "recall": 0.69
+          }
+        },
+        "backscatter": {
+          "auc": 0.635,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0778
+          },
+          "carried": {
+            "false_alarm_rate": 0.02242,
+            "recall": 0.1234
+          }
+        },
+        "both": {
+          "auc": 0.8564,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.243
+          },
+          "carried": {
+            "false_alarm_rate": 0.03527,
+            "recall": 0.4089
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.831,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.1207
+          },
+          "carried": {
+            "false_alarm_rate": 0.09915,
+            "recall": 0.53
+          }
+        },
+        "backscatter": {
+          "auc": 0.4955,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.054
+          },
+          "carried": {
+            "false_alarm_rate": 0.23032,
+            "recall": 0.3244
+          }
+        },
+        "both": {
+          "auc": 0.6195,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0609
+          },
+          "carried": {
+            "false_alarm_rate": 0.22413,
+            "recall": 0.4264
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8455,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.1807
+          },
+          "carried": {
+            "false_alarm_rate": 0.08998,
+            "recall": 0.5603
+          }
+        },
+        "backscatter": {
+          "auc": 0.6944,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1416
+          },
+          "carried": {
+            "false_alarm_rate": 0.20377,
+            "recall": 0.4956
+          }
+        },
+        "both": {
+          "auc": 0.8569,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1776
+          },
+          "carried": {
+            "false_alarm_rate": 0.11384,
+            "recall": 0.6433
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8632,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.2863
+          },
+          "carried": {
+            "false_alarm_rate": 0.20327,
+            "recall": 0.794
+          }
+        },
+        "backscatter": {
+          "auc": 0.6441,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2734
+          },
+          "carried": {
+            "false_alarm_rate": 0.15417,
+            "recall": 0.5136
+          }
+        },
+        "both": {
+          "auc": 0.8838,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3363
+          },
+          "carried": {
+            "false_alarm_rate": 0.25534,
+            "recall": 0.8656
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.887,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.4201
+          },
+          "carried": {
+            "false_alarm_rate": 0.01152,
+            "recall": 0.4396
+          }
+        },
+        "backscatter": {
+          "auc": 0.6174,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1456
+          },
+          "carried": {
+            "false_alarm_rate": 0.06582,
+            "recall": 0.2964
+          }
+        },
+        "both": {
+          "auc": 0.6859,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.178
+          },
+          "carried": {
+            "false_alarm_rate": 0.048,
+            "recall": 0.3125
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8612,
+          "local": {
+            "false_alarm_rate": 0.00993,
+            "recall": 0.2664
+          },
+          "carried": {
+            "false_alarm_rate": 0.02357,
+            "recall": 0.3657
+          }
+        },
+        "backscatter": {
+          "auc": 0.7116,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1514
+          },
+          "carried": {
+            "false_alarm_rate": 0.04068,
+            "recall": 0.2577
+          }
+        },
+        "both": {
+          "auc": 0.8674,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3422
+          },
+          "carried": {
+            "false_alarm_rate": 0.04158,
+            "recall": 0.5422
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8515,
+          "local": {
+            "false_alarm_rate": 0.00999,
+            "recall": 0.2126
+          },
+          "carried": {
+            "false_alarm_rate": 0.01321,
+            "recall": 0.2402
+          }
+        },
+        "backscatter": {
+          "auc": 0.6451,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2571
+          },
+          "carried": {
+            "false_alarm_rate": 0.05204,
+            "recall": 0.393
+          }
+        },
+        "both": {
+          "auc": 0.8345,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3876
+          },
+          "carried": {
+            "false_alarm_rate": 0.02896,
+            "recall": 0.5351
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.874,
+          "local": {
+            "false_alarm_rate": 0.0099,
+            "recall": 0.3296
+          },
+          "carried": {
+            "false_alarm_rate": 0.01669,
+            "recall": 0.387
+          }
+        },
+        "backscatter": {
+          "auc": 0.7259,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1299
+          },
+          "carried": {
+            "false_alarm_rate": 0.0155,
+            "recall": 0.1656
+          }
+        },
+        "both": {
+          "auc": 0.8432,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2925
+          },
+          "carried": {
+            "false_alarm_rate": 0.00872,
+            "recall": 0.281
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "guatemala-peten"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8893,
+          "local": {
+            "false_alarm_rate": 0.00993,
+            "recall": 0.4656
+          },
+          "carried": {
+            "false_alarm_rate": 0.12024,
+            "recall": 0.7785
+          }
+        },
+        "backscatter": {
+          "auc": 0.5635,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.189
+          },
+          "carried": {
+            "false_alarm_rate": 0.06909,
+            "recall": 0.3736
+          }
+        },
+        "both": {
+          "auc": 0.8702,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4915
+          },
+          "carried": {
+            "false_alarm_rate": 0.10442,
+            "recall": 0.7516
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "guatemala-peten"
+      ],
+      "test": "honduras-moskitia",
+      "sets": {
+        "coherence": {
+          "auc": 0.8713,
+          "local": {
+            "false_alarm_rate": 0.00998,
+            "recall": 0.3079
+          },
+          "carried": {
+            "false_alarm_rate": 0.02781,
+            "recall": 0.4516
+          }
+        },
+        "backscatter": {
+          "auc": 0.6256,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1526
+          },
+          "carried": {
+            "false_alarm_rate": 0.03857,
+            "recall": 0.2437
+          }
+        },
+        "both": {
+          "auc": 0.8439,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2903
+          },
+          "carried": {
+            "false_alarm_rate": 0.02998,
+            "recall": 0.435
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7708,
+          "local": {
+            "false_alarm_rate": 0.00985,
+            "recall": 0.113
+          },
+          "carried": {
+            "false_alarm_rate": 0.01902,
+            "recall": 0.1624
+          }
+        },
+        "backscatter": {
+          "auc": 0.879,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4128
+          },
+          "carried": {
+            "false_alarm_rate": 0.00622,
+            "recall": 0.307
+          }
+        },
+        "both": {
+          "auc": 0.915,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3361
+          },
+          "carried": {
+            "false_alarm_rate": 0.00871,
+            "recall": 0.307
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7719,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.115
+          },
+          "carried": {
+            "false_alarm_rate": 0.00297,
+            "recall": 0.0567
+          }
+        },
+        "backscatter": {
+          "auc": 0.7435,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3186
+          },
+          "carried": {
+            "false_alarm_rate": 0.00309,
+            "recall": 0.1799
+          }
+        },
+        "both": {
+          "auc": 0.8588,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3016
+          },
+          "carried": {
+            "false_alarm_rate": 0.00307,
+            "recall": 0.1467
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.8161,
+          "local": {
+            "false_alarm_rate": 0.00982,
+            "recall": 0.1434
+          },
+          "carried": {
+            "false_alarm_rate": 0.00694,
+            "recall": 0.1145
+          }
+        },
+        "backscatter": {
+          "auc": 0.7251,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1217
+          },
+          "carried": {
+            "false_alarm_rate": 0.00654,
+            "recall": 0.0894
+          }
+        },
+        "both": {
+          "auc": 0.8414,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1183
+          },
+          "carried": {
+            "false_alarm_rate": 0.00455,
+            "recall": 0.0721
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sumatra-riau"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7047,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.0604
+          },
+          "carried": {
+            "false_alarm_rate": 0.00866,
+            "recall": 0.0535
+          }
+        },
+        "backscatter": {
+          "auc": 0.7942,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0837
+          },
+          "carried": {
+            "false_alarm_rate": 0.11413,
+            "recall": 0.541
+          }
+        },
+        "both": {
+          "auc": 0.8087,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0723
+          },
+          "carried": {
+            "false_alarm_rate": 0.062,
+            "recall": 0.3954
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "central-kalimantan"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7412,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.0821
+          },
+          "carried": {
+            "false_alarm_rate": 0.00665,
+            "recall": 0.0609
+          }
+        },
+        "backscatter": {
+          "auc": 0.7257,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1798
+          },
+          "carried": {
+            "false_alarm_rate": 0.04257,
+            "recall": 0.378
+          }
+        },
+        "both": {
+          "auc": 0.776,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1053
+          },
+          "carried": {
+            "false_alarm_rate": 0.01174,
+            "recall": 0.1172
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "congo-basin"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7719,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.115
+          },
+          "carried": {
+            "false_alarm_rate": 0.02467,
+            "recall": 0.1962
+          }
+        },
+        "backscatter": {
+          "auc": 0.8718,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4763
+          },
+          "carried": {
+            "false_alarm_rate": 0.01529,
+            "recall": 0.5461
+          }
+        },
+        "both": {
+          "auc": 0.9079,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3576
+          },
+          "carried": {
+            "false_alarm_rate": 0.02222,
+            "recall": 0.5417
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "bolivia-chiquitania"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.8277,
+          "local": {
+            "false_alarm_rate": 0.0096,
+            "recall": 0.1922
+          },
+          "carried": {
+            "false_alarm_rate": 0.00052,
+            "recall": 0.0376
+          }
+        },
+        "backscatter": {
+          "auc": 0.8448,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2226
+          },
+          "carried": {
+            "false_alarm_rate": 0.0139,
+            "recall": 0.2826
+          }
+        },
+        "both": {
+          "auc": 0.87,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.235
+          },
+          "carried": {
+            "false_alarm_rate": 0.01071,
+            "recall": 0.2471
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "alberta-boreal"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7716,
+          "local": {
+            "false_alarm_rate": 0.00997,
+            "recall": 0.115
+          },
+          "carried": {
+            "false_alarm_rate": 0.00082,
+            "recall": 0.0238
+          }
+        },
+        "backscatter": {
+          "auc": 0.7137,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1964
+          },
+          "carried": {
+            "false_alarm_rate": 0.0069,
+            "recall": 0.152
+          }
+        },
+        "both": {
+          "auc": 0.8022,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1936
+          },
+          "carried": {
+            "false_alarm_rate": 0.00614,
+            "recall": 0.1424
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "sweden-boreal"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7573,
+          "local": {
+            "false_alarm_rate": 0.00993,
+            "recall": 0.0913
+          },
+          "carried": {
+            "false_alarm_rate": 0.00036,
+            "recall": 0.0072
+          }
+        },
+        "backscatter": {
+          "auc": 0.8633,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4022
+          },
+          "carried": {
+            "false_alarm_rate": 0.01023,
+            "recall": 0.4071
+          }
+        },
+        "both": {
+          "auc": 0.8968,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4129
+          },
+          "carried": {
+            "false_alarm_rate": 0.00586,
+            "recall": 0.297
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "georgia-pine"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.8163,
+          "local": {
+            "false_alarm_rate": 0.00978,
+            "recall": 0.1435
+          },
+          "carried": {
+            "false_alarm_rate": 0.00065,
+            "recall": 0.0278
+          }
+        },
+        "backscatter": {
+          "auc": 0.6082,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.105
+          },
+          "carried": {
+            "false_alarm_rate": 0.00538,
+            "recall": 0.0669
+          }
+        },
+        "both": {
+          "auc": 0.7446,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.1272
+          },
+          "carried": {
+            "false_alarm_rate": 0.0027,
+            "recall": 0.0542
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "honduras-moskitia"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.8225,
+          "local": {
+            "false_alarm_rate": 0.00804,
+            "recall": 0.2072
+          },
+          "carried": {
+            "false_alarm_rate": 0.00057,
+            "recall": 0.0522
+          }
+        },
+        "backscatter": {
+          "auc": 0.7546,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3021
+          },
+          "carried": {
+            "false_alarm_rate": 0.00482,
+            "recall": 0.2046
+          }
+        },
+        "both": {
+          "auc": 0.9119,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4126
+          },
+          "carried": {
+            "false_alarm_rate": 0.00173,
+            "recall": 0.1416
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range",
+        "eastern-woodland",
+        "sumatra-riau",
+        "central-kalimantan",
+        "congo-basin",
+        "bolivia-chiquitania",
+        "alberta-boreal",
+        "sweden-boreal",
+        "georgia-pine",
+        "honduras-moskitia"
+      ],
+      "test": "guatemala-peten",
+      "sets": {
+        "coherence": {
+          "auc": 0.7719,
+          "local": {
+            "false_alarm_rate": 0.00986,
+            "recall": 0.115
+          },
+          "carried": {
+            "false_alarm_rate": 0.001,
+            "recall": 0.0315
+          }
+        },
+        "backscatter": {
+          "auc": 0.7721,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2282
+          },
+          "carried": {
+            "false_alarm_rate": 0.00764,
+            "recall": 0.1895
+          }
+        },
+        "both": {
+          "auc": 0.8693,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2515
+          },
+          "carried": {
+            "false_alarm_rate": 0.0027,
+            "recall": 0.1138
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

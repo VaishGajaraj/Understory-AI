@@ -601,6 +601,31 @@ SITES = {
         "pine-oak montane forest, Chihuahua/Sinaloa, Mexico",
         "sierra-madre-t99",
     ),
+    "sumatra-riau": Site(
+        "sumatra-riau", 1, 101, "tropical lowland forest and plantations, Riau, Indonesia"
+    ),
+    "central-kalimantan": Site(
+        "central-kalimantan", -1, 113, "tropical lowland and peat forest, Kalimantan, Indonesia"
+    ),
+    "congo-basin": Site(
+        "congo-basin", 1, 23, "tropical moist forest, Tshopo, Democratic Republic of the Congo"
+    ),
+    "bolivia-chiquitania": Site(
+        "bolivia-chiquitania", -16, -62, "tropical dry forest, Chiquitania, Bolivia"
+    ),
+    "alberta-boreal": Site("alberta-boreal", 55, -116, "boreal mixedwood forest, Alberta, Canada"),
+    "sweden-boreal": Site(
+        "sweden-boreal", 61, 15, "boreal managed conifer forest, Dalarna, Sweden"
+    ),
+    "georgia-pine": Site(
+        "georgia-pine", 32, -83, "southern pine plantation and mixed forest, Georgia, USA"
+    ),
+    "honduras-moskitia": Site(
+        "honduras-moskitia", 16, -86, "tropical moist forest and reserves, Mosquitia, Honduras"
+    ),
+    "guatemala-peten": Site(
+        "guatemala-peten", 18, -91, "tropical moist forest and reserves, Peten, Guatemala"
+    ),
 }
 
 

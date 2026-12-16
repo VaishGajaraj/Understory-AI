@@ -1,0 +1,354 @@
+{
+  "positive": "cut-during-2020",
+  "negative": "stable-forest",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "biome": "tropical moist forest, Para, Brazil",
+      "cells": {
+        "stable-forest": 746400,
+        "cut-during-2020": 23318
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.6664,
+          "recall_1pct": 0.1379
+        },
+        "summer": {
+          "auc": 0.8532,
+          "recall_1pct": 0.3936
+        },
+        "fall": {
+          "auc": 0.9717,
+          "recall_1pct": 0.8135
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.8456,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.828,
+        "backscatter": 0.923,
+        "both": 0.942
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "biome": "temperate conifer plantation forest, Oregon, USA",
+      "cells": {
+        "stable-forest": 521420,
+        "cut-during-2020": 9702
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.8041,
+          "recall_1pct": 0.356
+        },
+        "summer": {
+          "auc": 0.8714,
+          "recall_1pct": 0.4693
+        },
+        "fall": {
+          "auc": 0.9709,
+          "recall_1pct": 0.6932
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.7597,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.741,
+        "backscatter": 0.387,
+        "both": 0.765
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "biome": "temperate broadleaf forest, Virginia, USA",
+      "cells": {
+        "stable-forest": 443776,
+        "cut-during-2020": 7960
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.7185,
+          "recall_1pct": 0.2494
+        },
+        "summer": {
+          "auc": 0.8666,
+          "recall_1pct": 0.5094
+        },
+        "fall": {
+          "auc": 0.9598,
+          "recall_1pct": 0.6236
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.7192,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.717,
+        "backscatter": 0.635,
+        "both": 0.787
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "biome": "tropical lowland forest and plantations, Riau, Indonesia",
+      "cells": {
+        "stable-forest": 138295,
+        "cut-during-2020": 13402
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.8063,
+          "recall_1pct": 0.3477
+        },
+        "summer": {
+          "auc": 0.7859,
+          "recall_1pct": 0.2242
+        },
+        "fall": {
+          "auc": 0.7695,
+          "recall_1pct": 0.2841
+        }
+      },
+      "best_season": "spring",
+      "fall_recall_mostly_cleared": 0.3013,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.329,
+        "backscatter": 0.364,
+        "both": 0.497
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "biome": "tropical lowland and peat forest, Kalimantan, Indonesia",
+      "cells": {
+        "stable-forest": 557214,
+        "cut-during-2020": 8277
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.6743,
+          "recall_1pct": 0.207
+        },
+        "summer": {
+          "auc": 0.8191,
+          "recall_1pct": 0.4853
+        },
+        "fall": {
+          "auc": 0.9162,
+          "recall_1pct": 0.5681
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.6731,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.476,
+        "backscatter": 0.322,
+        "both": 0.504
+      }
+    },
+    {
+      "site": "congo-basin",
+      "biome": "tropical moist forest, Tshopo, Democratic Republic of the Congo",
+      "cells": {
+        "stable-forest": 1167177,
+        "cut-during-2020": 2342
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.7322,
+          "recall_1pct": 0.152
+        },
+        "summer": {
+          "auc": 0.7312,
+          "recall_1pct": 0.1845
+        },
+        "fall": {
+          "auc": 0.6198,
+          "recall_1pct": 0.0529
+        }
+      },
+      "best_season": "spring",
+      "fall_recall_mostly_cleared": 0.0725,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.051,
+        "backscatter": 0.08,
+        "both": 0.101
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "biome": "tropical dry forest, Chiquitania, Bolivia",
+      "cells": {
+        "stable-forest": 808317,
+        "cut-during-2020": 9982
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.6561,
+          "recall_1pct": 0.1221
+        },
+        "summer": {
+          "auc": 0.7631,
+          "recall_1pct": 0.2841
+        },
+        "fall": {
+          "auc": 0.923,
+          "recall_1pct": 0.2518
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.2754,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.34,
+        "backscatter": 0.83,
+        "both": 0.809
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "biome": "boreal mixedwood forest, Alberta, Canada",
+      "cells": {
+        "stable-forest": 437781,
+        "cut-during-2020": 12194
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.6998,
+          "recall_1pct": 0.152
+        },
+        "summer": {
+          "auc": 0.9563,
+          "recall_1pct": 0.6365
+        },
+        "fall": {
+          "auc": 0.9798,
+          "recall_1pct": 0.7044
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.7788,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.742,
+        "backscatter": 0.878,
+        "both": 0.905
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "biome": "boreal managed conifer forest, Dalarna, Sweden",
+      "cells": {
+        "stable-forest": 382274,
+        "cut-during-2020": 10966
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.7869,
+          "recall_1pct": 0.1165
+        },
+        "summer": {
+          "auc": 0.8227,
+          "recall_1pct": 0.1456
+        },
+        "fall": {
+          "auc": 0.9588,
+          "recall_1pct": 0.5282
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.6324,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.551,
+        "backscatter": 0.056,
+        "both": 0.558
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "biome": "southern pine plantation and mixed forest, Georgia, USA",
+      "cells": {
+        "stable-forest": 155141,
+        "cut-during-2020": 6635
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.745,
+          "recall_1pct": 0.1614
+        },
+        "summer": {
+          "auc": 0.8042,
+          "recall_1pct": 0.2662
+        },
+        "fall": {
+          "auc": 0.8695,
+          "recall_1pct": 0.3827
+        }
+      },
+      "best_season": "fall",
+      "fall_recall_mostly_cleared": 0.4345,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.488,
+        "backscatter": 0.519,
+        "both": 0.615
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "biome": "tropical moist forest and reserves, Mosquitia, Honduras",
+      "cells": {
+        "stable-forest": 450357,
+        "cut-during-2020": 10770
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.7395,
+          "recall_1pct": 0.0302
+        },
+        "summer": {
+          "auc": 0.8672,
+          "recall_1pct": 0.2862
+        },
+        "fall": {
+          "auc": 0.7483,
+          "recall_1pct": 0.1036
+        }
+      },
+      "best_season": "summer",
+      "fall_recall_mostly_cleared": 0.1253,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.222,
+        "backscatter": 0.218,
+        "both": 0.259
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "biome": "tropical moist forest and reserves, Peten, Guatemala",
+      "cells": {
+        "stable-forest": 502943,
+        "cut-during-2020": 23346
+      },
+      "seasons": {
+        "spring": {
+          "auc": 0.7422,
+          "recall_1pct": 0.0377
+        },
+        "summer": {
+          "auc": 0.7938,
+          "recall_1pct": 0.1144
+        },
+        "fall": {
+          "auc": 0.6164,
+          "recall_1pct": 0.0435
+        }
+      },
+      "best_season": "summer",
+      "fall_recall_mostly_cleared": 0.0473,
+      "fall_fusion_mean_recall": {
+        "coherence": 0.067,
+        "backscatter": 0.085,
+        "both": 0.126
+      }
+    }
+  ]
+}

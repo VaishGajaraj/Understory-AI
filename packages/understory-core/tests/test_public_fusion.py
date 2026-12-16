@@ -77,3 +77,39 @@ def test_transfer_keeps_ranking_but_a_carried_threshold_drifts():
     assert same["carried"]["false_alarm_rate"] < 0.03
     assert shifted["carried"]["false_alarm_rate"] > 0.2  # the threshold no longer fits
     assert shifted["local"]["false_alarm_rate"] <= 0.0101
+
+
+def test_site_summary_picks_best_season_and_averages_fusion():
+    from understory_core.public_fusion import site_summary
+
+    def level(auc, recall):
+        return {"level": {"stable-forest": {"auc": auc, "operating_points": [{"recall": recall}]}}}
+
+    bins = [{"recall": 0.1}, {"recall": 0.8}]
+    result = {
+        "site": "s",
+        "biome": "b",
+        "groups": {
+            "loss-history": {"stable-forest": {"n_cells": 10}, "cut-during-2020": {"n_cells": 2}}
+        },
+        "detection": {
+            "seasons": {"summer": level(0.9, 0.5), "fall": level(0.8, 0.3)},
+            "by_loss_share": {"fall": {"operating_points": [{"bins": bins}]}},
+        },
+        "backscatter_fusion": {
+            "seasons": {
+                "fall": {
+                    "splits": [
+                        {"scores": {"both": {"auc": 0.9, "operating_points": [{"recall": 0.4}]}}},
+                        {"scores": {"both": {"auc": 0.9, "operating_points": [{"recall": 0.6}]}}},
+                    ]
+                }
+            }
+        },
+    }
+    row = site_summary(result)
+    assert row["best_season"] == "summer"
+    assert row["seasons"]["fall"] == {"auc": 0.8, "recall_1pct": 0.3}
+    assert row["fall_recall_mostly_cleared"] == 0.8
+    assert row["fall_fusion_mean_recall"] == {"both": 0.5}
+    assert row["cells"] == {"stable-forest": 10, "cut-during-2020": 2}

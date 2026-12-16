@@ -174,6 +174,18 @@ def site_fusion(site: Site) -> dict[str, Any]:
 
 
 TRANSFER_SITES = ("amazon-para", "oregon-coast-range", "eastern-woodland")
+ALL_TRANSFER_SITES = (
+    *TRANSFER_SITES,
+    "sumatra-riau",
+    "central-kalimantan",
+    "congo-basin",
+    "bolivia-chiquitania",
+    "alberta-boreal",
+    "sweden-boreal",
+    "georgia-pine",
+    "honduras-moskitia",
+    "guatemala-peten",
+)
 TRANSFER_FALSE_ALARM_RATE = 0.01
 
 SiteData = tuple[np.ndarray, np.ndarray, np.ndarray]  # features (n, 6), positive, negative
@@ -260,10 +272,17 @@ def main_transfer(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--season", choices=FUSION_SEASONS, default="fall")
     parser.add_argument(
+        "--sites",
+        choices=("original", "all"),
+        default="original",
+        help="the paper's first three sites, or all twelve scored sites",
+    )
+    parser.add_argument(
         "--out", type=Path, default=Path("results/public-coherence/transfer-fall.json")
     )
     args = parser.parse_args(argv)
-    cells = {name: read_site_cells(SITES[name], args.season) for name in TRANSFER_SITES}
+    names = TRANSFER_SITES if args.sites == "original" else ALL_TRANSFER_SITES
+    cells = {name: read_site_cells(SITES[name], args.season) for name in names}
     result = {
         "season": args.season,
         "baseline_season": BASELINE_SEASON,
@@ -279,4 +298,84 @@ def main_transfer(argv: list[str] | None = None) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n")
     print(f"wrote {args.out}")
+    return 0
+
+
+SUMMARY_SEASONS = ("spring", "summer", "fall")
+
+
+def _recall_at_1pct(score: dict[str, Any]) -> float | None:
+    points = score.get("operating_points") or []
+    return points[0].get("recall") if points else None
+
+
+def site_summary(result: dict[str, Any]) -> dict[str, Any]:
+    """One row per site: how well each season's 12-day coherence level finds 2020 clearings.
+
+    Reads a ``understory-public-coherence`` result. ``best_season`` is the
+    season with the highest AUC against stable forest; ``fall`` is reported
+    beside it because Sep-Nov is the end-of-year window the paper uses.
+    """
+    seasons = result["detection"]["seasons"]
+    by_season = {}
+    for season in SUMMARY_SEASONS:
+        level = seasons.get(season, {}).get("level", {}).get(STABLE, {})
+        if level.get("auc") is not None:
+            by_season[season] = {"auc": level["auc"], "recall_1pct": _recall_at_1pct(level)}
+    best = max(by_season, key=lambda s: by_season[s]["auc"]) if by_season else None
+    bins = result["detection"]["by_loss_share"]["fall"]["operating_points"][0]["bins"]
+    fusion: dict[str, Any] = {}
+    for split in (
+        result.get("backscatter_fusion", {}).get("seasons", {}).get("fall", {}).get("splits", [])
+    ):
+        for name in ("coherence", "backscatter", "both"):
+            score = split["scores"].get(name, {})
+            if score.get("auc") is not None:
+                fusion.setdefault(name, []).append(_recall_at_1pct(score) or 0.0)
+    history = result["groups"]["loss-history"]
+    return {
+        "site": result["site"],
+        "biome": result["biome"],
+        "cells": {k: history[k]["n_cells"] for k in (STABLE, CLEARING) if k in history},
+        "seasons": by_season,
+        "best_season": best,
+        "fall_recall_mostly_cleared": bins[-1].get("recall"),
+        "fall_fusion_mean_recall": {k: round(sum(v) / len(v), 3) for k, v in fusion.items()},
+    }
+
+
+def main_summary(argv: list[str] | None = None) -> int:
+    """Summarize every site result in a directory into one table."""
+    import argparse
+    import json
+    from pathlib import Path
+
+    from understory_core.public_coherence import SITES
+
+    parser = argparse.ArgumentParser(
+        prog="understory-public-summary", description=main_summary.__doc__
+    )
+    parser.add_argument("--dir", type=Path, default=Path("results/public-coherence"))
+    args = parser.parse_args(argv)
+    rows = []
+    for name in SITES:
+        path = args.dir / f"{name}.json"
+        result = json.loads(path.read_text()) if path.exists() else {}
+        row = site_summary(result) if result.get("detection", {}).get("seasons") else None
+        if row and row["seasons"]:  # a site with too few clearings has no scores
+            rows.append(row)
+    out = args.dir / "summary.json"
+    out.write_text(
+        json.dumps({"positive": CLEARING, "negative": STABLE, "sites": rows}, indent=2) + "\n"
+    )
+    print(f"wrote {out}")
+    for row in rows:
+        best = row["best_season"]
+        fall = row["seasons"].get("fall", {})
+        print(
+            f"{row['site']:22s} fall AUC {fall.get('auc')} recall {fall.get('recall_1pct')}  "
+            f"best {best} AUC {row['seasons'].get(best, {}).get('auc')} "
+            f"recall {row['seasons'].get(best, {}).get('recall_1pct')}  "
+            f"fusion {row['fall_fusion_mean_recall']}"
+        )
     return 0

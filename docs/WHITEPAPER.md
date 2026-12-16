@@ -61,6 +61,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
 7. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
    Virginia against 0.07 in summer), so a single forest baseline would read
    the season as a change.
+8. Across twelve forests (section 4.8) the same single value works where
+   clearing is wholesale, with AUC 0.92–0.98 at seven sites, and fails
+   where loss is small, seasonal or fire-driven: by the end of the year,
+   AUC is 0.62 in the Congo basin and in Guatemala's Petén, where 2020
+   clearings are visible in June–August and fade as pasture grows back.
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -68,6 +73,62 @@ things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, and a testable prediction of how much
 more slowly forest should decorrelate at L-band.
+
+## Why this matters, and to whom
+
+Most of the world's forest loss happens where it is hard to watch: under
+cloud for half the year, far from roads, and often outside the law. Optical
+satellites built the global picture of deforestation, but they see the top
+of the canopy on clear days. NISAR is the first free radar mission that
+will see almost every forest every 12 days whatever the weather, at a
+wavelength that reaches into the canopy. Whether that becomes a working
+disturbance alert depends on details nobody has measured in the open yet.
+Understory exists to measure them in public, with code anyone can rerun,
+before people start to rely on the product.
+
+The people who need the answer are:
+
+- **protected-area managers and conservation groups**, who need to know
+  when forest inside a reserve goes, during the wet season as well as the
+  dry;
+- **national forest-monitoring teams**, who report forest loss for climate
+  finance and need numbers they can defend;
+- **companies and auditors checking deforestation-free supply chains**, who
+  need evidence that holds up for cloudy regions;
+- **researchers and journalists studying illicit land use**, such as
+  forest cleared to launder money or claim land, where published work
+  already shows a measurable share of loss (section 6);
+- **the NISAR science team and users**, who need an independent, public
+  check of what L-band adds.
+
+What the real data has taught so far is mostly not obvious:
+
+1. **At C-band, clearing makes coherence go up, not down.** Forest is
+   already at the noise floor, so a detector that looks only for a fall
+   misses clearings. The software now looks both ways.
+2. **What removed the forest decides which radar measurement sees it.**
+   Clear-cuts in boreal and conifer forest show in coherence; fire and
+   conversion in Bolivia's dry forest show in backscatter (83 % against
+   34 % of clearings found). No single signal works everywhere.
+3. **Timing is half the problem.** In Honduras and Guatemala the 2020
+   clearings stand out in June–August and have faded by
+   September–November, when pasture grows back. A year-end composite
+   misses most of them; a 12-day watch would not have to.
+4. **Thresholds do not travel.** A model's ranking carries from one forest
+   to another, its threshold does not, so every region needs local
+   calibration.
+5. **Narrow and partial loss is mostly invisible at about 90 m.** That
+   covers selective logging and the roads that open forest to everything
+   else, and it is where L-band and finer resolution have to earn their
+   keep.
+6. **Some places defeat this method outright.** At the Congo basin site,
+   no season separates 2020 loss from standing forest better than AUC
+   0.73, and fully cleared cells are found 7 % of the time.
+
+How far it can go: section 8 gives a script that runs the first real
+NISAR comparison on anyone's computer with a free NASA login, and section
+6 lists the measurements that would turn each lesson into a tested design
+rule.
 
 ## 1. The problem
 
@@ -151,7 +212,7 @@ Every [REAL] number below comes from the first three rows, through
 ## 4. Real results at C-band [REAL]
 
 **Method.** For each 1° × 1° site, every 3-arcsecond cell (about 93 m by
-93 m × cos latitude; 0.6–0.9 ha at these sites) is labelled with its land
+93 m × cos latitude; 0.4–0.9 ha at these sites) is labelled with its land
 cover and its forest-loss history:
 
 - `stable-forest`: at least 70 % canopy in 2000 and no loss through 2023;
@@ -313,6 +374,81 @@ December–February and 0.07 in June–August. A detector with one forest
 baseline would read every autumn leaf-off as a widespread change. The
 baseline has to be seasonal, or the detector has to compare like seasons.
 
+### 4.8 Twelve forests: where it works and where it does not
+
+Sections 4.3–4.7 describe the first three sites in detail. The same
+analysis, unchanged, was then run on nine more 1° tiles chosen for
+different kinds of forest loss: oil-palm and pulpwood frontiers in Riau and
+Central Kalimantan (Indonesia), smallholder clearing in the Congo basin
+(DR Congo), dry forest in Bolivia's Chiquitania, managed boreal forest in
+Alberta and Sweden, southern pine plantations in Georgia, and two Central
+American forest frontiers that include protected areas, in Honduras's
+Mosquitia and Guatemala's Petén. (A fourth original tile in Mexico's
+Sierra Madre has too few 2020 clearings to score.) One 12-day coherence
+value against stable forest, recall at ≤ 1 % false alarms, and the
+combined coherence-and-backscatter model of section 4.5 (mean of the two
+held-out halves):
+
+| Site | Sep–Nov AUC | Sep–Nov recall | Best season (AUC, recall) | Recall, cells 75–100 % cleared | Combined model recall |
+|---|---|---|---|---|---|
+| Alberta, boreal | 0.98 | 70 % | Sep–Nov | 78 % | 91 % |
+| Pará, Brazil | 0.97 | 81 % | Sep–Nov | 85 % | 94 % |
+| Oregon Coast Range | 0.97 | 69 % | Sep–Nov | 76 % | 77 % |
+| Virginia | 0.96 | 62 % | Sep–Nov | 72 % | 79 % |
+| Sweden, boreal | 0.96 | 53 % | Sep–Nov | 63 % | 56 % |
+| Central Kalimantan | 0.92 | 57 % | Sep–Nov | 67 % | 50 % |
+| Chiquitania, Bolivia | 0.92 | 25 % | Sep–Nov | 28 % | 81 % |
+| Georgia, pine | 0.87 | 38 % | Sep–Nov | 43 % | 62 % |
+| Riau, Sumatra | 0.77 | 28 % | Mar–May (0.81, 35 %) | 30 % | 50 % |
+| Mosquitia, Honduras | 0.75 | 10 % | Jun–Aug (0.87, 29 %) | 13 % | 26 % |
+| Petén, Guatemala | 0.62 | 4 % | Jun–Aug (0.79, 11 %) | 5 % | 13 % |
+| Congo basin, DR Congo | 0.62 | 5 % | Mar–May (0.73, 15 %) | 7 % | 10 % |
+
+Four patterns:
+
+- **Wholesale clearing in managed and frontier forest is found.** Boreal,
+  temperate and Amazon-frontier sites reach AUC 0.96–0.98 and find half to
+  four-fifths of clearings at 1 % false alarms with a single value.
+- **The measurement has to match the disturbance.** In Chiquitania
+  coherence ranks clearings well (AUC 0.92) but finds a quarter of them at
+  1 % false alarms. Fitted on half the tile, a backscatter model finds
+  83 % and a coherence model 34 %; in Sweden the reverse holds (6 % and
+  55 %). Chiquitania burned widely in
+  2019–2020, so much of its 2020 loss is likely fire-killed forest, which
+  may leave standing dead stems that keep coherence low while VH
+  backscatter falls. Hansen does not label the cause, so this is a likely
+  explanation, not a measured one.
+- **The clearing calendar matters.** In Mosquitia, mean 12-day coherence of
+  2020 clearings is 0.06 in Dec–Feb, 0.17 in Jun–Aug and 0.10 in Sep–Nov,
+  against 0.06 for stable forest throughout; Petén shows the same rise and
+  fall at lower levels. That fits the regional practice of felling in the
+  dry season, burning, then sowing pasture that grows back in the rains,
+  but the labels do not record dates within the year. Hurricanes Eta and
+  Iota crossed Honduras in November 2020 and may add storm damage to the
+  2020 loss there. In Riau, 2020 clearings are already twice as coherent
+  as stable forest in Dec–Feb (0.09 against 0.04), so many were likely
+  disturbed before 2020 and the year-of-loss label is late.
+- **Some loss is not seen at all.** At the Congo basin site, cells that
+  Hansen records as 75–100 % cleared in 2020 are found 7 % of the time at
+  1 % false alarms, and no season or feature set does much better. Why is
+  open: small rotating plots inside 90 m cells, felled trees left in place,
+  and loss after the last season in the data are all possible.
+
+Cross-site transfer (section 4.6) was rerun with all twelve sites
+(`results/public-coherence/transfer-all-*.json`). In September–November,
+a coherence model fitted on the other eleven sites pooled reaches AUC
+0.94–0.98 at the five sites where a local fit also works well, and its
+threshold, set for 1 % false alarms where it was fitted, gives 0–13 %
+at a new site. A model fitted at any single other site gives 0–92 %,
+with a third of the 132 cases above 5 % and another third below 0.2 %.
+Pooling many forests narrows the miss but does not remove it, so local
+calibration stays necessary. Transfer also exposes label problems: in
+Riau, where 2020 loss was already visible in the winter baseline, the
+pooled coherence model falls to AUC 0.58 against 0.77 for one value read
+locally. The table above is
+`results/public-coherence/summary.json`, written by
+`understory-public-summary`.
+
 ## 5. Synthetic results [SYNTHETIC]
 
 These test the code, not the thesis. Each runs in CI from one `make`
@@ -336,13 +472,47 @@ NISAR's threshold requirement is to map the area of disturbance and
 recovery annually at the hectare scale, with 80 % classification accuracy
 for changes of more than 50 % in woody canopy cover ([NASA, NISAR mission
 requirements](https://science.nasa.gov/mission/nisar/mission-requirements)).
-Section 4.3 uses close to the same scale (0.6–0.9 ha cells) and the same
+Section 4.3 uses close to the same scale (0.4–0.9 ha cells) and the same
 50 % threshold, on free C-band data, with code anyone can rerun, and
 section 4.4 shows how recall falls below that threshold. An L-band
 product should do clearly better than this. If it does not at a given
 site, that is worth knowing early. The two are not the same test: our
 score is a ranking per cell, and NISAR's accuracy definition should be
 checked before quoting one against the other.
+
+**Forest loss nobody reports: trafficking, storms and hidden roads.**
+Published work shows why cloud-proof, frequent observation matters beyond
+legal clearing. In Honduras, Guatemala and Nicaragua, cocaine trafficking
+may account for 15–30 % of annual national forest loss over 2000–2014, and
+30–60 % of that loss fell inside protected areas (Sesnie et al. 2017).
+Regression across 50 sub-national units links trafficking measures to
+forest loss beyond what conventional drivers explain (Tellman et al.
+2020); the mechanism is clearing for pasture to launder money and claim
+land (McSweeney et al. 2014). Separately, volunteers tracing roads on
+imagery across Borneo, Sumatra and New Guinea mapped 1.37 million km of
+roads, 3–7 times more than the main global road maps hold, and found
+forest loss rises steeply as roads first appear (Engert et al. 2024).
+
+Our real results speak to both, at area level:
+
+- In the two Central American tiles, which include reserves where this
+  literature finds trafficking-linked loss, 2020 clearings are visible in
+  12-day coherence mainly in June–August and fade by the end of the year
+  (section 4.8) [REAL]. An annual composite undercounts them; a detector
+  that watches each 12-day pass through the clearing season would not.
+  This is a measurement of how fast the evidence fades, which applies to
+  any rapid pasture conversion whoever is behind it.
+- A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
+  measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
+  [REAL]. One coherence value per cell will therefore miss most cells a
+  new road crosses. Roads are long and continuous, so scoring along lines
+  rather than per cell, and L-band's deeper penetration under a closing
+  canopy, are the obvious next tests [PREDICTION, untested].
+
+Radar shows where and when forest went, not who cleared it or why.
+Understory reports area-level statistics and methods; attributing a
+clearing to a cause is work for field research and accountable
+institutions, and the tool is not built to make that call.
 
 **A testable L-band prediction [PREDICTION].** If forest decorrelation
 over time comes mainly from scatterers moving at random, the decay time
@@ -395,8 +565,13 @@ breaks, before anyone commits to hardware.
 
 - **No NISAR data yet.** Every real number is C-band. Section 8 explains
   why.
-- **Four sites, one year.** These are case studies, and coherence comes
-  from a single year (Dec 2019–Nov 2020).
+- **Twelve sites, one year.** These are case studies, chosen by hand, and
+  coherence comes from a single year (Dec 2019–Nov 2020). Twelve 1° tiles
+  are not a sample of the world's forests.
+- **Loss without a cause.** Hansen records that tree cover went, not why.
+  Fire, storms (Eta and Iota in Honduras, November 2020), clearing and
+  plantation harvest are mixed in the 2020 class, and the explanations
+  offered in section 4.8 are likely, not measured.
 - **Seasonal medians.** Each value is a median over a season's pairs, which
   is smoother than one pair. Single-pair detection will be noisier.
 - **Year of loss, not date.** Hansen gives the year a loss was first seen
@@ -449,13 +624,23 @@ make paper              # figures and Croissant metadata from the reports
 
 ## References
 
+- Engert, J. E., et al. (2024). Ghost roads and the destruction of
+  Asia-Pacific tropical forests. *Nature* 629, 370–375.
 - Hansen, M. C. et al. High-resolution global maps of 21st-century forest
   cover change. *Science* 342, 850–853 (2013). Data v1.11.
 - Kellndorfer, J., Cartus, O., Lavalle, M. et al. Global seasonal
   Sentinel-1 interferometric coherence and backscatter data set.
   *Scientific Data* 9, 73 (2022).
+- McSweeney, K., et al. (2014). Drug policy as conservation policy:
+  narco-deforestation. *Science* 343, 489–490.
 - NASA. NISAR mission requirements.
   https://science.nasa.gov/mission/nisar/mission-requirements
+- Sesnie, S. E., et al. (2017). A spatio-temporal analysis of forest loss
+  related to cocaine trafficking in Central America. *Environmental
+  Research Letters* 12, 054015.
+- Tellman, B., et al. (2020). Illicit drivers of land use change:
+  narcotrafficking and forest loss in Central America. *Global
+  Environmental Change*, 102092.
 - Zanaga, D. et al. ESA WorldCover 10 m 2020 v100 (2021).
   doi:10.5281/zenodo.5571936.
 - Zebker, H. A. and Villasenor, J. Decorrelation in interferometric radar
