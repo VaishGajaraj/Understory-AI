@@ -136,6 +136,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     better than clearing for pasture. A land-cover label cannot settle
     it: WorldCover 2021 still calls most 2020 loss tree cover at every
     site, even in clear-cut Pará (section 4.20).
+21. A late year-of-loss label can make a detector look worse than it
+    is. In Riau, 37 % of the loss Hansen dates to 2020 already looks open
+    in December–February, against 1 % of forest cut in 2022–2023. The
+    watch finds 12 % of that part and 60 % of the rest. Elsewhere loss
+    that opened early is found about as often or more (section 4.20).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -530,7 +535,8 @@ Four patterns:
   Iota crossed Honduras in November 2020 and may add storm damage to the
   2020 loss there. In Riau, 2020 clearings are already twice as coherent
   as stable forest in Dec–Feb (0.09 against 0.04), so many were likely
-  disturbed before 2020 and the year-of-loss label is late.
+  disturbed before 2020 and the year-of-loss label is late; section 4.20
+  measures how much that costs.
 - **Some loss is not seen at all.** At the Congo basin site, cells that
   Hansen records as 75–100 % cleared in 2020 are found 7 % of the time at
   1 % false alarms, and no season or feature set does much better. Why is
@@ -1223,6 +1229,23 @@ marks as lost. Parts with fewer than 100 cells are shown as –.
   Riau (30 % on both signals) and Alberta (19 % and 30 %). In Riau that
   fits the late year-of-loss label noted in section 4.8; in Alberta it
   fits winter logging on frozen ground, though the labels carry no dates.
+- **Loss that opened before the year began costs recall only in Riau.**
+  Counting a cell as already open when its Dec–Feb coherence is higher,
+  or its VH darker, than 99 % of stable forest (which flags about 2 % of
+  stable forest), 37 % of Riau's 2020 loss and 36 % of Alberta's is
+  already open. The test picks out early opening, not the kind of place
+  that gets cut: forest cut in 2022–2023 at the same sites is flagged
+  0.2–1 % of the time, and forest cut in 2016–2018 in Alberta 76 %. The
+  two sites then part ways. In Riau the watch finds 12 % of the early
+  part and 60 % of the rest, so a late label pulls its measured recall
+  from about 60 % to 43 %. In Alberta it finds 75 % of both. In Oregon,
+  Virginia, Sweden and Georgia, where 6–16 % opened early, it finds the
+  early part more often (72–79 % against 36–66 %), because a felled stand
+  stays coherent through the growing season. Central Kalimantan (39 %
+  against 61 %) and Chiquitania (44 % against 81 %, on 5 % of its loss)
+  lose a little. The open part is chosen from radar data, so the split
+  is a diagnostic, not a fair recall; in Virginia, forest cut in later
+  years is flagged 7 % of the time, so the test is looser there.
 - **Land that has become something else is found.** Where WorldCover
   maps a 2020 loss cell as grassland, cropland or shrubland, the watch
   finds 69–99 % of them at nine of the ten sites with enough to measure;
@@ -1308,6 +1331,7 @@ step measured on the twelve sites [REAL]:
 | Which signal | Watch VV coherence and the VH backscatter drop together, every season | Mean recall 48 % to 57 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
+| Before scoring | Count how much labelled loss already looks open in the baseline season | Separates detector misses from label timing: Riau's 43 % is about 60 % on loss that opened during the year | Nothing extra; uses the same winter data | 4.20 |
 | What it will miss | Large losses that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 

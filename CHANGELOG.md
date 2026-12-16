@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Loss that opened before the year.** `understory-miss-anatomy` flags
+  2020 loss that already looks open in December–February on either
+  signal, checks the test against forest cut in later and earlier years,
+  and reports the watch's recall on each part. In Riau 37 % of 2020 loss
+  opened early and is found 12 % of the time, against 60 % for the rest.
+  Whitepaper section 4.20 and finding 21.
 - **WorldCover 2021, a year on.** `read_worldcover` takes a year (2020
   v100 or 2021 v200), and `understory-miss-anatomy` reports, for loss
   mapped as tree cover in 2020, the share still tree cover in 2021,

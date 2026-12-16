@@ -390,6 +390,12 @@ earlier seasons.
     and Sweden, so the label is weak evidence that forest stands; within
     Petén it keeps 90 % of missed loss as tree cover against 46 % of
     found loss (`tree cover 2020, still tree cover 2021`).
+35. **In Riau a third of 2020 loss was open before 2020 began.** 37 % of
+    it is more coherent or darker in VH in Dec–Feb than 99 % of stable
+    forest, against 1 % of forest cut in 2022–2023. The watch finds 12 %
+    of that part and 60 % of the rest. Alberta has as large an early part
+    (36 %) and finds 75 % of both; at the managed-forest sites early cuts
+    are found more often (`opened early, either signal`).
 
 ## What this means for the detector
 

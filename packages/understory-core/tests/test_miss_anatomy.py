@@ -98,3 +98,37 @@ def test_worldcover_url_picks_the_version_for_each_year():
     assert worldcover_url("N15W093", 2021).endswith(
         "/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15W093_Map.tif"
     )
+
+
+def test_opened_early_flags_cells_open_in_winter_and_about_two_percent_of_stable():
+    rng = np.random.default_rng(1)
+    shape = (200, 200)
+    stable = np.ones(shape, bool)
+    stable[:20] = False  # cleared rows
+    coherence = rng.normal(0.05, 0.01, shape)
+    vh = rng.normal(-13.0, 0.5, shape)
+    coherence[:10] += 0.2  # the first ten rows were opened before winter
+    early = ma.opened_early(coherence, vh, stable)
+    assert early[:10].all()
+    assert 0.01 < early[stable].mean() < 0.03
+
+
+def test_early_split_reports_controls_and_withholds_small_parts():
+    shape = (50, 50)
+    cleared = np.zeros(shape, bool)
+    cleared[:20] = True
+    stable = ~cleared
+    early = np.zeros(shape, bool)
+    early[:10] = True  # half the loss opened early
+    flagged = np.zeros(shape, bool)
+    flagged[10:20] = True  # the watch finds only the rest
+    later = np.zeros(shape, bool)
+    later[30:35] = True
+    tiny = np.zeros(shape, bool)
+    tiny[40, :3] = True
+    out = ma.early_split(flagged, cleared, stable, early, {"later": later, "tiny": tiny})
+    assert out["open share"] == 0.5
+    assert out["found, open"] == 0.0
+    assert out["found, not open"] == 1.0
+    assert out["open share, later"] == 0.0
+    assert "open share, tiny" not in out

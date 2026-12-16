@@ -18,6 +18,7 @@ newer algorithm, so this mixes real change with method change.
 
 It also reports two checks on the reading itself: how many 2020 clearings
 already look open in December-February (so were cut before the baseline),
+with the share the watch finds among those and among the rest,
 and the best single season and signal picked after the fact, an upper
 bound on what any one rule could have found.
 """
@@ -51,6 +52,7 @@ PATCH_BINS = ((1, 5), (5, 25), (25, 100), (100, None))
 SHARE_BINS = ((0.5, 0.75), (0.75, 0.95), (0.95, None))
 MIN_GROUP_CELLS = 100
 TREE_COVER = 10  # WorldCover class code
+EARLY_CONTROLS = ("forest-cut-later", "cut-2016-2018")
 
 
 def patch_sizes(mask: np.ndarray) -> np.ndarray:
@@ -141,6 +143,50 @@ def open_before_baseline(
     return out
 
 
+def opened_early(coherence: np.ndarray, vh: np.ndarray, stable: np.ndarray) -> np.ndarray:
+    """Cells that already look open in Dec-Feb on either signal.
+
+    A cell counts when its winter coherence is higher, or its winter VH
+    backscatter darker, than 99 % of stable forest. On stable forest this
+    flags about 2 % by construction.
+    """
+    cutoff = 1.0 - FALSE_ALARM_RATE
+    winter = np.isfinite(coherence) & np.isfinite(vh)
+    high = stable_rank(coherence, stable & winter) > cutoff
+    dark = stable_rank(-vh, stable & winter) > cutoff
+    return winter & (high | dark)
+
+
+def early_split(
+    flagged: np.ndarray,
+    cleared: np.ndarray,
+    stable: np.ndarray,
+    early: np.ndarray,
+    controls: dict[str, np.ndarray],
+) -> dict[str, float | int]:
+    """What share of 2020 loss looked open before the year, and how each part fares.
+
+    ``controls`` are other loss histories; their open share says whether the
+    test is specific (forest cut in later years should sit near chance) and
+    sensitive (forest cut years earlier should not). The recall split is a
+    diagnostic: the open part is chosen from radar data, so neither number
+    is a fair recall on its own.
+    """
+    open_cleared = cleared & early
+    out: dict[str, float | int] = {
+        "open share": round(float(early[cleared].mean()), 4),
+        "chance, stable forest": round(float(early[stable].mean()), 4),
+        "n open": int(open_cleared.sum()),
+        "found, not open": round(float(flagged[cleared & ~early].mean()), 4),
+    }
+    if open_cleared.sum() >= MIN_GROUP_CELLS:
+        out["found, open"] = round(float(flagged[open_cleared].mean()), 4)
+    for name, mask in controls.items():
+        if mask.sum() >= MIN_GROUP_CELLS:
+            out[f"open share, {name}"] = round(float(early[mask].mean()), 4)
+    return out
+
+
 def still_tree_cover(
     flagged: np.ndarray,
     cleared: np.ndarray,
@@ -197,6 +243,7 @@ def site_anatomy(site: Site) -> dict[str, Any]:
     score = watch_scores(ranks)[WATCH]
     threshold, found = recall_at_rate(score[cleared], score[stable], FALSE_ALARM_RATE)
     flagged = score > threshold
+    winter_both = winter & np.isfinite(vh[BASELINE])
     cover = read_worldcover(site)
     parts = groups(cover, patch_sizes(masks[CLEARING]), hansen[CLEARING])
     return {
@@ -206,6 +253,13 @@ def site_anatomy(site: Site) -> dict[str, Any]:
         "best single, picked after the fact": best_single(ranks, stable, cleared),
         "open before baseline": open_before_baseline(
             coherence[BASELINE], vh[BASELINE], stable & winter, cleared & winter
+        ),
+        "opened early, either signal": early_split(
+            flagged,
+            cleared & winter_both,
+            stable & winter_both,
+            opened_early(coherence[BASELINE], vh[BASELINE], stable),
+            {name: masks[name] & valid & winter_both for name in EARLY_CONTROLS},
         ),
         "season means [stable, cleared]": season_means(
             {"coherence": grow_coh, "vh dB": vh, "vv dB": vv}, stable, cleared
