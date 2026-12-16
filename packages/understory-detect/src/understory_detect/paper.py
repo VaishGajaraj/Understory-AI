@@ -746,6 +746,119 @@ def real_partial_clearing(benchmarks: Path) -> Figure | None:
     return Figure("real-partial-clearing", title, caption, paths, svg.render(title), rows)
 
 
+SITE_SHORT_TITLES = {
+    "amazon-para": "Para, Brazil",
+    "oregon-coast-range": "Oregon Coast Range",
+    "eastern-woodland": "Virginia",
+    "sumatra-riau": "Riau, Sumatra",
+    "central-kalimantan": "Central Kalimantan",
+    "congo-basin": "Congo basin",
+    "bolivia-chiquitania": "Chiquitania, Bolivia",
+    "alberta-boreal": "Alberta, boreal",
+    "sweden-boreal": "Sweden, boreal",
+    "georgia-pine": "Georgia, pine",
+    "honduras-moskitia": "Mosquitia, Honduras",
+    "guatemala-peten": "Peten, Guatemala",
+}
+THRESHOLD_CHOICES = (
+    ("plain", "threshold set 50 km away"),
+    ("self", "threshold set on the watched forest"),
+)
+
+
+def real_threshold_choice(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 false alarms and recall for a borrowed and a self-set threshold."""
+    path = benchmarks.parent / "results" / "public-coherence" / "matched-calibration.json"
+    if not path.exists():
+        return None
+    report = _load(path)
+    directions = ("east-sets-west", "west-sets-east")
+    rows = []
+    for site in report["sites"]:
+        if any("status" in site.get(d, {"status": "missing"}) for d in directions):
+            continue
+        row: dict[str, Any] = {"site": site["site"]}
+        for key, _ in THRESHOLD_CHOICES:
+            row[f"{key}_false_alarm_worst"] = max(
+                site[d][f"{key} year-end false_alarm"] for d in directions
+            )
+            row[f"{key}_recall_mean"] = round(
+                sum(site[d][f"{key} year-end recall"] for d in directions) / 2, 4
+            )
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["plain_false_alarm_worst"])
+    title = "Real Sentinel-1 data: a borrowed threshold overshoots, a self-set one finds less"
+    row_h = 22
+    top = 76
+    height = top + row_h * len(rows) + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, [(label, SERIES[k]) for k, (_, label) in enumerate(THRESHOLD_CHOICES)])
+    plot_h = row_h * len(rows)
+    fa_max = max(0.02, max(r["plain_false_alarm_worst"] for r in rows) * 1.1)
+    fa = Axes(svg, 170, top, 270, plot_h, (0.0, fa_max), (0.0, 1.0))
+    rc = Axes(svg, 490, top, 270, plot_h, (0.0, 1.0), (0.0, 1.0))
+    fa_ticks = [t for t in nice_ticks(0.0, fa_max) if t <= fa_max]
+    for axes, ticks, label in (
+        (fa, fa_ticks, "false alarms, worse direction"),
+        (rc, [0.0, 0.25, 0.5, 0.75, 1.0], "2020 clearings found, mean of directions"),
+    ):
+        for tick in ticks:
+            x = axes.sx(tick)
+            svg.line(x, top, x, top + plot_h, GRID)
+        svg.line(axes.left, top + plot_h, axes.left + axes.width, top + plot_h, AXIS)
+        for tick in ticks:
+            svg.text(
+                axes.sx(tick),
+                top + plot_h + 16,
+                f"{round(tick * 100, 1):g}%",
+                size=10,
+                anchor="middle",
+                colour=TEXT_MUTED,
+            )
+        svg.text(
+            axes.left + axes.width / 2,
+            top + plot_h + 34,
+            label,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    target = fa.sx(REAL_FALSE_ALARM_TARGET)
+    svg.add(
+        f"<line x1='{_num(target)}' y1='{_num(top - 6)}' x2='{_num(target)}' "
+        f"y2='{_num(top + plot_h)}' stroke='{TEXT_MUTED}' stroke-width='1' "
+        "stroke-dasharray='4 3'/>"
+    )
+    svg.text(target, top - 10, "1% target", size=10, anchor="middle", colour=TEXT_MUTED)
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            162, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        for axes, field_name in ((fa, "false_alarm_worst"), (rc, "recall_mean")):
+            xs = [axes.sx(row[f"{key}_{field_name}"]) for key, _ in THRESHOLD_CHOICES]
+            svg.line(min(xs), y, max(xs), y, AXIS, 2)
+            for k, x in enumerate(xs):
+                svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "12-day Sentinel-1 VV coherence, Sep - Nov 2020; east and west halves of each tile, "
+        "1,000 stable cells, 50 draws. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the threshold is set either from 1,000 stable-forest cells in the other "
+        "half of the tile or from 1,000 cells of the watched half's own forest, with no labels "
+        "for 2020, aiming at 1% false alarms. Left: false alarms on stable forest in the worse "
+        "of the two directions. Right: share of 2020 clearings found, averaged over both."
+    )
+    return Figure("real-threshold-choice", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -753,6 +866,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     polygon_evidence,
     real_clearing_coherence,
     real_partial_clearing,
+    real_threshold_choice,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -761,6 +875,7 @@ FIGURE_NAMES = [
     "polygon-evidence",
     "real-clearing-coherence",
     "real-partial-clearing",
+    "real-threshold-choice",
 ]
 
 

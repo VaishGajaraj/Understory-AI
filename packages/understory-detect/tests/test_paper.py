@@ -105,7 +105,29 @@ def _benchmarks(root: Path) -> Path:
     _write(bench / "synthetic-geometry/reports/evidence-stress.json", _evidence())
     for k, site in enumerate(paper.REAL_SITES):
         _write(root / "results/public-coherence" / f"{site}.json", _real(site, k))
+    _write(root / "results/public-coherence/matched-calibration.json", _choice())
     return bench
+
+
+def _choice() -> dict[str, Any]:
+    def direction(plain_fa: float) -> dict[str, float]:
+        return {
+            "plain year-end false_alarm": plain_fa,
+            "self year-end false_alarm": 0.008,
+            "plain year-end recall": 0.6,
+            "self year-end recall": 0.4,
+        }
+
+    return {
+        "sites": [
+            {
+                "site": site,
+                "east-sets-west": direction(0.01 * (k + 1)),
+                "west-sets-east": direction(0.005),
+            }
+            for k, site in enumerate(paper.REAL_SITES)
+        ]
+    }
 
 
 def _real(site: str, k: int) -> dict[str, Any]:
