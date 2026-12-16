@@ -642,6 +642,12 @@ earlier seasons.
     and Madagascar tiles, where under a third of a percent of forest was
     cleared, 3 % of alerts are real. The decay grade held at five of six
     and failed in Mato Grosso (AUC 0.57) (`watch-new-sites.json`).
+77. **Last year's loss map forecasts the share of real alerts.** With
+    the study sites' mean recall (33 %) and false-alarm rate (0.38 %)
+    and the 2019 cleared share of closed forest, the forecast calls
+    whether most alerts are real at 19 of 23 tiles, with a mean miss of
+    14 points. Where under half a percent was cleared it forecast 3–28 %
+    and the watch gave 3–10 % (`precision-forecast.json`).
 
 ## What this means for the detector
 

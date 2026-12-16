@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Real-alert forecast.** `understory-precision-forecast` forecasts
+  each tile's share of real alerts from Hansen's 2019 loss and the study
+  sites' mean recall and false-alarm rate, and checks it against what the
+  watch gave at 23 tiles (whitepaper section 4.62, finding 63, lesson
+  37). It calls the majority right at 19. The recipe is now section 4.63.
 - **New-site test of the watch.** `understory-watch-new-sites` runs the
   section 4.19 watch and the section 4.59 grade at six more tiles never
   used before, against predictions committed first (whitepaper section

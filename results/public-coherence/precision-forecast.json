@@ -1,0 +1,313 @@
+{
+  "question": "forecast the share of real alerts from last year's loss map",
+  "formula": "r q / (r q + f (1 - q))",
+  "recall r, mean of the twelve study sites": 0.3323,
+  "false-alarm rate f, mean of the twelve study sites": 0.00384,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "group": "study",
+      "cleared share 2019": 0.01615,
+      "cleared share 2020": 0.03017,
+      "alerts on 2020 clearing": 6291,
+      "false alarms": 1808,
+      "real share": 0.7768,
+      "forecast from 2019 loss": 0.5867,
+      "forecast from 2020 loss": 0.7291,
+      "majority call right": true
+    },
+    {
+      "site": "oregon-coast-range",
+      "group": "study",
+      "cleared share 2019": 0.01807,
+      "cleared share 2020": 0.01814,
+      "alerts on 2020 clearing": 3561,
+      "false alarms": 1943,
+      "real share": 0.647,
+      "forecast from 2019 loss": 0.6142,
+      "forecast from 2020 loss": 0.6152,
+      "majority call right": true
+    },
+    {
+      "site": "eastern-woodland",
+      "group": "study",
+      "cleared share 2019": 0.01751,
+      "cleared share 2020": 0.01633,
+      "alerts on 2020 clearing": 3664,
+      "false alarms": 1024,
+      "real share": 0.7816,
+      "forecast from 2019 loss": 0.6066,
+      "forecast from 2020 loss": 0.5895,
+      "majority call right": true
+    },
+    {
+      "site": "sumatra-riau",
+      "group": "study",
+      "cleared share 2019": 0.0531,
+      "cleared share 2020": 0.07362,
+      "alerts on 2020 clearing": 1541,
+      "false alarms": 223,
+      "real share": 0.8736,
+      "forecast from 2019 loss": 0.8291,
+      "forecast from 2020 loss": 0.873,
+      "majority call right": true
+    },
+    {
+      "site": "central-kalimantan",
+      "group": "study",
+      "cleared share 2019": 0.01136,
+      "cleared share 2020": 0.01454,
+      "alerts on 2020 clearing": 3753,
+      "false alarms": 1355,
+      "real share": 0.7347,
+      "forecast from 2019 loss": 0.4984,
+      "forecast from 2020 loss": 0.5606,
+      "majority call right": false
+    },
+    {
+      "site": "congo-basin",
+      "group": "study",
+      "cleared share 2019": 0.00225,
+      "cleared share 2020": 0.00205,
+      "alerts on 2020 clearing": 1096,
+      "false alarms": 9866,
+      "real share": 0.1,
+      "forecast from 2019 loss": 0.163,
+      "forecast from 2020 loss": 0.1509,
+      "majority call right": true
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "group": "study",
+      "cleared share 2019": 0.01223,
+      "cleared share 2020": 0.01256,
+      "alerts on 2020 clearing": 4959,
+      "false alarms": 3353,
+      "real share": 0.5966,
+      "forecast from 2019 loss": 0.5171,
+      "forecast from 2020 loss": 0.5238,
+      "majority call right": true
+    },
+    {
+      "site": "alberta-boreal",
+      "group": "study",
+      "cleared share 2019": 0.01612,
+      "cleared share 2020": 0.02346,
+      "alerts on 2020 clearing": 4343,
+      "false alarms": 785,
+      "real share": 0.8469,
+      "forecast from 2019 loss": 0.5863,
+      "forecast from 2020 loss": 0.6752,
+      "majority call right": true
+    },
+    {
+      "site": "sweden-boreal",
+      "group": "study",
+      "cleared share 2019": 0.02303,
+      "cleared share 2020": 0.02451,
+      "alerts on 2020 clearing": 2148,
+      "false alarms": 1994,
+      "real share": 0.5186,
+      "forecast from 2019 loss": 0.671,
+      "forecast from 2020 loss": 0.6849,
+      "majority call right": true
+    },
+    {
+      "site": "georgia-pine",
+      "group": "study",
+      "cleared share 2019": 0.04347,
+      "cleared share 2020": 0.03467,
+      "alerts on 2020 clearing": 1302,
+      "false alarms": 627,
+      "real share": 0.675,
+      "forecast from 2019 loss": 0.7972,
+      "forecast from 2020 loss": 0.7565,
+      "majority call right": true
+    },
+    {
+      "site": "honduras-moskitia",
+      "group": "study",
+      "cleared share 2019": 0.01979,
+      "cleared share 2020": 0.02105,
+      "alerts on 2020 clearing": 2439,
+      "false alarms": 2156,
+      "real share": 0.5308,
+      "forecast from 2019 loss": 0.6359,
+      "forecast from 2020 loss": 0.6504,
+      "majority call right": true
+    },
+    {
+      "site": "guatemala-peten",
+      "group": "study",
+      "cleared share 2019": 0.01946,
+      "cleared share 2020": 0.04227,
+      "alerts on 2020 clearing": 2031,
+      "false alarms": 2649,
+      "real share": 0.434,
+      "forecast from 2019 loss": 0.6319,
+      "forecast from 2020 loss": 0.7924,
+      "majority call right": false
+    },
+    {
+      "site": "rondonia",
+      "group": "new, section 4.60",
+      "cleared share 2019": 0.02765,
+      "cleared share 2020": 0.01843,
+      "alerts on 2020 clearing": 2895,
+      "false alarms": 1616,
+      "real share": 0.6418,
+      "forecast from 2019 loss": 0.711,
+      "forecast from 2020 loss": 0.619,
+      "majority call right": true
+    },
+    {
+      "site": "paraguay-chaco",
+      "group": "new, section 4.60",
+      "cleared share 2019": 0.00037,
+      "cleared share 2020": 0.00047,
+      "alerts on 2020 clearing": 12,
+      "false alarms": 275,
+      "real share": 0.0418,
+      "forecast from 2019 loss": 0.0308,
+      "forecast from 2020 loss": 0.0388,
+      "majority call right": true
+    },
+    {
+      "site": "finland-boreal",
+      "group": "new, section 4.60",
+      "cleared share 2019": 0.02533,
+      "cleared share 2020": 0.02254,
+      "alerts on 2020 clearing": 2090,
+      "false alarms": 1442,
+      "real share": 0.5917,
+      "forecast from 2019 loss": 0.6922,
+      "forecast from 2020 loss": 0.6662,
+      "majority call right": true
+    },
+    {
+      "site": "mississippi-pine",
+      "group": "new, section 4.60",
+      "cleared share 2019": 0.0231,
+      "cleared share 2020": 0.03344,
+      "alerts on 2020 clearing": 2109,
+      "false alarms": 949,
+      "real share": 0.6897,
+      "forecast from 2019 loss": 0.6717,
+      "forecast from 2020 loss": 0.7496,
+      "majority call right": true
+    },
+    {
+      "site": "cote-divoire",
+      "group": "new, section 4.60",
+      "cleared share 2019": 0.00505,
+      "cleared share 2020": 0.00415,
+      "alerts on 2020 clearing": 0,
+      "false alarms": 8,
+      "status": "too few alerts to score"
+    },
+    {
+      "site": "liberia",
+      "group": "new, section 4.60",
+      "cleared share 2019": 0.01652,
+      "cleared share 2020": 0.01803,
+      "alerts on 2020 clearing": 2320,
+      "false alarms": 201,
+      "real share": 0.9203,
+      "forecast from 2019 loss": 0.5924,
+      "forecast from 2020 loss": 0.6136,
+      "majority call right": true
+    },
+    {
+      "site": "mato-grosso",
+      "group": "new, section 4.61",
+      "cleared share 2019": 0.02095,
+      "cleared share 2020": 0.02902,
+      "alerts on 2020 clearing": 2214,
+      "false alarms": 2568,
+      "real share": 0.463,
+      "forecast from 2019 loss": 0.6492,
+      "forecast from 2020 loss": 0.7211,
+      "majority call right": false
+    },
+    {
+      "site": "new-brunswick",
+      "group": "new, section 4.61",
+      "cleared share 2019": 0.01948,
+      "cleared share 2020": 0.01773,
+      "alerts on 2020 clearing": 2058,
+      "false alarms": 5053,
+      "real share": 0.2894,
+      "forecast from 2019 loss": 0.6322,
+      "forecast from 2020 loss": 0.6096,
+      "majority call right": false
+    },
+    {
+      "site": "chile-plantation",
+      "group": "new, section 4.61",
+      "cleared share 2019": 0.04216,
+      "cleared share 2020": 0.03351,
+      "alerts on 2020 clearing": 654,
+      "false alarms": 346,
+      "real share": 0.654,
+      "forecast from 2019 loss": 0.792,
+      "forecast from 2020 loss": 0.75,
+      "majority call right": true
+    },
+    {
+      "site": "sabah",
+      "group": "new, section 4.61",
+      "cleared share 2019": 0.00746,
+      "cleared share 2020": 0.00492,
+      "alerts on 2020 clearing": 1822,
+      "false alarms": 3711,
+      "real share": 0.3293,
+      "forecast from 2019 loss": 0.3941,
+      "forecast from 2020 loss": 0.2996,
+      "majority call right": true
+    },
+    {
+      "site": "cameroon-east",
+      "group": "new, section 4.61",
+      "cleared share 2019": 0.00047,
+      "cleared share 2020": 0.00061,
+      "alerts on 2020 clearing": 327,
+      "false alarms": 11981,
+      "real share": 0.0266,
+      "forecast from 2019 loss": 0.0391,
+      "forecast from 2020 loss": 0.0505,
+      "majority call right": true
+    },
+    {
+      "site": "madagascar-east",
+      "group": "new, section 4.61",
+      "cleared share 2019": 0.00457,
+      "cleared share 2020": 0.00394,
+      "alerts on 2020 clearing": 127,
+      "false alarms": 4256,
+      "real share": 0.029,
+      "forecast from 2019 loss": 0.2844,
+      "forecast from 2020 loss": 0.2549,
+      "majority call right": true
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

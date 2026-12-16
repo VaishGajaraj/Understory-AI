@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.62.
+can start with the recipe in section 4.63.
 
 ## Abstract
 
@@ -378,6 +378,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     is cleared, 3 % of alerts are real. The decay grade held at five of
     six tiles and failed in Mato Grosso's soy and pasture (section
     4.61).
+63. Last year's loss map tells whether alerts will be mostly real.
+    With recall and false alarms borrowed from the study sites and q
+    from Hansen's 2019 loss, the forecast calls the majority right at
+    19 of 23 tiles and misses the share by 14 points on average; where
+    under half a percent of forest was cut, 3–10 % of alerts were real
+    (section 4.62).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -664,8 +670,13 @@ What the real data has taught so far is mostly not obvious:
     4.59–4.61).
 36. **A false-alarm rate is not a promise of useful alerts.** Where
     little forest is cleared, 1 % false alarms outnumber real clearings
-    more than thirty to one. Quote the share of alerts that are real beside the
-    false-alarm rate (section 4.61).
+    more than thirty to one. Quote the share of alerts that are real
+    beside the false-alarm rate (section 4.61).
+37. **Forecast the share of real alerts before you start.** Last
+    year's public loss map, with recall and false alarms from published
+    tests, says whether a region's alerts will be mostly real at 19 of
+    23 tiles. Where well under half a percent of forest is cut a year,
+    tighten the budget or narrow the area first (section 4.62).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4187,9 +4198,82 @@ a mapped road or concession, before trusting an alert. The result is
 `results/public-coherence/watch-new-sites.json`, written by
 `understory-watch-new-sites`.
 
-### 4.62 Putting it together: a recipe, and what each choice costs
+### 4.62 Can last year's loss map say how many alerts will be real?
 
-Sections 4.1–4.61 each answered one question. Together they give a recipe
+Section 4.61 found that a 1 % false-alarm rate can still leave 97 % of
+alerts false where little forest is cut. Whether alerts will be mostly
+real follows from three numbers: the watch's recall r, its false-alarm
+rate f and the share q of the forest cleared that year, as
+r q / (r q + f (1 − q)). A user starting a watch knows none of them for
+the year ahead, but can borrow r and f from published tests and take q
+from last year's loss map. We did exactly that: r = 33 % and f = 0.38 %,
+the means of the twelve study sites, and q from Hansen's 2019 loss in
+closed forest standing at the start of 2019. We then compared the
+forecast with the share of real alerts the watch actually gave in 2020
+at 23 tiles; the Côte d'Ivoire tile raised too few alerts to score
+[REAL]:
+
+| Site | Closed forest cleared in 2019 | Forecast share of real alerts | Actual share of real alerts |
+|---|---|---|---|
+| Paraguayan Chaco* | 0.04 % | 3 % | 4 % |
+| Cameroon, east* | 0.05 % | 4 % | 3 % |
+| Congo basin, DR Congo | 0.22 % | 16 % | 10 % |
+| Madagascar, east* | 0.46 % | 28 % | 3 % |
+| Sabah, Malaysia* | 0.75 % | 39 % | 33 % |
+| Central Kalimantan | 1.1 % | 50 % | 73 % |
+| Chiquitania, Bolivia | 1.2 % | 52 % | 60 % |
+| Alberta, boreal | 1.6 % | 59 % | 85 % |
+| Pará, Brazil | 1.6 % | 59 % | 78 % |
+| Liberia* | 1.7 % | 59 % | 92 % |
+| Virginia | 1.8 % | 61 % | 78 % |
+| Oregon Coast Range | 1.8 % | 61 % | 65 % |
+| Petén, Guatemala | 1.9 % | 63 % | 43 % |
+| New Brunswick, Canada* | 1.9 % | 63 % | 29 % |
+| Mosquitia, Honduras | 2.0 % | 64 % | 53 % |
+| Mato Grosso, Brazil* | 2.1 % | 65 % | 46 % |
+| Sweden, boreal | 2.3 % | 67 % | 52 % |
+| Mississippi, pine* | 2.3 % | 67 % | 69 % |
+| Finland, boreal* | 2.5 % | 69 % | 59 % |
+| Rondônia, Brazil* | 2.8 % | 71 % | 64 % |
+| Chile, Biobío plantations* | 4.2 % | 79 % | 65 % |
+| Georgia, pine | 4.3 % | 80 % | 68 % |
+| Riau, Sumatra | 5.3 % | 83 % | 87 % |
+
+Tiles marked * are the twelve new tiles of sections 4.60 and 4.61,
+which played no part in setting r and f.
+
+What this shows:
+
+- **The forecast makes the call that matters.** It says correctly
+  whether most alerts will be real or most false at 19 of 23 tiles: 10
+  of the 12 study tiles and 9 of the 11 new ones. Central Kalimantan's
+  forecast fell just under half and counts as a miss.
+- **It is right at the extremes.** At the four tiles where under half a
+  percent of closed forest was cleared in 2019 (the Congo basin, the
+  Chaco, Cameroon and Madagascar) it forecast 3–28 % real alerts, and
+  the watch gave 3–10 %. Wherever a percent or more was cleared, it
+  forecast 50–83 % and the watch gave 29–92 %.
+- **In between, it misses by about 14 points.** The mean miss is 14
+  points with 2019 loss and 13 with the true 2020 loss, so the error
+  comes from recall and false alarms varying between forests, not from
+  clearing changing between years. New Brunswick (forecast 63 %, actual
+  29 %) and Liberia (59 %, actual 92 %) miss most.
+
+**What it means.** Before turning on a watch over a new region, a user
+can tell from last year's public loss map whether its alerts will be
+mostly real. Where well under half a percent of the forest is cut each
+year, they will mostly be false at a 1 % false-alarm rate, however good
+the radar. There the watch needs a tighter budget, a smaller area or
+another reason to look before an alert is sent on. For NISAR, any stated
+false-alarm rate should come with the share of alerts expected to be
+real for the region, and this formula gives a first estimate from data
+anyone can download. The result is
+`results/public-coherence/precision-forecast.json`, written by
+`understory-precision-forecast`.
+
+### 4.63 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.62 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4237,6 +4321,7 @@ step measured on the twelve sites [REAL]:
 | Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
 | Grading alerts | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
 | Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in smallholder and fire frontiers (seven tiles) and unreliable in ranching and soy (Mato Grosso, Rondônia); held at all five new timber, plantation, boreal and oil-palm tiles | 4.59–4.61 |
+| Before starting a region | Forecast the share of real alerts as r q / (r q + f (1 − q)), with r and f from published tests and q from last year's loss map | Calls whether alerts will be mostly real at 19 of 23 tiles; right at all four tiles with under half a percent cut | Misses the share by 14 points on average, up to 34 in New Brunswick | 4.62 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
