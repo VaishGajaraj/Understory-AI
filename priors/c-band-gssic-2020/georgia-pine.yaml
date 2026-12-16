@@ -4,8 +4,8 @@ source: Sentinel-1 seasonal median VV coherence 2019-2020 (Kellndorfer et al. 20
   Hansen stable forest; C-band, not L-band
 classes:
   tree-cover:
-    tau_days: 24.96
-    ceiling: 0.078
+    tau_days: 18.0
+    ceiling: 0.1501
   shrubland:
     tau_days: 61.32
     ceiling: 0.33
@@ -47,10 +47,11 @@ fits:
   - 24.0
   - 36.0
   - 48.0
-  tau_fitted: true
-  tau_note: fitted across temporal baselines 12, 24, 36, 48 days
+  tau_fitted: false
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
-  rmse_log: 0.5713
+  rmse_log: 0.6449
   environmental_sigma: 0.0256
   fraction_near_floor_shortest: 0.5915
   pairs:

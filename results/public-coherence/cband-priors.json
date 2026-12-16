@@ -25,7 +25,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0134,
           "tau fitted": false,
-          "note": "only the 6-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.0,
           "share of forest at the estimator floor, shortest pair": 0.9983,
           "median coherence by interval": {
@@ -42,7 +42,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0939,
           "tau fitted": false,
-          "note": "only the 6-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.0,
           "share of forest at the estimator floor, shortest pair": 0.8401,
           "median coherence by interval": {
@@ -77,7 +77,7 @@
         "tau (days)": 18.0,
         "ceiling": 0.0537,
         "tau fitted": false,
-        "note": "only the 6-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
         "rmse (log)": 0.0,
         "share of forest at the estimator floor, shortest pair": 0.9975,
         "median coherence by interval": {
@@ -112,8 +112,8 @@
           "ceiling": 0.3315
         },
         "water": {
-          "tau (days)": 147.07,
-          "ceiling": 0.0486
+          "tau (days)": 7.86,
+          "ceiling": 1.0
         }
       }
     },
@@ -121,11 +121,11 @@
       "site": "oregon-coast-range",
       "by season, forest": {
         "winter": {
-          "tau (days)": 17.55,
-          "ceiling": 0.0595,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36 days",
-          "rmse (log)": 0.3224,
+          "tau (days)": 18.0,
+          "ceiling": 0.0603,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.3262,
           "share of forest at the estimator floor, shortest pair": 0.8393,
           "median coherence by interval": {
             "12": 0.06,
@@ -136,11 +136,11 @@
           "gate 4": "FAIL"
         },
         "spring": {
-          "tau (days)": 17.55,
-          "ceiling": 0.0595,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36 days",
-          "rmse (log)": 0.3224,
+          "tau (days)": 18.0,
+          "ceiling": 0.0603,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.3262,
           "share of forest at the estimator floor, shortest pair": 0.9018,
           "median coherence by interval": {
             "12": 0.06,
@@ -154,7 +154,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0276,
           "tau fitted": false,
-          "note": "no decay across temporal baselines; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.3378,
           "share of forest at the estimator floor, shortest pair": 0.9525,
           "median coherence by interval": {
@@ -169,7 +169,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0276,
           "tau fitted": false,
-          "note": "no decay across temporal baselines; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.3378,
           "share of forest at the estimator floor, shortest pair": 0.9592,
           "median coherence by interval": {
@@ -182,11 +182,11 @@
         }
       },
       "whole year, forest": {
-        "tau (days)": 23.29,
-        "ceiling": 0.0348,
-        "tau fitted": true,
-        "note": "fitted across temporal baselines 12, 24, 36 days",
-        "rmse (log)": 0.2155,
+        "tau (days)": 18.0,
+        "ceiling": 0.0472,
+        "tau fitted": false,
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+        "rmse (log)": 0.2456,
         "share of forest at the estimator floor, shortest pair": 0.9272,
         "median coherence by interval": {
           "12": 0.055,
@@ -198,8 +198,8 @@
       },
       "whole year, every class fitted": {
         "tree-cover": {
-          "tau (days)": 23.29,
-          "ceiling": 0.0348
+          "tau (days)": 18.0,
+          "ceiling": 0.0472
         },
         "grassland": {
           "tau (days)": 38.5,
@@ -218,8 +218,8 @@
           "ceiling": 0.3509
         },
         "water": {
-          "tau (days)": 22.94,
-          "ceiling": 0.2266
+          "tau (days)": 7.93,
+          "ceiling": 1.0
         },
         "herbaceous-wetland": {
           "tau (days)": 18.67,
@@ -246,11 +246,11 @@
           "gate 4": "PASS"
         },
         "spring": {
-          "tau (days)": 21.93,
-          "ceiling": 0.0747,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36, 48 days",
-          "rmse (log)": 0.3059,
+          "tau (days)": 18.0,
+          "ceiling": 0.1064,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.3382,
           "share of forest at the estimator floor, shortest pair": 0.846,
           "median coherence by interval": {
             "12": 0.06,
@@ -264,7 +264,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0187,
           "tau fitted": false,
-          "note": "only the 12-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.0,
           "share of forest at the estimator floor, shortest pair": 0.9755,
           "median coherence by interval": {
@@ -292,11 +292,11 @@
         }
       },
       "whole year, forest": {
-        "tau (days)": 534.33,
-        "ceiling": 0.0578,
-        "tau fitted": true,
-        "note": "fitted across temporal baselines 12, 24, 36, 48 days",
-        "rmse (log)": 0.2639,
+        "tau (days)": 18.0,
+        "ceiling": 0.3201,
+        "tau fitted": false,
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+        "rmse (log)": 0.8235,
         "share of forest at the estimator floor, shortest pair": 0.658,
         "median coherence by interval": {
           "12": 0.08,
@@ -308,8 +308,8 @@
       },
       "whole year, every class fitted": {
         "tree-cover": {
-          "tau (days)": 534.33,
-          "ceiling": 0.0578
+          "tau (days)": 18.0,
+          "ceiling": 0.3201
         },
         "grassland": {
           "tau (days)": 32.5,
@@ -328,8 +328,8 @@
           "ceiling": 0.4117
         },
         "water": {
-          "tau (days)": 50.21,
-          "ceiling": 0.0947
+          "tau (days)": 10.15,
+          "ceiling": 1.0
         },
         "herbaceous-wetland": {
           "tau (days)": 36.35,
@@ -426,12 +426,12 @@
           "ceiling": 0.0143
         },
         "grassland": {
-          "tau (days)": 8.77,
-          "ceiling": 0.1481
+          "tau (days)": 22.0,
+          "ceiling": 0.0494
         },
         "cropland": {
-          "tau (days)": 15.92,
-          "ceiling": 0.1268
+          "tau (days)": 12.0,
+          "ceiling": 0.2395
         },
         "built-up": {
           "tau (days)": 346.34,
@@ -446,8 +446,8 @@
           "ceiling": 1.0
         },
         "herbaceous-wetland": {
-          "tau (days)": 18.4,
-          "ceiling": 0.106
+          "tau (days)": 10.0,
+          "ceiling": 0.5012
         }
       }
     },
@@ -458,7 +458,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0187,
           "tau fitted": false,
-          "note": "only the 12-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.0,
           "share of forest at the estimator floor, shortest pair": 0.9408,
           "median coherence by interval": {
@@ -503,7 +503,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0187,
           "tau fitted": false,
-          "note": "only the 12-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.0,
           "share of forest at the estimator floor, shortest pair": 0.9746,
           "median coherence by interval": {
@@ -519,7 +519,7 @@
         "tau (days)": 18.0,
         "ceiling": 0.0187,
         "tau fitted": false,
-        "note": "only the 12-day pairs rise above the estimator floor: tau and ceiling not separable; prior tau kept, ceiling fitted",
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
         "rmse (log)": 0.0,
         "share of forest at the estimator floor, shortest pair": 0.9761,
         "median coherence by interval": {
@@ -544,8 +544,8 @@
           "ceiling": 0.2009
         },
         "cropland": {
-          "tau (days)": 18.41,
-          "ceiling": 0.0922
+          "tau (days)": 12.0,
+          "ceiling": 0.224
         },
         "built-up": {
           "tau (days)": 200.43,
@@ -556,12 +556,12 @@
           "ceiling": 0.3094
         },
         "water": {
-          "tau (days)": 111.9,
-          "ceiling": 0.0539
+          "tau (days)": 9.41,
+          "ceiling": 1.0
         },
         "herbaceous-wetland": {
-          "tau (days)": 25.34,
-          "ceiling": 0.0419
+          "tau (days)": 10.0,
+          "ceiling": 0.333
         }
       }
     },
@@ -658,8 +658,8 @@
           "ceiling": 0.019
         },
         "built-up": {
-          "tau (days)": 22.1,
-          "ceiling": 0.0469
+          "tau (days)": 400.0,
+          "ceiling": 0.0199
         }
       }
     },
@@ -667,11 +667,11 @@
       "site": "bolivia-chiquitania",
       "by season, forest": {
         "winter": {
-          "tau (days)": 4.39,
-          "ceiling": 0.1481,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 6, 12 days",
-          "rmse (log)": 0.0,
+          "tau (days)": 18.0,
+          "ceiling": 0.0357,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.5329,
           "share of forest at the estimator floor, shortest pair": 0.9792,
           "median coherence by interval": {
             "6": 0.06,
@@ -684,11 +684,11 @@
           "gate 4": "FAIL"
         },
         "spring": {
-          "tau (days)": 10.27,
-          "ceiling": 0.0673,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 6, 12, 18, 24 days",
-          "rmse (log)": 0.5333,
+          "tau (days)": 18.0,
+          "ceiling": 0.0438,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.6341,
           "share of forest at the estimator floor, shortest pair": 0.7582,
           "median coherence by interval": {
             "6": 0.08,
@@ -736,11 +736,11 @@
         }
       },
       "whole year, forest": {
-        "tau (days)": 9.86,
-        "ceiling": 0.1302,
-        "tau fitted": true,
-        "note": "fitted across temporal baselines 6, 12, 18, 24 days",
-        "rmse (log)": 0.3968,
+        "tau (days)": 18.0,
+        "ceiling": 0.0767,
+        "tau fitted": false,
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+        "rmse (log)": 0.5146,
         "share of forest at the estimator floor, shortest pair": 0.5575,
         "median coherence by interval": {
           "6": 0.095,
@@ -754,8 +754,8 @@
       },
       "whole year, every class fitted": {
         "tree-cover": {
-          "tau (days)": 9.86,
-          "ceiling": 0.1302
+          "tau (days)": 18.0,
+          "ceiling": 0.0767
         },
         "shrubland": {
           "tau (days)": 37.33,
@@ -825,11 +825,11 @@
           "gate 4": "PASS"
         },
         "summer": {
-          "tau (days)": 9.68,
-          "ceiling": 0.1595,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 6, 12, 18, 24 days",
-          "rmse (log)": 0.3027,
+          "tau (days)": 18.0,
+          "ceiling": 0.0845,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.4482,
           "share of forest at the estimator floor, shortest pair": 0.6112,
           "median coherence by interval": {
             "6": 0.08,
@@ -915,11 +915,11 @@
       "site": "sweden-boreal",
       "by season, forest": {
         "winter": {
-          "tau (days)": 20.54,
-          "ceiling": 0.1334,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36, 48 days",
-          "rmse (log)": 0.2937,
+          "tau (days)": 18.0,
+          "ceiling": 0.1727,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.3122,
           "share of forest at the estimator floor, shortest pair": 0.6743,
           "median coherence by interval": {
             "12": 0.08,
@@ -930,11 +930,11 @@
           "gate 4": "FAIL"
         },
         "spring": {
-          "tau (days)": 69.03,
-          "ceiling": 0.0805,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36, 48 days",
-          "rmse (log)": 0.0731,
+          "tau (days)": 18.0,
+          "ceiling": 0.3191,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.5746,
           "share of forest at the estimator floor, shortest pair": 0.7186,
           "median coherence by interval": {
             "12": 0.08,
@@ -1022,8 +1022,8 @@
           "ceiling": 0.44
         },
         "water": {
-          "tau (days)": 25.08,
-          "ceiling": 0.0806
+          "tau (days)": 7.39,
+          "ceiling": 1.0
         },
         "herbaceous-wetland": {
           "tau (days)": 33.48,
@@ -1050,11 +1050,11 @@
           "gate 4": "MARGINAL"
         },
         "spring": {
-          "tau (days)": 17.55,
-          "ceiling": 0.0595,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36 days",
-          "rmse (log)": 0.3224,
+          "tau (days)": 18.0,
+          "ceiling": 0.0603,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.3262,
           "share of forest at the estimator floor, shortest pair": 0.7955,
           "median coherence by interval": {
             "12": 0.06,
@@ -1065,11 +1065,11 @@
           "gate 4": "FAIL"
         },
         "summer": {
-          "tau (days)": 17.55,
-          "ceiling": 0.0595,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 24, 36 days",
-          "rmse (log)": 0.3224,
+          "tau (days)": 18.0,
+          "ceiling": 0.0603,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.3262,
           "share of forest at the estimator floor, shortest pair": 0.8118,
           "median coherence by interval": {
             "12": 0.06,
@@ -1096,11 +1096,11 @@
         }
       },
       "whole year, forest": {
-        "tau (days)": 24.96,
-        "ceiling": 0.078,
-        "tau fitted": true,
-        "note": "fitted across temporal baselines 12, 24, 36, 48 days",
-        "rmse (log)": 0.5713,
+        "tau (days)": 18.0,
+        "ceiling": 0.1501,
+        "tau fitted": false,
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+        "rmse (log)": 0.6449,
         "share of forest at the estimator floor, shortest pair": 0.5915,
         "median coherence by interval": {
           "12": 0.085,
@@ -1112,8 +1112,8 @@
       },
       "whole year, every class fitted": {
         "tree-cover": {
-          "tau (days)": 24.96,
-          "ceiling": 0.078
+          "tau (days)": 18.0,
+          "ceiling": 0.1501
         },
         "shrubland": {
           "tau (days)": 61.32,
@@ -1152,7 +1152,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0661,
           "tau fitted": false,
-          "note": "no decay across temporal baselines; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.7901,
           "share of forest at the estimator floor, shortest pair": 0.8829,
           "median coherence by interval": {
@@ -1167,7 +1167,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0276,
           "tau fitted": false,
-          "note": "no decay across temporal baselines; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.3378,
           "share of forest at the estimator floor, shortest pair": 0.8838,
           "median coherence by interval": {
@@ -1179,11 +1179,11 @@
           "gate 4": "FAIL"
         },
         "summer": {
-          "tau (days)": 5000.0,
-          "ceiling": 0.0096,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 12, 36 days",
-          "rmse (log)": 0.0054,
+          "tau (days)": 18.0,
+          "ceiling": 0.0448,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.6982,
           "share of forest at the estimator floor, shortest pair": 0.9152,
           "median coherence by interval": {
             "12": 0.05,
@@ -1197,7 +1197,7 @@
           "tau (days)": 18.0,
           "ceiling": 0.0644,
           "tau fitted": false,
-          "note": "no decay across temporal baselines; prior tau kept, ceiling fitted",
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
           "rmse (log)": 0.9014,
           "share of forest at the estimator floor, shortest pair": 0.9337,
           "median coherence by interval": {
@@ -1210,11 +1210,11 @@
         }
       },
       "whole year, forest": {
-        "tau (days)": 5000.0,
-        "ceiling": 0.0096,
-        "tau fitted": true,
-        "note": "fitted across temporal baselines 12, 24, 36, 48 days",
-        "rmse (log)": 0.0059,
+        "tau (days)": 18.0,
+        "ceiling": 0.0547,
+        "tau fitted": false,
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+        "rmse (log)": 0.7956,
         "share of forest at the estimator floor, shortest pair": 0.8995,
         "median coherence by interval": {
           "12": 0.05,
@@ -1226,12 +1226,12 @@
       },
       "whole year, every class fitted": {
         "tree-cover": {
-          "tau (days)": 5000.0,
-          "ceiling": 0.0096
+          "tau (days)": 18.0,
+          "ceiling": 0.0547
         },
         "shrubland": {
-          "tau (days)": 27.29,
-          "ceiling": 0.1372
+          "tau (days)": 30.0,
+          "ceiling": 0.1245
         },
         "grassland": {
           "tau (days)": 28.34,
@@ -1267,11 +1267,11 @@
       "site": "guatemala-peten",
       "by season, forest": {
         "winter": {
-          "tau (days)": 4.39,
-          "ceiling": 0.1481,
-          "tau fitted": true,
-          "note": "fitted across temporal baselines 6, 12 days",
-          "rmse (log)": 0.0,
+          "tau (days)": 18.0,
+          "ceiling": 0.0357,
+          "tau fitted": false,
+          "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+          "rmse (log)": 0.5329,
           "share of forest at the estimator floor, shortest pair": 0.9377,
           "median coherence by interval": {
             "6": 0.06,
@@ -1334,11 +1334,11 @@
         }
       },
       "whole year, forest": {
-        "tau (days)": 4.39,
-        "ceiling": 0.1481,
-        "tau fitted": true,
-        "note": "fitted across temporal baselines 6, 12 days",
-        "rmse (log)": 0.0,
+        "tau (days)": 18.0,
+        "ceiling": 0.0357,
+        "tau fitted": false,
+        "note": "half or more of the class is at the estimator floor on the shortest pairs: a decay fitted to medians there measures noise; prior tau kept, ceiling fitted",
+        "rmse (log)": 0.5329,
         "share of forest at the estimator floor, shortest pair": 0.9846,
         "median coherence by interval": {
           "6": 0.04,
@@ -1352,12 +1352,12 @@
       },
       "whole year, every class fitted": {
         "tree-cover": {
-          "tau (days)": 4.39,
-          "ceiling": 0.1481
+          "tau (days)": 18.0,
+          "ceiling": 0.0357
         },
         "shrubland": {
-          "tau (days)": 15.41,
-          "ceiling": 0.0947
+          "tau (days)": 30.0,
+          "ceiling": 0.0672
         },
         "grassland": {
           "tau (days)": 21.0,
@@ -1376,12 +1376,12 @@
           "ceiling": 0.2053
         },
         "water": {
-          "tau (days)": 31.99,
-          "ceiling": 0.0315
+          "tau (days)": 5.91,
+          "ceiling": 1.0
         },
         "herbaceous-wetland": {
-          "tau (days)": 16.48,
-          "ceiling": 0.0666
+          "tau (days)": 10.0,
+          "ceiling": 0.2041
         }
       }
     }

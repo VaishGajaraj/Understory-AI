@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **No decay time fitted at the floor.** `fit_priors` now keeps the prior
+  decay time for any class with half or more of its pixels at the estimator
+  floor on the shortest pairs, gate 4's failure line, and records why. On the
+  public C-band data the old fit gave forest decay times of 534 and 5,000
+  days there. The C-band prior sets and `cband-priors.json` are refitted;
+  the forest decay times in whitepaper section 4.35 are unchanged.
 - **Decay priors and gate 4 on real data.** New `understory-cband-priors`
   runs the project's prior fit, unchanged, on the public C-band coherence at
   6–48 days for all twelve sites and writes one prior set per site to

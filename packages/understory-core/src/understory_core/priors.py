@@ -264,7 +264,7 @@ def pair_stats(
 
 
 def _fit_decay(
-    stats: list[PairStats], prior: ClassPrior
+    stats: list[PairStats], prior: ClassPrior, *, at_floor: bool = False
 ) -> tuple[ClassPrior, bool, str, float | None]:
     by_dt: dict[float, list[float]] = {}
     for s in stats:
@@ -276,7 +276,12 @@ def _fit_decay(
     level = np.array([float(np.median(by_dt[d])) for d in dts])
     weight = np.array([len(by_dt[d]) for d in dts], dtype=float)
     log_level = np.log(level)
-    if dts.size >= 2:
+    if at_floor:
+        note = (
+            "half or more of the class is at the estimator floor on the shortest pairs: "
+            "a decay fitted to medians there measures noise; prior tau kept, ceiling fitted"
+        )
+    elif dts.size >= 2:
         slope, intercept = np.polyfit(dts, log_level, 1, w=np.sqrt(weight))
         if slope < 0:
             tau = float(np.clip(-1.0 / slope, *TAU_BOUNDS_DAYS))
@@ -392,12 +397,13 @@ def fit_priors(
         stats = pair_stats(coherence, mask, temporal_baseline_days, b_perp_m, looks)
         if not stats:
             continue
-        prior, tau_fitted, note, rmse = _fit_decay(stats, base.prior(name))
-        classes[name] = prior
         shortest = min(s.temporal_baseline_days for s in stats)
         floor_fractions = [
             s.fraction_near_floor for s in stats if s.temporal_baseline_days == shortest
         ]
+        at_floor = float(np.median(floor_fractions)) >= GATE4_FAIL_MIN_FLOOR_FRACTION
+        prior, tau_fitted, note, rmse = _fit_decay(stats, base.prior(name), at_floor=at_floor)
+        classes[name] = prior
         fits.append(
             ClassFit(
                 land_cover_class=name,
