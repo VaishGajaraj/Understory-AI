@@ -268,7 +268,8 @@ real data, to set L-band against (section 4.35); a measured case,
 with honest ranges, that coherence adds clearings to a backscatter
 watch at eight of twelve sites (section 4.36); the recall each forest
 keeps when false alarms must be rarer than 1 %, and how many alerts are
-real at each rate (section 4.37); and a measured
+real at each rate, inside a forest mask that has to come first
+(sections 4.37 and 4.38); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -451,6 +452,11 @@ What the real data has taught so far is mostly not obvious:
     much recall survives a stricter rate depends on the forest, and how
     many alerts are real depends on how rare clearing is, so the rate
     should be set per region from the recall curve (section 4.37).
+24. **Decide what counts as forest before deciding how sure to be.** A
+    stricter rate cannot stand in for a forest mask: old clearings and
+    farmland score as high as new clearing, so tightening the threshold
+    removes them no faster. Mask first, then choose the rate (section
+    4.38).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2832,6 +2838,8 @@ puts four to seventeen times more of its alerts on the year's loss
 inside a forest mask than over the whole tile at eleven sites, and that a mask built from past loss decides whether
 land cleared again from fallow counts. A NISAR disturbance product, and
 any comparison against one, should publish its mask with its alerts.
+Section 4.38 shows the mask comes before the false-alarm rate: no
+threshold, however strict, keeps pasture and farmland out of the alerts.
 
 **Match the revisit to the land use.** Section 4.21 measures how long a
 clearing stays visible in each kind of forest. Where farming rotates
@@ -2908,7 +2916,10 @@ clearing, and that at 0.1 % some forests keep most of their recall while
 others keep a fifth. A NISAR disturbance product's validation should
 report recall and the share of alerts that are real at several rates,
 per biome, so each user can choose a rate from what acting on an alert
-costs them [PREDICTION, untested for L-band].
+costs them [PREDICTION, untested for L-band]. Section 4.38 adds the
+order: report these inside the published forest mask, because without
+one a stricter rate leaves the share of alerts on the year's loss about
+where it was.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too

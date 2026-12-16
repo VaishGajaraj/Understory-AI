@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use section 4.38.** The whitepaper gains lesson 24 (decide
+  what counts as forest before deciding how sure to be), and section 6's
+  advice on forest masks and on reporting several false-alarm rates now
+  says the mask comes first.
+
 - **Whole-tile alerts at stricter rates.** `understory-tile-alert-rates`
   flags every cell of each tile at the four false-alarm rates of section
   4.37, with no mask and inside the section 4.22 forest mask. A stricter
