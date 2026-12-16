@@ -396,6 +396,16 @@ earlier seasons.
     of that part and 60 % of the rest. Alberta has as large an early part
     (36 %) and finds 75 % of both; at the managed-forest sites early cuts
     are found more often (`opened early, either signal`).
+36. **How long a clearing stays visible follows land use.** Each Hansen
+    loss year from 2001 to 2023 is scored in the same 2019–2020 winter
+    stack (open = more coherent or darker in VH than 99 % of stable
+    forest, about 2 % by chance). Land cleared before 2019 reads open
+    1–7 % of the time in Mosquitia and the Congo basin, 55–61 % for
+    2001–2010 in Pará and Chiquitania, and 56–77 % for 2011–2015 falling
+    to 12–39 % for 2001–2010 in Oregon, Alberta, Virginia and Georgia.
+    Forest cut in 2021–2023 reads open 0–3 % (Virginia 7 %). Petén's old
+    clearings behave like pasture (51 % for 2001–2010) while its 2020 loss
+    reads open 22 % of the time in summer (`clearing-persistence.json`).
 
 ## What this means for the detector
 

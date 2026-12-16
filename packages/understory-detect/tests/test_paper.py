@@ -127,6 +127,26 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/clearing-persistence.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "winter": {
+                        "chance, stable forest": 0.02,
+                        "by year [cells, open share]": {
+                            "2005": [300, 0.4],
+                            "2019": [300, 0.7],
+                            "2020": [300, 0.1],
+                            "2022": [300, 0.02],
+                        },
+                    },
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 

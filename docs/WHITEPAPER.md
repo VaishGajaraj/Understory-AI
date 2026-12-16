@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.21.
+can start with the recipe in section 4.22.
 
 ## Abstract
 
@@ -141,6 +141,14 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     in December–February, against 1 % of forest cut in 2022–2023. The
     watch finds 12 % of that part and 60 % of the rest. Elsewhere loss
     that opened early is found about as often or more (section 4.20).
+22. How long a clearing stays visible depends on what the land becomes.
+    In Mosquitia and the Congo basin, land cleared in any year from 2001
+    to 2018 looks open in winter 2019–2020 1–7 % of the time, near the
+    2 % of stable forest, so the evidence lasts months. In Pará and
+    Chiquitania land cleared in 2001–2010 is still open 55–61 % of the
+    time, and managed forest stays open for 10–15 years until the
+    replanting closes. Petén's old clearings stay open like pasture,
+    while its 2020 loss does not (section 4.21).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1315,9 +1323,86 @@ forest hard too [PREDICTION, untested]. The result is
 `results/public-coherence/miss-anatomy.json`, written by
 `understory-miss-anatomy`.
 
-### 4.21 Putting it together: a recipe, and what each choice costs
+### 4.21 How long a clearing stays visible
 
-Sections 4.1–4.20 each answered one question. Together they give a recipe
+The watch in sections 4.10–4.20 scores one year at a time. A monitor
+that looks only once a year, or late, needs to know how long the
+evidence lasts. Every cell in the 2020 radar stack has a Hansen year of
+loss, so the same winter data answer that question for clearings of
+every age at once [REAL].
+
+**Method.** For each year from 2001 to 2023, take the cells that were at
+least 70 % tree cover in 2000 and lost at least half their area that
+year and almost nothing in any other year. A cell looks open if its
+December 2019 – February 2020 12-day VV coherence is higher, or its VH
+backscatter darker, than 99 % of stable forest at the site; about 2 % of
+stable forest passes this test by chance. Forest cut in 2021–2023 was
+still standing then, so its share is the control. It sits at 0–3 %
+everywhere except Virginia (7 %).
+
+![For each site, the share of each year's clearings that looks open to Sentinel-1 in winter 2019–2020, with forest cut in 2021–2023 and stable forest for comparison](figures/real-clearing-persistence.svg)
+
+Three patterns show, and they follow how the land is used rather than
+the climate:
+
+| Pattern | Sites | Cleared in 2019 | Cleared 2011–2015 | Cleared 2001–2010 |
+|---|---|---|---|---|
+| Fades within one or two years | Mosquitia, Congo basin, Riau | 5–38 % | 3–11 % | 2–10 % |
+| Fades over 10–15 years | Oregon, Alberta, Virginia, Georgia, Sweden | 39–81 % | 56–77 % | 12–39 % |
+| Stays open for decades | Pará, Chiquitania | 42–60 % | 51–54 % | 55–61 % |
+
+All values are the December–February share, against about 2 % for
+stable forest. Central Kalimantan sits between the first and second
+patterns: 55 % for 2019, 43 % for 2016–2018 and 19 % for older loss.
+
+- **Smallholder and swidden clearing goes quiet fast.** In Mosquitia
+  land cleared in any single year from 2001 to 2019 reads open 3–7 % of
+  the time in winter, barely above chance; in the Congo basin, 16 % for
+  2019 and 1–7 % for each earlier year. The same sites' own 2020 loss
+  reads open 32–36 % of the time in June–August. Crops and fallow regrow
+  within a season, so a monitor that looks a year late sees almost
+  nothing. This is the same
+  finding as section 4.10, measured directly: the season watch doubles
+  recall at these sites because the evidence lasts months, not years.
+- **Riau's 2019 loss is still open, its older loss is not.** 38 % of
+  2019 loss reads open against about 10 % for every earlier period,
+  which fits plantation canopy closing within two or three years.
+- **Managed forest stays open until the replanting closes.** Oregon's
+  2019 cuts read open 81 % of the time, its 2011–2015 cuts 70 % and its
+  2001–2010 cuts 12 %; Alberta, Georgia and Virginia follow the same
+  curve with a longer tail. Sweden is the exception: cuts from
+  2011–2013 read most open (58–66 % in winter), and 2019 cuts less
+  (39 %), in summer as in winter, so snow is not the cause. This data
+  does not say why.
+- **Frontier pasture never closes.** In Pará and Chiquitania, land
+  cleared in 2001–2010 is as open in 2020 as land cleared in 2019, or
+  more. In Pará older clearings are more often open than recent ones
+  (61 % for 2001–2010, 20 % for 2016–2018); land kept as pasture stays
+  open, while some recent loss is fire or degradation that grows back.
+  The label does not record which.
+- **Petén splits along the same line.** Its 2001–2010 clearings read
+  open 51 % of the time in winter and 48 % in summer, like the frontier
+  sites. Its 2020 loss reads open 22 % of the time in summer, against
+  51 % in Pará. The old clearings in the tile behave like pasture; the
+  2020 loss does not, which supports the reading in section 4.20 that
+  much of it is burned forest left standing.
+
+**What it means for a monitor.** The right revisit depends on the land
+use. Where clearing is for smallholder crops, a monitor has to look
+within months, and an annual map built from a single date misses most
+of the year's clearing; NISAR's 12-day revisit is what makes this kind
+of forest watchable [PREDICTION, untested]. Where it is for pasture, a
+clearing can be found years later, which also means a new alert there
+has to be told apart from land that was cleared long ago: an
+inventory of what already looks open, as in this section, is the
+baseline to subtract. In managed forest a recent harvest can be dated
+to within a few years from how open it still looks. The result is
+`results/public-coherence/clearing-persistence.json`, written by
+`understory-clearing-persistence`.
+
+### 4.22 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.21 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1333,6 +1418,7 @@ step measured on the twelve sites [REAL]:
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
 | Before scoring | Count how much labelled loss already looks open in the baseline season | Separates detector misses from label timing: Riau's 43 % is about 60 % on loss that opened during the year | Nothing extra; uses the same winter data | 4.20 |
 | What it will miss | Large losses that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
+| How soon to look | Read each forest's clearings of past years in one season of data | Shows whether evidence lasts months (smallholder crops: Mosquitia, Congo basin) or decades (pasture: Pará, Chiquitania) | Nothing extra; uses the Hansen year of loss and the same winter data | 4.21 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -1406,7 +1492,9 @@ Our real results speak to both, at area level:
   still at 1 % (section 4.17) [REAL]. Watching every 12-day pass rather
   than every season is the NISAR version of the same idea [PREDICTION,
   untested]. This is a measurement of how fast the evidence fades, which
-  applies to any rapid pasture conversion whoever is behind it. It does
+  applies to any rapid pasture conversion whoever is behind it. Section
+  4.21 measures it directly: Mosquitia land cleared in any year from 2001
+  to 2019 reads open 3–7 % of the time in winter 2019–2020 [REAL]. It does
   not explain Petén: there most of the 2020 loss the watch misses sits in
   large patches still mapped as forest, in a tile where the national
   protected-areas agency recorded large fires that spring (section 4.20)
