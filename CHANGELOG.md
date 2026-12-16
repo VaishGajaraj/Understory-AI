@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Labels for a stricter rate.** `understory-label-budget` ranks and
+  thresholds the two-signal watch on 250–16,000 randomly scattered
+  stable cells, and on a split sample. About 15 cells over the rate are
+  needed: 1,000 at 1 %, 16,000 at 0.1 %. Whitepaper section 4.41 and
+  finding 42; the recipe moves to section 4.42.
+
 - **Who can use sections 4.39 and 4.40.** The whitepaper gains lesson
   25 (with no labels, a watch can keep its false-alarm promise or find
   the year's clearing, not both), section 6's advice on calibrating per

@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.41.
+can start with the recipe in section 4.42.
 
 ## Abstract
 
@@ -263,6 +263,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     forest rise to 1.06–3.6 % at nine sites, and at a 0.1 % target to
     2–29 times the target. A strict rate needs labelled stable forest
     (section 4.40).
+42. A strict rate costs labelled forest: about 15 stable cells over
+    the rate, so 1,000 at 1 % and 16,000 at 0.1 %. With 1,000 cells at
+    0.1 % the two-signal watch's false alarms are 3.6–4.6 times the
+    target, because labelled cells are ranked against themselves
+    (section 4.41).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -2797,9 +2802,77 @@ stated beside it, not as a false-alarm rate [PREDICTION, untested at
 L-band]. The result is `results/public-coherence/forecast-budget.json`,
 written by `understory-forecast-budget`.
 
-### 4.41 Putting it together: a recipe, and what each choice costs
+### 4.41 How much labelled forest does a stricter rate need?
 
-Sections 4.1–4.40 each answered one question. Together they give a recipe
+Sections 4.39 and 4.40 found that a strict rate needs labelled stable
+forest, and section 4.11 found that about 1,000 cells scattered across a
+region hold a 1 % rate for one coherence layer. A rate ten times
+stricter rests on a quantile ten times further into the tail, so it
+should need about ten times as many cells. We tested that for the
+two-signal watch, which uses labels twice: each of its six season
+signals is ranked against stable forest, and the threshold is set on
+stable forest's highest ranks. At each site we drew 250 to 16,000
+stable cells at random across the tile, 100 times for each size, used
+only those cells for both steps, and measured the false-alarm rate the
+threshold gives over the site's stable forest. We also tried ranking on
+one half of the sample and setting the threshold on the other ("split")
+[REAL]:
+
+| Target | Labelled cells | Draws within a factor of two of the target, same cells | Median false alarms, times the target, same cells | Draws within a factor of two, split | Median false alarms, times the target, split | Mean recall, same cells / split |
+|---|---|---|---|---|---|---|
+| 1 % | 250 | 52–68 % | 1.4–1.9 | 62–79 % | 1.0–1.2 | 59 % / 32 % |
+| 1 % | 1,000 | 93–100 % | 1.1–1.3 | 90–96 % | 1.0–1.2 | 58 % / 51 % |
+| 1 % | 4,000 | 100 % | 1.0–1.1 | 99–100 % | 1.0–1.1 | 57 % / 56 % |
+| 0.1 % | 1,000 | 7–23 % | 3.6–4.6 | 71–81 % | 0.9–1.2 | 44 % / 13 % |
+| 0.1 % | 4,000 | 67–79 % | 1.3–1.7 | 75–87 % | 1.0–1.2 | 36 % / 22 % |
+| 0.1 % | 16,000 | 98–100 % | 1.1–1.2 | 96–99 % | 0.9–1.1 | 35 % / 32 % |
+| 0.03 % | 4,000 | 9–25 % | 3.1–4.2 | 69–84 % | 1.0–1.2 | 31 % / 10 % |
+| 0.03 % | 16,000 | 70–82 % | 1.4–1.7 | 77–88 % | 1.0–1.2 | 26 % / 18 % |
+
+Ranges are over the twelve sites. With every stable cell labelled, the
+watch's mean recall is 57 % at 1 %, 34 % at 0.1 % and 24 % at 0.03 %
+(section 4.37).
+
+What this shows:
+
+- **The labels needed grow with the strictness of the rate.** About
+  1,000 cells hold 1 %, 4,000 hold 0.3 % and 16,000 hold 0.1 %, each
+  within a factor of two of the target in 93–100 % of draws at every
+  site and with the recall of a fully labelled watch. That is about
+  10–16 labelled cells above the threshold each time, so a rule of
+  thumb is 15 divided by the rate. 16,000 cells are not enough for
+  0.03 %.
+- **Too few labels overshoot, and the overshoot grows with the number
+  of signals.** With 1,000 cells at 0.1 % the median false-alarm rate
+  is 3.6–4.6 times the target. A labelled cell is ranked against a
+  sample that includes itself, so it can never rank above every
+  labelled cell, while an unlabelled cell can, in any of the six
+  signals. The watch keeps each cell's highest rank, so about one
+  unlabelled cell in every few hundred scores above any threshold the
+  sample can set.
+- **Splitting the sample keeps the promise but not the recall.**
+  Ranking on one half and setting the threshold on the other brings the
+  median back to the target at every size and site. With too few cells,
+  though, the threshold sits at the top score and flags cells at random
+  among those that reach it, so recall falls to 13 % at 0.1 % with
+  1,000 cells. A split only helps where the labels cannot be added.
+
+**What it means.** A strict rate costs labelled forest, roughly 15
+cells over the rate: 1,000 cells at 1 % but 16,000, about 130 km² at
+90 m, at 0.1 %. The stable class of a forest loss map can supply that
+many cells, but its errors then enter the threshold: our labels are
+forest Hansen records as standing through 2023, which a user watching
+this year cannot know. For NISAR, a validation of the disturbance
+product at a strict rate should say how many stable-forest samples set
+the threshold and whether the same samples were used to rank and to
+threshold [PREDICTION, untested at L-band]. The result is
+`results/public-coherence/label-budget.json`, written by
+`understory-label-budget`, which also gives 0.3 % and the 90th
+percentile of false alarms over the draws.
+
+### 4.42 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.41 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2835,6 +2908,7 @@ step measured on the twelve sites [REAL]:
 | Mask, then rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 58 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
 | Stricter, with no labels | Do not lower a self-set watch's budget to cut false alarms; it caps alerts | A 1 % budget already gives 0.16–0.85 % false alarms on stable forest | At a 0.1 % budget mean recall is 6 %, against 34 % with labels | 4.39 |
 | A budget with no labels | Add last year's clearing share to the target, and report the result as a budget, not a false-alarm rate; label about 1,000 stable cells for a strict rate | At a 1 % target, mean recall 33 % to 57 %, the labelled watch's figure | False alarms on stable forest 1.06–3.6 % at nine sites; at a 0.1 % target, 2–29 times the target | 4.40 |
+| How many labels | Label about 15 divided by the rate of stable cells, scattered across the region: 1,000 at 1 %, 16,000 at 0.1 %; rank and threshold on them | Within a factor of two of the target in 93–100 % of draws at every site, with fully labelled recall | 1,000 cells at 0.1 % give 3.6–4.6 times the target; ranking on one half and setting on the other holds the rate but finds 13 % | 4.41 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
