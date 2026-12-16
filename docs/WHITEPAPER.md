@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.17.
+can start with the recipe in section 4.18.
 
 ## Abstract
 
@@ -108,6 +108,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     of a watch calibrated on labelled forest. Each season can only drop
     as much as its budget flags, so where clearing outpaces the budget,
     as in Riau and Petén, the gain is small (section 4.16).
+17. Watching the drop in VH backscatter beside VV coherence, every
+    season and with nothing fitted, lifts mean recall at 1 % false alarms
+    from 48 % to 57 %. At the Congo basin site, which coherence all but
+    misses, the VH watch finds 59 % of 2020 clearings while flagging
+    forest cleared in later years 1.2 % of the time. The combined watch
+    gives up 10–11 points in managed conifer (section 4.17).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -151,7 +157,9 @@ What the real data has taught so far is mostly not obvious:
 2. **What removed the forest decides which radar measurement sees it.**
    Clear-cuts in boreal and conifer forest show in coherence; fire and
    conversion in Bolivia's dry forest show in backscatter (83 % against
-   34 % of clearings found). No single signal works everywhere.
+   34 % of clearings found). No single signal works everywhere, but
+   watching both every season comes within two points of picking the right
+   one for each forest in advance (section 4.17).
 3. **Timing is half the problem.** In Honduras and Guatemala the 2020
    clearings stand out in June–August and have faded by
    September–November, when pasture grows back. A year-end value misses
@@ -181,9 +189,14 @@ What the real data has taught so far is mostly not obvious:
    detector stricter there loses clearings, so edges are where to look
    harder, not less. Where farming rotates through small plots, watching
    an eighth of the forest would cover nine-tenths of a year's clearing.
-7. **Some places defeat this method outright.** At the Congo basin site,
-   no season separates 2020 loss from standing forest better than AUC
-   0.73, and fully cleared cells are found 7 % of the time.
+7. **What looked like a place radar cannot see was a place coherence
+   cannot see.** At the Congo basin site, no season of coherence
+   separates 2020 loss from standing forest better than AUC 0.73, and
+   fully cleared cells are found 7 % of the time. Watching the drop in
+   VH backscatter every season finds 59 % of its 2020 clearings with
+   nothing fitted, while flagging forest cleared in later years about as
+   rarely as stable forest. Watching both signals lifts mean recall over
+   twelve forests from 48 % to 57 % (section 4.17).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -493,6 +506,9 @@ Four patterns:
   1 % false alarms, and no season or feature set does much better. Why is
   open: small rotating plots inside 90 m cells, felled trees left in place,
   and loss after the last season in the data are all possible.
+  Section 4.17 later finds that a season watch on the drop in VH
+  backscatter finds 59 % of the site's 2020 clearings, so what fails here
+  is coherence, not radar.
 
 Cross-site transfer (section 4.6) was rerun with all twelve sites
 (`results/public-coherence/transfer-all-*.json`). In September–November,
@@ -947,9 +963,79 @@ labels would give. The result is
 `results/public-coherence/sequential-calibration.json`, written by
 `understory-sequential-calibration`.
 
-### 4.17 Putting it together: a recipe, and what each choice costs
+### 4.17 Watching coherence and backscatter together
 
-Sections 4.1–4.16 each answered one question. Together they give a recipe
+Section 4.5 found that the drop in cross-polarised (VH) backscatter since
+winter finds clearings coherence misses, and the other way round, but it
+fitted a model on labels and read only September–November. Section 4.10
+found that watching every season beats reading the year's end. We joined
+the two with nothing fitted. For March–May, June–August and
+September–November, each cell's 12-day VV coherence and its VH drop since
+December–February are ranked against that season's stable forest; the
+watch keeps each cell's highest rank over the seasons, for one signal or
+both, and every score is set at exactly 1 % false alarms on stable
+forest, so a score that looks at more seasons and signals pays for it.
+VH coherence would be the natural second signal, but the public data set
+holds coherence for VV only. As a check that a score answers to clearing
+and not to whatever makes forest likely to be cleared, we also report
+the share it flags of forest cleared only in 2021–2023 [REAL]:
+
+| Site | Coherence, Sep–Nov | Coherence watch | VH-drop watch | Both, Sep–Nov | Both watch | Both watch, forest cut later |
+|---|---|---|---|---|---|---|
+| Pará, Brazil | 86 % | 83 % | 89 % | 93 % | 92 % | 3.1 % |
+| Oregon Coast Range | 72 % | 67 % | 34 % | 66 % | 62 % | 0.4 % |
+| Virginia | 66 % | 65 % | 57 % | 69 % | 67 % | 0.5 % |
+| Riau, Sumatra | 30 % | 57 % | 36 % | 26 % | 43 % | 0.5 % |
+| Central Kalimantan | 59 % | 59 % | 47 % | 59 % | 58 % | 1.4 % |
+| Congo basin, DR Congo | 6 % | 23 % | 59 % | 19 % | 61 % | 1.3 % |
+| Chiquitania, Bolivia | 27 % | 34 % | 81 % | 82 % | 80 % | 1.4 % |
+| Alberta, boreal | 74 % | 72 % | 48 % | 79 % | 75 % | 1.8 % |
+| Sweden, boreal | 53 % | 45 % | 30 % | 44 % | 42 % | 0.4 % |
+| Georgia, pine | 39 % | 39 % | 18 % | 40 % | 39 % | 0.2 % |
+| Mosquitia, Honduras | 11 % | 24 % | 39 % | 26 % | 40 % | 0.5 % |
+| Petén, Guatemala | 5 % | 11 % | 26 % | 10 % | 20 % | 0.8 % |
+| **Mean of the twelve** | **44 %** | **48 %** | **47 %** | **51 %** | **57 %** | |
+
+Recall is for all closed-forest cells cleared only in 2020, at 1 % false
+alarms on stable forest.
+
+- **The Congo basin site is not invisible to radar, only to coherence.**
+  Watching the VH drop finds 59 % of its 2020 clearings, against 6 % for
+  year-end coherence and 23 % for the coherence watch. The drop is
+  largest in March–May (60 % found in that season alone) and fades to
+  18 % by September–November. Forest cleared there only in later years
+  is flagged 1.2 % of the time, close to the 1 % on stable forest, so
+  the signal belongs to the 2020 clearing and not to the places where
+  farming rotates. Lesson 7 is revised accordingly.
+- **Watching both signals is the best rule with nothing chosen per
+  site.** Its mean recall is 57 %, against 48 % for the coherence watch
+  and 51 % for both signals read at the year's end. Picking the better of
+  the two single-signal watches at each site after the fact gives 58 %,
+  so the combined watch gets nearly all of what knowing the forest in
+  advance would give.
+- **It costs most in managed conifer.** In Sweden and Oregon, where
+  clear-cuts show in coherence and VH adds noise, the combined watch
+  finds 42 % and 62 %, against 53 % and 72 % for year-end coherence.
+  At the other ten sites it is within 1.5 points of year-end coherence
+  or better.
+- **Forest cut later is flagged more often in Pará, at 3.1 %.** There,
+  some forest cleared in 2021–2023 may already have been degraded or
+  burned in 2020, which neither signal can tell apart from clearing. At
+  the other eleven sites the share is 0.2–1.8 %.
+
+So the second signal does what the season watch did for timing: it
+turns the method's failure cases (the Congo basin, Mosquitia, Petén and
+Chiquitania) into partial successes, at a cost only in managed conifer.
+NISAR delivers both coherence and
+backscatter at L-band, where VH backscatter is more sensitive to woody
+biomass, so the combined watch is the first rule to rerun on NISAR data
+[PREDICTION, untested]. The result is
+`results/public-coherence/two-signal-watch.json`, written by
+`understory-two-signal-watch`.
+
+### 4.18 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.17 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -960,6 +1046,7 @@ step measured on the twelve sites [REAL]:
 | What to calibrate on | About 1,000 stable cells scattered across the watched area, edges included | False alarms within a factor of two of the target in 96–100 % of draws | A block of intact forest gives 3–11 times the target | 4.11 |
 | Where to calibrate | Inside the area being watched | Keeps the false-alarm promise | A threshold set 50 km away gives 2.5–8 times the target at half the sites | 4.14 |
 | With no labels for the watched area | Set the threshold on the watched forest itself; for a season watch, drop cells already flagged | At or under 1 % false alarms at all twelve sites | Mean recall 46 % to 29 % for one season; 48 % to 28 % for the watch | 4.15, 4.16 |
+| Which signal | Watch VV coherence and the VH backscatter drop together, every season | Mean recall 48 % to 57 %; the Congo basin 23 % to 61 % | 10–11 points in managed conifer, where coherence alone is best | 4.17 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |

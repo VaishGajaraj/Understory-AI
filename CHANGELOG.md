@@ -7,12 +7,18 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Watch coherence and backscatter together.** `understory-two-signal-watch`
+  ranks each season's VV coherence and VH backscatter drop against stable
+  forest and keeps each cell's highest rank, with nothing fitted. Mean
+  recall at 1 % false alarms rises from 48 % to 57 %, and the Congo basin
+  site, which the paper had called a failure, goes from 23 % to 61 %.
+  Whitepaper section 4.17; the recipe moves to section 4.18.
 - **A self-set season watch that drops what it already flagged.**
   `understory-sequential-calibration` sets each season's threshold on the
   watched forest with no labels, dropping cells flagged earlier in the
   year. Mean recall rises from 20 % to 28 % against the plain self-set
   watch, still well below labelled calibration. Whitepaper section 4.16.
-- **One recipe, with what each choice costs.** Whitepaper section 4.17
+- **One recipe, with what each choice costs.** Whitepaper section 4.18
   pulls sections 4.1–4.15 into a decision table, and a new real-data
   figure, `real-threshold-choice`, shows false alarms and recall for a
   threshold set 50 km away against one set on the watched forest itself.

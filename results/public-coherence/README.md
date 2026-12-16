@@ -355,6 +355,13 @@ earlier seasons.
     48 % for a watch calibrated on labelled stable forest. False alarms
     stay at 0.19–0.93 %, under budget, most of all where forest is being
     cleared fast.
+30. **Coherence and backscatter watched together find what each misses.**
+    Ranking each season's VV coherence and VH backscatter drop against
+    stable forest, and keeping each cell's highest rank, lifts mean recall
+    at 1 % false alarms from 48 % (coherence watch) to 57 %. The Congo
+    basin site goes from 23 % to 61 %, while forest cleared there only in
+    later years is flagged 1.3 % of the time. Managed conifer loses 10–11
+    points (`two-signal-watch.json`).
 
 ## What this means for the detector
 
