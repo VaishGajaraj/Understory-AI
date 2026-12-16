@@ -137,6 +137,7 @@ public-coherence:
 	uv run understory-standing-labels --dir results/public-coherence
 	uv run understory-distant-labels --dir results/public-coherence
 	uv run understory-label-audit --dir results/public-coherence
+	uv run understory-audit-sensitivity --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

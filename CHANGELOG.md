@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **How good the label checker must be.** `understory-audit-sensitivity`
+  repeats section 4.44's check of the top labels with checkers who see
+  only half- or three-quarter-cleared cells, or have a quarter or half
+  of the checked cells hidden by cloud. Cloud, not a blunt eye, spoils
+  the check. Whitepaper section 4.45 and finding 46; the recipe moves to
+  section 4.46.
+
 - **Figure for section 4.44.** `real-label-audit` plots, per site, the
   recall at a 0.1 % target with last year's forest unchecked, with the
   top 1,024 labels checked, and with every label clean.
