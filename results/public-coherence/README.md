@@ -459,6 +459,11 @@ earlier seasons.
     loss area at nine sites and loses 4–9 in Oregon, Sweden and Petén.
     Classic hysteresis cannot hold the rate at eight sites
     (`grow-alerts.json`).
+44. **Half a tile of labels picks the clean-up step for the other half.**
+    Choosing among no step, a 4-cell minimum and a one-cell ring on one
+    half gains 4.1 points of the other half's loss area on average and
+    never loses more than 0.9; always using the ring gains 2.5 and can
+    lose 15.9 (`clean-up-choice.json`).
 
 ## What this means for the detector
 
