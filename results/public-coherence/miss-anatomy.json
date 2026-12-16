@@ -17,6 +17,15 @@
         "coherence high": 0.0298,
         "vh low": 0.005
       },
+      "opened early, either signal": {
+        "open share": 0.0288,
+        "chance, stable forest": 0.0174,
+        "n open": 671,
+        "found, not open": 0.9171,
+        "found, open": 0.8703,
+        "open share, forest-cut-later": 0.0349,
+        "open share, cut-2016-2018": 0.2067
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -159,6 +168,15 @@
         "coherence high": 0.1444,
         "vh low": 0.0133
       },
+      "opened early, either signal": {
+        "open share": 0.155,
+        "chance, stable forest": 0.0194,
+        "n open": 1299,
+        "found, not open": 0.5555,
+        "found, open": 0.7883,
+        "open share, forest-cut-later": 0.0223,
+        "open share, cut-2016-2018": 0.7688
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -299,6 +317,15 @@
       "open before baseline": {
         "coherence high": 0.061,
         "vh low": 0.1101
+      },
+      "opened early, either signal": {
+        "open share": 0.1392,
+        "chance, stable forest": 0.0201,
+        "n open": 1108,
+        "found, not open": 0.6572,
+        "found, open": 0.7437,
+        "open share, forest-cut-later": 0.0658,
+        "open share, cut-2016-2018": 0.667
       },
       "season means [stable, cleared]": {
         "coherence": {
@@ -444,6 +471,15 @@
         "coherence high": 0.3014,
         "vh low": 0.2928
       },
+      "opened early, either signal": {
+        "open share": 0.3667,
+        "chance, stable forest": 0.0192,
+        "n open": 4914,
+        "found, not open": 0.6047,
+        "found, open": 0.1245,
+        "open share, forest-cut-later": 0.0096,
+        "open share, cut-2016-2018": 0.1018
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -587,6 +623,15 @@
       "open before baseline": {
         "coherence high": 0.1056,
         "vh low": 0.0858
+      },
+      "opened early, either signal": {
+        "open share": 0.1341,
+        "chance, stable forest": 0.0188,
+        "n open": 1110,
+        "found, not open": 0.6081,
+        "found, open": 0.3874,
+        "open share, forest-cut-later": 0.0264,
+        "open share, cut-2016-2018": 0.4383
       },
       "season means [stable, cleared]": {
         "coherence": {
@@ -732,6 +777,14 @@
         "coherence high": 0.0109,
         "vh low": 0.0192
       },
+      "opened early, either signal": {
+        "open share": 0.0231,
+        "chance, stable forest": 0.0149,
+        "n open": 54,
+        "found, not open": 0.6136,
+        "open share, forest-cut-later": 0.0075,
+        "open share, cut-2016-2018": 0.0437
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -870,6 +923,15 @@
       "open before baseline": {
         "coherence high": 0.0227,
         "vh low": 0.0406
+      },
+      "opened early, either signal": {
+        "open share": 0.051,
+        "chance, stable forest": 0.0158,
+        "n open": 509,
+        "found, not open": 0.8142,
+        "found, open": 0.442,
+        "open share, forest-cut-later": 0.0047,
+        "open share, cut-2016-2018": 0.5009
       },
       "season means [stable, cleared]": {
         "coherence": {
@@ -1015,6 +1077,15 @@
         "coherence high": 0.1929,
         "vh low": 0.3009
       },
+      "opened early, either signal": {
+        "open share": 0.3562,
+        "chance, stable forest": 0.0181,
+        "n open": 4344,
+        "found, not open": 0.7518,
+        "found, open": 0.7509,
+        "open share, forest-cut-later": 0.0018,
+        "open share, cut-2016-2018": 0.757
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -1158,6 +1229,15 @@
         "coherence high": 0.1276,
         "vh low": 0.0331
       },
+      "opened early, either signal": {
+        "open share": 0.1564,
+        "chance, stable forest": 0.0198,
+        "n open": 1715,
+        "found, not open": 0.3621,
+        "found, open": 0.7341,
+        "open share, forest-cut-later": 0.008,
+        "open share, cut-2016-2018": 0.5077
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -1298,6 +1378,15 @@
       "open before baseline": {
         "coherence high": 0.0148,
         "vh low": 0.0422
+      },
+      "opened early, either signal": {
+        "open share": 0.055,
+        "chance, stable forest": 0.0192,
+        "n open": 365,
+        "found, not open": 0.3689,
+        "found, open": 0.7178,
+        "open share, forest-cut-later": 0.0242,
+        "open share, cut-2016-2018": 0.6248
       },
       "season means [stable, cleared]": {
         "coherence": {
@@ -1441,6 +1530,15 @@
         "coherence high": 0.0015,
         "vh low": 0.0096
       },
+      "opened early, either signal": {
+        "open share": 0.0111,
+        "chance, stable forest": 0.0198,
+        "n open": 120,
+        "found, not open": 0.3969,
+        "found, open": 0.2333,
+        "open share, forest-cut-later": 0.0122,
+        "open share, cut-2016-2018": 0.0367
+      },
       "season means [stable, cleared]": {
         "coherence": {
           "spring": [
@@ -1582,6 +1680,15 @@
       "open before baseline": {
         "coherence high": 0.0027,
         "vh low": 0.0044
+      },
+      "opened early, either signal": {
+        "open share": 0.0069,
+        "chance, stable forest": 0.0171,
+        "n open": 161,
+        "found, not open": 0.196,
+        "found, open": 0.4596,
+        "open share, forest-cut-later": 0.0144,
+        "open share, cut-2016-2018": 0.2678
       },
       "season means [stable, cleared]": {
         "coherence": {
