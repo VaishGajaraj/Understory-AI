@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.38.
+can start with the recipe in section 4.39.
 
 ## Abstract
 
@@ -246,6 +246,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     rare in a large forest, as in the Congo basin (11 % of alerts on
     clearing at 1 %), a stricter rate is what makes alerts worth acting
     on (section 4.37).
+39. A stricter false-alarm rate does not replace a forest mask. With no
+    mask, 2–16 % of the watch's alerts fall on 2020 loss at 0.1 % at nine
+    sites, about as at 1 %, because pasture and farmland score as high as
+    new clearing. Inside the mask the share rises from 51–79 % at 1 % to
+    72–96 % at 0.1 % (section 4.38).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community nine
@@ -2577,9 +2582,70 @@ result is `results/public-coherence/operating-points.json`, written by
 `understory-operating-points`, which also gives 0.3 % and 0.03 % and the
 area found.
 
-### 4.38 Putting it together: a recipe, and what each choice costs
+### 4.38 Does a stricter rate fix the alerts without a forest mask?
 
-Sections 4.1–4.37 each answered one question. Together they give a recipe
+Section 4.37 found that at 0.1 % false alarms 86 % of the watch's
+alerts fall on 2020 clearing, but it counted only stable forest and
+2020 clearing. Section 4.22 counted every cell of a tile at 1 % and
+found that most alerts land on old clearings and farmland unless a
+forest mask removes them. So does a stricter rate do the mask's job? We
+set the two-signal watch's threshold on stable forest at each rate of
+section 4.37, flagged every cell with data, and counted the share of
+alerts on cells with any 2020 loss, with no mask and inside section
+4.22's mask (forest in 2000 with at most a tenth lost since, dropping
+cells already open in December–February) [REAL]:
+
+| Site | Alerts on 2020 loss, no mask: 1 % → 0.1 % | With the mask: 1 % → 0.1 % | 2020 clearings found with the mask: 1 % → 0.1 % | Tile flagged, no mask, at 0.1 % |
+|---|---|---|---|---|
+| Pará, Brazil | 10 % → 10 % | 71 % → 96 % | 89 % → 78 % | 21 % |
+| Chiquitania, Bolivia | 8 % → 11 % | 59 % → 91 % | 77 % → 62 % | 8 % |
+| Virginia | 10 % → 41 % | 56 % → 91 % | 57 % → 40 % | 1 % |
+| Alberta, boreal | 6 % → 9 % | 56 % → 91 % | 48 % → 37 % | 6 % |
+| Riau, Sumatra | 14 % → 16 % | 79 % → 92 % | 38 % → 24 % | 5 % |
+| Central Kalimantan | 10 % → 23 % | 53 % → 87 % | 53 % → 37 % | 2 % |
+| Georgia, pine | 4 % → 5 % | 66 % → 90 % | 35 % → 14 % | 5 % |
+| Sweden, boreal | 4 % → 3 % | 57 % → 85 % | 31 % → 8 % | 4 % |
+| Mosquitia, Honduras | 8 % → 7 % | 51 % → 76 % | 39 % → 12 % | 2 % |
+| Oregon Coast Range | 3 % → 2 % | 53 % → 75 % | 50 % → 12 % | 10 % |
+| Petén, Guatemala | 5 % → 4 % | 56 % → 72 % | 19 % → 3 % | 3 % |
+| Congo basin, DR Congo | 37 % → 55 % | 17 % → 58 % | 60 % → 44 % | 1 % |
+
+What this shows:
+
+- **A stricter rate does not do the mask's job.** With no mask, the
+  share of alerts on 2020 loss at 0.1 % is 2–16 % at nine sites, about
+  where it was at 1 %; in Pará it is 10 % at every rate, while the
+  watch still flags a fifth of the tile. Pasture, fields and young
+  plantations score as far above stable forest as a new clearing does,
+  so tightening the threshold drops them no faster than it drops the
+  clearings. Only Virginia (10 % to 41 %), Central Kalimantan (10 % to
+  23 %) and the Congo basin (37 % to 55 %) improve much.
+- **With the mask, a stricter rate does what section 4.37 promised.**
+  The share of alerts on 2020 loss rises from 51–79 % at 1 % to
+  72–96 % at 0.1 % at eleven sites, and in the Congo basin from 17 % to
+  58 %. The cost in clearings found follows section 4.37: Pará,
+  Chiquitania, Virginia, Alberta and Central Kalimantan keep 37–78 %,
+  while Oregon, Sweden, Mosquitia and Petén fall to 3–12 %.
+- **Section 4.37's shares are close to what a masked monitor sees.**
+  Inside the mask at 0.1 %, the whole-tile share is within 4 points of
+  section 4.37's figure at nine sites and 10–11 points above it in
+  Sweden, Petén and the Congo basin, because here an alert on partly
+  cleared 2020 loss counts as an alert on loss.
+
+**What it means.** The order matters: first decide what counts as
+forest with a mask, then choose a rate. A stricter rate on an unmasked
+watch mostly flags the same pasture and farmland with fewer clearings
+among them. For NISAR, whose disturbance product will be judged across
+whole regions, a reported false-alarm rate on stable forest says little
+about the alerts a user receives unless the forest mask is reported
+with it [PREDICTION, untested at L-band]. The result is
+`results/public-coherence/tile-alert-rates.json`, written by
+`understory-tile-alert-rates`, which also gives 0.3 % and 0.03 % and
+the share of each tile flagged.
+
+### 4.39 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.38 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2612,6 +2678,7 @@ step measured on the twelve sites [REAL]:
 | Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, ten of twelve sites fail; only Alberta passes for the whole year | 4.35 |
 | Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at eight sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
 | Which false-alarm rate | Choose it per region from the recall curve, by what an alert costs to act on | At 0.1 %, 59–87 % of the 1 % recall kept at seven sites, and 86 % of alerts on clearing (median) | Oregon, Sweden, Mosquitia and Petén keep 17–32 %; at 1 % about half of alerts are false | 4.37 |
+| Mask, then rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 58 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

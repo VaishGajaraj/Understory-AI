@@ -512,6 +512,11 @@ earlier seasons.
     share of alerts on 2020 clearing rises from 54 % to 86 %. Seven
     sites keep 59–87 % of their recall; Oregon, Sweden, Mosquitia and
     Petén keep 17–32 % (`operating-points.json`).
+53. **A stricter rate does not replace a forest mask.** Flagging every
+    cell of each tile at the same four rates: with no mask the share of
+    alerts on 2020 loss stays at 2–16 % at nine sites at 0.1 % (Pará 10 %
+    at every rate); inside the section 4.22 mask it rises from 51–79 %
+    at 1 % to 72–96 % at 0.1 % (`tile-alert-rates.json`).
 
 ## What this means for the detector
 

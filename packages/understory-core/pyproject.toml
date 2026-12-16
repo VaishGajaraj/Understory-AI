@@ -58,6 +58,7 @@ understory-signal-choice = "understory_core.signal_choice:main"
 understory-cband-priors = "understory_core.cband_priors:main"
 understory-finding-ranges = "understory_core.finding_ranges:main"
 understory-operating-points = "understory_core.operating_points:main"
+understory-tile-alert-rates = "understory_core.tile_alert_rates:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 
