@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from understory_detect.synthetic import (
     TOY_SCENE,
     PlantedDisturbance,
@@ -79,3 +80,55 @@ def test_edge_clipped_footprint_has_no_duplicate_pixels():
     edge = PlantedDisturbance(id="e", shape="line", center=(0.02, 0.02), size_px=20, width_px=2)
     ys, xs = _footprint(edge, 100)
     assert len(ys) == len(set(zip(ys.tolist(), xs.tolist(), strict=True)))
+
+
+def test_speckle_estimator_reproduces_the_zero_coherence_bias():
+    from understory_core.radiometry import zero_coherence_mean
+    from understory_detect.synthetic import estimate_coherence
+
+    rng = np.random.default_rng(0)
+    estimates = estimate_coherence(np.zeros(20000), 25, rng)
+    assert estimates.mean() == pytest.approx(zero_coherence_mean(25), rel=0.02)
+
+
+def test_speckle_estimator_spread_matches_the_analytic_sigma():
+    from understory_detect.synthetic import estimate_coherence
+
+    rng = np.random.default_rng(1)
+    gamma, looks = 0.6, 50
+    estimates = estimate_coherence(np.full(20000, gamma), looks, rng)
+    assert estimates.mean() == pytest.approx(gamma, abs=0.02)
+    assert estimates.std() == pytest.approx((1 - gamma**2) / np.sqrt(2 * looks), rel=0.1)
+
+
+def test_missed_acquisition_chains_later_pairs_and_lowers_that_pass():
+    days = [12, 12, 24, 12]
+    scene = SceneConfig(n_steps=4, temporal_baseline_days=days, temporal_sigma=0.0)
+    times = scene.times()
+    assert [(b - a).days for a, b in zip(times[:-1], times[1:], strict=True)] == days[:-1]
+    means = generate_scene(scene).coherence.mean(("y", "x")).values
+    assert means[2] < 0.6 * means[1]
+    assert means[3] == pytest.approx(means[1], abs=0.01)
+
+
+def test_geometry_scenes_record_schema_2_geometry_and_known_looks():
+    import json
+
+    scene = SceneConfig(n_steps=3, looks=20, b_perp_m=[10.0, 900.0, 10.0])
+    attrs = generate_scene(scene).attrs
+    geometry = json.loads(attrs["pair_geometry"])
+    assert [g["b_perp_mid_m"] for g in geometry] == [10.0, 900.0, 10.0]
+    assert {g["source"] for g in geometry} == {"synthetic-geometry"}
+    assert attrs["looks_effective"] == 20.0
+    assert attrs["looks_effective_method"]
+
+
+def test_per_pair_lists_must_match_the_number_of_pairs():
+    with pytest.raises(ValueError, match="b_perp_m"):
+        SceneConfig(n_steps=4, b_perp_m=[0.0, 0.0])
+
+
+def test_legacy_scenes_are_unchanged_by_the_radar_options():
+    legacy = generate_scene(TOY_SCENE)
+    assert legacy.attrs["looks_effective"] is None
+    assert '"no-ephemeris"' in legacy.attrs["pair_geometry"]

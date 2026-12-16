@@ -36,6 +36,11 @@ class FilterConfig(BaseModel):
     # in a single pass, that pass is weather/ionosphere, not thirty
     # simultaneous logging events — suppress it wholesale. 1.0 disables.
     max_scene_fraction: float = Field(default=0.10, gt=0.0, le=1.0)
+    # Morphological closing radius (pixels) applied before clustering. Speckle
+    # punches single-pixel holes in thin features, so one road can survive
+    # clustering as two "events" — one match and one false positive. 0
+    # disables (the v0 default); radius 1 bridges one-pixel gaps.
+    bridge_pixels: int = Field(default=0, ge=0)
 
 
 def scene_guard(
@@ -98,6 +103,32 @@ def persistence_filter(candidates: xr.DataArray, min_pairs: int) -> xr.DataArray
     for offset in range(1, min_pairs):
         surviving = surviving & candidates.shift(time=offset, fill_value=False)
     return surviving
+
+
+def bridge_gaps(mask: xr.DataArray, radius: int) -> xr.DataArray:
+    """Per timestep, morphological closing with a (2r+1)-square element.
+
+    Closing (dilate then erode) fills gaps narrower than the element without
+    growing isolated features, so it joins a speckle-fragmented road without
+    inventing area around clean blobs. Radius 0 returns the mask unchanged.
+    """
+    if radius == 0:
+        return mask
+    structure = np.ones((2 * radius + 1, 2 * radius + 1), dtype=bool)
+
+    def _one(step: np.ndarray) -> np.ndarray:
+        # Pad so features touching the edge are not eroded by the border.
+        padded = np.pad(step, radius, mode="constant", constant_values=False)
+        closed = ndimage.binary_closing(padded, structure=structure)
+        return closed[radius:-radius, radius:-radius] | step
+
+    return xr.apply_ufunc(
+        _one,
+        mask.load(),
+        input_core_dims=[["y", "x"]],
+        output_core_dims=[["y", "x"]],
+        vectorize=True,
+    )
 
 
 def cluster_filter(mask: xr.DataArray, min_pixels: int) -> xr.DataArray:

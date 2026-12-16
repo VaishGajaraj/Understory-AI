@@ -31,6 +31,48 @@ remains the raw-coherence baseline it is compared against.
 All thresholds are serialized in benchmark config files and copied into reports. Code defaults
 exist only to make detector construction ergonomic; a publishable benchmark uses the frozen config.
 
+## 3b. Detector under test (v1-physics)
+
+`v1-physics` changes only the statistic; stages 2–5 (persistence, an optional
+one-pixel gap bridge, clustering, geometry, scene guard) are the same code as
+v0 (`filters.filter_and_extract`), so any difference between the two is the
+statistic and nothing else.
+
+1. **Pair factor**: each pair's expected coherence scale
+   `f = γ_geo(B_perp) · γ_temporal(Δt; class τ)` from the provenance block
+   (`understory_core.decorrelation.pair_decorrelation_factor`). The ceiling
+   (`γ_SNR · γ_reg · γ_vol`, unknown per pixel) is deliberately *not* modeled:
+   it is learned per pixel by the baseline in step 2. Pairs whose geometry is
+   not computed from orbit ephemeris are refused, not defaulted.
+2. **Normalized baseline**: the v0 rolling robust baseline is computed on
+   `γ_obs / f`, so a long-baseline or skipped-acquisition pair no longer looks
+   like a drop. Its median is the pixel's ceiling estimate.
+3. **Residual**: `z = (γ_pred − γ_obs) / σ_null` with
+   `γ_pred = clip(ceiling · f, 0, 1)` and
+   `σ_null = sqrt(σ_est²·(1 + π/(2n)) + σ_env²)`,
+   `σ_est = (1 − γ_pred²)/sqrt(2 L_eff)`, `n` the number of valid history
+   pairs. `L_eff` is the measured effective looks (provenance) and wins over any
+   configured value. `σ_env` (default 0.03) is the floor for everything the
+   estimator variance does not cover — residual soil-moisture and canopy-water
+   change — and must be positive.
+4. Candidates are `z > anomaly_sigma`, exactly as v0.
+
+**Known limits.** The estimator is biased upward at low coherence
+(≈0.15–0.2 at L≈20–50), so `σ_est` understates spread there and drops toward
+the floor are compressed. The model assumes a clearing stays decorrelated; a
+real clear-cut can drop for one pair and then return to coherent bare ground,
+which persistence ≥ 2 would miss. Both are characterized in Stage 3
+(`docs/BUILD_PLAN.md`), not assumed away.
+
+**Geometry-stress benchmark** (`benchmarks/synthetic-geometry`, CI gate
+`make geometry-bench`): one missed acquisition (a 24-day pair) and two
+consecutive ~1.5 km-baseline pairs in an otherwise quiet 16-pair stack, with
+events planted on the stressed passes, plus a control stack with a clean
+orbit. On synthetic data v0 loses three passes to its scene guard and scores
+P = R = 0.33; v1 loses none and scores 1.0/1.0; both score 1.0/1.0 on the
+control. Synthetic, therefore scaffolding: it shows the statistic does what
+it says, not how it performs on NISAR.
+
 ## 4. Scoring
 
 - **Event-level matching**: greedy one-to-one, detections in descending score order, matched to confirmed labels by centroid distance ≤ 500 m within a temporal window of ± 36 days around the label's date window. Spatial IoU is reported (`mean_match_iou`) but not required in v0.
@@ -64,6 +106,12 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.5** (2026-12): second detector `v1-physics` (§3b) registered
+  through the same harness; per-pass diagnostics (passes lost to the scene
+  guard) added to every report; geometry-stress synthetic benchmark and
+  `understory-compare` side-by-side table; optional `bridge_pixels` gap
+  closing before clustering (default 0, i.e. v0 behaviour unchanged).
 
 - **0.1.4** (2026-08): every coherence product carries the metadata needed to
   interpret it — report schema 2 and stack schema 2 add a provenance block

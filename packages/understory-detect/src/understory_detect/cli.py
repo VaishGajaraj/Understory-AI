@@ -93,6 +93,8 @@ def run_benchmark(config_path: Path) -> dict:
     report_dict = report.model_dump(mode="json")
     report_dict["detector_config"] = detector.config.model_dump(mode="json")
     report_dict["kill_criteria"] = verdict.model_dump(mode="json")
+    diagnostics = getattr(detector, "diagnostics", None)
+    report_dict["diagnostics"] = diagnostics.model_dump(mode="json") if diagnostics else None
     report_dict["detections"] = [d.model_dump(mode="json") for d in detections]
     report_dict["run"] = {
         "report_schema_version": REPORT_SCHEMA_VERSION,

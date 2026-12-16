@@ -1,7 +1,7 @@
 # Uniform verbs across the whole monorepo (Python + TypeScript).
 # CI runs `make check`; muscle memory is identical in every repo.
 
-.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench load-test load-test-full measure-memory
+.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench load-test load-test-full measure-memory
 
 fmt: py-fmt ts-fmt
 lint: py-lint ts-lint
@@ -41,6 +41,16 @@ toy-bench:
 	uv run python scripts/make_toy_stack.py
 	uv run understory-bench benchmarks/toy/config.yaml
 	uv run python scripts/assert_toy_report.py benchmarks/toy/reports/toy.json
+
+# v0 vs v1-physics on a missed acquisition + baseline excursion, and on a
+# clean control orbit. Synthetic: scaffolding, not claims.
+GEOMETRY = benchmarks/synthetic-geometry
+geometry-bench:
+	uv run python scripts/make_geometry_bench.py
+	uv run understory-compare $(GEOMETRY)/stress-v0.yaml $(GEOMETRY)/stress-v1.yaml \
+		$(GEOMETRY)/control-v0.yaml $(GEOMETRY)/control-v1.yaml \
+		--out $(GEOMETRY)/reports/comparison.json
+	uv run python scripts/assert_geometry_comparison.py $(GEOMETRY)/reports/comparison.json
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.
