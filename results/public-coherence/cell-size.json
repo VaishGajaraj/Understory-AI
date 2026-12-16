@@ -1,0 +1,398 @@
+{
+  "loss": "Hansen lossyear == 20, native 0.00025 degree pixels",
+  "cell sizes": "square blocks of Hansen pixels; metres at the equator",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "2020 loss, km2": 298.0,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9271,
+          "at least three quarters lost": 0.8199
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.8189,
+          "at least three quarters lost": 0.7176
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7947,
+          "at least three quarters lost": 0.6785
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.7314,
+          "at least three quarters lost": 0.6102
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.6906,
+          "at least three quarters lost": 0.5688
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "2020 loss, km2": 87.2,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9492,
+          "at least three quarters lost": 0.8113
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.8235,
+          "at least three quarters lost": 0.6819
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7926,
+          "at least three quarters lost": 0.632
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.6998,
+          "at least three quarters lost": 0.4921
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.6135,
+          "at least three quarters lost": 0.3878
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "2020 loss, km2": 104.4,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9336,
+          "at least three quarters lost": 0.7916
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.8019,
+          "at least three quarters lost": 0.6384
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7637,
+          "at least three quarters lost": 0.5801
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.6626,
+          "at least three quarters lost": 0.4258
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.5752,
+          "at least three quarters lost": 0.3273
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "2020 loss, km2": 251.6,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9151,
+          "at least three quarters lost": 0.7743
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.775,
+          "at least three quarters lost": 0.6366
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7398,
+          "at least three quarters lost": 0.592
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.6478,
+          "at least three quarters lost": 0.4964
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.5882,
+          "at least three quarters lost": 0.4461
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "2020 loss, km2": 142.6,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.8867,
+          "at least three quarters lost": 0.7067
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.7003,
+          "at least three quarters lost": 0.5285
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.6416,
+          "at least three quarters lost": 0.4568
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.5096,
+          "at least three quarters lost": 0.3441
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.4324,
+          "at least three quarters lost": 0.2834
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "2020 loss, km2": 120.0,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.7586,
+          "at least three quarters lost": 0.4619
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.4122,
+          "at least three quarters lost": 0.1977
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.3092,
+          "at least three quarters lost": 0.1106
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.1142,
+          "at least three quarters lost": 0.021
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.0435,
+          "at least three quarters lost": 0.0044
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "2020 loss, km2": 142.3,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9409,
+          "at least three quarters lost": 0.806
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.8171,
+          "at least three quarters lost": 0.6618
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7867,
+          "at least three quarters lost": 0.6179
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.6853,
+          "at least three quarters lost": 0.4724
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.6047,
+          "at least three quarters lost": 0.3874
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "2020 loss, km2": 74.7,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9722,
+          "at least three quarters lost": 0.8775
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.8951,
+          "at least three quarters lost": 0.7757
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.8785,
+          "at least three quarters lost": 0.7432
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.8136,
+          "at least three quarters lost": 0.6142
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.7627,
+          "at least three quarters lost": 0.5384
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "2020 loss, km2": 74.1,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9305,
+          "at least three quarters lost": 0.7312
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.7441,
+          "at least three quarters lost": 0.5529
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.6995,
+          "at least three quarters lost": 0.4811
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.5448,
+          "at least three quarters lost": 0.2956
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.4315,
+          "at least three quarters lost": 0.1913
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "2020 loss, km2": 153.9,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9212,
+          "at least three quarters lost": 0.7481
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.7627,
+          "at least three quarters lost": 0.5845
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7262,
+          "at least three quarters lost": 0.528
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.6125,
+          "at least three quarters lost": 0.3797
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.5206,
+          "at least three quarters lost": 0.2614
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "2020 loss, km2": 171.2,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.8809,
+          "at least three quarters lost": 0.6962
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.68,
+          "at least three quarters lost": 0.4916
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.6171,
+          "at least three quarters lost": 0.4016
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.4615,
+          "at least three quarters lost": 0.2542
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.3531,
+          "at least three quarters lost": 0.168
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "2020 loss, km2": 310.9,
+      "by cell size": {
+        "56 m": {
+          "pixels": 2,
+          "at least half lost": 0.9145,
+          "at least three quarters lost": 0.7653
+        },
+        "83 m": {
+          "pixels": 3,
+          "at least half lost": 0.7685,
+          "at least three quarters lost": 0.6004
+        },
+        "111 m": {
+          "pixels": 4,
+          "at least half lost": 0.7302,
+          "at least three quarters lost": 0.5325
+        },
+        "167 m": {
+          "pixels": 6,
+          "at least half lost": 0.6202,
+          "at least three quarters lost": 0.4045
+        },
+        "223 m": {
+          "pixels": 8,
+          "at least half lost": 0.5475,
+          "at least three quarters lost": 0.3255
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

@@ -1228,6 +1228,77 @@ def real_patch_filter(benchmarks: Path) -> Figure | None:
     return Figure("real-patch-filter", title, caption, [path], svg.render(title), rows)
 
 
+CELL_SIZES = ("56 m", "83 m", "111 m")
+
+
+def real_cell_size(benchmarks: Path) -> Figure | None:
+    """Share of each site's 2020 loss that sits in cells at least half lost, by cell size."""
+    path = benchmarks.parent / "results" / "public-coherence" / "cell-size.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        sizes = site.get("by cell size", {})
+        if not all(k in sizes for k in CELL_SIZES):
+            continue
+        row: dict[str, Any] = {"site": site["site"]}
+        for k in CELL_SIZES:
+            row[k] = sizes[k]["at least half lost"]
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r[CELL_SIZES[1]])
+    title = "Real loss map: how much of 2020's loss fills the cell, by cell size"
+    row_h, top, left, plot_w = 22, 92, 170, 560
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, [(f"{k} cells", SERIES[i]) for i, k in enumerate(CELL_SIZES)])
+    axes = Axes(svg, left, top, plot_w, plot_h, (0.0, 1.0), (0.0, 1.0))
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, GRID)
+        svg.text(
+            x,
+            top + plot_h + 16,
+            f"{round(tick * 100):d}%",
+            size=10,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Share of the site's 2020 loss area in cells at least half lost",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        xs = [axes.sx(row[k]) for k in CELL_SIZES]
+        svg.line(min(xs), y, max(xs), y, AXIS, 2)
+        for k, x in enumerate(xs):
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "Hansen 2020 loss at ~30 m grouped into square cells; sizes at the equator. The radar "
+        "grid (~93 m) sits between 83 and 111 m.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the share of its 2020 forest loss area that lies in cells at least half "
+        "lost in 2020, when the ~30 m loss map is grouped into cells of about 56, 83 and 111 m."
+    )
+    return Figure("real-cell-size", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1240,6 +1311,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_clearing_persistence,
     real_alert_share,
     real_patch_filter,
+    real_cell_size,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1253,6 +1325,7 @@ FIGURE_NAMES = [
     "real-clearing-persistence",
     "real-alert-share",
     "real-patch-filter",
+    "real-cell-size",
 ]
 
 

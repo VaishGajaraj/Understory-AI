@@ -176,6 +176,21 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/cell-size.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "by cell size": {
+                        k: {"at least half lost": share}
+                        for k, share in (("56 m", 0.9), ("83 m", 0.8), ("111 m", 0.7))
+                    },
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 
