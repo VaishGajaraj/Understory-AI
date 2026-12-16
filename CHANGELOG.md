@@ -7,7 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
-- **One recipe, with what each choice costs.** Whitepaper section 4.16
+- **A self-set season watch that drops what it already flagged.**
+  `understory-sequential-calibration` sets each season's threshold on the
+  watched forest with no labels, dropping cells flagged earlier in the
+  year. Mean recall rises from 20 % to 28 % against the plain self-set
+  watch, still well below labelled calibration. Whitepaper section 4.16.
+- **One recipe, with what each choice costs.** Whitepaper section 4.17
   pulls sections 4.1–4.15 into a decision table, and a new real-data
   figure, `real-threshold-choice`, shows false alarms and recall for a
   threshold set 50 km away against one set on the watched forest itself.
