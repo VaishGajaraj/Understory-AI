@@ -1253,10 +1253,12 @@ Our real results speak to both, at area level:
   season against its own stable forest and taking each cell's most
   unusual season doubles recall there, from 11 % to 24 % in Mosquitia and
   5 % to 11 % in Petén, at the same 1 % false-alarm rate (section 4.10)
-  [REAL]. Watching every 12-day pass rather than every season is the
-  NISAR version of the same idea [PREDICTION, untested]. This is a
-  measurement of how fast the evidence fades, which applies to any rapid
-  pasture conversion whoever is behind it.
+  [REAL]. Watching the drop in VH backscatter beside coherence lifts
+  it again, to 40 % in Mosquitia and 20 % in Petén, with false alarms
+  still at 1 % (section 4.17) [REAL]. Watching every 12-day pass rather
+  than every season is the NISAR version of the same idea [PREDICTION,
+  untested]. This is a measurement of how fast the evidence fades, which
+  applies to any rapid pasture conversion whoever is behind it.
 - A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
   measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
   [REAL]. One coherence value per cell will therefore miss most cells a
@@ -1267,6 +1269,16 @@ Our real results speak to both, at area level:
   cover half or more of each cell it crosses [PREDICTION, untested].
   L-band's deeper penetration under a closing canopy is the other open
   test [PREDICTION, untested].
+
+**Small rotating plots that coherence does not see.** At the Congo basin
+site, where farming rotates through small plots and nine-tenths of a
+year's clearing lies next to earlier loss (section 4.13), coherence finds
+almost none of 2020's clearing. The drop in VH backscatter finds 59 %,
+and watching both finds 61 %, or 57 % with no labels at all (sections
+4.17 and 4.19) [REAL]. For teams watching forest where clearing is small
+and seasonal, the cross-polarised channel is not optional. NISAR carries
+one (HV) at L-band over most land [PREDICTION, untested for
+this use].
 
 Radar shows where and when forest went, not who cleared it or why.
 Understory reports area-level statistics and methods; attributing a
