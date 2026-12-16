@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.53.
+can start with the recipe in section 4.54.
 
 ## Abstract
 
@@ -329,6 +329,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     Alberta; the watch's recall there falls by up to 35 points and its
     false alarms rise, while Petén and the Mosquitia gain only a fifth
     fewer false alarms (section 4.52).
+54. The radar's own first season makes a better mask. Dropping the 3 % of
+    forest that looked most open in winter VH and coherence cuts
+    stable-forest false alarms by 15–24 % in Petén, the Mosquitia, the
+    Chiquitania and Pará and loses at most 6 % of their 2020 clearings.
+    In Petén 85 % of the most open-looking 1 % is open on WorldCover too.
+    In Alberta, where 32 % of the clearings already look open in winter,
+    it costs 6 points of recall (section 4.53).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -587,7 +594,11 @@ What the real data has taught so far is mostly not obvious:
     WorldCover map as forest takes Petén's recall at 1 % from 20 % to
     33 % and costs nothing elsewhere (section 4.51). Mask the watch
     itself only with maps made before the watched year: a same-year map
-    hides up to 61 % of that year's clearings (section 4.52).
+    hides up to 61 % of that year's clearings (section 4.52). The
+    radar's own season before the cutting season works better: a 3 %
+    mask cuts false alarms by up to a quarter in the dry-season
+    frontiers, but not where cutting is done in that season, as in the
+    boreal (section 4.53).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3719,9 +3730,81 @@ on 2021 loss with a WorldCover 2020 mask would test it]. The result
 is `results/public-coherence/agreed-forest-watch.json`, written by
 `understory-agreed-forest-watch`.
 
-### 4.53 Putting it together: a recipe, and what each choice costs
+### 4.53 Can the radar make its own forest mask?
 
-Sections 4.1–4.52 each answered one question. Together they give a recipe
+Section 4.52 found that a map made in the watched year hides that year's
+clearings. A NISAR user has a mask source that predates the watch: the
+radar's own first season. We scored every forest cell by how open it
+looked in the winter season (December 2019 to February 2020), the mean
+of its ranks for low VH backscatter and high 12-day coherence, dropped
+the most open-looking 1 %, 3 % or 5 % of the forest, and ran the
+section 4.19 no-label watch on the rest. No labels are used. Recall is
+scored on every 2020 clearing in the full forest, so dropped clearings
+count as missed. At 3 % [REAL]:
+
+| Site | 2020 clearings dropped | Dropped cells WorldCover calls open | 2020 clearings found, all → masked | False alarms on stable forest, all → masked |
+|---|---|---|---|---|
+| Pará, Brazil | 2.5 % | 3 % | 28 % → 29 % | 0.24 % → 0.19 % |
+| Oregon Coast Range | 7.1 % | 2 % | 37 % → 37 % | 0.33 % → 0.31 % |
+| Virginia | 13.3 % | 3 % | 49 % → 47 % | 0.23 % → 0.24 % |
+| Riau, Sumatra | 34.0 % | 36 % | 12 % → 12 % | 0.16 % → 0.16 % |
+| Central Kalimantan | 14.7 % | 13 % | 48 % → 48 % | 0.24 % → 0.22 % |
+| Congo basin, DR Congo | 5.1 % | 0 % | 57 % → 53 % | 0.85 % → 0.82 % |
+| Chiquitania, Bolivia | 5.9 % | 22 % | 52 % → 56 % | 0.41 % → 0.31 % |
+| Alberta, boreal | 31.9 % | 15 % | 37 % → 31 % | 0.18 % → 0.28 % |
+| Sweden, boreal | 16.3 % | 5 % | 20 % → 18 % | 0.52 % → 0.53 % |
+| Georgia, pine | 6.1 % | 3 % | 22 % → 22 % | 0.40 % → 0.37 % |
+| Mosquitia, Honduras | 1.2 % | 23 % | 25 % → 26 % | 0.48 % → 0.41 % |
+| Petén, Guatemala | 0.7 % | 49 % | 9 % → 11 % | 0.53 % → 0.44 % |
+
+Oregon's forest here is smaller than in section 4.52 because part of the
+tile has no winter radar, so its all-forest row differs slightly.
+
+What this shows:
+
+- **In the dry-season frontiers it does what WorldCover did, without
+  the cost.** In Petén, the Mosquitia, the Chiquitania and Pará false
+  alarms on stable forest fall by 15–24 % and recall rises by 1–4
+  points. The mask drops 0.7–5.9 % of the 2020 clearings there, against
+  11–61 % for WorldCover 2020 in section 4.52. In the Chiquitania,
+  where WorldCover cut recall from 52 % to 17 %, the radar mask takes it
+  to 56 %.
+- **The radar sides with WorldCover on the disputed cells.** Of the
+  most open-looking 1 % of Petén's forest, 85 % is open on WorldCover,
+  against 2.7 % of its stable forest; the Mosquitia, the Chiquitania and
+  Central Kalimantan show 28–42 %. Two independent sources, one
+  optical and one radar, call these cells open, which makes it more
+  likely that Hansen missed loss there than that WorldCover is wrong
+  [inferred].
+- **In the boreal and the Congo basin it costs.** Alberta loses 6
+  points of recall and its false alarms rise from 0.18 % to 0.28 %,
+  because 32 % of its 2020 clearings already look open in the winter
+  radar; Sweden and the Congo basin lose about 3 points each. Boreal logging is
+  often done in winter on frozen ground, so the mask season is the
+  cutting season there [inferred]. Riau also drops 34 % of its
+  clearings, but they were clearings the watch missed anyway, so its
+  recall barely moves.
+
+**What it means.** A mask is only safe if it is built from a season
+before the clearing season. Where clearing follows the dry season, as in
+Central America and the Bolivian lowlands, the radar's own
+December-to-February data gives a mask that cuts false alarms by about
+a fifth and loses almost no clearings, with no labels and no second map. Where cutting is
+done in the season the mask is built from, as in the boreal, it hides
+clearings and should not be used. A user can tell which case applies
+from local knowledge of the cutting calendar, not from the data alone.
+For NISAR, whose L-band sees through the canopy better than C-band, the
+same test should be rerun with the season before each site's cutting
+season [PREDICTION: an L-band mask from the season before the cutting season in Petén and the
+Mosquitia cuts stable-forest false alarms by at least as much as
+C-band's 15–20 %, measured by rerunning this section on NISAR GCOV
+mosaics]. The result is `results/public-coherence/radar-forest-mask.json`,
+written by `understory-radar-forest-mask`, which also gives the 1 % and
+5 % drops.
+
+### 4.54 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.53 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3765,6 +3848,7 @@ step measured on the twelve sites [REAL]:
 | Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
+| Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season | 4.53 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -4042,7 +4126,10 @@ counting them, and report which it did. It should not mask the
 watched area with a map of the same year: section 4.52 shows that
 WorldCover 2020 hides up to 61 % of the 2020 clearings it would be
 scored on. A forest mask built from earlier years, with the share of
-the year's loss it leaves out reported, avoids that.
+the year's loss it leaves out reported, avoids that. So does a mask
+from the radar's own season before the cutting season (section 4.53),
+which in Petén and the Mosquitia agrees with WorldCover on the
+disputed cells and cuts false alarms by 15–20 %.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
@@ -4089,6 +4176,8 @@ breaks, before anyone commits to hardware.
 - **Two maps, no images.** Section 4.51 finds that many false alarms
   sit where Hansen and WorldCover disagree, but we did not check those
   cells on images, so we cannot say which map is right there. The
+  winter radar of section 4.53 agrees with WorldCover on many of them,
+  which is a third opinion, not a check. The
   causes of the hotspots in section 4.50 are not measured, and whether
   the same places raise false alarms every year needs a second year of
   radar.

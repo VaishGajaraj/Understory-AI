@@ -1,0 +1,375 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "mask": "drop the forest cells with the lowest winter VH and highest winter 12-day coherence, by mean rank",
+  "recall": "on every 2020 clearing in the full forest",
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "forest cells": 882315,
+      "all forest": {
+        "2020 clearings found": 0.2781,
+        "false alarms on stable forest": 0.0024
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0091,
+        "dropped cells WorldCover calls open": 0.0569,
+        "2020 clearings found": 0.2876,
+        "false alarms on stable forest": 0.0021
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.0253,
+        "dropped cells WorldCover calls open": 0.0269,
+        "2020 clearings found": 0.2891,
+        "false alarms on stable forest": 0.0019
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.0425,
+        "dropped cells WorldCover calls open": 0.017,
+        "2020 clearings found": 0.2856,
+        "false alarms on stable forest": 0.0018
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "forest cells": 456665,
+      "all forest": {
+        "2020 clearings found": 0.368,
+        "false alarms on stable forest": 0.0033
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0327,
+        "dropped cells WorldCover calls open": 0.0554,
+        "2020 clearings found": 0.3719,
+        "false alarms on stable forest": 0.0032
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.0709,
+        "dropped cells WorldCover calls open": 0.0223,
+        "2020 clearings found": 0.3676,
+        "false alarms on stable forest": 0.0031
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.1048,
+        "dropped cells WorldCover calls open": 0.0148,
+        "2020 clearings found": 0.3569,
+        "false alarms on stable forest": 0.003
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "forest cells": 507510,
+      "all forest": {
+        "2020 clearings found": 0.4915,
+        "false alarms on stable forest": 0.0023
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0938,
+        "dropped cells WorldCover calls open": 0.0738,
+        "2020 clearings found": 0.4751,
+        "false alarms on stable forest": 0.0025
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.1328,
+        "dropped cells WorldCover calls open": 0.0315,
+        "2020 clearings found": 0.4661,
+        "false alarms on stable forest": 0.0024
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.1611,
+        "dropped cells WorldCover calls open": 0.0215,
+        "2020 clearings found": 0.459,
+        "false alarms on stable forest": 0.0023
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "forest cells": 204603,
+      "all forest": {
+        "2020 clearings found": 0.1209,
+        "false alarms on stable forest": 0.0016
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.1562,
+        "dropped cells WorldCover calls open": 0.5769,
+        "2020 clearings found": 0.12,
+        "false alarms on stable forest": 0.0016
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.3395,
+        "dropped cells WorldCover calls open": 0.3562,
+        "2020 clearings found": 0.1165,
+        "false alarms on stable forest": 0.0016
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.3836,
+        "dropped cells WorldCover calls open": 0.2316,
+        "2020 clearings found": 0.1142,
+        "false alarms on stable forest": 0.0016
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "forest cells": 649687,
+      "all forest": {
+        "2020 clearings found": 0.4843,
+        "false alarms on stable forest": 0.0024
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.1103,
+        "dropped cells WorldCover calls open": 0.3083,
+        "2020 clearings found": 0.4829,
+        "false alarms on stable forest": 0.0023
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.0301,
+        "share of 2020 clearings dropped": 0.1474,
+        "dropped cells WorldCover calls open": 0.1277,
+        "2020 clearings found": 0.4774,
+        "false alarms on stable forest": 0.0022
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.1694,
+        "dropped cells WorldCover calls open": 0.0852,
+        "2020 clearings found": 0.4717,
+        "false alarms on stable forest": 0.0021
+      }
+    },
+    {
+      "site": "congo-basin",
+      "forest cells": 1205382,
+      "all forest": {
+        "2020 clearings found": 0.5688,
+        "false alarms on stable forest": 0.0085
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0145,
+        "dropped cells WorldCover calls open": 0.0005,
+        "2020 clearings found": 0.5584,
+        "false alarms on stable forest": 0.0084
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.0301,
+        "share of 2020 clearings dropped": 0.0509,
+        "dropped cells WorldCover calls open": 0.0002,
+        "2020 clearings found": 0.5345,
+        "false alarms on stable forest": 0.0082
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.0501,
+        "share of 2020 clearings dropped": 0.0737,
+        "dropped cells WorldCover calls open": 0.0001,
+        "2020 clearings found": 0.5215,
+        "false alarms on stable forest": 0.008
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "forest cells": 943995,
+      "all forest": {
+        "2020 clearings found": 0.5231,
+        "false alarms on stable forest": 0.0041
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0283,
+        "dropped cells WorldCover calls open": 0.4193,
+        "2020 clearings found": 0.5436,
+        "false alarms on stable forest": 0.0036
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.0589,
+        "dropped cells WorldCover calls open": 0.2221,
+        "2020 clearings found": 0.5648,
+        "false alarms on stable forest": 0.0031
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.0501,
+        "share of 2020 clearings dropped": 0.0782,
+        "dropped cells WorldCover calls open": 0.1475,
+        "2020 clearings found": 0.5667,
+        "false alarms on stable forest": 0.0029
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "forest cells": 536616,
+      "all forest": {
+        "2020 clearings found": 0.3691,
+        "false alarms on stable forest": 0.0018
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.2322,
+        "dropped cells WorldCover calls open": 0.3447,
+        "2020 clearings found": 0.3232,
+        "false alarms on stable forest": 0.0027
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.3188,
+        "dropped cells WorldCover calls open": 0.1505,
+        "2020 clearings found": 0.3112,
+        "false alarms on stable forest": 0.0028
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.3635,
+        "dropped cells WorldCover calls open": 0.1013,
+        "2020 clearings found": 0.306,
+        "false alarms on stable forest": 0.0027
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "forest cells": 486964,
+      "all forest": {
+        "2020 clearings found": 0.2045,
+        "false alarms on stable forest": 0.0052
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0872,
+        "dropped cells WorldCover calls open": 0.107,
+        "2020 clearings found": 0.1957,
+        "false alarms on stable forest": 0.0053
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.1628,
+        "dropped cells WorldCover calls open": 0.0527,
+        "2020 clearings found": 0.1803,
+        "false alarms on stable forest": 0.0053
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.2098,
+        "dropped cells WorldCover calls open": 0.0373,
+        "2020 clearings found": 0.1757,
+        "false alarms on stable forest": 0.0052
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "forest cells": 204904,
+      "all forest": {
+        "2020 clearings found": 0.2203,
+        "false alarms on stable forest": 0.004
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0237,
+        "dropped cells WorldCover calls open": 0.079,
+        "2020 clearings found": 0.2196,
+        "false alarms on stable forest": 0.0039
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.0612,
+        "dropped cells WorldCover calls open": 0.0324,
+        "2020 clearings found": 0.2172,
+        "false alarms on stable forest": 0.0037
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.098,
+        "dropped cells WorldCover calls open": 0.0228,
+        "2020 clearings found": 0.2132,
+        "false alarms on stable forest": 0.0036
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "forest cells": 544512,
+      "all forest": {
+        "2020 clearings found": 0.2485,
+        "false alarms on stable forest": 0.0048
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0028,
+        "dropped cells WorldCover calls open": 0.2786,
+        "2020 clearings found": 0.2575,
+        "false alarms on stable forest": 0.0045
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.0119,
+        "dropped cells WorldCover calls open": 0.2303,
+        "2020 clearings found": 0.2639,
+        "false alarms on stable forest": 0.0041
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.05,
+        "share of 2020 clearings dropped": 0.0235,
+        "dropped cells WorldCover calls open": 0.2093,
+        "2020 clearings found": 0.2657,
+        "false alarms on stable forest": 0.0038
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "forest cells": 599603,
+      "all forest": {
+        "2020 clearings found": 0.0942,
+        "false alarms on stable forest": 0.0053
+      },
+      "drop 1%": {
+        "share of forest dropped": 0.01,
+        "share of 2020 clearings dropped": 0.0015,
+        "dropped cells WorldCover calls open": 0.8456,
+        "2020 clearings found": 0.1048,
+        "false alarms on stable forest": 0.0048
+      },
+      "drop 3%": {
+        "share of forest dropped": 0.03,
+        "share of 2020 clearings dropped": 0.0073,
+        "dropped cells WorldCover calls open": 0.4872,
+        "2020 clearings found": 0.1087,
+        "false alarms on stable forest": 0.0044
+      },
+      "drop 5%": {
+        "share of forest dropped": 0.0501,
+        "share of 2020 clearings dropped": 0.0143,
+        "dropped cells WorldCover calls open": 0.3312,
+        "2020 clearings found": 0.1086,
+        "false alarms on stable forest": 0.0042
+      }
+    }
+  ]
+}

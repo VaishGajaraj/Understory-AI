@@ -73,6 +73,7 @@ understory-dating-lag = "understory_core.dating_lag:main"
 understory-false-alarm-hotspots = "understory_core.false_alarm_hotspots:main"
 understory-hotspot-cover = "understory_core.hotspot_cover:main"
 understory-agreed-forest-watch = "understory_core.agreed_forest_watch:main"
+understory-radar-forest-mask = "understory_core.radar_forest_mask:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 
