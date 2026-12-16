@@ -126,6 +126,7 @@ public-coherence:
 	uv run understory-repeat-interval --dir results/public-coherence
 	uv run understory-block-bootstrap --dir results/public-coherence
 	uv run understory-decay-signal --dir results/public-coherence
+	uv run understory-signal-choice --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
