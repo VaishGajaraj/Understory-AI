@@ -97,3 +97,39 @@ def test_cli_rejects_unknown_sites(capsys):
     with pytest.raises(SystemExit):
         pc.main(["atlantis"])
     assert "unknown site" in capsys.readouterr().err
+
+
+def test_roc_summary_scores_perfect_and_chance_separation():
+    rng = np.random.default_rng(0)
+    neg = rng.normal(0.0, 1.0, 5000)
+    perfect = pc.roc_summary(neg + 100.0, neg)
+    assert perfect["auc"] == pytest.approx(1.0)
+    assert all(p["recall"] == 1.0 for p in perfect["operating_points"])
+    chance = pc.roc_summary(rng.normal(0.0, 1.0, 5000), neg)
+    assert chance["auc"] == pytest.approx(0.5, abs=0.03)
+    first = chance["operating_points"][0]
+    assert first["false_alarm_rate"] <= 0.0101
+    assert first["recall"] == pytest.approx(0.01, abs=0.01)
+
+
+def test_roc_summary_reports_ties_half_and_refuses_tiny_samples():
+    flat = np.full(500, 0.04)
+    assert pc.roc_summary(flat, flat)["auc"] == pytest.approx(0.5)
+    assert pc.roc_summary(flat[:10], flat)["status"] == "too-few-cells"
+
+
+def test_detection_scores_finds_a_gain_only_in_cleared_cells():
+    shape = (40, 40)
+    stable = np.zeros(shape, dtype=bool)
+    stable[:20] = True
+    cleared = np.zeros(shape, dtype=bool)
+    cleared[20:] = True
+    winter = np.full(shape, 0.05)
+    fall = winter.copy()
+    fall[cleared] = 0.25
+    masks = {pc.STABLE: stable, pc.CLEARING: cleared}
+    out = pc.detection_scores({"winter": winter, "fall": fall, "spring": None}, masks)
+    assert set(out["seasons"]) == {"fall"}
+    for score in ("level", "change"):
+        assert out["seasons"]["fall"][score][pc.STABLE]["auc"] == pytest.approx(1.0)
+    assert pc.detection_scores({"fall": fall}, {pc.STABLE: stable})["status"] == "missing-class"

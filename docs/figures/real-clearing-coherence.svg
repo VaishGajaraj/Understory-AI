@@ -1,0 +1,100 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='340' viewBox='0 0 780 340' role='img'>
+<title>Real Sentinel-1 data: clearing raises 12-day coherence</title>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='16' y='22' font-size='14' text-anchor='start' fill='#191919' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Real Sentinel-1 data: clearing raises 12-day coherence</text>
+<rect x='16' y='35' width='10' height='10' rx='2' fill='#257de0'/>
+<text x='30' y='44' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>forest, cleared 2022-23</text>
+<rect x='182.6' y='35' width='10' height='10' rx='2' fill='#f47230'/>
+<text x='196.6' y='44' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>cleared during 2020</text>
+<rect x='324.4' y='35' width='10' height='10' rx='2' fill='#00b894'/>
+<text x='338.4' y='44' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>cleared 2016-18</text>
+<line x1='60' y1='275' x2='260' y2='275' stroke='#e5e5e5' stroke-width='1'/>
+<text x='54' y='279' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0</text>
+<line x1='60' y1='215' x2='260' y2='215' stroke='#e5e5e5' stroke-width='1'/>
+<text x='54' y='219' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.2</text>
+<line x1='60' y1='155' x2='260' y2='155' stroke='#e5e5e5' stroke-width='1'/>
+<text x='54' y='159' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.4</text>
+<line x1='60' y1='95' x2='260' y2='95' stroke='#e5e5e5' stroke-width='1'/>
+<text x='54' y='99' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.6</text>
+<line x1='60' y1='275' x2='260' y2='275' stroke='#b3b3b3' stroke-width='1'/>
+<text transform='translate(22,185) rotate(-90)' font-size='11' text-anchor='middle' fill='#666666' font-family='Helvetica, Arial, sans-serif'>mean 12-day coherence</text>
+<text x='81.05' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>winter</text>
+<text x='133.68' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>spring</text>
+<text x='186.32' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>summer</text>
+<text x='238.95' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>fall</text>
+<text x='60' y='80' font-size='11' text-anchor='start' fill='#191919' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Para, Brazil (tropical)</text>
+<polyline points='81.05,261.77 133.68,261.68 186.32,260.48 238.95,262.07' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='81.05' cy='261.77' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='133.68' cy='261.68' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='186.32' cy='260.48' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='238.95' cy='262.07' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<polyline points='81.05,261.71 133.68,258.74 186.32,250.04 238.95,234.53' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='81.05' cy='261.71' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='133.68' cy='258.74' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='186.32' cy='250.04' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='238.95' cy='234.53' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<polyline points='81.05,260.57 133.68,261.38 186.32,255.62 238.95,247.07' fill='none' stroke='#00b894' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='81.05' cy='260.57' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='133.68' cy='261.38' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='186.32' cy='255.62' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='238.95' cy='247.07' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<line x1='305' y1='275' x2='505' y2='275' stroke='#e5e5e5' stroke-width='1'/>
+<text x='299' y='279' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0</text>
+<line x1='305' y1='215' x2='505' y2='215' stroke='#e5e5e5' stroke-width='1'/>
+<text x='299' y='219' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.2</text>
+<line x1='305' y1='155' x2='505' y2='155' stroke='#e5e5e5' stroke-width='1'/>
+<text x='299' y='159' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.4</text>
+<line x1='305' y1='95' x2='505' y2='95' stroke='#e5e5e5' stroke-width='1'/>
+<text x='299' y='99' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.6</text>
+<line x1='305' y1='275' x2='505' y2='275' stroke='#b3b3b3' stroke-width='1'/>
+<text x='326.05' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>winter</text>
+<text x='378.68' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>spring</text>
+<text x='431.32' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>summer</text>
+<text x='483.95' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>fall</text>
+<text x='305' y='80' font-size='11' text-anchor='start' fill='#191919' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Oregon Coast Range (conifer)</text>
+<polyline points='326.05,254.12 378.68,255.86 431.32,258.23 483.95,258.53' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='326.05' cy='254.12' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='378.68' cy='255.86' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='431.32' cy='258.23' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='483.95' cy='258.53' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<polyline points='326.05,236 378.68,231.17 431.32,231.74 483.95,219.2' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='326.05' cy='236' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='378.68' cy='231.17' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='431.32' cy='231.74' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='483.95' cy='219.2' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<polyline points='326.05,165.77 378.68,225.62 431.32,234.68 483.95,224.48' fill='none' stroke='#00b894' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='326.05' cy='165.77' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='378.68' cy='225.62' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='431.32' cy='234.68' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='483.95' cy='224.48' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<line x1='550' y1='275' x2='750' y2='275' stroke='#e5e5e5' stroke-width='1'/>
+<text x='544' y='279' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0</text>
+<line x1='550' y1='215' x2='750' y2='215' stroke='#e5e5e5' stroke-width='1'/>
+<text x='544' y='219' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.2</text>
+<line x1='550' y1='155' x2='750' y2='155' stroke='#e5e5e5' stroke-width='1'/>
+<text x='544' y='159' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.4</text>
+<line x1='550' y1='95' x2='750' y2='95' stroke='#e5e5e5' stroke-width='1'/>
+<text x='544' y='99' font-size='10' text-anchor='end' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.6</text>
+<line x1='550' y1='275' x2='750' y2='275' stroke='#b3b3b3' stroke-width='1'/>
+<text x='571.05' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>winter</text>
+<text x='623.68' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>spring</text>
+<text x='676.32' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>summer</text>
+<text x='728.95' y='291' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>fall</text>
+<text x='550' y='80' font-size='11' text-anchor='start' fill='#191919' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Virginia (broadleaf)</text>
+<polyline points='571.05,215.24 623.68,256.67 676.32,259.85 728.95,244.4' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='571.05' cy='215.24' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='623.68' cy='256.67' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='676.32' cy='259.85' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='728.95' cy='244.4' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<polyline points='571.05,205.52 623.68,232.19 676.32,230.33 728.95,194.42' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='571.05' cy='205.52' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='623.68' cy='232.19' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='676.32' cy='230.33' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='728.95' cy='194.42' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<polyline points='571.05,140.12 623.68,215.45 676.32,237.86 728.95,209.18' fill='none' stroke='#00b894' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='571.05' cy='140.12' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='623.68' cy='215.45' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='676.32' cy='237.86' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='728.95' cy='209.18' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='16' y='322' font-size='10' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Global Seasonal Sentinel-1 Coherence (Dec 2019 - Nov 2020), C-band VV; forest loss year from Hansen GFC v1.11. Real data.</text>
+</svg>
