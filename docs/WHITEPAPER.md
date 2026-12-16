@@ -3211,6 +3211,8 @@ the same caveat [REAL, with simulated checking]:
 Sites are in the same order as section 4.45. With the labels left
 unchecked, mean recall at 0.1 % is 6 % in these draws.
 
+![For each site, median false alarms at a 0.1 % target, as a multiple of the target, with the checked labels hidden by cloud dropped, dropped and corrected, and with clean labels](figures/real-cloud-correction.svg)
+
 What this shows:
 
 - **The correction brings false alarms back to where clean labels put
