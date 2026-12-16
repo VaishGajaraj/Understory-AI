@@ -539,6 +539,11 @@ earlier seasons.
     from 35 % to 6 % at 0.1 %, against clean labels; raising the rate by
     2019's clearing brings recall to 44 % with false alarms of 0.26–3.0 %
     (`standing-labels.json`).
+58. **Labels far from old clearing are clean but quiet.** Drawing the
+    16,000 labels at least 3 cells from 2001–2019 loss raises mean
+    recall at 0.1 % from 6 % to 12 % (35 % with clean labels); at 10
+    or more cells the labels hold almost no 2020 clearing, but false
+    alarms are 0.3–55 times the target (`distant-labels.json`).
 
 ## What this means for the detector
 

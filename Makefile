@@ -135,6 +135,7 @@ public-coherence:
 	uv run understory-forecast-budget --dir results/public-coherence
 	uv run understory-label-budget --dir results/public-coherence
 	uv run understory-standing-labels --dir results/public-coherence
+	uv run understory-distant-labels --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

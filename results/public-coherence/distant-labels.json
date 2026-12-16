@@ -1,0 +1,965 @@
+{
+  "score": "two-signal watch (section 4.17), ranked against the labelled sample",
+  "labels": "forest standing at the end of 2019, at least the given distance from the nearest cell with Hansen loss in 2001-2019; clean labels are stable through 2023 (section 4.41)",
+  "labelled cells": 16000,
+  "draws": 30,
+  "near edges": "stable forest within 2 cells of loss in 2001-2019",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "share of 2020 clearing within 2 cells of old clearing": 0.3355,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 882315,
+          "share cleared in 2020": 0.0255
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 628038,
+          "share cleared in 2020": 0.0212
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 221903,
+          "share cleared in 2020": 0.0086
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 12619,
+          "share cleared in 2020": 0.0
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01065,
+            "median false alarms near edges": 0.02628,
+            "mean recall": 0.9168
+          },
+          "standing last year": {
+            "median false alarms": 0.00324,
+            "median false alarms near edges": 0.00616,
+            "mean recall": 0.2434
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00387,
+            "median false alarms near edges": 0.00812,
+            "mean recall": 0.3046
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00714,
+            "median false alarms near edges": 0.0157,
+            "mean recall": 0.5358
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00119,
+            "median false alarms near edges": 0.00394,
+            "mean recall": 0.7856
+          },
+          "standing last year": {
+            "median false alarms": 0.00031,
+            "median false alarms near edges": 0.00061,
+            "mean recall": 0.0322
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00035,
+            "median false alarms near edges": 0.00097,
+            "mean recall": 0.0512
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00074,
+            "median false alarms near edges": 0.00225,
+            "mean recall": 0.1219
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "share of 2020 clearing within 2 cells of old clearing": 0.6401,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 596353,
+          "share cleared in 2020": 0.0156
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 300595,
+          "share cleared in 2020": 0.0076
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 49969,
+          "share cleared in 2020": 0.0009
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 0,
+          "share cleared in 2020": null
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01001,
+            "median false alarms near edges": 0.01101,
+            "mean recall": 0.6108
+          },
+          "standing last year": {
+            "median false alarms": 0.0043,
+            "median false alarms near edges": 0.00459,
+            "mean recall": 0.3533
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00711,
+            "median false alarms near edges": 0.00797,
+            "mean recall": 0.5159
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.01693,
+            "median false alarms near edges": 0.02416,
+            "mean recall": 0.754
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "median false alarms near edges": 0.00136,
+            "mean recall": 0.1777
+          },
+          "standing last year": {
+            "median false alarms": 0.00044,
+            "median false alarms near edges": 0.0006,
+            "mean recall": 0.0466
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00076,
+            "median false alarms near edges": 0.00101,
+            "mean recall": 0.1112
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00139,
+            "median false alarms near edges": 0.00184,
+            "mean recall": 0.2667
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "share of 2020 clearing within 2 cells of old clearing": 0.6567,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 507510,
+          "share cleared in 2020": 0.015
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 181693,
+          "share cleared in 2020": 0.0093
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 10327,
+          "share cleared in 2020": 0.0
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 67,
+          "share cleared in 2020": 0.0
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01021,
+            "median false alarms near edges": 0.0084,
+            "mean recall": 0.6696
+          },
+          "standing last year": {
+            "median false alarms": 0.0031,
+            "median false alarms near edges": 0.00258,
+            "mean recall": 0.4522
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00372,
+            "median false alarms near edges": 0.00325,
+            "mean recall": 0.5036
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00119,
+            "median false alarms near edges": 0.00117,
+            "mean recall": 0.4476
+          },
+          "standing last year": {
+            "median false alarms": 0.00036,
+            "median false alarms near edges": 0.00044,
+            "mean recall": 0.0465
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00046,
+            "median false alarms near edges": 0.00056,
+            "mean recall": 0.0727
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "share of 2020 clearing within 2 cells of old clearing": 0.5032,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 204603,
+          "share cleared in 2020": 0.0623
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 77258,
+          "share cleared in 2020": 0.0699
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 7929,
+          "share cleared in 2020": 0.0392
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 0,
+          "share cleared in 2020": null
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01024,
+            "median false alarms near edges": 0.01473,
+            "mean recall": 0.4324
+          },
+          "standing last year": {
+            "median false alarms": 0.0016,
+            "median false alarms near edges": 0.00288,
+            "mean recall": 0.1269
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00224,
+            "median false alarms near edges": 0.00404,
+            "mean recall": 0.1721
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00107,
+            "median false alarms near edges": 0.00184,
+            "mean recall": 0.2547
+          },
+          "standing last year": {
+            "median false alarms": 0.00036,
+            "median false alarms near edges": 0.00063,
+            "mean recall": 0.012
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00087,
+            "median false alarms near edges": 0.00158,
+            "mean recall": 0.042
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "share of 2020 clearing within 2 cells of old clearing": 0.5542,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 649687,
+          "share cleared in 2020": 0.0118
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 252690,
+          "share cleared in 2020": 0.012
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 44568,
+          "share cleared in 2020": 0.0138
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 0,
+          "share cleared in 2020": null
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01005,
+            "median false alarms near edges": 0.01341,
+            "mean recall": 0.5779
+          },
+          "standing last year": {
+            "median false alarms": 0.00353,
+            "median false alarms near edges": 0.00497,
+            "mean recall": 0.4112
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00643,
+            "median false alarms near edges": 0.00928,
+            "mean recall": 0.4308
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.01871,
+            "median false alarms near edges": 0.02662,
+            "mean recall": 0.4979
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00115,
+            "median false alarms near edges": 0.00179,
+            "mean recall": 0.411
+          },
+          "standing last year": {
+            "median false alarms": 0.00017,
+            "median false alarms near edges": 0.00024,
+            "mean recall": 0.0618
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.0005,
+            "median false alarms near edges": 0.00072,
+            "mean recall": 0.1231
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00084,
+            "median false alarms near edges": 0.00118,
+            "mean recall": 0.2096
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "share of 2020 clearing within 2 cells of old clearing": 0.9287,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 1205382,
+          "share cleared in 2020": 0.0015
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 1035778,
+          "share cleared in 2020": 0.0001
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 548551,
+          "share cleared in 2020": 0.0
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 23079,
+          "share cleared in 2020": 0.0
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01023,
+            "median false alarms near edges": 0.01111,
+            "mean recall": 0.6157
+          },
+          "standing last year": {
+            "median false alarms": 0.00874,
+            "median false alarms near edges": 0.00942,
+            "mean recall": 0.5919
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.01022,
+            "median false alarms near edges": 0.01092,
+            "mean recall": 0.6186
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.01025,
+            "median false alarms near edges": 0.01109,
+            "mean recall": 0.6215
+          },
+          "standing last year, 30+ cells from old clearing": {
+            "median false alarms": 0.01118,
+            "median false alarms near edges": 0.0122,
+            "mean recall": 0.6296
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00122,
+            "median false alarms near edges": 0.00103,
+            "mean recall": 0.4637
+          },
+          "standing last year": {
+            "median false alarms": 0.00062,
+            "median false alarms near edges": 0.00046,
+            "mean recall": 0.3028
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00131,
+            "median false alarms near edges": 0.00116,
+            "mean recall": 0.465
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00124,
+            "median false alarms near edges": 0.0013,
+            "mean recall": 0.473
+          },
+          "standing last year, 30+ cells from old clearing": {
+            "median false alarms": 0.00121,
+            "median false alarms near edges": 0.00111,
+            "mean recall": 0.464
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "share of 2020 clearing within 2 cells of old clearing": 0.5916,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 943995,
+          "share cleared in 2020": 0.01
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 603286,
+          "share cleared in 2020": 0.005
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 147435,
+          "share cleared in 2020": 0.0006
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 4993,
+          "share cleared in 2020": 0.0002
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01033,
+            "median false alarms near edges": 0.01987,
+            "mean recall": 0.7968
+          },
+          "standing last year": {
+            "median false alarms": 0.00507,
+            "median false alarms near edges": 0.00911,
+            "mean recall": 0.4593
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00962,
+            "median false alarms near edges": 0.01822,
+            "mean recall": 0.7093
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.04764,
+            "median false alarms near edges": 0.09344,
+            "mean recall": 0.8929
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00122,
+            "median false alarms near edges": 0.0023,
+            "mean recall": 0.6314
+          },
+          "standing last year": {
+            "median false alarms": 0.00029,
+            "median false alarms near edges": 0.00049,
+            "mean recall": 0.0785
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.0008,
+            "median false alarms near edges": 0.00148,
+            "mean recall": 0.195
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00953,
+            "median false alarms near edges": 0.01968,
+            "mean recall": 0.6925
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "share of 2020 clearing within 2 cells of old clearing": 0.4463,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 536616,
+          "share cleared in 2020": 0.0218
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 260113,
+          "share cleared in 2020": 0.0193
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 28613,
+          "share cleared in 2020": 0.0059
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 0,
+          "share cleared in 2020": null
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00993,
+            "median false alarms near edges": 0.00862,
+            "mean recall": 0.7571
+          },
+          "standing last year": {
+            "median false alarms": 0.00246,
+            "median false alarms near edges": 0.00182,
+            "mean recall": 0.3542
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00231,
+            "median false alarms near edges": 0.00178,
+            "mean recall": 0.3534
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00621,
+            "median false alarms near edges": 0.00544,
+            "mean recall": 0.6137
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00101,
+            "median false alarms near edges": 0.00085,
+            "mean recall": 0.5244
+          },
+          "standing last year": {
+            "median false alarms": 0.0002,
+            "median false alarms near edges": 0.00017,
+            "mean recall": 0.0471
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00018,
+            "median false alarms near edges": 0.00015,
+            "mean recall": 0.0392
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.00028,
+            "median false alarms near edges": 0.00025,
+            "mean recall": 0.136
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "share of 2020 clearing within 2 cells of old clearing": 0.6497,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 486964,
+          "share cleared in 2020": 0.0217
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 128956,
+          "share cleared in 2020": 0.0182
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 2449,
+          "share cleared in 2020": 0.002
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 0,
+          "share cleared in 2020": null
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01009,
+            "median false alarms near edges": 0.00953,
+            "mean recall": 0.4153
+          },
+          "standing last year": {
+            "median false alarms": 0.00593,
+            "median false alarms near edges": 0.00559,
+            "mean recall": 0.2007
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00596,
+            "median false alarms near edges": 0.00572,
+            "mean recall": 0.2288
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00126,
+            "median false alarms near edges": 0.00118,
+            "mean recall": 0.1201
+          },
+          "standing last year": {
+            "median false alarms": 0.00068,
+            "median false alarms near edges": 0.00073,
+            "mean recall": 0.0205
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00082,
+            "median false alarms near edges": 0.00087,
+            "mean recall": 0.0269
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "share of 2020 clearing within 2 cells of old clearing": 0.8648,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 204904,
+          "share cleared in 2020": 0.0288
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 35293,
+          "share cleared in 2020": 0.0115
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 689,
+          "share cleared in 2020": 0.0
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 0,
+          "share cleared in 2020": null
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01011,
+            "median false alarms near edges": 0.00925,
+            "mean recall": 0.3852
+          },
+          "standing last year": {
+            "median false alarms": 0.00482,
+            "median false alarms near edges": 0.00439,
+            "mean recall": 0.211
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00971,
+            "median false alarms near edges": 0.01086,
+            "mean recall": 0.3959
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00119,
+            "median false alarms near edges": 0.00125,
+            "mean recall": 0.1572
+          },
+          "standing last year": {
+            "median false alarms": 0.00025,
+            "median false alarms near edges": 0.00032,
+            "mean recall": 0.0336
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00147,
+            "median false alarms near edges": 0.00187,
+            "mean recall": 0.1047
+          },
+          "standing last year, 10+ cells from old clearing": {},
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "share of 2020 clearing within 2 cells of old clearing": 0.7806,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 544512,
+          "share cleared in 2020": 0.0179
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 241805,
+          "share cleared in 2020": 0.0058
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 73292,
+          "share cleared in 2020": 0.0002
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 1511,
+          "share cleared in 2020": 0.0
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00966,
+            "median false alarms near edges": 0.01838,
+            "mean recall": 0.3943
+          },
+          "standing last year": {
+            "median false alarms": 0.00504,
+            "median false alarms near edges": 0.00985,
+            "mean recall": 0.2418
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.02457,
+            "median false alarms near edges": 0.0472,
+            "mean recall": 0.4977
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.13091,
+            "median false alarms near edges": 0.23634,
+            "mean recall": 0.7682
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00108,
+            "median false alarms near edges": 0.00239,
+            "mean recall": 0.1361
+          },
+          "standing last year": {
+            "median false alarms": 0.00042,
+            "median false alarms near edges": 0.00091,
+            "mean recall": 0.0353
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00226,
+            "median false alarms near edges": 0.00475,
+            "mean recall": 0.1427
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.05512,
+            "median false alarms near edges": 0.10268,
+            "mean recall": 0.5485
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "share of 2020 clearing within 2 cells of old clearing": 0.6506,
+      "pools": [
+        {
+          "labels": "standing last year",
+          "minimum distance in cells": 0,
+          "cells available": 599603,
+          "share cleared in 2020": 0.0364
+        },
+        {
+          "labels": "standing last year, 3+ cells from old clearing",
+          "minimum distance in cells": 3,
+          "cells available": 356943,
+          "share cleared in 2020": 0.0157
+        },
+        {
+          "labels": "standing last year, 10+ cells from old clearing",
+          "minimum distance in cells": 10,
+          "cells available": 133115,
+          "share cleared in 2020": 0.0009
+        },
+        {
+          "labels": "standing last year, 30+ cells from old clearing",
+          "minimum distance in cells": 30,
+          "cells available": 3339,
+          "share cleared in 2020": 0.0
+        }
+      ],
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00977,
+            "median false alarms near edges": 0.03154,
+            "mean recall": 0.2008
+          },
+          "standing last year": {
+            "median false alarms": 0.00549,
+            "median false alarms near edges": 0.01766,
+            "mean recall": 0.0968
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.03117,
+            "median false alarms near edges": 0.09717,
+            "mean recall": 0.3187
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.0738,
+            "median false alarms near edges": 0.20938,
+            "mean recall": 0.5868
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00116,
+            "median false alarms near edges": 0.00393,
+            "mean recall": 0.0381
+          },
+          "standing last year": {
+            "median false alarms": 0.00046,
+            "median false alarms near edges": 0.00171,
+            "mean recall": 0.0123
+          },
+          "standing last year, 3+ cells from old clearing": {
+            "median false alarms": 0.00549,
+            "median false alarms near edges": 0.01906,
+            "mean recall": 0.0667
+          },
+          "standing last year, 10+ cells from old clearing": {
+            "median false alarms": 0.03975,
+            "median false alarms near edges": 0.12505,
+            "mean recall": 0.4408
+          },
+          "standing last year, 30+ cells from old clearing": {}
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

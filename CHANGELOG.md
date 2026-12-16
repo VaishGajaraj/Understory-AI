@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Labels far from old clearing.** `understory-distant-labels` sets the
+  two-signal watch's threshold on forest standing at the end of 2019 at
+  least 3, 10 and 30 cells from 2001–2019 loss. Near distances leave
+  this year's clearing in the labels; far ones give labels quieter than
+  the watched forest, with false alarms up to 55 times a 0.1 % target.
+  Whitepaper section 4.43 and finding 44; the recipe moves to section
+  4.44.
+
 - **Figure for section 4.42.** `real-label-timing` plots, per site, the
   recall at a 0.1 % target when the threshold is set on stable forest
   known after the fact, on forest standing last year, and on that
