@@ -53,6 +53,7 @@ understory-clean-up-choice = "understory_core.clean_up_choice:main"
 understory-label-free-choice = "understory_core.label_free_choice:main"
 understory-repeat-interval = "understory_core.repeat_interval:main"
 understory-block-bootstrap = "understory_core.block_bootstrap:main"
+understory-decay-signal = "understory_core.decay_signal:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

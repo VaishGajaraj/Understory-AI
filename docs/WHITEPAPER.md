@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.33.
+can start with the recipe in section 4.34.
 
 ## Abstract
 
@@ -217,6 +217,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     resampling cells: Central Kalimantan's could be 36–72 %. The second
     signal's gains hold at six sites and its losses in Oregon and Sweden,
     but at four sites the range includes no change (section 4.32).
+34. The fitted decay time is a useful third signal where clearing is
+    wholesale. Adding each season's τ to the watch gains 1–25 points at
+    six sites, by most in Riau (43 % to 68 %), and costs 1–3 points at
+    four others; mean recall rises from 56 % to 59 %. Most
+    of the gain comes from τ fitted to 12–48-day pairs alone
+    (section 4.33).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community five
@@ -2183,9 +2189,76 @@ these ranges takes more tiles, not more cells from the same tile. The result is
 `understory-block-bootstrap`, which also gives AUC ranges and 1, 10 and
 40-cell blocks.
 
-### 4.33 Putting it together: a recipe, and what each choice costs
+### 4.33 Does the fitted decay time help the watch?
 
-Sections 4.1–4.32 each answered one question. Together they give a recipe
+Section 4.31 found one place where something other than 12-day coherence
+did better: the fitted decay time τ found 40 % of Riau's clearings in
+September–November, against 28 %. A 12-day mission collects the pairs
+to fit it, since each season gives 12, 24, 36 and 48-day pairs, so we
+added τ as a third signal to the two-signal watch of section 4.17. Each
+growing season's τ is ranked against that season's stable forest, as
+coherence and the VH drop are, and the watch keeps each cell's highest
+rank over seasons and signals, with the 1 % false-alarm threshold set on
+the combined score. Clearings score higher, since in September–November
+cleared ground kept its coherence longer than forest at eleven of twelve
+sites (section 4.31). The table
+gives recall at 1 % false alarms, with the gain's 95 % range from the
+9 km block bootstrap of section 4.32, both watches scored on the same
+draw [REAL]:
+
+| Site | Two-signal watch | τ alone | Watch with τ | Gain, 9 km range (points) |
+|---|---|---|---|---|
+| Pará, Brazil | 92 % | 90 % | 94 % | +2 to +5 |
+| Oregon Coast Range | 60 % | 68 % | 65 % | +2 to +6 |
+| Virginia | 67 % | 66 % | 72 % | +4 to +6 |
+| Riau, Sumatra | 43 % | 72 % | 68 % | +17 to +31 |
+| Central Kalimantan | 58 % | 56 % | 59 % | +0.3 to +2 |
+| Congo basin, DR Congo | 61 % | 18 % | 60 % | −3 to +0.2 |
+| Chiquitania, Bolivia | 80 % | 25 % | 78 % | −2 to −0.5 |
+| Alberta, boreal | 75 % | 50 % | 74 % | −3 to −0.1 |
+| Sweden, boreal | 42 % | 41 % | 43 % | −0.5 to +3 |
+| Georgia, pine | 39 % | 37 % | 41 % | +1 to +5 |
+| Mosquitia, Honduras | 40 % | 23 % | 39 % | −2 to −0.3 |
+| Petén, Guatemala | 20 % | 6 % | 17 % | −5 to −1 |
+
+What this shows:
+
+- **τ is worth adding at half the sites.** The gain's range lies above
+  zero at six sites, from 1–5 points in Pará, Oregon, Virginia,
+  Central Kalimantan and Georgia to 25 points in Riau, where the
+  watch's range moves from 30–56 % to 57–77 % with no overlap. Mean
+  recall over the twelve sites rises from 56 % to 59 %.
+- **Where τ carries nothing, it costs a little.** In the Congo basin,
+  Chiquitania, Mosquitia and Petén, τ alone finds 6–25 % of clearings,
+  and adding it spends part of the 1 % false-alarm budget on cells that
+  are not clearings. Recall falls by 1–3 points there and in Alberta,
+  where τ finds half the clearings but few that the other two miss; the
+  range is below zero at all of these but the Congo basin. This is the same trade as the VV drop in section 4.17: a
+  third signal only pays where it sees something the other two miss.
+- **In Riau and Oregon τ alone beats the combined watch.** Riau's τ watch
+  finds 72 %, more than the three signals together, so coherence and the
+  VH drop add more false alarms there than clearings. Choosing the
+  signals per region, on labelled ground as in section 4.29, would gain
+  more than adding them all [PREDICTION, untested].
+- **Most of the gain does not depend on 6-day pairs.** The data set has
+  6-day pairs only at Pará, Chiquitania, Alberta, Sweden and Petén
+  (section 4.31). At Oregon, Virginia, Riau, Kalimantan and Georgia, τ
+  can only have been fitted from 12–48-day pairs, which a mission that
+  repeats every 12 days can compute itself.
+
+**What it means.** A 12-day mission should not throw away its longer
+pairs once it has the 12-day one: the shape of each season's decay is a
+signal of its own, and in peat-swamp and plantation forest like Riau's
+it finds 25 points more of the clearing at the same false-alarm rate.
+Where clearing is smallholder or burned forest, τ adds nothing and
+should be left out. At L-band, forest decorrelates more slowly, so τ
+should be easier to fit and may carry more [PREDICTION, untested]. The
+result is `results/public-coherence/decay-signal.json`, written by
+`understory-decay-signal`, which also gives each watch's AUC.
+
+### 4.34 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.33 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2213,6 +2286,7 @@ step measured on the twelve sites [REAL]:
 | Which clean-up step | Choose among none, a 4-cell minimum and a one-cell ring on labelled ground about the size of the watched area | 4.1 points more loss area on average, never more than 1 point lost | Needs a loss map for part of the region; with none, use no step and give up about 4 points | 4.29 |
 | Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 10; labels do better | 4.30 |
 | How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–35 points less at nine sites | 4.31 |
+| Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal where it finds clearings on labelled ground | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

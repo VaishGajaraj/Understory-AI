@@ -1,0 +1,596 @@
+{
+  "interval_days": 12,
+  "false_alarm_rate": 0.01,
+  "seasons": [
+    "spring",
+    "summer",
+    "fall"
+  ],
+  "block size (cells)": 100,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "n cleared": 23318,
+      "n stable forest": 746400,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9885,
+          "recall at 1 %": 0.9157
+        },
+        "tau watch": {
+          "auc": 0.97,
+          "recall at 1 %": 0.9036
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9911,
+          "recall at 1 %": 0.9436
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.982,
+            0.992
+          ],
+          "recall at 1 %": [
+            0.878,
+            0.9372
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.985,
+            0.9939
+          ],
+          "recall at 1 %": [
+            0.9103,
+            0.9607
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          0.0199,
+          0.0474
+        ]
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "n cleared": 9702,
+      "n stable forest": 521420,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9621,
+          "recall at 1 %": 0.6027
+        },
+        "tau watch": {
+          "auc": 0.9563,
+          "recall at 1 %": 0.6785
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9632,
+          "recall at 1 %": 0.6535
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.9518,
+            0.9685
+          ],
+          "recall at 1 %": [
+            0.547,
+            0.6635
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.9541,
+            0.9689
+          ],
+          "recall at 1 %": [
+            0.6046,
+            0.6955
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          0.024,
+          0.0637
+        ]
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "n cleared": 7960,
+      "n stable forest": 443776,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9556,
+          "recall at 1 %": 0.6692
+        },
+        "tau watch": {
+          "auc": 0.9408,
+          "recall at 1 %": 0.6611
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9558,
+          "recall at 1 %": 0.7188
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.9464,
+            0.9638
+          ],
+          "recall at 1 %": [
+            0.63,
+            0.7079
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.9461,
+            0.9639
+          ],
+          "recall at 1 %": [
+            0.6868,
+            0.7485
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          0.0396,
+          0.0638
+        ]
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "n cleared": 13402,
+      "n stable forest": 138295,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9222,
+          "recall at 1 %": 0.4287
+        },
+        "tau watch": {
+          "auc": 0.9475,
+          "recall at 1 %": 0.7164
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9373,
+          "recall at 1 %": 0.6777
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.8968,
+            0.9425
+          ],
+          "recall at 1 %": [
+            0.3035,
+            0.5564
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.9146,
+            0.9556
+          ],
+          "recall at 1 %": [
+            0.5686,
+            0.7681
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          0.1701,
+          0.3089
+        ]
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "n cleared": 8277,
+      "n stable forest": 557214,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9117,
+          "recall at 1 %": 0.5785
+        },
+        "tau watch": {
+          "auc": 0.8969,
+          "recall at 1 %": 0.5618
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9106,
+          "recall at 1 %": 0.5884
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.8623,
+            0.9424
+          ],
+          "recall at 1 %": [
+            0.3601,
+            0.7176
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.86,
+            0.9422
+          ],
+          "recall at 1 %": [
+            0.3672,
+            0.7301
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          0.0033,
+          0.0168
+        ]
+      }
+    },
+    {
+      "site": "congo-basin",
+      "n cleared": 2342,
+      "n stable forest": 1167177,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9285,
+          "recall at 1 %": 0.6149
+        },
+        "tau watch": {
+          "auc": 0.7458,
+          "recall at 1 %": 0.1836
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9232,
+          "recall at 1 %": 0.5982
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.9193,
+            0.936
+          ],
+          "recall at 1 %": [
+            0.5755,
+            0.6488
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.9133,
+            0.9313
+          ],
+          "recall at 1 %": [
+            0.5654,
+            0.6243
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          -0.0284,
+          0.0018
+        ]
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "n cleared": 9982,
+      "n stable forest": 808317,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9697,
+          "recall at 1 %": 0.7952
+        },
+        "tau watch": {
+          "auc": 0.7958,
+          "recall at 1 %": 0.2456
+        },
+        "two-signal watch with tau": {
+          "auc": 0.966,
+          "recall at 1 %": 0.7802
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.9583,
+            0.9795
+          ],
+          "recall at 1 %": [
+            0.7231,
+            0.8607
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.9524,
+            0.9776
+          ],
+          "recall at 1 %": [
+            0.7112,
+            0.8485
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          -0.0223,
+          -0.0051
+        ]
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "n cleared": 12194,
+      "n stable forest": 437781,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9809,
+          "recall at 1 %": 0.7515
+        },
+        "tau watch": {
+          "auc": 0.9511,
+          "recall at 1 %": 0.4977
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9786,
+          "recall at 1 %": 0.7372
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.9756,
+            0.9858
+          ],
+          "recall at 1 %": [
+            0.703,
+            0.8024
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.973,
+            0.9841
+          ],
+          "recall at 1 %": [
+            0.685,
+            0.7906
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          -0.026,
+          -0.001
+        ]
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "n cleared": 10966,
+      "n stable forest": 382274,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.926,
+          "recall at 1 %": 0.4203
+        },
+        "tau watch": {
+          "auc": 0.8941,
+          "recall at 1 %": 0.4058
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9231,
+          "recall at 1 %": 0.4262
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.9176,
+            0.9339
+          ],
+          "recall at 1 %": [
+            0.3658,
+            0.4601
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.9142,
+            0.9309
+          ],
+          "recall at 1 %": [
+            0.385,
+            0.4671
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          -0.0046,
+          0.0305
+        ]
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "n cleared": 6635,
+      "n stable forest": 155141,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.8616,
+          "recall at 1 %": 0.3881
+        },
+        "tau watch": {
+          "auc": 0.8733,
+          "recall at 1 %": 0.3735
+        },
+        "two-signal watch with tau": {
+          "auc": 0.8647,
+          "recall at 1 %": 0.4142
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.8321,
+            0.8846
+          ],
+          "recall at 1 %": [
+            0.3142,
+            0.4377
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.8358,
+            0.8853
+          ],
+          "recall at 1 %": [
+            0.357,
+            0.4639
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          0.0098,
+          0.0484
+        ]
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "n cleared": 10770,
+      "n stable forest": 450356,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.9018,
+          "recall at 1 %": 0.3951
+        },
+        "tau watch": {
+          "auc": 0.8434,
+          "recall at 1 %": 0.2279
+        },
+        "two-signal watch with tau": {
+          "auc": 0.9024,
+          "recall at 1 %": 0.3856
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 139,
+        "two-signal watch": {
+          "auc": [
+            0.8863,
+            0.9154
+          ],
+          "recall at 1 %": [
+            0.3434,
+            0.456
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.8867,
+            0.916
+          ],
+          "recall at 1 %": [
+            0.3306,
+            0.4474
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          -0.0177,
+          -0.0028
+        ]
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "n cleared": 23346,
+      "n stable forest": 502943,
+      "estimate": {
+        "two-signal watch": {
+          "auc": 0.8504,
+          "recall at 1 %": 0.1978
+        },
+        "tau watch": {
+          "auc": 0.6034,
+          "recall at 1 %": 0.0623
+        },
+        "two-signal watch with tau": {
+          "auc": 0.821,
+          "recall at 1 %": 0.1729
+        }
+      },
+      "9 km block ranges": {
+        "block size (cells)": 100,
+        "blocks": 144,
+        "two-signal watch": {
+          "auc": [
+            0.8084,
+            0.9003
+          ],
+          "recall at 1 %": [
+            0.1358,
+            0.2942
+          ]
+        },
+        "two-signal watch with tau": {
+          "auc": [
+            0.7666,
+            0.8778
+          ],
+          "recall at 1 %": [
+            0.1214,
+            0.2522
+          ]
+        },
+        "two-signal watch with tau minus two-signal watch, recall": [
+          -0.0519,
+          -0.0082
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
