@@ -18,6 +18,9 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   `v1-physics` loads one with `priors:` and records its version in every
   report. `make priors-bench` is a CI gate.
 - `priors/v0-literature-priors.yaml`: the built-in priors as a file.
+- `l2_products`: `bounds_crs` lets callers pass bounds in any CRS (e.g. a
+  lon/lat box); a miss now raises `BoundsOutsideGranuleError`, a `ValueError`
+  subclass, so callers can tell no coverage from bad arguments.
 - `understory-inject`: plants clearings of known size, shape, sub-pixel fill
   and recovery into any stack and reports detection probability, minimum
   detectable area and a threshold sweep with background false alarms

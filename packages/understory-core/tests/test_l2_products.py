@@ -111,3 +111,37 @@ def test_gcov_backscatter_reads_the_layer(tmp_path: Path):
         extract_gcov_backscatter(tmp_path / "g.h5", polarization="HVHV")
     with pytest.raises(ValueError, match="overlap"):
         extract_gcov_backscatter(tmp_path / "g.h5", bounds=(0.0, 0.0, 10.0, 10.0))
+
+
+def test_bounds_in_another_crs(tmp_path: Path):
+    data = np.arange(30 * 40, dtype=np.float32).reshape(30, 40)
+    write_product(tmp_path / "g.h5", GCOV_ROOT, "HHHH", data, spacing=20.0)
+    full = extract_gcov_backscatter(tmp_path / "g.h5")
+    from pyproj import Transformer
+
+    to_lonlat = Transformer.from_crs("EPSG:32618", "EPSG:4326", always_xy=True)
+    xmin, xmax = float(full.x[10]), float(full.x[20])
+    ymin, ymax = sorted((float(full.y[5]), float(full.y[15])))
+    lon0, lat0 = to_lonlat.transform(xmin, ymin)
+    lon1, lat1 = to_lonlat.transform(xmax, ymax)
+
+    clipped = extract_gcov_backscatter(
+        tmp_path / "g.h5", bounds=(lon0, lat0, lon1, lat1), bounds_crs="EPSG:4326"
+    )
+    # The product-CRS box around a lon/lat box is never smaller than the original.
+    assert float(clipped.x.min()) <= xmin and float(clipped.x.max()) >= xmax
+    assert float(clipped.y.min()) <= ymin and float(clipped.y.max()) >= ymax
+    assert clipped.shape[1] <= 13 and clipped.shape[0] <= 13
+
+
+def test_missing_bounds_raise_a_specific_error(tmp_path: Path):
+    from understory_core.l2_products import BoundsOutsideGranuleError
+
+    data = np.full((10, 10), 0.2, dtype=np.float32)
+    write_product(tmp_path / "g.h5", GCOV_ROOT, "HHHH", data, spacing=20.0)
+    with pytest.raises(BoundsOutsideGranuleError):
+        extract_gcov_backscatter(
+            tmp_path / "g.h5", bounds=(0.0, 0.0, 1.0, 1.0), bounds_crs="EPSG:4326"
+        )
+    with pytest.raises(ValueError):  # still a ValueError for older callers
+        extract_gcov_backscatter(tmp_path / "g.h5", bounds=(0.0, 0.0, 10.0, 10.0))
