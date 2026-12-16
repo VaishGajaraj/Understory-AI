@@ -55,3 +55,6 @@ reports/
 
 # Private planning documents — not part of the open project
 UNDERSTORY AI Docs/
+
+# Real NISAR downloads from scripts/nisar_first_look.sh (large; results go to results/nisar/)
+data/nisar/

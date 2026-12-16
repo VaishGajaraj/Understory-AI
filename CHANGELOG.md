@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **First real NISAR check, run on your own computer.**
+  `scripts/nisar_first_look.sh <site>` reads the Earthdata login from
+  `~/.netrc`, finds 12-day NISAR GUNW pairs over a public-coherence tile,
+  builds an 80 m HH stack, and runs `understory-lband check`, which labels
+  each cell with the C-band analysis's classes and writes L-band class
+  coherence beside the C-band value and the λ² upper bound. No NISAR result
+  is claimed yet; the code is tested on synthetic stacks only.
 - **Cross-site transfer, on real data.** `understory-public-transfer` fits
   the coherence, backscatter and combined models at one or two sites and
   tests them at the third. In September–November a coherence model ranks
