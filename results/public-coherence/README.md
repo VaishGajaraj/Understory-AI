@@ -533,6 +533,12 @@ earlier seasons.
     1,000 cells hold 1 % and 16,000 hold 0.1 % within a factor of two
     in 93–100 % of draws at every site; 1,000 cells at 0.1 % give
     3.6–4.6 times the target (`label-budget.json`).
+57. **Labels from last year's forest map hold this year's clearing.**
+    Setting the watch's threshold on 16,000 cells of forest standing at
+    the end of 2019: mean recall falls from 57 % to 31 % at 1 % and
+    from 35 % to 6 % at 0.1 %, against clean labels; raising the rate by
+    2019's clearing brings recall to 44 % with false alarms of 0.26–3.0 %
+    (`standing-labels.json`).
 
 ## What this means for the detector
 

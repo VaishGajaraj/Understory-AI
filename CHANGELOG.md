@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Labels a user really has.** `understory-standing-labels` sets the
+  two-signal watch's threshold on forest standing at the end of 2019,
+  which holds 2020's clearing, beside section 4.41's clean labels. At
+  0.1 % mean recall falls from 35 % to 6 %. Whitepaper section 4.42 and
+  finding 43; the recipe moves to section 4.43.
+
 - **Labels for a stricter rate.** `understory-label-budget` ranks and
   thresholds the two-signal watch on 250–16,000 randomly scattered
   stable cells, and on a split sample. About 15 cells over the rate are
