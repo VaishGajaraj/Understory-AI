@@ -31,6 +31,6 @@
     }
   },
   "files": {
-    "ignore": ["**/dist/**", "**/.venv/**", "**/node_modules/**"]
+    "ignore": ["**/dist/**", "**/.venv/**", "**/node_modules/**", "results/**/*.json"]
   }
 }
