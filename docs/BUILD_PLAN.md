@@ -148,6 +148,13 @@ ring contrast shows a clearing that the residual does not.*
 
 - Figure scripts driven by reports only; benchmark packaging with Croissant
   metadata (NeurIPS D&B readiness); EarthArXiv checklist.
+- *Built:* `understory-paper figures` draws four SVG figures from the bench
+  reports, each with the CSV it plots and the sha256 of every report it read;
+  `understory-paper croissant` writes Croissant 1.0 metadata with the
+  responsible-AI fields from `paper/rai.yaml` and checks it; `make paper` runs
+  both and is a CI step. The submission checklist is
+  [docs/PAPER.md](PAPER.md). The real-data figures arrive with the first real
+  stack, through the same commands.
 
 ## What this plan deliberately does not do
 

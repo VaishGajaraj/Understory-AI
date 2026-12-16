@@ -1,7 +1,7 @@
 # Uniform verbs across the whole monorepo (Python + TypeScript).
 # CI runs `make check`; muscle memory is identical in every repo.
 
-.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench load-test load-test-full measure-memory
+.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench paper load-test load-test-full measure-memory
 
 fmt: py-fmt ts-fmt
 lint: py-lint ts-lint
@@ -51,6 +51,9 @@ geometry-bench:
 		$(GEOMETRY)/control-v0.yaml $(GEOMETRY)/control-v1.yaml \
 		--out $(GEOMETRY)/reports/comparison.json
 	uv run python scripts/assert_geometry_comparison.py $(GEOMETRY)/reports/comparison.json
+	uv run understory-evidence $(GEOMETRY)/data/stress.zarr --aoi $(GEOMETRY)/aoi.yaml \
+		--polygons $(GEOMETRY)/data/stress-labels.geojson \
+		--out $(GEOMETRY)/reports/evidence-stress.json --csv $(GEOMETRY)/reports/evidence-stress.csv
 
 # v1-physics vs OPERA DIST-ALERT-S1 replayed as a detector, on the same labels.
 # The DIST archive is a synthetic fixture with known answers.
@@ -76,6 +79,12 @@ priors-bench:
 	uv run understory-compare $(PRIORS)/v1-builtin.yaml $(PRIORS)/v1-fitted.yaml \
 		--out $(PRIORS)/reports/comparison.json
 	uv run python scripts/assert_priors_bench.py $(PRIORS)
+
+# Paper figures and Croissant metadata, drawn only from the reports the
+# benches above wrote. Run after them; --require-all fails on a missing report.
+paper:
+	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
+	uv run understory-paper croissant --benchmarks benchmarks --out paper/croissant.json
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

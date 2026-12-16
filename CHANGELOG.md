@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `understory-paper`: paper figures drawn only from benchmark reports
+  (detector comparison, implanted-clearing detectability, threshold sweep,
+  per-polygon evidence), each with its plotted values as CSV and the sha256
+  of its inputs; Croissant 1.0 metadata for the benchmarks with
+  responsible-AI fields (`paper/rai.yaml`). `make paper` is a CI step, and
+  `make geometry-bench` now writes the per-polygon evidence report.
+- `docs/PAPER.md`: what the preprint and a datasets-track submission need,
+  and where each piece comes from in the repository.
 - `understory-evidence`: per-polygon coherence evidence (inside, ring,
   contrast, prediction, residual, onset) for labels, detections or any
   polygons, as JSON and long-format CSV with provenance (METHODOLOGY §4d).
