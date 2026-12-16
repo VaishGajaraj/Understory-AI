@@ -3478,6 +3478,8 @@ lost before 2021, which the stable-forest benchmark drops, so a rate
 can sit a little under 1×. False alarms at 0.1 % are 177–1,256 cells
 per site.
 
+![For each site, year-end false alarms at a 0.1 % target, split into fall alerts on 2021 loss, other later loss, and forest with no loss through 2023](figures/real-dating-lag.svg)
+
 What this shows:
 
 - **Scoring against the year's own loss costs little.** Year-end false
