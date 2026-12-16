@@ -448,6 +448,11 @@ earlier seasons.
     loss area in cells at least half lost is 70–90 % at nine sites at
     83–111 m (62–70 % in Kalimantan and Mosquitia), but 31–41 % in the Congo basin. At 56 m it is 88–97 %, and
     76 % in the Congo basin (`cell-size.json`).
+42. **By loss area the watch finds less than by cell.** Weighting each
+    cell by its 2020 loss share, the watch at 1 % false alarms flags
+    23–82 % of each site's loss area, 5–14 points below its cell recall at
+    ten sites; it flags 10–58 % of the loss in cells less than half lost
+    (`loss-area.json`).
 
 ## What this means for the detector
 
