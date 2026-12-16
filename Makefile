@@ -147,6 +147,7 @@ public-coherence:
 	uv run understory-mask-warning --dir results/public-coherence
 	uv run understory-mask-label-check --dir results/public-coherence
 	uv run understory-woodland-watch --dir results/public-coherence
+	uv run understory-terrain-watch --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
