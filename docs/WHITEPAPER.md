@@ -542,6 +542,12 @@ What the real data has taught so far is mostly not obvious:
     the rate by the share of checked cells that could be seen holds the
     rate from counts the checker already has (section 4.46), and patchy
     cloud adds spread, not bias (section 4.47).
+29. **Score late-year alerts against next year's loss as well.** An
+    optical loss map dates a clearing by when it was first seen, so
+    clearing done in the last months of a year can land in the next.
+    At six sites up to a tenth of the watch's false alarms are such
+    clearings, nearly all flagged in September–November; beyond that a
+    false alarm is no forecast (section 4.48).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3725,7 +3731,12 @@ one a stricter rate leaves the share of alerts on the year's loss about
 where it was. Section 4.42 adds what the threshold may be set on: a
 validation that sets it on stable forest known only after the fact
 reports recall that a monitor running at the time cannot reach, so the
-labels used should be ones a monitor could have had.
+labels used should be ones a monitor could have had. Section 4.48 adds
+the other side: an alert in the last months of the year that falls on
+forest the optical map calls standing may be clearing that the map
+dates to the next year, so a validation against Hansen-style yearly
+loss should also count late-year alerts against the following year's
+loss, and say how many of its false alarms that moves.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too

@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use section 4.48.** The whitepaper gains lesson 29 (score
+  late-year alerts against next year's loss as well), and its NISAR
+  validation advice now says to count late-year alerts against the
+  following year's optical loss.
+
 - **When the early sign comes.** `understory-later-clearing` now records
   the first season each flagged cell passes the threshold. The excess
   clearing in 2021 comes mostly from alerts in September–November,
