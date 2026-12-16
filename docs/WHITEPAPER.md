@@ -2543,6 +2543,8 @@ share at 1 % [REAL]:
 | Sweden, boreal | 42 % (37–46) | 10 % (8–14) | 55 % | 75 % | 16 km² |
 | Petén, Guatemala | 20 % (14–29) | 3 % (2–6) | 48 % | 61 % | 41 km² |
 
+![For each site, the share of 2020 clearings the two-signal watch finds at 1 % and 0.1 % false alarms, ordered by how much of the recall survives](figures/real-operating-points.svg)
+
 What this shows:
 
 - **At 1 %, about half the alerts are false.** The share on 2020

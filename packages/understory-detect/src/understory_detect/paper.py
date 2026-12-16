@@ -1299,6 +1299,83 @@ def real_cell_size(benchmarks: Path) -> Figure | None:
     return Figure("real-cell-size", title, caption, [path], svg.render(title), rows)
 
 
+OPERATING_RATES = (0.01, 0.001)
+
+
+def real_operating_points(benchmarks: Path) -> Figure | None:
+    """Recall of the two-signal watch at 1 % and 0.1 % false alarms, by site."""
+    path = benchmarks.parent / "results" / "public-coherence" / "operating-points.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        by_rate = {p["false alarm rate"]: p for p in site.get("points", [])}
+        if not all(r in by_rate for r in OPERATING_RATES):
+            continue
+        loose, strict = (by_rate[r] for r in OPERATING_RATES)
+        rows.append(
+            {
+                "site": site["site"],
+                "recall at 1 %": loose["recall"],
+                "recall at 0.1 %": strict["recall"],
+                "alerts on clearing at 1 %": loose["share of alerts on 2020 clearing"],
+                "alerts on clearing at 0.1 %": strict["share of alerts on 2020 clearing"],
+            }
+        )
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["recall at 0.1 %"] / max(r["recall at 1 %"], 1e-9))
+    title = "Real C-band: what the watch keeps when false alarms must be ten times rarer"
+    row_h, top, left, plot_w = 22, 92, 170, 560
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, [("1 % false alarms", SERIES[0]), ("0.1 % false alarms", SERIES[1])])
+    axes = Axes(svg, left, top, plot_w, plot_h, (0.0, 1.0), (0.0, 1.0))
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, GRID)
+        svg.text(
+            x,
+            top + plot_h + 16,
+            f"{round(tick * 100):d}%",
+            size=10,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Share of 2020 clearings found by the two-signal watch",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        xs = [axes.sx(row["recall at 1 %"]), axes.sx(row["recall at 0.1 %"])]
+        svg.line(min(xs), y, max(xs), y, AXIS, 2)
+        for k, x in enumerate(xs):
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "Thresholds set on each site's stable forest; sites ordered by the share of recall kept "
+        "at 0.1 %.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the share of 2020 clearings the two-signal watch finds when its threshold "
+        "flags 1 % and 0.1 % of stable forest, ordered by how much of the recall survives."
+    )
+    return Figure("real-operating-points", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1312,6 +1389,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_alert_share,
     real_patch_filter,
     real_cell_size,
+    real_operating_points,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1326,6 +1404,7 @@ FIGURE_NAMES = [
     "real-alert-share",
     "real-patch-filter",
     "real-cell-size",
+    "real-operating-points",
 ]
 
 
