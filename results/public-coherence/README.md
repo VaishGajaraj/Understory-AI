@@ -32,7 +32,7 @@ subtracts the control from the 2020 clearings.
 Regenerate (reads windows of public cloud-optimised GeoTIFFs over HTTPS; no sign-in):
 
 ```bash
-make public-coherence        # all four sites and the transfer test, a few minutes
+make public-coherence        # all thirteen tiles, the transfer test and the summary, about an hour
 uv run understory-public-coherence amazon-para   # one site
 ```
 
@@ -212,6 +212,35 @@ monitoring product that is still too many to hand to a person without a
 second filter (persistence over several pairs, minimum size, or a second
 sensor).
 
+### Twelve forests
+
+Nine more tiles were run through the same analysis: Riau and Central
+Kalimantan (Indonesia), the Congo basin (DR Congo), Chiquitania (Bolivia),
+Alberta and Sweden (boreal), Georgia (pine), and Mosquitia (Honduras) and
+Petén (Guatemala). `understory-public-summary` writes the cross-site table
+to `summary.json`; section 4.8 of the whitepaper prints it.
+
+16. **Wholesale clearing is found almost everywhere it happens.** Sep–Nov
+    AUC is 0.92–0.98 at seven of twelve sites (Alberta, Pará, Oregon,
+    Virginia, Sweden, Central Kalimantan, Chiquitania).
+17. **The right measurement depends on the disturbance.** In Chiquitania a
+    fitted backscatter model finds 83 % of 2020 clearings at 1 % false
+    alarms and a coherence model 34 %; in Sweden it is 6 % and 55 %.
+18. **Central American clearings fade within the year.** In Mosquitia,
+    2020 clearings average 0.17 coherence in Jun–Aug and 0.10 in Sep–Nov,
+    against 0.06 for stable forest; the best AUC is in Jun–Aug (0.87 in
+    Mosquitia, 0.79 in Petén) and falls to 0.75 and 0.62 by Sep–Nov.
+19. **Riau's 2020 loss was already disturbed in Dec 2019–Feb 2020**
+    (coherence 0.09 against 0.04 for stable forest), so its year-of-loss
+    label is likely late for many cells.
+20. **The Congo basin site is a failure case.** Cells Hansen records as
+    75–100 % cleared in 2020 are found 7 % of the time at 1 % false alarms;
+    the best season reaches AUC 0.73.
+21. **Pooling forests helps calibration but does not replace it.** Fitted
+    on the other eleven sites, a coherence threshold set for 1 % false
+    alarms gives 0–13 % at a new site in Sep–Nov; fitted on one other
+    site, 0–92 % (`transfer-all-fall.json`).
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only
@@ -244,8 +273,10 @@ and size filters, which lower false alarms.
   0.04 (at least 324 looks); means are given alongside medians for that
   reason.
 - **The fusion model is deliberately simple.** One logistic regression on
-  six seasonal values. Transfer is tested between three sites only.
-- **Four sites, one year.** These are case studies, not a global result.
+  six seasonal values. Findings 13-15 come from the first three sites;
+  `transfer-all-*.json` holds all twelve.
+- **Twelve scored sites, one year.** These are case studies chosen by hand,
+  not a global result.
 - **Detection scores are per cell, on seasonal medians.** A cell counts as
   cleared when at least half of its 30 m pixels were lost in 2020, so
   partly cleared cells, and cells cleared in December 2020 (after the last

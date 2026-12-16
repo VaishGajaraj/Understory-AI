@@ -7,6 +7,15 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Twelve real sites, and a story for the whitepaper.** Nine more 1°
+  tiles (Indonesia, DR Congo, Bolivia, Alberta, Sweden, Georgia, Honduras,
+  Guatemala) run through the same analysis; `understory-public-summary`
+  writes the cross-site table. Wholesale clearing is found (Sep–Nov AUC
+  0.92–0.98 at seven sites); the Congo basin, Petén and Mosquitia are
+  failure or timing cases. The whitepaper gains a "Why this matters"
+  section, section 4.8, and a review of published work on
+  trafficking-linked forest loss and unmapped roads, tied to the measured
+  results at area level.
 - **First real NISAR check, run on your own computer.**
   `scripts/nisar_first_look.sh <site>` reads the Earthdata login from
   `~/.netrc`, finds 12-day NISAR GUNW pairs over a public-coherence tile,
