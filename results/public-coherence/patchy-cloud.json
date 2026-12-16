@@ -1,0 +1,1336 @@
+{
+  "score": "two-signal watch (section 4.17), ranked against the labelled sample",
+  "labels": "16,000 cells of forest standing at the end of 2019 (section 4.42); the top 4 (1 %) or 64 (0.1 %) times the threshold's cells are checked; half the site is hidden by cloud at random or in smooth patches (Gaussian scale 5 or 50 cells), and hidden checked cells are dropped; seen cells at least 25% lost in 2020 are dropped",
+  "correction": "section 4.46",
+  "draws": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01034,
+            "false alarms, 10th percentile": 0.00928,
+            "false alarms, 90th percentile": 0.01135,
+            "mean recall": 0.9152
+          },
+          "unchecked": {
+            "median false alarms": 0.00333,
+            "false alarms, 10th percentile": 0.00286,
+            "false alarms, 90th percentile": 0.00375,
+            "mean recall": 0.2487
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01146,
+            "false alarms, 10th percentile": 0.00922,
+            "false alarms, 90th percentile": 0.01292,
+            "mean recall": 0.7857
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00558,
+            "false alarms, 10th percentile": 0.0047,
+            "false alarms, 90th percentile": 0.00692,
+            "mean recall": 0.729
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.0114,
+            "false alarms, 10th percentile": 0.01002,
+            "false alarms, 90th percentile": 0.01306,
+            "mean recall": 0.7857
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00576,
+            "false alarms, 10th percentile": 0.00473,
+            "false alarms, 90th percentile": 0.0068,
+            "mean recall": 0.7311
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01167,
+            "false alarms, 10th percentile": 0.0094,
+            "false alarms, 90th percentile": 0.0134,
+            "mean recall": 0.7839
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00569,
+            "false alarms, 10th percentile": 0.00455,
+            "false alarms, 90th percentile": 0.00739,
+            "mean recall": 0.7286
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.0012,
+            "false alarms, 10th percentile": 0.00075,
+            "false alarms, 90th percentile": 0.00156,
+            "mean recall": 0.7915
+          },
+          "unchecked": {
+            "median false alarms": 0.00021,
+            "false alarms, 10th percentile": 0.00015,
+            "false alarms, 90th percentile": 0.00028,
+            "mean recall": 0.0308
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00142,
+            "false alarms, 10th percentile": 0.0009,
+            "false alarms, 90th percentile": 0.00183,
+            "mean recall": 0.7032
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00073,
+            "false alarms, 10th percentile": 0.00047,
+            "false alarms, 90th percentile": 0.00116,
+            "mean recall": 0.6285
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00137,
+            "false alarms, 10th percentile": 0.00099,
+            "false alarms, 90th percentile": 0.00192,
+            "mean recall": 0.7046
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00063,
+            "false alarms, 10th percentile": 0.00044,
+            "false alarms, 90th percentile": 0.001,
+            "mean recall": 0.6423
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00131,
+            "false alarms, 10th percentile": 0.00098,
+            "false alarms, 90th percentile": 0.00189,
+            "mean recall": 0.6978
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00084,
+            "false alarms, 10th percentile": 0.0004,
+            "false alarms, 90th percentile": 0.00124,
+            "mean recall": 0.6355
+          }
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01009,
+            "false alarms, 10th percentile": 0.00907,
+            "false alarms, 90th percentile": 0.01119,
+            "mean recall": 0.606
+          },
+          "unchecked": {
+            "median false alarms": 0.00459,
+            "false alarms, 10th percentile": 0.00405,
+            "false alarms, 90th percentile": 0.00538,
+            "mean recall": 0.3561
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.0195,
+            "false alarms, 10th percentile": 0.01755,
+            "false alarms, 90th percentile": 0.02202,
+            "mean recall": 0.7052
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.01037,
+            "false alarms, 10th percentile": 0.00921,
+            "false alarms, 90th percentile": 0.01174,
+            "mean recall": 0.6089
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01936,
+            "false alarms, 10th percentile": 0.01723,
+            "false alarms, 90th percentile": 0.02163,
+            "mean recall": 0.7056
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.01025,
+            "false alarms, 10th percentile": 0.00903,
+            "false alarms, 90th percentile": 0.01194,
+            "mean recall": 0.611
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01984,
+            "false alarms, 10th percentile": 0.01648,
+            "false alarms, 90th percentile": 0.02288,
+            "mean recall": 0.7049
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.01058,
+            "false alarms, 10th percentile": 0.00859,
+            "false alarms, 90th percentile": 0.01171,
+            "mean recall": 0.6026
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00097,
+            "false alarms, 10th percentile": 0.00077,
+            "false alarms, 90th percentile": 0.00142,
+            "mean recall": 0.1577
+          },
+          "unchecked": {
+            "median false alarms": 0.00047,
+            "false alarms, 10th percentile": 0.00038,
+            "false alarms, 90th percentile": 0.00062,
+            "mean recall": 0.047
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.0024,
+            "false alarms, 10th percentile": 0.00138,
+            "false alarms, 90th percentile": 0.00328,
+            "mean recall": 0.3014
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00151,
+            "false alarms, 10th percentile": 0.00065,
+            "false alarms, 90th percentile": 0.00188,
+            "mean recall": 0.2001
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00245,
+            "false alarms, 10th percentile": 0.00138,
+            "false alarms, 90th percentile": 0.00313,
+            "mean recall": 0.2959
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00134,
+            "false alarms, 10th percentile": 0.0009,
+            "false alarms, 90th percentile": 0.00198,
+            "mean recall": 0.201
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00233,
+            "false alarms, 10th percentile": 0.0015,
+            "false alarms, 90th percentile": 0.00345,
+            "mean recall": 0.3014
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00136,
+            "false alarms, 10th percentile": 0.00069,
+            "false alarms, 90th percentile": 0.00186,
+            "mean recall": 0.1928
+          }
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00999,
+            "false alarms, 10th percentile": 0.00846,
+            "false alarms, 90th percentile": 0.01056,
+            "mean recall": 0.67
+          },
+          "unchecked": {
+            "median false alarms": 0.00281,
+            "false alarms, 10th percentile": 0.00229,
+            "false alarms, 90th percentile": 0.00333,
+            "mean recall": 0.4466
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01946,
+            "false alarms, 10th percentile": 0.01743,
+            "false alarms, 90th percentile": 0.02089,
+            "mean recall": 0.7472
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00988,
+            "false alarms, 10th percentile": 0.00837,
+            "false alarms, 90th percentile": 0.01088,
+            "mean recall": 0.6647
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01931,
+            "false alarms, 10th percentile": 0.01814,
+            "false alarms, 90th percentile": 0.02085,
+            "mean recall": 0.7486
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00984,
+            "false alarms, 10th percentile": 0.00889,
+            "false alarms, 90th percentile": 0.01169,
+            "mean recall": 0.6665
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.0199,
+            "false alarms, 10th percentile": 0.01665,
+            "false alarms, 90th percentile": 0.02451,
+            "mean recall": 0.7522
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.01004,
+            "false alarms, 10th percentile": 0.00862,
+            "false alarms, 90th percentile": 0.01294,
+            "mean recall": 0.6727
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00107,
+            "false alarms, 10th percentile": 0.00079,
+            "false alarms, 90th percentile": 0.00148,
+            "mean recall": 0.4424
+          },
+          "unchecked": {
+            "median false alarms": 0.0003,
+            "false alarms, 10th percentile": 0.00022,
+            "false alarms, 90th percentile": 0.00038,
+            "mean recall": 0.0481
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00176,
+            "false alarms, 10th percentile": 0.00115,
+            "false alarms, 90th percentile": 0.00242,
+            "mean recall": 0.4677
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00097,
+            "false alarms, 10th percentile": 0.00069,
+            "false alarms, 90th percentile": 0.00133,
+            "mean recall": 0.4055
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00203,
+            "false alarms, 10th percentile": 0.00131,
+            "false alarms, 90th percentile": 0.0027,
+            "mean recall": 0.4742
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00109,
+            "false alarms, 10th percentile": 0.00048,
+            "false alarms, 90th percentile": 0.00137,
+            "mean recall": 0.409
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00184,
+            "false alarms, 10th percentile": 0.00099,
+            "false alarms, 90th percentile": 0.0031,
+            "mean recall": 0.4709
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00102,
+            "false alarms, 10th percentile": 0.00056,
+            "false alarms, 90th percentile": 0.00164,
+            "mean recall": 0.4039
+          }
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.0101,
+            "false alarms, 10th percentile": 0.00938,
+            "false alarms, 90th percentile": 0.01073,
+            "mean recall": 0.4326
+          },
+          "unchecked": {
+            "median false alarms": 0.00161,
+            "false alarms, 10th percentile": 0.00147,
+            "false alarms, 90th percentile": 0.00174,
+            "mean recall": 0.128
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.0114,
+            "false alarms, 10th percentile": 0.01027,
+            "false alarms, 90th percentile": 0.01269,
+            "mean recall": 0.4847
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00757,
+            "false alarms, 10th percentile": 0.00615,
+            "false alarms, 90th percentile": 0.00888,
+            "mean recall": 0.4275
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01145,
+            "false alarms, 10th percentile": 0.0098,
+            "false alarms, 90th percentile": 0.01272,
+            "mean recall": 0.485
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00731,
+            "false alarms, 10th percentile": 0.00593,
+            "false alarms, 90th percentile": 0.00865,
+            "mean recall": 0.4236
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01129,
+            "false alarms, 10th percentile": 0.01015,
+            "false alarms, 90th percentile": 0.01275,
+            "mean recall": 0.4842
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00756,
+            "false alarms, 10th percentile": 0.00539,
+            "false alarms, 90th percentile": 0.00895,
+            "mean recall": 0.4172
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00103,
+            "false alarms, 10th percentile": 0.00077,
+            "false alarms, 90th percentile": 0.00131,
+            "mean recall": 0.2495
+          },
+          "unchecked": {
+            "median false alarms": 0.00033,
+            "false alarms, 10th percentile": 0.00019,
+            "false alarms, 90th percentile": 0.00043,
+            "mean recall": 0.0113
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00156,
+            "false alarms, 10th percentile": 0.00113,
+            "false alarms, 90th percentile": 0.00197,
+            "mean recall": 0.2542
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00086,
+            "false alarms, 10th percentile": 0.00047,
+            "false alarms, 90th percentile": 0.00125,
+            "mean recall": 0.2141
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00149,
+            "false alarms, 10th percentile": 0.00102,
+            "false alarms, 90th percentile": 0.00226,
+            "mean recall": 0.253
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00084,
+            "false alarms, 10th percentile": 0.00047,
+            "false alarms, 90th percentile": 0.00138,
+            "mean recall": 0.2161
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00185,
+            "false alarms, 10th percentile": 0.001,
+            "false alarms, 90th percentile": 0.00281,
+            "mean recall": 0.2574
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00085,
+            "false alarms, 10th percentile": 0.00034,
+            "false alarms, 90th percentile": 0.00141,
+            "mean recall": 0.208
+          }
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00999,
+            "false alarms, 10th percentile": 0.00956,
+            "false alarms, 90th percentile": 0.01122,
+            "mean recall": 0.5792
+          },
+          "unchecked": {
+            "median false alarms": 0.00339,
+            "false alarms, 10th percentile": 0.00304,
+            "false alarms, 90th percentile": 0.00388,
+            "mean recall": 0.4092
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.0166,
+            "false alarms, 10th percentile": 0.01507,
+            "false alarms, 90th percentile": 0.01856,
+            "mean recall": 0.612
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00806,
+            "false alarms, 10th percentile": 0.00679,
+            "false alarms, 90th percentile": 0.0094,
+            "mean recall": 0.5597
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01648,
+            "false alarms, 10th percentile": 0.01489,
+            "false alarms, 90th percentile": 0.01825,
+            "mean recall": 0.6104
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00824,
+            "false alarms, 10th percentile": 0.00668,
+            "false alarms, 90th percentile": 0.00902,
+            "mean recall": 0.5581
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01597,
+            "false alarms, 10th percentile": 0.01415,
+            "false alarms, 90th percentile": 0.01833,
+            "mean recall": 0.6081
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00825,
+            "false alarms, 10th percentile": 0.00689,
+            "false alarms, 90th percentile": 0.00965,
+            "mean recall": 0.5607
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00129,
+            "false alarms, 10th percentile": 0.00098,
+            "false alarms, 90th percentile": 0.00159,
+            "mean recall": 0.4379
+          },
+          "unchecked": {
+            "median false alarms": 0.00014,
+            "false alarms, 10th percentile": 0.00011,
+            "false alarms, 90th percentile": 0.00018,
+            "mean recall": 0.0641
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00153,
+            "false alarms, 10th percentile": 0.00116,
+            "false alarms, 90th percentile": 0.00193,
+            "mean recall": 0.4233
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00086,
+            "false alarms, 10th percentile": 0.00051,
+            "false alarms, 90th percentile": 0.00118,
+            "mean recall": 0.3324
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00166,
+            "false alarms, 10th percentile": 0.00108,
+            "false alarms, 90th percentile": 0.00213,
+            "mean recall": 0.4197
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00083,
+            "false alarms, 10th percentile": 0.00052,
+            "false alarms, 90th percentile": 0.00121,
+            "mean recall": 0.3294
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00156,
+            "false alarms, 10th percentile": 0.00096,
+            "false alarms, 90th percentile": 0.00256,
+            "mean recall": 0.4191
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00082,
+            "false alarms, 10th percentile": 0.00038,
+            "false alarms, 90th percentile": 0.00164,
+            "mean recall": 0.3324
+          }
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01006,
+            "false alarms, 10th percentile": 0.00925,
+            "false alarms, 90th percentile": 0.01109,
+            "mean recall": 0.6197
+          },
+          "unchecked": {
+            "median false alarms": 0.00876,
+            "false alarms, 10th percentile": 0.00786,
+            "false alarms, 90th percentile": 0.00954,
+            "mean recall": 0.5958
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01911,
+            "false alarms, 10th percentile": 0.0179,
+            "false alarms, 90th percentile": 0.02123,
+            "mean recall": 0.668
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00989,
+            "false alarms, 10th percentile": 0.00873,
+            "false alarms, 90th percentile": 0.01126,
+            "mean recall": 0.6166
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01921,
+            "false alarms, 10th percentile": 0.01785,
+            "false alarms, 90th percentile": 0.02135,
+            "mean recall": 0.6663
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.01006,
+            "false alarms, 10th percentile": 0.00897,
+            "false alarms, 90th percentile": 0.01123,
+            "mean recall": 0.6173
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01975,
+            "false alarms, 10th percentile": 0.01775,
+            "false alarms, 90th percentile": 0.02185,
+            "mean recall": 0.6659
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.01001,
+            "false alarms, 10th percentile": 0.00874,
+            "false alarms, 90th percentile": 0.01114,
+            "mean recall": 0.6162
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00119,
+            "false alarms, 10th percentile": 0.00089,
+            "false alarms, 90th percentile": 0.00141,
+            "mean recall": 0.4682
+          },
+          "unchecked": {
+            "median false alarms": 0.00048,
+            "false alarms, 10th percentile": 0.00034,
+            "false alarms, 90th percentile": 0.00074,
+            "mean recall": 0.2954
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00197,
+            "false alarms, 10th percentile": 0.00146,
+            "false alarms, 90th percentile": 0.00296,
+            "mean recall": 0.5147
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00112,
+            "false alarms, 10th percentile": 0.00074,
+            "false alarms, 90th percentile": 0.00166,
+            "mean recall": 0.4724
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.002,
+            "false alarms, 10th percentile": 0.0016,
+            "false alarms, 90th percentile": 0.00233,
+            "mean recall": 0.5083
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00117,
+            "false alarms, 10th percentile": 0.00076,
+            "false alarms, 90th percentile": 0.00151,
+            "mean recall": 0.4712
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00203,
+            "false alarms, 10th percentile": 0.00143,
+            "false alarms, 90th percentile": 0.00276,
+            "mean recall": 0.5095
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00109,
+            "false alarms, 10th percentile": 0.00077,
+            "false alarms, 90th percentile": 0.00165,
+            "mean recall": 0.4679
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00988,
+            "false alarms, 10th percentile": 0.00884,
+            "false alarms, 90th percentile": 0.01083,
+            "mean recall": 0.7919
+          },
+          "unchecked": {
+            "median false alarms": 0.00523,
+            "false alarms, 10th percentile": 0.00451,
+            "false alarms, 90th percentile": 0.00574,
+            "mean recall": 0.4693
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01763,
+            "false alarms, 10th percentile": 0.01627,
+            "false alarms, 90th percentile": 0.01895,
+            "mean recall": 0.8143
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00933,
+            "false alarms, 10th percentile": 0.0082,
+            "false alarms, 90th percentile": 0.01035,
+            "mean recall": 0.7778
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01738,
+            "false alarms, 10th percentile": 0.0159,
+            "false alarms, 90th percentile": 0.0191,
+            "mean recall": 0.8144
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00966,
+            "false alarms, 10th percentile": 0.00836,
+            "false alarms, 90th percentile": 0.01089,
+            "mean recall": 0.7789
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01804,
+            "false alarms, 10th percentile": 0.01366,
+            "false alarms, 90th percentile": 0.02261,
+            "mean recall": 0.8145
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00958,
+            "false alarms, 10th percentile": 0.00867,
+            "false alarms, 90th percentile": 0.01231,
+            "mean recall": 0.7801
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.0011,
+            "false alarms, 10th percentile": 0.0008,
+            "false alarms, 90th percentile": 0.00139,
+            "mean recall": 0.6314
+          },
+          "unchecked": {
+            "median false alarms": 0.00021,
+            "false alarms, 10th percentile": 7e-05,
+            "false alarms, 90th percentile": 0.00039,
+            "mean recall": 0.0923
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00204,
+            "false alarms, 10th percentile": 0.00146,
+            "false alarms, 90th percentile": 0.00253,
+            "mean recall": 0.6644
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00118,
+            "false alarms, 10th percentile": 0.00081,
+            "false alarms, 90th percentile": 0.00164,
+            "mean recall": 0.6124
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00202,
+            "false alarms, 10th percentile": 0.00128,
+            "false alarms, 90th percentile": 0.00298,
+            "mean recall": 0.664
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.0012,
+            "false alarms, 10th percentile": 0.00068,
+            "false alarms, 90th percentile": 0.00175,
+            "mean recall": 0.6179
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00199,
+            "false alarms, 10th percentile": 0.00143,
+            "false alarms, 90th percentile": 0.00313,
+            "mean recall": 0.6691
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00113,
+            "false alarms, 10th percentile": 0.00073,
+            "false alarms, 90th percentile": 0.00185,
+            "mean recall": 0.6167
+          }
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00996,
+            "false alarms, 10th percentile": 0.0091,
+            "false alarms, 90th percentile": 0.01129,
+            "mean recall": 0.7529
+          },
+          "unchecked": {
+            "median false alarms": 0.0027,
+            "false alarms, 10th percentile": 0.00223,
+            "false alarms, 90th percentile": 0.00326,
+            "mean recall": 0.3582
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01531,
+            "false alarms, 10th percentile": 0.01354,
+            "false alarms, 90th percentile": 0.01699,
+            "mean recall": 0.7713
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.0086,
+            "false alarms, 10th percentile": 0.00743,
+            "false alarms, 90th percentile": 0.01019,
+            "mean recall": 0.7301
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01547,
+            "false alarms, 10th percentile": 0.01396,
+            "false alarms, 90th percentile": 0.01712,
+            "mean recall": 0.7715
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.0087,
+            "false alarms, 10th percentile": 0.00787,
+            "false alarms, 90th percentile": 0.00972,
+            "mean recall": 0.7286
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01554,
+            "false alarms, 10th percentile": 0.01317,
+            "false alarms, 90th percentile": 0.01812,
+            "mean recall": 0.7689
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00877,
+            "false alarms, 10th percentile": 0.00779,
+            "false alarms, 90th percentile": 0.01114,
+            "mean recall": 0.727
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00128,
+            "false alarms, 10th percentile": 0.00089,
+            "false alarms, 90th percentile": 0.00156,
+            "mean recall": 0.5402
+          },
+          "unchecked": {
+            "median false alarms": 0.00021,
+            "false alarms, 10th percentile": 0.00017,
+            "false alarms, 90th percentile": 0.00026,
+            "mean recall": 0.0468
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00196,
+            "false alarms, 10th percentile": 0.00151,
+            "false alarms, 90th percentile": 0.00277,
+            "mean recall": 0.5846
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00117,
+            "false alarms, 10th percentile": 0.00082,
+            "false alarms, 90th percentile": 0.00183,
+            "mean recall": 0.5073
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00204,
+            "false alarms, 10th percentile": 0.0016,
+            "false alarms, 90th percentile": 0.00293,
+            "mean recall": 0.5829
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00129,
+            "false alarms, 10th percentile": 0.00078,
+            "false alarms, 90th percentile": 0.00177,
+            "mean recall": 0.5106
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00206,
+            "false alarms, 10th percentile": 0.00163,
+            "false alarms, 90th percentile": 0.00306,
+            "mean recall": 0.5795
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00134,
+            "false alarms, 10th percentile": 0.00101,
+            "false alarms, 90th percentile": 0.00196,
+            "mean recall": 0.5209
+          }
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01002,
+            "false alarms, 10th percentile": 0.00889,
+            "false alarms, 90th percentile": 0.01115,
+            "mean recall": 0.4056
+          },
+          "unchecked": {
+            "median false alarms": 0.00581,
+            "false alarms, 10th percentile": 0.00503,
+            "false alarms, 90th percentile": 0.00656,
+            "mean recall": 0.1976
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01903,
+            "false alarms, 10th percentile": 0.01826,
+            "false alarms, 90th percentile": 0.02047,
+            "mean recall": 0.4829
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00994,
+            "false alarms, 10th percentile": 0.00871,
+            "false alarms, 90th percentile": 0.01146,
+            "mean recall": 0.3939
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01939,
+            "false alarms, 10th percentile": 0.01658,
+            "false alarms, 90th percentile": 0.0207,
+            "mean recall": 0.484
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.01028,
+            "false alarms, 10th percentile": 0.0082,
+            "false alarms, 90th percentile": 0.01191,
+            "mean recall": 0.3975
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01952,
+            "false alarms, 10th percentile": 0.01688,
+            "false alarms, 90th percentile": 0.02101,
+            "mean recall": 0.4832
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.01031,
+            "false alarms, 10th percentile": 0.00861,
+            "false alarms, 90th percentile": 0.01184,
+            "mean recall": 0.3963
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00117,
+            "false alarms, 10th percentile": 0.00095,
+            "false alarms, 90th percentile": 0.00137,
+            "mean recall": 0.1098
+          },
+          "unchecked": {
+            "median false alarms": 0.00069,
+            "false alarms, 10th percentile": 0.00058,
+            "false alarms, 90th percentile": 0.001,
+            "mean recall": 0.0214
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00205,
+            "false alarms, 10th percentile": 0.00174,
+            "false alarms, 90th percentile": 0.00264,
+            "mean recall": 0.1713
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.0012,
+            "false alarms, 10th percentile": 0.00094,
+            "false alarms, 90th percentile": 0.00181,
+            "mean recall": 0.1132
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00227,
+            "false alarms, 10th percentile": 0.00158,
+            "false alarms, 90th percentile": 0.00319,
+            "mean recall": 0.1742
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00138,
+            "false alarms, 10th percentile": 0.00084,
+            "false alarms, 90th percentile": 0.00206,
+            "mean recall": 0.1181
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00219,
+            "false alarms, 10th percentile": 0.00183,
+            "false alarms, 90th percentile": 0.00299,
+            "mean recall": 0.1781
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00151,
+            "false alarms, 10th percentile": 0.00088,
+            "false alarms, 90th percentile": 0.0021,
+            "mean recall": 0.1287
+          }
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01018,
+            "false alarms, 10th percentile": 0.00955,
+            "false alarms, 90th percentile": 0.01103,
+            "mean recall": 0.3883
+          },
+          "unchecked": {
+            "median false alarms": 0.00462,
+            "false alarms, 10th percentile": 0.00398,
+            "false alarms, 90th percentile": 0.00523,
+            "mean recall": 0.2134
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.02127,
+            "false alarms, 10th percentile": 0.01881,
+            "false alarms, 90th percentile": 0.02364,
+            "mean recall": 0.4667
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.01166,
+            "false alarms, 10th percentile": 0.01036,
+            "false alarms, 90th percentile": 0.01331,
+            "mean recall": 0.3956
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.02086,
+            "false alarms, 10th percentile": 0.01908,
+            "false alarms, 90th percentile": 0.0235,
+            "mean recall": 0.4646
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.01144,
+            "false alarms, 10th percentile": 0.01037,
+            "false alarms, 90th percentile": 0.01238,
+            "mean recall": 0.3899
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.02036,
+            "false alarms, 10th percentile": 0.01689,
+            "false alarms, 90th percentile": 0.02759,
+            "mean recall": 0.4597
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.01167,
+            "false alarms, 10th percentile": 0.00907,
+            "false alarms, 90th percentile": 0.01405,
+            "mean recall": 0.3806
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "false alarms, 10th percentile": 0.00081,
+            "false alarms, 90th percentile": 0.00159,
+            "mean recall": 0.1534
+          },
+          "unchecked": {
+            "median false alarms": 0.00023,
+            "false alarms, 10th percentile": 0.00016,
+            "false alarms, 90th percentile": 0.00033,
+            "mean recall": 0.0323
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00271,
+            "false alarms, 10th percentile": 0.00184,
+            "false alarms, 90th percentile": 0.00322,
+            "mean recall": 0.2096
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00148,
+            "false alarms, 10th percentile": 0.00083,
+            "false alarms, 90th percentile": 0.00179,
+            "mean recall": 0.1639
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00255,
+            "false alarms, 10th percentile": 0.00194,
+            "false alarms, 90th percentile": 0.00386,
+            "mean recall": 0.2204
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00144,
+            "false alarms, 10th percentile": 0.00071,
+            "false alarms, 90th percentile": 0.0021,
+            "mean recall": 0.1691
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.0028,
+            "false alarms, 10th percentile": 0.00148,
+            "false alarms, 90th percentile": 0.00445,
+            "mean recall": 0.2194
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00144,
+            "false alarms, 10th percentile": 0.00091,
+            "false alarms, 90th percentile": 0.00258,
+            "mean recall": 0.1732
+          }
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01,
+            "false alarms, 10th percentile": 0.00934,
+            "false alarms, 90th percentile": 0.01061,
+            "mean recall": 0.402
+          },
+          "unchecked": {
+            "median false alarms": 0.00469,
+            "false alarms, 10th percentile": 0.00405,
+            "false alarms, 90th percentile": 0.00522,
+            "mean recall": 0.2408
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01801,
+            "false alarms, 10th percentile": 0.01601,
+            "false alarms, 90th percentile": 0.01924,
+            "mean recall": 0.4806
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00932,
+            "false alarms, 10th percentile": 0.00787,
+            "false alarms, 90th percentile": 0.01015,
+            "mean recall": 0.3821
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01777,
+            "false alarms, 10th percentile": 0.01592,
+            "false alarms, 90th percentile": 0.01911,
+            "mean recall": 0.4806
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00894,
+            "false alarms, 10th percentile": 0.00781,
+            "false alarms, 90th percentile": 0.01019,
+            "mean recall": 0.3803
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01848,
+            "false alarms, 10th percentile": 0.01607,
+            "false alarms, 90th percentile": 0.02066,
+            "mean recall": 0.4818
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00939,
+            "false alarms, 10th percentile": 0.00804,
+            "false alarms, 90th percentile": 0.01118,
+            "mean recall": 0.3818
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00104,
+            "false alarms, 10th percentile": 0.0007,
+            "false alarms, 90th percentile": 0.00135,
+            "mean recall": 0.1425
+          },
+          "unchecked": {
+            "median false alarms": 0.00026,
+            "false alarms, 10th percentile": 0.0002,
+            "false alarms, 90th percentile": 0.00043,
+            "mean recall": 0.0351
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00162,
+            "false alarms, 10th percentile": 0.00124,
+            "false alarms, 90th percentile": 0.00242,
+            "mean recall": 0.1831
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00092,
+            "false alarms, 10th percentile": 0.00062,
+            "false alarms, 90th percentile": 0.00147,
+            "mean recall": 0.1322
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.0016,
+            "false alarms, 10th percentile": 0.00125,
+            "false alarms, 90th percentile": 0.00235,
+            "mean recall": 0.1805
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00084,
+            "false alarms, 10th percentile": 0.00056,
+            "false alarms, 90th percentile": 0.00112,
+            "mean recall": 0.1232
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00183,
+            "false alarms, 10th percentile": 0.00122,
+            "false alarms, 90th percentile": 0.0031,
+            "mean recall": 0.1891
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00106,
+            "false alarms, 10th percentile": 0.00062,
+            "false alarms, 90th percentile": 0.00183,
+            "mean recall": 0.1404
+          }
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00997,
+            "false alarms, 10th percentile": 0.00933,
+            "false alarms, 90th percentile": 0.01067,
+            "mean recall": 0.1998
+          },
+          "unchecked": {
+            "median false alarms": 0.00552,
+            "false alarms, 10th percentile": 0.00503,
+            "false alarms, 90th percentile": 0.00635,
+            "mean recall": 0.0986
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.01596,
+            "false alarms, 10th percentile": 0.01408,
+            "false alarms, 90th percentile": 0.01725,
+            "mean recall": 0.25
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00888,
+            "false alarms, 10th percentile": 0.00758,
+            "false alarms, 90th percentile": 0.00975,
+            "mean recall": 0.1722
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.01574,
+            "false alarms, 10th percentile": 0.01413,
+            "false alarms, 90th percentile": 0.01768,
+            "mean recall": 0.2492
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00879,
+            "false alarms, 10th percentile": 0.00754,
+            "false alarms, 90th percentile": 0.00979,
+            "mean recall": 0.1722
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.01659,
+            "false alarms, 10th percentile": 0.01345,
+            "false alarms, 90th percentile": 0.01925,
+            "mean recall": 0.246
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00847,
+            "false alarms, 10th percentile": 0.00758,
+            "false alarms, 90th percentile": 0.01029,
+            "mean recall": 0.1665
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00097,
+            "false alarms, 10th percentile": 0.00069,
+            "false alarms, 90th percentile": 0.00138,
+            "mean recall": 0.0369
+          },
+          "unchecked": {
+            "median false alarms": 0.00053,
+            "false alarms, 10th percentile": 0.00035,
+            "false alarms, 90th percentile": 0.00067,
+            "mean recall": 0.0136
+          },
+          "half hidden at random, dropped": {
+            "median false alarms": 0.00191,
+            "false alarms, 10th percentile": 0.00152,
+            "false alarms, 90th percentile": 0.00262,
+            "mean recall": 0.0622
+          },
+          "half hidden at random, corrected": {
+            "median false alarms": 0.00101,
+            "false alarms, 10th percentile": 0.00065,
+            "false alarms, 90th percentile": 0.00159,
+            "mean recall": 0.0361
+          },
+          "half hidden in 1 km patches, dropped": {
+            "median false alarms": 0.00199,
+            "false alarms, 10th percentile": 0.00145,
+            "false alarms, 90th percentile": 0.00271,
+            "mean recall": 0.0589
+          },
+          "half hidden in 1 km patches, corrected": {
+            "median false alarms": 0.00108,
+            "false alarms, 10th percentile": 0.0005,
+            "false alarms, 90th percentile": 0.00157,
+            "mean recall": 0.0355
+          },
+          "half hidden in 10 km patches, dropped": {
+            "median false alarms": 0.00207,
+            "false alarms, 10th percentile": 0.00123,
+            "false alarms, 90th percentile": 0.00277,
+            "mean recall": 0.058
+          },
+          "half hidden in 10 km patches, corrected": {
+            "median false alarms": 0.00109,
+            "false alarms, 10th percentile": 0.00067,
+            "false alarms, 90th percentile": 0.00162,
+            "mean recall": 0.0345
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
