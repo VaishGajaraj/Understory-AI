@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.28.
+can start with the recipe in section 4.29.
 
 ## Abstract
 
@@ -188,6 +188,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     cleared cells it finds at ten sites, because 12–37 % of the loss (the
     Congo basin's 66 %) lies in cells less than half cleared and it flags
     10–58 % of that (section 4.27).
+29. Lowering the threshold only on cells that touch an alert finds more
+    of the loss at the same 1 % false alarms at nine sites, by 1–10
+    points of loss area, partly cleared cells included. It loses
+    4–9 points in Oregon, Sweden and Petén. Following loose cells as far
+    as they reach, the textbook way, cannot hold the false-alarm rate at
+    eight sites (section 4.28).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community three
@@ -1834,9 +1840,75 @@ NISAR posting should help with [PREDICTION, untested]. The result is
 `results/public-coherence/loss-area.json`, written by
 `understory-loss-area`.
 
-### 4.28 Putting it together: a recipe, and what each choice costs
+### 4.28 Does a looser threshold next to an alert find the edges?
 
-Sections 4.1–4.27 each answered one question. Together they give a recipe
+Section 4.27 found that most of the loss area the watch misses lies in
+cells less than half cleared, and such a cell usually sits at the edge of
+a clearing whose middle the watch already flags. Image analysis has a
+standard tool for edges, hysteresis thresholding: a strict threshold
+picks seed alerts and a looser one grows them into neighbouring cells.
+This section tries two versions on the two-signal watch [REAL]:
+
+- **Connected:** keep every cell above the loose threshold that is joined
+  to a seed through other such cells, the textbook version.
+- **Ring:** keep only cells above the loose threshold that touch a seed
+  directly (eight-way).
+
+The loose threshold is a quantile of the stable-forest score (90 %, 95 %,
+97 % or 98 %). For each, the seed threshold is raised until the grown map
+again flags 1 % of stable forest, so every version is compared with the
+plain watch at the same false-alarm rate.
+
+| Site | Loss area found, plain | Ring, loose at 95 % | Partly cleared loss flagged, plain → ring |
+|---|---|---|---|
+| Virginia | 56 % | 66 % | 27 % → 40 % |
+| Congo basin | 47 % | 55 % | 37 % → 45 % |
+| Alberta | 70 % | 78 % | 23 % → 37 % |
+| Kalimantan | 47 % | 55 % | 27 % → 35 % |
+| Pará | 82 % | 88 % | 56 % → 67 % |
+| Mosquitia | 31 % | 35 % | 14 % → 17 % |
+| Georgia | 31 % | 34 % | 17 % → 23 % |
+| Riau | 46 % | 49 % | 29 % → 37 % |
+| Chiquitania | 72 % | 73 % | 45 % → 53 % |
+| Petén | 23 % | 19 % | 19 % → 18 % |
+| Oregon | 55 % | 49 % | 30 % → 32 % |
+| Sweden | 37 % | 29 % | 18 % → 15 % |
+
+- **One ring helps at nine sites.** With the same setting everywhere, it
+  finds 1–10 more points of the loss area (mean 50 % to 52 %). It flags
+  more of the partly cleared loss, which is what it was for, but it also
+  finds more cells cleared outright, by up to 10 points, because the ring
+  reaches cleared cells next to a strong one that the plain threshold
+  missed.
+- **It helps where the patch filter hurts.** In the Congo basin and
+  Mosquitia a minimum patch size lost clearings (section 4.24); the ring
+  gains 8 and 4 points of loss area there. The patch filter removes lone
+  cells, the ring adds cells around strong ones, so small plots with a
+  clear centre gain from the ring and lose to the filter.
+- **It loses 4–9 points in Oregon, Sweden and Petén.** To pay for the
+  extra cells the seed threshold must rise, and at these three sites the
+  cells it then drops held more loss than the ring added. Sweden and
+  Petén are also the two sites where a 4-cell minimum removes the least
+  of the false alarm (11 % and 8 %), so their false alarms come in groups
+  and a ring around them is costly. Oregon does not fit that pattern.
+- **The textbook version is fragile.** With the loose threshold at 90 %
+  or 95 %, loose cells join into one web across the forest and no seed
+  threshold brings the map back to 1 % false alarms, at ten and eight
+  sites. At 98 % it holds the rate everywhere but costs Sweden 28 points.
+
+**What it means.** A one-cell ring at a looser threshold is a cheap step
+that recovers part of the clearing edge the plain watch misses, at no
+cost in false alarms, at most sites. It should be checked per region on
+a little labelled data, like the patch filter, because at three sites it
+costs more than it gains, and the classic connected version should not be
+used without that check. At NISAR's 20 m posting a clearing's edge falls
+in more, smaller cells, so the ring's gain may grow [PREDICTION,
+untested]. The result is `results/public-coherence/grow-alerts.json`,
+written by `understory-grow-alerts`.
+
+### 4.29 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.28 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1860,6 +1932,7 @@ step measured on the twelve sites [REAL]:
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 | How much of the loss is in reach | Measure the share of a region's loss that fills at least half a cell, from a loss map alone | 70–90 % at nine sites at ~90 m, 88–97 % at 56 m | The Congo basin: 31–41 % at ~90 m, so its recall covers a third of its loss | 4.26 |
 | Comparing with alert products | Report the share of loss area flagged, weighting each cell by how much of it was lost | A number to set beside a product's accuracy report: 23–82 % across the sites, mean 50 % | 5–14 points below cell recall at ten sites; partly cleared cells are mostly missed | 4.27 |
+| Clearing edges | Flag cells touching an alert at a looser threshold (95 % of stable forest), raising the strict one to hold 1 % false alarms | 1–10 more points of loss area at nine sites; helps the Congo basin, where the patch filter hurts | 4–9 points fewer in Oregon, Sweden and Petén; the connected textbook version cannot hold the rate at most sites | 4.28 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 
