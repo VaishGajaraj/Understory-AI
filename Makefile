@@ -121,6 +121,7 @@ public-coherence:
 	uv run understory-cell-size --dir results/public-coherence
 	uv run understory-loss-area --dir results/public-coherence
 	uv run understory-grow-alerts --dir results/public-coherence
+	uv run understory-clean-up-choice --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

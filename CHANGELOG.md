@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Choosing the clean-up step from half a tile.** `understory-clean-up-choice`
+  picks none, a 4-cell minimum or a one-cell ring on one half of each
+  tile using the Hansen labels and scores the pick on the other half. It
+  gains 4.1 points of 2020 loss area on average and never loses more than
+  0.9; any fixed step can lose 4.5–15.9. Whitepaper section 4.29 and
+  finding 30; the recipe moves to section 4.30.
 - **Growing alerts into clearing edges.** `understory-grow-alerts` adds
   cells next to an alert at a looser threshold and raises the strict one
   to keep 1 % false alarms. A one-cell ring finds 1–10 more points of

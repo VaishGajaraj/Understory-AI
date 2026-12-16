@@ -1,0 +1,381 @@
+{
+  "interval_days": 12,
+  "watch": "both watch",
+  "false_alarm_rate": 0.01,
+  "steps": [
+    "none",
+    "patch of 4",
+    "ring at 95 %"
+  ],
+  "split": "western and eastern halves of each tile",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "west": {
+        "none": 0.8265,
+        "patch of 4": 0.8752,
+        "ring at 95 %": 0.8735
+      },
+      "east": {
+        "none": 0.784,
+        "patch of 4": 0.8047,
+        "ring at 95 %": 0.8423
+      },
+      "chosen on west, scored on east": {
+        "chosen": "patch of 4",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.784,
+        "loss area found, chosen": 0.8047,
+        "loss area found, best": 0.8423,
+        "gain over none": 0.0207
+      },
+      "chosen on east, scored on west": {
+        "chosen": "ring at 95 %",
+        "best here": "patch of 4",
+        "loss area found, none": 0.8265,
+        "loss area found, chosen": 0.8735,
+        "loss area found, best": 0.8752,
+        "gain over none": 0.047
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "west": {
+        "none": 0.534,
+        "patch of 4": 0.6128,
+        "ring at 95 %": 0.4942
+      },
+      "east": {
+        "none": 0.5948,
+        "patch of 4": 0.6075,
+        "ring at 95 %": 0.4361
+      },
+      "chosen on west, scored on east": {
+        "chosen": "patch of 4",
+        "best here": "patch of 4",
+        "loss area found, none": 0.5948,
+        "loss area found, chosen": 0.6075,
+        "loss area found, best": 0.6075,
+        "gain over none": 0.0127
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "patch of 4",
+        "loss area found, none": 0.534,
+        "loss area found, chosen": 0.6128,
+        "loss area found, best": 0.6128,
+        "gain over none": 0.0788
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "west": {
+        "none": 0.5622,
+        "patch of 4": 0.6335,
+        "ring at 95 %": 0.6721
+      },
+      "east": {
+        "none": 0.5946,
+        "patch of 4": 0.6595,
+        "ring at 95 %": 0.65
+      },
+      "chosen on west, scored on east": {
+        "chosen": "ring at 95 %",
+        "best here": "patch of 4",
+        "loss area found, none": 0.5946,
+        "loss area found, chosen": 0.65,
+        "loss area found, best": 0.6595,
+        "gain over none": 0.0554
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.5622,
+        "loss area found, chosen": 0.6335,
+        "loss area found, best": 0.6721,
+        "gain over none": 0.0713
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "west": {
+        "none": 0.3746,
+        "patch of 4": 0.4659,
+        "ring at 95 %": 0.4018
+      },
+      "east": {
+        "none": 0.5817,
+        "patch of 4": 0.6529,
+        "ring at 95 %": 0.6182
+      },
+      "chosen on west, scored on east": {
+        "chosen": "patch of 4",
+        "best here": "patch of 4",
+        "loss area found, none": 0.5817,
+        "loss area found, chosen": 0.6529,
+        "loss area found, best": 0.6529,
+        "gain over none": 0.0712
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "patch of 4",
+        "loss area found, none": 0.3746,
+        "loss area found, chosen": 0.4659,
+        "loss area found, best": 0.4659,
+        "gain over none": 0.0913
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "west": {
+        "none": 0.3571,
+        "patch of 4": 0.3843,
+        "ring at 95 %": 0.449
+      },
+      "east": {
+        "none": 0.5478,
+        "patch of 4": 0.6238,
+        "ring at 95 %": 0.6084
+      },
+      "chosen on west, scored on east": {
+        "chosen": "ring at 95 %",
+        "best here": "patch of 4",
+        "loss area found, none": 0.5478,
+        "loss area found, chosen": 0.6084,
+        "loss area found, best": 0.6238,
+        "gain over none": 0.0606
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.3571,
+        "loss area found, chosen": 0.3843,
+        "loss area found, best": 0.449,
+        "gain over none": 0.0272
+      }
+    },
+    {
+      "site": "congo-basin",
+      "west": {
+        "none": 0.4583,
+        "patch of 4": 0.4133,
+        "ring at 95 %": 0.5372
+      },
+      "east": {
+        "none": 0.4767,
+        "patch of 4": 0.4722,
+        "ring at 95 %": 0.5528
+      },
+      "chosen on west, scored on east": {
+        "chosen": "ring at 95 %",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.4767,
+        "loss area found, chosen": 0.5528,
+        "loss area found, best": 0.5528,
+        "gain over none": 0.0761
+      },
+      "chosen on east, scored on west": {
+        "chosen": "ring at 95 %",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.4583,
+        "loss area found, chosen": 0.5372,
+        "loss area found, best": 0.5372,
+        "gain over none": 0.0789
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "west": {
+        "none": 0.6512,
+        "patch of 4": 0.6428,
+        "ring at 95 %": 0.6844
+      },
+      "east": {
+        "none": 0.8258,
+        "patch of 4": 0.8338,
+        "ring at 95 %": 0.8169
+      },
+      "chosen on west, scored on east": {
+        "chosen": "ring at 95 %",
+        "best here": "patch of 4",
+        "loss area found, none": 0.8258,
+        "loss area found, chosen": 0.8169,
+        "loss area found, best": 0.8338,
+        "gain over none": -0.0089
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.6512,
+        "loss area found, chosen": 0.6428,
+        "loss area found, best": 0.6844,
+        "gain over none": -0.0084
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "west": {
+        "none": 0.725,
+        "patch of 4": 0.7487,
+        "ring at 95 %": 0.7963
+      },
+      "east": {
+        "none": 0.688,
+        "patch of 4": 0.6929,
+        "ring at 95 %": 0.7671
+      },
+      "chosen on west, scored on east": {
+        "chosen": "ring at 95 %",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.688,
+        "loss area found, chosen": 0.7671,
+        "loss area found, best": 0.7671,
+        "gain over none": 0.0791
+      },
+      "chosen on east, scored on west": {
+        "chosen": "ring at 95 %",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.725,
+        "loss area found, chosen": 0.7963,
+        "loss area found, best": 0.7963,
+        "gain over none": 0.0713
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "west": {
+        "none": 0.3524,
+        "patch of 4": 0.3579,
+        "ring at 95 %": 0.3119
+      },
+      "east": {
+        "none": 0.3564,
+        "patch of 4": 0.3605,
+        "ring at 95 %": 0.2611
+      },
+      "chosen on west, scored on east": {
+        "chosen": "patch of 4",
+        "best here": "patch of 4",
+        "loss area found, none": 0.3564,
+        "loss area found, chosen": 0.3605,
+        "loss area found, best": 0.3605,
+        "gain over none": 0.0041
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "patch of 4",
+        "loss area found, none": 0.3524,
+        "loss area found, chosen": 0.3579,
+        "loss area found, best": 0.3579,
+        "gain over none": 0.0055
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "west": {
+        "none": 0.3014,
+        "patch of 4": 0.3192,
+        "ring at 95 %": 0.3021
+      },
+      "east": {
+        "none": 0.3338,
+        "patch of 4": 0.391,
+        "ring at 95 %": 0.3932
+      },
+      "chosen on west, scored on east": {
+        "chosen": "patch of 4",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.3338,
+        "loss area found, chosen": 0.391,
+        "loss area found, best": 0.3932,
+        "gain over none": 0.0572
+      },
+      "chosen on east, scored on west": {
+        "chosen": "ring at 95 %",
+        "best here": "patch of 4",
+        "loss area found, none": 0.3014,
+        "loss area found, chosen": 0.3021,
+        "loss area found, best": 0.3192,
+        "gain over none": 0.0007
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "west": {
+        "none": 0.177,
+        "patch of 4": 0.1492,
+        "ring at 95 %": 0.1863
+      },
+      "east": {
+        "none": 0.4864,
+        "patch of 4": 0.5161,
+        "ring at 95 %": 0.57
+      },
+      "chosen on west, scored on east": {
+        "chosen": "ring at 95 %",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.4864,
+        "loss area found, chosen": 0.57,
+        "loss area found, best": 0.57,
+        "gain over none": 0.0836
+      },
+      "chosen on east, scored on west": {
+        "chosen": "ring at 95 %",
+        "best here": "ring at 95 %",
+        "loss area found, none": 0.177,
+        "loss area found, chosen": 0.1863,
+        "loss area found, best": 0.1863,
+        "gain over none": 0.0093
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "west": {
+        "none": 0.1461,
+        "patch of 4": 0.1393,
+        "ring at 95 %": 0.1052
+      },
+      "east": {
+        "none": 0.23,
+        "patch of 4": 0.2613,
+        "ring at 95 %": 0.2422
+      },
+      "chosen on west, scored on east": {
+        "chosen": "none",
+        "best here": "patch of 4",
+        "loss area found, none": 0.23,
+        "loss area found, chosen": 0.23,
+        "loss area found, best": 0.2613,
+        "gain over none": 0.0
+      },
+      "chosen on east, scored on west": {
+        "chosen": "patch of 4",
+        "best here": "none",
+        "loss area found, none": 0.1461,
+        "loss area found, chosen": 0.1393,
+        "loss area found, best": 0.1461,
+        "gain over none": -0.0068
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
