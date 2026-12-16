@@ -109,6 +109,7 @@ public-coherence:
 	uv run understory-held-out --dir results/public-coherence
 	uv run understory-matched-calibration --dir results/public-coherence
 	uv run understory-sequential-calibration --dir results/public-coherence
+	uv run understory-two-signal-watch --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
