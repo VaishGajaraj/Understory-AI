@@ -143,6 +143,39 @@ least 1,100 cells.
     come from neighbouring cleared cells, since coherence was estimated over
     windows of up to 7 × 7 cells; this data set cannot separate the two.
 
+### Coherence against backscatter
+
+Most radar disturbance alerts read backscatter, mainly the drop in
+cross-polarised (VH) return when canopy goes. The same data set carries
+seasonal VH and VV backscatter (terrain-flattened γ0, dB), so
+`backscatter_fusion` compares the two on the same cells and labels. Each
+feature set is fitted the same way (class-balanced logistic regression on
+the season and the winter baseline), on one half of the tile, and scored on
+the other half, both ways round, because neighbouring cells are correlated.
+
+September–November, recall at ≤ 1 % false alarms on the held-out half
+(east half / west half):
+
+| Site | Coherence | Backscatter (VH + VV) | Both |
+|---|---|---|---|
+| Pará | 77 % / 88 % | 92 % / 92 % | 92 % / 96 % |
+| Oregon Coast Range | 67 % / 82 % | 37 % / 40 % | 69 % / 84 % |
+| Virginia | 77 % / 66 % | 63 % / 64 % | 80 % / 77 % |
+
+AUC on the same halves: Pará 0.96–0.97 / 0.98 / 0.99; Oregon 0.97–0.98 /
+0.84–0.88 / 0.97–0.98; Virginia 0.95–0.97 / 0.93–0.94 / 0.97–0.98
+(coherence / backscatter / both).
+
+11. **Which signal works depends on the forest.** In Pará the VH drop since
+    winter alone separates the clearings as well as coherence does (AUC
+    0.97–0.98, unfitted). In the Oregon conifer forest it does not (AUC
+    0.74–0.79), and coherence finds about twice as many clearings at the
+    same false-alarm rate.
+12. **Using both is never worse.** In all 12 season-and-half cases (June–
+    August and September–November, two halves, three sites), the combined
+    model has the highest AUC; its recall at 1 % false alarms is the
+    highest or within half a point of it.
+
 What a 1 % false-alarm rate means on the ground: about 10 km² of false
 alarms for every 1,000 km² of standing forest, per season. For a
 monitoring product that is still too many to hand to a person without a
@@ -180,6 +213,10 @@ and size filters, which lower false alarms.
 - **Coherence is stored in steps of 0.01** with an estimator floor near
   0.04 (at least 324 looks); means are given alongside medians for that
   reason.
+- **The fusion model is deliberately simple.** One logistic regression per
+  site on six seasonal values, fitted and tested within the same 1° tile.
+  How well a model fitted at one site transfers to another is not tested
+  here.
 - **Four sites, one year.** These are case studies, not a global result.
 - **Detection scores are per cell, on seasonal medians.** A cell counts as
   cleared when at least half of its 30 m pixels were lost in 2020, so

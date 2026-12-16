@@ -4396,6 +4396,56 @@
       }
     }
   },
+  "backscatter_fusion": {
+    "interval_days": 12,
+    "baseline_season": "winter",
+    "positive": "cut-during-2020",
+    "negative": "stable-forest",
+    "backscatter_units": "gamma0 dB, terrain-flattened",
+    "split": "fit on one half of the tile (by longitude), score on the other",
+    "seasons": {
+      "summer": {
+        "splits": [
+          {
+            "train": "west",
+            "test": "east",
+            "n_train_positive": 14,
+            "n_train_negative": 152842,
+            "scores": {},
+            "status": "too-few-cells"
+          },
+          {
+            "train": "east",
+            "test": "west",
+            "n_train_positive": 18,
+            "n_train_negative": 174333,
+            "scores": {},
+            "status": "too-few-cells"
+          }
+        ]
+      },
+      "fall": {
+        "splits": [
+          {
+            "train": "west",
+            "test": "east",
+            "n_train_positive": 14,
+            "n_train_negative": 152842,
+            "scores": {},
+            "status": "too-few-cells"
+          },
+          {
+            "train": "east",
+            "test": "west",
+            "n_train_positive": 18,
+            "n_train_negative": 174333,
+            "scores": {},
+            "status": "too-few-cells"
+          }
+        ]
+      }
+    }
+  },
   "sources": {
     "coherence": {
       "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
