@@ -66,6 +66,10 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    where loss is small, seasonal or fire-driven: by the end of the year,
    AUC is 0.62 in the Congo basin and in Guatemala's Petén, where 2020
    clearings are visible in June–August and fade as pasture grows back.
+9. Reading along 5-cell lines to find narrow clearings such as roads is
+   no better than a plain 3 × 3 average (section 4.9). Both find cells
+   5–30 % cleared on a thin line of loss about 11 % of the time against
+   9 % one at a time. At ~90 m the cell, not the detector, is the limit.
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -117,10 +121,12 @@ What the real data has taught so far is mostly not obvious:
 4. **Thresholds do not travel.** A model's ranking carries from one forest
    to another, its threshold does not, so every region needs local
    calibration.
-5. **Narrow and partial loss is mostly invisible at about 90 m.** That
-   covers selective logging and the roads that open forest to everything
-   else, and it is where L-band and finer resolution have to earn their
-   keep.
+5. **Narrow and partial loss is mostly invisible at about 90 m, and a
+   cleverer detector does not rescue it.** That covers selective logging
+   and the roads that open forest to everything else. Reading along lines
+   finds cells on thin lines of loss no better than a plain average does
+   (11 % against 9 % one at a time), so the cell size is the limit. This
+   is where L-band and NISAR's finer 20 m posting have to earn their keep.
 6. **Some places defeat this method outright.** At the Congo basin site,
    no season separates 2020 loss from standing forest better than AUC
    0.73, and fully cleared cells are found 7 % of the time.
@@ -449,6 +455,61 @@ locally. The table above is
 `results/public-coherence/summary.json`, written by
 `understory-public-summary`.
 
+### 4.9 Does reading along lines find roads?
+
+Section 4.4 shows that cells only partly cleared are rarely found one at a
+time. A new road is the obvious case: it is long and thin, so it covers a
+small share of every ~90 m cell it crosses. If the clearing is continuous,
+the cells it crosses line up, and averaging along the line should lift a
+faint signal above the noise. We tested that on all twelve sites, each in
+its best season from section 4.8, with three scores per cell: the cell's
+own 12-day coherence; the mean over the 3 × 3 block around it, as a
+control for plain smoothing; and the highest of four means along 5-cell
+lines through it (east-west, north-south and both diagonals). Each score's
+threshold is set on stable forest at 1 % false alarms. Coherence is stored
+in steps of 0.01, so cells tied at the threshold are counted in
+proportion, which holds every score to exactly 1 %; that is why the
+recall of the single value here is a few points higher than in section
+4.8, where tied cells were not counted.
+
+Positives are closed-forest cells cleared only in 2020, 5–30 % cleared,
+split by the loss around them: on a thin line (cleared neighbours on two
+opposite sides, uncleared neighbours across them), on the edge of a
+larger clearing, or neither. The line test finds cells on any thin line
+of loss, roads included but also strip clearings and narrow edges; no road
+map is used. Recall over all sites, each site weighted by its cells; a site counts
+for a class only with at least 50 such cells, so Alberta (41 thin-line
+cells) is left out of the first row [REAL]:
+
+| Cells | Count | One cell | 3 × 3 mean | Best 5-cell line |
+|---|---|---|---|---|
+| 5–30 % cleared, on a thin line | 2,748 | 8.9 % | 11.0 % | 10.6 % |
+| 5–30 % cleared, on a clearing edge | 21,001 | 8.1 % | 10.2 % | 9.7 % |
+| 5–30 % cleared, other | 27,039 | 7.0 % | 8.2 % | 7.6 % |
+| 75–100 % cleared | 114,509 | 55.8 % | 54.0 % | 48.2 % |
+
+Reading along lines is no better than plain averaging. Both lift partly
+cleared cells by one to two points, about a fifth, and both cost recall on
+cells that are wholly cleared, because the clearing's own value is diluted
+by forest around it; the line costs more. The 3 × 3 mean is at least as
+good as the line on thin-line cells at 8 of the 11 sites with enough of
+them. The line helps clearly only where the single value is weakest: in
+the Congo basin, thin-line cells are found 22 % of the time against 5 %
+one at a time (179 cells), and in Georgia 12 % against 6 % (78 cells). In
+Oregon and Sweden, where clearings are compact harvest units, the line
+halves recall on thin-line cells.
+
+The lesson is that at ~90 m the limit is the cell, not the detector. A
+10–15 m road covers 11–16 % of a 93 m cell, and no amount of averaging
+along it recovers what the cell has already averaged away. NISAR's
+wrapped interferograms are posted at 20 m, where the same road would
+cover half or more of each cell it crosses, the regime in which section
+4.4 finds a quarter to a third of cells at C-band [PREDICTION, untested].
+Finer cells come from fewer looks, so their coherence is noisier, and
+whether that cancels the gain is open until 20 m data are tested. The
+result is `results/public-coherence/line-reading.json`, written by
+`understory-line-reading`.
+
 ## 5. Synthetic results [SYNTHETIC]
 
 These test the code, not the thesis. Each runs in CI from one `make`
@@ -505,9 +566,13 @@ Our real results speak to both, at area level:
 - A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
   measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
   [REAL]. One coherence value per cell will therefore miss most cells a
-  new road crosses. Roads are long and continuous, so scoring along lines
-  rather than per cell, and L-band's deeper penetration under a closing
-  canopy, are the obvious next tests [PREDICTION, untested].
+  new road crosses. Scoring along lines does not fix this: across twelve
+  sites it finds cells on thin lines of loss 11 % of the time against 9 %
+  one at a time, no better than a plain average (section 4.9) [REAL].
+  Finer cells are the lever: at NISAR's 20 m wrapped posting a road would
+  cover half or more of each cell it crosses [PREDICTION, untested].
+  L-band's deeper penetration under a closing canopy is the other open
+  test [PREDICTION, untested].
 
 Radar shows where and when forest went, not who cleared it or why.
 Understory reports area-level statistics and methods; attributing a

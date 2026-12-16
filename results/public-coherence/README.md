@@ -241,6 +241,22 @@ to `summary.json`; section 4.8 of the whitepaper prints it.
     alarms gives 0–13 % at a new site in Sep–Nov; fitted on one other
     site, 0–92 % (`transfer-all-fall.json`).
 
+### Reading along lines
+
+`line-reading.json` (`understory-line-reading`) scores every cell three
+ways at each site's best season, holds each score to exactly 1 % false
+alarms on stable forest (tied cells counted in proportion), and splits
+cells 5–30 % cleared by the loss around them.
+
+22. **Reading along lines is no better than a plain average.** Over the
+    eleven sites with at least 50 of them, cells 5–30 % cleared on a thin
+    line of loss (2,748 cells)
+    are found 8.9 % of the time one at a time, 11.0 % with a 3 × 3 mean and
+    10.6 % with the best 5-cell line. Cells 75–100 % cleared drop from
+    55.8 % to 54.0 % and 48.2 %. The line helps clearly only in the Congo
+    basin (5 % to 22 %, 179 cells) and Georgia (6 % to 12 %, 78 cells), and
+    halves recall in Oregon and Sweden. At ~90 m the cell is the limit.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only
