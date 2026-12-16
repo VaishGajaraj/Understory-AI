@@ -219,15 +219,17 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     but at four sites the range includes no change (section 4.32).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community four
+rise in coherence as well as a fall. They also give the NISAR community five
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, scored both by cleared cells and by
 loss area, the way alert products are judged (section 4.27); a testable
 prediction of how much more slowly forest should decorrelate at L-band;
 from a loss map alone, how much of each region's clearing a given cell
-size can score (section 4.26); and a tested way to choose a region's
-clean-up step from labels for part of it (section 4.29).
+size can score (section 4.26); a tested way to choose a region's
+clean-up step from labels for part of it (section 4.29); and a measured
+C-band cost of a missed 12-day pass, with honest ranges for every
+headline recall (sections 4.31 and 4.32).
 
 ## Why this matters, and to whom
 
@@ -369,6 +371,17 @@ What the real data has taught so far is mostly not obvious:
     points on average and never loses more than 1, which makes a modest
     labelled area the most useful thing a regional NISAR user can bring
     (sections 4.28 and 4.29).
+17. **A missed pass costs more than a shorter pair gains.** At C-band
+    the 12-day pair finds the most clearings, or within 2 points of the
+    most, at ten of twelve sites. A 24-day pair, what a skipped pass
+    leaves, finds 4–35 points less at nine, because cleared ground also
+    loses coherence within weeks; 6-day pairs beat 12 at only two of five
+    sites (section 4.31).
+18. **One tile holds fewer independent samples than its cell count.**
+    Resampling blocks of about 9 km widens recall ranges 2–16 times. Ten
+    points between two plantation sites can be noise, and four of the
+    twelve gains from watching backscatter beside coherence are too small
+    to call (section 4.32).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2391,6 +2404,20 @@ alerts, gaining about 4 points of loss area on average and never losing
 more than 1, while any one fixed step can lose up to 16. A NISAR
 processing chain should leave this choice open per region rather than fix
 it globally.
+
+**Score a missed pass as its own interval.** Section 4.31 shows that at
+C-band a 24-day pair finds 4–35 points fewer clearings than a 12-day pair
+at nine of twelve sites. A NISAR alert chain should set a separate
+threshold for pairs that span a skipped acquisition and flag the lower
+recall to users, rather than score them against the 12-day threshold.
+Whether L-band's slower decorrelation shrinks this cost is a direct test
+for the first NISAR stacks [PREDICTION, untested].
+
+**Report ranges from spatial blocks, and validate on many tiles.**
+Section 4.32 shows that ranges built from single cells are 2–16 times too
+narrow. Validation of a NISAR disturbance product should give block
+bootstrap ranges and spread its reference sites over many tiles, since
+more cells from the same tile add little certainty.
 
 **A benchmark that is hard to fool.** Detectors plug into one interface and
 are scored against versioned labels. Kill criteria are fixed in advance,

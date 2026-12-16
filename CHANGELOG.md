@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.31–4.32.** The whitepaper gains lessons 17
+  (a missed pass costs more than a shorter pair gains) and 18 (one tile
+  holds fewer independent samples than its cell count), two section 6
+  recommendations (score a missed pass as its own interval; report
+  block-bootstrap ranges and validate on many tiles), and the abstract
+  now names five things NISAR users can use now.
 - **Ranges that allow for neighbouring cells.** `understory-block-bootstrap`
   resamples 1, 10, 40 and 100-cell blocks to give 95 % ranges for recall
   at 1 % false alarms and AUC, for year-end coherence and the two-signal
