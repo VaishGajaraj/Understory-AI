@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `understory-evidence`: per-polygon coherence evidence (inside, ring,
+  contrast, prediction, residual, onset) for labels, detections or any
+  polygons, as JSON and long-format CSV with provenance (METHODOLOGY §4d).
+- Methodology version in reports is 0.1.9; a test now keeps it equal to the
+  document's.
 - `understory-priors fit`: re-fits per-class tau, ceiling and the
   environmental term from a coherence stack, with the estimator bias removed,
   and writes a versioned prior set with a gate-4 verdict (METHODOLOGY §3c).

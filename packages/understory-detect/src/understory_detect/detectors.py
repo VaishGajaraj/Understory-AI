@@ -27,7 +27,7 @@ from understory_detect.filters import (
     scene_guard,
 )
 from understory_detect.interface import Detection
-from understory_detect.physics import pair_factors_from_attrs, physics_residual, resolve_looks
+from understory_detect.physics import pair_factors_from_attrs, physics_parts, resolve_looks
 from understory_detect.reference import ReferenceReplayConfig, ReferenceReplayDetector
 
 logger = logging.getLogger(__name__)
@@ -117,7 +117,8 @@ class V1PhysicsDetector:
             return self.priors.environmental_sigma
         return DEFAULT_ENVIRONMENTAL_SIGMA
 
-    def detect(self, stack: CoherenceStack) -> list[Detection]:
+    def residual(self, stack: CoherenceStack, *, keep_predicted: bool = False) -> xr.Dataset:
+        """The residual ``z`` (and optionally ``predicted``) this detector scores."""
         cfg = self.config
         coherence = stack.coherence.load()
         factors = pair_factors_from_attrs(
@@ -129,13 +130,18 @@ class V1PhysicsDetector:
         looks = resolve_looks(stack.dataset.attrs, cfg.looks_effective)
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message="All-NaN slice encountered")
-            z = physics_residual(
+            return physics_parts(
                 coherence,
                 factors,
                 cfg.baseline,
                 looks_effective=looks,
                 environmental_sigma=self.environmental_sigma,
+                keep_predicted=keep_predicted,
             )
+
+    def detect(self, stack: CoherenceStack) -> list[Detection]:
+        cfg = self.config
+        z = self.residual(stack)["z"]
         candidates = (z > cfg.baseline.anomaly_sigma).fillna(False)
         detections, diagnostics = filter_and_extract(
             stack, candidates, z, cfg.filters, name=self.name

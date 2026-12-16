@@ -134,6 +134,10 @@ more than one temporal baseline for tau to be measured.*
 
 ### Stage 5 — Per-polygon evidence extraction (core)
 
+*Built: `understory-evidence` (METHODOLOGY §4d), in the detect package
+because it reports the v1-physics residual. First finding: on long pairs the
+ring contrast shows a clearing that the residual does not.*
+
 - Given polygons (labels, or any GeoJSON), extract the per-pair coherence,
   predicted band and residual time series with provenance. Serves the paper
   figures and the label review standard first.

@@ -102,6 +102,30 @@ def physics_residual(
     Positive = less coherent than the pair's predicted budget. NaN where the
     pixel has fewer than ``config.min_history_pairs`` prior observations.
     """
+    return physics_parts(
+        coherence,
+        factors,
+        config,
+        looks_effective=looks_effective,
+        environmental_sigma=environmental_sigma,
+        keep_predicted=False,
+    )["z"]
+
+
+def physics_parts(
+    coherence: xr.DataArray,
+    factors: np.ndarray,
+    config: BaselineConfig,
+    *,
+    looks_effective: float,
+    environmental_sigma: float,
+    keep_predicted: bool = True,
+) -> xr.Dataset:
+    """The residual ``z`` and, unless told not to, the prediction behind it.
+
+    Evidence extraction needs the predicted coherence beside the residual;
+    detection does not, and skips the second full-size array.
+    """
     if factors.shape != (coherence.sizes["time"],):
         raise ValueError(
             f"expected {coherence.sizes['time']} pair factors, got shape {factors.shape}"
@@ -111,6 +135,7 @@ def physics_residual(
 
     tiles = _tiles(coherence, config)
     z = np.empty(coherence.shape, dtype=coherence.dtype)
+    kept = np.empty(coherence.shape, dtype=coherence.dtype) if keep_predicted else None
     f = xr.DataArray(factors, dims=("time",), coords={"time": coherence["time"]})
     for tile in tiles:
         window = coherence.isel(y=slice(tile.y0, tile.y1), x=slice(tile.x0, tile.x1))
@@ -130,11 +155,18 @@ def physics_residual(
             environmental_sigma=environmental_sigma,
         )
         z[:, tile.y0 : tile.y1, tile.x0 : tile.x1] = (predicted.values - window.values) / sigma
+        if kept is not None:
+            kept[:, tile.y0 : tile.y1, tile.x0 : tile.x1] = predicted.values
 
-    return xr.DataArray(
-        z,
-        dims=coherence.dims,
-        coords=coherence.coords,
-        name="physics_residual",
-        attrs={**coherence.attrs, "n_tiles": len(tiles)},
-    )
+    variables = {
+        "z": xr.DataArray(
+            z,
+            dims=coherence.dims,
+            coords=coherence.coords,
+            name="physics_residual",
+            attrs={**coherence.attrs, "n_tiles": len(tiles)},
+        )
+    }
+    if kept is not None:
+        variables["predicted"] = xr.DataArray(kept, dims=coherence.dims, coords=coherence.coords)
+    return xr.Dataset(variables)
