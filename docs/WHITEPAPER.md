@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.51.
+can start with the recipe in section 4.52.
 
 ## Abstract
 
@@ -317,6 +317,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     at 0.1 %, in 8–74 square kilometres per site. Only in the Congo
     basin are they spread about as chance would spread them (section
     4.50).
+52. In Petén, the Mosquitia, the Chiquitania and Central Kalimantan most
+    strict false alarms sit on cells that WorldCover 2020 maps as open
+    land and Hansen as unbroken forest. Setting the threshold only on
+    forest both maps agree on takes Petén's recall at 1 % from 20 % to
+    33 % and the Mosquitia's from 40 % to 49 %, and moves the other
+    eight sites by 2 points or less (section 4.51).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -3584,9 +3590,66 @@ year work next year, needs a second year of data and is untested
 `understory-false-alarm-hotspots`, which also gives the 5 km counts at
 both rates.
 
-### 4.51 Putting it together: a recipe, and what each choice costs
+### 4.51 What do the false alarms sit on?
 
-Sections 4.1–4.50 each answered one question. Together they give a recipe
+Section 4.50 found that false alarms crowd. To see what is under them we
+read ESA's WorldCover 2020 map for every false alarm. Every cell scored
+is Hansen stable forest, at least 70 % canopy in 2000 and no loss through
+2023, so where WorldCover maps grassland, shrubland, cropland or bare
+ground the two public maps disagree about whether the cell is forest at
+all. We then set the threshold again on agreed stable forest, cells both
+maps call forest, and give the share of 2020 clearings found [REAL]:
+
+| Site | Stable forest WorldCover calls open | False alarms it calls open, at 1 % | The same at 0.1 % | 2020 clearings found at 1 %, threshold on stable → agreed forest | The same at 0.1 % |
+|---|---|---|---|---|---|
+| Pará, Brazil | 0.1 % | 3 % | 16 % | 92 % → 92 % | 80 % → 81 % |
+| Oregon Coast Range | 0.1 % | 3 % | 11 % | 62 % → 63 % | 15 % → 17 % |
+| Virginia | 0.1 % | 1 % | 1 % | 67 % → 67 % | 44 % → 44 % |
+| Riau, Sumatra | 0.1 % | 2 % | 12 % | 43 % → 44 % | 25 % → 26 % |
+| Central Kalimantan | 0.4 % | 16 % | 38 % | 58 % → 59 % | 40 % → 46 % |
+| Congo basin, DR Congo | 0.0 % | 0 % | 0 % | 61 % → 61 % | 46 % → 46 % |
+| Chiquitania, Bolivia | 0.8 % | 35 % | 45 % | 80 % → 82 % | 63 % → 67 % |
+| Alberta, boreal | 0.1 % | 1 % | 9 % | 75 % → 75 % | 53 % → 54 % |
+| Sweden, boreal | 0.3 % | 5 % | 14 % | 42 % → 42 % | 10 % → 11 % |
+| Georgia, pine | 0.1 % | 3 % | 7 % | 39 % → 39 % | 15 % → 16 % |
+| Mosquitia, Honduras | 5.2 % | 52 % | 64 % | 40 % → 49 % | 12 % → 21 % |
+| Petén, Guatemala | 2.7 % | 70 % | 88 % | 20 % → 33 % | 3 % → 11 % |
+
+What this shows:
+
+- **In four forests the false alarms are where the maps disagree.** In
+  Petén, the Mosquitia, the Chiquitania and Central Kalimantan, 16–70 %
+  of the 1 % false alarms and 38–88 % of the 0.1 % ones sit on cells
+  WorldCover maps as open (mostly grassland in Petén and the Mosquitia,
+  shrubland in the Chiquitania, shrubland and bare ground in
+  Kalimantan), against 0.4–5.2 % of the stable forest there.
+- **Setting the threshold on forest both maps agree on raises recall
+  there.** Petén goes from 20 % to 33 % at 1 % and from 3 % to 11 % at
+  0.1 %; the Mosquitia from 40 % to 49 % and 12 % to 21 %; Kalimantan
+  from 40 % to 46 % at 0.1 %. At the other eight sites recall moves by 2
+  points or less.
+- **It does not explain the hotspots.** False alarms inside the hotspot
+  blocks of section 4.50 are on open WorldCover cells neither clearly
+  more nor less often than the others (more in the Chiquitania, less in
+  the Mosquitia), so whatever crowds them is not this disagreement.
+
+**What it means.** Hansen's 2000 canopy and its loss record call these
+cells unbroken forest; a 2020 land-cover map calls them open. Either
+Hansen missed loss there, such as fire, grazing or slow degradation,
+or WorldCover is wrong; the radar sides with WorldCover often enough
+that some of the "false" alarms are probably right [inferred]. For a
+user the fix is cheap: set the threshold, and watch, only where both
+maps agree on forest, as section 4.22's forest mask already asks. That
+drops 0–5 % of the stable forest and changes nothing where the maps
+agree. For a NISAR validation in fire-prone or ranching frontiers, a
+false alarm on such a cell should be checked on images before it is
+counted. The result is `results/public-coherence/hotspot-cover.json`,
+written by `understory-hotspot-cover`, which also gives the WorldCover
+classes and closeness to old loss for each group.
+
+### 4.52 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.51 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3629,6 +3692,7 @@ step measured on the twelve sites [REAL]:
 | Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target, though wide cloud patches let one year land at up to 2.6 times | 4.45–4.47 |
 | Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
+| Forest the maps disagree on | Set the threshold, and watch, only where Hansen and WorldCover both map forest | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | 0–5 % of stable forest left unwatched; nothing gained where the maps agree | 4.51 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
