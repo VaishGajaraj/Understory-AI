@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Three ways to fix a borrowed threshold, tested.**
+  `understory-matched-calibration` tries matching the calibration sample
+  to the watched forest's edges, shifting the threshold by the watched
+  forest's typical level, and setting it on the watched forest itself.
+  Only the last keeps false alarms at or under 1 % everywhere, and it
+  lowers mean recall from 46 % to 29 %. Whitepaper section 4.15.
 - **The best recipe, tested on forest it never saw.**
   `understory-held-out` sets the year-end threshold and the season watch
   from 1,000 stable cells in one half of each tile and scores the other

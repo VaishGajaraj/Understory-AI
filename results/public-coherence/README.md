@@ -329,6 +329,20 @@ stable cells in one half (50 draws), and scores the other half, both ways.
     earlier loss. The season watch still lifts recall from 32 % to 61 % in
     Riau and from 6 % to 24 % in the Congo basin.
 
+### Fixing the threshold for the watched forest
+
+`matched-calibration.json` (`understory-matched-calibration`) repeats the
+east–west splits with three label-free fixes: a sample matched to the
+watched half's share of forest near old loss, the plain threshold shifted
+by each season's trimmed mean, and a threshold set on the watched forest
+itself.
+
+28. **Only the self-set threshold holds.** Matching and shifting leave the
+    worst-direction false alarms at 1.1–6.4 % (Petén improves, the Congo
+    basin gets worse when shifted). The self-set threshold stays at
+    0.0–1.0 % at every site but lowers mean recall from 46 % to 29 %,
+    because the year's clearings sit in its sample.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only
