@@ -241,7 +241,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     better one chosen after the fact (section 4.36).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community seven
+rise in coherence as well as a fall. They also give the NISAR community eight
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, scored both by cleared cells and by
@@ -252,7 +252,9 @@ size can score (section 4.26); a tested way to choose a region's
 clean-up step from labels for part of it (section 4.29); evidence that
 the longer pairs a 12-day mission collects anyway add a signal of their
 own (section 4.33); C-band decay priors and a pass/fail gate, run on
-real data, to set L-band against (section 4.35); and a measured
+real data, to set L-band against (section 4.35); a measured case,
+with honest ranges, that coherence adds clearings to a backscatter
+watch at eight of twelve sites (section 4.36); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -424,6 +426,12 @@ What the real data has taught so far is mostly not obvious:
     times until it was made to respect the gate. Run on the first NISAR
     stacks, the same rule says where an L-band coherence-drop detector
     can work at all (section 4.35).
+22. **Report a design choice by its paired gain and range, not its
+    point estimate.** With 9 km ranges, watching every season is a clear
+    gain at four sites and noise at seven, and backscatter against
+    coherence is never close. The choices that survive are the ones to
+    carry to NISAR; the rest need more tiles before anyone argues for
+    them (section 4.36).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2657,8 +2665,12 @@ this, and the gain benchmark guards it in CI.
 **Use coherence and backscatter together.** Section 4.5 shows that
 neither signal is enough everywhere: backscatter carries the tropical
 site, coherence carries the conifer site, and the combination is never
-worse. NISAR's products include both, and a disturbance detector built on
-them should read both.
+worse. Section 4.36 measures it across twelve sites with honest ranges:
+adding 12-day coherence to a VH-drop watch finds 2–28 points more at
+eight sites, and the better single signal is decided by the forest.
+NISAR delivers both from the same passes, so a disturbance product that
+reads only backscatter leaves measured clearing on the table, and the
+L-band gain is the next thing to score [PREDICTION, untested].
 
 **Calibrate thresholds per region.** Section 4.6 shows that a single
 global coherence threshold cannot hold a false-alarm rate across forest
@@ -2784,9 +2796,10 @@ breaks, before anyone commits to hardware.
 - **Cells are not independent.** Coherence was estimated with windows of up
   to 7 × 7 cells and clearings come in patches, so the cell counts
   overstate the number of independent samples. Section 4.32 measures the
-  effect for the headline recalls; the other sections give estimates
-  without ranges, and a difference of a few points between them should
-  not be read as a finding.
+  effect for the headline recalls and section 4.36 for the watch's four
+  main design choices; the other sections give estimates without
+  ranges, and a difference of a few points between them should not be
+  read as a finding.
 - **Partial clearing is measured, selective logging is not.** Section 4.4
   bins cells by the share Hansen records as lost, but Hansen maps
   stand-replacing loss at 30 m. Degradation that leaves the canopy partly
