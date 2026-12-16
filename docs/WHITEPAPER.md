@@ -304,8 +304,9 @@ real at each rate, inside a forest mask that has to come first
 (sections 4.37 and 4.38); why a watch calibrated on each scene's own
 statistics cannot promise a strict false-alarm rate, with or without a
 forecast of the year's clearing (sections 4.39 and 4.40), and how many
-labels a strict rate needs and why they must be checked for the year
-being watched (sections 4.41 and 4.42); and a measured
+labels a strict rate needs, why they must be checked for the year
+being watched, and how to check only the top thousand of them
+(sections 4.41–4.44); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -506,6 +507,13 @@ What the real data has taught so far is mostly not obvious:
     through the year being watched. Labels from last year's forest map
     hold the year's clearing, and at 0.1 % that leaves the watch with
     the recall of one with no labels at all (section 4.42).
+27. **Check the top of the labels, not all of them, and not their
+    distance.** Drawing labels away from old clearing trades this year's
+    clearing for forest quieter than the forest watched (section 4.43).
+    Ranking the labels with the watch itself and checking the top 1,024
+    of 16,000 on this year's images gets most of a 0.1 % rate's recall
+    back, because the clearings that spoil a strict threshold are the
+    labels the watch scores highest (section 4.44).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3280,7 +3288,12 @@ labels must be: about 15 stable cells over the rate, scattered across
 the region, and checked as standing in the year being watched, for
 example on that year's cloud-free optical images. Last year's forest
 map is not enough at a strict rate, because it still holds the year's
-clearing.
+clearing, and keeping the labels away from old clearing does not fix
+it (section 4.43). The check need not cover every label: rank them with
+the score that will be thresholded and check the top, about 64 times
+the cells the threshold sets aside, which is about 1,000 cells for
+0.1 % (section 4.44). The same pass is a first look at the year's
+strongest alerts.
 
 **Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
@@ -3414,7 +3427,10 @@ breaks, before anyone commits to hardware.
   with last year's forest map instead, mean recall at 1 % falls from
   57 % to 31 %, about what the no-label watch of section 4.19 finds.
   The labelled figures are what a monitor reaches with stable forest
-  checked for the current year.
+  checked for the current year. Section 4.44 shows that checking the
+  top 1,024 labels gets most of the way back, but its checks are
+  simulated with the loss map itself; a person checking cloudy optical
+  images will miss some clearings, so its recalls are an upper bound.
 - **Seasonal medians.** Each value is a median over a season's pairs, which
   is smoother than one pair. Single-pair detection will be noisier.
 - **Year of loss, not date.** Hansen gives the year a loss was first seen

@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.43 and 4.44.** The whitepaper gains lesson
+  27 (check the top of the labels, not all of them, and not their
+  distance), and its NISAR advice, limitations and summary now say how
+  to check labels for the current year.
+
 - **Checking only the top of the labels.** `understory-label-audit`
   ranks 16,000 labels from forest standing at the end of 2019 with the
   two-signal watch and drops cells visibly cleared in 2020 from the top
