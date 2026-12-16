@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Cloud in patches.** `understory-patchy-cloud` repeats section 4.46's
+  correction with half of each site hidden at random or in smooth
+  patches about 1 km or 10 km across. Patches leave the median rate in
+  place but widen its spread from year to year. Whitepaper section
+  4.47 and finding 48; the recipe moves to section 4.48.
+
 - **Correcting for labels hidden by cloud.** `understory-cloud-correction`
   repeats section 4.45's cloudy label checks, dropping the hidden cells
   and scaling the rate by the share of checked cells that could be

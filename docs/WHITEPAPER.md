@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.47.
+can start with the recipe in section 4.48.
 
 ## Abstract
 
@@ -293,6 +293,10 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     0.1 % with false alarms 0.7–1.4 times the target, about where clean
     labels put them; dropping without the scaling overshoots up to 2.4
     times (section 4.46).
+48. The correction holds when cloud comes in patches. Hiding half of
+    each site in patches about 10 km across leaves corrected false
+    alarms at 0.8–1.5 times the target, but one year's draw can land at
+    up to 2.6 times, against 1.6 with clean labels (section 4.47).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -316,7 +320,7 @@ statistics cannot promise a strict false-alarm rate, with or without a
 forecast of the year's clearing (sections 4.39 and 4.40), and how many
 labels a strict rate needs, why they must be checked for the year
 being watched, and how to check only the top thousand of them,
-correcting for the ones cloud hides (sections 4.41–4.46); and a measured
+correcting for the ones cloud hides (sections 4.41–4.47); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -3230,16 +3234,81 @@ keeping cloud-hidden labels, which ruins a strict rate's recall, and
 dropping them, which overshoots it. Dropping them and scaling the rate
 by the share of the checked cells that could be seen gives almost the
 recall of clean labels at about the rate asked for, from counts the
-checker already has. It assumes cloud hides cells at random; cloud that
+checker already has. It assumes cloud hides cells at random; section
+4.47 shows that patchy cloud adds spread but no bias, while cloud that
 follows terrain or season, or a clearing that is easier to see than
-standing forest, would bias it [PREDICTION, untested at L-band and with
+standing forest, could still bias it [PREDICTION, untested at L-band and with
 real image checks]. The result is
 `results/public-coherence/cloud-correction.json`, written by
 `understory-cloud-correction`, which also gives the 1 % rate.
 
-### 4.47 Putting it together: a recipe, and what each choice costs
+### 4.47 Does the correction hold when cloud comes in patches?
 
-Sections 4.1–4.46 each answered one question. Together they give a recipe
+Section 4.46's correction assumes cloud hides cells at random. Real
+cloud comes in patches, and clearing clusters too, so one patch can hide
+a cluster of clearing or of high-scoring stable forest, and the cells
+the checker sees then stand for the hidden ones less well. We hid half
+of each site at random, in smooth random patches about 1 km across, or
+in patches about 10 km across, laid over the whole site independently
+of the forest, with a new cloud field every draw, and repeated section
+4.46's check at 0.1 % (the top 1,024 labels checked, hidden ones
+dropped). Thirty draws of 16,000 labels per site, with the same caveat
+[REAL, with simulated checking and simulated cloud]. Each cell gives the
+median false alarms as a multiple of the target, with the 10th–90th
+percentile range over the draws:
+
+| Site | Clean labels | Corrected, cloud at random | Corrected, 1 km patches | Corrected, 10 km patches | Not corrected, 10 km patches |
+|---|---|---|---|---|---|
+| Congo basin, DR Congo | 1.2× (0.9–1.4) | 1.1× (0.7–1.7) | 1.2× (0.8–1.5) | 1.1× (0.8–1.6) | 2.0× (1.4–2.8) |
+| Chiquitania, Bolivia | 1.1× (0.8–1.4) | 1.2× (0.8–1.6) | 1.2× (0.7–1.8) | 1.1× (0.7–1.9) | 2.0× (1.4–3.1) |
+| Central Kalimantan | 1.3× (1.0–1.6) | 0.9× (0.5–1.2) | 0.8× (0.5–1.2) | 0.8× (0.4–1.6) | 1.6× (1.0–2.6) |
+| Virginia | 1.1× (0.8–1.5) | 1.0× (0.7–1.3) | 1.1× (0.5–1.4) | 1.0× (0.6–1.6) | 1.8× (1.0–3.1) |
+| Oregon Coast Range | 1.0× (0.8–1.4) | 1.5× (0.6–1.9) | 1.3× (0.9–2.0) | 1.4× (0.7–1.9) | 2.3× (1.5–3.4) |
+| Alberta, boreal | 1.3× (0.9–1.6) | 1.2× (0.8–1.8) | 1.3× (0.8–1.8) | 1.3× (1.0–2.0) | 2.1× (1.6–3.1) |
+| Mosquitia, Honduras | 1.0× (0.7–1.4) | 0.9× (0.6–1.5) | 0.8× (0.6–1.1) | 1.1× (0.6–1.8) | 1.8× (1.2–3.1) |
+| Sweden, boreal | 1.2× (0.9–1.4) | 1.2× (0.9–1.8) | 1.4× (0.8–2.1) | 1.5× (0.9–2.1) | 2.2× (1.8–3.0) |
+| Pará, Brazil | 1.2× (0.8–1.6) | 0.7× (0.5–1.2) | 0.6× (0.4–1.0) | 0.8× (0.4–1.2) | 1.3× (1.0–1.9) |
+| Georgia, pine | 1.1× (0.8–1.6) | 1.5× (0.8–1.8) | 1.4× (0.7–2.1) | 1.4× (0.9–2.6) | 2.8× (1.5–4.5) |
+| Petén, Guatemala | 1.0× (0.7–1.4) | 1.0× (0.6–1.6) | 1.1× (0.5–1.6) | 1.1× (0.7–1.6) | 2.1× (1.2–2.8) |
+| Riau, Sumatra | 1.0× (0.8–1.3) | 0.9× (0.5–1.2) | 0.8× (0.5–1.4) | 0.8× (0.3–1.4) | 1.9× (1.0–2.8) |
+
+Sites are in the same order as section 4.45.
+
+What this shows:
+
+- **Patches do not bias the correction.** Median false alarms after
+  correction are 0.7–1.5 times the target with cloud at random, 0.6–1.4
+  in 1 km patches and 0.8–1.5 in 10 km patches, against 1.0–1.3 with
+  clean labels. Mean recall at 0.1 % is 32 % under all three, against
+  35 % with clean labels.
+- **Wide patches make single draws less reliable.** The worst site's
+  90th percentile rises from 1.9 times the target with cloud at random
+  to 2.1 in 1 km patches and 2.6 in 10 km patches (Georgia), against
+  1.6 with clean labels. One year's labels under one cloud pattern can
+  land further from the target than the median suggests.
+- **Without the correction, wide patches make the overshoot worse.**
+  Dropping hidden labels in 10 km patches without correcting gives
+  medians of 1.3–2.8 times the target and a worst 90th percentile of
+  4.5 times.
+- **At 1 % the patches hardly matter.** Corrected medians are 0.6–1.2
+  times the target under all three patterns, and the worst 90th
+  percentile is 1.3–1.4 times.
+
+**What it means.** The correction does not depend on cloud falling at
+random; patchy cloud adds spread, not bias. At a 0.1 % rate a monitor
+should expect a corrected year to land anywhere from about half to
+twice the target when cloud covers half its region in wide patches,
+and should say so when it reports the rate. This test lays patches
+over the forest without regard to it; cloud that follows terrain,
+season or land use, so that it hides clearing more or less often than
+standing forest, could still bias the correction, and we have not
+tested that [PREDICTION, untested at L-band and with real cloud masks].
+The result is `results/public-coherence/patchy-cloud.json`, written by
+`understory-patchy-cloud`, which also gives the 1 % rate.
+
+### 4.48 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.47 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3279,7 +3348,7 @@ step measured on the twelve sites [REAL]:
 | Which labels | Set a strict threshold on stable forest checked for the year being watched, from optical images or a later loss map | Keeps section 4.41's recall | Forest standing last year holds the year's clearing: mean recall 57 % to 31 % at 1 % and 35 % to 6 % at 0.1 % | 4.42 |
 | Labels without this year's check | Do not move the labelled sample away from old clearing; check scattered cells for the current year | Avoids a threshold set on forest quieter than the forest watched | 3+ cells from old clearing: mean recall 12 % at 0.1 %; 10+ cells: false alarms up to 55 times the target | 4.43 |
 | Checking labels | Rank the labelled sample with the watch and check the top 64 times the cells the threshold sets aside on this year's images | Mean recall at 0.1 % 32 % against 35 % with every label checked; about 1,000 of 16,000 cells checked | Partly cleared cells a checker misses keep the threshold up in Pará, Kalimantan and Riau | 4.44 |
-| Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target | 4.45, 4.46 |
+| Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target, though wide cloud patches let one year land at up to 2.6 times | 4.45–4.47 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

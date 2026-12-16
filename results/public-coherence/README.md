@@ -560,6 +560,11 @@ earlier seasons.
     could be seen gives a mean recall at 0.1 % of 32 % with false alarms
     0.7–1.4 times the target, against 1.3–2.4 times uncorrected and 35 %
     recall with clean labels (`cloud-correction.json`).
+62. **Patchy cloud adds spread, not bias.** With half of each site
+    hidden in patches about 10 km across, corrected false alarms at
+    0.1 % have medians of 0.8–1.5 times the target, but the worst
+    site's 90th percentile is 2.6 times, against 1.9 with cloud at
+    random and 1.6 with clean labels (`patchy-cloud.json`).
 
 ## What this means for the detector
 
