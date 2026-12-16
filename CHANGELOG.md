@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Checking only the top of the labels.** `understory-label-audit`
+  ranks 16,000 labels from forest standing at the end of 2019 with the
+  two-signal watch and drops cells visibly cleared in 2020 from the top
+  64–10,240, before setting the threshold. Checking about 1,000 cells
+  recovers most of a 0.1 % rate's recall. Whitepaper section 4.44 and
+  finding 45; the recipe moves to section 4.45.
+
 - **Labels far from old clearing.** `understory-distant-labels` sets the
   two-signal watch's threshold on forest standing at the end of 2019 at
   least 3, 10 and 30 cells from 2001–2019 loss. Near distances leave
