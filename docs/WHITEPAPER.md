@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.46.
+can start with the recipe in section 4.47.
 
 ## Abstract
 
@@ -288,6 +288,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     of 26 % at 0.1 %, but one who keeps a random quarter of the checked
     cells unseen, as if stable, gets 13 %, close to no check at all
     (section 4.45).
+47. Dropping the labels cloud hid, and scaling the rate by the share of
+    checked cells that could be seen, keeps a mean recall of 32 % at
+    0.1 % with false alarms 0.7–1.4 times the target, about where clean
+    labels put them; dropping without the scaling overshoots up to 2.4
+    times (section 4.46).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -310,8 +315,8 @@ real at each rate, inside a forest mask that has to come first
 statistics cannot promise a strict false-alarm rate, with or without a
 forecast of the year's clearing (sections 4.39 and 4.40), and how many
 labels a strict rate needs, why they must be checked for the year
-being watched, and how to check only the top thousand of them
-(sections 4.41–4.44); and a measured
+being watched, and how to check only the top thousand of them,
+correcting for the ones cloud hides (sections 4.41–4.46); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -3155,18 +3160,86 @@ What this shows:
 **What it means.** The check's sharpness matters little and its
 coverage matters a great deal. A label that could not be seen this year
 must not be kept as stable. Dropping it is safer than keeping it, and
-the overshoot it leaves could be corrected by counting the dropped
-cells back in at the share of the checked cells found stable; we have
-not tested that correction. For a tropical monitor this argues for
+section 4.46 shows that a simple correction removes the overshoot it
+leaves. For a tropical monitor this argues for
 checking labels on whatever cloud-free looks the year gives, radar
 included, before the strict threshold is set [PREDICTION, untested at
 L-band and with real image checks]. The result is
 `results/public-coherence/audit-sensitivity.json`, written by
 `understory-audit-sensitivity`, which also gives the 1 % rate.
 
-### 4.46 Putting it together: a recipe, and what each choice costs
+### 4.46 Can the overshoot from dropped cloud-hidden labels be corrected?
 
-Sections 4.1–4.45 each answered one question. Together they give a recipe
+Section 4.45 found that dropping every checked label the checker could
+not see keeps a strict rate's recall but overshoots it, because the
+hidden stable cells it drops were among the highest scoring. Cloud
+hides cells at random, so the stable cells the checker did see in the
+checked top stand for the hidden ones: if `seen` of the `checked` top
+cells could be seen, each seen stable cell kept stands for
+`checked / seen` cells of the original sample. We set the threshold on
+the kept labels at
+
+    target × estimated stable labels / (kept labels × checked / seen),
+
+where the estimated stable labels are the kept ones plus the hidden
+ones times the share of seen cells found stable. Nothing here needs a
+label the checker could not see. We repeated section 4.45's cloudy
+checks, with a random quarter or half of the checked top hidden and
+dropped, with and without this correction. Thirty draws of 16,000
+labels per site, with a different random seed from section 4.45, and
+the same caveat [REAL, with simulated checking]:
+
+| Site | Recall at 0.1 %, clean labels (false alarms × target) | A quarter hidden, dropped | Dropped and corrected | Half hidden, dropped | Dropped and corrected |
+|---|---|---|---|---|---|
+| Congo basin, DR Congo | 46 % (1.3×) | 48 % (1.6×) | 47 % (1.4×) | 52 % (2.2×) | 47 % (1.4×) |
+| Chiquitania, Bolivia | 63 % (1.1×) | 62 % (1.2×) | 60 % (1.0×) | 66 % (1.9×) | 60 % (1.1×) |
+| Central Kalimantan | 44 % (1.4×) | 38 % (1.1×) | 33 % (0.8×) | 42 % (1.4×) | 33 % (0.9×) |
+| Virginia | 44 % (1.1×) | 45 % (1.4×) | 43 % (1.0×) | 48 % (2.0×) | 41 % (1.1×) |
+| Oregon Coast Range | 17 % (1.1×) | 22 % (1.5×) | 18 % (1.1×) | 28 % (2.2×) | 19 % (1.2×) |
+| Alberta, boreal | 53 % (1.1×) | 53 % (1.3×) | 51 % (1.1×) | 58 % (1.9×) | 50 % (1.1×) |
+| Mosquitia, Honduras | 13 % (1.1×) | 16 % (1.3×) | 14 % (1.1×) | 20 % (2.1×) | 14 % (1.3×) |
+| Sweden, boreal | 11 % (1.1×) | 14 % (1.6×) | 11 % (1.2×) | 18 % (2.2×) | 13 % (1.4×) |
+| Pará, Brazil | 80 % (1.2×) | 67 % (0.9×) | 65 % (0.7×) | 69 % (1.3×) | 65 % (0.8×) |
+| Georgia, pine | 15 % (1.1×) | 19 % (1.9×) | 17 % (1.5×) | 20 % (2.4×) | 16 % (1.3×) |
+| Petén, Guatemala | 4 % (1.1×) | 4 % (1.2×) | 3 % (1.0×) | 5 % (1.8×) | 3 % (1.0×) |
+| Riau, Sumatra | 25 % (1.1×) | 23 % (1.0×) | 21 % (0.8×) | 26 % (1.6×) | 21 % (0.7×) |
+
+Sites are in the same order as section 4.45. With the labels left
+unchecked, mean recall at 0.1 % is 6 % in these draws.
+
+What this shows:
+
+- **The correction brings false alarms back to where clean labels put
+  them.** With half the checked top hidden, false alarms at 0.1 % go
+  from 1.3–2.4 times the target (median 2.0) to 0.7–1.4 times (median
+  1.1), against 1.1–1.4 times with clean labels. With a quarter hidden
+  they go from 0.9–1.9 times to 0.7–1.5 times. At 1 % the corrected
+  range is 0.6–1.2 times, against 1.1–2.1 times uncorrected.
+- **It costs a little recall, honestly.** Mean recall at 0.1 % is 32 %
+  corrected, with a quarter or half hidden, against 38 % for the
+  uncorrected half and 35 % with clean labels; the uncorrected figure
+  was bought with extra false alarms. At 1 % the corrected recall is
+  54 % against 57 % clean.
+- **Where many labels were cleared, it errs on the quiet side.** In
+  Pará, Riau and Central Kalimantan, the same three sites where section
+  4.44's check fell short, corrected false alarms are 0.7–0.9 times the
+  target, and recall is 4–11 points below clean labels.
+
+**What it means.** A tropical monitor does not have to choose between
+keeping cloud-hidden labels, which ruins a strict rate's recall, and
+dropping them, which overshoots it. Dropping them and scaling the rate
+by the share of the checked cells that could be seen gives almost the
+recall of clean labels at about the rate asked for, from counts the
+checker already has. It assumes cloud hides cells at random; cloud that
+follows terrain or season, or a clearing that is easier to see than
+standing forest, would bias it [PREDICTION, untested at L-band and with
+real image checks]. The result is
+`results/public-coherence/cloud-correction.json`, written by
+`understory-cloud-correction`, which also gives the 1 % rate.
+
+### 4.47 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.46 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3206,7 +3279,7 @@ step measured on the twelve sites [REAL]:
 | Which labels | Set a strict threshold on stable forest checked for the year being watched, from optical images or a later loss map | Keeps section 4.41's recall | Forest standing last year holds the year's clearing: mean recall 57 % to 31 % at 1 % and 35 % to 6 % at 0.1 % | 4.42 |
 | Labels without this year's check | Do not move the labelled sample away from old clearing; check scattered cells for the current year | Avoids a threshold set on forest quieter than the forest watched | 3+ cells from old clearing: mean recall 12 % at 0.1 %; 10+ cells: false alarms up to 55 times the target | 4.43 |
 | Checking labels | Rank the labelled sample with the watch and check the top 64 times the cells the threshold sets aside on this year's images | Mean recall at 0.1 % 32 % against 35 % with every label checked; about 1,000 of 16,000 cells checked | Partly cleared cells a checker misses keep the threshold up in Pará, Kalimantan and Riau | 4.44 |
-| Cloud in the check | Never keep a checked label that could not be seen as stable; drop it | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them all overshoots the rate 1.3–2.6 times | 4.45 |
+| Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target | 4.45, 4.46 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

@@ -555,6 +555,11 @@ earlier seasons.
     checked cells unseen gives 13 %, and dropping half of them unseen
     gives 38 % with false alarms 1.3–2.6 times the target
     (`audit-sensitivity.json`).
+61. **Cloud's overshoot can be corrected.** Dropping the checked labels
+    cloud hid and scaling the rate by the share of checked cells that
+    could be seen gives a mean recall at 0.1 % of 32 % with false alarms
+    0.7–1.4 times the target, against 1.3–2.4 times uncorrected and 35 %
+    recall with clean labels (`cloud-correction.json`).
 
 ## What this means for the detector
 
