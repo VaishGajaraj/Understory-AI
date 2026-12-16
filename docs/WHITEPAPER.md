@@ -3061,6 +3061,8 @@ so it is the best an analyst could do [REAL, with simulated checking]:
 False alarms are the median over the draws, on stable forest, as a
 multiple of the 0.1 % target.
 
+![For each site, the share of 2020 clearings found at a 0.1 % target with last year's forest unchecked, with the top 1,024 labels checked, and with every label clean](figures/real-label-audit.svg)
+
 What this shows:
 
 - **At 1 %, checking 640 cells is enough.** That is 4 % of the sample.
