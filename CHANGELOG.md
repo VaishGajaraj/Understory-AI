@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **What the dating lag does to a year's validation.**
+  `understory-dating-lag` scores the 2020 watch against forest standing
+  at the year's end, splits its false alarms by what Hansen records
+  later, and applies the rule of counting fall alerts on next year's
+  loss as hits. It matters at 0.1 % in Riau and Alberta and little
+  elsewhere. Whitepaper section 4.49, finding 50 and the recipe; the
+  recipe moves to section 4.50.
+
 - **Who can use section 4.48.** The whitepaper gains lesson 29 (score
   late-year alerts against next year's loss as well), and its NISAR
   validation advice now says to count late-year alerts against the

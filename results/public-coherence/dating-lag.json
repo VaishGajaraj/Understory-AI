@@ -1,0 +1,496 @@
+{
+  "score": "two-signal watch (section 4.17), threshold on Hansen stable forest",
+  "year-end negatives": "at least 70 % canopy in 2000 and under 5% of the cell lost in 2001-2020",
+  "cut": "at least 50% of the cell lost in the period",
+  "lag rule": "a fall alert on forest Hansen dates to the next year counts as a hit",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.9157,
+          "standing forest cells": 845239,
+          "false alarms": 10979,
+          "hits": 21353,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0259,
+            "cut next year, first flagged earlier": 0.0181,
+            "cut two or three years on": 0.0854,
+            "partly lost later": 0.1059,
+            "no loss through 2023": 0.7646
+          },
+          "false alarms, times the target": 1.299,
+          "with the lag rule, times the target": 1.265,
+          "hits added per 100": 1.33
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.7976,
+          "standing forest cells": 845239,
+          "false alarms": 1256,
+          "hits": 18599,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0573,
+            "cut next year, first flagged earlier": 0.0215,
+            "cut two or three years on": 0.0669,
+            "partly lost later": 0.1051,
+            "no loss through 2023": 0.7492
+          },
+          "false alarms, times the target": 1.486,
+          "with the lag rule, times the target": 1.401,
+          "hits added per 100": 0.39
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.6179,
+          "standing forest cells": 580187,
+          "false alarms": 5673,
+          "hits": 5847,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0106,
+            "cut next year, first flagged earlier": 0.0086,
+            "cut two or three years on": 0.0132,
+            "partly lost later": 0.0229,
+            "no loss through 2023": 0.9447
+          },
+          "false alarms, times the target": 0.978,
+          "with the lag rule, times the target": 0.967,
+          "hits added per 100": 1.03
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.1486,
+          "standing forest cells": 580187,
+          "false alarms": 585,
+          "hits": 1442,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0154,
+            "cut next year, first flagged earlier": 0.0085,
+            "cut two or three years on": 0.0103,
+            "partly lost later": 0.0274,
+            "no loss through 2023": 0.9385
+          },
+          "false alarms, times the target": 1.008,
+          "with the lag rule, times the target": 0.993,
+          "hits added per 100": 0.62
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.6692,
+          "standing forest cells": 495052,
+          "false alarms": 4838,
+          "hits": 5327,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0093,
+            "cut next year, first flagged earlier": 0.0035,
+            "cut two or three years on": 0.0132,
+            "partly lost later": 0.0182,
+            "no loss through 2023": 0.9558
+          },
+          "false alarms, times the target": 0.977,
+          "with the lag rule, times the target": 0.968,
+          "hits added per 100": 0.84
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.4411,
+          "standing forest cells": 495052,
+          "false alarms": 514,
+          "hits": 3511,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0467,
+            "cut next year, first flagged earlier": 0.0058,
+            "cut two or three years on": 0.0097,
+            "partly lost later": 0.0272,
+            "no loss through 2023": 0.9105
+          },
+          "false alarms, times the target": 1.038,
+          "with the lag rule, times the target": 0.99,
+          "hits added per 100": 0.68
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.4296,
+          "standing forest cells": 185391,
+          "false alarms": 2001,
+          "hits": 5745,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0725,
+            "cut next year, first flagged earlier": 0.021,
+            "cut two or three years on": 0.0405,
+            "partly lost later": 0.0765,
+            "no loss through 2023": 0.7896
+          },
+          "false alarms, times the target": 1.079,
+          "with the lag rule, times the target": 1.001,
+          "hits added per 100": 2.52
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.2521,
+          "standing forest cells": 185391,
+          "false alarms": 299,
+          "hits": 3378,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.2475,
+            "cut next year, first flagged earlier": 0.0435,
+            "cut two or three years on": 0.0134,
+            "partly lost later": 0.1304,
+            "no loss through 2023": 0.5652
+          },
+          "false alarms, times the target": 1.613,
+          "with the lag rule, times the target": 1.214,
+          "hits added per 100": 2.19
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.5785,
+          "standing forest cells": 631868,
+          "false alarms": 7272,
+          "hits": 4788,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0206,
+            "cut next year, first flagged earlier": 0.0096,
+            "cut two or three years on": 0.0289,
+            "partly lost later": 0.0798,
+            "no loss through 2023": 0.8611
+          },
+          "false alarms, times the target": 1.151,
+          "with the lag rule, times the target": 1.127,
+          "hits added per 100": 3.13
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.4024,
+          "standing forest cells": 631868,
+          "false alarms": 835,
+          "hits": 3331,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0431,
+            "cut next year, first flagged earlier": 0.0192,
+            "cut two or three years on": 0.018,
+            "partly lost later": 0.115,
+            "no loss through 2023": 0.8048
+          },
+          "false alarms, times the target": 1.321,
+          "with the lag rule, times the target": 1.265,
+          "hits added per 100": 1.08
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.6149,
+          "standing forest cells": 1197088,
+          "false alarms": 12066,
+          "hits": 1440,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0015,
+            "cut next year, first flagged earlier": 0.0017,
+            "cut two or three years on": 0.0051,
+            "partly lost later": 0.0133,
+            "no loss through 2023": 0.9785
+          },
+          "false alarms, times the target": 1.008,
+          "with the lag rule, times the target": 1.006,
+          "hits added per 100": 1.25
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.4563,
+          "standing forest cells": 1197088,
+          "false alarms": 1068,
+          "hits": 1056,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0037,
+            "cut next year, first flagged earlier": 0.0009,
+            "cut two or three years on": 0.0094,
+            "partly lost later": 0.015,
+            "no loss through 2023": 0.971
+          },
+          "false alarms, times the target": 0.892,
+          "with the lag rule, times the target": 0.889,
+          "hits added per 100": 0.38
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.7956,
+          "standing forest cells": 925777,
+          "false alarms": 9778,
+          "hits": 7938,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0066,
+            "cut next year, first flagged earlier": 0.0191,
+            "cut two or three years on": 0.0765,
+            "partly lost later": 0.0404,
+            "no loss through 2023": 0.8573
+          },
+          "false alarms, times the target": 1.056,
+          "with the lag rule, times the target": 1.049,
+          "hits added per 100": 0.82
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.6333,
+          "standing forest cells": 925777,
+          "false alarms": 1045,
+          "hits": 6322,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0182,
+            "cut next year, first flagged earlier": 0.0278,
+            "cut two or three years on": 0.0431,
+            "partly lost later": 0.0679,
+            "no loss through 2023": 0.8431
+          },
+          "false alarms, times the target": 1.129,
+          "with the lag rule, times the target": 1.108,
+          "hits added per 100": 0.3
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.7527,
+          "standing forest cells": 520908,
+          "false alarms": 5956,
+          "hits": 9164,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0628,
+            "cut next year, first flagged earlier": 0.0212,
+            "cut two or three years on": 0.1372,
+            "partly lost later": 0.0282,
+            "no loss through 2023": 0.7507
+          },
+          "false alarms, times the target": 1.143,
+          "with the lag rule, times the target": 1.072,
+          "hits added per 100": 4.08
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.5312,
+          "standing forest cells": 520908,
+          "false alarms": 626,
+          "hits": 6477,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.1757,
+            "cut next year, first flagged earlier": 0.008,
+            "cut two or three years on": 0.0847,
+            "partly lost later": 0.0128,
+            "no loss through 2023": 0.7188
+          },
+          "false alarms, times the target": 1.202,
+          "with the lag rule, times the target": 0.991,
+          "hits added per 100": 1.7
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.4203,
+          "standing forest cells": 466131,
+          "false alarms": 4733,
+          "hits": 4609,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0497,
+            "cut next year, first flagged earlier": 0.0076,
+            "cut two or three years on": 0.0194,
+            "partly lost later": 0.0511,
+            "no loss through 2023": 0.8722
+          },
+          "false alarms, times the target": 1.015,
+          "with the lag rule, times the target": 0.965,
+          "hits added per 100": 5.1
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.102,
+          "standing forest cells": 466131,
+          "false alarms": 450,
+          "hits": 1119,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.02,
+            "cut next year, first flagged earlier": 0.0089,
+            "cut two or three years on": 0.0311,
+            "partly lost later": 0.0489,
+            "no loss through 2023": 0.8911
+          },
+          "false alarms, times the target": 0.965,
+          "with the lag rule, times the target": 0.946,
+          "hits added per 100": 0.8
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.3881,
+          "standing forest cells": 195460,
+          "false alarms": 1786,
+          "hits": 2575,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0,
+            "cut next year, first flagged earlier": 0.0017,
+            "cut two or three years on": 0.0157,
+            "partly lost later": 0.0196,
+            "no loss through 2023": 0.963
+          },
+          "false alarms, times the target": 0.914,
+          "with the lag rule, times the target": 0.914,
+          "hits added per 100": 0.0
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.1543,
+          "standing forest cells": 195460,
+          "false alarms": 177,
+          "hits": 996,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0,
+            "cut next year, first flagged earlier": 0.0,
+            "cut two or three years on": 0.0169,
+            "partly lost later": 0.0169,
+            "no loss through 2023": 0.9661
+          },
+          "false alarms, times the target": 0.906,
+          "with the lag rule, times the target": 0.906,
+          "hits added per 100": 0.0
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.3951,
+          "standing forest cells": 521466,
+          "false alarms": 5511,
+          "hits": 4255,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.002,
+            "cut next year, first flagged earlier": 0.0018,
+            "cut two or three years on": 0.0145,
+            "partly lost later": 0.0234,
+            "no loss through 2023": 0.9583
+          },
+          "false alarms, times the target": 1.057,
+          "with the lag rule, times the target": 1.055,
+          "hits added per 100": 0.26
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.1247,
+          "standing forest cells": 521466,
+          "false alarms": 546,
+          "hits": 1341,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0055,
+            "cut next year, first flagged earlier": 0.0,
+            "cut two or three years on": 0.0,
+            "partly lost later": 0.0183,
+            "no loss through 2023": 0.9762
+          },
+          "false alarms, times the target": 1.047,
+          "with the lag rule, times the target": 1.041,
+          "hits added per 100": 0.22
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.1978,
+          "standing forest cells": 558765,
+          "false alarms": 6685,
+          "hits": 4619,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0009,
+            "cut next year, first flagged earlier": 0.0019,
+            "cut two or three years on": 0.0196,
+            "partly lost later": 0.0545,
+            "no loss through 2023": 0.9231
+          },
+          "false alarms, times the target": 1.196,
+          "with the lag rule, times the target": 1.195,
+          "hits added per 100": 0.13
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.0342,
+          "standing forest cells": 558765,
+          "false alarms": 620,
+          "hits": 790,
+          "share of false alarms": {
+            "cut next year, first flagged in the fall": 0.0032,
+            "cut next year, first flagged earlier": 0.0,
+            "cut two or three years on": 0.0081,
+            "partly lost later": 0.0323,
+            "no loss through 2023": 0.9565
+          },
+          "false alarms, times the target": 1.11,
+          "with the lag rule, times the target": 1.106,
+          "hits added per 100": 0.25
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

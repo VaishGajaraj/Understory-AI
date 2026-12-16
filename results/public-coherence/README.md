@@ -574,6 +574,14 @@ earlier seasons.
     the flagged forest cut in 2021 was first flagged in September–
     November, against 17–28 % of false alarms that stay false
     (`later-clearing.json`).
+64. **The dating lag matters at a strict rate where clearing is fast.**
+    Scored against forest standing at the end of 2020, as a one-year
+    validation would, false alarms are 0.9–1.6 times the target.
+    Counting fall alerts on forest Hansen dates to 2021 as hits takes
+    Riau from 1.61 to 1.21 and Alberta from 1.20 to 0.99 times the
+    target at 0.1 %, and moves the other sites by 0.1 or less; 57–98 %
+    of the false alarms are on forest with no loss through 2023
+    (`dating-lag.json`).
 
 ## What this means for the detector
 
