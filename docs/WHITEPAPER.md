@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.61.
+can start with the recipe in section 4.62.
 
 ## Abstract
 
@@ -372,6 +372,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     before any data was read came true in Finland, Mississippi and
     Liberia; Rondônia fell 0.01 short of the bar, and two tiles had too
     little forest to test (section 4.60).
+62. The watch kept its promise at six more new tiles: false alarms
+    stayed at 0.47–0.94 % and mean recall was 31 %, as predicted before
+    the data was read. Where under a third of a percent of the forest
+    is cleared, 3 % of alerts are real. The decay grade held at five of
+    six tiles and failed in Mato Grosso's soy and pasture (section
+    4.61).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -650,11 +656,16 @@ What the real data has taught so far is mostly not obvious:
     an unconfirmed alert is still likely real (section 4.58).
 35. **Sort alerts by how slowly they decorrelate.** The decay time τ
     that the coherence fit already gives puts most real clearings in
-    the top half of the alert list in pasture, plantation, timber and
-    boreal frontiers. Use it to order an analyst's work, not to drop
-    alerts, and not in smallholder or fire frontiers. It held at new
-    timber sites and failed in smallholder Liberia, as predicted before
-    the data was read (sections 4.59 and 4.60).
+    the top half of the alert list in timber, plantation, boreal and
+    oil-palm frontiers. Use it to order an analyst's work, not to drop
+    alerts, and not in smallholder, fire or ranching frontiers. Tested
+    at tiles chosen after it was fixed, it worked at all five of the
+    first kind and failed at all three smallholder tiles (sections
+    4.59–4.61).
+36. **A false-alarm rate is not a promise of useful alerts.** Where
+    little forest is cleared, 1 % false alarms outnumber real clearings
+    more than thirty to one. Quote the share of alerts that are real beside the
+    false-alarm rate (section 4.61).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4122,9 +4133,63 @@ unsorted. Six tiles is a small test, and two of them told us nothing. The
 result is `results/public-coherence/decay-grade-new-sites.json`, written
 by `understory-decay-grade-new-sites`.
 
-### 4.61 Putting it together: a recipe, and what each choice costs
+### 4.61 Does the watch keep its promise at six more new sites?
 
-Sections 4.1–4.60 each answered one question. Together they give a recipe
+The watch of section 4.19 was built and scored on the same twelve
+tiles. We chose six more tiles, used nowhere else in this work, and
+before reading any of them committed three predictions
+(`watch_new_sites.py`, commit 3582cdb): the watch flags at most 1 % of
+stable forest at every tile; its mean recall lands within 12 points of
+the study sites' 33 %; and the decay-time grade of section 4.59 works in
+the soy, timber, plantation and oil-palm tiles and fails in the two
+smallholder tiles [REAL]:
+
+| Site | Forest cleared in 2020 | False alarms | 2020 clearings found | Alerts on 2020 clearing | Decay grade: predicted → outcome (AUC) |
+|---|---|---|---|---|---|
+| Sabah, Malaysia | 0.40 % | 0.63 % | 72 % | 33 % | works → works (0.82) |
+| Cameroon, east | 0.05 % | 0.94 % | 47 % | 3 % | fails → fails (0.27) |
+| Chile, Biobío plantations | 2.62 % | 0.47 % | 23 % | 65 % | works → works (0.72) |
+| Mato Grosso, Brazil | 2.05 % | 0.54 % | 20 % | 46 % | works → fails (0.57) |
+| New Brunswick, Canada | 1.60 % | 0.78 % | 17 % | 29 % | works → works (0.83) |
+| Madagascar, east | 0.31 % | 0.89 % | 8 % | 3 % | fails → fails (0.48) |
+
+What this shows:
+
+- **The false-alarm promise held at all six tiles.** False alarms were
+  0.47–0.94 %, under the 1 % promised, though two tiles, Cameroon and
+  Madagascar, came closer to the limit than any study site (0.85 % at
+  most).
+- **Recall carried over.** Mean recall was 31 %, against 33 % at the
+  study sites, with the same wide spread between forests: 72 % in Sabah,
+  8 % in eastern Madagascar.
+- **Where clearing is rare, almost every alert is false.** In the
+  Cameroon and Madagascar tiles under a third of a percent of the forest
+  was cleared in 2020, so even a 1 % false-alarm rate buries the real
+  alerts: 3 % of alerts there are on clearing, against 29–65 % in the
+  four busier tiles. A low false-alarm rate is not enough where little
+  happens.
+- **The decay grade held in five of six tiles and failed in pasture.**
+  It worked in all three timber and plantation tiles and in Sabah, and
+  failed in both smallholder tiles, as predicted. It failed in Mato
+  Grosso's soy and pasture frontier (AUC 0.57). With Rondônia falling
+  short in section 4.60, two Brazilian ranching and soy tiles have now
+  missed, so our rule was wrong about pasture; Pará's strong result in
+  section 4.59 does not carry over.
+
+**What it means.** Across twelve tiles chosen after the method was
+fixed (sections 4.60 and 4.61), the decay-time grade worked at all four
+timber, plantation and boreal tiles and in Sabah, failed at all three
+smallholder tiles, and was unreliable in ranching and soy. The watch's
+false-alarm promise and its typical recall both carried to new ground.
+What does not carry is usefulness where clearing is rare: there an
+analyst needs either a much tighter budget or a reason to look, such as
+a mapped road or concession, before trusting an alert. The result is
+`results/public-coherence/watch-new-sites.json`, written by
+`understory-watch-new-sites`.
+
+### 4.62 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.61 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4171,7 +4236,7 @@ step measured on the twelve sites [REAL]:
 | Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (17 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
 | Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
 | Grading alerts | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
-| Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in the Congo basin, Petén, the Mosquitia and the Chiquitania, and in Liberia at a new site; held as predicted in Finland and Mississippi | 4.59, 4.60 |
+| Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in smallholder and fire frontiers (seven tiles) and unreliable in ranching and soy (Mato Grosso, Rondônia); held at all five new timber, plantation, boreal and oil-palm tiles | 4.59–4.61 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
