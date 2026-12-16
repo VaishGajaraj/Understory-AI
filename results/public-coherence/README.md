@@ -481,6 +481,12 @@ earlier seasons.
     Congo basin. Its gain over year-end coherence excludes zero at six
     sites (and its loss at two), but not at Virginia, Kalimantan, Alberta
     or Georgia (`block-bootstrap.json`).
+48. **The fitted decay time helps where clearing is wholesale.** Adding
+    each growing season's τ to the two-signal watch, with the threshold
+    reset to hold 1 % false alarms, gains 1–25 points at six sites (Riau
+    43 % to 68 %, its 9 km range clear of zero) and loses 1–3 at four
+    (Chiquitania, Alberta, Mosquitia, Petén); mean recall 56 % to 59 %
+    (`decay-signal.json`).
 
 ## What this means for the detector
 

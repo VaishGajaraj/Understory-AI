@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The fitted decay time as a third watch signal.** New
+  `understory-decay-signal` ranks each growing season's fitted decay time τ
+  against stable forest and adds it to the two-signal watch, scoring the
+  gain with 9 km block-bootstrap ranges. It helps at six sites, most in
+  Riau (43 % to 68 %), and costs 1–3 points at four where clearing is
+  smallholder or burned. Whitepaper section 4.33, finding 34 and a recipe
+  row; the recipe moves to section 4.34. Results README finding 48.
 - **Who can use sections 4.31–4.32.** The whitepaper gains lessons 17
   (a missed pass costs more than a shorter pair gains) and 18 (one tile
   holds fewer independent samples than its cell count), two section 6
