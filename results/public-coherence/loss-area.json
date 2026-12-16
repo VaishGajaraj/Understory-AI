@@ -1,0 +1,568 @@
+{
+  "interval_days": 12,
+  "watch": "both watch",
+  "false_alarm_rate": 0.01,
+  "weight": "each cell's Hansen 2020 loss share",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "2020 clearings found": 0.9157,
+      "loss area found": 0.8223,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7972,
+          "share flagged": 0.8903
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1112,
+          "share flagged": 0.585
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.063,
+          "share flagged": 0.5217
+        },
+        "under a tenth": {
+          "share of loss area": 0.0286,
+          "share flagged": 0.5138
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.9796,
+        "loss area found": 0.8199,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.802,
+            "share flagged": 0.8889
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1089,
+            "share flagged": 0.5709
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0613,
+            "share flagged": 0.5057
+          },
+          "under a tenth": {
+            "share of loss area": 0.0278,
+            "share flagged": 0.4976
+          }
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "2020 clearings found": 0.6027,
+      "loss area found": 0.5502,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7996,
+          "share flagged": 0.6131
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1234,
+          "share flagged": 0.3192
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0569,
+          "share flagged": 0.2695
+        },
+        "under a tenth": {
+          "share of loss area": 0.0202,
+          "share flagged": 0.2608
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.9513,
+        "loss area found": 0.5496,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.8173,
+            "share flagged": 0.6135
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.114,
+            "share flagged": 0.2855
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0505,
+            "share flagged": 0.2306
+          },
+          "under a tenth": {
+            "share of loss area": 0.0181,
+            "share flagged": 0.2194
+          }
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "2020 clearings found": 0.6692,
+      "loss area found": 0.559,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7722,
+          "share flagged": 0.6443
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1399,
+          "share flagged": 0.3111
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0645,
+          "share flagged": 0.2174
+        },
+        "under a tenth": {
+          "share of loss area": 0.0235,
+          "share flagged": 0.1689
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.7325,
+        "loss area found": 0.5846,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.7799,
+            "share flagged": 0.6756
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1359,
+            "share flagged": 0.3023
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0614,
+            "share flagged": 0.2119
+          },
+          "under a tenth": {
+            "share of loss area": 0.0228,
+            "share flagged": 0.1565
+          }
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "2020 clearings found": 0.4287,
+      "loss area found": 0.4638,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7459,
+          "share flagged": 0.5224
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1383,
+          "share flagged": 0.328
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0786,
+          "share flagged": 0.2485
+        },
+        "under a tenth": {
+          "share of loss area": 0.0371,
+          "share flagged": 0.2493
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.7012,
+        "loss area found": 0.3999,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.7695,
+            "share flagged": 0.4389
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1252,
+            "share flagged": 0.2881
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0706,
+            "share flagged": 0.243
+          },
+          "under a tenth": {
+            "share of loss area": 0.0347,
+            "share flagged": 0.2556
+          }
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "2020 clearings found": 0.5785,
+      "loss area found": 0.4709,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.6554,
+          "share flagged": 0.578
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1908,
+          "share flagged": 0.3032
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.1069,
+          "share flagged": 0.2314
+        },
+        "under a tenth": {
+          "share of loss area": 0.047,
+          "share flagged": 0.2029
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.9001,
+        "loss area found": 0.4733,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.6712,
+            "share flagged": 0.582
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1834,
+            "share flagged": 0.2875
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.1013,
+            "share flagged": 0.214
+          },
+          "under a tenth": {
+            "share of loss area": 0.0442,
+            "share flagged": 0.1877
+          }
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "2020 clearings found": 0.6149,
+      "loss area found": 0.473,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.3365,
+          "share flagged": 0.6759
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.3335,
+          "share flagged": 0.4606
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.2288,
+          "share flagged": 0.3069
+        },
+        "under a tenth": {
+          "share of loss area": 0.1012,
+          "share flagged": 0.2152
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.9912,
+        "loss area found": 0.4731,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.3369,
+            "share flagged": 0.6755
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.3334,
+            "share flagged": 0.461
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.2286,
+            "share flagged": 0.3063
+          },
+          "under a tenth": {
+            "share of loss area": 0.1011,
+            "share flagged": 0.2157
+          }
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "2020 clearings found": 0.7952,
+      "loss area found": 0.7218,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7916,
+          "share flagged": 0.7937
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1278,
+          "share flagged": 0.4935
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0584,
+          "share flagged": 0.4003
+        },
+        "under a tenth": {
+          "share of loss area": 0.0222,
+          "share flagged": 0.3173
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.8956,
+        "loss area found": 0.7058,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.8007,
+            "share flagged": 0.7816
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1235,
+            "share flagged": 0.4479
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0551,
+            "share flagged": 0.3472
+          },
+          "under a tenth": {
+            "share of loss area": 0.0207,
+            "share flagged": 0.2664
+          }
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "2020 clearings found": 0.7515,
+      "loss area found": 0.7024,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.8775,
+          "share flagged": 0.768
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.0826,
+          "share flagged": 0.2554
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0309,
+          "share flagged": 0.1881
+        },
+        "under a tenth": {
+          "share of loss area": 0.009,
+          "share flagged": 0.1709
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.8898,
+        "loss area found": 0.7289,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.9076,
+            "share flagged": 0.7823
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.0637,
+            "share flagged": 0.2276
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0221,
+            "share flagged": 0.1582
+          },
+          "under a tenth": {
+            "share of loss area": 0.0066,
+            "share flagged": 0.1433
+          }
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "2020 clearings found": 0.4203,
+      "loss area found": 0.3744,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7059,
+          "share flagged": 0.4539
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1819,
+          "share flagged": 0.1944
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0852,
+          "share flagged": 0.1661
+        },
+        "under a tenth": {
+          "share of loss area": 0.0269,
+          "share flagged": 0.1657
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.8583,
+        "loss area found": 0.3874,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.7348,
+            "share flagged": 0.4659
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1673,
+            "share flagged": 0.1825
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0748,
+            "share flagged": 0.1499
+          },
+          "under a tenth": {
+            "share of loss area": 0.0231,
+            "share flagged": 0.1438
+          }
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "2020 clearings found": 0.3881,
+      "loss area found": 0.312,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7302,
+          "share flagged": 0.3635
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1627,
+          "share flagged": 0.1772
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.0774,
+          "share flagged": 0.1654
+        },
+        "under a tenth": {
+          "share of loss area": 0.0297,
+          "share flagged": 0.166
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.5561,
+        "loss area found": 0.34,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.7565,
+            "share flagged": 0.3918
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.1475,
+            "share flagged": 0.1845
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0692,
+            "share flagged": 0.1719
+          },
+          "under a tenth": {
+            "share of loss area": 0.0267,
+            "share flagged": 0.1669
+          }
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "2020 clearings found": 0.3951,
+      "loss area found": 0.3122,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.6308,
+          "share flagged": 0.4129
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.2095,
+          "share flagged": 0.1627
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.1118,
+          "share flagged": 0.1166
+        },
+        "under a tenth": {
+          "share of loss area": 0.0478,
+          "share flagged": 0.096
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.9085,
+        "loss area found": 0.3107,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.6478,
+            "share flagged": 0.4096
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.2017,
+            "share flagged": 0.1511
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.1058,
+            "share flagged": 0.1052
+          },
+          "under a tenth": {
+            "share of loss area": 0.0447,
+            "share flagged": 0.084
+          }
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "2020 clearings found": 0.1978,
+      "loss area found": 0.2307,
+      "by cell share lost": {
+        "at least half": {
+          "share of loss area": 0.7364,
+          "share flagged": 0.2461
+        },
+        "a quarter to a half": {
+          "share of loss area": 0.1601,
+          "share flagged": 0.1901
+        },
+        "a tenth to a quarter": {
+          "share of loss area": 0.075,
+          "share flagged": 0.1845
+        },
+        "under a tenth": {
+          "share of loss area": 0.0285,
+          "share flagged": 0.181
+        }
+      },
+      "closed forest": {
+        "share of loss area": 0.9138,
+        "loss area found": 0.2082,
+        "by cell share lost": {
+          "at least half": {
+            "share of loss area": 0.7507,
+            "share flagged": 0.2236
+          },
+          "a quarter to a half": {
+            "share of loss area": 0.154,
+            "share flagged": 0.1663
+          },
+          "a tenth to a quarter": {
+            "share of loss area": 0.0695,
+            "share flagged": 0.1549
+          },
+          "under a tenth": {
+            "share of loss area": 0.0259,
+            "share flagged": 0.1515
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

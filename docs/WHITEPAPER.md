@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.27.
+can start with the recipe in section 4.28.
 
 ## Abstract
 
@@ -182,6 +182,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     area; in the Congo basin they hold 31–41 %, so most of its clearing
     never fills a cell. At 56 m the Congo basin's share rises to 76 % and
     the others' to 88–97 % (section 4.26).
+28. Scored the way alert products are scored, by loss area, the watch
+    finds less than its cell recall says. At 1 % false alarms it flags
+    23–82 % of each site's 2020 loss area, 5–14 points below the share of
+    cleared cells it finds at ten sites, because 12–37 % of the loss (the
+    Congo basin's 66 %) lies in cells less than half cleared and it flags
+    10–58 % of that (section 4.27).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community three
@@ -1768,9 +1774,69 @@ large clearing is the open question NISAR data can answer. The result is
 `results/public-coherence/cell-size.json`, written by
 `understory-cell-size`.
 
-### 4.27 Putting it together: a recipe, and what each choice costs
+### 4.27 How much of the year's loss area does the watch flag?
 
-Sections 4.1–4.26 each answered one question. Together they give a recipe
+Every recall in this paper is a share of cells at least half cleared in
+2020, in closed forest. Alert products are judged another way: by the
+share of the year's loss area that their alerts cover, so that a user
+can say "the alerts covered X % of the clearing". This section scores the
+two-signal watch that way [REAL]. It keeps the watch and its threshold
+(1 % false alarms on stable forest), and weights every cell by the share
+of it that Hansen marks as lost in 2020, so a cell a quarter cleared
+counts a quarter. The loss is then split by how much of its cell was
+lost.
+
+| Site | Cleared cells found | Loss area found | Loss area in cells less than half lost | Share of that area flagged |
+|---|---|---|---|---|
+| Pará | 92 % | 82 % | 20 % | 51–58 % |
+| Chiquitania | 80 % | 72 % | 21 % | 32–49 % |
+| Alberta | 75 % | 70 % | 12 % | 17–26 % |
+| Virginia | 67 % | 56 % | 23 % | 17–31 % |
+| Congo basin | 61 % | 47 % | 66 % | 22–46 % |
+| Oregon | 60 % | 55 % | 20 % | 26–32 % |
+| Kalimantan | 58 % | 47 % | 34 % | 20–30 % |
+| Riau | 43 % | 46 % | 25 % | 25–33 % |
+| Sweden | 42 % | 37 % | 29 % | 17–19 % |
+| Mosquitia | 40 % | 31 % | 37 % | 10–16 % |
+| Georgia | 39 % | 31 % | 27 % | 17–18 % |
+| Petén | 20 % | 23 % | 26 % | 18–19 % |
+
+The last column gives the range over three parts: cells a quarter to a
+half lost, a tenth to a quarter, and under a tenth.
+
+- **By area the watch finds 5–14 points less at ten sites.** The gap is
+  largest in the Congo basin (61 % of cleared cells, 47 % of loss area),
+  Kalimantan and Virginia, and smallest in Alberta and Sweden.
+- **The missing area is mostly in partly cleared cells.** At eleven
+  sites 12–37 % of the loss lies in cells less than half lost, and at
+  nine of them the watch flags 10–33 % of it. Pará (51–58 %) and
+  Chiquitania (32–49 %) do better, most likely because their partial
+  cells sit at the edges of large pasture clearings. In the Congo basin
+  two-thirds of the loss is in such cells, as section 4.26 found from
+  the map alone.
+- **Two sites come out higher by area, for a plain reason.** At Riau and
+  Petén the area figure counts loss outside closed forest too, which the
+  cell figure leaves out. Within closed forest alone the area found is
+  40 % at Riau and 21 % at Petén, close to the cell figures.
+- **In closed forest the gap holds.** Counting only forest with at least
+  70 % canopy in 2000, the area found is 2–14 points below the cell
+  figure at eleven sites.
+
+**What it means.** A user comparing this watch with an alert product
+should compare loss area found, not cleared cells found: on area the
+mean across the twelve sites is 50 %, against 56 % on cells. The two
+numbers answer different questions. The cell figure says how good the
+detector is where a cell can show the clearing; the area figure says
+how much of the year's clearing a user would actually be shown, and it
+is the one to set beside a product's own accuracy report. The difference
+between them is the partly cleared cell, which is exactly what a finer
+NISAR posting should help with [PREDICTION, untested]. The result is
+`results/public-coherence/loss-area.json`, written by
+`understory-loss-area`.
+
+### 4.28 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.27 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1793,6 +1859,7 @@ step measured on the twelve sites [REAL]:
 | Sorting alerts with no map | Drop cells already open in December–February | As good as a twelve-value model trained on eleven other forests at ten of twelve sites | Cannot sort the Congo basin's re-cleared fallow; a forest mask does better where a past-loss map exists | 4.22, 4.25 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 | How much of the loss is in reach | Measure the share of a region's loss that fills at least half a cell, from a loss map alone | 70–90 % at nine sites at ~90 m, 88–97 % at 56 m | The Congo basin: 31–41 % at ~90 m, so its recall covers a third of its loss | 4.26 |
+| Comparing with alert products | Report the share of loss area flagged, weighting each cell by how much of it was lost | A number to set beside a product's accuracy report: 23–82 % across the sites, mean 50 % | 5–14 points below cell recall at ten sites; partly cleared cells are mostly missed | 4.27 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 

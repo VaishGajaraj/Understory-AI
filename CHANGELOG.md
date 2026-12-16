@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Loss area found.** `understory-loss-area` scores the two-signal
+  watch the way alert products are scored: by the share of each site's
+  2020 loss area it flags, each cell weighted by how much of it was lost.
+  It is 23–82 %, 5–14 points below the cell recall at ten sites, because
+  partly cleared cells are mostly missed. Whitepaper section 4.27 and
+  finding 28; the recipe moves to section 4.28.
 - **Who can use sections 4.24–4.26.** The whitepaper's "why this
   matters" list gains lessons 13 and 14 (a model does not replace a
   map; part of a weak smallholder result is the cell size), and the
