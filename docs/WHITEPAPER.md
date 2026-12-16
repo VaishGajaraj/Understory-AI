@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.49.
+can start with the recipe in section 4.50.
 
 ## Abstract
 
@@ -305,6 +305,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     forest is cleared less often. Most of it comes from alerts in
     September–November, which points to clearing in late 2020 that
     Landsat dated to 2021 (section 4.48).
+50. Scoring a year's alerts against that year's optical loss, as a
+    validation team would, overstates false alarms by at most about
+    half (1.6 times the target in Riau at 0.1 %). Counting fall alerts
+    on next year's loss as hits takes Riau to 1.21 and Alberta from
+    1.20 to 0.99 at 0.1 %, and moves other rates by 0.1 or less; 57–98 %
+    of the false alarms are on forest with no loss through 2023
+    (section 4.49).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -547,7 +554,10 @@ What the real data has taught so far is mostly not obvious:
     clearing done in the last months of a year can land in the next.
     At six sites up to a tenth of the watch's false alarms are such
     clearings, most of them flagged in September–November; beyond that a
-    false alarm is no forecast (section 4.48).
+    false alarm is no forecast (section 4.48). Counting them as hits
+    matters at a strict rate where clearing is fast: at 0.1 % it takes
+    Riau from 1.6 to 1.2 times the target and Alberta to 1.0, and moves
+    other sites little (section 4.49).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3430,9 +3440,79 @@ more strongly [PREDICTION, untested]. The result is
 `results/public-coherence/later-clearing.json`, written by
 `understory-later-clearing`, which also gives each distance band.
 
-### 4.49 Putting it together: a recipe, and what each choice costs
+### 4.49 How much does the dating lag change a year's validation?
 
-Sections 4.1–4.48 each answered one question. Together they give a recipe
+Section 4.48 suggests that some alerts called false are clearings done
+late in 2020 that Hansen dates to 2021. The paper's own benchmark never
+counts those alerts against the watch, because its negatives are forest
+with no loss at all through 2023. A team validating a year of NISAR
+alerts against that year's optical loss has no such choice: its
+negatives are forest still standing at the end of the year, and next
+year's clearings are among them. We score the 2020 watch that way, with
+the threshold still set on stable forest at 1 % and 0.1 %, and split its
+false alarms by what Hansen records on the cell afterwards. Then we
+apply lesson 29's rule, counting an alert first raised in
+September–November on forest Hansen dates to 2021 as a hit, and report
+the false alarms that leave as a multiple of the target, and the hits
+the rule adds for every 100 the strict score finds [REAL]:
+
+| Site | False alarms at 1 %, year-end → with the rule | The same at 0.1 % | At 0.1 %: fall alerts on 2021 loss | Other later loss | No loss through 2023 | Hits added per 100, at 0.1 % |
+|---|---|---|---|---|---|---|
+| Pará, Brazil | 1.30× → 1.26× | 1.49× → 1.40× | 6 % | 19 % | 75 % | 0.4 |
+| Oregon Coast Range | 0.98× → 0.97× | 1.01× → 0.99× | 2 % | 5 % | 94 % | 0.6 |
+| Virginia | 0.98× → 0.97× | 1.04× → 0.99× | 5 % | 4 % | 91 % | 0.7 |
+| Riau, Sumatra | 1.08× → 1.00× | 1.61× → 1.21× | 25 % | 19 % | 57 % | 2.2 |
+| Central Kalimantan | 1.15× → 1.13× | 1.32× → 1.26× | 4 % | 15 % | 80 % | 1.1 |
+| Congo basin, DR Congo | 1.01× → 1.01× | 0.89× → 0.89× | 0.4 % | 3 % | 97 % | 0.4 |
+| Chiquitania, Bolivia | 1.06× → 1.05× | 1.13× → 1.11× | 2 % | 14 % | 84 % | 0.3 |
+| Alberta, boreal | 1.14× → 1.07× | 1.20× → 0.99× | 18 % | 11 % | 72 % | 1.7 |
+| Sweden, boreal | 1.01× → 0.96× | 0.96× → 0.95× | 2 % | 9 % | 89 % | 0.8 |
+| Georgia, pine | 0.91× → 0.91× | 0.91× → 0.91× | 0 % | 3 % | 97 % | 0.0 |
+| Mosquitia, Honduras | 1.06× → 1.05× | 1.05× → 1.04× | 1 % | 2 % | 98 % | 0.2 |
+| Petén, Guatemala | 1.20× → 1.20× | 1.11× → 1.11× | 0.3 % | 4 % | 96 % | 0.2 |
+
+"Other later loss" is forest cut in 2021 but first flagged in spring or
+summer, cut in 2022–2023, or with over 5 % but under half of the cell
+lost in 2021–2023. Year-end negatives also keep cells with up to 5 %
+lost before 2021, which the stable-forest benchmark drops, so a rate
+can sit a little under 1×. False alarms at 0.1 % are 177–1,256 cells
+per site.
+
+What this shows:
+
+- **Scoring against the year's own loss costs little.** Year-end false
+  alarms are 0.9–1.3 times the target at 1 % and 0.9–1.6 times at
+  0.1 %, so a team that scores this way overstates false alarms by at
+  most about half, and at nine of twelve sites by a fifth or less.
+- **The lag rule matters at a strict rate where clearing is fast.** At
+  0.1 % a quarter of Riau's year-end false alarms and nearly a fifth of
+  Alberta's are fall alerts on 2021 loss; the rule takes Riau from 1.61
+  to 1.21 times the target and Alberta from 1.20 to 0.99. At 1 % the
+  same alerts are 6–7 % of the false alarms there, and elsewhere the
+  rule moves a rate by 0.1 or less. The strongest alerts on standing
+  forest are the likeliest to be clearings dated late.
+- **It adds few hits.** The rule adds at most about 5 hits for every 100 the
+  strict score finds (Sweden at 1 %; 2.2 at 0.1 % in Riau), so recall
+  barely moves.
+- **Most false alarms are false.** 57–98 % of year-end false alarms at
+  0.1 % fall on forest with no loss through 2023, and 72–98 % at every
+  site but Riau.
+
+**What it means.** A validation of NISAR alerts against an annual
+optical loss map should apply the lag rule and report how far it moves
+the false-alarm rate, as lesson 29 says; in fast-moving plantation and
+harvest forest at a strict rate it is the difference between a rate
+that looks missed and one that is met. It will not rescue a watch that
+misses its rate elsewhere: the false alarms that stay are on forest no
+one cut. At L-band, if late-year clearing shows more strongly through
+the canopy, the share of fall alerts on next year's loss may grow
+[PREDICTION, untested]. The result is
+`results/public-coherence/dating-lag.json`, written by
+`understory-dating-lag`, which also gives the 1 % shares.
+
+### 4.50 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.49 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3473,6 +3553,7 @@ step measured on the twelve sites [REAL]:
 | Labels without this year's check | Do not move the labelled sample away from old clearing; check scattered cells for the current year | Avoids a threshold set on forest quieter than the forest watched | 3+ cells from old clearing: mean recall 12 % at 0.1 %; 10+ cells: false alarms up to 55 times the target | 4.43 |
 | Checking labels | Rank the labelled sample with the watch and check the top 64 times the cells the threshold sets aside on this year's images | Mean recall at 0.1 % 32 % against 35 % with every label checked; about 1,000 of 16,000 cells checked | Partly cleared cells a checker misses keep the threshold up in Pará, Kalimantan and Riau | 4.44 |
 | Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target, though wide cloud patches let one year land at up to 2.6 times | 4.45–4.47 |
+| Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -3736,7 +3817,10 @@ the other side: an alert in the last months of the year that falls on
 forest the optical map calls standing may be clearing that the map
 dates to the next year, so a validation against Hansen-style yearly
 loss should also count late-year alerts against the following year's
-loss, and say how many of its false alarms that moves.
+loss, and say how many of its false alarms that moves. Section 4.49
+measures it: at 0.1 % the rule takes Riau from 1.6 to 1.2 times the
+target and Alberta from 1.2 to 1.0, and moves the other ten sites by
+0.1 or less, because most false alarms are on forest no one cut.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
