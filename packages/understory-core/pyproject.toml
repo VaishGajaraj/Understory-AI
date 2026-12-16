@@ -75,6 +75,7 @@ understory-hotspot-cover = "understory_core.hotspot_cover:main"
 understory-agreed-forest-watch = "understory_core.agreed_forest_watch:main"
 understory-radar-forest-mask = "understory_core.radar_forest_mask:main"
 understory-mask-warning = "understory_core.mask_warning:main"
+understory-mask-label-check = "understory_core.mask_label_check:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

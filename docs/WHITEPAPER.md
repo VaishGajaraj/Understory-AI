@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.55.
+can start with the recipe in section 4.56.
 
 ## Abstract
 
@@ -342,6 +342,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     forest) and where it hurts most (Alberta, 9.2), with a rank
     correlation of −0.06 against the labelled answer. The cutting
     calendar or a few labels have to decide (section 4.54).
+56. About 200 labelled clearings decide the mask. With 200 random 2020
+    clearings, the choice the full labels make is made in at least 90 %
+    of draws at ten sites; with 10 or 25 most draws show no difference
+    and keep the mask off, which costs at most the 4 points the
+    Chiquitania would gain (section 4.55).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -3862,9 +3867,60 @@ in the mask. A NISAR user should not apply the mask on the strength
 of the radar alone. The result is `results/public-coherence/mask-warning.json`,
 written by `understory-mask-warning`.
 
-### 4.55 Putting it together: a recipe, and what each choice costs
+### 4.55 How few labelled clearings decide whether to mask?
 
-Sections 4.1–4.54 each answered one question. Together they give a recipe
+Section 4.54 left the mask decision to the cutting calendar or a few
+labels. To see how few, we ran the section 4.19 watch with and without
+the 3 % winter mask at each site, drew random sets of 10 to 200 of the
+2020 clearings, as a user who checked that many clearings on images
+would have, and chose the mask when it found more of them. A tie means
+no mask. The right call is the one all the clearings make; a change of
+under half a point counts as either. Share of 400 draws that made the
+right call [REAL]:
+
+| Site | Recall change with the mask, points | Right call | 10 | 25 | 50 | 100 | 200 clearings |
+|---|---|---|---|---|---|---|---|
+| Pará, Brazil | +1.1 | mask | 18 % | 35 % | 51 % | 59 % | 77 % |
+| Oregon Coast Range | 0.0 | either | 100 % | 100 % | 100 % | 100 % | 100 % |
+| Virginia | −2.5 | no mask | 84 % | 75 % | 82 % | 87 % | 90 % |
+| Riau, Sumatra | −0.4 | either | 100 % | 100 % | 100 % | 100 % | 100 % |
+| Central Kalimantan | −0.7 | no mask | 80 % | 70 % | 67 % | 68 % | 68 % |
+| Congo basin, DR Congo | −3.4 | no mask | 98 % | 98 % | 98 % | 99 % | 100 % |
+| Chiquitania, Bolivia | +4.2 | mask | 41 % | 65 % | 86 % | 92 % | 100 % |
+| Alberta, boreal | −5.8 | no mask | 82 % | 84 % | 88 % | 95 % | 98 % |
+| Sweden, boreal | −2.4 | no mask | 87 % | 84 % | 82 % | 84 % | 90 % |
+| Georgia, pine | −0.3 | either | 100 % | 100 % | 100 % | 100 % | 100 % |
+| Mosquitia, Honduras | +1.5 | mask | 16 % | 36 % | 52 % | 80 % | 92 % |
+| Petén, Guatemala | +1.4 | mask | 18 % | 33 % | 51 % | 70 % | 90 % |
+
+What this shows:
+
+- **About 200 clearings settle it where it matters.** With 200, the call
+  is right in at least 90 % of draws at ten sites. Where the mask moves
+  recall by more than 3 points, in the Chiquitania, Alberta and the
+  Congo basin, 100 are enough for 92–99 %.
+- **Small samples default to no mask, and that is cheap.** With 10 or
+  25 clearings most draws show no difference, so the tie rule keeps the
+  mask off. Where the mask was right, that costs 1–4 points of recall;
+  where it was wrong, it saves up to 6.
+- **The close calls stay close.** In Pará and Central Kalimantan the mask
+  moves recall by about a point, and even 200 clearings call it right
+  only 68–77 % of the time. Getting those wrong costs about a point.
+
+**What it means.** A user who can check about 200 clearings from the
+watched year on optical images can decide the
+mask with recall alone. That leaves out half of what the mask does: in
+the frontiers its main gain is 15–24 % fewer false alarms (section
+4.53), which clearings cannot show. Checking the same number of the
+watch's flags on stable-looking forest would measure that half; we did
+not simulate it here. Without any labels, keep the mask off: the worst
+case is the 4 points the Chiquitania would have gained. The result is
+`results/public-coherence/mask-label-check.json`, written by
+`understory-mask-label-check`.
+
+### 4.56 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.55 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3908,7 +3964,7 @@ step measured on the twelve sites [REAL]:
 | Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
-| Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies | 4.53–4.54 |
+| Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies; about 200 labelled clearings can, and without labels keep it off | 4.53–4.55 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

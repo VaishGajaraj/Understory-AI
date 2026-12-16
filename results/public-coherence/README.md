@@ -612,6 +612,11 @@ earlier seasons.
     Chiquitania, where the mask helps, and in Alberta, where it hurts;
     the rank correlation with the labelled answer is −0.06
     (`mask-warning.json`).
+70. **About 200 labelled clearings decide the mask.** Choosing the
+    winter mask when it finds more of a random 200 of the 2020
+    clearings makes the full labels' choice in at least 90 % of draws at
+    ten sites. Pará and Central Kalimantan, where the mask moves recall
+    by about a point, stay close calls (`mask-label-check.json`).
 
 ## What this means for the detector
 
