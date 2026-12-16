@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.23.
+can start with the recipe in section 4.24.
 
 ## Abstract
 
@@ -157,6 +157,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     the alerts on 2020 loss, because that loss is land cleared again from
     fallow; a mask that keeps regrown fallow keeps 97 % of them there. The
     mask decides what counts as clearing (section 4.22).
+24. In managed forest one year of radar can roughly date a harvest. A
+    straight-line fit on seasonal coherence and backscatter, tested on
+    the half of each tile it never saw, tells cuts of 2016–2019 from cuts
+    of 2001–2010 with an AUC of 0.83–0.98 and dates half to two-thirds of
+    them within three years. In tropical and frontier forest it does no
+    better than a guess (section 4.23).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1477,9 +1483,60 @@ monitor has to choose a mask and say which. The result is
 `results/public-coherence/alert-anatomy.json`, written by
 `understory-alert-anatomy`.
 
-### 4.23 Putting it together: a recipe, and what each choice costs
+### 4.23 Can one year of radar date a harvest?
 
-Sections 4.1–4.22 each answered one question. Together they give a recipe
+Section 4.21 found that in managed forest a clearing looks less open each
+year until the replanting closes. If that fading is regular, one year of
+radar can say roughly when a stand was cut, with no archive of earlier
+images. That matters to anyone checking a harvest record or a reported
+replanting where no older imagery has been processed [REAL].
+
+**Method.** Take every cell cleared in a single year from 2001 to 2019.
+Fit two readings of age on the western half of each tile and test them
+on the eastern half. The first cuts an openness score (the season-by-season
+rank against stable forest in coherence or VH darkness, the larger,
+averaged) into tenths and gives each tenth its median year. The second is
+a straight-line fit of the year of loss on twelve values per cell:
+coherence, VH and VV backscatter in each of the four seasons. Each is
+compared with dating every eastern cell at the western median year.
+
+| Forest | Recent (2016–2019) vs old (2001–2010) cuts, AUC | Median error | Dated within 3 years | Guessing the median: within 3 years |
+|---|---|---|---|---|
+| Oregon | 0.98 | 2.1 years | 67 % | 33 % |
+| Alberta | 0.96 | 2.2 years | 64 % | 37 % |
+| Virginia | 0.90 | 3.1 years | 48 % | 40 % |
+| Sweden | 0.89 | 3.0 years | 50 % | 36 % |
+| Georgia | 0.83 | 3.0 years | 50 % | 39 % |
+| Tropical and frontier sites (7) | 0.64–0.81 | 2.4–4.3 years | 33–60 % | 34–77 % |
+
+The table is for the straight-line fit, tested on the half of the tile
+it never saw.
+
+- **In managed forest it works roughly.** The fit tells a harvest of
+  2016–2019 from one of 2001–2010 with an AUC of 0.83–0.98 and dates
+  half to two-thirds of cuts within three years, against a third or so
+  for a guess. The median error is 2–3 years against 4–5.
+- **The simple score is weaker.** The openness tenths reach an AUC of
+  0.69–0.86 at the same sites except Sweden (0.57), because most
+  cleared cells, old or new, rank above nearly all stable forest; the
+  rank saturates where the raw values still differ.
+- **In the tropics it does not work.** At all seven tropical and
+  frontier sites the fit dates no more cells within three years than
+  the median guess. Pasture stays open and fallow closes within a year
+  (section 4.21), so how open a cell looks says little about when it
+  was first cleared.
+
+**What it means.** Where forest is harvested and replanted, a single
+year of C-band data can sort cuts into recent and old, and put a rough
+date on them, enough to check a harvest record for gross errors but not
+to date a stand to the year. NISAR's L-band, which sees more of the
+young trees' stems, may hold the regrowth signal for longer [PREDICTION,
+untested]. The result is `results/public-coherence/harvest-age.json`,
+written by `understory-harvest-age`.
+
+### 4.24 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.23 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1497,6 +1554,7 @@ step measured on the twelve sites [REAL]:
 | What it will miss | Large losses that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
 | How soon to look | Read each forest's clearings of past years in one season of data | Shows whether evidence lasts months (smallholder crops: Mosquitia, Congo basin) or decades (pasture: Pará, Chiquitania) | Nothing extra; uses the Hansen year of loss and the same winter data | 4.21 |
 | Where to watch | Watch only a forest mask, and say which | 40–73 % of alerts fall on 2020 loss, against 3–14 % with no mask; no 2020 clearing lost | Drops forest cleared again from fallow: 84 % of the alerts on 2020 loss in the Congo basin, where a mask that keeps regrown fallow does better | 4.22 |
+| Dating old cuts | Fit the year of loss on one year's seasonal coherence and backscatter | In managed forest, half to two-thirds of cuts dated within 3 years (median error 2–3 years) | No better than a guess in tropical and frontier forest | 4.23 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

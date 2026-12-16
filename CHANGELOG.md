@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Dating a harvest from one year of radar.** `understory-harvest-age`
+  fits the Hansen year of loss on seasonal coherence and backscatter on
+  the west half of each tile and tests it on the east. In managed forest
+  it dates half to two-thirds of cuts within three years; in the tropics
+  it does no better than a guess. Whitepaper section 4.23 and finding
+  24; the recipe moves to section 4.24.
 - **A mask that keeps regrown fallow.** `understory-alert-anatomy` adds a
   fifth setting, forest in 2000 with cells open in December–February
   dropped, and counts the alerts that land on 2020 loss. In the Congo

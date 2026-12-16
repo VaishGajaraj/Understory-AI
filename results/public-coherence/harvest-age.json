@@ -1,0 +1,395 @@
+{
+  "interval_days": 12,
+  "openness": "mean over seasons of max(coherence rank, VH-darkness rank) against stable forest",
+  "straight-line fit": "year of loss on coherence, VH and VV dB in each season",
+  "recent": [
+    2016,
+    2019
+  ],
+  "old": [
+    2001,
+    2010
+  ],
+  "sites": [
+    {
+      "site": "amazon-para",
+      "cells cleared 2001-2019": 234494,
+      "cells, recent": 37612,
+      "cells, old": 150650,
+      "recent vs old, AUC": 0.2127,
+      "median openness [stable, old, recent]": [
+        0.6606,
+        0.9937,
+        0.8714
+      ],
+      "dating, west to east": {
+        "cells, west": 73876,
+        "cells, east": 160618,
+        "openness tenths": {
+          "recent vs old, AUC": 0.5855,
+          "median error, years": 4.0,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.3781,
+          "within 3 years, dating at the west median": 0.3383
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.81,
+          "median error, years": 4.31,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.3304,
+          "within 3 years, dating at the west median": 0.3383
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "cells cleared 2001-2019": 184637,
+      "cells, recent": 38077,
+      "cells, old": 103575,
+      "recent vs old, AUC": 0.8316,
+      "median openness [stable, old, recent]": [
+        0.6558,
+        0.9422,
+        0.9941
+      ],
+      "dating, west to east": {
+        "cells, west": 75813,
+        "cells, east": 108824,
+        "openness tenths": {
+          "recent vs old, AUC": 0.8249,
+          "median error, years": 3.0,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.5054,
+          "within 3 years, dating at the west median": 0.3283
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.9796,
+          "median error, years": 2.08,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.6703,
+          "within 3 years, dating at the west median": 0.3283
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "cells cleared 2001-2019": 214739,
+      "cells, recent": 41569,
+      "cells, old": 114105,
+      "recent vs old, AUC": 0.7757,
+      "median openness [stable, old, recent]": [
+        0.668,
+        0.9508,
+        0.9958
+      ],
+      "dating, west to east": {
+        "cells, west": 97622,
+        "cells, east": 117117,
+        "openness tenths": {
+          "recent vs old, AUC": 0.7632,
+          "median error, years": 3.0,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.5036,
+          "within 3 years, dating at the west median": 0.3978
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.9,
+          "median error, years": 3.12,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.4819,
+          "within 3 years, dating at the west median": 0.3978
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "cells cleared 2001-2019": 324378,
+      "cells, recent": 39466,
+      "cells, old": 219830,
+      "recent vs old, AUC": 0.5191,
+      "median openness [stable, old, recent]": [
+        0.6706,
+        0.6892,
+        0.7009
+      ],
+      "dating, west to east": {
+        "cells, west": 128003,
+        "cells, east": 196375,
+        "openness tenths": {
+          "recent vs old, AUC": 0.4693,
+          "median error, years": 3.0,
+          "median error dating at the west median, years": 3.0,
+          "within 3 years": 0.5327,
+          "within 3 years, dating at the west median": 0.5256
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.6401,
+          "median error, years": 3.42,
+          "median error dating at the west median, years": 3.0,
+          "within 3 years": 0.448,
+          "within 3 years, dating at the west median": 0.5256
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "cells cleared 2001-2019": 189198,
+      "cells, recent": 45603,
+      "cells, old": 92297,
+      "recent vs old, AUC": 0.6234,
+      "median openness [stable, old, recent]": [
+        0.6605,
+        0.8953,
+        0.9616
+      ],
+      "dating, west to east": {
+        "cells, west": 89733,
+        "cells, east": 99465,
+        "openness tenths": {
+          "recent vs old, AUC": 0.5272,
+          "median error, years": 4.0,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.4036,
+          "within 3 years, dating at the west median": 0.43
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.7193,
+          "median error, years": 3.84,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.3677,
+          "within 3 years, dating at the west median": 0.43
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "cells cleared 2001-2019": 18375,
+      "cells, recent": 9497,
+      "cells, old": 2322,
+      "recent vs old, AUC": 0.6115,
+      "median openness [stable, old, recent]": [
+        0.6684,
+        0.5852,
+        0.6687
+      ],
+      "dating, west to east": {
+        "cells, west": 3312,
+        "cells, east": 15063,
+        "openness tenths": {
+          "recent vs old, AUC": 0.5804,
+          "median error, years": 2.0,
+          "median error dating at the west median, years": 2.0,
+          "within 3 years": 0.7536,
+          "within 3 years, dating at the west median": 0.7664
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.6652,
+          "median error, years": 3.04,
+          "median error dating at the west median, years": 2.0,
+          "within 3 years": 0.4931,
+          "within 3 years, dating at the west median": 0.7664
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "cells cleared 2001-2019": 85076,
+      "cells, recent": 55523,
+      "cells, old": 14048,
+      "recent vs old, AUC": 0.4596,
+      "median openness [stable, old, recent]": [
+        0.6485,
+        0.9929,
+        0.9877
+      ],
+      "dating, west to east": {
+        "cells, west": 41552,
+        "cells, east": 43524,
+        "openness tenths": {
+          "recent vs old, AUC": 0.5,
+          "median error, years": 2.0,
+          "median error dating at the west median, years": 2.0,
+          "within 3 years": 0.7043,
+          "within 3 years, dating at the west median": 0.7043
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.6736,
+          "median error, years": 2.4,
+          "median error dating at the west median, years": 2.0,
+          "within 3 years": 0.6,
+          "within 3 years, dating at the west median": 0.7043
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "cells cleared 2001-2019": 155046,
+      "cells, recent": 41982,
+      "cells, old": 73563,
+      "recent vs old, AUC": 0.8224,
+      "median openness [stable, old, recent]": [
+        0.6537,
+        0.9616,
+        0.9992
+      ],
+      "dating, west to east": {
+        "cells, west": 72716,
+        "cells, east": 82330,
+        "openness tenths": {
+          "recent vs old, AUC": 0.861,
+          "median error, years": 3.0,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.6291,
+          "within 3 years, dating at the west median": 0.3654
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.9587,
+          "median error, years": 2.17,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.6429,
+          "within 3 years, dating at the west median": 0.3654
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "cells cleared 2001-2019": 154136,
+      "cells, recent": 41860,
+      "cells, old": 79040,
+      "recent vs old, AUC": 0.5584,
+      "median openness [stable, old, recent]": [
+        0.6769,
+        0.9774,
+        0.985
+      ],
+      "dating, west to east": {
+        "cells, west": 74698,
+        "cells, east": 79438,
+        "openness tenths": {
+          "recent vs old, AUC": 0.5709,
+          "median error, years": 4.0,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.4074,
+          "within 3 years, dating at the west median": 0.3592
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.8939,
+          "median error, years": 3.0,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.5022,
+          "within 3 years, dating at the west median": 0.3592
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "cells cleared 2001-2019": 288199,
+      "cells, recent": 40745,
+      "cells, old": 156480,
+      "recent vs old, AUC": 0.7009,
+      "median openness [stable, old, recent]": [
+        0.6465,
+        0.9522,
+        0.9912
+      ],
+      "dating, west to east": {
+        "cells, west": 142712,
+        "cells, east": 145487,
+        "openness tenths": {
+          "recent vs old, AUC": 0.6941,
+          "median error, years": 4.0,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.4702,
+          "within 3 years, dating at the west median": 0.3903
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.8285,
+          "median error, years": 3.01,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.4982,
+          "within 3 years, dating at the west median": 0.3903
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "cells cleared 2001-2019": 120592,
+      "cells, recent": 45303,
+      "cells, old": 47894,
+      "recent vs old, AUC": 0.4552,
+      "median openness [stable, old, recent]": [
+        0.6489,
+        0.8533,
+        0.8266
+      ],
+      "dating, west to east": {
+        "cells, west": 46313,
+        "cells, east": 74279,
+        "openness tenths": {
+          "recent vs old, AUC": 0.55,
+          "median error, years": 4.0,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.4523,
+          "within 3 years, dating at the west median": 0.4172
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.6462,
+          "median error, years": 3.89,
+          "median error dating at the west median, years": 4.0,
+          "within 3 years": 0.3717,
+          "within 3 years, dating at the west median": 0.4172
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "cells cleared 2001-2019": 154353,
+      "cells, recent": 48400,
+      "cells, old": 79191,
+      "recent vs old, AUC": 0.3294,
+      "median openness [stable, old, recent]": [
+        0.6555,
+        0.984,
+        0.9229
+      ],
+      "dating, west to east": {
+        "cells, west": 87879,
+        "cells, east": 66474,
+        "openness tenths": {
+          "recent vs old, AUC": 0.6443,
+          "median error, years": 4.0,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.4602,
+          "within 3 years, dating at the west median": 0.3792
+        },
+        "straight-line fit": {
+          "recent vs old, AUC": 0.694,
+          "median error, years": 4.05,
+          "median error dating at the west median, years": 5.0,
+          "within 3 years": 0.356,
+          "within 3 years, dating at the west median": 0.3792
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

@@ -115,6 +115,7 @@ public-coherence:
 	uv run understory-miss-anatomy --dir results/public-coherence
 	uv run understory-clearing-persistence --dir results/public-coherence
 	uv run understory-alert-anatomy --dir results/public-coherence
+	uv run understory-harvest-age --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
