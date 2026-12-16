@@ -28,6 +28,8 @@ jobs:
           uv run python scripts/assert_toy_report.py benchmarks/toy/reports/toy.json
       - name: Detector comparison gate — geometry-stress benchmark
         run: make geometry-bench
+      - name: Reference-product gate — OPERA DIST-ALERT-S1 replay
+        run: make reference-bench
   typescript:
     runs-on: ubuntu-latest
     steps:

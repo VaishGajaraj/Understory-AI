@@ -1,0 +1,23 @@
+# The same scene scored with OPERA DIST-ALERT-S1 replayed as a detector.
+# The DIST layers are synthetic fixtures in the real file layout, written by
+# scripts/make_reference_bench.py with known answers (TP 2, FP 1, FN 1).
+# On real data, point granule_dir at layers from scripts/fetch_opera_dist.py.
+name: reference-opera-s1
+aoi: aoi.yaml
+start: "2025-12-13"
+end: "2026-07-15"
+detector: reference-replay
+detector_config:
+  product: S1
+  granule_dir: data/dist-s1
+  policy:
+    min_confidence: high
+    min_stage: provisional
+    include_finished: true
+    date_gap_days: 30
+    min_area_ha: 0.5
+  trailing_days: 12
+labels: data/labels.geojson
+stack_store: data/stack.zarr
+report_out: reports/opera-s1.json
+synthetic: true # scaffolding, not claims

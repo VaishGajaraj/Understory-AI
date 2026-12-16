@@ -27,6 +27,7 @@ from understory_detect.filters import (
 )
 from understory_detect.interface import Detection
 from understory_detect.physics import pair_factors_from_attrs, physics_residual, resolve_looks
+from understory_detect.reference import ReferenceReplayConfig, ReferenceReplayDetector
 
 logger = logging.getLogger(__name__)
 
@@ -201,11 +202,13 @@ def filter_and_extract(
 REGISTRY: dict[str, type] = {
     V0FilterDetector.name: V0FilterDetector,
     V1PhysicsDetector.name: V1PhysicsDetector,
+    ReferenceReplayDetector.name: ReferenceReplayDetector,
 }
 
 _CONFIGS: dict[type, type[BaseModel]] = {
     V0FilterDetector: V0Config,
     V1PhysicsDetector: V1Config,
+    ReferenceReplayDetector: ReferenceReplayConfig,
 }
 
 

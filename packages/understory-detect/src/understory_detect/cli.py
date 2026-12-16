@@ -58,6 +58,19 @@ class BenchmarkConfig(BaseModel):
     synthetic: bool = False
 
 
+# Detector settings that name files or folders. A relative value resolves
+# against the benchmark config's own directory, as aoi/labels/stack_store do.
+PATH_KEYS = frozenset({"granule_dir"})
+
+
+def resolve_config_paths(detector_config: dict, base: Path) -> dict:
+    resolved = dict(detector_config)
+    for key in PATH_KEYS & resolved.keys():
+        path = Path(resolved[key])
+        resolved[key] = str(path if path.is_absolute() else base / path)
+    return resolved
+
+
 def run_benchmark(config_path: Path) -> dict:
     """Open stack -> detect -> score -> kill-criteria verdict -> report + alerts."""
     with open(config_path) as f:
@@ -76,7 +89,9 @@ def run_benchmark(config_path: Path) -> dict:
         )
     stack = CoherenceStack.open(store, aoi)
 
-    detector = build_detector(config.detector, config.detector_config)
+    detector = build_detector(
+        config.detector, resolve_config_paths(config.detector_config or {}, base)
+    )
     detections = detector.detect(stack)
 
     report = score(

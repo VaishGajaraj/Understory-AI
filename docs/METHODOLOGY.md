@@ -83,6 +83,42 @@ it says, not how it performs on NISAR.
 - Only `confirmed` labels count as positives. Detections matching `rejected` labels are false positives — verified natural decorrelation is exactly what the detector must not fire on.
 - Every run emits a machine-readable JSON report. Published tables are generated from reports, never hand-assembled.
 
+## 4b. Reference products scored through the harness
+
+Operational alert products publish validation on their own samples. To compare
+like with like, Understory replays them as detectors (`reference-replay`) and
+scores them on the same labels, tolerances and metrics as its own detectors.
+The first is **OPERA DIST-ALERT-S1** (C-band backscatter change), the nearest
+operational radar comparator.
+
+- **Reader** (`understory_core.opera_dist`): one reader for the STATUS and
+  DATE layers of DIST-ALERT-S1 and DIST-ALERT-HLS. The status table (codes
+  1–8: first / provisional / confirmed / finished × low / high confidence; 255
+  no data) is copied from the producer's source, and any value outside it
+  raises. Dates are days since 2020-12-31.
+- **Alerts → events**: pixels selected by an explicit policy (default: high
+  confidence, at least provisional, finished included) are grouped into
+  8-connected components and split where disturbance dates differ by more
+  than 30 days; components under 0.5 ha are dropped. Only the newest granule
+  per MGRS tile is read (the layers are cumulative), and the same alert
+  published on two overlapping tiles is merged once.
+- **Detection date** is the product's first-detection date, so latency and
+  lead are the product's own.
+- **Score** is an ordinal of stage × confidence, not a probability; the
+  calibration table shows how far it is from one.
+
+**OPERA DIST-ALERT-HLS as labels.** Confirmed HLS alerts import as `confirmed`
+records (an institutional record under the label library's evidence standard,
+like DETER); first and provisional alerts import as `candidate`. HLS is
+optical, so these labels bound recall from below, and `optical_alert_date`
+names DIST-ALERT-HLS as the comparator. Radar alerts are never used as labels
+for radar detectors.
+
+**Synthetic gate** (`make reference-bench`): a DIST-ALERT-S1 archive written in
+the real file layout with known answers (two tiles overlapping one alert, an
+older granule per tile, one missed event, one alert on a rejected natural
+transient, one low-confidence alert) must score exactly TP 2, FP 1, FN 1.
+
 ## 5. Success and kill criteria (stated before building)
 
 - Precision ≥ 70% against external ground truth at operationally useful recall.
@@ -106,6 +142,10 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.6** (2026-12): reference products scored through the harness
+  (§4b): OPERA DIST-ALERT-S1 replayed as a detector, DIST-ALERT-HLS imported
+  as labels, with a known-answer synthetic gate.
 
 - **0.1.5** (2026-12): second detector `v1-physics` (§3b) registered
   through the same harness; per-pass diagnostics (passes lost to the scene
