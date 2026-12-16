@@ -25,6 +25,7 @@ dependencies = [
 understory = "understory_detect.product_cli:main"
 understory-bench = "understory_detect.cli:main"
 understory-compare = "understory_detect.compare:main"
+understory-inject = "understory_detect.inject_cli:main"
 
 [build-system]
 requires = ["hatchling"]

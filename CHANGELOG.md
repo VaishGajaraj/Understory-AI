@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `understory-inject`: plants clearings of known size, shape, sub-pixel fill
+  and recovery into any stack and reports detection probability, minimum
+  detectable area and a threshold sweep with background false alarms
+  (METHODOLOGY §4c). `make injection-bench` is a CI gate.
 - OPERA DIST-ALERT reader (`understory_core.opera_dist`): S1 and HLS status
   and date layers, status table from the producer's source, alert polygons
   split by date, AOI clip, cross-tile merge, CMR link selection.

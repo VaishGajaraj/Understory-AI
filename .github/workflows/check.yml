@@ -30,6 +30,8 @@ jobs:
         run: make geometry-bench
       - name: Reference-product gate — OPERA DIST-ALERT-S1 replay
         run: make reference-bench
+      - name: Injection gate — minimum detectable clearing
+        run: make injection-bench
   typescript:
     runs-on: ubuntu-latest
     steps:

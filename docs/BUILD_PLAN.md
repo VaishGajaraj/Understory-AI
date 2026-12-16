@@ -107,6 +107,12 @@ Each stage is one branch and one PR, merged only with CI green.
 
 ### Stage 3 — Injection into real stacks
 
+*Built: `understory-inject` (METHODOLOGY §4c). First findings on the
+synthetic gate: two-pass persistence misses clean cuts that recover after one
+pair, which argues for a one-pass step-change mode in v1-physics; and
+backscatter weighting makes partial-fill pixels far harder than linear mixing
+suggests.*
+
 - Implant known coherence drops (size, shape, depth, sub-pixel fill, onset)
   into any stack, real or synthetic, recording truth; run every registered
   detector; emit ROC and minimum-detectable-size curves.
