@@ -112,6 +112,7 @@ public-coherence:
 	uv run understory-two-signal-watch --dir results/public-coherence
 	uv run understory-two-signal-held-out --dir results/public-coherence
 	uv run understory-two-signal-sequential --dir results/public-coherence
+	uv run understory-miss-anatomy --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

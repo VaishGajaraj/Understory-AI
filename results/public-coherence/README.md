@@ -378,6 +378,14 @@ earlier seasons.
     drop to the two-signal watch moves mean recall from 56.5 % to 57.0 %:
     up 10 points in Riau and 7 in the Congo basin, down 2–4 in Oregon,
     Georgia and Alberta (`two-signal-watch.json`, `three watch`).
+34. **Where the watch misses, forest is mostly still standing.** Loss
+    cells WorldCover maps as grassland, cropland or shrubland in 2020 are
+    found 69–99 % of the time at nine of the ten sites with enough of them
+    (Riau 48 %). In Petén 89 % of 2020 loss is still mapped as tree cover
+    and 13 % of it is found, patches of 100+ cells hold 47 % of the loss
+    and are found 10 % of the time, and almost none of it looked open
+    before the year began. Large fires in the tile's reserve that spring
+    are the likely cause, not a measured one (`miss-anatomy.json`).
 
 ## What this means for the detector
 

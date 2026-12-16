@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.20.
+can start with the recipe in section 4.21.
 
 ## Abstract
 
@@ -66,7 +66,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    clearing is wholesale, with AUC 0.92–0.98 at seven sites, and fails
    where loss is small, seasonal or fire-driven: by the end of the year,
    AUC is 0.62 in the Congo basin and in Guatemala's Petén, where 2020
-   clearings are visible in June–August and fade as pasture grows back.
+   clearings are visible in June–August and fade by the autumn.
 9. Reading along 5-cell lines to find narrow clearings such as roads is
    no better than a plain 3 × 3 average (section 4.9). Both find cells
    5–30 % cleared on a thin line of loss about 11 % of the time against
@@ -125,6 +125,16 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     33 % of clearings on average, against 20 % for a plain self-set
     coherence watch, with false alarms at 0.16–0.85 % at every site
     (section 4.19).
+20. Where the watch fails, it fails on loss that leaves forest standing.
+    Loss cells that WorldCover maps as grassland, cropland or shrubland in
+    2020 are found 69–99 % of the time at nine of the ten sites with
+    enough of them to measure. In Petén, 89 % of the year's loss is still
+    mapped as tree cover and only 13 % of it is found; the biggest
+    patches, nearly half the loss, are found 10 % of the time, and Petén
+    is the only site where big patches are harder to find than small
+    ones. That fits large fires that kill or damage
+    forest without removing it, which official records place in this
+    tile in 2020, better than clearing for pasture (section 4.20).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -173,7 +183,7 @@ What the real data has taught so far is mostly not obvious:
    one for each forest in advance (section 4.17).
 3. **Timing is half the problem.** In Honduras and Guatemala the 2020
    clearings stand out in June–August and have faded by
-   September–November, when pasture grows back. A year-end value misses
+   September–November. A year-end value misses
    most of them. Watching every season instead doubles what is found
    there, at a cost of a few points where clearing is wholesale
    (section 4.10).
@@ -208,6 +218,13 @@ What the real data has taught so far is mostly not obvious:
    nothing fitted, while flagging forest cleared in later years about as
    rarely as stable forest. Watching both signals lifts mean recall over
    twelve forests from 48 % to 57 % (section 4.17).
+8. **The hardest forest may not have been cleared at all.** In Petén,
+   where the watch does worst, most of the 2020 loss sits in large patches
+   that are still mapped as forest at the end of the year and that barely
+   move the radar, in a tile where Guatemala's protected-areas agency
+   recorded tens of thousands of hectares burned that spring. A clearing
+   detector is the wrong tool for forest that dies standing; a burned-area
+   product is the right comparison (section 4.20).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -507,7 +524,8 @@ Four patterns:
   against 0.06 for stable forest throughout; Petén shows the same rise and
   fall at lower levels. That fits the regional practice of felling in the
   dry season, burning, then sowing pasture that grows back in the rains,
-  but the labels do not record dates within the year. Hurricanes Eta and
+  but the labels do not record dates within the year. Section 4.20 finds
+  that most of Petén's 2020 loss does not fit this pattern. Hurricanes Eta and
   Iota crossed Honduras in November 2020 and may add storm damage to the
   2020 loss there. In Riau, 2020 clearings are already twice as coherent
   as stable forest in Dec–Feb (0.09 against 0.04), so many were likely
@@ -1169,9 +1187,100 @@ calibrated on labelled stable forest (section 4.17). The result is
 `results/public-coherence/two-signal-sequential.json`, written by
 `understory-two-signal-sequential`.
 
-### 4.20 Putting it together: a recipe, and what each choice costs
+### 4.20 Where the watch misses, and why Petén is hardest
 
-Sections 4.1–4.19 each answered one question. Together they give a recipe
+With both signals and labelled stable forest, the watch finds 39–92 % of
+2020 clearings at eleven sites and 20 % in Petén, Guatemala (section
+4.17). To see what it misses, we split each site's 2020 loss cells three
+ways and counted how many of each part the watch finds, using exactly
+the cells and the threshold of section 4.17 [REAL]: by the cell's ESA
+WorldCover 2020 class (still tree cover, or grassland, cropland or
+shrubland), by the size of the patch of connected 2020 loss it belongs to
+(cells touching at edges or corners), and by how much of the cell Hansen
+marks as lost. Parts with fewer than 100 cells are shown as –.
+
+| Site | Both watch | Still tree cover: share / found | Grass, crop or shrub: share / found | Patches of 100+ cells: share / found | Patches of 1–4 cells: found | Best single score, picked after the fact |
+|---|---|---|---|---|---|---|
+| Pará, Brazil | 92 % | 99 % / 91 % | 1 % / 99 % | 78 % / 96 % | 64 % | VH drop, Sep–Nov: 91 % |
+| Oregon Coast Range | 62 % | 97 % / 60 % | 3 % / 76 % | 0 % / – | 35 % | coherence, Sep–Nov: 72 % |
+| Virginia | 67 % | 86 % / 63 % | 12 % / 92 % | 4 % / 75 % | 37 % | coherence, Sep–Nov: 66 % |
+| Riau, Sumatra | 43 % | 70 % / 40 % | 29 % / 48 % | 65 % / 42 % | 41 % | VV drop, Sep–Nov: 45 % |
+| Central Kalimantan | 58 % | 71 % / 45 % | 18 % / 90 % | 42 % / 81 % | 32 % | coherence, Sep–Nov: 59 % |
+| Congo basin, DR Congo | 61 % | 99 % / 61 % | 1 % / – | 0 % / – | 59 % | VV drop, Mar–May: 60 % |
+| Chiquitania, Bolivia | 80 % | 39 % / 54 % | 61 % / 96 % | 30 % / 80 % | 64 % | VH drop, Sep–Nov: 85 % |
+| Alberta, boreal | 75 % | 54 % / 63 % | 21 % / 89 % | 45 % / 79 % | 42 % | coherence, Sep–Nov: 74 % |
+| Sweden, boreal | 42 % | 100 % / 42 % | 0 % / – | 3 % / 70 % | 22 % | coherence, Sep–Nov: 53 % |
+| Georgia, pine | 39 % | 94 % / 35 % | 6 % / 91 % | 3 % / 42 % | 26 % | coherence, Sep–Nov: 39 % |
+| Mosquitia, Honduras | 40 % | 87 % / 35 % | 13 % / 69 % | 5 % / 38 % | 25 % | VH drop, Jun–Aug: 39 % |
+| Petén, Guatemala | 20 % | 89 % / 13 % | 11 % / 76 % | 47 % / 10 % | 28 % | VV drop, Jun–Aug: 49 % |
+
+- **Petén's clearings were not cut before the watch started.** If they
+  had been, the December–February baseline would already show them as
+  open ground. Only 0.3 % of them are as coherent in Dec–Feb as the top
+  1 % of stable forest, and 0.4 % as dark in VH, which is what chance
+  gives. The same check finds a large share already open in winter in
+  Riau (30 % on both signals) and Alberta (19 % and 30 %). In Riau that
+  fits the late year-of-loss label noted in section 4.8; in Alberta it
+  fits winter logging on frozen ground, though the labels carry no dates.
+- **Land that has become something else is found.** Where WorldCover
+  maps a 2020 loss cell as grassland, cropland or shrubland, the watch
+  finds 69–99 % of them at nine of the ten sites with enough to measure;
+  Riau, at 48 %, is the exception. Loss still mapped as tree cover is
+  found 13–91 % of the time. The map label alone is not the explanation:
+  in Pará and the Congo basin nearly all loss is still mapped as tree
+  cover, and the watch finds 91 % and 61 % of it.
+- **In Petén the big patches are the ones missed.** Everywhere else a
+  bigger patch is at least as easy to find as a small one: patches of
+  100 cells or more are found 96 % of the time in Pará, 80–81 % in
+  Chiquitania and Central Kalimantan and 79 % in Alberta. In Petén they
+  hold 47 % of the year's loss and are found 10 % of the time, against
+  28 % for patches of 1–4 cells.
+- **The radar barely moves.** Petén's 2020 loss cells are 0.7 dB darker
+  than stable forest in VH and in VV through March–August and within
+  0.15 dB of it by September–November, and their mean summer coherence is
+  0.06 against 0.04. Cleared cells at the frontier sites move far more:
+  3.8 dB darker in VH by Sep–Nov in Chiquitania, 1.9 dB in Pará, where
+  their Sep–Nov coherence is 0.14 against 0.04.
+- **More scores can hide the one that works.** The single seasonal score
+  that finds most of Petén's loss, chosen after looking, is the VV drop
+  in Jun–Aug, at 49 %. Watching it with the others lowers recall to 20 %
+  for both signals and 24 % for all three, because each added score
+  raises the rank every cell must reach to keep false alarms at 1 %. At
+  the other eleven sites the best single score picked after the fact
+  beats the watch by at most 11 points, and at five it does no better.
+  A score picked after looking is a ceiling, not a rule: chosen in
+  advance, the same rule would be wrong elsewhere.
+
+**What this likely means.** Large patches of loss that are still mapped
+as forest at the end of the year, and that change the radar this little,
+fit forest that was burned or killed and left standing better than
+forest cut down for pasture. The tile (17–18° N, 90–91° W) takes in most
+of Laguna del Tigre National Park, whose centre lies at 17.45° N,
+90.87° W (Ramsar). Guatemala's protected-areas agency CONAP recorded
+47,185 ha burned in that park in the January–May 2020 fire season, part
+of 104,415 ha across the Maya Biosphere Reserve, with the worst weeks
+from mid-April to mid-May (CONAP 2021). The tile's 2020 loss cells cover
+about 19,000 ha. Hansen does not record why tree cover went, so this is
+a likely explanation, not a measured one. GLAD's map of forest loss due
+to fire (Tyukavina et al. 2022), which labels the same Hansen loss pixels
+by cause, is the direct test, and a burned-area product over the tile is
+another; GLAD's server was not reachable from here (section 8), and no
+other burned-area source was tried.
+
+If it holds, it changes what Petén's low recall means. A clearing
+detector that misses forest dying on its feet is measuring the right
+thing badly, and any count of 2020 loss in the tile that reads it as
+conversion overstates clearing. For a reserve manager the useful split
+is the one this section makes: converted land, which the watch finds,
+and burned forest, which a fire map finds. Standing dead trunks and large
+branches still scatter at L-band, so NISAR may find standing burned
+forest hard too [PREDICTION, untested]. The result is
+`results/public-coherence/miss-anatomy.json`, written by
+`understory-miss-anatomy`.
+
+### 4.21 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.20 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1185,6 +1294,7 @@ step measured on the twelve sites [REAL]:
 | Which signal | Watch VV coherence and the VH backscatter drop together, every season | Mean recall 48 % to 57 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
+| What it will miss | Large losses still mapped as forest that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -1258,7 +1368,12 @@ Our real results speak to both, at area level:
   still at 1 % (section 4.17) [REAL]. Watching every 12-day pass rather
   than every season is the NISAR version of the same idea [PREDICTION,
   untested]. This is a measurement of how fast the evidence fades, which
-  applies to any rapid pasture conversion whoever is behind it.
+  applies to any rapid pasture conversion whoever is behind it. It does
+  not explain Petén: there most of the 2020 loss the watch misses sits in
+  large patches still mapped as forest, in a tile where the national
+  protected-areas agency recorded large fires that spring (section 4.20)
+  [REAL]. Counting that loss as conversion would overstate clearing, and
+  a fire map, not a sharper clearing detector, is what separates the two.
 - A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
   measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
   [REAL]. One coherence value per cell will therefore miss most cells a
@@ -1342,7 +1457,9 @@ breaks, before anyone commits to hardware.
 - **Loss without a cause.** Hansen records that tree cover went, not why.
   Fire, storms (Eta and Iota in Honduras, November 2020), clearing and
   plantation harvest are mixed in the 2020 class, and the explanations
-  offered in section 4.8 are likely, not measured.
+  offered in sections 4.8 and 4.20 are likely, not measured. GLAD's map
+  of forest loss due to fire (Tyukavina et al. 2022) would separate
+  fire from clearing, but its server was not reachable from here.
 - **Seasonal medians.** Each value is a median over a season's pairs, which
   is smoother than one pair. Single-pair detection will be noisier.
 - **Year of loss, not date.** Hansen gives the year a loss was first seen
@@ -1395,6 +1512,9 @@ make paper              # figures and Croissant metadata from the reports
 
 ## References
 
+- CONAP (2021). Monitoreo de incendios Reserva de Biosfera Maya,
+  temporada 2020. Consejo Nacional de Áreas Protegidas, Guatemala.
+  https://conap.gob.gt/wp-content/uploads/2021/09/12.-Monitoreo-de-incendios-Reserva-de-Biosfera-Maya-temporada-2020.pdf
 - Engert, J. E., et al. (2024). Ghost roads and the destruction of
   Asia-Pacific tropical forests. *Nature* 629, 370–375.
 - Hansen, M. C. et al. High-resolution global maps of 21st-century forest
@@ -1406,12 +1526,16 @@ make paper              # figures and Croissant metadata from the reports
   narco-deforestation. *Science* 343, 489–490.
 - NASA. NISAR mission requirements.
   https://science.nasa.gov/mission/nisar/mission-requirements
+- Ramsar Sites Information Service. Parque Nacional Laguna del Tigre,
+  site 488. https://rsis.ramsar.org/ris/488
 - Sesnie, S. E., et al. (2017). A spatio-temporal analysis of forest loss
   related to cocaine trafficking in Central America. *Environmental
   Research Letters* 12, 054015.
 - Tellman, B., et al. (2020). Illicit drivers of land use change:
   narcotrafficking and forest loss in Central America. *Global
   Environmental Change*, 102092.
+- Tyukavina, A., et al. (2022). Global trends of forest loss due to fire
+  from 2001 to 2019. *Frontiers in Remote Sensing* 3, 825190.
 - Zanaga, D. et al. ESA WorldCover 10 m 2020 v100 (2021).
   doi:10.5281/zenodo.5571936.
 - Zebker, H. A. and Villasenor, J. Decorrelation in interferometric radar
