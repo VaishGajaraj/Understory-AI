@@ -42,6 +42,7 @@ PRIOR_LOSS_SHARE = 0.05
 BANDS = ((0, 2), (2, 10), (10, None))
 LATER = {"2021": (21, 21), "2022-2023": (22, 23)}
 PRIOR = (1, 20)
+GROWING = ("spring", "summer", "fall")
 
 
 def band_name(lo: int, hi: int | None) -> str:
@@ -125,10 +126,39 @@ def lift(
     return out
 
 
+def first_alert_season(ranks: dict[str, np.ndarray], threshold: float) -> np.ndarray:
+    """Index into ``GROWING`` of the first season a cell's watch score passes ``threshold``.
+
+    Each season's score is the higher of its coherence and VH-drop ranks,
+    as in the two-signal watch; cells that never pass get -1.
+    """
+    import warnings
+
+    passed = []
+    for s in GROWING:
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", category=RuntimeWarning)
+            season = np.nanmax(np.stack([ranks[f"coherence {s}"], ranks[f"vh-drop {s}"]]), axis=0)
+        passed.append(np.nan_to_num(season, nan=-np.inf) > threshold)
+    stack = np.stack(passed)
+    return np.where(stack.any(axis=0), stack.argmax(axis=0), -1)
+
+
+def season_shares(first: np.ndarray, cells: np.ndarray) -> dict[str, Any]:
+    """Share of ``cells`` first flagged in each season, among those flagged at all."""
+    picked = first[cells]
+    picked = picked[picked >= 0]
+    out: dict[str, Any] = {"cells": int(picked.size)}
+    for i, s in enumerate(GROWING):
+        out[s] = round(float((picked == i).mean()), 4) if picked.size else None
+    return out
+
+
 def site_later_clearing(site: Site) -> dict[str, Any]:
     """Later clearing of forest the watch flags in 2020, by rate and later period, at one site."""
     from understory_core.alert_anatomy import site_inputs
     from understory_core.line_reading import recall_at_rate
+    from understory_core.two_signal_watch import BASELINE, signal_ranks
 
     inputs = site_inputs(site)
     if "status" in inputs:
@@ -144,6 +174,9 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
         )
         cut = {name: np.nan_to_num(v, nan=0.0) >= MIN_LOSS_FRACTION for name, v in later.items()}
     bands = band_masks(distance_to_loss(prior))
+    grow = {s: inputs["coherence"][s] for s in GROWING}
+    vh = {s: inputs["vh"][s] for s in (BASELINE, *GROWING)}
+    ranks = signal_ranks(grow, vh, stable)
     out: dict[str, Any] = {
         "site": site.name,
         "standing forest cells": int(standing.sum()),
@@ -156,6 +189,8 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
     for rate in RATES:
         threshold, found = recall_at_rate(score[cleared], score[stable], rate)
         flagged = score > threshold
+        first = first_alert_season(ranks, threshold)
+        never_cut = standing & ~np.logical_or.reduce(list(cut.values()))
         out["rates"].append(
             {
                 "false alarm rate": rate,
@@ -166,6 +201,14 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
                     for name, c in cut.items()
                 },
                 **{f"cut {name}": lift(flagged, c, standing, bands) for name, c in cut.items()},
+                "first alert season": {
+                    "2020 clearings": season_shares(first, cleared & flagged),
+                    **{
+                        f"forest cut {name}": season_shares(first, standing & flagged & c)
+                        for name, c in cut.items()
+                    },
+                    "forest not cut by 2023": season_shares(first, never_cut & flagged),
+                },
             }
         )
     return out

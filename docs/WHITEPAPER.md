@@ -302,7 +302,9 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     1.5–4.7 times as often as forest left alone at the same distance
     from old clearing, but the watch flags only 0.1–5.2 % of 2021's
     clearing, the sign fades by 2022–2023, and at three sites flagged
-    forest is cleared less often (section 4.48).
+    forest is cleared less often. Most of it comes from alerts in
+    September–November, which points to clearing in late 2020 that
+    Landsat dated to 2021 (section 4.48).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -3376,12 +3378,45 @@ What this shows:
   times the rate of forest left alone. Whatever raises those alerts is
   not forest about to be cleared.
 
+Two readings fit the fast fade: clearing that began late in 2020 but
+that Landsat first saw, and Hansen dated, in 2021; or work that comes
+before clearing, such as roads and landings, which could show at any
+time of year. To tell them apart we recorded the first season in which
+each flagged cell passed the threshold, and compared the share first
+flagged in September–November across four kinds of flagged cell, at
+1 % (cell counts in brackets; – where fewer than 50) [REAL]:
+
+| Site | 2020 clearings found | Forest cut in 2021 | Forest cut in 2022–2023 | Forest not cut by 2023 |
+|---|---|---|---|---|
+| Pará, Brazil | 45 % | 59 % (483) | 53 % (939) | 28 % |
+| Oregon Coast Range | 30 % | 55 % (109) | 12 % (75) | 20 % |
+| Virginia | 31 % | 73 % (62) | 48 % (64) | 23 % |
+| Riau, Sumatra | 21 % | 78 % (187) | 25 % (81) | 22 % |
+| Central Kalimantan | 22 % | 68 % (220) | 25 % (210) | 24 % |
+| Congo basin, DR Congo | 2 % | – (38) | 25 % (61) | 26 % |
+| Chiquitania, Bolivia | 38 % | 26 % (252) | 29 % (748) | 30 % |
+| Alberta, boreal | 24 % | 75 % (500) | 24 % (817) | 25 % |
+| Sweden, boreal | 35 % | 87 % (271) | 7 % (92) | 17 % |
+| Georgia, pine | 50 % | – (3) | – (28) | 28 % |
+| Mosquitia, Honduras | 13 % | – (21) | 66 % (80) | 27 % |
+| Petén, Guatemala | 5 % | – (19) | 23 % (131) | 24 % |
+
+Where flagged forest is cleared more often in 2021 and there are enough
+cells (Pará, Riau, Central Kalimantan, Alberta, Sweden, and Virginia and
+Oregon at 0.1 %), 55–87 % of the flagged forest cut in 2021 was first
+flagged in September–November, against 17–28 % of the false alarms that
+stay false and 21–45 % of the 2020 clearings found. Forest cut in
+2022–2023 at these sites shows no such excess, except in Pará (53 %)
+and Virginia (48 %, from 64 cells), and the Chiquitania, with no excess risk in 2021, shows none either (26 %).
+
 **What it means.** Part of what section 4 counts as false alarms is
 clearing a few months early, but only a small part, and only at some
-sites. Two readings fit the fast fade: clearing that began in 2020 but
-that Landsat first saw, and Hansen dated, in 2021; or work that comes
-just before clearing, such as roads and landings. These data cannot
-separate them [inferred]. For a user, a false alarm near the 1 % rate is
+sites. That it comes from the last season of the year points to
+clearing done in late 2020 and dated to 2021, when cloud, low sun or
+snow kept Landsat from seeing it before the year ended, rather than to
+work that comes long before clearing [inferred]. In Pará the later
+excess may also hold degradation or fire that comes before clearing.
+For a user, a false alarm near the 1 % rate is
 worth a second look the next year in the six sites above, and not
 elsewhere; it is not a forecast. At L-band, which sees through more of
 the canopy to the ground, work under the canopy may show earlier and

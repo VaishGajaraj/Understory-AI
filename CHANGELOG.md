@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **When the early sign comes.** `understory-later-clearing` now records
+  the first season each flagged cell passes the threshold. The excess
+  clearing in 2021 comes mostly from alerts in September–November,
+  pointing to late-2020 clearing that Landsat dated to 2021. Added to
+  whitepaper section 4.48 and finding 49.
+
 - **Are false alarms early warnings?** `understory-later-clearing`
   measures how often forest the watch flags in 2020 is cleared in 2021
   and in 2022–2023, against unflagged forest at the same distance from
