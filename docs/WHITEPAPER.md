@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.25.
+can start with the recipe in section 4.26.
 
 ## Abstract
 
@@ -170,6 +170,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     Congo basin, where 87 % of clearing sits in patches of 1–4 cells. How
     much of the stable-forest false alarm a 4-cell minimum removes
     predicts which way it goes (section 4.24).
+26. One year of radar cannot sort a site's alerts better than a simple
+    rule. Trained on eleven other forests, a fit on twelve seasonal
+    values tells alerts on 2020 loss from alerts on old open land with an
+    AUC of 0.69–0.93, but at the same recall keeps no larger a share of
+    new loss than dropping cells already open in winter, at ten of twelve
+    sites. In the Congo basin neither can tell land cleared again from
+    fallow from older fields (section 4.25).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1634,9 +1641,65 @@ clearings [PREDICTION, untested].
 The result is `results/public-coherence/patch-filter.json`, written by
 `understory-patch-filter`.
 
-### 4.25 Putting it together: a recipe, and what each choice costs
+### 4.25 Can the radar sort its own alerts?
 
-Sections 4.1–4.24 each answered one question. Together they give a recipe
+Section 4.22 found that most of a whole site's alerts land on old
+clearings and farmland, and that a forest mask fixes that but drops land
+cleared again from fallow, which in the Congo basin is most of the year's
+flagged loss. A mask needs a past-loss map; the radar-only fix, dropping
+cells already open in December–February, is a single rule. This section
+asks whether the whole year's radar pattern sorts the alerts better:
+among the cells the watch flags, does it tell cells with 2020 loss from
+old clearings and land that was not forest in 2000 [REAL]?
+
+**Method.** Each of twelve layers (coherence, VH and VV backscatter in
+each season) is scored against the site's own stable forest, as its
+distance from the stable-forest median in interquartile ranges. A
+straight-line fit of "has 2020 loss" on the twelve scores is tested two
+ways: fit on the western half of a tile's alerts and tested on the
+eastern half, which needs a local loss map to train on; and fit on the
+other eleven sites and tested on the whole of this one, which needs no
+loss map for the site being watched. To compare it with the winter rule
+fairly, the fitted score is cut where it keeps the same share of the
+alerts on 2020 loss as the rule does, and the two are compared on what
+share of the alerts they keep is 2020 loss.
+
+| Fit on | AUC, 2020 loss vs old open land | Share of kept alerts on 2020 loss, against the winter rule at the same recall |
+|---|---|---|
+| The other eleven sites | 0.69–0.93 (Congo basin 0.56) | Within 4 points at ten sites; Alberta 15 % to 30 %, Georgia 28 % to 17 % |
+| The other half of the same tile | 0.83–0.96 (Congo basin 0.64) | 5–32 points better at eight sites (Virginia 40 % to 71 %, Alberta 21 % to 47 %); no better at the other four |
+
+- **Without a local loss map, the fit adds nothing reliable.** Trained
+  on eleven other forests, the twelve-value fit sorts the alerts about
+  as well as the one-line winter rule at ten sites, better in one and
+  worse in one. Most of what one year of radar knows about whether a
+  flagged cell is new is whether it was already open before the year
+  began.
+- **With a local loss map it does better, but then a mask is
+  available.** Trained on half of the same tile, it lifts the share of
+  kept alerts on 2020 loss by 5–32 points at eight sites. A user with
+  that map can also build the forest mask of section 4.22, which puts
+  40–73 % of alerts on 2020 loss at eleven sites and keeps every 2020
+  clearing.
+- **The Congo basin cannot be sorted.** Land cleared again from fallow
+  in 2020 and fallow fields cleared in earlier years look the same to a
+  year of C-band data (AUC 0.56 across sites, 0.64 within the tile). The
+  site where a past-loss mask does the most harm is the one where the
+  radar cannot take its place.
+
+**What it means.** Where no past-loss map exists, the winter rule is as
+good as a model trained elsewhere and far simpler to explain. Where a map
+exists, use the mask and say which (section 4.22). Telling new clearing
+from old in rotating smallholder farming needs either a finer cell or a
+longer record; NISAR's 12-day revisit gives dates within the year, which
+may separate a field cleared this season from one cleared last year
+[PREDICTION, untested]. The result is
+`results/public-coherence/alert-sorting.json`, written by
+`understory-alert-sorting`.
+
+### 4.26 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.25 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1656,6 +1719,7 @@ step measured on the twelve sites [REAL]:
 | Where to watch | Watch only a forest mask, and say which | 40–73 % of alerts fall on 2020 loss, against 3–14 % with no mask; no 2020 clearing lost | Drops forest cleared again from fallow: 84 % of the alerts on 2020 loss in the Congo basin, where a mask that keeps regrown fallow does better | 4.22 |
 | Dating old cuts | Fit the year of loss on one year's seasonal coherence and backscatter | In managed forest, half to two-thirds of cuts dated within 3 years (median error 2–3 years) | No better than a guess in tropical and frontier forest | 4.23 |
 | Minimum patch size | Keep only alerts in groups of 4–8 touching cells, and lower the threshold to hold the false-alarm rate | 2–14 points more clearing found at seven sites, where a 4-cell minimum removes a quarter or more of stable-forest false alarms | 1–11 points fewer where clearings are smallholder plots or false alarms come in groups; no help with old clearings | 4.24 |
+| Sorting alerts with no map | Drop cells already open in December–February | As good as a twelve-value model trained on eleven other forests at ten of twelve sites | Cannot sort the Congo basin's re-cleared fallow; a forest mask does better where a past-loss map exists | 4.22, 4.25 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

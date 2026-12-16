@@ -435,6 +435,14 @@ earlier seasons.
     where a 4-cell minimum removes 27–59 % of stable-forest false alarms
     at the plain threshold, and not where it removes 8–22 % or where
     clearings are tiny (Congo basin) (`patch-filter.json`).
+40. **A model does not sort alerts better than the winter rule.** A
+    straight-line fit of "has 2020 loss" on twelve seasonal scores
+    (coherence, VH, VV against stable forest), trained on the other
+    eleven sites, separates alerts on 2020 loss from alerts on old open
+    land with AUC 0.69–0.93 (Congo basin 0.56). At the recall of the rule
+    "drop cells open in Dec–Feb", it keeps a share of new loss within 4
+    points of the rule at ten sites. Trained on the west half of the same
+    tile it is 5–32 points better at eight (`alert-sorting.json`).
 
 ## What this means for the detector
 
