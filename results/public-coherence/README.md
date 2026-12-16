@@ -469,6 +469,12 @@ earlier seasons.
     cut-off tuned on the other sites, gains 3.2 points of loss area on
     average (patch filter alone 2.7) and loses up to 9.5 (Sweden). Only
     the Congo basin stands out, at 31–48 % lone (`label-free-choice.json`).
+46. **Twelve days is the right wait at C-band.** Sep–Nov coherence at 12
+    days finds the most 2020 clearings at 1 % false alarms, or within 2
+    points, at ten of twelve sites; 24 days finds 4–35 points less at
+    nine, and 6 days loses to 12 on the same cells at three of five. The
+    fitted decay time finds 40 % in Riau against 28 %
+    (`repeat-interval.json`).
 
 ## What this means for the detector
 

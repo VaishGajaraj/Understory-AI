@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.31.
+can start with the recipe in section 4.32.
 
 ## Abstract
 
@@ -207,6 +207,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     on one half of Sweden. It does single out the Congo basin, where more
     than 30 % of top alerts are lone cells and the ring is the right step
     (section 4.30).
+32. At C-band, 12 days is the right wait for one pair. It finds the most
+    clearings, or within 2 points of the most, at ten of twelve sites, and
+    a 24-day pair, what a missed pass leaves, finds 4–35 points less at
+    nine. Shorter is not better: 6-day pairs lose to 12 at three of five
+    sites that have them (section 4.31).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community four
@@ -2027,9 +2032,78 @@ how the two steps work. The result is
 `results/public-coherence/label-free-choice.json`, written by
 `understory-label-free-choice`.
 
-### 4.31 Putting it together: a recipe, and what each choice costs
+### 4.31 Is 12 days the right wait?
 
-Sections 4.1–4.30 each answered one question. Together they give a recipe
+Every result so far uses 12-day coherence, because 12 days is NISAR's
+repeat cycle. The Sentinel-1 data set also gives each season's coherence
+at 6, 18, 24, 36 and 48 days, and the time constant τ of an exponential
+decay fitted to them. A missed pass turns a 12-day pair into a 24-day one,
+and other missions repeat at other intervals, so it matters whether 12
+days is a good wait or only the one NISAR happens to have. We scored each
+interval as in section 4.8: September–November coherence, 2020 clearings
+against stable forest, recall at 1 % false alarms [REAL]. 6- and 18-day
+values exist only where Sentinel-1A and B both flew, at five sites,
+covering half the tile in Chiquitania and Petén, so each 6-day figure is set
+beside 12 days on the same cells:
+
+| Site | 6 days (12 days, same cells) | 12 days | 24 days | 48 days | Fitted τ |
+|---|---|---|---|---|---|
+| Pará, Brazil | 91 % (81 %) | 81 % | 61 % | 16 % | 90 % |
+| Oregon Coast Range | — | 69 % | 56 % | 19 % | 71 % |
+| Virginia | — | 62 % | 68 % | 37 % | 53 % |
+| Riau, Sumatra | — | 28 % | 14 % | 1 % | 40 % |
+| Central Kalimantan | — | 57 % | 50 % | 43 % | 58 % |
+| Congo basin, DR Congo | — | 5 % | 1 % | 0.4 % | 5 % |
+| Chiquitania, Bolivia | 53 % (62 %) | 25 % | 12 % | 4 % | 16 % |
+| Alberta, boreal | 59 % (70 %) | 70 % | 35 % | 58 % | 53 % |
+| Sweden, boreal | 50 % (53 %) | 53 % | 39 % | 23 % | 49 % |
+| Georgia, pine | — | 38 % | 34 % | 27 % | 32 % |
+| Mosquitia, Honduras | — | 10 % | 9 % | 8 % | 9 % |
+| Petén, Guatemala | 3 % (3 %) | 4 % | 3 % | 1 % | 1 % |
+
+What this shows:
+
+- **12 days is the best single wait, or within 2 points of it, at ten of
+  the twelve sites.** The exceptions are Pará, where 6 days finds 10
+  points more, and Virginia, where 24 days finds 5 more. The 12-day row
+  reproduces section 4.8.
+- **A missed pass is expensive.** A 24-day pair finds 4–35 points less at
+  nine sites, most in Alberta (35), Pará (20), Riau and Sweden (14 each).
+  The clearing signal itself fades: in Pará the median coherence of 2020
+  clearings is 0.19 at 6 days, 0.12 at 12, 0.07 at 24 and 0.05 at 48,
+  while stable forest sits at 0.04 throughout. Cleared ground in a wet
+  autumn does not stay still for long at C-band. Virginia is the
+  exception because its stable forest fades faster than its clearings
+  (0.10 to 0.06 from 12 to 24 days, against 0.26 to 0.18).
+- **Shorter is not better.** Where 6-day values exist, 12 days finds more
+  on the same cells in Chiquitania (9 points), Alberta (12) and Sweden
+  (3), because forest is also more coherent over 6 days (Alberta's stable
+  forest: 0.15 at 6 days, 0.10 at 12).
+- **The fitted decay helps in Riau.** τ finds 40 % of Riau's clearings
+  against 28 % for 12 days, and 90 % against 81 % in Pará; it ties in
+  Oregon and Central Kalimantan and loses 1–17 points elsewhere. At sites
+  without 6-day values τ is fitted from 12–48 days alone, so a 12-day
+  mission could compute it from one season of its own pairs.
+- **One oddity is unexplained.** Alberta's 24-day value (35 %) is below
+  its 36- and 48-day values (58 %). The data set does not say how many
+  pairs went into each interval, which is the likeliest cause.
+
+**What it means.** At C-band, NISAR's 12-day cycle is the right wait for
+one pair, and a skipped pass should be scored against a 24-day threshold
+of its own and expected to find less: a quarter to a half less in Pará,
+Riau, Sweden and Alberta. Where fast regrowth hides clearings,
+as in Riau, a season's decay fit is worth trying beside the single pair.
+L-band loses coherence more slowly on both forest and cleared ground, so
+the cost of a missed pass should be smaller for NISAR; comparing 12- and
+24-day GUNW pairs over the same clearings with the script in section 8
+would measure it [PREDICTION, untested]. These are seasonal medians, so
+the levels are optimistic, as in section 4.3. The result is
+`results/public-coherence/repeat-interval.json`, written by
+`understory-repeat-interval`.
+
+### 4.32 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.31 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2056,6 +2130,7 @@ step measured on the twelve sites [REAL]:
 | Clearing edges | Flag cells touching an alert at a looser threshold (95 % of stable forest), raising the strict one to hold 1 % false alarms | 1–10 more points of loss area at nine sites; helps the Congo basin, where the patch filter hurts | 4–9 points fewer in Oregon, Sweden and Petén; the connected textbook version cannot hold the rate at most sites | 4.28 |
 | Which clean-up step | Choose among none, a 4-cell minimum and a one-cell ring on labelled ground about the size of the watched area | 4.1 points more loss area on average, never more than 1 point lost | Needs a loss map for part of the region; with none, use no step and give up about 4 points | 4.29 |
 | Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 10; labels do better | 4.30 |
+| How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–35 points less at nine sites | 4.31 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 
