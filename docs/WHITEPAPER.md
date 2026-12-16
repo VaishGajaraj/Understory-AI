@@ -2912,6 +2912,8 @@ target plus 2019's clearing share (section 4.40) [REAL]:
 False alarms are the median over the draws, on stable forest. With
 clean labels they are within a fifth of the target at every site.
 
+![For each site, the share of 2020 clearings found at a 0.1 % target with the threshold set on stable forest known after the fact, on forest standing last year, or on that forest with the rate raised by 2019's clearing](figures/real-label-timing.svg)
+
 What this shows:
 
 - **Labels from forest standing last year are little better than no

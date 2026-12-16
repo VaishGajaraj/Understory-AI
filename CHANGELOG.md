@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Figure for section 4.42.** `real-label-timing` plots, per site, the
+  recall at a 0.1 % target when the threshold is set on stable forest
+  known after the fact, on forest standing last year, and on that
+  forest with the rate raised by 2019's clearing. It is drawn from
+  `standing-labels.json` and embedded in the whitepaper.
 - **Who can use sections 4.41 and 4.42.** The whitepaper gains lesson 26
   (a strict rate is only as good as this year's labels), a limitation
   saying most labelled recalls use labels known after the fact, and

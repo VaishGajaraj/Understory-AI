@@ -210,6 +210,32 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/standing-labels.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "trials": [
+                        {
+                            "labelled cells": 16000,
+                            "false alarm rate": 0.001,
+                            "clean labels": {"median false alarms": 0.001, "mean recall": 0.4},
+                            "standing last year": {
+                                "median false alarms": 0.0003,
+                                "mean recall": 0.05,
+                            },
+                            "standing last year, trimmed": {
+                                "median false alarms": 0.01,
+                                "mean recall": 0.45,
+                            },
+                        }
+                    ],
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 

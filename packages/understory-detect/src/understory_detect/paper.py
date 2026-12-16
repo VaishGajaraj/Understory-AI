@@ -1376,6 +1376,94 @@ def real_operating_points(benchmarks: Path) -> Figure | None:
     return Figure("real-operating-points", title, caption, [path], svg.render(title), rows)
 
 
+LABEL_DESIGNS = ("clean labels", "standing last year", "standing last year, trimmed")
+LABEL_DESIGN_NAMES = (
+    "Stable forest known after the fact",
+    "Forest standing last year",
+    "Last year's forest, rate raised by 2019's clearing",
+)
+LABEL_CELLS = 16000
+LABEL_RATE = 0.001
+
+
+def real_label_timing(benchmarks: Path) -> Figure | None:
+    """Recall at 0.1 % false alarms, by which labels set the threshold."""
+    path = benchmarks.parent / "results" / "public-coherence" / "standing-labels.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        trial = next(
+            (
+                t
+                for t in site.get("trials", [])
+                if t["labelled cells"] == LABEL_CELLS and t["false alarm rate"] == LABEL_RATE
+            ),
+            None,
+        )
+        if trial is None or not all(d in trial for d in LABEL_DESIGNS):
+            continue
+        row: dict[str, Any] = {"site": site["site"]}
+        for design in LABEL_DESIGNS:
+            row[f"recall, {design}"] = trial[design]["mean recall"]
+            row[f"false alarms, {design}"] = trial[design]["median false alarms"]
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["recall, clean labels"])
+    title = "Real C-band: a strict threshold needs labels checked for the year being watched"
+    row_h, top, left, plot_w = 22, 108, 170, 560
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, list(zip(LABEL_DESIGN_NAMES[:2], SERIES[:2], strict=True)))
+    svg.legend(16, 66, [(LABEL_DESIGN_NAMES[2], SERIES[2])])
+    axes = Axes(svg, left, top, plot_w, plot_h, (0.0, 1.0), (0.0, 1.0))
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, GRID)
+        svg.text(
+            x,
+            top + plot_h + 16,
+            f"{round(tick * 100):d}%",
+            size=10,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Share of 2020 clearings found at a 0.1 % false-alarm target",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        xs = [axes.sx(row[f"recall, {d}"]) for d in LABEL_DESIGNS]
+        svg.line(min(xs), y, max(xs), y, AXIS, 2)
+        for k, x in enumerate(xs):
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "16,000 labelled cells, 50 draws; the raised rate gives 3-30 times the target's false "
+        "alarms.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the share of 2020 clearings the two-signal watch finds at a 0.1 % "
+        "target when its threshold is set on stable forest known after the fact, on forest "
+        "standing at the end of 2019, or on that forest with the rate raised by 2019's clearing."
+    )
+    return Figure("real-label-timing", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1390,6 +1478,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_patch_filter,
     real_cell_size,
     real_operating_points,
+    real_label_timing,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1405,6 +1494,7 @@ FIGURE_NAMES = [
     "real-patch-filter",
     "real-cell-size",
     "real-operating-points",
+    "real-label-timing",
 ]
 
 
