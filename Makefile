@@ -130,6 +130,7 @@ public-coherence:
 	uv run understory-cband-priors --dir results/public-coherence
 	uv run understory-finding-ranges --dir results/public-coherence
 	uv run understory-operating-points --dir results/public-coherence
+	uv run understory-tile-alert-rates --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

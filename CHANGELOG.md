@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Whole-tile alerts at stricter rates.** `understory-tile-alert-rates`
+  flags every cell of each tile at the four false-alarm rates of section
+  4.37, with no mask and inside the section 4.22 forest mask. A stricter
+  rate leaves the unmasked share of alerts on 2020 loss about where it
+  was; inside the mask it rises to 72–96 % at 0.1 %. Whitepaper section
+  4.38 and finding 39; the recipe moves to section 4.39.
+
 - **Figure for section 4.37.** `understory-paper figures` draws
   `real-operating-points`, the two-signal watch's recall at 1 % and
   0.1 % false alarms by site, and the whitepaper embeds it; `make paper`
