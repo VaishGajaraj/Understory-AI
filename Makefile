@@ -115,6 +115,7 @@ paper:
 	@# The whitepaper embeds the real-data figure; it must match what the reports draw.
 	cmp paper/figures/real-clearing-coherence.svg docs/figures/real-clearing-coherence.svg
 	cmp paper/figures/real-partial-clearing.svg docs/figures/real-partial-clearing.svg
+	cmp paper/figures/real-threshold-choice.svg docs/figures/real-threshold-choice.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

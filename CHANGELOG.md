@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **One recipe, with what each choice costs.** Whitepaper section 4.16
+  pulls sections 4.1–4.15 into a decision table, and a new real-data
+  figure, `real-threshold-choice`, shows false alarms and recall for a
+  threshold set 50 km away against one set on the watched forest itself.
 - **Three ways to fix a borrowed threshold, tested.**
   `understory-matched-calibration` tries matching the calibration sample
   to the watched forest's edges, shifting the threshold by the watched

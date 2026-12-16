@@ -18,7 +18,8 @@ result:
   one says what measurement would confirm or reject it.
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
-why and what it would take.
+why and what it would take. Readers who want the practical upshot first
+can start with the recipe in section 4.16.
 
 ## Abstract
 
@@ -879,6 +880,36 @@ so that the sample's top tail is less made up of the clearings being
 looked for. The result is
 `results/public-coherence/matched-calibration.json`, written by
 `understory-matched-calibration`.
+
+### 4.16 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.15 each answered one question. Together they give a recipe
+for a C-band coherence monitor of closed forest, with the price of each
+step measured on the twelve sites [REAL]:
+
+| Decision | What we found | What it gets | What it costs | Section |
+|---|---|---|---|---|
+| Which way to look | Clearing raises 12-day coherence at C-band | Finds clearings a loss-only score misses | Nothing measured | 4.1 |
+| When to look | Rank every season against its own stable forest and keep each cell's most unusual season | Recall doubles where loss is seasonal or small (Mosquitia, Petén, Riau, the Congo basin) | 0–8 points where clearing is wholesale | 4.10 |
+| What to calibrate on | About 1,000 stable cells scattered across the watched area, edges included | False alarms within a factor of two of the target in 96–100 % of draws | A block of intact forest gives 3–11 times the target | 4.11 |
+| Where to calibrate | Inside the area being watched | Keeps the false-alarm promise | A threshold set 50 km away gives 2.5–8 times the target at half the sites | 4.14 |
+| With no labels for the watched area | Set the threshold on the watched forest itself | At or under 1 % false alarms at all twelve sites | Mean recall 46 % to 29 % | 4.15 |
+| Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
+| Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
+| What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
+
+![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
+
+The figure shows the one choice the recipe cannot make for a user. With
+no labelled forest in the watched area, a borrowed threshold finds more
+and can give up to eight times the false alarms with no warning, while a
+self-set one keeps its promise and finds less where forest is being cut
+fast. Which is right depends on what a false alarm costs the person
+acting on it: a field visit, a supply-chain query, or a report that
+names a place. Every number in the table is a 2020 C-band seasonal
+median; NISAR's 12-day L-band passes will change the levels, and the
+script in section 8 is how to find out by how much [PREDICTION,
+untested].
 
 ## 5. Synthetic results [SYNTHETIC]
 
