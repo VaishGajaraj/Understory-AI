@@ -374,6 +374,10 @@ earlier seasons.
     coherence watch, 28 % with cleaning alone and 25 % with the second
     signal alone. False alarms stay at 0.16–0.85 %
     (`two-signal-sequential.json`).
+33. **A third signal adds little on average.** Adding the VV backscatter
+    drop to the two-signal watch moves mean recall from 56.5 % to 57.0 %:
+    up 10 points in Riau and 7 in the Congo basin, down 2–4 in Oregon,
+    Georgia and Alberta (`two-signal-watch.json`, `three watch`).
 
 ## What this means for the detector
 

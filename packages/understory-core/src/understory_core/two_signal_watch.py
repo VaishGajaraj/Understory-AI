@@ -47,12 +47,15 @@ def signal_ranks(
     coherence: dict[str, np.ndarray],
     vh: dict[str, np.ndarray],
     stable: np.ndarray,
+    vv: dict[str, np.ndarray] | None = None,
 ) -> dict[str, np.ndarray]:
-    """Per-season ranks against stable forest: coherence, and VH drop since winter."""
+    """Per-season ranks against stable forest: coherence, VH drop and, if given, VV drop."""
     ranks: dict[str, np.ndarray] = {}
     for s in GROWING:
         ranks[f"coherence {s}"] = stable_rank(coherence[s], stable)
         ranks[f"vh-drop {s}"] = stable_rank(vh[BASELINE] - vh[s], stable)
+        if vv is not None:
+            ranks[f"vv-drop {s}"] = stable_rank(vv[BASELINE] - vv[s], stable)
     return ranks
 
 
@@ -66,7 +69,7 @@ def watch_scores(ranks: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
 
     coherence = [f"coherence {s}" for s in GROWING]
     vh_drop = [f"vh-drop {s}" for s in GROWING]
-    return {
+    scores = {
         "coherence year-end": ranks["coherence fall"],
         "vh-drop year-end": ranks["vh-drop fall"],
         "both year-end": peak(["coherence fall", "vh-drop fall"]),
@@ -74,6 +77,11 @@ def watch_scores(ranks: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
         "vh-drop watch": peak(vh_drop),
         "both watch": peak(coherence + vh_drop),
     }
+    if "vv-drop fall" in ranks:
+        vv_drop = [f"vv-drop {s}" for s in GROWING]
+        scores["vv-drop watch"] = peak(vv_drop)
+        scores["three watch"] = peak(coherence + vh_drop + vv_drop)
+    return scores
 
 
 def compare(
@@ -112,6 +120,7 @@ def site_two_signal(site: Site) -> dict[str, Any]:
     masks = loss_history_masks(read_hansen(site))
     coherence: dict[str, np.ndarray] = {}
     vh: dict[str, np.ndarray] = {}
+    vv: dict[str, np.ndarray] = {}
     for s in GROWING:
         layer = read_gssic(site, s, f"COH{DETECTION_INTERVAL_DAYS:02d}", "vv")
         if layer is None:
@@ -122,10 +131,14 @@ def site_two_signal(site: Site) -> dict[str, Any]:
         if layer is None:
             return {"site": site.name, "status": f"no-vh-{s}"}
         vh[s] = layer
+        layer = read_gssic(site, s, "AMP", "vv")
+        if layer is None:
+            return {"site": site.name, "status": f"no-vv-{s}"}
+        vv[s] = layer
     valid = np.ones(masks[STABLE].shape, bool)
-    for layer in (*coherence.values(), *vh.values()):
+    for layer in (*coherence.values(), *vh.values(), *vv.values()):
         valid &= np.isfinite(layer)
-    ranks = signal_ranks(coherence, vh, masks[STABLE] & valid)
+    ranks = signal_ranks(coherence, vh, masks[STABLE] & valid, vv)
     return {
         "site": site.name,
         **compare(
@@ -171,6 +184,7 @@ def main(argv: list[str] | None = None) -> int:
                 "signals": {
                     "coherence": "12-day VV coherence, ranked against the season's stable forest",
                     "vh-drop": "VH backscatter drop since Dec-Feb (dB), ranked the same way",
+                    "vv-drop": "VV backscatter drop since Dec-Feb (dB), ranked the same way",
                 },
                 "negative": STABLE,
                 "positive": CLEARING,
