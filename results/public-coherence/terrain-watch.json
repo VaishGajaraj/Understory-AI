@@ -1,0 +1,809 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "local incidence": "mean over the Sentinel-1 passes covering each cell, from the coherence data set's per-pass incidence layers",
+  "classes": {
+    "facing the radar": [
+      0.0,
+      30.0
+    ],
+    "level": [
+      30.0,
+      45.0
+    ],
+    "facing away": [
+      45.0,
+      91.0
+    ]
+  },
+  "min cleared cells for recall": 50,
+  "min forest share for its own threshold": 0.02,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "passes": [
+        "039D",
+        "141D"
+      ],
+      "forest cells with incidence": 882315,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        28.0,
+        37.0,
+        47.0
+      ],
+      "classes with their own threshold": [
+        "facing the radar",
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.2781,
+        "false alarms on stable forest": 0.0024,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0779,
+            "cleared cells": 715,
+            "false alarms on stable forest": 0.0054,
+            "2020 clearings found": 0.3916
+          },
+          "level": {
+            "share of forest": 0.8217,
+            "cleared cells": 18932,
+            "false alarms on stable forest": 0.002,
+            "2020 clearings found": 0.2791
+          },
+          "facing away": {
+            "share of forest": 0.1004,
+            "cleared cells": 2978,
+            "false alarms on stable forest": 0.0037,
+            "2020 clearings found": 0.2441
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.2832,
+        "false alarms on stable forest": 0.0023,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0779,
+            "cleared cells": 715,
+            "false alarms on stable forest": 0.0044,
+            "2020 clearings found": 0.4671
+          },
+          "level": {
+            "share of forest": 0.8217,
+            "cleared cells": 18932,
+            "false alarms on stable forest": 0.002,
+            "2020 clearings found": 0.2914
+          },
+          "facing away": {
+            "share of forest": 0.1004,
+            "cleared cells": 2978,
+            "false alarms on stable forest": 0.0031,
+            "2020 clearings found": 0.1867
+          }
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "passes": [
+        "035A",
+        "137A"
+      ],
+      "forest cells with incidence": 596350,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        18.0,
+        38.5,
+        61.0
+      ],
+      "classes with their own threshold": [
+        "facing the radar",
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.3849,
+        "false alarms on stable forest": 0.0037,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.2248,
+            "cleared cells": 2057,
+            "false alarms on stable forest": 0.0036,
+            "2020 clearings found": 0.2868
+          },
+          "level": {
+            "share of forest": 0.4678,
+            "cleared cells": 4488,
+            "false alarms on stable forest": 0.004,
+            "2020 clearings found": 0.4354
+          },
+          "facing away": {
+            "share of forest": 0.3074,
+            "cleared cells": 2706,
+            "false alarms on stable forest": 0.0035,
+            "2020 clearings found": 0.3758
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.3862,
+        "false alarms on stable forest": 0.0037,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.2248,
+            "cleared cells": 2057,
+            "false alarms on stable forest": 0.0045,
+            "2020 clearings found": 0.3452
+          },
+          "level": {
+            "share of forest": 0.4678,
+            "cleared cells": 4488,
+            "false alarms on stable forest": 0.0034,
+            "2020 clearings found": 0.3902
+          },
+          "facing away": {
+            "share of forest": 0.3074,
+            "cleared cells": 2706,
+            "false alarms on stable forest": 0.0035,
+            "2020 clearings found": 0.4109
+          }
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "passes": [
+        "004A",
+        "077A"
+      ],
+      "forest cells with incidence": 507510,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        30.5,
+        39.0,
+        50.0
+      ],
+      "classes with their own threshold": [
+        "facing the radar",
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.4915,
+        "false alarms on stable forest": 0.0023,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0406,
+            "cleared cells": 100,
+            "false alarms on stable forest": 0.008,
+            "2020 clearings found": 0.47
+          },
+          "level": {
+            "share of forest": 0.8173,
+            "cleared cells": 6837,
+            "false alarms on stable forest": 0.002,
+            "2020 clearings found": 0.492
+          },
+          "facing away": {
+            "share of forest": 0.1422,
+            "cleared cells": 518,
+            "false alarms on stable forest": 0.0023,
+            "2020 clearings found": 0.4884
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.4797,
+        "false alarms on stable forest": 0.0026,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0406,
+            "cleared cells": 100,
+            "false alarms on stable forest": 0.0064,
+            "2020 clearings found": 0.54
+          },
+          "level": {
+            "share of forest": 0.8173,
+            "cleared cells": 6837,
+            "false alarms on stable forest": 0.0019,
+            "2020 clearings found": 0.4675
+          },
+          "facing away": {
+            "share of forest": 0.1422,
+            "cleared cells": 518,
+            "false alarms on stable forest": 0.005,
+            "2020 clearings found": 0.6293
+          }
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "passes": [
+        "069A",
+        "091D"
+      ],
+      "forest cells with incidence": 204603,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        38.0,
+        40.0,
+        41.0
+      ],
+      "classes with their own threshold": [
+        "level"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.1209,
+        "false alarms on stable forest": 0.0016,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0002,
+            "cleared cells": 1,
+            "false alarms on stable forest": 0.0
+          },
+          "level": {
+            "share of forest": 0.9915,
+            "cleared cells": 12699,
+            "false alarms on stable forest": 0.0016,
+            "2020 clearings found": 0.1213
+          },
+          "facing away": {
+            "share of forest": 0.0083,
+            "cleared cells": 46,
+            "false alarms on stable forest": 0.0
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.1204,
+        "false alarms on stable forest": 0.0016,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0002,
+            "cleared cells": 1,
+            "false alarms on stable forest": 0.0
+          },
+          "level": {
+            "share of forest": 0.9915,
+            "cleared cells": 12699,
+            "false alarms on stable forest": 0.0016,
+            "2020 clearings found": 0.1201
+          },
+          "facing away": {
+            "share of forest": 0.0083,
+            "cleared cells": 46,
+            "false alarms on stable forest": 0.0016
+          }
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "passes": [
+        "003D"
+      ],
+      "forest cells with incidence": 649687,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        34.0,
+        39.0,
+        46.0
+      ],
+      "classes with their own threshold": [
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.4843,
+        "false alarms on stable forest": 0.0024,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.008,
+            "cleared cells": 26,
+            "false alarms on stable forest": 0.0024
+          },
+          "level": {
+            "share of forest": 0.9185,
+            "cleared cells": 7479,
+            "false alarms on stable forest": 0.0024,
+            "2020 clearings found": 0.4938
+          },
+          "facing away": {
+            "share of forest": 0.0735,
+            "cleared cells": 244,
+            "false alarms on stable forest": 0.0027,
+            "2020 clearings found": 0.2377
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.4763,
+        "false alarms on stable forest": 0.0025,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.008,
+            "cleared cells": 26,
+            "false alarms on stable forest": 0.0063
+          },
+          "level": {
+            "share of forest": 0.9185,
+            "cleared cells": 7479,
+            "false alarms on stable forest": 0.0023,
+            "2020 clearings found": 0.4779
+          },
+          "facing away": {
+            "share of forest": 0.0735,
+            "cleared cells": 244,
+            "false alarms on stable forest": 0.0049,
+            "2020 clearings found": 0.4549
+          }
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "passes": [
+        "065D"
+      ],
+      "forest cells with incidence": 1205382,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        33.0,
+        39.0,
+        45.0
+      ],
+      "classes with their own threshold": [
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.5688,
+        "false alarms on stable forest": 0.0085,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0098,
+            "cleared cells": 15,
+            "false alarms on stable forest": 0.0124
+          },
+          "level": {
+            "share of forest": 0.9265,
+            "cleared cells": 1883,
+            "false alarms on stable forest": 0.0083,
+            "2020 clearings found": 0.5672
+          },
+          "facing away": {
+            "share of forest": 0.0637,
+            "cleared cells": 29,
+            "false alarms on stable forest": 0.0105
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.5703,
+        "false alarms on stable forest": 0.0084,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0098,
+            "cleared cells": 15,
+            "false alarms on stable forest": 0.0093
+          },
+          "level": {
+            "share of forest": 0.9265,
+            "cleared cells": 1883,
+            "false alarms on stable forest": 0.0084,
+            "2020 clearings found": 0.5682
+          },
+          "facing away": {
+            "share of forest": 0.0637,
+            "cleared cells": 29,
+            "false alarms on stable forest": 0.0096
+          }
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "passes": [
+        "010D",
+        "112D"
+      ],
+      "forest cells with incidence": 943995,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        32.0,
+        39.0,
+        45.0
+      ],
+      "classes with their own threshold": [
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.5231,
+        "false alarms on stable forest": 0.0041,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0122,
+            "cleared cells": 42,
+            "false alarms on stable forest": 0.0109
+          },
+          "level": {
+            "share of forest": 0.9282,
+            "cleared cells": 8892,
+            "false alarms on stable forest": 0.004,
+            "2020 clearings found": 0.5294
+          },
+          "facing away": {
+            "share of forest": 0.0596,
+            "cleared cells": 546,
+            "false alarms on stable forest": 0.0049,
+            "2020 clearings found": 0.4341
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.5222,
+        "false alarms on stable forest": 0.0041,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0122,
+            "cleared cells": 42,
+            "false alarms on stable forest": 0.0076
+          },
+          "level": {
+            "share of forest": 0.9282,
+            "cleared cells": 8892,
+            "false alarms on stable forest": 0.0041,
+            "2020 clearings found": 0.5204
+          },
+          "facing away": {
+            "share of forest": 0.0596,
+            "cleared cells": 546,
+            "false alarms on stable forest": 0.0042,
+            "2020 clearings found": 0.5421
+          }
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "passes": [
+        "020A",
+        "122A"
+      ],
+      "forest cells with incidence": 536616,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        31.0,
+        38.0,
+        44.5
+      ],
+      "classes with their own threshold": [
+        "facing the radar",
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.3691,
+        "false alarms on stable forest": 0.0018,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0304,
+            "cleared cells": 261,
+            "false alarms on stable forest": 0.0005,
+            "2020 clearings found": 0.3525
+          },
+          "level": {
+            "share of forest": 0.9233,
+            "cleared cells": 10776,
+            "false alarms on stable forest": 0.0017,
+            "2020 clearings found": 0.3738
+          },
+          "facing away": {
+            "share of forest": 0.0463,
+            "cleared cells": 729,
+            "false alarms on stable forest": 0.0047,
+            "2020 clearings found": 0.3059
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.3706,
+        "false alarms on stable forest": 0.0018,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0304,
+            "cleared cells": 261,
+            "false alarms on stable forest": 0.0024,
+            "2020 clearings found": 0.4713
+          },
+          "level": {
+            "share of forest": 0.9233,
+            "cleared cells": 10776,
+            "false alarms on stable forest": 0.0017,
+            "2020 clearings found": 0.3739
+          },
+          "facing away": {
+            "share of forest": 0.0463,
+            "cleared cells": 729,
+            "false alarms on stable forest": 0.0016,
+            "2020 clearings found": 0.2867
+          }
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "passes": [
+        "066D",
+        "095D",
+        "168D"
+      ],
+      "forest cells with incidence": 486964,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        31.0,
+        38.5,
+        46.0
+      ],
+      "classes with their own threshold": [
+        "facing the radar",
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.2045,
+        "false alarms on stable forest": 0.0052,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0319,
+            "cleared cells": 303,
+            "false alarms on stable forest": 0.0034,
+            "2020 clearings found": 0.198
+          },
+          "level": {
+            "share of forest": 0.8873,
+            "cleared cells": 9229,
+            "false alarms on stable forest": 0.0052,
+            "2020 clearings found": 0.2044
+          },
+          "facing away": {
+            "share of forest": 0.0808,
+            "cleared cells": 970,
+            "false alarms on stable forest": 0.0059,
+            "2020 clearings found": 0.2082
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.2046,
+        "false alarms on stable forest": 0.0052,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0319,
+            "cleared cells": 303,
+            "false alarms on stable forest": 0.005,
+            "2020 clearings found": 0.2277
+          },
+          "level": {
+            "share of forest": 0.8873,
+            "cleared cells": 9229,
+            "false alarms on stable forest": 0.0052,
+            "2020 clearings found": 0.2062
+          },
+          "facing away": {
+            "share of forest": 0.0808,
+            "cleared cells": 970,
+            "false alarms on stable forest": 0.0054,
+            "2020 clearings found": 0.1825
+          }
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "passes": [
+        "048A",
+        "121A"
+      ],
+      "forest cells with incidence": 204904,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        33.5,
+        38.0,
+        41.5
+      ],
+      "classes with their own threshold": [
+        "level"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.2203,
+        "false alarms on stable forest": 0.004,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0023,
+            "cleared cells": 19,
+            "false alarms on stable forest": 0.0081
+          },
+          "level": {
+            "share of forest": 0.9924,
+            "cleared cells": 5858,
+            "false alarms on stable forest": 0.0039,
+            "2020 clearings found": 0.2212
+          },
+          "facing away": {
+            "share of forest": 0.0053,
+            "cleared cells": 34,
+            "false alarms on stable forest": 0.0381
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.2221,
+        "false alarms on stable forest": 0.004,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0023,
+            "cleared cells": 19,
+            "false alarms on stable forest": 0.0108
+          },
+          "level": {
+            "share of forest": 0.9924,
+            "cleared cells": 5858,
+            "false alarms on stable forest": 0.0039,
+            "2020 clearings found": 0.2231
+          },
+          "facing away": {
+            "share of forest": 0.0053,
+            "cleared cells": 34,
+            "false alarms on stable forest": 0.0061
+          }
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "passes": [
+        "092A",
+        "165A"
+      ],
+      "forest cells with incidence": 544487,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        16.0,
+        38.0,
+        60.0
+      ],
+      "classes with their own threshold": [
+        "facing the radar",
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.2485,
+        "false alarms on stable forest": 0.0048,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.2553,
+            "cleared cells": 2469,
+            "false alarms on stable forest": 0.0093,
+            "2020 clearings found": 0.277
+          },
+          "level": {
+            "share of forest": 0.4316,
+            "cleared cells": 4073,
+            "false alarms on stable forest": 0.0052,
+            "2020 clearings found": 0.2445
+          },
+          "facing away": {
+            "share of forest": 0.3131,
+            "cleared cells": 3272,
+            "false alarms on stable forest": 0.0006,
+            "2020 clearings found": 0.232
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.253,
+        "false alarms on stable forest": 0.0046,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.2553,
+            "cleared cells": 2469,
+            "false alarms on stable forest": 0.0047,
+            "2020 clearings found": 0.2576
+          },
+          "level": {
+            "share of forest": 0.4316,
+            "cleared cells": 4073,
+            "false alarms on stable forest": 0.0055,
+            "2020 clearings found": 0.2283
+          },
+          "facing away": {
+            "share of forest": 0.3131,
+            "cleared cells": 3272,
+            "false alarms on stable forest": 0.0035,
+            "2020 clearings found": 0.2803
+          }
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "passes": [
+        "063A",
+        "136A"
+      ],
+      "forest cells with incidence": 599603,
+      "local incidence, degrees (5th, 50th, 95th percentile)": [
+        32.0,
+        37.5,
+        43.0
+      ],
+      "classes with their own threshold": [
+        "level",
+        "facing away"
+      ],
+      "one threshold": {
+        "2020 clearings found": 0.0942,
+        "false alarms on stable forest": 0.0053,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0133,
+            "cleared cells": 66,
+            "false alarms on stable forest": 0.0277,
+            "2020 clearings found": 0.3636
+          },
+          "level": {
+            "share of forest": 0.9617,
+            "cleared cells": 20855,
+            "false alarms on stable forest": 0.0048,
+            "2020 clearings found": 0.0916
+          },
+          "facing away": {
+            "share of forest": 0.025,
+            "cleared cells": 630,
+            "false alarms on stable forest": 0.0135,
+            "2020 clearings found": 0.1524
+          }
+        }
+      },
+      "a threshold per class": {
+        "2020 clearings found": 0.0955,
+        "false alarms on stable forest": 0.0053,
+        "by class": {
+          "facing the radar": {
+            "share of forest": 0.0133,
+            "cleared cells": 66,
+            "false alarms on stable forest": 0.0072,
+            "2020 clearings found": 0.1364
+          },
+          "level": {
+            "share of forest": 0.9617,
+            "cleared cells": 20855,
+            "false alarms on stable forest": 0.0052,
+            "2020 clearings found": 0.0955
+          },
+          "facing away": {
+            "share of forest": 0.025,
+            "cleared cells": 630,
+            "false alarms on stable forest": 0.0063,
+            "2020 clearings found": 0.0921
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

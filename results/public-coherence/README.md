@@ -613,6 +613,11 @@ earlier seasons.
     recall 17 %, against 31 % for forest; pooled with forest, woodland
     false alarms reach 1.1–18 % and forest recall falls by up to 11
     points (`woodland-watch.json`).
+72. **Terrain moves the false alarms, not the recall.** With one
+    threshold, forest on slopes has 1.8–5.8 times level ground's
+    false-alarm rate at six sites (Petén 5.8 times on ground tilted
+    toward the radar); a threshold per slope class moves recall by
+    −1.2 to +0.5 points (`terrain-watch.json`).
 
 ## What this means for the detector
 

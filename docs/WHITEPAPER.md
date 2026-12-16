@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.57.
+can start with the recipe in section 4.58.
 
 ## Abstract
 
@@ -351,6 +351,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     well as forest (mean recall 17 % against 31 %); pooled with forest,
     woodland false alarms reach 18 % and forest recall falls at every
     site (section 4.56).
+58. Terrain moves the false alarms, not the recall. Level ground holds
+    82–99 % of the forest at ten sites. Forest on slopes has 1.8–5.8
+    times level ground's false-alarm rate at six sites, and a threshold
+    per slope class changes recall by at most 1.2 points (section
+    4.57).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -617,6 +622,11 @@ What the real data has taught so far is mostly not obvious:
     quarter of a year's clearing and looks more open than forest to the
     radar, so it needs its own threshold and budget; pooled with forest,
     it takes the forest's alarms (section 4.56).
+33. **Tag alerts with the slope the radar saw.** The coherence data
+    give each pass's local incidence angle. Alerts on slopes, above all
+    those tilted toward the radar, are false two to six times as often
+    at half the sites; a separate threshold for them does not find more
+    (section 4.57).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3851,9 +3861,76 @@ classes is untested here [PREDICTION, untested]. The result is
 `results/public-coherence/woodland-watch.json`, written by
 `understory-woodland-watch`.
 
-### 4.57 Putting it together: a recipe, and what each choice costs
+### 4.57 Does terrain change what the watch finds?
 
-Sections 4.1–4.56 each answered one question. Together they give a recipe
+A side-looking radar sees slopes unevenly. Ground tilted toward the
+sensor has a small local incidence angle and is squeezed into fewer image
+cells; ground tilted away has a large one and returns less signal. NISAR
+looks to one side only, so a monitor of hilly forest needs to know
+whether its alerts depend on which way the ground faces. The coherence
+data set gives each Sentinel-1 pass's local incidence angle on the
+coherence grid, but not which pass each seasonal value came from, so we
+took each cell's mean over the passes that cover it and split the
+watched forest into ground tilted toward the radar (under 30°), level
+ground (30–45°) and ground tilted away (45° and over). Section 4.19's
+no-label watch ran once over the whole forest, and again with a
+threshold and budget for each class that holds at least 2 % of the
+forest. False alarms are given as a multiple of level ground's, only
+for classes with at least 1 % of the forest, with the per-class
+threshold's figure in brackets [REAL]:
+
+| Site | Local incidence, 5th–95th percentile | Level ground's share of forest | Tilted toward the radar: share | False alarms vs level | Tilted away: share | False alarms vs level | Recall change with a threshold per class, points |
+|---|---|---|---|---|---|---|---|
+| Mosquitia, Honduras | 16–60° | 43 % | 26 % | 1.8× (0.9×) | 31 % | 0.1× (0.6×) | +0.5 |
+| Oregon Coast Range | 18–61° | 47 % | 22 % | 0.9× (1.3×) | 31 % | 0.9× (1.0×) | +0.1 |
+| Virginia | 30–50° | 82 % | 4 % | 4.0× (3.4×) | 14 % | 1.1× (2.6×) | −1.2 |
+| Pará, Brazil | 28–47° | 82 % | 8 % | 2.7× (2.2×) | 10 % | 1.9× (1.5×) | +0.5 |
+| Sweden, boreal | 31–46° | 89 % | 3 % | 0.7× (1.0×) | 8 % | 1.1× (1.0×) | 0.0 |
+| Central Kalimantan | 34–46° | 92 % | under 1 % | — | 7 % | 1.1× (2.1×) | −0.8 |
+| Alberta, boreal | 31–44° | 92 % | 3 % | 0.3× (1.4×) | 5 % | 2.8× (0.9×) | +0.2 |
+| Congo basin, DR Congo | 33–45° | 93 % | under 1 % | — | 6 % | 1.3× (1.1×) | +0.2 |
+| Chiquitania, Bolivia | 32–45° | 93 % | 1 % | 2.7× (1.9×) | 6 % | 1.2× (1.0×) | −0.1 |
+| Petén, Guatemala | 32–43° | 96 % | 1 % | 5.8× (1.4×) | 2 % | 2.8× (1.2×) | +0.1 |
+| Riau, Sumatra | 38–41° | 99 % | under 1 % | — | under 1 % | — | −0.1 |
+| Georgia, pine | 34–42° | 99 % | under 1 % | — | under 1 % | — | +0.2 |
+
+Sites are ordered by level ground's share. In Riau the two passes look
+from opposite sides, so the mean hides slope; the site is flat (38–41°).
+Central Kalimantan and the Congo basin have one pass each.
+
+What this shows:
+
+- **Most of these forests are level to the radar.** Level ground holds
+  82–99 % of the watched forest at ten sites. Only the Mosquitia and the
+  Oregon Coast Range are hilly, with a quarter to a third of the forest
+  on each kind of slope.
+- **Tilted ground gets more of the false alarms.** With one threshold,
+  forest on a slope that holds at least 1 % of the site has 1.8–5.8
+  times level ground's false-alarm rate at six sites: Petén 5.8 times
+  toward the radar and 2.8 away, Virginia 4.0, Pará 2.7 and 1.9, the
+  Chiquitania 2.7, Alberta 2.8 away, the Mosquitia 1.8 toward. Oregon
+  and Sweden show no such pattern (0.7–1.1 times).
+- **A threshold per class does not find more.** Total recall moves by
+  −1.2 to +0.5 points. It evens out the false alarms in Petén (5.8 to
+  1.4 times), Alberta and the Mosquitia, but not in Virginia or Central
+  Kalimantan, where ground tilted away goes from 1.1 to 2.6 and 2.1
+  times.
+
+**What it means.** At ~90 m, terrain does not limit how much a C-band
+watch finds in these forests; it shapes where its false alarms fall.
+An alert on a slope, above all one tilted toward the radar, is two to
+six times as likely to be false at half the sites, so a field team
+should check those last or give them a second look. A threshold per
+slope class is not worth its complexity as a rule. The local incidence
+layers come with the coherence data and cost nothing to add to an
+alert. How NISAR's one-sided L-band look and finer cells change this is
+untested here [PREDICTION, untested]. The result is
+`results/public-coherence/terrain-watch.json`, written by
+`understory-terrain-watch`.
+
+### 4.58 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.57 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3898,6 +3975,7 @@ step measured on the twelve sites [REAL]:
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
 | Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies; about 200 labelled clearings can, and without labels keep it off | 4.53–4.55 |
 | Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (17 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
+| Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Terrain and the watch.** `understory-terrain-watch` reads each
+  Sentinel-1 pass's local incidence angle from the coherence data set and
+  scores the section 4.19 watch on ground tilted toward the radar, level
+  ground and ground tilted away, with one threshold and with one per
+  class (whitepaper section 4.57, finding 58, lesson 33). Slopes get
+  more of the false alarms; separate thresholds do not find more. The
+  recipe is now section 4.58.
+
 - **Open woodland.** `understory-woodland-watch` runs the section 4.19
   no-label watch on woodland with 30–70 % canopy, alone and pooled with
   forest (whitepaper section 4.56, finding 57, lesson 32). Woodland holds
