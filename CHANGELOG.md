@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Where the watch misses.** `understory-miss-anatomy` splits each
+  site's 2020 loss by WorldCover 2020 class, patch size and share of the
+  cell lost, and counts what the two-signal watch finds in each part. It
+  also checks whether clearings were already open before the
+  December–February baseline. Petén's low recall comes from large
+  patches still mapped as forest that barely change the radar, which
+  fits fire better than clearing. Whitepaper section 4.20; the recipe
+  moves to section 4.21.
 - **A figure for the second signal.** `real-two-signal` shows, for each
   site, the share of 2020 clearings found by a season watch on coherence
   alone and with the VH backscatter drop, with labelled stable forest and

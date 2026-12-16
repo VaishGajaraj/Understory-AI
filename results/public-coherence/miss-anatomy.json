@@ -1,0 +1,1571 @@
+{
+  "interval_days": 12,
+  "target_false_alarm_rate": 0.01,
+  "watch": "VV coherence and VH backscatter drop, every season (section 4.17)",
+  "negative": "stable-forest",
+  "positive": "cut-during-2020",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "n_cleared": 23318,
+      "both watch": 0.9157,
+      "best single, picked after the fact": {
+        "score": "vh-drop fall",
+        "found": 0.9066
+      },
+      "open before baseline": {
+        "coherence high": 0.0298,
+        "vh low": 0.005
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.043,
+            0.054
+          ],
+          "summer": [
+            0.046,
+            0.083
+          ],
+          "fall": [
+            0.04,
+            0.135
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -12.784,
+            -12.674
+          ],
+          "spring": [
+            -12.612,
+            -12.48
+          ],
+          "summer": [
+            -12.987,
+            -13.622
+          ],
+          "fall": [
+            -12.937,
+            -14.879
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -6.189,
+            -6.167
+          ],
+          "spring": [
+            -6.059,
+            -6.061
+          ],
+          "summer": [
+            -6.462,
+            -7.085
+          ],
+          "fall": [
+            -6.505,
+            -8.12
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 22979,
+          "share of cleared": 0.9855,
+          "found": 0.9147
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 303,
+          "share of cleared": 0.013,
+          "found": 0.9868
+        },
+        "cropland": {
+          "n": 5,
+          "share of cleared": 0.0002
+        },
+        "other": {
+          "n": 31,
+          "share of cleared": 0.0013
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 1491,
+          "share of cleared": 0.0639,
+          "found": 0.6405
+        },
+        "5-24 cells": {
+          "n": 1609,
+          "share of cleared": 0.069,
+          "found": 0.8042
+        },
+        "25-99 cells": {
+          "n": 2108,
+          "share of cleared": 0.0904,
+          "found": 0.8354
+        },
+        "100 cells and up": {
+          "n": 18110,
+          "share of cleared": 0.7767,
+          "found": 0.9576
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1366,
+          "share of cleared": 0.0586,
+          "found": 0.5476
+        },
+        "0.75-0.95": {
+          "n": 2231,
+          "share of cleared": 0.0957,
+          "found": 0.7593
+        },
+        "0.95 and up": {
+          "n": 19721,
+          "share of cleared": 0.8457,
+          "found": 0.9589
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "n_cleared": 9702,
+      "both watch": 0.6179,
+      "best single, picked after the fact": {
+        "score": "coherence fall",
+        "found": 0.7192
+      },
+      "open before baseline": {
+        "coherence high": 0.1444,
+        "vh low": 0.0133
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.065,
+            0.146
+          ],
+          "summer": [
+            0.058,
+            0.144
+          ],
+          "fall": [
+            0.056,
+            0.186
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -13.107,
+            -13.234
+          ],
+          "spring": [
+            -13.241,
+            -13.664
+          ],
+          "summer": [
+            -13.083,
+            -14.539
+          ],
+          "fall": [
+            -13.076,
+            -13.904
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -7.171,
+            -6.99
+          ],
+          "spring": [
+            -7.289,
+            -7.265
+          ],
+          "summer": [
+            -6.892,
+            -7.86
+          ],
+          "fall": [
+            -6.992,
+            -7.231
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 9409,
+          "share of cleared": 0.9698,
+          "found": 0.5976
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 281,
+          "share of cleared": 0.029,
+          "found": 0.7616
+        },
+        "cropland": {
+          "n": 12,
+          "share of cleared": 0.0012
+        },
+        "other": {
+          "n": 0,
+          "share of cleared": 0.0
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 918,
+          "share of cleared": 0.0946,
+          "found": 0.3529
+        },
+        "5-24 cells": {
+          "n": 2554,
+          "share of cleared": 0.2632,
+          "found": 0.5697
+        },
+        "25-99 cells": {
+          "n": 6230,
+          "share of cleared": 0.6421,
+          "found": 0.653
+        },
+        "100 cells and up": {
+          "n": 0,
+          "share of cleared": 0.0
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1459,
+          "share of cleared": 0.1504,
+          "found": 0.2084
+        },
+        "0.75-0.95": {
+          "n": 1799,
+          "share of cleared": 0.1854,
+          "found": 0.4653
+        },
+        "0.95 and up": {
+          "n": 6444,
+          "share of cleared": 0.6642,
+          "found": 0.7303
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "n_cleared": 7960,
+      "both watch": 0.6692,
+      "best single, picked after the fact": {
+        "score": "coherence fall",
+        "found": 0.6605
+      },
+      "open before baseline": {
+        "coherence high": 0.061,
+        "vh low": 0.1101
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.072,
+            0.143
+          ],
+          "summer": [
+            0.051,
+            0.149
+          ],
+          "fall": [
+            0.102,
+            0.269
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -12.997,
+            -13.759
+          ],
+          "spring": [
+            -13.003,
+            -14.246
+          ],
+          "summer": [
+            -13.447,
+            -14.736
+          ],
+          "fall": [
+            -13.37,
+            -15.245
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -7.811,
+            -8.45
+          ],
+          "spring": [
+            -7.494,
+            -8.234
+          ],
+          "summer": [
+            -7.303,
+            -8.351
+          ],
+          "fall": [
+            -7.766,
+            -8.781
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 6862,
+          "share of cleared": 0.8621,
+          "found": 0.628
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 719,
+          "share of cleared": 0.0903,
+          "found": 0.8985
+        },
+        "cropland": {
+          "n": 269,
+          "share of cleared": 0.0338,
+          "found": 0.9851
+        },
+        "other": {
+          "n": 110,
+          "share of cleared": 0.0138,
+          "found": 0.9727
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 1068,
+          "share of cleared": 0.1342,
+          "found": 0.3717
+        },
+        "5-24 cells": {
+          "n": 3047,
+          "share of cleared": 0.3828,
+          "found": 0.6633
+        },
+        "25-99 cells": {
+          "n": 3513,
+          "share of cleared": 0.4413,
+          "found": 0.7569
+        },
+        "100 cells and up": {
+          "n": 332,
+          "share of cleared": 0.0417,
+          "found": 0.753
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1618,
+          "share of cleared": 0.2033,
+          "found": 0.3269
+        },
+        "0.75-0.95": {
+          "n": 2022,
+          "share of cleared": 0.254,
+          "found": 0.5791
+        },
+        "0.95 and up": {
+          "n": 4320,
+          "share of cleared": 0.5427,
+          "found": 0.8396
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "n_cleared": 13402,
+      "both watch": 0.4296,
+      "best single, picked after the fact": {
+        "score": "vv-drop fall",
+        "found": 0.4531
+      },
+      "open before baseline": {
+        "coherence high": 0.3014,
+        "vh low": 0.2928
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.042,
+            0.095
+          ],
+          "summer": [
+            0.043,
+            0.09
+          ],
+          "fall": [
+            0.043,
+            0.095
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -13.234,
+            -14.098
+          ],
+          "spring": [
+            -13.157,
+            -13.732
+          ],
+          "summer": [
+            -13.141,
+            -13.398
+          ],
+          "fall": [
+            -13.146,
+            -13.15
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -5.725,
+            -6.833
+          ],
+          "spring": [
+            -5.724,
+            -6.971
+          ],
+          "summer": [
+            -5.628,
+            -6.884
+          ],
+          "fall": [
+            -5.783,
+            -6.972
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 9422,
+          "share of cleared": 0.703,
+          "found": 0.4031
+        },
+        "shrubland": {
+          "n": 1,
+          "share of cleared": 0.0001
+        },
+        "grassland": {
+          "n": 1740,
+          "share of cleared": 0.1298,
+          "found": 0.2557
+        },
+        "cropland": {
+          "n": 2121,
+          "share of cleared": 0.1583,
+          "found": 0.6681
+        },
+        "other": {
+          "n": 118,
+          "share of cleared": 0.0088,
+          "found": 0.7203
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 1730,
+          "share of cleared": 0.1291,
+          "found": 0.4139
+        },
+        "5-24 cells": {
+          "n": 1539,
+          "share of cleared": 0.1148,
+          "found": 0.4639
+        },
+        "25-99 cells": {
+          "n": 1441,
+          "share of cleared": 0.1075,
+          "found": 0.4573
+        },
+        "100 cells and up": {
+          "n": 8692,
+          "share of cleared": 0.6486,
+          "found": 0.4206
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1422,
+          "share of cleared": 0.1061,
+          "found": 0.2075
+        },
+        "0.75-0.95": {
+          "n": 1910,
+          "share of cleared": 0.1425,
+          "found": 0.401
+        },
+        "0.95 and up": {
+          "n": 10070,
+          "share of cleared": 0.7514,
+          "found": 0.4651
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "n_cleared": 8277,
+      "both watch": 0.5785,
+      "best single, picked after the fact": {
+        "score": "coherence fall",
+        "found": 0.591
+      },
+      "open before baseline": {
+        "coherence high": 0.1056,
+        "vh low": 0.0858
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.047,
+            0.103
+          ],
+          "summer": [
+            0.047,
+            0.161
+          ],
+          "fall": [
+            0.05,
+            0.234
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -12.379,
+            -12.683
+          ],
+          "spring": [
+            -12.335,
+            -12.514
+          ],
+          "summer": [
+            -12.298,
+            -12.997
+          ],
+          "fall": [
+            -12.403,
+            -13.231
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -6.316,
+            -6.563
+          ],
+          "spring": [
+            -6.333,
+            -6.425
+          ],
+          "summer": [
+            -6.11,
+            -6.581
+          ],
+          "fall": [
+            -6.304,
+            -6.867
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 5892,
+          "share of cleared": 0.7119,
+          "found": 0.4484
+        },
+        "shrubland": {
+          "n": 5,
+          "share of cleared": 0.0006
+        },
+        "grassland": {
+          "n": 876,
+          "share of cleared": 0.1058,
+          "found": 0.8447
+        },
+        "cropland": {
+          "n": 580,
+          "share of cleared": 0.0701,
+          "found": 0.9948
+        },
+        "other": {
+          "n": 924,
+          "share of cleared": 0.1116,
+          "found": 0.8929
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 2109,
+          "share of cleared": 0.2548,
+          "found": 0.3234
+        },
+        "5-24 cells": {
+          "n": 1771,
+          "share of cleared": 0.214,
+          "found": 0.419
+        },
+        "25-99 cells": {
+          "n": 909,
+          "share of cleared": 0.1098,
+          "found": 0.5776
+        },
+        "100 cells and up": {
+          "n": 3488,
+          "share of cleared": 0.4214,
+          "found": 0.8139
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1666,
+          "share of cleared": 0.2013,
+          "found": 0.2239
+        },
+        "0.75-0.95": {
+          "n": 1578,
+          "share of cleared": 0.1906,
+          "found": 0.3777
+        },
+        "0.95 and up": {
+          "n": 5033,
+          "share of cleared": 0.6081,
+          "found": 0.7588
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "n_cleared": 2342,
+      "both watch": 0.6149,
+      "best single, picked after the fact": {
+        "score": "vv-drop spring",
+        "found": 0.6033
+      },
+      "open before baseline": {
+        "coherence high": 0.0109,
+        "vh low": 0.0192
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.04,
+            0.055
+          ],
+          "summer": [
+            0.042,
+            0.058
+          ],
+          "fall": [
+            0.041,
+            0.048
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -12.832,
+            -12.834
+          ],
+          "spring": [
+            -12.783,
+            -13.638
+          ],
+          "summer": [
+            -12.612,
+            -13.125
+          ],
+          "fall": [
+            -12.639,
+            -12.76
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -6.374,
+            -6.234
+          ],
+          "spring": [
+            -6.374,
+            -7.046
+          ],
+          "summer": [
+            -5.995,
+            -6.504
+          ],
+          "fall": [
+            -6.233,
+            -6.22
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 2318,
+          "share of cleared": 0.9898,
+          "found": 0.6109
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 24,
+          "share of cleared": 0.0102
+        },
+        "cropland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "other": {
+          "n": 0,
+          "share of cleared": 0.0
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 2044,
+          "share of cleared": 0.8728,
+          "found": 0.5915
+        },
+        "5-24 cells": {
+          "n": 298,
+          "share of cleared": 0.1272,
+          "found": 0.7752
+        },
+        "25-99 cells": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "100 cells and up": {
+          "n": 0,
+          "share of cleared": 0.0
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1059,
+          "share of cleared": 0.4522,
+          "found": 0.4344
+        },
+        "0.75-0.95": {
+          "n": 861,
+          "share of cleared": 0.3676,
+          "found": 0.7085
+        },
+        "0.95 and up": {
+          "n": 422,
+          "share of cleared": 0.1802,
+          "found": 0.8768
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "n_cleared": 9982,
+      "both watch": 0.7956,
+      "best single, picked after the fact": {
+        "score": "vh-drop fall",
+        "found": 0.8531
+      },
+      "open before baseline": {
+        "coherence high": 0.0227,
+        "vh low": 0.0406
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.053,
+            0.072
+          ],
+          "summer": [
+            0.074,
+            0.143
+          ],
+          "fall": [
+            0.066,
+            0.156
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -13.027,
+            -13.06
+          ],
+          "spring": [
+            -12.968,
+            -13.292
+          ],
+          "summer": [
+            -12.837,
+            -14.213
+          ],
+          "fall": [
+            -12.369,
+            -16.156
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -6.689,
+            -6.819
+          ],
+          "spring": [
+            -6.626,
+            -6.999
+          ],
+          "summer": [
+            -6.977,
+            -8.013
+          ],
+          "fall": [
+            -6.862,
+            -9.585
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 3903,
+          "share of cleared": 0.391,
+          "found": 0.5386
+        },
+        "shrubland": {
+          "n": 3612,
+          "share of cleared": 0.3619,
+          "found": 0.9482
+        },
+        "grassland": {
+          "n": 375,
+          "share of cleared": 0.0376,
+          "found": 0.8933
+        },
+        "cropland": {
+          "n": 2090,
+          "share of cleared": 0.2094,
+          "found": 0.9923
+        },
+        "other": {
+          "n": 2,
+          "share of cleared": 0.0002
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 1379,
+          "share of cleared": 0.1381,
+          "found": 0.6374
+        },
+        "5-24 cells": {
+          "n": 2437,
+          "share of cleared": 0.2441,
+          "found": 0.7932
+        },
+        "25-99 cells": {
+          "n": 3137,
+          "share of cleared": 0.3143,
+          "found": 0.8597
+        },
+        "100 cells and up": {
+          "n": 3029,
+          "share of cleared": 0.3034,
+          "found": 0.8019
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1306,
+          "share of cleared": 0.1308,
+          "found": 0.5475
+        },
+        "0.75-0.95": {
+          "n": 1773,
+          "share of cleared": 0.1776,
+          "found": 0.7552
+        },
+        "0.95 and up": {
+          "n": 6903,
+          "share of cleared": 0.6915,
+          "found": 0.8524
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "n_cleared": 12194,
+      "both watch": 0.7527,
+      "best single, picked after the fact": {
+        "score": "coherence fall",
+        "found": 0.7388
+      },
+      "open before baseline": {
+        "coherence high": 0.1929,
+        "vh low": 0.3009
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.088,
+            0.122
+          ],
+          "summer": [
+            0.072,
+            0.216
+          ],
+          "fall": [
+            0.104,
+            0.289
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -16.548,
+            -17.792
+          ],
+          "spring": [
+            -14.414,
+            -16.541
+          ],
+          "summer": [
+            -13.551,
+            -15.102
+          ],
+          "fall": [
+            -15.328,
+            -17.638
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -9.521,
+            -10.131
+          ],
+          "spring": [
+            -8.437,
+            -9.383
+          ],
+          "summer": [
+            -7.483,
+            -8.273
+          ],
+          "fall": [
+            -9.059,
+            -10.218
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 6536,
+          "share of cleared": 0.536,
+          "found": 0.6307
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 2504,
+          "share of cleared": 0.2053,
+          "found": 0.889
+        },
+        "cropland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "other": {
+          "n": 3154,
+          "share of cleared": 0.2587,
+          "found": 0.8928
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 297,
+          "share of cleared": 0.0244,
+          "found": 0.4175
+        },
+        "5-24 cells": {
+          "n": 1440,
+          "share of cleared": 0.1181,
+          "found": 0.5875
+        },
+        "25-99 cells": {
+          "n": 4985,
+          "share of cleared": 0.4088,
+          "found": 0.7723
+        },
+        "100 cells and up": {
+          "n": 5472,
+          "share of cleared": 0.4487,
+          "found": 0.7939
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1850,
+          "share of cleared": 0.1517,
+          "found": 0.3135
+        },
+        "0.75-0.95": {
+          "n": 2446,
+          "share of cleared": 0.2006,
+          "found": 0.576
+        },
+        "0.95 and up": {
+          "n": 7898,
+          "share of cleared": 0.6477,
+          "found": 0.9085
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "n_cleared": 10966,
+      "both watch": 0.4203,
+      "best single, picked after the fact": {
+        "score": "coherence fall",
+        "found": 0.5289
+      },
+      "open before baseline": {
+        "coherence high": 0.1276,
+        "vh low": 0.0331
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.085,
+            0.13
+          ],
+          "summer": [
+            0.106,
+            0.164
+          ],
+          "fall": [
+            0.113,
+            0.262
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -14.761,
+            -15.015
+          ],
+          "spring": [
+            -14.732,
+            -15.431
+          ],
+          "summer": [
+            -13.823,
+            -14.787
+          ],
+          "fall": [
+            -14.016,
+            -14.272
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -8.967,
+            -8.976
+          ],
+          "spring": [
+            -8.954,
+            -9.259
+          ],
+          "summer": [
+            -8.11,
+            -8.723
+          ],
+          "fall": [
+            -8.325,
+            -8.33
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 10933,
+          "share of cleared": 0.997,
+          "found": 0.4191
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 12,
+          "share of cleared": 0.0011
+        },
+        "cropland": {
+          "n": 9,
+          "share of cleared": 0.0008
+        },
+        "other": {
+          "n": 12,
+          "share of cleared": 0.0011
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 2458,
+          "share of cleared": 0.2241,
+          "found": 0.2221
+        },
+        "5-24 cells": {
+          "n": 5759,
+          "share of cleared": 0.5252,
+          "found": 0.4313
+        },
+        "25-99 cells": {
+          "n": 2443,
+          "share of cleared": 0.2228,
+          "found": 0.5587
+        },
+        "100 cells and up": {
+          "n": 306,
+          "share of cleared": 0.0279,
+          "found": 0.6993
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 3324,
+          "share of cleared": 0.3031,
+          "found": 0.1549
+        },
+        "0.75-0.95": {
+          "n": 2927,
+          "share of cleared": 0.2669,
+          "found": 0.3266
+        },
+        "0.95 and up": {
+          "n": 4715,
+          "share of cleared": 0.43,
+          "found": 0.6655
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "n_cleared": 6635,
+      "both watch": 0.3881,
+      "best single, picked after the fact": {
+        "score": "coherence fall",
+        "found": 0.3933
+      },
+      "open before baseline": {
+        "coherence high": 0.0148,
+        "vh low": 0.0422
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.071,
+            0.131
+          ],
+          "summer": [
+            0.072,
+            0.149
+          ],
+          "fall": [
+            0.124,
+            0.301
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -13.25,
+            -14.318
+          ],
+          "spring": [
+            -13.732,
+            -14.754
+          ],
+          "summer": [
+            -13.524,
+            -14.733
+          ],
+          "fall": [
+            -13.658,
+            -15.207
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -7.91,
+            -9.089
+          ],
+          "spring": [
+            -7.969,
+            -8.809
+          ],
+          "summer": [
+            -7.977,
+            -8.758
+          ],
+          "fall": [
+            -8.222,
+            -8.906
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 6230,
+          "share of cleared": 0.939,
+          "found": 0.3533
+        },
+        "shrubland": {
+          "n": 0,
+          "share of cleared": 0.0
+        },
+        "grassland": {
+          "n": 330,
+          "share of cleared": 0.0497,
+          "found": 0.9121
+        },
+        "cropland": {
+          "n": 73,
+          "share of cleared": 0.011
+        },
+        "other": {
+          "n": 2,
+          "share of cleared": 0.0003
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 1439,
+          "share of cleared": 0.2169,
+          "found": 0.255
+        },
+        "5-24 cells": {
+          "n": 2952,
+          "share of cleared": 0.4449,
+          "found": 0.3686
+        },
+        "25-99 cells": {
+          "n": 2037,
+          "share of cleared": 0.307,
+          "found": 0.5076
+        },
+        "100 cells and up": {
+          "n": 207,
+          "share of cleared": 0.0312,
+          "found": 0.4155
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 1052,
+          "share of cleared": 0.1586,
+          "found": 0.115
+        },
+        "0.75-0.95": {
+          "n": 1753,
+          "share of cleared": 0.2642,
+          "found": 0.2909
+        },
+        "0.95 and up": {
+          "n": 3830,
+          "share of cleared": 0.5772,
+          "found": 0.5076
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "n_cleared": 10770,
+      "both watch": 0.3951,
+      "best single, picked after the fact": {
+        "score": "vh-drop summer",
+        "found": 0.3915
+      },
+      "open before baseline": {
+        "coherence high": 0.0015,
+        "vh low": 0.0096
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.066,
+            0.106
+          ],
+          "summer": [
+            0.059,
+            0.17
+          ],
+          "fall": [
+            0.057,
+            0.1
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -13.008,
+            -12.916
+          ],
+          "spring": [
+            -13.084,
+            -13.664
+          ],
+          "summer": [
+            -12.875,
+            -13.626
+          ],
+          "fall": [
+            -12.845,
+            -13.08
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -6.478,
+            -6.431
+          ],
+          "spring": [
+            -6.735,
+            -7.107
+          ],
+          "summer": [
+            -6.356,
+            -6.423
+          ],
+          "fall": [
+            -6.442,
+            -6.669
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 9323,
+          "share of cleared": 0.8656,
+          "found": 0.3497
+        },
+        "shrubland": {
+          "n": 3,
+          "share of cleared": 0.0003
+        },
+        "grassland": {
+          "n": 1392,
+          "share of cleared": 0.1292,
+          "found": 0.6861
+        },
+        "cropland": {
+          "n": 34,
+          "share of cleared": 0.0032
+        },
+        "other": {
+          "n": 18,
+          "share of cleared": 0.0017
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 3445,
+          "share of cleared": 0.3199,
+          "found": 0.2493
+        },
+        "5-24 cells": {
+          "n": 4324,
+          "share of cleared": 0.4015,
+          "found": 0.4336
+        },
+        "25-99 cells": {
+          "n": 2443,
+          "share of cleared": 0.2268,
+          "found": 0.535
+        },
+        "100 cells and up": {
+          "n": 558,
+          "share of cleared": 0.0518,
+          "found": 0.3835
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 3031,
+          "share of cleared": 0.2814,
+          "found": 0.1702
+        },
+        "0.75-0.95": {
+          "n": 3031,
+          "share of cleared": 0.2814,
+          "found": 0.3266
+        },
+        "0.95 and up": {
+          "n": 4708,
+          "share of cleared": 0.4371,
+          "found": 0.5839
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "n_cleared": 23346,
+      "both watch": 0.1978,
+      "best single, picked after the fact": {
+        "score": "vv-drop summer",
+        "found": 0.4911
+      },
+      "open before baseline": {
+        "coherence high": 0.0027,
+        "vh low": 0.0044
+      },
+      "season means [stable, cleared]": {
+        "coherence": {
+          "spring": [
+            0.048,
+            0.075
+          ],
+          "summer": [
+            0.04,
+            0.064
+          ],
+          "fall": [
+            0.042,
+            0.051
+          ]
+        },
+        "vh dB": {
+          "winter": [
+            -13.453,
+            -13.254
+          ],
+          "spring": [
+            -12.827,
+            -13.557
+          ],
+          "summer": [
+            -12.966,
+            -13.677
+          ],
+          "fall": [
+            -13.012,
+            -12.902
+          ]
+        },
+        "vv dB": {
+          "winter": [
+            -6.998,
+            -6.868
+          ],
+          "spring": [
+            -7.098,
+            -7.783
+          ],
+          "summer": [
+            -6.671,
+            -7.376
+          ],
+          "fall": [
+            -6.676,
+            -6.805
+          ]
+        }
+      },
+      "land cover 2020": {
+        "tree-cover": {
+          "n": 20768,
+          "share of cleared": 0.8896,
+          "found": 0.1277
+        },
+        "shrubland": {
+          "n": 409,
+          "share of cleared": 0.0175,
+          "found": 0.3496
+        },
+        "grassland": {
+          "n": 1209,
+          "share of cleared": 0.0518,
+          "found": 0.7229
+        },
+        "cropland": {
+          "n": 960,
+          "share of cleared": 0.0411,
+          "found": 0.9896
+        },
+        "other": {
+          "n": 0,
+          "share of cleared": 0.0
+        }
+      },
+      "patch size": {
+        "1-4 cells": {
+          "n": 3716,
+          "share of cleared": 0.1592,
+          "found": 0.2756
+        },
+        "5-24 cells": {
+          "n": 5314,
+          "share of cleared": 0.2276,
+          "found": 0.3406
+        },
+        "25-99 cells": {
+          "n": 3287,
+          "share of cleared": 0.1408,
+          "found": 0.2187
+        },
+        "100 cells and up": {
+          "n": 11029,
+          "share of cleared": 0.4724,
+          "found": 0.0967
+        }
+      },
+      "loss share": {
+        "0.5-0.75": {
+          "n": 5232,
+          "share of cleared": 0.2241,
+          "found": 0.1032
+        },
+        "0.75-0.95": {
+          "n": 6698,
+          "share of cleared": 0.2869,
+          "found": 0.1617
+        },
+        "0.95 and up": {
+          "n": 11416,
+          "share of cleared": 0.489,
+          "found": 0.2624
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
