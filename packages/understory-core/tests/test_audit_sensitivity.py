@@ -33,25 +33,14 @@ def test_a_checker_who_misses_the_clearings_gains_nothing():
     unchecked = aus.summarize(results, 0.001, aus.UNCHECKED)
     sharp = aus.summarize(results, 0.001, "sees a quarter cleared")
     blunt = aus.summarize(results, 0.001, "sees half cleared")
-    cloudy = aus.summarize(results, 0.001, "misses half to cloud")
     assert sharp["mean recall"] > 0.9 * clean["mean recall"]
     assert blunt["mean recall"] == unchecked["mean recall"]
-    assert unchecked["mean recall"] < cloudy["mean recall"] < sharp["mean recall"]
-    dropped = aus.summarize(results, 0.001, "half under cloud, dropped")
-    assert dropped["mean recall"] > 0.9 * clean["mean recall"]
 
 
-def test_checker_view_misses_about_the_share_asked():
-    rng = np.random.default_rng(1)
-    lost = np.ones(100_000)
-    assert aus.checker_view(lost, 0.25, 0.0, False, rng).all()
-    seen = aus.checker_view(lost, 0.25, 0.25, False, rng).mean()
-    assert 0.74 < seen < 0.76
-    assert not aus.checker_view(lost * 0.4, 0.5, 0.0, False, rng).any()
-    # Dropping what cloud hides drops every cleared cell and a share of the rest.
-    standing = np.zeros(100_000)
-    assert aus.checker_view(lost, 0.25, 0.5, True, rng).all()
-    assert 0.49 < aus.checker_view(standing, 0.25, 0.5, True, rng).mean() < 0.51
+def test_checker_view_drops_cells_at_least_the_level_lost():
+    lost = np.array([0.0, 0.3, 0.5, 0.8])
+    assert aus.checker_view(lost, 0.25).tolist() == [False, True, True, True]
+    assert aus.checker_view(lost, 0.75).tolist() == [False, False, False, True]
 
 
 def test_summarize_with_no_draws_is_empty():

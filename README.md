@@ -14,7 +14,7 @@ Nobody knows the answer on real NISAR data yet. We intend to publish it, favorab
 
 **Understory is research first** — the short-term goal is one paper (physics-normalized L-band coherence change detection + this open benchmark, targeted at IEEE JSTARS; plan and de-risk gates in [docs/RESEARCH.md](docs/RESEARCH.md)). More broadly: a reproducible methods-plus-benchmark contribution — the framework for separating anthropogenic disturbance from natural decorrelation in L-band coherence time series, an openly versioned ground-truth library, and machine-generated results a reviewer can re-run. If you use the benchmark, harness, or labels, cite via [CITATION.cff](CITATION.cff).
 
-The working paper, [docs/WHITEPAPER.md](docs/WHITEPAPER.md), explains the code, the results so far (real and synthetic kept apart), and what they are useful for in the NISAR community.
+The working paper, [docs/WHITEPAPER.md](docs/WHITEPAPER.md), explains the code, the results so far (every result from real, public data; generated scenes are used only to test the code), and what they are useful for in the NISAR community.
 
 ## Repository layout
 
