@@ -1,0 +1,1118 @@
+{
+  "target_years": [
+    2020,
+    2021
+  ],
+  "band_cells": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20
+  ],
+  "prior_loss_share": 0.05,
+  "min_treecover_2000": 70.0,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "cell_area_ha": 0.85,
+      "years": {
+        "2020": {
+          "cleared_ha": 29082.4,
+          "standing_forest_ha": 835358.8,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.3867,
+              "share_of_standing_forest": 0.2079,
+              "concentration": 1.86
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.4927,
+              "share_of_standing_forest": 0.2953,
+              "concentration": 1.67
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.5929,
+              "share_of_standing_forest": 0.3876,
+              "concentration": 1.53
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.7452,
+              "share_of_standing_forest": 0.5418,
+              "concentration": 1.38
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9437,
+              "share_of_standing_forest": 0.7814,
+              "concentration": 1.21
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9993,
+              "share_of_standing_forest": 0.9499,
+              "concentration": 1.05
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 22512.9,
+          "standing_forest_ha": 806276.4,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.333,
+              "share_of_standing_forest": 0.2187,
+              "concentration": 1.52
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.4436,
+              "share_of_standing_forest": 0.3074,
+              "concentration": 1.44
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.5517,
+              "share_of_standing_forest": 0.3999,
+              "concentration": 1.38
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.7172,
+              "share_of_standing_forest": 0.553,
+              "concentration": 1.3
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9202,
+              "share_of_standing_forest": 0.7893,
+              "concentration": 1.17
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.997,
+              "share_of_standing_forest": 0.9566,
+              "concentration": 1.04
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "cell_area_ha": 0.601,
+      "years": {
+        "2020": {
+          "cleared_ha": 8262.4,
+          "standing_forest_ha": 421083.3,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5115,
+              "share_of_standing_forest": 0.3361,
+              "concentration": 1.52
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.6949,
+              "share_of_standing_forest": 0.4808,
+              "concentration": 1.45
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8327,
+              "share_of_standing_forest": 0.6111,
+              "concentration": 1.36
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9468,
+              "share_of_standing_forest": 0.7731,
+              "concentration": 1.22
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9961,
+              "share_of_standing_forest": 0.9328,
+              "concentration": 1.07
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9974,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 8387.8,
+          "standing_forest_ha": 412820.9,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5625,
+              "share_of_standing_forest": 0.3483,
+              "concentration": 1.62
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7359,
+              "share_of_standing_forest": 0.4946,
+              "concentration": 1.49
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8538,
+              "share_of_standing_forest": 0.624,
+              "concentration": 1.37
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9535,
+              "share_of_standing_forest": 0.7823,
+              "concentration": 1.22
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9971,
+              "share_of_standing_forest": 0.9353,
+              "concentration": 1.07
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9976,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "cell_area_ha": 0.68,
+      "years": {
+        "2020": {
+          "cleared_ha": 7618.1,
+          "standing_forest_ha": 436853.0,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5646,
+              "share_of_standing_forest": 0.4408,
+              "concentration": 1.28
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7415,
+              "share_of_standing_forest": 0.6093,
+              "concentration": 1.22
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8704,
+              "share_of_standing_forest": 0.7541,
+              "concentration": 1.15
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9694,
+              "share_of_standing_forest": 0.903,
+              "concentration": 1.07
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9998,
+              "share_of_standing_forest": 0.9849,
+              "concentration": 1.02
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9979,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 6932.3,
+          "standing_forest_ha": 429235.0,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5884,
+              "share_of_standing_forest": 0.4502,
+              "concentration": 1.31
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7604,
+              "share_of_standing_forest": 0.6189,
+              "concentration": 1.23
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8753,
+              "share_of_standing_forest": 0.7617,
+              "concentration": 1.15
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9687,
+              "share_of_standing_forest": 0.9066,
+              "concentration": 1.07
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9853,
+              "concentration": 1.01
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9978,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "cell_area_ha": 0.857,
+      "years": {
+        "2020": {
+          "cleared_ha": 17580.4,
+          "standing_forest_ha": 277459.6,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5303,
+              "share_of_standing_forest": 0.5803,
+              "concentration": 0.91
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.6584,
+              "share_of_standing_forest": 0.6956,
+              "concentration": 0.95
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.7625,
+              "share_of_standing_forest": 0.7847,
+              "concentration": 0.97
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.8842,
+              "share_of_standing_forest": 0.8883,
+              "concentration": 1.0
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9855,
+              "share_of_standing_forest": 0.9774,
+              "concentration": 1.01
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9993,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 13222.8,
+          "standing_forest_ha": 259879.2,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.6799,
+              "share_of_standing_forest": 0.6047,
+              "concentration": 1.12
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7688,
+              "share_of_standing_forest": 0.7162,
+              "concentration": 1.07
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8323,
+              "share_of_standing_forest": 0.8005,
+              "concentration": 1.04
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9001,
+              "share_of_standing_forest": 0.8973,
+              "concentration": 1.0
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.963,
+              "share_of_standing_forest": 0.9789,
+              "concentration": 0.98
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9994,
+              "share_of_standing_forest": 0.9993,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "cell_area_ha": 0.857,
+      "years": {
+        "2020": {
+          "cleared_ha": 12791.7,
+          "standing_forest_ha": 734686.1,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.6068,
+              "share_of_standing_forest": 0.4806,
+              "concentration": 1.26
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7127,
+              "share_of_standing_forest": 0.625,
+              "concentration": 1.14
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.7836,
+              "share_of_standing_forest": 0.7311,
+              "concentration": 1.07
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.8659,
+              "share_of_standing_forest": 0.8439,
+              "concentration": 1.03
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9555,
+              "share_of_standing_forest": 0.9505,
+              "concentration": 1.01
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9996,
+              "share_of_standing_forest": 0.9969,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 8293.7,
+          "standing_forest_ha": 721894.4,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.7099,
+              "share_of_standing_forest": 0.4922,
+              "concentration": 1.44
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.8168,
+              "share_of_standing_forest": 0.6373,
+              "concentration": 1.28
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8863,
+              "share_of_standing_forest": 0.7432,
+              "concentration": 1.19
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9486,
+              "share_of_standing_forest": 0.8544,
+              "concentration": 1.11
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9912,
+              "share_of_standing_forest": 0.9566,
+              "concentration": 1.04
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9999,
+              "share_of_standing_forest": 0.9975,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "cell_area_ha": 0.857,
+      "years": {
+        "2020": {
+          "cleared_ha": 11854.3,
+          "standing_forest_ha": 1113376.0,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.9481,
+              "share_of_standing_forest": 0.1234,
+              "concentration": 7.68
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.9778,
+              "share_of_standing_forest": 0.1654,
+              "concentration": 5.91
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.9879,
+              "share_of_standing_forest": 0.2166,
+              "concentration": 4.56
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9949,
+              "share_of_standing_forest": 0.3252,
+              "concentration": 3.06
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9984,
+              "share_of_standing_forest": 0.5875,
+              "concentration": 1.7
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9996,
+              "share_of_standing_forest": 0.8978,
+              "concentration": 1.11
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 8736.9,
+          "standing_forest_ha": 1101521.8,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.9411,
+              "share_of_standing_forest": 0.1195,
+              "concentration": 7.87
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.9767,
+              "share_of_standing_forest": 0.162,
+              "concentration": 6.03
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.9898,
+              "share_of_standing_forest": 0.2141,
+              "concentration": 4.62
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9957,
+              "share_of_standing_forest": 0.3249,
+              "concentration": 3.07
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9989,
+              "share_of_standing_forest": 0.5913,
+              "concentration": 1.69
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9999,
+              "share_of_standing_forest": 0.9008,
+              "concentration": 1.11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "cell_area_ha": 0.822,
+      "years": {
+        "2020": {
+          "cleared_ha": 12696.5,
+          "standing_forest_ha": 849053.2,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5255,
+              "share_of_standing_forest": 0.2126,
+              "concentration": 2.47
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.6812,
+              "share_of_standing_forest": 0.3268,
+              "concentration": 2.08
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.7919,
+              "share_of_standing_forest": 0.4486,
+              "concentration": 1.77
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.912,
+              "share_of_standing_forest": 0.6354,
+              "concentration": 1.44
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9936,
+              "share_of_standing_forest": 0.863,
+              "concentration": 1.15
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9996,
+              "share_of_standing_forest": 0.9744,
+              "concentration": 1.03
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 24786.9,
+          "standing_forest_ha": 836356.7,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.397,
+              "share_of_standing_forest": 0.2186,
+              "concentration": 1.82
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.528,
+              "share_of_standing_forest": 0.3333,
+              "concentration": 1.58
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.6379,
+              "share_of_standing_forest": 0.4551,
+              "concentration": 1.4
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.7943,
+              "share_of_standing_forest": 0.6408,
+              "concentration": 1.24
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9597,
+              "share_of_standing_forest": 0.867,
+              "concentration": 1.11
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9767,
+              "concentration": 1.02
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "cell_area_ha": 0.498,
+      "years": {
+        "2020": {
+          "cleared_ha": 6624.1,
+          "standing_forest_ha": 309202.8,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.299,
+              "share_of_standing_forest": 0.3209,
+              "concentration": 0.93
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.4841,
+              "share_of_standing_forest": 0.4757,
+              "concentration": 1.02
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.6611,
+              "share_of_standing_forest": 0.6208,
+              "concentration": 1.06
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.8648,
+              "share_of_standing_forest": 0.8026,
+              "concentration": 1.08
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9883,
+              "share_of_standing_forest": 0.9569,
+              "concentration": 1.03
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9983,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 5476.8,
+          "standing_forest_ha": 302578.6,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.3498,
+              "share_of_standing_forest": 0.3323,
+              "concentration": 1.05
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.5252,
+              "share_of_standing_forest": 0.4876,
+              "concentration": 1.08
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.6681,
+              "share_of_standing_forest": 0.6311,
+              "concentration": 1.06
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.8152,
+              "share_of_standing_forest": 0.8088,
+              "concentration": 1.01
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.918,
+              "share_of_standing_forest": 0.9584,
+              "concentration": 0.96
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9985,
+              "share_of_standing_forest": 0.9983,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "cell_area_ha": 0.422,
+      "years": {
+        "2020": {
+          "cleared_ha": 6336.0,
+          "standing_forest_ha": 265943.2,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5218,
+              "share_of_standing_forest": 0.5023,
+              "concentration": 1.04
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7192,
+              "share_of_standing_forest": 0.6916,
+              "concentration": 1.04
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8623,
+              "share_of_standing_forest": 0.8322,
+              "concentration": 1.04
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9652,
+              "share_of_standing_forest": 0.9512,
+              "concentration": 1.01
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9997,
+              "share_of_standing_forest": 0.9965,
+              "concentration": 1.0
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 1.0,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 6612.9,
+          "standing_forest_ha": 259607.3,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5364,
+              "share_of_standing_forest": 0.5267,
+              "concentration": 1.02
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7399,
+              "share_of_standing_forest": 0.7152,
+              "concentration": 1.03
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.8776,
+              "share_of_standing_forest": 0.8495,
+              "concentration": 1.03
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9749,
+              "share_of_standing_forest": 0.958,
+              "concentration": 1.02
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9999,
+              "share_of_standing_forest": 0.9966,
+              "concentration": 1.0
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 1.0,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "cell_area_ha": 0.731,
+      "years": {
+        "2020": {
+          "cleared_ha": 8526.3,
+          "standing_forest_ha": 247046.8,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.7834,
+              "share_of_standing_forest": 0.6856,
+              "concentration": 1.14
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.9142,
+              "share_of_standing_forest": 0.8299,
+              "concentration": 1.1
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.9745,
+              "share_of_standing_forest": 0.9169,
+              "concentration": 1.06
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9987,
+              "share_of_standing_forest": 0.9765,
+              "concentration": 1.02
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9982,
+              "concentration": 1.0
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 1.0,
+              "concentration": 1.0
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 8279.0,
+          "standing_forest_ha": 238520.5,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.7347,
+              "share_of_standing_forest": 0.6918,
+              "concentration": 1.06
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.8742,
+              "share_of_standing_forest": 0.8333,
+              "concentration": 1.05
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.9543,
+              "share_of_standing_forest": 0.918,
+              "concentration": 1.04
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9946,
+              "share_of_standing_forest": 0.9765,
+              "concentration": 1.02
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9983,
+              "concentration": 1.0
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 1.0,
+              "concentration": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "cell_area_ha": 0.826,
+      "years": {
+        "2020": {
+          "cleared_ha": 15495.1,
+          "standing_forest_ha": 602963.2,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.7108,
+              "share_of_standing_forest": 0.4761,
+              "concentration": 1.49
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.8508,
+              "share_of_standing_forest": 0.5988,
+              "concentration": 1.42
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.9279,
+              "share_of_standing_forest": 0.6904,
+              "concentration": 1.34
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9776,
+              "share_of_standing_forest": 0.7923,
+              "concentration": 1.23
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9987,
+              "share_of_standing_forest": 0.9025,
+              "concentration": 1.11
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9999,
+              "share_of_standing_forest": 0.9809,
+              "concentration": 1.02
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 10522.8,
+          "standing_forest_ha": 587468.2,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.6319,
+              "share_of_standing_forest": 0.4914,
+              "concentration": 1.29
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.7971,
+              "share_of_standing_forest": 0.612,
+              "concentration": 1.3
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.898,
+              "share_of_standing_forest": 0.7005,
+              "concentration": 1.28
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.967,
+              "share_of_standing_forest": 0.7982,
+              "concentration": 1.21
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9954,
+              "share_of_standing_forest": 0.9053,
+              "concentration": 1.1
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 0.9997,
+              "share_of_standing_forest": 0.9809,
+              "concentration": 1.02
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "cell_area_ha": 0.818,
+      "years": {
+        "2020": {
+          "cleared_ha": 28303.1,
+          "standing_forest_ha": 613653.4,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.5808,
+              "share_of_standing_forest": 0.3666,
+              "concentration": 1.58
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.738,
+              "share_of_standing_forest": 0.4635,
+              "concentration": 1.59
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.849,
+              "share_of_standing_forest": 0.5447,
+              "concentration": 1.56
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.948,
+              "share_of_standing_forest": 0.656,
+              "concentration": 1.45
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 0.9962,
+              "share_of_standing_forest": 0.8279,
+              "concentration": 1.2
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9678,
+              "concentration": 1.03
+            }
+          ]
+        },
+        "2021": {
+          "cleared_ha": 7246.8,
+          "standing_forest_ha": 585350.3,
+          "bands": [
+            {
+              "band_cells": 1,
+              "share_of_clearing": 0.8145,
+              "share_of_standing_forest": 0.3834,
+              "concentration": 2.12
+            },
+            {
+              "band_cells": 2,
+              "share_of_clearing": 0.9291,
+              "share_of_standing_forest": 0.4727,
+              "concentration": 1.97
+            },
+            {
+              "band_cells": 3,
+              "share_of_clearing": 0.9742,
+              "share_of_standing_forest": 0.5464,
+              "concentration": 1.78
+            },
+            {
+              "band_cells": 5,
+              "share_of_clearing": 0.9953,
+              "share_of_standing_forest": 0.6511,
+              "concentration": 1.53
+            },
+            {
+              "band_cells": 10,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.8227,
+              "concentration": 1.22
+            },
+            {
+              "band_cells": 20,
+              "share_of_clearing": 1.0,
+              "share_of_standing_forest": 0.9664,
+              "concentration": 1.03
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

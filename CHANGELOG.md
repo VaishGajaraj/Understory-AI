@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Where new clearing sits, from public labels.** `understory-frontier`
+  measures how much of a year's clearing lies within a band around
+  earlier loss, and how much forest that band covers, for 2020 and 2021.
+  At the Congo basin site 90 % of clearing lies in 12 % of the forest,
+  next to old plots; on frontiers the saving from watching edges first is
+  modest, and in managed forest there is none. Whitepaper section 4.13.
 - **Thresholds by distance to old clearings, tested on real data.**
   `understory-edge-threshold` sets a separate 1 % threshold in each band of
   distance to loss recorded before 2020. It finds 1–7 points fewer 2020
