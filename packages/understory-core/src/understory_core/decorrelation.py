@@ -1,8 +1,8 @@
 """Predicted coherence: the decorrelation budget a pair is expected to spend.
 
 Observed coherence alone cannot say whether a scene changed. A pine-oak pixel
-at gamma = 0.45 is unremarkable on a 300 m baseline and alarming on a 40 m one,
-and the difference is geometry, not forest. So the pipeline predicts what
+at gamma = 0.45 is unremarkable on a 24-day pair and alarming on a 12-day one,
+and the difference is the pair, not the forest. So the pipeline predicts what
 coherence a pair *should* show from metadata it already carries, and the
 detection statistic becomes a normalized residual rather than a raw level:
 
@@ -21,8 +21,11 @@ than a magic number in a detector:
   not a hard case to model.
 - **Temporal**: exponential decay exp(-dt / tau) with a per-class time
   constant. Forest decorrelates in weeks, bare ground in months.
-- **Class**: an asymptotic per-class coherence ceiling — volume scattering in
+- **Class**: a per-class zero-lag coherence ceiling — volume scattering in
   canopy never reaches the coherence of bare rock however short the baseline.
+  The model has no long-lag floor term; the global Sentinel-1 coherence data
+  set fits (1 - rho_inf) exp(-t / tau) + rho_inf instead (see
+  understory_core.public_coherence).
 
 The band is a *prediction with an uncertainty*, not a point value: predicting
 gamma exactly would be a physics claim this project has not earned. The
@@ -40,13 +43,18 @@ from pydantic import BaseModel, Field
 
 # NISAR L-band: 1257.5 MHz center frequency (24 cm wavelength).
 L_BAND_WAVELENGTH_M = 0.238
-# Critical baseline at L-band for a ~20 m ground range resolution and typical
-# incidence — the baseline at which geometric decorrelation is total.
+# Critical baseline: the baseline at which geometric decorrelation is total.
+# Placeholder. It was scaled from pixel posting, but it depends on range
+# bandwidth, incidence and slant range, and must be recomputed from NISAR's
+# bandwidth and geometry before any geometric term is trusted.
 CRITICAL_BASELINE_M = 6000.0
 
-# Per-land-cover priors: (temporal decay constant in days, asymptotic ceiling).
-# Values are literature-scale starting points for L-band HH, deliberately
-# coarse; the benchmark re-fits them and the report records which set was used.
+# Per-land-cover priors: (temporal decay constant in days, zero-lag ceiling).
+# Uncited placeholders, not literature values: no source is recorded for any
+# of them. They exist so the pipeline runs before a real stack does; the
+# benchmark re-fits them (understory-priors fit) and every report records
+# which set was used. Real C-band decay times are far shorter (median tau of
+# about 1-6 days over forest; results/public-coherence).
 CLASS_PRIORS: dict[str, tuple[float, float]] = {
     "tree-cover": (18.0, 0.72),
     "shrubland": (30.0, 0.80),

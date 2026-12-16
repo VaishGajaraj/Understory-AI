@@ -1,9 +1,11 @@
 # Coherence product provenance
 
 **Report schema 2 / stack schema 2.** A coherence number on its own is not
-interpretable. `gamma = 0.45` over pine-oak is unremarkable on a 300 m baseline
-and alarming on a 40 m one; a 3-sigma drop means one thing at 4 looks and
-another at 60. So every coherence product the pipeline emits carries the
+interpretable. `gamma = 0.45` over pine-oak means something different on a
+12-day pair than on a 48-day one; a 3-sigma drop means one thing at 4 looks and
+another at 60. (Perpendicular baseline matters much less: with the current
+placeholder critical baseline of 6 km, a 300 m and a 40 m baseline change
+expected coherence by only about 4%.) So every coherence product the pipeline emits carries the
 metadata needed to read it, in the product itself rather than in a lab
 notebook. This page is one entry per field: what it is, how it is obtained, and
 what goes wrong without it.
@@ -90,17 +92,22 @@ z          = (gamma_pred - gamma_obs) / sigma_gamma
 - **Geometric** — `max(0, 1 - |B_perp| / B_critical)`. At L-band `B_critical`
   is kilometres, so on NISAR's orbital tube this is a small correction; that is
   also why a kilometre-scale baseline is a defect signal rather than a hard
-  modelling case.
+  modelling case. The code's value (`CRITICAL_BASELINE_M = 6000`) was derived
+  from pixel posting rather than range bandwidth; it is a placeholder to
+  recompute from NISAR's range bandwidth and geometry.
 - **Temporal** — `exp(-dt / tau)` with a per-land-cover time constant. Forest
   decorrelates in weeks, bare ground in months.
 - **Class ceiling** — volume scattering in canopy never reaches the coherence
-  of bare rock, however short the baseline.
+  of bare rock, however short the baseline. This is a zero-lag ceiling: the
+  model has no long-lag floor (γ∞) term, unlike the
+  `(1 − ρ∞)·exp(−t/τ) + ρ∞` fit of the global Sentinel-1 coherence data set
+  ([results/public-coherence](../results/public-coherence/README.md)).
 
 Reported as a **band** (`gamma_pred_low/high`), not a point value: predicting
 coherence exactly would be a physics claim this project has not earned. Every
 record names its `land_cover_class` and `priors_version`, because the v0
-coefficients are literature-scale priors to be re-fit against the real
-benchmark — that fit is the paper's contribution, and a report must say which
+coefficients are uncited placeholder values, pending citation or fitting, to
+be re-fit against the real benchmark — that fit is the paper's contribution, and a report must say which
 priors produced its numbers.
 
 `gamma_pred` is computed at **report** time rather than stored on the stack: it

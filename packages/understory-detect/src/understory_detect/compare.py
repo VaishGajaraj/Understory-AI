@@ -40,7 +40,10 @@ def comparison_row(report: dict[str, Any]) -> dict[str, Any]:
     """One table row from one benchmark report."""
     diagnostics = report.get("diagnostics") or {}
     verdict = kill_criteria.KillCriteriaVerdict.model_validate(report["kill_criteria"])
-    statuses = " / ".join(f"{c.name} {c.status}" for c in verdict.criteria)
+    statuses = " / ".join(
+        f"{c.name} {c.status}" + (f" (scaffold {c.scaffold_status})" if c.scaffold_status else "")
+        for c in verdict.criteria
+    )
     suppressed = diagnostics.get("suppressed_passes")
     return {
         "benchmark": report["benchmark"],

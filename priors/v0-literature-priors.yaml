@@ -1,3 +1,8 @@
+# Uncited placeholder values pending citation or fitting. Despite the
+# version name, no source is recorded for any of these numbers; they mirror
+# understory_core.decorrelation.CLASS_PRIORS. `ceiling` is the zero-lag
+# ceiling of ceiling * exp(-dt / tau_days): the model has no long-lag floor
+# (gamma-infinity) term, so predicted coherence decays toward zero.
 version: v0-literature-priors
 source: literature-scale starting points (understory_core.decorrelation)
 classes:

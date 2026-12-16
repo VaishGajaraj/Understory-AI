@@ -61,10 +61,16 @@ def test_small_events_never_found_is_a_kill():
     assert by_name(verdict)["min-detectable-size"].status == "FAIL"
 
 
-def test_synthetic_passes_are_marked_as_scaffolding():
-    report = report_with(median_lead_over_optical_days=25.0, n_events_with_optical_record=1)
+def test_synthetic_runs_give_no_verdict():
+    report = report_with(
+        event_precision=0.5, median_lead_over_optical_days=25.0, n_events_with_optical_record=1
+    )
     verdict = evaluate(report, synthetic=True)
     lead = by_name(verdict)["lead-over-optical"]
-    assert lead.status == "PASS"
-    assert "not a claim" in lead.note
-    assert "synthetic" in format_table(verdict) or verdict.synthetic
+    precision = by_name(verdict)["precision"]
+    assert (lead.status, lead.scaffold_status) == ("SYNTHETIC", "PASS")
+    assert (precision.status, precision.scaffold_status) == ("SYNTHETIC", "FAIL")
+    assert by_name(verdict)["min-detectable-size"].status == "INSUFFICIENT_DATA"
+    table = format_table(verdict)
+    assert "verdict: none" in table
+    assert "thesis alive" not in table and "KILL" not in table

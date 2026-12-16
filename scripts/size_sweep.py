@@ -5,7 +5,7 @@ suggests, and this sweep charts both:
 
 1. Cluster support — a 1-px-wide trail of the same area has half the pixels
    of a 2-px road, so the min-cluster filter bites sooner.
-2. Sub-pixel fill — a 5 m trail in a ~55 m pixel fills ~10% of each cell;
+2. Sub-pixel fill — a 5 m trail in a ~55 m pixel fills ~9% of each cell;
    the rest stays coherent forest, diluting the measured coherence drop
    (fill_fraction in the generator models this directly).
 

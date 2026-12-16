@@ -7,8 +7,12 @@ itself. If the verdict were assembled by hand it would read as theatre.
 A criterion can be PASS, FAIL, or INSUFFICIENT_DATA — and the honest state
 matters: a toy benchmark cannot prove the 2 ha criterion, and a label set with
 no optical record cannot prove the lead criterion. Only real granules against
-external ground truth can turn everything green; synthetic results are
-scaffolding, never claims.
+external ground truth can turn everything green.
+
+A synthetic benchmark cannot pass or fail a kill criterion at all. Its
+criteria report SYNTHETIC, with the result the same numbers would have given
+on real data kept beside it as ``scaffold_status``, so a test can still check
+that the scaffolding works without the report reading as a verdict.
 """
 
 from __future__ import annotations
@@ -24,7 +28,7 @@ PRECISION_MIN = 0.70
 MIN_DETECTABLE_HA = 2.0
 LEAD_OVER_OPTICAL_MIN_DAYS = 21.0
 
-Status = Literal["PASS", "FAIL", "INSUFFICIENT_DATA"]
+Status = Literal["PASS", "FAIL", "INSUFFICIENT_DATA", "SYNTHETIC"]
 
 
 class Criterion(BaseModel):
@@ -33,6 +37,8 @@ class Criterion(BaseModel):
     observed: str
     status: Status
     note: str = ""
+    # On synthetic data: what the same numbers would give on real data.
+    scaffold_status: Status | None = None
 
 
 class KillCriteriaVerdict(BaseModel):
@@ -41,7 +47,7 @@ class KillCriteriaVerdict(BaseModel):
 
     @property
     def alive(self) -> bool:
-        """The thesis survives while nothing has FAILED."""
+        """The thesis survives while nothing has FAILED (synthetic runs never FAIL)."""
         return all(c.status != "FAIL" for c in self.criteria)
 
 
@@ -53,9 +59,11 @@ def evaluate(report: BenchmarkReport, *, synthetic: bool) -> KillCriteriaVerdict
     ]
     if synthetic:
         for criterion in criteria:
-            if criterion.status == "PASS":
+            if criterion.status in ("PASS", "FAIL"):
+                criterion.scaffold_status = criterion.status
+                criterion.status = "SYNTHETIC"
                 criterion.note = (
-                    criterion.note + " synthetic data — scaffolding, not a claim"
+                    criterion.note + " synthetic data: no verdict, scaffolding only"
                 ).strip()
     return KillCriteriaVerdict(criteria=criteria, synthetic=synthetic)
 
@@ -138,9 +146,13 @@ def format_table(verdict: KillCriteriaVerdict) -> str:
     lines = ["kill criteria:"]
     for criterion in verdict.criteria:
         note = f"  ({criterion.note})" if criterion.note else ""
+        scaffold = f" (scaffold: {criterion.scaffold_status})" if criterion.scaffold_status else ""
         lines.append(
-            f"  [{criterion.status:^17s}] {criterion.name}: {criterion.observed} "
+            f"  [{criterion.status:^17s}] {criterion.name}{scaffold}: {criterion.observed} "
             f"vs {criterion.threshold}{note}"
         )
-    lines.append(f"  verdict: {'thesis alive' if verdict.alive else 'KILL CONDITION MET'}")
+    if verdict.synthetic:
+        lines.append("  verdict: none (synthetic data cannot pass or fail a kill criterion)")
+    else:
+        lines.append(f"  verdict: {'thesis alive' if verdict.alive else 'KILL CONDITION MET'}")
     return "\n".join(lines)

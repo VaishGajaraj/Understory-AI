@@ -22,7 +22,7 @@ remains the raw-coherence baseline it is compared against.
 
 ## 3. Detector under test (v0)
 
-1. **Baseline**: per-pixel rolling robust mean/spread of coherence over the trailing ~8 pairs, computed strictly from prior observations (no leakage). A candidate is a pixel whose coherence falls more than `anomaly_sigma` (default 3.0) robust standard deviations below expectation.
+1. **Baseline**: per-pixel rolling robust mean/spread of coherence over the trailing ~8 pairs, computed strictly from prior observations (no leakage). A candidate is a pixel whose coherence falls more than `anomaly_sigma` (default 3.0) robust standard deviations below expectation. This is a loss-only test. At C-band the first real-data result found that clearing *raised* coherence relative to a control, with closed forest near the estimator floor ([results/public-coherence/README.md](../results/public-coherence/README.md)); whether L-band behaves the same is untested.
 2. **Persistence filter**: candidate recurs in ≥ 2 consecutive pairs.
 3. **Spatial clustering**: connected components ≥ 12 pixels.
 4. **Geometry**: linearity/elongation score reported per event; threshold disabled by default in v0.
@@ -43,7 +43,10 @@ statistic and nothing else.
    (`understory_core.decorrelation.pair_decorrelation_factor`). The ceiling
    (`γ_SNR · γ_reg · γ_vol`, unknown per pixel) is deliberately *not* modeled:
    it is learned per pixel by the baseline in step 2. Pairs whose geometry is
-   not computed from orbit ephemeris are refused, not defaulted.
+   not computed from orbit ephemeris are refused, not defaulted. The critical
+   baseline in `γ_geo` (`CRITICAL_BASELINE_M = 6000`) was derived from pixel
+   posting rather than from range bandwidth and incidence geometry. It is a
+   placeholder to recompute from NISAR's range bandwidth and geometry.
 2. **Normalized baseline**: the v0 rolling robust baseline is computed on
    `γ_obs / f`, so a long-baseline or skipped-acquisition pair no longer looks
    like a drop. Its median is the pixel's ceiling estimate.
@@ -57,12 +60,21 @@ statistic and nothing else.
    change — and must be positive.
 4. Candidates are `z > anomaly_sigma`, exactly as v0.
 
-**Known limits.** The estimator is biased upward at low coherence
-(≈0.15–0.2 at L≈20–50), so `σ_est` understates spread there and drops toward
-the floor are compressed. The model assumes a clearing stays decorrelated; a
-real clear-cut can drop for one pair and then return to coherent bare ground,
-which persistence ≥ 2 would miss. Both are characterized in Stage 3
-(`docs/BUILD_PLAN.md`), not assumed away.
+**Known limits.** The estimator is biased upward at low coherence (a fully
+decorrelated cell reads about 0.886/√L, so ≈0.13–0.20 at L≈20–50), so `σ_est`
+understates spread there and drops toward the floor are compressed. The model
+assumes a clearing stays decorrelated; a real clear-cut can drop for one pair
+and then return to coherent bare ground, which persistence ≥ 2 would miss.
+Both are characterized in Stage 3 (`docs/BUILD_PLAN.md`), not assumed away.
+The statistic scores only a loss; at C-band, real clearings raised coherence
+instead (see §3), and the two-sided option `direction: both` is now in `v1-physics` 0.2.0.
+
+The per-pixel model `γ = ceiling · γ_geo · exp(−Δt/τ)` has no long-lag floor
+(γ∞) term: its ceiling is a zero-lag ceiling, and predicted coherence decays
+toward zero at long lags. The global Sentinel-1 coherence data set used in
+[results/public-coherence](../results/public-coherence/README.md) instead fits
+`(1 − ρ∞)·exp(−t/τ) + ρ∞`, so its τ values are not directly comparable with
+the τ priors here.
 
 **Geometry-stress benchmark** (`benchmarks/synthetic-geometry`, CI gate
 `make geometry-bench`): one missed acquisition (a 24-day pair) and two
@@ -75,7 +87,9 @@ it says, not how it performs on NISAR.
 
 ## 3c. Re-fitting the priors from a stack
 
-The tau values behind §3b are literature starting points. `understory-priors
+The tau and ceiling values behind §3b (the 11 `CLASS_PRIORS` in
+`understory_core.decorrelation`, also `priors/v0-literature-priors.yaml`) are
+uncited placeholder values pending citation or fitting. `understory-priors
 fit` replaces them with values measured on a stack and writes a versioned
 prior set (`priors/`) that a v1-physics config names with `priors:`. Every
 v1 report records the prior set's version and the environmental term it used.
@@ -102,9 +116,11 @@ v1 report records the prior set's version and the environmental term it used.
 **Synthetic gate** (`make priors-bench`): a forest with tau = 40 days (the
 prior says 18) observed with 12- to 48-day pairs and three clearings that
 start on long pairs. The fit must recover tau within 10%, and v1-physics must
-find more clearings with the fitted priors than with the built-in ones. It
-does: tau 39.4 days, recall 0.33 with the built-in priors and 0.67 with the
-fitted ones. The clearing missed by both starts on a 48-day pair, where
+find more clearings with the fitted priors than with the built-in ones. On
+this synthetic scene it does: tau 39.4 days, and recall 1 of 3 clearings
+(0.33) with the built-in priors against 2 of 3 (0.67) with the fitted ones.
+Three synthetic events are too few to read as an effect size. The clearing
+missed by both starts on a 48-day pair, where
 forest and clearing both sit near the estimator floor, and two-pass
 persistence then needs two more passes.
 
@@ -116,8 +132,8 @@ first AOI is the cheapest way to measure tau rather than assume it.
 ## 4. Scoring
 
 - **Event-level matching**: greedy one-to-one, detections in descending score order, matched to confirmed labels by centroid distance ≤ 500 m within a temporal window of ± 36 days around the label's date window. Spatial IoU is reported (`mean_match_iou`) but not required in v0.
-- **Metrics**: event precision, recall, F1; median detection latency (first anomalous pair midpoint minus event window start); median lead over the optical alert record (GLAD/RADD/DETER dates for the same events, where available); minimum-detectable-size curve (recall binned by event area).
-- **The lead baseline is the *earliest* alert from any operational system, not GLAD alone.** Global Forest Watch has fused GLAD-L, GLAD-S2, RADD and (since January 2026) DIST-ALERT into a single integrated product, and reports that the integration detects roughly 9 days earlier than any single contributing system. Scoring lead against one stream would therefore flatter Understory by about that margin, and a fifth alert stream that only beats the weakest of four is not worth contributing. Where a label carries alert dates from more than one system, the earliest is the comparator; where only one is available, the report says which, because a lead measured against GLAD-L alone is not the same claim as a lead measured against the integrated product.
+- **Metrics**: event precision, recall, F1; median detection latency (first anomalous pair midpoint minus event window start; this counts from the first anomalous pair, not the later pair on which persistence confirms the detection, so with two-pass persistence an alert could be issued at least one 12-day cycle later than the reported latency suggests, and lead is measured from the same first pair); median lead over the optical alert record (GLAD/RADD/DETER dates for the same events, where available); minimum-detectable-size curve (recall binned by event area).
+- **The lead baseline is the *earliest* alert from any operational system, not GLAD alone.** Global Forest Watch has fused GLAD-L, GLAD-S2, RADD and (since January 2026) DIST-ALERT into a single integrated product, and reports that the integration detects roughly 9 days earlier than any single contributing system (citation to verify). Scoring lead against one stream would therefore flatter Understory by about that margin, and a fifth alert stream that only beats the weakest of four is not worth contributing. Where a label carries alert dates from more than one system, the earliest is the comparator; where only one is available, the report says which, because a lead measured against GLAD-L alone is not the same claim as a lead measured against the integrated product.
 
   **The label schema cannot yet express this.** `optical_alert_date` is a single date with no system attribution (schema 0.1.0), so today a contributor can record *an* alert date but not *whose*, and the harness cannot tell a GLAD-L date from an integrated-alerts date. Until the schema carries the system — a 0.2.0 change, which also touches `apps/viewer/src/types.ts` — every lead figure must be read as "against whichever system the contributor happened to record". Closing this is a prerequisite for the lead kill criterion to mean what §5 says it means, and it should be closed before any real-data lead number is published.
 - Only `confirmed` labels count as positives. Detections matching `rejected` labels are false positives — verified natural decorrelation is exactly what the detector must not fire on.
@@ -189,15 +205,21 @@ costs in false alarms.
   P ≥ 0.9. The threshold sweep reports implant recall beside background
   detections per 100 km² per pass, which is the false-alarm side of an ROC.
 - **Caveat.** On real stacks this is still characterization bounded by the
-  eval-mirror caveat (RESEARCH.md §7). The implant model is the same one the
-  detector assumes, so it measures sensitivity to that model, not the truth.
+  eval-mirror caveat: the implant model is the same one the detector assumes,
+  so it measures sensitivity to that model, not the truth. Implants are
+  coherence drops; at C-band, real clearings raised coherence (see §3).
+  Latency here counts from the first anomalous pair, as in §4.
 
 **Synthetic gate** (`make injection-bench`, 120 px quiet stack, 2,160
 implant trials, about 30 s): what it shows at the reference settings
-(3σ, two-pass persistence, 12-pixel cluster minimum):
+(3σ, two-pass persistence, 12-pixel cluster minimum). All of these are
+synthetic results, scaffolding rather than evidence about real forests:
 
-- v1-physics reliably finds full-fill persistent blobs from about 3.5 ha and
-  narrow full-fill lines from about 2.6 ha.
+- v1-physics finds every full-fill persistent line from 2.6 ha and every
+  full-fill persistent blob from 3.5 ha. The cluster minimum of 12 pixels at
+  about 46 m (0.216 ha each) is 2.6 ha, and 3.5 ha is the smallest blob in
+  the grid (4 × 4 px) above it. These are filter floors, not measured
+  detection limits.
 - A clean cut that decorrelates for one pair and then recovers is almost
   never found under two-pass persistence (recall 0 to 0.07). With one-pass
   persistence and a 6-pixel cluster minimum, v1-physics finds 87% of them at
@@ -225,7 +247,7 @@ applied to the polygon as a whole. JSON for review, long-format CSV for
 figures; the polygon file's SHA-256, the prior set and the noise term are
 recorded. Evidence describes; it never says a clearing happened.
 
-What it already shows on the geometry-stress scene: on the 24-day pair a
+What it already shows on the synthetic geometry-stress scene (scaffolding, not evidence about real forests): on the 24-day pair a
 clearing starts on, the clearing's contrast with its ring is 0.20 while its
 median z is 1.8. On a long pair the temporal prediction is uncertain enough to
 hide a drop that the spatial comparison shows plainly. A ring-referenced
@@ -237,15 +259,15 @@ only as sharp as the polygon it is given.
 
 - Precision ≥ 70% against external ground truth at operationally useful recall.
 - Events ≤ 2 ha detectable.
-- Median detection lead over optical alerts in cloudy-season tropics ≥ 21 days, measured against the earliest available operational alert (see §4) rather than any single system.
+- Median detection lead over optical alerts in cloudy-season tropics ≥ 21 days, measured against the earliest available operational alert (see §4) rather than any single system. Lead over optical is hard to show in open canopy, where optical alerts are fast; the paper's primary AOI (dry pine-oak, `benchmarks/sierra-madre-t99`) is fairly open, so this criterion may not be testable there.
 
-These thresholds live in code (`understory_detect.kill_criteria`), are evaluated on every benchmark run, and the go/no-go verdict is embedded in every report — PASS, FAIL, or INSUFFICIENT_DATA per criterion. Verdicts on synthetic benchmarks are explicitly marked as scaffolding, never claims. If the numbers land short on real data, the failure analysis is published anyway.
+These thresholds live in code (`understory_detect.kill_criteria`), are evaluated on every benchmark run, and the go/no-go verdict is embedded in every report — PASS, FAIL, or INSUFFICIENT_DATA per criterion on real data. A synthetic benchmark gives no verdict: each criterion reports SYNTHETIC, with the status the same numbers would have given kept beside it as `scaffold_status`. If the numbers land short on real data, the failure analysis is published anyway.
 
 ## 5b. Confidence calibration
 
-Every report includes a calibration table: detections binned by score, with the confirmed-match rate per bin and the expected calibration error. The standard the detector is held to: of detections emitted at ~0.8 score, ~80% should confirm. An overconfident score costs a partner a wasted field trip and is treated as a defect of the same severity as a missed detection.
+Every report includes a calibration table: detections binned by score, with the confirmed-match rate per bin and the expected calibration error. Calibration has not yet been measured on real data. The standard the detector is held to: of detections emitted at ~0.8 score, ~80% should confirm. An overconfident score costs a partner a wasted field trip and is treated as a defect of the same severity as a missed detection.
 
-Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-pixel fill, not just area): with default thresholds (12-pixel cluster minimum, 3σ anomaly), the floor is ~3.7 ha for fully-filling features regardless of width; ~4.9 ha (2 px wide) and ~7.3 ha (1 px wide) at 50% fill; and at 25% fill — a realistic 5 m skid trail in a ~55 m cell — **nothing is detected at any size**, because the diluted coherence drop (0.70 → ~0.58) sits inside the 3σ envelope. Sub-pixel dilution, not cluster support, is the binding constraint for narrow linear features; the minimum-detectable-size claim must therefore be qualified by feature width. The real benchmark explicitly selects the delivered 20 m GUNW coherence grid; silently selecting the 80 m grid would make the 2 ha criterion physically incompatible with the default cluster threshold. Smaller pixels raise fill fractions quadratically in feature width — the strongest single argument for the 20 m grid.
+Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-pixel fill, not just area; synthetic scaffolding, not evidence about real forests): with default thresholds (12-pixel cluster minimum, 3σ anomaly), the floor is ~3.7 ha for fully-filling features regardless of width. That is the cluster minimum of 12 pixels at ~55 m (0.305 ha each), a filter floor, not a measured detection limit. At 50% fill the floors are ~4.9 ha (2 px wide) and ~7.3 ha (1 px wide); and at 25% fill **nothing is detected at any size**, because the diluted coherence drop (0.70 → ~0.58) sits inside the 3σ envelope. A 25% fill in a ~55 m cell is a feature about 14 m wide; a 5 m skid trail fills only about 9% of the cell width, so it is diluted further still. Sub-pixel dilution, not cluster support, is the binding constraint for narrow linear features; the minimum-detectable-size claim must therefore be qualified by feature width. The real benchmark explicitly selects the delivered 20 m GUNW coherence grid; silently selecting the 80 m grid would make the 2 ha criterion physically incompatible with the default cluster threshold. For a linear feature the fill fraction is its width divided by the cell size, so it scales linearly with width: a 5 m trail fills about 9% of a 55 m cell and 25% of a 20 m cell. That is the strongest single argument for the 20 m grid, though even 25% fill was not detected on the synthetic sweep.
 
 ## 6. Known caveats
 

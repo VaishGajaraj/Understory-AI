@@ -245,7 +245,7 @@ function parseCalibration(json: unknown, source: string): CalibrationReport {
   return { bins, expectedCalibrationError: ece ?? null }
 }
 
-const KILL_STATUSES: KillCriterionStatus[] = ['PASS', 'FAIL', 'INSUFFICIENT_DATA']
+const KILL_STATUSES: KillCriterionStatus[] = ['PASS', 'FAIL', 'INSUFFICIENT_DATA', 'SYNTHETIC']
 
 function parseKillCriteria(json: unknown, source: string): KillCriteriaVerdict {
   const obj = asObject(json, source, 'kill_criteria')

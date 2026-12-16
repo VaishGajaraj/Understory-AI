@@ -32,8 +32,8 @@ Implants are placed away from everything the detector finds on the untouched
 stack, and detections present in that baseline run are excluded before
 matching, so a real event cannot be credited to an implant.
 
-This is characterization, bounded by the eval-mirror caveat (RESEARCH.md
-section 7): implants follow the same physical model the v1 statistic assumes,
+This is characterization, bounded by the eval-mirror caveat (METHODOLOGY.md
+§4c): implants follow the same physical model the v1 statistic assumes,
 so injection recall is an upper bound on what the model-matched detector will
 do on real clearings that break the model.
 """
