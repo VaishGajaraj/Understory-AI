@@ -49,7 +49,9 @@ from scipy.stats import rankdata
 GSSIC_BASE = (
     "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
 )
-WORLDCOVER_BASE = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+WORLDCOVER_ROOT = "https://esa-worldcover.s3.eu-central-1.amazonaws.com"
+WORLDCOVER_VERSIONS = {2020: "v100", 2021: "v200"}
+WORLDCOVER_BASE = f"{WORLDCOVER_ROOT}/v100/2020/map"
 HANSEN_BASE = "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
 
 SEASONS = ("winter", "spring", "summer", "fall")
@@ -202,13 +204,25 @@ def _resample_to_site(
     return out
 
 
-def read_worldcover(site: Site) -> np.ndarray:
-    """Majority WorldCover class per coherence cell (uint8 codes; 0 where missing)."""
+def worldcover_url(tile: str, year: int = 2020) -> str:
+    """URL of one 3-degree WorldCover map tile for ``year`` (2020 v100 or 2021 v200)."""
+    version = WORLDCOVER_VERSIONS[year]
+    return (
+        f"{WORLDCOVER_ROOT}/{version}/{year}/map/ESA_WorldCover_10m_{year}_{version}_{tile}_Map.tif"
+    )
+
+
+def read_worldcover(site: Site, year: int = 2020) -> np.ndarray:
+    """Majority WorldCover class per coherence cell (uint8 codes; 0 where missing).
+
+    The 2021 map (v200) was made with an improved algorithm, so ESA warns
+    that differences from 2020 (v100) mix real change with method change.
+    """
     west, south, east, north = site.bounds
     tile = worldcover_tile(south + 0.5, west + 0.5)
     if worldcover_tile(north - 1e-6, east - 1e-6) != tile:
         raise ValueError(f"{site.name} straddles two WorldCover tiles; pick a site inside one")
-    url = f"{WORLDCOVER_BASE}/ESA_WorldCover_10m_2020_v100_{tile}_Map.tif"
+    url = worldcover_url(tile, year)
     with rasterio.open(_vsicurl(url)) as src:
         window = from_bounds(west, south, east, north, transform=src.transform)
         window = window.round_offsets().round_lengths()

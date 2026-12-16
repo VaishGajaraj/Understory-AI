@@ -62,3 +62,39 @@ def test_best_single_names_the_season_and_signal_that_finds_most():
     }
     out = ma.best_single(ranks, stable, cleared)
     assert out["score"] == "vv-drop summer" and out["found"] > 0.9
+
+
+def test_still_tree_cover_splits_found_and_missed():
+    shape = (40, 40)
+    cleared = np.zeros(shape, bool)
+    cleared[:20] = True
+    stable = ~cleared
+    cover2020 = np.full(shape, 10, np.uint8)
+    cover2021 = cover2020.copy()
+    flagged = np.zeros(shape, bool)
+    flagged[:10] = True  # found half the loss
+    cover2021[:10] = 30  # the found half became grassland
+    rows = ma.still_tree_cover(flagged, cleared, stable, cover2020, cover2021)
+    assert rows["loss, found"] == {"n": 400, "share": 0.0}
+    assert rows["loss, missed"] == {"n": 400, "share": 1.0}
+    assert rows["stable forest"]["share"] == 1.0
+
+
+def test_still_tree_cover_withholds_small_parts():
+    shape = (10, 10)
+    cleared = np.ones(shape, bool)
+    tree = np.full(shape, 10, np.uint8)
+    rows = ma.still_tree_cover(np.zeros(shape, bool), cleared, ~cleared, tree, tree)
+    assert rows["loss, missed"] == {"n": 100, "share": 1.0}
+    assert rows["stable forest"] == {"n": 0}
+
+
+def test_worldcover_url_picks_the_version_for_each_year():
+    from understory_core.public_coherence import worldcover_url
+
+    assert worldcover_url("N15W093").endswith(
+        "/v100/2020/map/ESA_WorldCover_10m_2020_v100_N15W093_Map.tif"
+    )
+    assert worldcover_url("N15W093", 2021).endswith(
+        "/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15W093_Map.tif"
+    )

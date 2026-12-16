@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **WorldCover 2021, a year on.** `read_worldcover` takes a year (2020
+  v100 or 2021 v200), and `understory-miss-anatomy` reports, for loss
+  mapped as tree cover in 2020, the share still tree cover in 2021,
+  split by found and missed. Most 2020 loss stays tree cover at every
+  site, even clear-cut Pará, so whitepaper section 4.20 now rests its
+  Petén explanation on patch size, radar change and the fire record.
 - **Where the watch misses.** `understory-miss-anatomy` splits each
   site's 2020 loss by WorldCover 2020 class, patch size and share of the
   cell lost, and counts what the two-signal watch finds in each part. It
