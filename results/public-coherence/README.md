@@ -506,6 +506,12 @@ earlier seasons.
     sites, none at three, and 6 fewer in Petén. Watching every season
     holds at four sites, is open at seven and costs 4–12 points in
     Sweden (`finding-ranges.json`).
+52. **At 1 % false alarms about half the alerts are false.** Reading the
+    two-signal watch at 0.3 %, 0.1 % and 0.03 % false alarms, with 9 km
+    ranges: at 0.1 % mean recall falls from 57 % to 34 % and the median
+    share of alerts on 2020 clearing rises from 54 % to 86 %. Seven
+    sites keep 59–87 % of their recall; Oregon, Sweden, Mosquitia and
+    Petén keep 17–32 % (`operating-points.json`).
 
 ## What this means for the detector
 

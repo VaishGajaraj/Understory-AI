@@ -1,0 +1,659 @@
+{
+  "score": "two-signal watch (section 4.17)",
+  "false alarm rates": [
+    0.01,
+    0.003,
+    0.001,
+    0.0003
+  ],
+  "replicates": 200,
+  "block size (cells)": 100,
+  "cell": "3 arcseconds, about 90 m",
+  "share of alerts": "among stable forest and 2020 clearing only",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "n cleared": 23318,
+      "n stable forest": 746400,
+      "cell area (km2)": 0.00851,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.9157,
+          "recall range": [
+            0.878,
+            0.9372
+          ],
+          "stable forest flagged (km2)": 63.5,
+          "clearing found (km2)": 181.8,
+          "share of alerts on 2020 clearing": 0.741
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.8632,
+          "recall range": [
+            0.8132,
+            0.8956
+          ],
+          "stable forest flagged (km2)": 19.1,
+          "clearing found (km2)": 171.3,
+          "share of alerts on 2020 clearing": 0.8999
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.7976,
+          "recall range": [
+            0.7323,
+            0.8461
+          ],
+          "stable forest flagged (km2)": 6.4,
+          "clearing found (km2)": 158.3,
+          "share of alerts on 2020 clearing": 0.9614
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.6526,
+          "recall range": [
+            0.5649,
+            0.7181
+          ],
+          "stable forest flagged (km2)": 1.9,
+          "clearing found (km2)": 129.5,
+          "share of alerts on 2020 clearing": 0.9855
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "n cleared": 9702,
+      "n stable forest": 521420,
+      "cell area (km2)": 0.00602,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.6179,
+          "recall range": [
+            0.547,
+            0.6635
+          ],
+          "stable forest flagged (km2)": 31.4,
+          "clearing found (km2)": 36.1,
+          "share of alerts on 2020 clearing": 0.5348
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.3566,
+          "recall range": [
+            0.298,
+            0.4201
+          ],
+          "stable forest flagged (km2)": 9.4,
+          "clearing found (km2)": 20.8,
+          "share of alerts on 2020 clearing": 0.6886
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.1486,
+          "recall range": [
+            0.1096,
+            0.2054
+          ],
+          "stable forest flagged (km2)": 3.1,
+          "clearing found (km2)": 8.7,
+          "share of alerts on 2020 clearing": 0.7344
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.0629,
+          "recall range": [
+            0.0432,
+            0.0872
+          ],
+          "stable forest flagged (km2)": 0.9,
+          "clearing found (km2)": 3.7,
+          "share of alerts on 2020 clearing": 0.796
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "n cleared": 7960,
+      "n stable forest": 443776,
+      "cell area (km2)": 0.00681,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.6692,
+          "recall range": [
+            0.63,
+            0.7079
+          ],
+          "stable forest flagged (km2)": 30.2,
+          "clearing found (km2)": 36.3,
+          "share of alerts on 2020 clearing": 0.5455
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.5249,
+          "recall range": [
+            0.4807,
+            0.5555
+          ],
+          "stable forest flagged (km2)": 9.1,
+          "clearing found (km2)": 28.5,
+          "share of alerts on 2020 clearing": 0.7584
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.4411,
+          "recall range": [
+            0.4021,
+            0.4781
+          ],
+          "stable forest flagged (km2)": 3.0,
+          "clearing found (km2)": 23.9,
+          "share of alerts on 2020 clearing": 0.8878
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.3538,
+          "recall range": [
+            0.3184,
+            0.3996
+          ],
+          "stable forest flagged (km2)": 0.9,
+          "clearing found (km2)": 19.2,
+          "share of alerts on 2020 clearing": 0.9549
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "n cleared": 13402,
+      "n stable forest": 138295,
+      "cell area (km2)": 0.00859,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.4296,
+          "recall range": [
+            0.3035,
+            0.5564
+          ],
+          "stable forest flagged (km2)": 11.9,
+          "clearing found (km2)": 49.4,
+          "share of alerts on 2020 clearing": 0.8063
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.3082,
+          "recall range": [
+            0.2252,
+            0.4103
+          ],
+          "stable forest flagged (km2)": 3.6,
+          "clearing found (km2)": 35.5,
+          "share of alerts on 2020 clearing": 0.9087
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.2521,
+          "recall range": [
+            0.1823,
+            0.3493
+          ],
+          "stable forest flagged (km2)": 1.2,
+          "clearing found (km2)": 29.0,
+          "share of alerts on 2020 clearing": 0.9607
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.1883,
+          "recall range": [
+            0.1247,
+            0.275
+          ],
+          "stable forest flagged (km2)": 0.4,
+          "clearing found (km2)": 21.7,
+          "share of alerts on 2020 clearing": 0.9838
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "n cleared": 8277,
+      "n stable forest": 557214,
+      "cell area (km2)": 0.00858,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.5785,
+          "recall range": [
+            0.3601,
+            0.7176
+          ],
+          "stable forest flagged (km2)": 47.8,
+          "clearing found (km2)": 41.1,
+          "share of alerts on 2020 clearing": 0.4622
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.515,
+          "recall range": [
+            0.2937,
+            0.6518
+          ],
+          "stable forest flagged (km2)": 14.3,
+          "clearing found (km2)": 36.6,
+          "share of alerts on 2020 clearing": 0.7183
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.4024,
+          "recall range": [
+            0.2222,
+            0.5446
+          ],
+          "stable forest flagged (km2)": 4.8,
+          "clearing found (km2)": 28.6,
+          "share of alerts on 2020 clearing": 0.8567
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.2221,
+          "recall range": [
+            0.1349,
+            0.3099
+          ],
+          "stable forest flagged (km2)": 1.4,
+          "clearing found (km2)": 15.8,
+          "share of alerts on 2020 clearing": 0.9166
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "n cleared": 2342,
+      "n stable forest": 1167177,
+      "cell area (km2)": 0.00859,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.6149,
+          "recall range": [
+            0.5755,
+            0.6488
+          ],
+          "stable forest flagged (km2)": 100.2,
+          "clearing found (km2)": 12.4,
+          "share of alerts on 2020 clearing": 0.1098
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.5347,
+          "recall range": [
+            0.5034,
+            0.5627
+          ],
+          "stable forest flagged (km2)": 30.1,
+          "clearing found (km2)": 10.8,
+          "share of alerts on 2020 clearing": 0.2634
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.4563,
+          "recall range": [
+            0.4218,
+            0.4765
+          ],
+          "stable forest flagged (km2)": 10.0,
+          "clearing found (km2)": 9.2,
+          "share of alerts on 2020 clearing": 0.478
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.4137,
+          "recall range": [
+            0.3868,
+            0.4387
+          ],
+          "stable forest flagged (km2)": 3.0,
+          "clearing found (km2)": 8.3,
+          "share of alerts on 2020 clearing": 0.7346
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "n cleared": 9982,
+      "n stable forest": 808317,
+      "cell area (km2)": 0.00823,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.7956,
+          "recall range": [
+            0.7231,
+            0.8607
+          ],
+          "stable forest flagged (km2)": 66.5,
+          "clearing found (km2)": 65.4,
+          "share of alerts on 2020 clearing": 0.4956
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.709,
+          "recall range": [
+            0.6213,
+            0.7853
+          ],
+          "stable forest flagged (km2)": 20.0,
+          "clearing found (km2)": 58.3,
+          "share of alerts on 2020 clearing": 0.7448
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.6333,
+          "recall range": [
+            0.5458,
+            0.7171
+          ],
+          "stable forest flagged (km2)": 6.7,
+          "clearing found (km2)": 52.0,
+          "share of alerts on 2020 clearing": 0.8866
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.5437,
+          "recall range": [
+            0.4537,
+            0.6405
+          ],
+          "stable forest flagged (km2)": 2.0,
+          "clearing found (km2)": 44.7,
+          "share of alerts on 2020 clearing": 0.9572
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "n cleared": 12194,
+      "n stable forest": 437781,
+      "cell area (km2)": 0.00499,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.7527,
+          "recall range": [
+            0.703,
+            0.8024
+          ],
+          "stable forest flagged (km2)": 21.8,
+          "clearing found (km2)": 45.8,
+          "share of alerts on 2020 clearing": 0.6771
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.642,
+          "recall range": [
+            0.5753,
+            0.7048
+          ],
+          "stable forest flagged (km2)": 6.5,
+          "clearing found (km2)": 39.0,
+          "share of alerts on 2020 clearing": 0.8563
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.5312,
+          "recall range": [
+            0.4462,
+            0.6054
+          ],
+          "stable forest flagged (km2)": 2.2,
+          "clearing found (km2)": 32.3,
+          "share of alerts on 2020 clearing": 0.9367
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.3171,
+          "recall range": [
+            0.164,
+            0.4733
+          ],
+          "stable forest flagged (km2)": 0.7,
+          "clearing found (km2)": 19.3,
+          "share of alerts on 2020 clearing": 0.9671
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "n cleared": 10966,
+      "n stable forest": 382274,
+      "cell area (km2)": 0.00423,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.4203,
+          "recall range": [
+            0.3658,
+            0.4601
+          ],
+          "stable forest flagged (km2)": 16.2,
+          "clearing found (km2)": 19.5,
+          "share of alerts on 2020 clearing": 0.5466
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.221,
+          "recall range": [
+            0.1832,
+            0.2667
+          ],
+          "stable forest flagged (km2)": 4.8,
+          "clearing found (km2)": 10.2,
+          "share of alerts on 2020 clearing": 0.6787
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.102,
+          "recall range": [
+            0.076,
+            0.1353
+          ],
+          "stable forest flagged (km2)": 1.6,
+          "clearing found (km2)": 4.7,
+          "share of alerts on 2020 clearing": 0.7454
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.0133,
+          "recall range": [
+            0.007,
+            0.0288
+          ],
+          "stable forest flagged (km2)": 0.5,
+          "clearing found (km2)": 0.6,
+          "share of alerts on 2020 clearing": 0.5601
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "n cleared": 6635,
+      "n stable forest": 155141,
+      "cell area (km2)": 0.00732,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.3881,
+          "recall range": [
+            0.3142,
+            0.4377
+          ],
+          "stable forest flagged (km2)": 11.4,
+          "clearing found (km2)": 18.9,
+          "share of alerts on 2020 clearing": 0.624
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.2279,
+          "recall range": [
+            0.1724,
+            0.2885
+          ],
+          "stable forest flagged (km2)": 3.4,
+          "clearing found (km2)": 11.1,
+          "share of alerts on 2020 clearing": 0.7646
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.1543,
+          "recall range": [
+            0.1249,
+            0.1831
+          ],
+          "stable forest flagged (km2)": 1.1,
+          "clearing found (km2)": 7.5,
+          "share of alerts on 2020 clearing": 0.8684
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.1034,
+          "recall range": [
+            0.0798,
+            0.125
+          ],
+          "stable forest flagged (km2)": 0.3,
+          "clearing found (km2)": 5.0,
+          "share of alerts on 2020 clearing": 0.9365
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "n cleared": 10770,
+      "n stable forest": 450356,
+      "cell area (km2)": 0.00827,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.3951,
+          "recall range": [
+            0.3434,
+            0.456
+          ],
+          "stable forest flagged (km2)": 37.3,
+          "clearing found (km2)": 35.2,
+          "share of alerts on 2020 clearing": 0.4858
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.2337,
+          "recall range": [
+            0.1938,
+            0.296
+          ],
+          "stable forest flagged (km2)": 11.2,
+          "clearing found (km2)": 20.8,
+          "share of alerts on 2020 clearing": 0.6507
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.1247,
+          "recall range": [
+            0.097,
+            0.1726
+          ],
+          "stable forest flagged (km2)": 3.7,
+          "clearing found (km2)": 11.1,
+          "share of alerts on 2020 clearing": 0.7488
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.0503,
+          "recall range": [
+            0.0362,
+            0.0755
+          ],
+          "stable forest flagged (km2)": 1.1,
+          "clearing found (km2)": 4.5,
+          "share of alerts on 2020 clearing": 0.8005
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "n cleared": 23346,
+      "n stable forest": 502943,
+      "cell area (km2)": 0.00819,
+      "points": [
+        {
+          "false alarm rate": 0.01,
+          "recall": 0.1978,
+          "recall range": [
+            0.1358,
+            0.2942
+          ],
+          "stable forest flagged (km2)": 41.2,
+          "clearing found (km2)": 37.8,
+          "share of alerts on 2020 clearing": 0.4787
+        },
+        {
+          "false alarm rate": 0.003,
+          "recall": 0.0851,
+          "recall range": [
+            0.0501,
+            0.1341
+          ],
+          "stable forest flagged (km2)": 12.4,
+          "clearing found (km2)": 16.3,
+          "share of alerts on 2020 clearing": 0.5683
+        },
+        {
+          "false alarm rate": 0.001,
+          "recall": 0.0342,
+          "recall range": [
+            0.0179,
+            0.057
+          ],
+          "stable forest flagged (km2)": 4.1,
+          "clearing found (km2)": 6.5,
+          "share of alerts on 2020 clearing": 0.6135
+        },
+        {
+          "false alarm rate": 0.0003,
+          "recall": 0.0111,
+          "recall range": [
+            0.0052,
+            0.0202
+          ],
+          "stable forest flagged (km2)": 1.2,
+          "clearing found (km2)": 2.1,
+          "share of alerts on 2020 clearing": 0.6314
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

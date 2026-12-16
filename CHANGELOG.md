@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The watch at stricter false-alarm rates.** `understory-operating-points`
+  reads the two-signal watch at 1 %, 0.3 %, 0.1 % and 0.03 % false
+  alarms at all twelve sites, with 9 km ranges on recall, the area of
+  forest flagged and the share of alerts on clearing. Whitepaper section
+  4.37 and finding 38; the recipe moves to section 4.38.
+
 - **Who can use section 4.36.** The whitepaper gains lesson 22 (report a
   design choice by its paired gain and range), section 6's advice on
   coherence and backscatter now cites the twelve-site ranges, the
