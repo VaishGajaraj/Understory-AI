@@ -5,17 +5,23 @@ where the source data allows.*
 
 ## How to read this paper
 
-Every result here carries one of three tags, and the tag is part of the
-result:
+Every result here comes from real, public data. Two tags mark what a
+statement is, and the tag is part of it:
 
 - **[REAL]** measured on real satellite data that anyone can download
   without a sign-in. Today that means C-band (Sentinel-1) coherence, not
   NISAR.
-- **[SYNTHETIC]** measured on scenes this repository generates. These test
-  that the code does what it claims. They say nothing about any real forest,
-  and the scoring code refuses to give them a pass or fail verdict.
-- **[PREDICTION]** a number derived from a model and not yet measured. Each
-  one says what measurement would confirm or reject it.
+- **[PREDICTION]** an expectation, mostly about NISAR's L-band, that no
+  data here has tested yet. It is never a result, and each one says what
+  measurement would confirm or reject it.
+
+The repository also generates small artificial scenes to test that the
+code does what it claims (section 5). They are code checks, not
+findings: no number from them is used as evidence anywhere in this
+paper, and the scoring code refuses to give them a pass or fail verdict.
+Earlier drafts had two sections, and part of a third, built on
+simulated cloud over real radar; they were taken out on December 16,
+2026 (sections 4.45–4.47).
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
@@ -283,20 +289,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     clearing brings mean recall at 0.1 % from 6 % to 32 %, against 35 %
     with every label clean, with false alarms 0.7–1.3 times the target
     at every site; at 1 % the top 640 are enough (section 4.44).
-46. What spoils that check is cloud, not a blunt eye. A checker who sees
-    only cells at least three-quarters cleared still gets a mean recall
-    of 26 % at 0.1 %, but one who keeps a random quarter of the checked
-    cells unseen, as if stable, gets 13 %, close to no check at all
-    (section 4.45).
-47. Dropping the labels cloud hid, and scaling the rate by the share of
-    checked cells that could be seen, keeps a mean recall of 32 % at
-    0.1 % with false alarms 0.7–1.4 times the target, about where clean
-    labels put them; dropping without the scaling overshoots up to 2.4
-    times (section 4.46).
-48. The correction holds when cloud comes in patches. Hiding half of
-    each site in patches about 10 km across leaves corrected false
-    alarms at 0.8–1.5 times the target, but one year's draw can land at
-    up to 2.6 times, against 1.6 with clean labels (section 4.47).
+46. A blunt eye is enough for that check. A checker who sees only
+    cells at least three-quarters cleared still gets a mean recall of
+    26 % at 0.1 %, against 32 % for one who sees a quarter and 6 % with
+    no check (section 4.45).
+47. Taken out: it rested on simulated cloud (section 4.46).
+48. Taken out: it rested on simulated cloud (section 4.47).
 49. A false alarm is at best a weak, short sign of clearing to come.
     At six sites forest the watch flags at 1 % is cleared in 2021
     1.5–4.7 times as often as forest left alone at the same distance
@@ -370,7 +368,7 @@ statistics cannot promise a strict false-alarm rate, with or without a
 forecast of the year's clearing (sections 4.39 and 4.40), and how many
 labels a strict rate needs, why they must be checked for the year
 being watched, and how to check only the top thousand of them,
-correcting for the ones cloud hides (sections 4.41–4.47); and a measured
+(sections 4.41–4.45); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -578,12 +576,10 @@ What the real data has taught so far is mostly not obvious:
     of 16,000 on this year's images gets most of a 0.1 % rate's recall
     back, because the clearings that spoil a strict threshold are the
     labels the watch scores highest (section 4.44).
-28. **Count what the cloud hid.** A checker who misses small clearings
-    costs little; one who keeps cloud-hidden labels as stable loses most
-    of a strict rate's recall (section 4.45). Dropping them and scaling
-    the rate by the share of checked cells that could be seen holds the
-    rate from counts the checker already has (section 4.46), and patchy
-    cloud adds spread, not bias (section 4.47).
+28. **A blunt eye is enough for the label check.** A checker who
+    misses partly cleared cells costs little of a strict rate's recall
+    (section 4.45). What cloud over the checked cells costs is not
+    measured here.
 29. **Score late-year alerts against next year's loss as well.** An
     optical loss map dates a clearing by when it was first seen, so
     clearing done in the last months of a year can land in the next.
@@ -3136,8 +3132,8 @@ aside: 64, 256 or 1,024 cells at 0.1 %, and 640, 2,560 or 10,240 at
 1 %. A checked cell was dropped when Hansen records at least a quarter
 of it as lost in 2020, standing in for an analyst who sees the clearing
 on that year's images, and the threshold was set on the rest. The radar
-and the loss map are real; the checking is simulated with the loss map,
-so it is the best an analyst could do [REAL, with simulated checking]:
+and the loss map are real; the loss map stands in for the analyst, so
+this is the best an analyst could do [REAL]:
 
 | Site | Labels with visible 2020 clearing | Recall at 0.1 %, clean labels | Unchecked | Top 64 checked | Top 256 checked | Top 1,024 checked (false alarms × target) | Cells dropped of the 1,024 |
 |---|---|---|---|---|---|---|---|
@@ -3184,7 +3180,7 @@ with the score it is about to threshold and check the top, about 64
 times the number of cells the threshold sets aside, on the year's
 optical images: about 1,000 cells for 0.1 % out of 16,000. Since
 clearings in the sample are what the watch is looking for, this check
-is also a first pass over the year's alerts. The simulated checker
+is also a first pass over the year's alerts. The loss-map checker
 here sees every clearing of a quarter of a cell or more; a real one
 working through cloud will see fewer, so these recalls are an upper
 bound [PREDICTION, untested at L-band and with real image checks]. The
@@ -3194,201 +3190,69 @@ times the threshold's cells at both rates.
 
 ### 4.45 How good must the person checking the labels be?
 
-Section 4.44's checker saw every cell at least a quarter lost in 2020,
-with no cloud. A real one sees less: partial clearings are hard to
-spot on 10 m optical images, and in the tropics a place may have few
-clear looks in a year. We repeated section 4.44's best check (the top
-640 labels at 1 %, the top 1,024 at 0.1 %) with checkers who see only
-cells at least half or three-quarters lost, and with one who sees a
-quarter but has a random quarter or half of the checked cells hidden by
-cloud. A hidden cell is kept as stable, unless the checker drops every
-cell it could not see. Thirty draws of 16,000 labels per site, with the
-same caveat as section 4.44 [REAL, with simulated checking]:
+Section 4.44's checker saw every cell at least a quarter lost in 2020.
+A real one sees less: partial clearings are hard to spot on 10 m optical
+images. We repeated section 4.44's best check (the top 640 labels at
+1 %, the top 1,024 at 0.1 %) with checkers who see only cells at least
+half or three-quarters lost, as Hansen's real loss fractions record
+them. Thirty draws of 16,000 labels per site, with the same caveat as
+section 4.44 [REAL]:
 
-| Site | Recall at 0.1 %, clean labels | Unchecked | Checker sees a quarter cleared | Sees half | Sees three-quarters | A quarter hidden by cloud, kept | Half hidden, kept | Half hidden, dropped (false alarms × target) |
-|---|---|---|---|---|---|---|---|---|
-| Congo basin, DR Congo | 46 % | 32 % | 46 % | 44 % | 40 % | 42 % | 39 % | 51 % (2.0×) |
-| Chiquitania, Bolivia | 65 % | 9 % | 59 % | 56 % | 51 % | 22 % | 14 % | 66 % (1.7×) |
-| Central Kalimantan | 42 % | 7 % | 34 % | 31 % | 28 % | 17 % | 11 % | 44 % (1.6×) |
-| Virginia | 45 % | 5 % | 42 % | 38 % | 32 % | 16 % | 9 % | 48 % (1.9×) |
-| Oregon Coast Range | 18 % | 4 % | 16 % | 16 % | 16 % | 10 % | 7 % | 29 % (2.4×) |
-| Alberta, boreal | 52 % | 4 % | 51 % | 50 % | 45 % | 14 % | 8 % | 57 % (2.0×) |
-| Mosquitia, Honduras | 14 % | 4 % | 14 % | 13 % | 12 % | 8 % | 6 % | 19 % (2.2×) |
-| Sweden, boreal | 11 % | 2 % | 11 % | 10 % | 9 % | 5 % | 3 % | 17 % (2.1×) |
-| Pará, Brazil | 79 % | 3 % | 67 % | 60 % | 50 % | 9 % | 5 % | 70 % (1.3×) |
-| Georgia, pine | 15 % | 3 % | 16 % | 15 % | 14 % | 8 % | 5 % | 21 % (2.6×) |
-| Petén, Guatemala | 4 % | 1 % | 3 % | 3 % | 3 % | 2 % | 2 % | 6 % (1.8×) |
-| Riau, Sumatra | 26 % | 1 % | 21 % | 18 % | 13 % | 4 % | 2 % | 25 % (1.5×) |
+| Site | Recall at 0.1 %, clean labels | Unchecked | Checker sees a quarter cleared | Sees half | Sees three-quarters |
+|---|---|---|---|---|---|
+| Congo basin, DR Congo | 46 % | 29 % | 46 % | 44 % | 41 % |
+| Chiquitania, Bolivia | 64 % | 8 % | 58 % | 56 % | 52 % |
+| Central Kalimantan | 40 % | 7 % | 34 % | 31 % | 28 % |
+| Virginia | 44 % | 5 % | 42 % | 37 % | 31 % |
+| Oregon Coast Range | 19 % | 5 % | 17 % | 17 % | 17 % |
+| Alberta, boreal | 52 % | 4 % | 51 % | 50 % | 46 % |
+| Mosquitia, Honduras | 14 % | 3 % | 14 % | 13 % | 12 % |
+| Sweden, boreal | 11 % | 2 % | 10 % | 10 % | 8 % |
+| Pará, Brazil | 78 % | 3 % | 67 % | 62 % | 52 % |
+| Georgia, pine | 15 % | 3 % | 16 % | 15 % | 14 % |
+| Petén, Guatemala | 4 % | 1 % | 3 % | 3 % | 3 % |
+| Riau, Sumatra | 25 % | 1 % | 21 % | 19 % | 13 % |
 
 Sites are ordered by the share of the labels at least a quarter lost in
-2020, from 0.4 % in the Congo basin to 7.9 % in Riau. Apart from the last
-column, false alarms are 0.2–1.3 times the target.
+2020, from 0.4 % in the Congo basin to 7.9 % in Riau. False alarms are
+0.2–1.3 times the target throughout.
 
 What this shows:
 
 - **A checker who misses small clearings loses little.** Seeing only
   cells at least half lost gives a mean recall at 0.1 % of 30 %, and
-  three-quarters 26 %, against 32 % for the quarter-checker and 35 %
-  with clean labels. At 1 % the three give 54 %, 53 % and 52 %.
-- **Cloud is the real risk, if hidden cells are kept.** Keeping a random
-  quarter of the checked cells unchecked, as if stable, drops mean
-  recall at 0.1 % to 13 %, and half to 9 %, close to the 6 % of no
-  check at all. A hidden clearing keeps its high score, and at 0.1 %
-  sixteen of them are enough to set the threshold. At 1 % the loss is
-  smaller: 47 % and 40 %.
-- **Dropping hidden cells keeps the recall but overshoots the rate.**
-  A checker who drops every cell it could not see keeps a mean recall
-  of 38 % at 0.1 %, but false alarms are 1.3–2.6 times the target,
-  because the hidden stable cells it drops were also among the highest
-  scoring, and losing them lowers the threshold. At 1 % the overshoot
-  is 1.1–2.1 times.
+  three-quarters 26 %, against 32 % for the quarter-checker, 34 % with
+  clean labels and 6 % with no check. At 1 % the three checkers give
+  54 %, 53 % and 52 %, against 56 % clean and 31 % unchecked.
+- **The loss is largest where clearing is fast.** In Pará and Riau the
+  three-quarters checker gives up 15 and 8 points against the
+  quarter-checker at 0.1 %; in the Congo basin, Oregon, Mosquitia and
+  Georgia 2 points or less.
 
-**What it means.** The check's sharpness matters little and its
-coverage matters a great deal. A label that could not be seen this year
-must not be kept as stable. Dropping it is safer than keeping it, and
-section 4.46 shows that a simple correction removes the overshoot it
-leaves. For a tropical monitor this argues for
-checking labels on whatever cloud-free looks the year gives, radar
-included, before the strict threshold is set [PREDICTION, untested at
-L-band and with real image checks]. The result is
-`results/public-coherence/audit-sensitivity.json`, written by
-`understory-audit-sensitivity`, which also gives the 1 % rate.
+**What it means.** The check's sharpness matters little: an analyst who
+marks only clearly cleared cells keeps most of the gain of the check.
+What this section cannot say is how much a check loses when cloud hides
+part of the year. An earlier version of this section hid labels under
+simulated cloud; that part was taken out on December 16, 2026, and
+section 4.46 names the real cloud masks that would let it be measured.
+The result is `results/public-coherence/audit-sensitivity.json`,
+written by `understory-audit-sensitivity`, which also gives the 1 %
+rate and the false alarms.
 
 ### 4.46 Can the overshoot from dropped cloud-hidden labels be corrected?
 
-Section 4.45 found that dropping every checked label the checker could
-not see keeps a strict rate's recall but overshoots it, because the
-hidden stable cells it drops were among the highest scoring. Cloud
-hides cells at random, so the stable cells the checker did see in the
-checked top stand for the hidden ones: if `seen` of the `checked` top
-cells could be seen, each seen stable cell kept stands for
-`checked / seen` cells of the original sample. We set the threshold on
-the kept labels at
-
-    target × estimated stable labels / (kept labels × checked / seen),
-
-where the estimated stable labels are the kept ones plus the hidden
-ones times the share of seen cells found stable. Nothing here needs a
-label the checker could not see. We repeated section 4.45's cloudy
-checks, with a random quarter or half of the checked top hidden and
-dropped, with and without this correction. Thirty draws of 16,000
-labels per site, with a different random seed from section 4.45, and
-the same caveat [REAL, with simulated checking]:
-
-| Site | Recall at 0.1 %, clean labels (false alarms × target) | A quarter hidden, dropped | Dropped and corrected | Half hidden, dropped | Dropped and corrected |
-|---|---|---|---|---|---|
-| Congo basin, DR Congo | 46 % (1.3×) | 48 % (1.6×) | 47 % (1.4×) | 52 % (2.2×) | 47 % (1.4×) |
-| Chiquitania, Bolivia | 63 % (1.1×) | 62 % (1.2×) | 60 % (1.0×) | 66 % (1.9×) | 60 % (1.1×) |
-| Central Kalimantan | 44 % (1.4×) | 38 % (1.1×) | 33 % (0.8×) | 42 % (1.4×) | 33 % (0.9×) |
-| Virginia | 44 % (1.1×) | 45 % (1.4×) | 43 % (1.0×) | 48 % (2.0×) | 41 % (1.1×) |
-| Oregon Coast Range | 17 % (1.1×) | 22 % (1.5×) | 18 % (1.1×) | 28 % (2.2×) | 19 % (1.2×) |
-| Alberta, boreal | 53 % (1.1×) | 53 % (1.3×) | 51 % (1.1×) | 58 % (1.9×) | 50 % (1.1×) |
-| Mosquitia, Honduras | 13 % (1.1×) | 16 % (1.3×) | 14 % (1.1×) | 20 % (2.1×) | 14 % (1.3×) |
-| Sweden, boreal | 11 % (1.1×) | 14 % (1.6×) | 11 % (1.2×) | 18 % (2.2×) | 13 % (1.4×) |
-| Pará, Brazil | 80 % (1.2×) | 67 % (0.9×) | 65 % (0.7×) | 69 % (1.3×) | 65 % (0.8×) |
-| Georgia, pine | 15 % (1.1×) | 19 % (1.9×) | 17 % (1.5×) | 20 % (2.4×) | 16 % (1.3×) |
-| Petén, Guatemala | 4 % (1.1×) | 4 % (1.2×) | 3 % (1.0×) | 5 % (1.8×) | 3 % (1.0×) |
-| Riau, Sumatra | 25 % (1.1×) | 23 % (1.0×) | 21 % (0.8×) | 26 % (1.6×) | 21 % (0.7×) |
-
-Sites are in the same order as section 4.45. With the labels left
-unchecked, mean recall at 0.1 % is 6 % in these draws.
-
-![For each site, median false alarms at a 0.1 % target, as a multiple of the target, with the checked labels hidden by cloud dropped, dropped and corrected, and with clean labels](figures/real-cloud-correction.svg)
-
-What this shows:
-
-- **The correction brings false alarms back to where clean labels put
-  them.** With half the checked top hidden, false alarms at 0.1 % go
-  from 1.3–2.4 times the target (median 2.0) to 0.7–1.4 times (median
-  1.1), against 1.1–1.4 times with clean labels. With a quarter hidden
-  they go from 0.9–1.9 times to 0.7–1.5 times. At 1 % the corrected
-  range is 0.6–1.2 times, against 1.1–2.1 times uncorrected.
-- **It costs a little recall, honestly.** Mean recall at 0.1 % is 32 %
-  corrected, with a quarter or half hidden, against 38 % for the
-  uncorrected half and 35 % with clean labels; the uncorrected figure
-  was bought with extra false alarms. At 1 % the corrected recall is
-  54 % against 57 % clean.
-- **Where many labels were cleared, it errs on the quiet side.** In
-  Pará, Riau and Central Kalimantan, the same three sites where section
-  4.44's check fell short, corrected false alarms are 0.7–0.9 times the
-  target, and recall is 4–11 points below clean labels.
-
-**What it means.** A tropical monitor does not have to choose between
-keeping cloud-hidden labels, which ruins a strict rate's recall, and
-dropping them, which overshoots it. Dropping them and scaling the rate
-by the share of the checked cells that could be seen gives almost the
-recall of clean labels at about the rate asked for, from counts the
-checker already has. It assumes cloud hides cells at random; section
-4.47 shows that patchy cloud adds spread but no bias, while cloud that
-follows terrain or season, or a clearing that is easier to see than
-standing forest, could still bias it [PREDICTION, untested at L-band and with
-real image checks]. The result is
-`results/public-coherence/cloud-correction.json`, written by
-`understory-cloud-correction`, which also gives the 1 % rate.
+Taken out on December 16, 2026. This section hid a random share of the
+checked labels as if under cloud and tested a correction for it. The
+radar and labels were real but the cloud was simulated, so its numbers
+were not measurements of any real forest, and this paper now reports
+only real data. Real per-pixel cloud masks for 2020 over the twelve
+sites, such as Sentinel-2's scene classification or Landsat's quality
+band, would let it be redone on real cloud.
 
 ### 4.47 Does the correction hold when cloud comes in patches?
 
-Section 4.46's correction assumes cloud hides cells at random. Real
-cloud comes in patches, and clearing clusters too, so one patch can hide
-a cluster of clearing or of high-scoring stable forest, and the cells
-the checker sees then stand for the hidden ones less well. We hid half
-of each site at random, in smooth random patches about 1 km across, or
-in patches about 10 km across, laid over the whole site independently
-of the forest, with a new cloud field every draw, and repeated section
-4.46's check at 0.1 % (the top 1,024 labels checked, hidden ones
-dropped). Thirty draws of 16,000 labels per site, with the same caveat
-[REAL, with simulated checking and simulated cloud]. Each cell gives the
-median false alarms as a multiple of the target, with the 10th–90th
-percentile range over the draws:
-
-| Site | Clean labels | Corrected, cloud at random | Corrected, 1 km patches | Corrected, 10 km patches | Not corrected, 10 km patches |
-|---|---|---|---|---|---|
-| Congo basin, DR Congo | 1.2× (0.9–1.4) | 1.1× (0.7–1.7) | 1.2× (0.8–1.5) | 1.1× (0.8–1.6) | 2.0× (1.4–2.8) |
-| Chiquitania, Bolivia | 1.1× (0.8–1.4) | 1.2× (0.8–1.6) | 1.2× (0.7–1.8) | 1.1× (0.7–1.9) | 2.0× (1.4–3.1) |
-| Central Kalimantan | 1.3× (1.0–1.6) | 0.9× (0.5–1.2) | 0.8× (0.5–1.2) | 0.8× (0.4–1.6) | 1.6× (1.0–2.6) |
-| Virginia | 1.1× (0.8–1.5) | 1.0× (0.7–1.3) | 1.1× (0.5–1.4) | 1.0× (0.6–1.6) | 1.8× (1.0–3.1) |
-| Oregon Coast Range | 1.0× (0.8–1.4) | 1.5× (0.6–1.9) | 1.3× (0.9–2.0) | 1.4× (0.7–1.9) | 2.3× (1.5–3.4) |
-| Alberta, boreal | 1.3× (0.9–1.6) | 1.2× (0.8–1.8) | 1.3× (0.8–1.8) | 1.3× (1.0–2.0) | 2.1× (1.6–3.1) |
-| Mosquitia, Honduras | 1.0× (0.7–1.4) | 0.9× (0.6–1.5) | 0.8× (0.6–1.1) | 1.1× (0.6–1.8) | 1.8× (1.2–3.1) |
-| Sweden, boreal | 1.2× (0.9–1.4) | 1.2× (0.9–1.8) | 1.4× (0.8–2.1) | 1.5× (0.9–2.1) | 2.2× (1.8–3.0) |
-| Pará, Brazil | 1.2× (0.8–1.6) | 0.7× (0.5–1.2) | 0.6× (0.4–1.0) | 0.8× (0.4–1.2) | 1.3× (1.0–1.9) |
-| Georgia, pine | 1.1× (0.8–1.6) | 1.5× (0.8–1.8) | 1.4× (0.7–2.1) | 1.4× (0.9–2.6) | 2.8× (1.5–4.5) |
-| Petén, Guatemala | 1.0× (0.7–1.4) | 1.0× (0.6–1.6) | 1.1× (0.5–1.6) | 1.1× (0.7–1.6) | 2.1× (1.2–2.8) |
-| Riau, Sumatra | 1.0× (0.8–1.3) | 0.9× (0.5–1.2) | 0.8× (0.5–1.4) | 0.8× (0.3–1.4) | 1.9× (1.0–2.8) |
-
-Sites are in the same order as section 4.45.
-
-What this shows:
-
-- **Patches do not bias the correction.** Median false alarms after
-  correction are 0.7–1.5 times the target with cloud at random, 0.6–1.4
-  in 1 km patches and 0.8–1.5 in 10 km patches, against 1.0–1.3 with
-  clean labels. Mean recall at 0.1 % is 32 % under all three, against
-  35 % with clean labels.
-- **Wide patches make single draws less reliable.** The worst site's
-  90th percentile rises from 1.9 times the target with cloud at random
-  to 2.1 in 1 km patches and 2.6 in 10 km patches (Georgia), against
-  1.6 with clean labels. One year's labels under one cloud pattern can
-  land further from the target than the median suggests.
-- **Without the correction, wide patches make the overshoot worse.**
-  Dropping hidden labels in 10 km patches without correcting gives
-  medians of 1.3–2.8 times the target and a worst 90th percentile of
-  4.5 times.
-- **At 1 % the patches hardly matter.** Corrected medians are 0.6–1.2
-  times the target under all three patterns, and the worst 90th
-  percentile is 1.3–1.4 times.
-
-**What it means.** The correction does not depend on cloud falling at
-random; patchy cloud adds spread, not bias. At a 0.1 % rate a monitor
-should expect a corrected year to land anywhere from about half to
-twice the target when cloud covers half its region in wide patches,
-and should say so when it reports the rate. This test lays patches
-over the forest without regard to it; cloud that follows terrain,
-season or land use, so that it hides clearing more or less often than
-standing forest, could still bias the correction, and we have not
-tested that [PREDICTION, untested at L-band and with real cloud masks].
-The result is `results/public-coherence/patchy-cloud.json`, written by
-`understory-patchy-cloud`, which also gives the 1 % rate.
+Taken out on December 16, 2026, for the same reason as section 4.46:
+the cloud patches were simulated.
 
 ### 4.48 Are the watch's false alarms early warnings?
 
@@ -3734,10 +3598,8 @@ For a NISAR watch the rule is simple: build the forest mask from maps
 of earlier years, and report what share of the watched year's loss
 the mask leaves out. We have not tested a pre-2020 land-cover map here,
 so whether one keeps the Petén and Mosquitia gain without the losses
-elsewhere is open [PREDICTION: a mask from a map made before the
-watched year keeps nearly all of that year's clearings and keeps most
-of the false-alarm drop in Petén and the Mosquitia; running the watch
-on 2021 loss with a WorldCover 2020 mask would test it]. The result
+elsewhere is open [PREDICTION, untested: running the watch on 2021
+loss with a WorldCover 2020 mask would test it]. The result
 is `results/public-coherence/agreed-forest-watch.json`, written by
 `understory-agreed-forest-watch`.
 
@@ -3807,10 +3669,8 @@ from local knowledge of the cutting calendar, not from the data alone
 (section 4.54).
 For NISAR, whose L-band sees through the canopy better than C-band, the
 same test should be rerun with the season before each site's cutting
-season [PREDICTION: an L-band mask from the season before the cutting season in Petén and the
-Mosquitia cuts stable-forest false alarms by at least as much as
-C-band's 15–20 %, measured by rerunning this section on NISAR GCOV
-mosaics]. The result is `results/public-coherence/radar-forest-mask.json`,
+season [PREDICTION, untested: rerunning this section on NISAR data
+would show whether L-band keeps the drop in false alarms]. The result is `results/public-coherence/radar-forest-mask.json`,
 written by `understory-radar-forest-mask`, which also gives the 1 % and
 5 % drops.
 
@@ -3960,7 +3820,6 @@ step measured on the twelve sites [REAL]:
 | Which labels | Set a strict threshold on stable forest checked for the year being watched, from optical images or a later loss map | Keeps section 4.41's recall | Forest standing last year holds the year's clearing: mean recall 57 % to 31 % at 1 % and 35 % to 6 % at 0.1 % | 4.42 |
 | Labels without this year's check | Do not move the labelled sample away from old clearing; check scattered cells for the current year | Avoids a threshold set on forest quieter than the forest watched | 3+ cells from old clearing: mean recall 12 % at 0.1 %; 10+ cells: false alarms up to 55 times the target | 4.43 |
 | Checking labels | Rank the labelled sample with the watch and check the top 64 times the cells the threshold sets aside on this year's images | Mean recall at 0.1 % 32 % against 35 % with every label checked; about 1,000 of 16,000 cells checked | Partly cleared cells a checker misses keep the threshold up in Pará, Kalimantan and Riau | 4.44 |
-| Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target, though wide cloud patches let one year land at up to 2.6 times | 4.45–4.47 |
 | Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
@@ -3980,21 +3839,16 @@ median; NISAR's 12-day L-band passes will change the levels, and the
 script in section 8 is how to find out by how much [PREDICTION,
 untested].
 
-## 5. Synthetic results [SYNTHETIC]
+## 5. Code checks, not findings
 
-These test the code, not the thesis. Each runs in CI from one `make`
-target.
-
-| Benchmark | Question | Result |
-|---|---|---|
-| Geometry stress (`make geometry-bench`) | Does modelling pair geometry stop 24-day pairs and baseline jumps from hiding events? | `v0-filters` 0.33 precision / 0.33 recall; `v1-physics` 1.0 / 1.0, in both loss-only and two-sided mode. On the control scene both score 1.0 / 1.0. |
-| Coherence gain (`make gain-bench`) | Can the detector see clearings that *raise* coherence, at the levels measured in section 4? | Loss-only finds 0 of 3; two-sided finds 2 of 3 with no false alarm. The one it misses is a 0.20 rise, about 2.5 σ. |
-| Fitted priors (`make priors-bench`) | Does fitting τ from the stack beat the built-in prior when the forest decorrelates more slowly than assumed? | The fit recovers τ = 39.4 days against a true 40; recall rises from 0.33 to 0.67. |
-| Reference replay (`make reference-bench`) | Does the harness score an external product (OPERA DIST-ALERT-S1) the same way as our own? | `v1-physics` 1.0 / 1.0, replayed reference 0.67 / 0.67, on a scene built so the answers are known. |
-| Injection (`make injection-bench`) | What is the smallest implanted clearing the filters let through? | About 3.5 ha for a blob under the reference filters (an artefact of the filter settings, not a physical limit); loosening the size and persistence filters raises implant recall from 0.09 to 0.38. |
-
-The scene levels in the gain benchmark are set from the real C-band
-numbers; everything else in these scenes is invented.
+The repository generates small artificial scenes to test that the
+detectors and the scoring harness do what they claim: pair geometry,
+coherence rises, fitted priors, replaying an external product, and
+implanted clearings. They run in CI from `make` targets and are
+described in `benchmarks/README.md`. They are not results: they say
+nothing about any real forest, no number from them is used anywhere in
+this paper, and the scoring code reports `SYNTHETIC` instead of a pass
+or fail when it runs on them.
 
 ## 6. What the NISAR community can use this for
 
@@ -4122,11 +3976,9 @@ it (section 4.43). The check need not cover every label: rank them with
 the score that will be thresholded and check the top, about 64 times
 the cells the threshold sets aside, which is about 1,000 cells for
 0.1 % (section 4.44). The same pass is a first look at the year's
-strongest alerts. A label the checker cannot see for cloud must not be
-kept as stable; drop it and scale the rate by the share of checked
-cells that could be seen, which holds the rate when cloud comes in
-patches too, though a single year can then land at up to about twice
-the target at 0.1 % (sections 4.45–4.47).
+strongest alerts. How much cloud over the checked cells costs, and
+how to correct for it, has not been measured on real cloud masks here
+(section 4.46).
 
 **Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
@@ -4283,12 +4135,11 @@ breaks, before anyone commits to hardware.
   57 % to 31 %, about what the no-label watch of section 4.19 finds.
   The labelled figures are what a monitor reaches with stable forest
   checked for the current year. Section 4.44 shows that checking the
-  top 1,024 labels gets most of the way back, but its checks are
-  simulated with the loss map itself; a person checking cloudy optical
+  top 1,024 labels gets most of the way back, but the loss map itself
+  stands in for the person checking; a person checking cloudy optical
   images will miss some clearings, so its recalls are an upper bound.
-  Sections 4.45–4.47 simulate a less sharp checker and cloud as random
-  noise or random patches; cloud that tracks terrain, season or
-  clearing itself is not simulated.
+  Section 4.45 covers a checker who misses partly cleared cells. What
+  cloud costs is not measured: this paper uses no real cloud masks.
 - **Two maps, no images.** Section 4.51 finds that many false alarms
   sit where Hansen and WorldCover disagree, but we did not check those
   cells on images, so we cannot say which map is right there. The
@@ -4347,7 +4198,7 @@ when it exists.
 ```bash
 uv sync
 make public-coherence   # every [REAL] number here, a few minutes, no sign-in
-make geometry-bench gain-bench priors-bench reference-bench injection-bench
+make geometry-bench gain-bench priors-bench reference-bench injection-bench   # code checks only
 make paper              # figures and Croissant metadata from the reports
 ```
 

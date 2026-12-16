@@ -1544,83 +1544,6 @@ def real_label_audit(benchmarks: Path) -> Figure | None:
     return Figure("real-label-audit", title, caption, [path], svg.render(title), rows)
 
 
-CLOUD_DESIGNS = ("half hidden, dropped", "half hidden, dropped and corrected", "clean labels")
-CLOUD_DESIGN_NAMES = ("half hidden by cloud, dropped", "dropped and corrected", "clean labels")
-CLOUD_TICKS = (0.5, 1.0, 2.0, 4.0)
-
-
-def real_cloud_correction(benchmarks: Path) -> Figure | None:
-    """False alarms at 0.1 % with cloud-hidden labels dropped, corrected or not, by site."""
-    path = benchmarks.parent / "results" / "public-coherence" / "cloud-correction.json"
-    if not path.exists():
-        return None
-    rows: list[dict[str, Any]] = []
-    for site in _load(path)["sites"]:
-        trial = next(
-            (t for t in site.get("trials", []) if t["false alarm rate"] == LABEL_RATE), None
-        )
-        if trial is None or not all(trial.get(d) for d in CLOUD_DESIGNS):
-            continue
-        row: dict[str, Any] = {"site": site["site"]}
-        for design in CLOUD_DESIGNS:
-            row[f"false alarms / target, {design}"] = round(
-                trial[design]["median false alarms"] / LABEL_RATE, 3
-            )
-            row[f"recall, {design}"] = trial[design]["mean recall"]
-        rows.append(row)
-    if not rows:
-        return None
-    rows.sort(key=lambda r: -r[f"false alarms / target, {CLOUD_DESIGNS[0]}"])
-    title = "Real C-band: scaling the rate for cloud-hidden labels removes the overshoot"
-    row_h, top, left, plot_w = 22, 92, 170, 560
-    plot_h = row_h * len(rows)
-    height = top + plot_h + 84
-    svg = Svg(780, height)
-    svg.text(16, 22, title, size=14, weight="bold")
-    svg.legend(16, 46, list(zip(CLOUD_DESIGN_NAMES, SERIES, strict=True)))
-    low, high = math.log2(CLOUD_TICKS[0]), math.log2(CLOUD_TICKS[-1])
-    axes = Axes(svg, left, top, plot_w, plot_h, (low, high), (0.0, 1.0))
-
-    def sx(multiple: float) -> float:
-        return axes.sx(min(max(math.log2(max(multiple, 1e-9)), low), high))
-
-    for tick in CLOUD_TICKS:
-        x = sx(tick)
-        svg.line(x, top, x, top + plot_h, AXIS if tick == 1.0 else GRID, 2 if tick == 1.0 else 1)
-        svg.text(x, top + plot_h + 16, f"{tick:g}×", size=10, anchor="middle", colour=TEXT_MUTED)
-    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
-    svg.text(
-        left + plot_w / 2,
-        top + plot_h + 34,
-        "Median false alarms as a multiple of a 0.1 % target (log scale)",
-        anchor="middle",
-        colour=TEXT_MUTED,
-    )
-    for i, row in enumerate(rows):
-        y = top + row_h * (i + 0.5)
-        svg.text(
-            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
-        )
-        xs = [sx(row[f"false alarms / target, {d}"]) for d in CLOUD_DESIGNS]
-        svg.line(min(xs), y, max(xs), y, AXIS, 2)
-        for k, x in enumerate(xs):
-            svg.dot(x, y, SERIES[k])
-    svg.text(
-        16,
-        height - 12,
-        "16,000 labels from forest standing at the end of 2019, top 1,024 checked, 30 draws; "
-        "checks and cloud simulated.",
-        size=10,
-        colour=TEXT_MUTED,
-    )
-    caption = (
-        "For each site, median false alarms at a 0.1 % target, as a multiple of the target, when "
-        "the checked labels hidden by cloud are dropped, when they are dropped and the rate is "
-        "scaled by the share of checked cells that could be seen, and with clean labels."
-    )
-    return Figure("real-cloud-correction", title, caption, [path], svg.render(title), rows)
-
-
 LAG_PARTS = (
     ("fall alerts on 2021 loss", ("cut next year, first flagged in the fall",)),
     (
@@ -1732,7 +1655,6 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_operating_points,
     real_label_timing,
     real_label_audit,
-    real_cloud_correction,
     real_dating_lag,
 ]
 FIGURE_NAMES = [
@@ -1751,7 +1673,6 @@ FIGURE_NAMES = [
     "real-operating-points",
     "real-label-timing",
     "real-label-audit",
-    "real-cloud-correction",
     "real-dating-lag",
 ]
 

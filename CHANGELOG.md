@@ -7,6 +7,17 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Real data only.** Every result in the whitepaper and in
+  `results/public-coherence/` now comes from real, public data. The two
+  studies built on simulated cloud (`understory-cloud-correction`,
+  `understory-patchy-cloud`, whitepaper sections 4.46 and 4.47, findings
+  47 and 48) are taken out with their results and figure;
+  `understory-audit-sensitivity` no longer hides labels under random
+  cloud, and section 4.45 now reports only checkers defined by Hansen's
+  real loss fractions. Section 5's generated-scene benchmarks are
+  relabelled as code checks, not findings, and two predictions that gave
+  invented numbers now give none.
+
 - **Labels for the mask choice.** `understory-mask-label-check` draws 10
   to 200 labelled 2020 clearings per site and measures how often they make
   the right call on the section 4.53 winter mask (whitepaper section 4.55,

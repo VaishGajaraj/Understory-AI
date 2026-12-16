@@ -138,8 +138,6 @@ public-coherence:
 	uv run understory-distant-labels --dir results/public-coherence
 	uv run understory-label-audit --dir results/public-coherence
 	uv run understory-audit-sensitivity --dir results/public-coherence
-	uv run understory-cloud-correction --dir results/public-coherence
-	uv run understory-patchy-cloud --dir results/public-coherence
 	uv run understory-later-clearing --dir results/public-coherence
 	uv run understory-dating-lag --dir results/public-coherence
 	uv run understory-false-alarm-hotspots --dir results/public-coherence
@@ -164,7 +162,6 @@ paper:
 	cmp paper/figures/real-operating-points.svg docs/figures/real-operating-points.svg
 	cmp paper/figures/real-label-timing.svg docs/figures/real-label-timing.svg
 	cmp paper/figures/real-label-audit.svg docs/figures/real-label-audit.svg
-	cmp paper/figures/real-cloud-correction.svg docs/figures/real-cloud-correction.svg
 	cmp paper/figures/real-dating-lag.svg docs/figures/real-dating-lag.svg
 
 # --- Load and capacity ---

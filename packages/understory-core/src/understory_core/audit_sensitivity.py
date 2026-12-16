@@ -3,19 +3,15 @@
 Section 4.44 checked the top of a 16,000-cell label sample for this
 year's clearing and dropped a cell when Hansen records at least a quarter
 of it lost in 2020. That is a checker who sees every clearing of about
-0.2 ha in a ~90 m cell, with no cloud. A real one sees less: small or
-partial clearings are hard to spot on 10 m optical images, and in the
-tropics a year can pass with few clear looks at a place.
+0.2 ha in a ~90 m cell. A real one sees less: small or partial
+clearings are hard to spot on 10 m optical images.
 
 This module repeats section 4.44's best check (the top 4 times the
 threshold's cells at 1 %, the top 64 times at 0.1 %) with worse
-checkers:
-
-- one who sees only cells at least half, or three-quarters, cleared;
-- one who sees cells a quarter cleared but misses a random quarter, or
-  half, of them, standing in for cloud;
-- the same cloudy checker who also drops every checked cell it could not
-  see, rather than keeping it as stable.
+checkers: ones who see only cells at least half, or three-quarters,
+cleared, as Hansen's real loss fractions record them. Cloud is not
+modelled: random cloud would be simulated data, and real cloud masks
+are not among the data this repository reads yet.
 
 It reports false alarms on stable forest and the share of 2020 clearings
 found, beside unchecked and clean labels from the same draws.
@@ -35,13 +31,10 @@ from understory_core.standing_labels import POOL_CELLS, PRIOR_LOSS_SHARE
 from understory_core.two_signal_watch import BASELINE, GROWING
 
 MULTIPLE = {0.01: 4, 0.001: 64}  # cells checked, as multiples of the threshold's cells
-CHECKERS = {  # (share lost it can see, share hidden by cloud, drops what is hidden)
-    "sees a quarter cleared": (0.25, 0.0, False),
-    "sees half cleared": (0.5, 0.0, False),
-    "sees three-quarters cleared": (0.75, 0.0, False),
-    "misses a quarter to cloud": (0.25, 0.25, False),
-    "misses half to cloud": (0.25, 0.5, False),
-    "half under cloud, dropped": (0.25, 0.5, True),
+CHECKERS = {  # share of the cell lost in 2020 the checker can see
+    "sees a quarter cleared": 0.25,
+    "sees half cleared": 0.5,
+    "sees three-quarters cleared": 0.75,
 }
 DRAWS = 30
 SEED = 23
@@ -49,20 +42,9 @@ CLEAN = "clean labels"
 UNCHECKED = "unchecked"
 
 
-def checker_view(
-    lost: np.ndarray, level: float, miss: float, drop_hidden: bool, rng: np.random.Generator
-) -> np.ndarray:
-    """Which checked cells a checker drops.
-
-    It drops cells it sees as cleared, at least ``level`` lost, except a
-    random ``miss`` share of cells hidden by cloud; with ``drop_hidden`` it
-    drops the hidden cells too, cleared or not.
-    """
-    cleared = lost >= level
-    if miss == 0:
-        return cleared
-    hidden = rng.random(lost.size) < miss
-    return (cleared | hidden) if drop_hidden else (cleared & ~hidden)
+def checker_view(lost: np.ndarray, level: float) -> np.ndarray:
+    """Which checked cells a checker drops: those at least ``level`` lost in 2020."""
+    return lost >= level
 
 
 def trial(
@@ -77,7 +59,7 @@ def trial(
     sample = rng.choice(pools[UNCHECKED], size=SAMPLE_SIZE, replace=False)
     clean_scores = sample_scores(signals, clean)
     scores = sample_scores(signals, sample)
-    views = {name: checker_view(lost, *spec, rng) for name, spec in CHECKERS.items()}
+    views = {name: checker_view(lost, level) for name, level in CHECKERS.items()}
 
     def rate(s: np.ndarray, ref: np.ndarray, target: float) -> tuple[float, float]:
         threshold, share = calibrate(s[ref], target)
@@ -212,12 +194,8 @@ def main(argv: list[str] | None = None) -> int:
                     "4 (1 %) or 64 (0.1 %) times the threshold's cells are checked"
                 ),
                 "checkers": {
-                    name: {
-                        "sees cells at least this share lost in 2020": level,
-                        "hidden by cloud": miss,
-                        "drops hidden cells": drop,
-                    }
-                    for name, (level, miss, drop) in CHECKERS.items()
+                    name: {"sees cells at least this share lost in 2020": level}
+                    for name, level in CHECKERS.items()
                 },
                 "draws": DRAWS,
                 "sites": rows,

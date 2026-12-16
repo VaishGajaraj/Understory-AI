@@ -549,22 +549,12 @@ earlier seasons.
     top 1,024 brings mean recall at 0.1 % from 6 % to 32 % (35 % with
     clean labels), false alarms 0.7–1.3 times the target; at 1 % the top
     640 give 54 % against 57 % (`label-audit.json`).
-60. **Cloud spoils the label check; a blunt eye does not.** At 0.1 %,
-    a checker who sees only three-quarter-cleared cells keeps a mean
-    recall of 26 % (32 % seeing a quarter); keeping a quarter of the
-    checked cells unseen gives 13 %, and dropping half of them unseen
-    gives 38 % with false alarms 1.3–2.6 times the target
-    (`audit-sensitivity.json`).
-61. **Cloud's overshoot can be corrected.** Dropping the checked labels
-    cloud hid and scaling the rate by the share of checked cells that
-    could be seen gives a mean recall at 0.1 % of 32 % with false alarms
-    0.7–1.4 times the target, against 1.3–2.4 times uncorrected and 35 %
-    recall with clean labels (`cloud-correction.json`).
-62. **Patchy cloud adds spread, not bias.** With half of each site
-    hidden in patches about 10 km across, corrected false alarms at
-    0.1 % have medians of 0.8–1.5 times the target, but the worst
-    site's 90th percentile is 2.6 times, against 1.9 with cloud at
-    random and 1.6 with clean labels (`patchy-cloud.json`).
+60. **A blunt eye is enough for the label check.** At 0.1 %, a checker
+    who sees only three-quarter-cleared cells keeps a mean recall of
+    26 %, against 32 % seeing a quarter, 34 % with clean labels and 6 %
+    unchecked (`audit-sensitivity.json`).
+61. Taken out on December 16, 2026: it rested on simulated cloud.
+62. Taken out on December 16, 2026: it rested on simulated cloud.
 63. **False alarms are a weak, short warning at some sites.** Forest
     flagged at 1 % in 2020 is cleared in 2021 1.5–4.7 times as often as
     unflagged forest at the same distance from old clearing in Pará,

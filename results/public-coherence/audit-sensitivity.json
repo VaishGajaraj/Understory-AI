@@ -3,34 +3,13 @@
   "labels": "16,000 cells of forest standing at the end of 2019 (section 4.42); the top 4 (1 %) or 64 (0.1 %) times the threshold's cells are checked",
   "checkers": {
     "sees a quarter cleared": {
-      "sees cells at least this share lost in 2020": 0.25,
-      "hidden by cloud": 0.0,
-      "drops hidden cells": false
+      "sees cells at least this share lost in 2020": 0.25
     },
     "sees half cleared": {
-      "sees cells at least this share lost in 2020": 0.5,
-      "hidden by cloud": 0.0,
-      "drops hidden cells": false
+      "sees cells at least this share lost in 2020": 0.5
     },
     "sees three-quarters cleared": {
-      "sees cells at least this share lost in 2020": 0.75,
-      "hidden by cloud": 0.0,
-      "drops hidden cells": false
-    },
-    "misses a quarter to cloud": {
-      "sees cells at least this share lost in 2020": 0.25,
-      "hidden by cloud": 0.25,
-      "drops hidden cells": false
-    },
-    "misses half to cloud": {
-      "sees cells at least this share lost in 2020": 0.25,
-      "hidden by cloud": 0.5,
-      "drops hidden cells": false
-    },
-    "half under cloud, dropped": {
-      "sees cells at least this share lost in 2020": 0.25,
-      "hidden by cloud": 0.5,
-      "drops hidden cells": true
+      "sees cells at least this share lost in 2020": 0.75
     }
   },
   "draws": 30,
@@ -44,72 +23,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.0096,
-            "mean recall": 0.9158
+            "median false alarms": 0.0095,
+            "mean recall": 0.9151
           },
           "unchecked": {
-            "median false alarms": 0.00304,
-            "mean recall": 0.2427
+            "median false alarms": 0.00298,
+            "mean recall": 0.2479
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00561,
-            "mean recall": 0.774
+            "median false alarms": 0.00548,
+            "mean recall": 0.7703
           },
           "sees half cleared": {
-            "median false alarms": 0.00551,
-            "mean recall": 0.768
+            "median false alarms": 0.00535,
+            "mean recall": 0.7643
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00519,
-            "mean recall": 0.7575
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.0047,
-            "mean recall": 0.5761
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00404,
-            "mean recall": 0.3913
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01063,
-            "mean recall": 0.7862
+            "median false alarms": 0.00517,
+            "mean recall": 0.7566
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00111,
-            "mean recall": 0.7871
+            "median false alarms": 0.0011,
+            "mean recall": 0.7815
           },
           "unchecked": {
             "median false alarms": 0.00024,
-            "mean recall": 0.0319
+            "mean recall": 0.0286
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00076,
-            "mean recall": 0.6714
+            "median false alarms": 0.00074,
+            "mean recall": 0.6657
           },
           "sees half cleared": {
             "median false alarms": 0.00067,
-            "mean recall": 0.6001
+            "mean recall": 0.6179
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00065,
-            "mean recall": 0.5035
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00047,
-            "mean recall": 0.0871
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00032,
-            "mean recall": 0.0537
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00127,
-            "mean recall": 0.696
+            "median false alarms": 0.00059,
+            "mean recall": 0.5246
           }
         }
       ]
@@ -123,72 +78,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01014,
-            "mean recall": 0.6173
+            "median false alarms": 0.01018,
+            "mean recall": 0.6138
           },
           "unchecked": {
-            "median false alarms": 0.00473,
-            "mean recall": 0.3632
+            "median false alarms": 0.00485,
+            "mean recall": 0.3699
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.01022,
-            "mean recall": 0.6056
+            "median false alarms": 0.01036,
+            "mean recall": 0.6069
           },
           "sees half cleared": {
-            "median false alarms": 0.00996,
-            "mean recall": 0.5958
+            "median false alarms": 0.00994,
+            "mean recall": 0.5963
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.0094,
-            "mean recall": 0.581
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00825,
-            "mean recall": 0.5259
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00657,
-            "mean recall": 0.458
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01896,
-            "mean recall": 0.7074
+            "median false alarms": 0.00955,
+            "mean recall": 0.5809
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.0012,
-            "mean recall": 0.1766
+            "median false alarms": 0.00133,
+            "mean recall": 0.1873
           },
           "unchecked": {
-            "median false alarms": 0.00045,
-            "mean recall": 0.0446
+            "median false alarms": 0.0005,
+            "mean recall": 0.0455
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00107,
-            "mean recall": 0.1625
+            "median false alarms": 0.00117,
+            "mean recall": 0.1715
           },
           "sees half cleared": {
-            "median false alarms": 0.00105,
-            "mean recall": 0.1615
+            "median false alarms": 0.00115,
+            "mean recall": 0.17
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00094,
-            "mean recall": 0.1555
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00076,
-            "mean recall": 0.1036
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00058,
-            "mean recall": 0.0667
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00235,
-            "mean recall": 0.2935
+            "median false alarms": 0.0011,
+            "mean recall": 0.1658
           }
         }
       ]
@@ -202,72 +133,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01029,
-            "mean recall": 0.6692
+            "median false alarms": 0.01031,
+            "mean recall": 0.6705
           },
           "unchecked": {
-            "median false alarms": 0.00306,
-            "mean recall": 0.4598
+            "median false alarms": 0.00332,
+            "mean recall": 0.4537
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00998,
-            "mean recall": 0.6646
+            "median false alarms": 0.01003,
+            "mean recall": 0.6675
           },
           "sees half cleared": {
             "median false alarms": 0.00924,
-            "mean recall": 0.6585
+            "mean recall": 0.6601
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00852,
-            "mean recall": 0.647
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.0076,
-            "mean recall": 0.6159
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00578,
-            "mean recall": 0.562
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.0196,
-            "mean recall": 0.7495
+            "median false alarms": 0.00835,
+            "mean recall": 0.6483
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00118,
-            "mean recall": 0.4466
+            "median false alarms": 0.00122,
+            "mean recall": 0.4412
           },
           "unchecked": {
-            "median false alarms": 0.0003,
-            "mean recall": 0.0514
+            "median false alarms": 0.00034,
+            "mean recall": 0.0469
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00094,
-            "mean recall": 0.4231
+            "median false alarms": 0.001,
+            "mean recall": 0.4191
           },
           "sees half cleared": {
-            "median false alarms": 0.00076,
-            "mean recall": 0.382
+            "median false alarms": 0.00084,
+            "mean recall": 0.3729
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00059,
-            "mean recall": 0.3176
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00042,
-            "mean recall": 0.1592
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00031,
-            "mean recall": 0.0905
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00194,
-            "mean recall": 0.4763
+            "median false alarms": 0.00065,
+            "mean recall": 0.3149
           }
         }
       ]
@@ -281,72 +188,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01004,
-            "mean recall": 0.4259
+            "median false alarms": 0.01024,
+            "mean recall": 0.4353
           },
           "unchecked": {
-            "median false alarms": 0.00159,
-            "mean recall": 0.127
+            "median false alarms": 0.00161,
+            "mean recall": 0.1306
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00844,
-            "mean recall": 0.4273
+            "median false alarms": 0.00861,
+            "mean recall": 0.432
           },
           "sees half cleared": {
-            "median false alarms": 0.00752,
-            "mean recall": 0.4197
+            "median false alarms": 0.00764,
+            "mean recall": 0.4243
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00601,
-            "mean recall": 0.4073
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00338,
-            "mean recall": 0.3324
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00227,
-            "mean recall": 0.2188
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01115,
-            "mean recall": 0.482
+            "median false alarms": 0.00638,
+            "mean recall": 0.4125
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00112,
-            "mean recall": 0.259
+            "median false alarms": 0.00113,
+            "mean recall": 0.2543
           },
           "unchecked": {
-            "median false alarms": 0.00037,
-            "mean recall": 0.0115
+            "median false alarms": 0.00036,
+            "mean recall": 0.0122
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00066,
-            "mean recall": 0.2054
+            "median false alarms": 0.00072,
+            "mean recall": 0.2111
           },
           "sees half cleared": {
-            "median false alarms": 0.00056,
-            "mean recall": 0.1849
+            "median false alarms": 0.0006,
+            "mean recall": 0.1852
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00046,
-            "mean recall": 0.1304
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00044,
-            "mean recall": 0.0401
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00038,
-            "mean recall": 0.0191
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00154,
-            "mean recall": 0.2533
+            "median false alarms": 0.00045,
+            "mean recall": 0.1292
           }
         }
       ]
@@ -360,72 +243,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01074,
-            "mean recall": 0.5819
+            "median false alarms": 0.01009,
+            "mean recall": 0.5785
           },
           "unchecked": {
-            "median false alarms": 0.0036,
-            "mean recall": 0.411
+            "median false alarms": 0.00362,
+            "mean recall": 0.4172
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00781,
-            "mean recall": 0.5616
+            "median false alarms": 0.00795,
+            "mean recall": 0.5609
           },
           "sees half cleared": {
-            "median false alarms": 0.00713,
-            "mean recall": 0.554
+            "median false alarms": 0.00745,
+            "mean recall": 0.5533
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00664,
-            "mean recall": 0.5436
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00639,
-            "mean recall": 0.537
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00504,
-            "mean recall": 0.4964
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01656,
-            "mean recall": 0.6135
+            "median false alarms": 0.0069,
+            "mean recall": 0.546
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00115,
-            "mean recall": 0.4153
+            "median false alarms": 0.00103,
+            "mean recall": 0.3965
           },
           "unchecked": {
-            "median false alarms": 0.00018,
-            "mean recall": 0.0655
+            "median false alarms": 0.00017,
+            "mean recall": 0.0663
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00086,
-            "mean recall": 0.3397
+            "mean recall": 0.3363
           },
           "sees half cleared": {
-            "median false alarms": 0.00068,
-            "mean recall": 0.3076
+            "median false alarms": 0.00074,
+            "mean recall": 0.3077
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00059,
-            "mean recall": 0.2834
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00043,
-            "mean recall": 0.1744
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00026,
-            "mean recall": 0.1061
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00164,
-            "mean recall": 0.4359
+            "median false alarms": 0.00063,
+            "mean recall": 0.2773
           }
         }
       ]
@@ -439,72 +298,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01008,
-            "mean recall": 0.618
+            "median false alarms": 0.00985,
+            "mean recall": 0.6166
           },
           "unchecked": {
-            "median false alarms": 0.00852,
-            "mean recall": 0.5903
+            "median false alarms": 0.00848,
+            "mean recall": 0.5865
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00974,
-            "mean recall": 0.6139
+            "median false alarms": 0.00956,
+            "mean recall": 0.612
           },
           "sees half cleared": {
-            "median false alarms": 0.00942,
-            "mean recall": 0.6093
+            "median false alarms": 0.00933,
+            "mean recall": 0.6075
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00911,
-            "mean recall": 0.603
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00937,
-            "mean recall": 0.6076
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00912,
-            "mean recall": 0.6016
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01988,
-            "mean recall": 0.667
+            "median false alarms": 0.00897,
+            "mean recall": 0.6
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00106,
-            "mean recall": 0.4635
+            "median false alarms": 0.0011,
+            "mean recall": 0.465
           },
           "unchecked": {
-            "median false alarms": 0.00053,
-            "mean recall": 0.3189
+            "median false alarms": 0.00045,
+            "mean recall": 0.2893
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00099,
-            "mean recall": 0.4625
+            "median false alarms": 0.00098,
+            "mean recall": 0.4562
           },
           "sees half cleared": {
-            "median false alarms": 0.00091,
-            "mean recall": 0.4443
+            "median false alarms": 0.00089,
+            "mean recall": 0.4418
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00075,
-            "mean recall": 0.4036
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.0008,
-            "mean recall": 0.4199
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00067,
-            "mean recall": 0.3866
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.002,
-            "mean recall": 0.5126
+            "median false alarms": 0.0007,
+            "mean recall": 0.4089
           }
         }
       ]
@@ -518,72 +353,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.0103,
-            "mean recall": 0.7974
+            "median false alarms": 0.01037,
+            "mean recall": 0.798
           },
           "unchecked": {
-            "median false alarms": 0.00517,
-            "mean recall": 0.4649
+            "median false alarms": 0.00505,
+            "mean recall": 0.4576
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00921,
-            "mean recall": 0.7766
+            "median false alarms": 0.00897,
+            "mean recall": 0.776
           },
           "sees half cleared": {
-            "median false alarms": 0.00875,
-            "mean recall": 0.7664
+            "median false alarms": 0.00866,
+            "mean recall": 0.7653
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00794,
-            "mean recall": 0.7438
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00744,
-            "mean recall": 0.7086
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00638,
-            "mean recall": 0.6151
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01716,
-            "mean recall": 0.8116
+            "median false alarms": 0.00778,
+            "mean recall": 0.7439
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00122,
-            "mean recall": 0.6463
+            "median false alarms": 0.00118,
+            "mean recall": 0.6395
           },
           "unchecked": {
-            "median false alarms": 0.00031,
-            "mean recall": 0.0863
+            "median false alarms": 0.00029,
+            "mean recall": 0.0829
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00092,
-            "mean recall": 0.593
+            "median false alarms": 0.00104,
+            "mean recall": 0.5842
           },
           "sees half cleared": {
-            "median false alarms": 0.00076,
-            "mean recall": 0.5614
+            "median false alarms": 0.00092,
+            "mean recall": 0.5603
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00065,
-            "mean recall": 0.5072
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00054,
-            "mean recall": 0.2178
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00041,
-            "mean recall": 0.1446
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00169,
-            "mean recall": 0.6569
+            "median false alarms": 0.00076,
+            "mean recall": 0.5163
           }
         }
       ]
@@ -597,72 +408,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01027,
-            "mean recall": 0.7558
+            "median false alarms": 0.01018,
+            "mean recall": 0.7543
           },
           "unchecked": {
-            "median false alarms": 0.00259,
-            "mean recall": 0.3478
+            "median false alarms": 0.00254,
+            "mean recall": 0.3532
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00887,
-            "mean recall": 0.7357
+            "median false alarms": 0.00845,
+            "mean recall": 0.7327
           },
           "sees half cleared": {
-            "median false alarms": 0.00856,
-            "mean recall": 0.7314
+            "median false alarms": 0.00825,
+            "mean recall": 0.7285
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00798,
-            "mean recall": 0.7191
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00623,
-            "mean recall": 0.6375
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00446,
-            "mean recall": 0.5259
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01519,
-            "mean recall": 0.7686
+            "median false alarms": 0.00756,
+            "mean recall": 0.7153
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00107,
-            "mean recall": 0.5213
+            "median false alarms": 0.00114,
+            "mean recall": 0.5166
           },
           "unchecked": {
             "median false alarms": 0.00022,
-            "mean recall": 0.0431
+            "mean recall": 0.0447
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.0012,
-            "mean recall": 0.5116
+            "median false alarms": 0.00117,
+            "mean recall": 0.5102
           },
           "sees half cleared": {
-            "median false alarms": 0.0011,
-            "mean recall": 0.4999
+            "median false alarms": 0.00113,
+            "mean recall": 0.4991
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00096,
-            "mean recall": 0.4518
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00039,
-            "mean recall": 0.1356
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00029,
-            "mean recall": 0.0813
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.002,
-            "mean recall": 0.5733
+            "median false alarms": 0.00095,
+            "mean recall": 0.4592
           }
         }
       ]
@@ -676,72 +463,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01056,
-            "mean recall": 0.4177
+            "median false alarms": 0.01018,
+            "mean recall": 0.4122
           },
           "unchecked": {
             "median false alarms": 0.0054,
-            "mean recall": 0.1911
+            "mean recall": 0.194
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.01,
-            "mean recall": 0.3913
+            "median false alarms": 0.00994,
+            "mean recall": 0.3862
           },
           "sees half cleared": {
-            "median false alarms": 0.00945,
-            "mean recall": 0.3754
+            "median false alarms": 0.00929,
+            "mean recall": 0.3739
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00871,
-            "mean recall": 0.3513
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00821,
-            "mean recall": 0.3191
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.0069,
-            "mean recall": 0.2615
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01952,
-            "mean recall": 0.4733
+            "median false alarms": 0.00862,
+            "mean recall": 0.3531
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00106,
-            "mean recall": 0.1082
+            "median false alarms": 0.00115,
+            "mean recall": 0.1085
           },
           "unchecked": {
             "median false alarms": 0.00067,
-            "mean recall": 0.0205
+            "mean recall": 0.0202
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00115,
-            "mean recall": 0.1127
+            "median false alarms": 0.00114,
+            "mean recall": 0.1015
           },
           "sees half cleared": {
-            "median false alarms": 0.00106,
-            "mean recall": 0.104
+            "median false alarms": 0.00109,
+            "mean recall": 0.0959
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00097,
-            "mean recall": 0.0881
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00085,
-            "mean recall": 0.0502
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00074,
-            "mean recall": 0.0316
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00205,
-            "mean recall": 0.1745
+            "median false alarms": 0.001,
+            "mean recall": 0.0813
           }
         }
       ]
@@ -755,72 +518,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01,
-            "mean recall": 0.3807
+            "median false alarms": 0.01006,
+            "mean recall": 0.3857
           },
           "unchecked": {
-            "median false alarms": 0.0046,
-            "mean recall": 0.2083
+            "median false alarms": 0.00439,
+            "mean recall": 0.2065
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.01159,
-            "mean recall": 0.3951
+            "median false alarms": 0.01164,
+            "mean recall": 0.3968
           },
           "sees half cleared": {
             "median false alarms": 0.01146,
-            "mean recall": 0.3933
+            "mean recall": 0.3947
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.01089,
-            "mean recall": 0.3831
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00877,
-            "mean recall": 0.3319
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.0067,
-            "mean recall": 0.2818
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.02115,
-            "mean recall": 0.4673
+            "median false alarms": 0.01069,
+            "mean recall": 0.3846
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.0011,
-            "mean recall": 0.1495
+            "median false alarms": 0.00111,
+            "mean recall": 0.1537
           },
           "unchecked": {
-            "median false alarms": 0.00023,
-            "mean recall": 0.0318
+            "median false alarms": 0.00024,
+            "mean recall": 0.0338
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00127,
-            "mean recall": 0.1562
+            "median false alarms": 0.00122,
+            "mean recall": 0.1572
           },
           "sees half cleared": {
-            "median false alarms": 0.0012,
-            "mean recall": 0.1501
+            "median false alarms": 0.00122,
+            "mean recall": 0.1523
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00104,
-            "mean recall": 0.1372
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00063,
-            "mean recall": 0.0801
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00039,
-            "mean recall": 0.0533
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00264,
-            "mean recall": 0.2069
+            "median false alarms": 0.00107,
+            "mean recall": 0.1428
           }
         }
       ]
@@ -834,36 +573,24 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01043,
-            "mean recall": 0.3979
+            "median false alarms": 0.01023,
+            "mean recall": 0.3936
           },
           "unchecked": {
-            "median false alarms": 0.00531,
-            "mean recall": 0.2488
+            "median false alarms": 0.00538,
+            "mean recall": 0.2418
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00949,
-            "mean recall": 0.383
+            "median false alarms": 0.00957,
+            "mean recall": 0.3847
           },
           "sees half cleared": {
-            "median false alarms": 0.00891,
-            "mean recall": 0.3723
+            "median false alarms": 0.009,
+            "mean recall": 0.3722
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00838,
-            "mean recall": 0.3569
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00803,
-            "mean recall": 0.3443
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00681,
-            "mean recall": 0.3104
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01849,
-            "mean recall": 0.4826
+            "median false alarms": 0.00842,
+            "mean recall": 0.3591
           }
         },
         {
@@ -871,35 +598,23 @@
           "cells checked": 1024,
           "clean labels": {
             "median false alarms": 0.00122,
-            "mean recall": 0.1383
+            "mean recall": 0.1377
           },
           "unchecked": {
             "median false alarms": 0.00048,
-            "mean recall": 0.039
+            "mean recall": 0.0345
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00118,
-            "mean recall": 0.137
+            "median false alarms": 0.00129,
+            "mean recall": 0.1401
           },
           "sees half cleared": {
-            "median false alarms": 0.00113,
-            "mean recall": 0.1282
+            "median false alarms": 0.00121,
+            "mean recall": 0.1319
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00102,
-            "mean recall": 0.1156
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00082,
-            "mean recall": 0.0848
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00068,
-            "mean recall": 0.0604
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.00221,
-            "mean recall": 0.194
+            "median false alarms": 0.00107,
+            "mean recall": 0.1191
           }
         }
       ]
@@ -913,72 +628,48 @@
           "false alarm rate": 0.01,
           "cells checked": 640,
           "clean labels": {
-            "median false alarms": 0.01031,
-            "mean recall": 0.1989
+            "median false alarms": 0.01063,
+            "mean recall": 0.2035
           },
           "unchecked": {
-            "median false alarms": 0.00536,
-            "mean recall": 0.0979
+            "median false alarms": 0.00563,
+            "mean recall": 0.0963
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00842,
-            "mean recall": 0.171
+            "median false alarms": 0.00883,
+            "mean recall": 0.1755
           },
           "sees half cleared": {
-            "median false alarms": 0.00795,
-            "mean recall": 0.1616
+            "median false alarms": 0.00821,
+            "mean recall": 0.1648
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00756,
-            "mean recall": 0.1522
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00741,
-            "mean recall": 0.1407
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00649,
-            "mean recall": 0.1225
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.01557,
-            "mean recall": 0.2488
+            "median false alarms": 0.00781,
+            "mean recall": 0.1562
           }
         },
         {
           "false alarm rate": 0.001,
           "cells checked": 1024,
           "clean labels": {
-            "median false alarms": 0.00115,
-            "mean recall": 0.0369
+            "median false alarms": 0.00117,
+            "mean recall": 0.0379
           },
           "unchecked": {
-            "median false alarms": 0.00052,
-            "mean recall": 0.0142
+            "median false alarms": 0.00054,
+            "mean recall": 0.0136
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00091,
+            "median false alarms": 0.00101,
             "mean recall": 0.0344
           },
           "sees half cleared": {
-            "median false alarms": 0.00084,
-            "mean recall": 0.032
+            "median false alarms": 0.00091,
+            "mean recall": 0.0313
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.0008,
-            "mean recall": 0.0298
-          },
-          "misses a quarter to cloud": {
-            "median false alarms": 0.00072,
-            "mean recall": 0.0242
-          },
-          "misses half to cloud": {
-            "median false alarms": 0.00065,
-            "mean recall": 0.0197
-          },
-          "half under cloud, dropped": {
-            "median false alarms": 0.0018,
-            "mean recall": 0.0631
+            "median false alarms": 0.00083,
+            "mean recall": 0.0296
           }
         }
       ]
