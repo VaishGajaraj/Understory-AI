@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Real cloud.** `understory-cloud-audit` reads Sentinel-2 Level-2A
+  scene classification for 2020 (`s2_cloud`, from Google Cloud's public
+  Sentinel-2 archive) and reruns the section 4.45 label check under real
+  cloud at the twelve sites, against a prediction committed first
+  (whitepaper section 4.65, finding 66, lesson 40). Cloud hid at most
+  0.5 % of checked labels. The recipe is now section 4.66.
 - **Decay grade against a cut budget.** `understory-grade-vs-budget`
   compares the section 4.59 high grade with the section 4.19 watch cut
   to send as many alerts, at 24 tiles, against a prediction committed

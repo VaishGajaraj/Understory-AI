@@ -1,0 +1,238 @@
+"""Real 2020 cloud over the study sites, from Sentinel-2's scene classification.
+
+Sections 4.45 to 4.47 once hid checked labels under simulated cloud; that
+was taken out because the cloud was not real. This module reads the real
+thing: the scene classification layer (SCL) that ESA's Sen2Cor processor
+writes into every Sentinel-2 Level-2A product, as served in Google Cloud's
+public copy of the Sentinel-2 archive. It uses the 60 m layer, finer than
+the 3-arcsecond (~90 m) coherence cells.
+
+For each site it finds the 100 km MGRS squares that cover the 1-degree
+tile, lists every 2020 Level-2A product for them, keeps one product per
+acquisition (the 2023 reprocessing, baseline N0500, where it exists), and
+counts per coherence cell and month how many acquisitions saw the ground
+clear (SCL classes 4, 5 and 6: vegetation, bare ground, water) and how
+many saw it at all (any class but 0, no data). Two squares that image the
+same cell on the same day count once.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import ssl
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from understory_core.public_coherence import TILE_PX, Site
+
+log = logging.getLogger(__name__)
+
+BUCKET = "gcp-public-data-sentinel-2"
+LIST_URL = f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o"
+OBJECT_URL = f"https://storage.googleapis.com/{BUCKET}/"
+YEAR = 2020
+CLEAR = (4, 5, 6)  # vegetation, not vegetated, water
+CACHE = Path("data/scratch/s2-cloud")
+SOURCE = {
+    "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+    "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; "
+    "Google Cloud public data set gcp-public-data-sentinel-2",
+    "license": "Copernicus Sentinel data legal notice (free and open)",
+    "url": f"https://storage.googleapis.com/{BUCKET}/L2/tiles",
+}
+
+_BANDS = "CDEFGHJKLMNPQRSTUVWX"
+_COLUMNS = ("ABCDEFGH", "JKLMNPQR", "STUVWXYZ")
+_ROWS = "ABCDEFGHJKLMNPQRSTUV"
+_NAME = re.compile(r"/(S2[AB])_MSIL2A_(\d{8}T\d{6})_N(\d{4})_R\d{3}_T(\w{5})_(\d{8}T\d{6})\.SAFE/")
+
+
+def mgrs_squares(lat: np.ndarray, lon: np.ndarray) -> list[str]:
+    """The MGRS 100 km square names (e.g. ``10TDP``) holding each point."""
+    from pyproj import Transformer
+
+    out: list[str] = []
+    zones = np.floor((lon + 180.0) / 6.0).astype(int) + 1
+    for zone in np.unique(zones):
+        for north in (True, False):
+            pick = (zones == zone) & ((lat >= 0) if north else (lat < 0))
+            if not pick.any():
+                continue
+            epsg = (32600 if north else 32700) + int(zone)
+            east, northing = Transformer.from_crs(4326, epsg, always_xy=True).transform(
+                lon[pick], lat[pick]
+            )
+            for la, e, n in zip(lat[pick], east, northing, strict=True):
+                band = _BANDS[int((la + 80.0) // 8.0)]
+                col = _COLUMNS[(int(zone) - 1) % 3][int(e // 100_000) - 1]
+                row = _ROWS[(int(n // 100_000) + (5 if zone % 2 == 0 else 0)) % 20]
+                out.append(f"{int(zone):02d}{band}{col}{row}")
+    return sorted(set(out))
+
+
+def site_squares(site: Site, step: float = 0.02) -> list[str]:
+    """MGRS squares covering a site's 1-degree tile, from a dense grid of points."""
+    west, south, east, north = site.bounds
+    lats, lons = np.meshgrid(
+        np.arange(south + step / 2, north, step), np.arange(west + step / 2, east, step)
+    )
+    return mgrs_squares(lats.ravel(), lons.ravel())
+
+
+def _context() -> ssl.SSLContext:
+    import os
+
+    bundle = os.environ.get("REQUESTS_CA_BUNDLE") or os.environ.get("CURL_CA_BUNDLE")
+    return ssl.create_default_context(cafile=bundle) if bundle else ssl.create_default_context()
+
+
+def list_scl(square: str, year: int = YEAR) -> list[str]:
+    """Object names of one square's 60 m SCL layers for a year, one per acquisition."""
+    base = f"L2/tiles/{square[:2]}/{square[2]}/{square[3:]}/"
+    names: list[str] = []
+    for mission in ("S2A", "S2B"):
+        token = ""
+        while True:
+            query = {
+                "prefix": f"{base}{mission}_MSIL2A_{year}",
+                "matchGlob": "**/IMG_DATA/R60m/*_SCL_60m.jp2",
+                "fields": "items(name),nextPageToken",
+                "maxResults": "1000",
+            }
+            if token:
+                query["pageToken"] = token
+            url = f"{LIST_URL}?{urllib.parse.urlencode(query)}"
+            with urllib.request.urlopen(url, context=_context(), timeout=120) as response:
+                page = json.loads(response.read())
+            names += [item["name"] for item in page.get("items", [])]
+            token = page.get("nextPageToken", "")
+            if not token:
+                break
+    return pick_products(names)
+
+
+def square_products(square: str, year: int = YEAR) -> tuple[str, list[str]]:
+    """A square's SCL products, trying the next latitude band when the archive has none.
+
+    A 100 km square that straddles a latitude band edge is filed under only one
+    band's name in the Sentinel-2 tiling grid, not always the band of every point
+    inside it.
+    """
+    names = list_scl(square, year)
+    if names:
+        return square, names
+    band = _BANDS.index(square[2])
+    for other in (band + 1, band - 1):
+        if 0 <= other < len(_BANDS):
+            alt = f"{square[:2]}{_BANDS[other]}{square[3:]}"
+            names = list_scl(alt, year)
+            if names:
+                return alt, names
+    return square, []
+
+
+def pick_products(names: list[str]) -> list[str]:
+    """One product per acquisition: the highest processing baseline, then the latest."""
+    best: dict[tuple[str, str, str], tuple[str, str, str]] = {}
+    for name in names:
+        match = _NAME.search(name)
+        if match is None:
+            continue
+        mission, sensed, baseline, tile, made = match.groups()
+        key = (mission, sensed, tile)
+        if key not in best or (baseline, made) > best[key][:2]:
+            best[key] = (baseline, made, name)
+    return sorted(v[2] for v in best.values())
+
+
+def sensing_date(name: str) -> str:
+    """The acquisition date (YYYYMMDD) in a product's object name."""
+    match = _NAME.search(name)
+    if match is None:
+        raise ValueError(f"not a Level-2A product name: {name}")
+    return match.group(2)[:8]
+
+
+def read_scl(name: str, site: Site) -> np.ndarray:
+    """One SCL layer resampled (nearest) onto a site's coherence grid; 0 where unseen."""
+    import rasterio
+    from rasterio.crs import CRS
+    from rasterio.warp import Resampling, reproject
+
+    out = np.zeros((TILE_PX, TILE_PX), np.uint8)
+    with rasterio.open(f"/vsicurl/{OBJECT_URL}{name}") as src:
+        reproject(
+            source=src.read(1),
+            destination=out,
+            src_transform=src.transform,
+            src_crs=src.crs,
+            src_nodata=0,
+            dst_transform=site.transform,
+            dst_crs=CRS.from_epsg(4326),
+            dst_nodata=0,
+            resampling=Resampling.nearest,
+        )
+    return out
+
+
+def add_day(day: np.ndarray, month: int, clear: np.ndarray, seen: np.ndarray) -> None:
+    """Add one day's SCL (all squares merged) to the monthly clear and seen counts."""
+    clear[month] += np.isin(day, CLEAR).astype(np.uint8)
+    seen[month] += (day > 0).astype(np.uint8)
+
+
+def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
+    """Monthly clear and seen counts per cell for a site, cached as ``<site>.npz``."""
+    path = cache / f"{site.name}.npz"
+    if path.exists():
+        data = np.load(path)
+        return {"clear": data["clear"], "seen": data["seen"], "products": int(data["products"])}
+    found = dict(square_products(sq) for sq in site_squares(site))
+    for square, products in found.items():
+        log.info("%s: square %s, %d products", site.name, square, len(products))
+        if not products:
+            raise RuntimeError(f"no 2020 Level-2A products for square {square}")
+    names = sorted({n for products in found.values() for n in products}, key=sensing_date)
+    log.info("%s: %d squares, %d products", site.name, len(found), len(names))
+    clear = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    seen = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    day = np.zeros((TILE_PX, TILE_PX), np.uint8)
+    current = ""
+    used = 0
+    for name in names:
+        date = sensing_date(name)
+        if date != current:
+            if current:
+                add_day(day, int(current[4:6]) - 1, clear, seen)
+            current, day = date, np.zeros((TILE_PX, TILE_PX), np.uint8)
+        try:
+            scl = read_scl(name, site)
+        except Exception as error:  # a product that will not open is skipped, and counted
+            log.warning("skipped %s: %s", name, error)
+            continue
+        used += 1
+        # Keep a clear reading over a cloudy one where two squares overlap on one day.
+        better = (scl > 0) & ((day == 0) | np.isin(scl, CLEAR))
+        day[better] = scl[better]
+    if current:
+        add_day(day, int(current[4:6]) - 1, clear, seen)
+    cache.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, clear=clear, seen=seen, products=used)
+    return {"clear": clear, "seen": seen, "products": used}
+
+
+def visible_both_halves(clear: np.ndarray) -> np.ndarray:
+    """Cells with a clear look in January to June and another in July to December."""
+    return (clear[:6].sum(axis=0) > 0) & (clear[6:].sum(axis=0) > 0)
+
+
+def clear_in_every(clear: np.ndarray, months: int) -> np.ndarray:
+    """Cells with a clear look in every block of ``months`` months (3: each quarter)."""
+    blocks = [clear[i : i + months].sum(axis=0) > 0 for i in range(0, 12, months)]
+    return np.logical_and.reduce(blocks)

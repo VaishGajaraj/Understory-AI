@@ -83,6 +83,7 @@ understory-watch-new-sites = "understory_core.watch_new_sites:main"
 understory-precision-forecast = "understory_core.precision_forecast:main"
 understory-edge-watch = "understory_core.edge_watch:main"
 understory-grade-vs-budget = "understory_core.grade_vs_budget:main"
+understory-cloud-audit = "understory_core.cloud_audit:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 
