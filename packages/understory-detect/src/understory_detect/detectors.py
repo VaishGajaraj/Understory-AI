@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import warnings
+from typing import Literal
 
 import xarray as xr
 from pydantic import BaseModel, Field
@@ -89,6 +90,12 @@ class V1Config(BaseModel):
     # looks_effective attribute always wins, and a stack with neither is an
     # error: substituting nominal looks would overstate every z-score.
     looks_effective: float | None = Field(default=None, gt=1.0)
+    # Which side of the prediction counts as a change. "loss" (the default,
+    # unchanged from 0.1.0) flags coherence below the prediction. "gain" flags
+    # coherence above it. "both" flags either. Real Sentinel-1 data show
+    # clearings raising coherence where forest already sits near the estimator
+    # floor (results/public-coherence), which a loss-only statistic cannot see.
+    direction: Literal["loss", "gain", "both"] = "loss"
 
 
 class V1PhysicsDetector:
@@ -100,7 +107,7 @@ class V1PhysicsDetector:
     """
 
     name = "v1-physics"
-    version = "0.1.0"
+    version = "0.2.0"
 
     def __init__(self, config: V1Config | None = None):
         self.config = config or V1Config()
@@ -142,17 +149,35 @@ class V1PhysicsDetector:
     def detect(self, stack: CoherenceStack) -> list[Detection]:
         cfg = self.config
         z = self.residual(stack)["z"]
-        candidates = (z > cfg.baseline.anomaly_sigma).fillna(False)
+        depth = signed_depth(z, cfg.direction)
+        candidates = (depth > cfg.baseline.anomaly_sigma).fillna(False)
         detections, diagnostics = filter_and_extract(
-            stack, candidates, z, cfg.filters, name=self.name
+            stack, candidates, depth, cfg.filters, name=self.name
         )
         self.diagnostics = diagnostics.model_copy(
             update={
                 "priors_version": self.priors.version,
                 "environmental_sigma": self.environmental_sigma,
+                "direction": cfg.direction,
             }
         )
         return detections
+
+
+def signed_depth(z: xr.DataArray, direction: str) -> xr.DataArray:
+    """The residual turned into a depth that is positive for the change being sought.
+
+    ``z`` is positive when coherence is below the prediction. For "gain" the
+    sign flips; for "both" the magnitude counts, so a pixel that drops and a
+    pixel that rises by the same number of sigmas score the same.
+    """
+    if direction == "loss":
+        return z
+    if direction == "gain":
+        return -z
+    if direction == "both":
+        return abs(z)
+    raise ValueError(f"unknown direction '{direction}' (loss, gain or both)")
 
 
 class DetectionDiagnostics(BaseModel):
@@ -169,6 +194,7 @@ class DetectionDiagnostics(BaseModel):
     # v1-physics only: the prior set and environmental term the statistic used.
     priors_version: str | None = None
     environmental_sigma: float | None = None
+    direction: str | None = None
 
     model_config = {"frozen": True}
 
@@ -183,8 +209,9 @@ def filter_and_extract(
 ) -> tuple[list[Detection], DetectionDiagnostics]:
     """Validity mask -> scene guard -> persistence -> clustering -> events.
 
-    ``depth`` is the detector's anomaly statistic in sigmas (positive = less
-    coherent than expected); it sets each event's score.
+    ``depth`` is the detector's anomaly statistic in sigmas, positive in the
+    direction the detector looks for (for v0 and loss-only v1, less coherent
+    than expected); it sets each event's score.
     """
     # Optional forest/terrain validity mask joined at stack-build time.
     valid = stack.valid.load() if stack.valid is not None else None

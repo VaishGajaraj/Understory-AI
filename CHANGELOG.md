@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `v1-physics` 0.2.0: `direction: loss | gain | both`. The default stays
+  `loss`, so existing runs score the same. `gain` and `both` flag coherence
+  above the prediction, which is how real clearings show at C-band.
+  New `synthetic-gain` benchmark (`make gain-bench`, a CI gate) at levels
+  measured from real Sentinel-1 data: loss-only finds 0 of 3 planted
+  clearings, two-sided finds 2 of 3 with no false positive; the clearing
+  planted at 0.20 coherence stays under 3 sigma and is missed. The
+  geometry-stress scene keeps 1.0 / 1.0 when read in both directions.
 - **First real-data results.** `understory-public-coherence` measures
   Sentinel-1 (C-band) coherence by land cover and by forest-loss history
   for four sites, from the Global Seasonal Sentinel-1 Interferometric
