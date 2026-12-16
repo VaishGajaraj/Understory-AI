@@ -1,7 +1,7 @@
 # Uniform verbs across the whole monorepo (Python + TypeScript).
 # CI runs `make check`; muscle memory is identical in every repo.
 
-.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench paper load-test load-test-full measure-memory
+.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench paper load-test load-test-full measure-memory public-coherence
 
 fmt: py-fmt ts-fmt
 lint: py-lint ts-lint
@@ -82,6 +82,11 @@ priors-bench:
 
 # Paper figures and Croissant metadata, drawn only from the reports the
 # benches above wrote. Run after them; --require-all fails on a missing report.
+# Real C-band coherence by land cover and forest-loss history. Reads public
+# cloud-optimised GeoTIFFs over HTTPS; no sign-in. Not run in CI.
+public-coherence:
+	uv run understory-public-coherence --out-dir results/public-coherence
+
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
 	uv run understory-paper croissant --benchmarks benchmarks --out paper/croissant.json
