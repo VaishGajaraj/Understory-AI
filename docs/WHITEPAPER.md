@@ -125,16 +125,17 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     33 % of clearings on average, against 20 % for a plain self-set
     coherence watch, with false alarms at 0.16–0.85 % at every site
     (section 4.19).
-20. Where the watch fails, it fails on loss that leaves forest standing.
-    Loss cells that WorldCover maps as grassland, cropland or shrubland in
-    2020 are found 69–99 % of the time at nine of the ten sites with
-    enough of them to measure. In Petén, 89 % of the year's loss is still
-    mapped as tree cover and only 13 % of it is found; the biggest
-    patches, nearly half the loss, are found 10 % of the time, and Petén
-    is the only site where big patches are harder to find than small
-    ones. That fits large fires that kill or damage
-    forest without removing it, which official records place in this
-    tile in 2020, better than clearing for pasture (section 4.20).
+20. Where the watch misses most, the loss may not be clearing. Loss cells
+    that WorldCover maps as grassland, cropland or shrubland in 2020 are
+    found 69–99 % of the time at nine of the ten sites with enough of
+    them to measure. In Petén the biggest patches, nearly half the year's
+    loss, are found 10 % of the time, the only site where big patches are
+    harder to find than small ones, and the radar barely changes over
+    them. That fits large fires that kill or damage forest without
+    removing it, which official records place in this tile in 2020,
+    better than clearing for pasture. A land-cover label cannot settle
+    it: WorldCover 2021 still calls most 2020 loss tree cover at every
+    site, even in clear-cut Pará (section 4.20).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1229,6 +1230,18 @@ marks as lost. Parts with fewer than 100 cells are shown as –.
   found 13–91 % of the time. The map label alone is not the explanation:
   in Pará and the Congo basin nearly all loss is still mapped as tree
   cover, and the watch finds 91 % and 61 % of it.
+- **A year later the map still says forest, even where forest was cut.**
+  Of the cells WorldCover mapped as tree cover in 2020, its 2021 map
+  keeps 99–100 % of stable forest as tree cover, but also most 2020 loss:
+  93 % in Pará and 99 % in Sweden, where clear-cuts dominate. At about
+  90 m the tree-cover label is weak evidence that forest still stands.
+  Within a site it does sort finds from misses: in Petén 46 % of the
+  loss the watch found is still tree cover in 2021 against 90 % of the
+  loss it missed, with gaps as wide in Alberta (39 % against 87 %) and
+  Virginia (57 % against 85 %). Missed loss is more often still tree
+  cover at eleven of the twelve sites; Chiquitania is the exception. The
+  2021 map uses a newer algorithm than the 2020 one, so part of any
+  difference is method, not land.
 - **In Petén the big patches are the ones missed.** Everywhere else a
   bigger patch is at least as easy to find as a small one: patches of
   100 cells or more are found 96 % of the time in Pará, 80–81 % in
@@ -1251,10 +1264,11 @@ marks as lost. Parts with fewer than 100 cells are shown as –.
   A score picked after looking is a ceiling, not a rule: chosen in
   advance, the same rule would be wrong elsewhere.
 
-**What this likely means.** Large patches of loss that are still mapped
-as forest at the end of the year, and that change the radar this little,
-fit forest that was burned or killed and left standing better than
-forest cut down for pasture. The tile (17–18° N, 90–91° W) takes in most
+**What this likely means.** Large patches of loss that change the radar
+this little fit forest that was burned or killed and left standing
+better than forest cut down for pasture. The case rests on the patch
+sizes, the small radar change and the fire record below; the land-cover
+label, as the 2021 check shows, adds little. The tile (17–18° N, 90–91° W) takes in most
 of Laguna del Tigre National Park, whose centre lies at 17.45° N,
 90.87° W (Ramsar). Guatemala's protected-areas agency CONAP recorded
 47,185 ha burned in that park in the January–May 2020 fire season, part
@@ -1294,7 +1308,7 @@ step measured on the twelve sites [REAL]:
 | Which signal | Watch VV coherence and the VH backscatter drop together, every season | Mean recall 48 % to 57 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
-| What it will miss | Large losses still mapped as forest that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
+| What it will miss | Large losses that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

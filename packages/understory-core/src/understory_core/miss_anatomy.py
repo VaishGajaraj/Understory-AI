@@ -11,6 +11,11 @@ so a miss can be traced to the kind of loss rather than guessed at:
 * the size of the 8-connected patch of 2020-cleared cells it belongs to;
 * the share of the cell's 30 m pixels lost in 2020.
 
+For loss WorldCover 2020 still maps as tree cover, it also reports the
+share that WorldCover 2021 still maps as tree cover, split by whether the
+watch found it, with stable forest as the reference. The 2021 map uses a
+newer algorithm, so this mixes real change with method change.
+
 It also reports two checks on the reading itself: how many 2020 clearings
 already look open in December-February (so were cut before the baseline),
 and the best single season and signal picked after the fact, an upper
@@ -45,6 +50,7 @@ COVER_GROUPS = ("tree-cover", "shrubland", "grassland", "cropland")
 PATCH_BINS = ((1, 5), (5, 25), (25, 100), (100, None))
 SHARE_BINS = ((0.5, 0.75), (0.75, 0.95), (0.95, None))
 MIN_GROUP_CELLS = 100
+TREE_COVER = 10  # WorldCover class code
 
 
 def patch_sizes(mask: np.ndarray) -> np.ndarray:
@@ -135,6 +141,34 @@ def open_before_baseline(
     return out
 
 
+def still_tree_cover(
+    flagged: np.ndarray,
+    cleared: np.ndarray,
+    stable: np.ndarray,
+    cover2020: np.ndarray,
+    cover2021: np.ndarray,
+) -> dict[str, dict[str, float | int]]:
+    """Of cells mapped as tree cover in 2020, the share still tree cover in 2021.
+
+    Reported for stable forest, for loss the watch found and for loss it
+    missed; parts under ``MIN_GROUP_CELLS`` give only their count.
+    """
+    tree = cover2020 == TREE_COVER
+    parts = {
+        "stable forest": stable & tree,
+        "loss, found": cleared & tree & flagged,
+        "loss, missed": cleared & tree & ~flagged,
+    }
+    out: dict[str, dict[str, float | int]] = {}
+    for name, cells in parts.items():
+        n = int(cells.sum())
+        row: dict[str, float | int] = {"n": n}
+        if n >= MIN_GROUP_CELLS:
+            row["share"] = round(float((cover2021[cells] == TREE_COVER).mean()), 4)
+        out[name] = row
+    return out
+
+
 def site_anatomy(site: Site) -> dict[str, Any]:
     """Read one site and break its 2020 clearings down by what the watch finds."""
     hansen = read_hansen(site)
@@ -163,7 +197,8 @@ def site_anatomy(site: Site) -> dict[str, Any]:
     score = watch_scores(ranks)[WATCH]
     threshold, found = recall_at_rate(score[cleared], score[stable], FALSE_ALARM_RATE)
     flagged = score > threshold
-    parts = groups(read_worldcover(site), patch_sizes(masks[CLEARING]), hansen[CLEARING])
+    cover = read_worldcover(site)
+    parts = groups(cover, patch_sizes(masks[CLEARING]), hansen[CLEARING])
     return {
         "site": site.name,
         "n_cleared": int(cleared.sum()),
@@ -176,6 +211,9 @@ def site_anatomy(site: Site) -> dict[str, Any]:
             {"coherence": grow_coh, "vh dB": vh, "vv dB": vv}, stable, cleared
         ),
         **{name: breakdown(flagged, cleared, p) for name, p in parts.items()},
+        "tree cover 2020, still tree cover 2021": still_tree_cover(
+            flagged, cleared, stable, cover, read_worldcover(site, 2021)
+        ),
     }
 
 
@@ -185,7 +223,9 @@ def main(argv: list[str] | None = None) -> int:
     import json
     from pathlib import Path
 
-    from understory_core.public_coherence import SITES, SOURCES
+    from understory_core.public_coherence import SITES, SOURCES, WORLDCOVER_ROOT
+
+    cover_2021_url = f"{WORLDCOVER_ROOT}/v200/2021/map"
 
     parser = argparse.ArgumentParser(prog="understory-miss-anatomy", description=main.__doc__)
     parser.add_argument("--dir", type=Path, default=Path("results/public-coherence"))
@@ -211,7 +251,15 @@ def main(argv: list[str] | None = None) -> int:
                 "negative": STABLE,
                 "positive": CLEARING,
                 "sites": rows,
-                "sources": SOURCES,
+                "sources": {
+                    **SOURCES,
+                    "land_cover_2021": {
+                        "name": "ESA WorldCover 2021 v200",
+                        "citation": "Zanaga et al. 2022, doi:10.5281/zenodo.7254221",
+                        "license": "CC BY 4.0",
+                        "url": cover_2021_url,
+                    },
+                },
             },
             indent=2,
         )

@@ -386,6 +386,10 @@ earlier seasons.
     and are found 10 % of the time, and almost none of it looked open
     before the year began. Large fires in the tile's reserve that spring
     are the likely cause, not a measured one (`miss-anatomy.json`).
+    WorldCover 2021 still maps 93–99 % of 2020 loss as tree cover in Pará
+    and Sweden, so the label is weak evidence that forest stands; within
+    Petén it keeps 90 % of missed loss as tree cover against 46 % of
+    found loss (`tree cover 2020, still tree cover 2021`).
 
 ## What this means for the detector
 

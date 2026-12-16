@@ -131,6 +131,20 @@
           "share of cleared": 0.8457,
           "found": 0.9589
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 745685,
+          "share": 0.9996
+        },
+        "loss, found": {
+          "n": 21018,
+          "share": 0.923
+        },
+        "loss, missed": {
+          "n": 1961,
+          "share": 0.9913
+        }
       }
     },
     {
@@ -257,6 +271,20 @@
           "n": 6444,
           "share of cleared": 0.6642,
           "found": 0.7303
+        }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 521062,
+          "share": 0.9995
+        },
+        "loss, found": {
+          "n": 5623,
+          "share": 0.7816
+        },
+        "loss, missed": {
+          "n": 3786,
+          "share": 0.8045
         }
       }
     },
@@ -388,6 +416,20 @@
           "share of cleared": 0.5427,
           "found": 0.8396
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 443379,
+          "share": 0.9997
+        },
+        "loss, found": {
+          "n": 4309,
+          "share": 0.5744
+        },
+        "loss, missed": {
+          "n": 2553,
+          "share": 0.8468
+        }
       }
     },
     {
@@ -517,6 +559,20 @@
           "n": 10070,
           "share of cleared": 0.7514,
           "found": 0.4651
+        }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 138108,
+          "share": 0.9994
+        },
+        "loss, found": {
+          "n": 3798,
+          "share": 0.8478
+        },
+        "loss, missed": {
+          "n": 5624,
+          "share": 0.9122
         }
       }
     },
@@ -648,6 +704,20 @@
           "share of cleared": 0.6081,
           "found": 0.7588
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 554923,
+          "share": 0.9985
+        },
+        "loss, found": {
+          "n": 2642,
+          "share": 0.6616
+        },
+        "loss, missed": {
+          "n": 3250,
+          "share": 0.9006
+        }
       }
     },
     {
@@ -772,6 +842,20 @@
           "n": 422,
           "share of cleared": 0.1802,
           "found": 0.8768
+        }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 1167167,
+          "share": 1.0
+        },
+        "loss, found": {
+          "n": 1416,
+          "share": 0.9477
+        },
+        "loss, missed": {
+          "n": 902,
+          "share": 0.9911
         }
       }
     },
@@ -903,6 +987,20 @@
           "share of cleared": 0.6915,
           "found": 0.8524
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 801881,
+          "share": 0.9999
+        },
+        "loss, found": {
+          "n": 2102,
+          "share": 0.8321
+        },
+        "loss, missed": {
+          "n": 1801,
+          "share": 0.7901
+        }
       }
     },
     {
@@ -1032,6 +1130,20 @@
           "share of cleared": 0.6477,
           "found": 0.9085
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 437380,
+          "share": 0.9996
+        },
+        "loss, found": {
+          "n": 4122,
+          "share": 0.3935
+        },
+        "loss, missed": {
+          "n": 2414,
+          "share": 0.867
+        }
       }
     },
     {
@@ -1158,6 +1270,20 @@
           "n": 4715,
           "share of cleared": 0.43,
           "found": 0.6655
+        }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 380981,
+          "share": 0.9982
+        },
+        "loss, found": {
+          "n": 4582,
+          "share": 0.9821
+        },
+        "loss, missed": {
+          "n": 6351,
+          "share": 0.9917
         }
       }
     },
@@ -1287,6 +1413,20 @@
           "share of cleared": 0.5772,
           "found": 0.5076
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 154988,
+          "share": 0.9996
+        },
+        "loss, found": {
+          "n": 2201,
+          "share": 0.7719
+        },
+        "loss, missed": {
+          "n": 4029,
+          "share": 0.9007
+        }
       }
     },
     {
@@ -1414,6 +1554,20 @@
           "n": 4708,
           "share of cleared": 0.4371,
           "found": 0.5839
+        }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 427128,
+          "share": 0.9911
+        },
+        "loss, found": {
+          "n": 3260,
+          "share": 0.6273
+        },
+        "loss, missed": {
+          "n": 6063,
+          "share": 0.8529
         }
       }
     },
@@ -1545,6 +1699,20 @@
           "share of cleared": 0.489,
           "found": 0.2624
         }
+      },
+      "tree cover 2020, still tree cover 2021": {
+        "stable forest": {
+          "n": 489468,
+          "share": 0.9975
+        },
+        "loss, found": {
+          "n": 2652,
+          "share": 0.4581
+        },
+        "loss, missed": {
+          "n": 18116,
+          "share": 0.8987
+        }
       }
     }
   ],
@@ -1566,6 +1734,12 @@
       "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
       "license": "CC BY 4.0",
       "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "land_cover_2021": {
+      "name": "ESA WorldCover 2021 v200",
+      "citation": "Zanaga et al. 2022, doi:10.5281/zenodo.7254221",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map"
     }
   }
 }
