@@ -147,6 +147,20 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/alert-anatomy.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "all alerts": {"share of alerts on 2020 loss": 0.1},
+                    "dropping cells open in winter": {"share of alerts on 2020 loss": 0.2},
+                    "inside a 2019 forest mask": {"share of alerts on 2020 loss": 0.6},
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 

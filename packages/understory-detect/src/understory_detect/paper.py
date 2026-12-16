@@ -1070,6 +1070,83 @@ def real_clearing_persistence(benchmarks: Path) -> Figure | None:
     return Figure("real-clearing-persistence", title, caption, [path], svg.render(title), rows)
 
 
+ALERT_VARIANTS = (
+    ("all alerts", "No mask"),
+    ("dropping cells open in winter", "Drop cells open in Dec - Feb"),
+    ("inside a 2019 forest mask", "Forest mask"),
+)
+
+
+def real_alert_share(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 share of a whole site's alerts that land on 2020 loss."""
+    path = benchmarks.parent / "results" / "public-coherence" / "alert-anatomy.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        if not all(v in site for v, _ in ALERT_VARIANTS):
+            continue
+        row: dict[str, Any] = {"site": site["site"]}
+        for key, _ in ALERT_VARIANTS:
+            row[key] = site[key]["share of alerts on 2020 loss"]
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["inside a 2019 forest mask"])
+    title = "Real Sentinel-1 data: how many of a site's alerts are 2020 loss"
+    row_h, top, left, plot_w = 22, 92, 170, 560
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, [(label, SERIES[k]) for k, (_, label) in enumerate(ALERT_VARIANTS)])
+    axes = Axes(svg, left, top, plot_w, plot_h, (0.0, 1.0), (0.0, 1.0))
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, GRID)
+        svg.text(
+            x,
+            top + plot_h + 16,
+            f"{round(tick * 100):d}%",
+            size=10,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Share of alerts on cells with 2020 loss",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        xs = [axes.sx(row[key]) for key, _ in ALERT_VARIANTS]
+        svg.line(min(xs), y, max(xs), y, AXIS, 2)
+        for k, x in enumerate(xs):
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "Two-signal season watch, threshold for 1% false alarms on stable forest, applied to "
+        "every cell. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the share of the two-signal watch's alerts that fall on cells with 2020 "
+        "loss when the threshold set for 1% false alarms on stable forest is applied to every "
+        "cell: with no mask, dropping cells that already looked open in December - February, "
+        "and inside a forest mask of cells at least 70% tree cover in 2000 with little loss "
+        "since."
+    )
+    return Figure("real-alert-share", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1080,6 +1157,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_threshold_choice,
     real_two_signal,
     real_clearing_persistence,
+    real_alert_share,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1091,6 +1169,7 @@ FIGURE_NAMES = [
     "real-threshold-choice",
     "real-two-signal",
     "real-clearing-persistence",
+    "real-alert-share",
 ]
 
 

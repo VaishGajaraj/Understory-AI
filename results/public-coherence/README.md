@@ -406,6 +406,15 @@ earlier seasons.
     Forest cut in 2021–2023 reads open 0–3 % (Virginia 7 %). Petén's old
     clearings behave like pasture (51 % for 2001–2010) while its 2020 loss
     reads open 22 % of the time in summer (`clearing-persistence.json`).
+37. **Across a whole tile, few alerts are 2020 loss unless a forest mask
+    is applied.** With the two-signal watch's threshold (1 % false alarms
+    on stable forest) applied to every cell, 3–14 % of alerts fall on
+    2020 loss at eleven sites (Congo basin 37 %); old clearings take
+    16–65 % and land not forest in 2000 18–69 %. A forest mask (70 %+
+    cover in 2000, at most a tenth lost 2001–2019) lifts that to 40–73 %
+    with no 2020 clearing lost, but drops 84 % of the Congo basin's
+    alerts on 2020 loss, land cleared again from fallow. Dropping cells
+    open in Dec–Feb, with no map, lifts it to 6–41 % (`alert-anatomy.json`).
 
 ## What this means for the detector
 
