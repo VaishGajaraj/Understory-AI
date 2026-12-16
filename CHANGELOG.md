@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Open woodland.** `understory-woodland-watch` runs the section 4.19
+  no-label watch on woodland with 30–70 % canopy, alone and pooled with
+  forest (whitepaper section 4.56, finding 57, lesson 32). Woodland holds
+  up to a quarter of a year's clearing, can be watched on its own budget
+  at about half the forest recall, and must not be pooled with forest.
+  The recipe is now section 4.57.
+
 - **Real data only.** Every result in the whitepaper and in
   `results/public-coherence/` now comes from real, public data. The two
   studies built on simulated cloud (`understory-cloud-correction`,

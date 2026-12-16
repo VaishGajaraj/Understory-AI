@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.56.
+can start with the recipe in section 4.57.
 
 ## Abstract
 
@@ -345,6 +345,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     of draws at ten sites; with 10 or 25 most draws show no difference
     and keep the mask off, which costs at most the 4 points the
     Chiquitania would gain (section 4.55).
+57. Open woodland needs its own watch. At nine sites 6–27 % of 2020
+    clearing is in woodland with 30–70 % canopy, which a forest-only
+    watch never sees. Watched on its own budget it is found about half as
+    well as forest (mean recall 17 % against 31 %); pooled with forest,
+    woodland false alarms reach 18 % and forest recall falls at every
+    site (section 4.56).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -606,6 +612,11 @@ What the real data has taught so far is mostly not obvious:
     mask cuts false alarms by up to a quarter in the dry-season
     frontiers, but not where cutting is done in that season, as in the
     boreal (section 4.53).
+32. **Watch woodland as its own class.** NISAR's requirement covers
+    woody canopy, not just closed forest. Open woodland holds up to a
+    quarter of a year's clearing and looks more open than forest to the
+    radar, so it needs its own threshold and budget; pooled with forest,
+    it takes the forest's alarms (section 4.56).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3778,9 +3789,71 @@ case is the 4 points the Chiquitania would have gained. The result is
 `results/public-coherence/mask-label-check.json`, written by
 `understory-mask-label-check`.
 
-### 4.56 Putting it together: a recipe, and what each choice costs
+### 4.56 Does the watch work on open woodland?
 
-Sections 4.1–4.55 each answered one question. Together they give a recipe
+Every watch so far runs on forest with at least 70 % canopy in 2000.
+NISAR's requirement is wider: changes of more than half the woody canopy
+cover, which takes in open woodland, dry forest and savanna. We ran
+section 4.19's no-label watch (the cleaned two-signal season watch at a
+1 % yearly budget) three ways: on forest as before, on woodland with
+30–70 % canopy in 2000 on its own, and on the two pooled into one watch.
+Both bands are cells with at most 5 % lost in 2001–2019; stable cells
+had no loss through 2023, and cleared cells lost at least half their
+area in 2020 and little in other years. The forest watch reproduces
+section 4.19 exactly. Recall is given only where a band has at least 50
+cleared cells [REAL]:
+
+| Site | Woodland share of watched cells | Woodland share of 2020 clearings | Forest recall, watched alone | Woodland recall, watched alone | Woodland false alarms, alone | Forest recall, pooled | Woodland false alarms, pooled |
+|---|---|---|---|---|---|---|---|
+| Georgia, pine | 33 % | 27 % | 22 % | 15 % | 0.8 % | 20 % | 1.1 % |
+| Riau, Sumatra | 37 % | 15 % | 12 % | 18 % | 0.6 % | 8 % | 1.3 % |
+| Virginia | 21 % | 14 % | 49 % | 33 % | 0.7 % | 46 % | 1.1 % |
+| Sweden, boreal | 30 % | 12 % | 20 % | 4 % | 1.0 % | 11 % | 2.2 % |
+| Chiquitania, Bolivia | 12 % | 11 % | 52 % | 32 % | 0.7 % | 41 % | 4.5 % |
+| Alberta, boreal | 35 % | 9 % | 37 % | 22 % | 0.9 % | 31 % | 1.3 % |
+| Central Kalimantan | 9 % | 6 % | 48 % | 17 % | 0.8 % | 42 % | 2.8 % |
+| Mosquitia, Honduras | 18 % | 6 % | 25 % | 9 % | 1.0 % | 20 % | 2.7 % |
+| Petén, Guatemala | 14 % | 6 % | 9 % | 2 % | 1.1 % | 3 % | 5.8 % |
+| Oregon Coast Range | 11 % | 2 % | 38 % | 15 % | 0.9 % | 27 % | 3.7 % |
+| Pará, Brazil | 1 % | 1 % | 28 % | 16 % | 0.8 % | 23 % | 18.0 % |
+| Congo basin, DR Congo | 0 % | 0 % | 57 % | — (6 cells) | 1.1 % | 57 % | 12.2 % |
+
+Sites are ordered by woodland's share of the 2020 clearings.
+
+What this shows:
+
+- **A forest-only watch never looks at a real share of the clearing.**
+  At nine sites 6–27 % of the 2020 clearings watched in either band are
+  in woodland: Georgia 27 %, Riau 15 %, Virginia 14 %, Sweden 12 % and
+  the Chiquitania 11 %. In Pará, Oregon and the Congo basin it is 2 % or
+  less.
+- **On its own budget, woodland can be watched, at about half the
+  recall.** Woodland false alarms stay at 0.6–1.1 % against the 1 %
+  budget. Mean recall over the eleven sites with enough woodland
+  clearings is 17 %, against 31 % for forest at the same sites, and lower
+  than forest at ten of them. Riau is the exception (18 % against 12 %).
+  Sweden (4 %) and Petén (2 %) are close to chance.
+- **Pooling the two bands is a mistake.** One watch over both spends the
+  budget on woodland, whose stable cells look more open than forest:
+  woodland false alarms rise to 1.1–18 % (Pará 18 %, the Congo basin
+  12 %, Petén 5.8 %), and forest recall falls at every site, by up to
+  11 points in Oregon and the Chiquitania.
+
+**What it means.** A monitor held to NISAR's woody-canopy requirement
+should watch woodland, and should watch it as its own class, with its
+own threshold and its own false-alarm budget, reported separately from
+closed forest. At C-band that class is found about half as well. At
+~90 m, a cell with 30–70 % canopy is often a forest edge mixed with
+open land rather than a uniform woodland, and Hansen's 2000 canopy is
+twenty years old by 2020, so the band is a map class, not a
+measured woodland. Whether L-band narrows the gap between the two
+classes is untested here [PREDICTION, untested]. The result is
+`results/public-coherence/woodland-watch.json`, written by
+`understory-woodland-watch`.
+
+### 4.57 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.56 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3824,6 +3897,7 @@ step measured on the twelve sites [REAL]:
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
 | Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies; about 200 labelled clearings can, and without labels keep it off | 4.53–4.55 |
+| Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (17 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -3864,6 +3938,14 @@ product should do clearly better than this. If it does not at a given
 site, that is worth knowing early. The two are not the same test: our
 score is a ranking per cell, and NISAR's accuracy definition should be
 checked before quoting one against the other.
+
+**Watching woodland, not just forest.** NISAR's requirement is
+written for woody canopy cover, and much of the clearing in dry forest,
+plantations and the boreal is in woodland with 30–70 % canopy (section
+4.56): 6–27 % of the 2020 clearing at nine of our twelve sites. At
+C-band, woodland watched as its own class is found about half as well
+as closed forest, and pooled with forest it spoils both. An L-band
+product's accuracy report should give woodland its own line.
 
 **Forest loss nobody reports: trafficking, storms and hidden roads.**
 Published work shows why cloud-proof, frequent observation matters beyond
