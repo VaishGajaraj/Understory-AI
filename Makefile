@@ -155,6 +155,7 @@ public-coherence:
 	uv run understory-precision-forecast --dir results/public-coherence
 	uv run understory-edge-watch --dir results/public-coherence
 	uv run understory-grade-vs-budget --dir results/public-coherence
+	uv run understory-cloud-audit --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
