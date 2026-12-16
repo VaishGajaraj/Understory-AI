@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.34.
+can start with the recipe in section 4.35.
 
 ## Abstract
 
@@ -223,6 +223,10 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     four others; mean recall rises from 56 % to 59 %. Most
     of the gain comes from τ fitted to 12–48-day pairs alone
     (section 4.33).
+35. Half a tile of labels cannot choose which signals to watch. The two
+    halves agreed at three of twelve sites, and the chosen set found 59 %
+    on the other half against 60 % for all three signals, losing up to
+    13 points. All three signals is the safer default (section 4.34).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community five
@@ -2237,9 +2241,9 @@ What this shows:
   third signal only pays where it sees something the other two miss.
 - **In Riau and Oregon τ alone beats the combined watch.** Riau's τ watch
   finds 72 %, more than the three signals together, so coherence and the
-  VH drop add more false alarms there than clearings. Choosing the
-  signals per region, on labelled ground as in section 4.29, would gain
-  more than adding them all [PREDICTION, untested].
+  VH drop add more false alarms there than clearings. Section 4.34
+  tests whether labels for half a tile can choose the signals per
+  region; they cannot.
 - **Most of the gain does not depend on 6-day pairs.** The data set has
   6-day pairs only at Pará, Chiquitania, Alberta, Sweden and Petén
   (section 4.31). At Oregon, Virginia, Riau, Kalimantan and Georgia, τ
@@ -2256,9 +2260,71 @@ should be easier to fit and may carry more [PREDICTION, untested]. The
 result is `results/public-coherence/decay-signal.json`, written by
 `understory-decay-signal`, which also gives each watch's AUC.
 
-### 4.34 Putting it together: a recipe, and what each choice costs
+### 4.34 Can half a tile of labels choose the signals?
 
-Sections 4.1–4.33 each answered one question. Together they give a recipe
+Section 4.33 left a question: the decay time helps some forests and
+costs others, and in Riau and Oregon it beats all three signals on its
+own, so should each region pick its own signals? Section 4.29 showed
+that labels for half a tile can pick a clean-up step, so we ran the same
+test here. Each tile was cut into western and eastern halves. On one
+half, all seven sets of the three signals (12-day coherence, the VH
+backscatter drop and τ, each ranked per growing season against that
+half's stable forest) were scored by recall at 1 % false alarms on 2020
+clearings, and the best was chosen. The choice was then scored on the
+other half, calibrated on its own stable forest, beside the two-signal
+watch, all three signals, and the set that would have been best there.
+Each site gives two trials, one each way. Recall averaged over the two
+trials [REAL]:
+
+| Site | Two-signal watch | All three | Chosen on the other half | Best possible | Sets chosen |
+|---|---|---|---|---|---|
+| Pará, Brazil | 90 % | 93 % | 93 % | 93 % | all three; VH drop + τ |
+| Oregon Coast Range | 62 % | 67 % | 65 % | 69 % | coherence; VH drop + τ |
+| Virginia | 70 % | 75 % | 75 % | 75 % | VH drop + τ, both |
+| Riau, Sumatra | 48 % | 69 % | 69 % | 72 % | τ; VH drop + τ |
+| Central Kalimantan | 53 % | 54 % | 48 % | 55 % | VH drop + τ; coherence |
+| Congo basin, DR Congo | 62 % | 61 % | 60 % | 63 % | VH drop; two-signal |
+| Chiquitania, Bolivia | 82 % | 80 % | 81 % | 84 % | VH drop; two-signal |
+| Alberta, boreal | 78 % | 76 % | 78 % | 78 % | two-signal, both |
+| Sweden, boreal | 41 % | 43 % | 41 % | 45 % | all three; coherence |
+| Georgia, pine | 39 % | 43 % | 40 % | 44 % | all three; coherence + τ |
+| Mosquitia, Honduras | 42 % | 41 % | 37 % | 43 % | VH drop; two-signal |
+| Petén, Guatemala | 20 % | 17 % | 24 % | 24 % | VH drop, both |
+| Mean of 24 trials | 57 % | 60 % | 59 % | 62 % | |
+
+What this shows:
+
+- **Half a tile cannot pick the signals.** The two halves agreed on a
+  set at only three sites. The chosen set did no better on average than
+  simply using all three signals (59 % against 60 %), beat it in 10 of
+  24 trials and lost in 7, and cost 9–13 points in the worst trials, in
+  Central Kalimantan, where one half chose coherence alone, and in
+  Mosquitia.
+- **All three signals is the safer default.** Against the two-signal
+  watch it gained in 12 trials, by up to 27 points, and lost in 8, by at
+  most 5. The gap to the best possible set is 2 points on average.
+- **One exception is stable.** In Petén both halves chose the VH drop
+  alone, and it beats the other fixed choices by 4–7 points there. Petén's
+  missed loss is likely standing burned forest (section 4.20), which
+  changes backscatter more than coherence.
+- **Why the clean-up step could be chosen and the signals cannot.** The
+  clean-up steps of section 4.29 differ by a few points in a consistent
+  direction, while the signal sets differ by a few points that swing
+  from half to half. With ranges as wide as section 4.32 found, half a
+  tile is too few independent clearings to rank seven close options.
+
+**What it means.** For a C-band or, we expect, NISAR watch, use all
+three signals unless a region has a known reason to differ, such as
+burned forest, and test any per-region choice on much more labelled
+ground than half a tile [PREDICTION, untested]. Section 4.33's
+suggestion that choosing signals per region would gain more than adding
+them all is not borne out at this scale. The result is
+`results/public-coherence/signal-choice.json`, written by
+`understory-signal-choice`.
+
+### 4.35 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.34 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2286,7 +2352,8 @@ step measured on the twelve sites [REAL]:
 | Which clean-up step | Choose among none, a 4-cell minimum and a one-cell ring on labelled ground about the size of the watched area | 4.1 points more loss area on average, never more than 1 point lost | Needs a loss map for part of the region; with none, use no step and give up about 4 points | 4.29 |
 | Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 10; labels do better | 4.30 |
 | How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–35 points less at nine sites | 4.31 |
-| Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal where it finds clearings on labelled ground | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
+| Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal, everywhere unless the region has a known reason to differ, such as burned forest | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
+| Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

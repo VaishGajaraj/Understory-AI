@@ -487,6 +487,11 @@ earlier seasons.
     43 % to 68 %, its 9 km range clear of zero) and loses 1–3 at four
     (Chiquitania, Alberta, Mosquitia, Petén); mean recall 56 % to 59 %
     (`decay-signal.json`).
+49. **Half a tile of labels cannot choose the signals.** Choosing among
+    the seven sets of coherence, VH drop and τ on one half of each tile
+    and scoring on the other finds 59 % on average over 24 trials,
+    against 60 % for all three; the halves agree at three sites and a
+    bad choice costs up to 13 points (`signal-choice.json`).
 
 ## What this means for the detector
 

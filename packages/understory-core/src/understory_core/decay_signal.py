@@ -54,8 +54,8 @@ def decay_scores(
     return {TWO: _peak(coh + drop), TAU: _peak(decay), THREE: _peak(coh + drop + decay)}
 
 
-def site_decay(site: Site, *, pol: str = "vv") -> dict[str, Any]:
-    """Recall at 1 % false alarms with and without tau, and the paired gain's range."""
+def decay_inputs(site: Site, *, pol: str = "vv") -> dict[str, Any]:
+    """The watch's inputs plus each growing season's tau, on cells where all have values."""
     inputs = site_inputs(site)
     if "status" in inputs:
         return inputs
@@ -68,8 +68,22 @@ def site_decay(site: Site, *, pol: str = "vv") -> dict[str, Any]:
     valid = inputs["valid"].copy()
     for layer in tau.values():
         valid &= np.isfinite(layer)
-    stable, cleared = inputs["stable"] & valid, inputs["cleared"] & valid
-    scores = decay_scores(inputs["coherence"], inputs["vh"], tau, stable)
+    return {
+        **inputs,
+        "tau": tau,
+        "valid": valid,
+        "stable": inputs["stable"] & valid,
+        "cleared": inputs["cleared"] & valid,
+    }
+
+
+def site_decay(site: Site, *, pol: str = "vv") -> dict[str, Any]:
+    """Recall at 1 % false alarms with and without tau, and the paired gain's range."""
+    inputs = decay_inputs(site, pol=pol)
+    if "status" in inputs:
+        return inputs
+    stable, cleared = inputs["stable"], inputs["cleared"]
+    scores = decay_scores(inputs["coherence"], inputs["vh"], inputs["tau"], stable)
     estimate = point(scores, cleared, stable)
     paired = bootstrap({TWO: scores[TWO], THREE: scores[THREE]}, cleared, stable, size=BLOCK)
     return {

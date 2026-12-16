@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Choosing the watch's signals on half a tile.** New
+  `understory-signal-choice` picks the best of the seven sets of
+  coherence, VH drop and τ on one half of each tile and scores it on the
+  other. It does no better than using all three (59 % against 60 %) and
+  loses up to 13 points when a half chooses badly. Whitepaper section
+  4.34, finding 35 and a recipe row; the recipe moves to section 4.35.
+  `decay_signal.decay_inputs` now returns the watch's inputs with τ.
 - **The fitted decay time as a third watch signal.** New
   `understory-decay-signal` ranks each growing season's fitted decay time τ
   against stable forest and adds it to the two-signal watch, scoring the
