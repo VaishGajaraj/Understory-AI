@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Decay priors and gate 4 on real data.** New `understory-cband-priors`
+  runs the project's prior fit, unchanged, on the public C-band coherence at
+  6–48 days for all twelve sites and writes one prior set per site to
+  `priors/c-band-gssic-2020/`. Gate 4 fails at ten sites; forest decay is
+  measurable only in boreal forest and leaf-off seasons. The fit note now
+  says when a stack has several baselines but only the shortest rises above
+  the estimator floor. Whitepaper section 4.35, finding 36 and a recipe row;
+  the recipe moves to section 4.36. Results README finding 50.
 - **Who can use sections 4.33–4.34.** The whitepaper gains lessons 19
   (a 12-day mission's longer pairs carry a signal of their own) and 20
   (signals, unlike clean-up steps, should not be chosen per region on a
