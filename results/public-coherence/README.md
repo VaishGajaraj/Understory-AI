@@ -570,7 +570,10 @@ earlier seasons.
     unflagged forest at the same distance from old clearing in Pará,
     Riau, Central Kalimantan, the Congo basin, Alberta and Sweden, and
     0.1–0.2 times as often in Georgia, the Mosquitia and Petén; the
-    watch flags 0.1–5.2 % of 2021's clearing (`later-clearing.json`).
+    watch flags 0.1–5.2 % of 2021's clearing. At those sites 55–87 % of
+    the flagged forest cut in 2021 was first flagged in September–
+    November, against 17–28 % of false alarms that stay false
+    (`later-clearing.json`).
 
 ## What this means for the detector
 

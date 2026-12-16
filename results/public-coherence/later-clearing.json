@@ -65,6 +65,32 @@
                 "cut later, unflagged": 0.0092
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 21353,
+              "spring": 0.1126,
+              "summer": 0.439,
+              "fall": 0.4484
+            },
+            "forest cut 2021": {
+              "cells": 483,
+              "spring": 0.2174,
+              "summer": 0.1946,
+              "fall": 0.588
+            },
+            "forest cut 2022-2023": {
+              "cells": 939,
+              "spring": 0.147,
+              "summer": 0.3259,
+              "fall": 0.5272
+            },
+            "forest not cut by 2023": {
+              "cells": 9558,
+              "spring": 0.3467,
+              "summer": 0.3707,
+              "fall": 0.2826
+            }
           }
         },
         {
@@ -121,6 +147,32 @@
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00919
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 18599,
+              "spring": 0.0314,
+              "summer": 0.2852,
+              "fall": 0.6834
+            },
+            "forest cut 2021": {
+              "cells": 99,
+              "spring": 0.2323,
+              "summer": 0.0404,
+              "fall": 0.7273
+            },
+            "forest cut 2022-2023": {
+              "cells": 84,
+              "spring": 0.1786,
+              "summer": 0.1548,
+              "fall": 0.6667
+            },
+            "forest not cut by 2023": {
+              "cells": 1073,
+              "spring": 0.4408,
+              "summer": 0.287,
+              "fall": 0.2721
             }
           }
         }
@@ -187,6 +239,32 @@
                 "cut later, unflagged": 0.00681
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 5847,
+              "spring": 0.391,
+              "summer": 0.3113,
+              "fall": 0.2978
+            },
+            "forest cut 2021": {
+              "cells": 109,
+              "spring": 0.2477,
+              "summer": 0.2018,
+              "fall": 0.5505
+            },
+            "forest cut 2022-2023": {
+              "cells": 75,
+              "spring": 0.52,
+              "summer": 0.36,
+              "fall": 0.12
+            },
+            "forest not cut by 2023": {
+              "cells": 5489,
+              "spring": 0.5172,
+              "summer": 0.2875,
+              "fall": 0.1953
+            }
           }
         },
         {
@@ -243,6 +321,32 @@
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00678
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 1442,
+              "spring": 0.1491,
+              "summer": 0.5631,
+              "fall": 0.2878
+            },
+            "forest cut 2021": {
+              "cells": 14,
+              "spring": 0.2143,
+              "summer": 0.1429,
+              "fall": 0.6429
+            },
+            "forest cut 2022-2023": {
+              "cells": 6,
+              "spring": 0.3333,
+              "summer": 0.0,
+              "fall": 0.6667
+            },
+            "forest not cut by 2023": {
+              "cells": 565,
+              "spring": 0.5115,
+              "summer": 0.3133,
+              "fall": 0.1752
             }
           }
         }
@@ -309,6 +413,32 @@
                 "cut later, unflagged": 0.0031
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 5327,
+              "spring": 0.3976,
+              "summer": 0.29,
+              "fall": 0.3124
+            },
+            "forest cut 2021": {
+              "cells": 62,
+              "spring": 0.1613,
+              "summer": 0.1129,
+              "fall": 0.7258
+            },
+            "forest cut 2022-2023": {
+              "cells": 64,
+              "spring": 0.1562,
+              "summer": 0.3594,
+              "fall": 0.4844
+            },
+            "forest not cut by 2023": {
+              "cells": 4712,
+              "spring": 0.4648,
+              "summer": 0.3058,
+              "fall": 0.2294
+            }
           }
         },
         {
@@ -365,6 +495,32 @@
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00302
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 3511,
+              "spring": 0.4173,
+              "summer": 0.2005,
+              "fall": 0.3822
+            },
+            "forest cut 2021": {
+              "cells": 27,
+              "spring": 0.1111,
+              "summer": 0.0,
+              "fall": 0.8889
+            },
+            "forest cut 2022-2023": {
+              "cells": 5,
+              "spring": 0.0,
+              "summer": 0.2,
+              "fall": 0.8
+            },
+            "forest not cut by 2023": {
+              "cells": 482,
+              "spring": 0.5083,
+              "summer": 0.2925,
+              "fall": 0.1992
             }
           }
         }
@@ -431,6 +587,32 @@
                 "cut later, unflagged": 0.1053
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 5745,
+              "spring": 0.4837,
+              "summer": 0.3109,
+              "fall": 0.2054
+            },
+            "forest cut 2021": {
+              "cells": 187,
+              "spring": 0.107,
+              "summer": 0.1176,
+              "fall": 0.7754
+            },
+            "forest cut 2022-2023": {
+              "cells": 81,
+              "spring": 0.3951,
+              "summer": 0.358,
+              "fall": 0.2469
+            },
+            "forest not cut by 2023": {
+              "cells": 1733,
+              "spring": 0.517,
+              "summer": 0.2614,
+              "fall": 0.2216
+            }
           }
         },
         {
@@ -487,6 +669,32 @@
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.10486
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 3378,
+              "spring": 0.5642,
+              "summer": 0.3484,
+              "fall": 0.0873
+            },
+            "forest cut 2021": {
+              "cells": 87,
+              "spring": 0.0575,
+              "summer": 0.092,
+              "fall": 0.8506
+            },
+            "forest cut 2022-2023": {
+              "cells": 4,
+              "spring": 0.5,
+              "summer": 0.25,
+              "fall": 0.25
+            },
+            "forest not cut by 2023": {
+              "cells": 208,
+              "spring": 0.4615,
+              "summer": 0.2644,
+              "fall": 0.274
             }
           }
         }
@@ -553,6 +761,32 @@
                 "cut later, unflagged": 0.00211
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 4788,
+              "spring": 0.2579,
+              "summer": 0.5246,
+              "fall": 0.2174
+            },
+            "forest cut 2021": {
+              "cells": 220,
+              "spring": 0.1591,
+              "summer": 0.1591,
+              "fall": 0.6818
+            },
+            "forest cut 2022-2023": {
+              "cells": 210,
+              "spring": 0.4476,
+              "summer": 0.3,
+              "fall": 0.2524
+            },
+            "forest not cut by 2023": {
+              "cells": 6842,
+              "spring": 0.4655,
+              "summer": 0.2922,
+              "fall": 0.2423
+            }
           }
         },
         {
@@ -609,6 +843,32 @@
                 "cut later, flagged": null,
                 "cut later, unflagged": 0.00214
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 3331,
+              "spring": 0.2165,
+              "summer": 0.366,
+              "fall": 0.4176
+            },
+            "forest cut 2021": {
+              "cells": 52,
+              "spring": 0.0769,
+              "summer": 0.2308,
+              "fall": 0.6923
+            },
+            "forest cut 2022-2023": {
+              "cells": 15,
+              "spring": 0.5333,
+              "summer": 0.1333,
+              "fall": 0.3333
+            },
+            "forest not cut by 2023": {
+              "cells": 768,
+              "spring": 0.4323,
+              "summer": 0.319,
+              "fall": 0.2487
             }
           }
         }
@@ -675,6 +935,32 @@
                 "cut later, unflagged": 7e-05
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 1440,
+              "spring": 0.8514,
+              "summer": 0.1319,
+              "fall": 0.0167
+            },
+            "forest cut 2021": {
+              "cells": 38,
+              "spring": 0.3421,
+              "summer": 0.1842,
+              "fall": 0.4737
+            },
+            "forest cut 2022-2023": {
+              "cells": 61,
+              "spring": 0.3934,
+              "summer": 0.3607,
+              "fall": 0.2459
+            },
+            "forest not cut by 2023": {
+              "cells": 11967,
+              "spring": 0.4476,
+              "summer": 0.2932,
+              "fall": 0.2591
+            }
           }
         },
         {
@@ -731,6 +1017,32 @@
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 7e-05
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 1056,
+              "spring": 0.8305,
+              "summer": 0.1534,
+              "fall": 0.0161
+            },
+            "forest cut 2021": {
+              "cells": 5,
+              "spring": 0.2,
+              "summer": 0.0,
+              "fall": 0.8
+            },
+            "forest cut 2022-2023": {
+              "cells": 10,
+              "spring": 0.2,
+              "summer": 0.5,
+              "fall": 0.3
+            },
+            "forest not cut by 2023": {
+              "cells": 1053,
+              "spring": 0.2251,
+              "summer": 0.3979,
+              "fall": 0.377
             }
           }
         }
@@ -797,6 +1109,32 @@
                 "cut later, unflagged": 0.01579
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 7938,
+              "spring": 0.1718,
+              "summer": 0.4457,
+              "fall": 0.3825
+            },
+            "forest cut 2021": {
+              "cells": 252,
+              "spring": 0.4325,
+              "summer": 0.3095,
+              "fall": 0.2579
+            },
+            "forest cut 2022-2023": {
+              "cells": 748,
+              "spring": 0.3837,
+              "summer": 0.3289,
+              "fall": 0.2874
+            },
+            "forest not cut by 2023": {
+              "cells": 8778,
+              "spring": 0.4192,
+              "summer": 0.2832,
+              "fall": 0.2976
+            }
           }
         },
         {
@@ -853,6 +1191,32 @@
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.01583
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 6322,
+              "spring": 0.1147,
+              "summer": 0.4775,
+              "fall": 0.4078
+            },
+            "forest cut 2021": {
+              "cells": 48,
+              "spring": 0.125,
+              "summer": 0.4792,
+              "fall": 0.3958
+            },
+            "forest cut 2022-2023": {
+              "cells": 45,
+              "spring": 0.4222,
+              "summer": 0.1556,
+              "fall": 0.4222
+            },
+            "forest not cut by 2023": {
+              "cells": 952,
+              "spring": 0.3561,
+              "summer": 0.3172,
+              "fall": 0.3267
             }
           }
         }
@@ -919,6 +1283,32 @@
                 "cut later, unflagged": 0.10107
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 9164,
+              "spring": 0.4939,
+              "summer": 0.2641,
+              "fall": 0.242
+            },
+            "forest cut 2021": {
+              "cells": 500,
+              "spring": 0.156,
+              "summer": 0.096,
+              "fall": 0.748
+            },
+            "forest cut 2022-2023": {
+              "cells": 817,
+              "spring": 0.5459,
+              "summer": 0.2179,
+              "fall": 0.2362
+            },
+            "forest not cut by 2023": {
+              "cells": 4639,
+              "spring": 0.4193,
+              "summer": 0.3285,
+              "fall": 0.2522
+            }
           }
         },
         {
@@ -975,6 +1365,32 @@
                 "cut later, flagged": 0.02439,
                 "cut later, unflagged": 0.10118
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 6477,
+              "spring": 0.4777,
+              "summer": 0.2023,
+              "fall": 0.3201
+            },
+            "forest cut 2021": {
+              "cells": 115,
+              "spring": 0.0261,
+              "summer": 0.0174,
+              "fall": 0.9565
+            },
+            "forest cut 2022-2023": {
+              "cells": 53,
+              "spring": 0.3962,
+              "summer": 0.5472,
+              "fall": 0.0566
+            },
+            "forest not cut by 2023": {
+              "cells": 458,
+              "spring": 0.476,
+              "summer": 0.286,
+              "fall": 0.238
             }
           }
         }
@@ -1041,6 +1457,32 @@
                 "cut later, unflagged": 0.00348
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 4609,
+              "spring": 0.5587,
+              "summer": 0.0881,
+              "fall": 0.3532
+            },
+            "forest cut 2021": {
+              "cells": 271,
+              "spring": 0.1033,
+              "summer": 0.0295,
+              "fall": 0.8672
+            },
+            "forest cut 2022-2023": {
+              "cells": 92,
+              "spring": 0.7609,
+              "summer": 0.1739,
+              "fall": 0.0652
+            },
+            "forest not cut by 2023": {
+              "cells": 4370,
+              "spring": 0.5341,
+              "summer": 0.297,
+              "fall": 0.1689
+            }
           }
         },
         {
@@ -1097,6 +1539,32 @@
                 "cut later, flagged": null,
                 "cut later, unflagged": 0.00335
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 1119,
+              "spring": 0.8803,
+              "summer": 0.0599,
+              "fall": 0.0599
+            },
+            "forest cut 2021": {
+              "cells": 13,
+              "spring": 0.0769,
+              "summer": 0.2308,
+              "fall": 0.6923
+            },
+            "forest cut 2022-2023": {
+              "cells": 14,
+              "spring": 0.7857,
+              "summer": 0.2143,
+              "fall": 0.0
+            },
+            "forest not cut by 2023": {
+              "cells": 423,
+              "spring": 0.5177,
+              "summer": 0.3452,
+              "fall": 0.1371
             }
           }
         }
@@ -1163,6 +1631,32 @@
                 "cut later, unflagged": 0.0
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 2575,
+              "spring": 0.233,
+              "summer": 0.2668,
+              "fall": 0.5002
+            },
+            "forest cut 2021": {
+              "cells": 3,
+              "spring": 0.6667,
+              "summer": 0.3333,
+              "fall": 0.0
+            },
+            "forest cut 2022-2023": {
+              "cells": 28,
+              "spring": 0.6429,
+              "summer": 0.1786,
+              "fall": 0.1786
+            },
+            "forest not cut by 2023": {
+              "cells": 1755,
+              "spring": 0.4279,
+              "summer": 0.2957,
+              "fall": 0.2764
+            }
           }
         },
         {
@@ -1219,6 +1713,32 @@
                 "cut later, flagged": null,
                 "cut later, unflagged": 0.0
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 996,
+              "spring": 0.1556,
+              "summer": 0.1958,
+              "fall": 0.6486
+            },
+            "forest cut 2021": {
+              "cells": 0,
+              "spring": null,
+              "summer": null,
+              "fall": null
+            },
+            "forest cut 2022-2023": {
+              "cells": 3,
+              "spring": 0.6667,
+              "summer": 0.3333,
+              "fall": 0.0
+            },
+            "forest not cut by 2023": {
+              "cells": 174,
+              "spring": 0.431,
+              "summer": 0.2931,
+              "fall": 0.2759
             }
           }
         }
@@ -1285,6 +1805,32 @@
                 "cut later, unflagged": 0.00376
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 4255,
+              "spring": 0.342,
+              "summer": 0.5246,
+              "fall": 0.1335
+            },
+            "forest cut 2021": {
+              "cells": 21,
+              "spring": 0.0952,
+              "summer": 0.381,
+              "fall": 0.5238
+            },
+            "forest cut 2022-2023": {
+              "cells": 80,
+              "spring": 0.1,
+              "summer": 0.2375,
+              "fall": 0.6625
+            },
+            "forest not cut by 2023": {
+              "cells": 5410,
+              "spring": 0.4194,
+              "summer": 0.3116,
+              "fall": 0.2689
+            }
           }
         },
         {
@@ -1341,6 +1887,32 @@
                 "cut later, flagged": null,
                 "cut later, unflagged": 0.00376
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 1341,
+              "spring": 0.2692,
+              "summer": 0.6555,
+              "fall": 0.0753
+            },
+            "forest cut 2021": {
+              "cells": 3,
+              "spring": 0.0,
+              "summer": 0.0,
+              "fall": 1.0
+            },
+            "forest cut 2022-2023": {
+              "cells": 0,
+              "spring": null,
+              "summer": null,
+              "fall": null
+            },
+            "forest not cut by 2023": {
+              "cells": 543,
+              "spring": 0.3978,
+              "summer": 0.3352,
+              "fall": 0.267
             }
           }
         }
@@ -1407,6 +1979,32 @@
                 "cut later, unflagged": 0.00011
               }
             }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 4619,
+              "spring": 0.3713,
+              "summer": 0.5835,
+              "fall": 0.0452
+            },
+            "forest cut 2021": {
+              "cells": 19,
+              "spring": 0.3158,
+              "summer": 0.3684,
+              "fall": 0.3158
+            },
+            "forest cut 2022-2023": {
+              "cells": 131,
+              "spring": 0.3435,
+              "summer": 0.4275,
+              "fall": 0.229
+            },
+            "forest not cut by 2023": {
+              "cells": 6535,
+              "spring": 0.4728,
+              "summer": 0.2834,
+              "fall": 0.2438
+            }
           }
         },
         {
@@ -1463,6 +2061,32 @@
                 "cut later, flagged": null,
                 "cut later, unflagged": 0.00011
               }
+            }
+          },
+          "first alert season": {
+            "2020 clearings": {
+              "cells": 790,
+              "spring": 0.4899,
+              "summer": 0.4646,
+              "fall": 0.0456
+            },
+            "forest cut 2021": {
+              "cells": 2,
+              "spring": 0.0,
+              "summer": 0.0,
+              "fall": 1.0
+            },
+            "forest cut 2022-2023": {
+              "cells": 5,
+              "spring": 0.8,
+              "summer": 0.2,
+              "fall": 0.0
+            },
+            "forest not cut by 2023": {
+              "cells": 613,
+              "spring": 0.4519,
+              "summer": 0.3687,
+              "fall": 0.1794
             }
           }
         }

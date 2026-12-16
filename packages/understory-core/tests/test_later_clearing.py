@@ -49,3 +49,24 @@ def test_lift_with_nothing_flagged_reports_counts_only():
     standing = np.ones((4, 4), bool)
     out = lc.lift(np.zeros((4, 4), bool), standing, standing, lc.band_masks(np.ones((4, 4))))
     assert out == {"flagged cells": 0, "unflagged cells": 16}
+
+
+def test_first_alert_season_takes_the_earliest_season_past_the_threshold():
+    low, high = np.array([0.1, 0.1, 0.1, 0.1]), np.array([0.1, 0.9, 0.1, 0.9])
+    ranks = {
+        "coherence spring": np.array([0.9, 0.1, 0.1, 0.1]),
+        "vh-drop spring": low,
+        "coherence summer": np.array([0.9, 0.1, 0.1, np.nan]),
+        "vh-drop summer": high,
+        "coherence fall": low,
+        "vh-drop fall": np.array([0.1, 0.1, 0.9, 0.1]),
+    }
+    assert lc.first_alert_season(ranks, 0.5).tolist() == [0, 1, 2, 1]
+    ranks["vh-drop fall"] = low
+    assert lc.first_alert_season(ranks, 0.5).tolist() == [0, 1, -1, 1]
+
+
+def test_season_shares_ignore_cells_never_flagged():
+    first = np.array([0, 0, 2, -1])
+    out = lc.season_shares(first, np.ones(4, bool))
+    assert out == {"cells": 3, "spring": 0.6667, "summer": 0.0, "fall": 0.3333}
