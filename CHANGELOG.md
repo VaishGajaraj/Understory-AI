@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **First real-data results.** `understory-public-coherence` measures
+  Sentinel-1 (C-band) coherence by land cover and by forest-loss history
+  for four sites, from the Global Seasonal Sentinel-1 Interferometric
+  Coherence data set, ESA WorldCover 2020 and Hansen GFC v1.11; no sign-in.
+  Results in `results/public-coherence/`, with the paper figure
+  `real-clearing-coherence`. Clearing raised coherence in all three sites
+  with enough clearings, so the loss-only `v1-physics` statistic cannot see
+  it at C-band.
 - `understory-paper`: paper figures drawn only from benchmark reports
   (detector comparison, implanted-clearing detectability, threshold sweep,
   per-polygon evidence), each with its plotted values as CSV and the sha256

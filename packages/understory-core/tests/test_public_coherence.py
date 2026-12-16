@@ -1,0 +1,99 @@
+"""Offline tests for the public-coherence analysis; no network."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+from understory_core import public_coherence as pc
+
+
+def test_tile_names_follow_each_product_convention():
+    # Coherence: upper-left corner. WorldCover: lower-left of a 3-degree tile.
+    # Hansen: upper-left of a 10-degree tile, digits before the hemisphere letter.
+    assert pc.gssic_tile(-7, -56) == "S07W056"
+    assert pc.gssic_tile(46, -124) == "N46W124"
+    assert pc.worldcover_tile(-7.5, -55.5) == "S09W057"
+    assert pc.worldcover_tile(37.5, -78.5) == "N36W081"
+    assert pc.hansen_tile(-7.0 - 1e-6, -56 + 1e-6) == "00N_060W"
+    assert pc.hansen_tile(46 - 1e-6, -124 + 1e-6) == "50N_130W"
+
+
+def test_site_grid_matches_the_coherence_tile():
+    site = pc.Site("x", -7, -56, "test")
+    assert site.bounds == (-56, -8, -55, -7)
+    assert site.transform.a == pytest.approx(1 / 1200)
+    assert site.transform.c == -56 and site.transform.f == -7
+
+
+def test_block_mode_takes_the_majority_class():
+    fine = np.full((20, 20), 10, dtype=np.uint8)
+    fine[:10, :10] = 30  # top-left block: all grassland
+    fine[10:, 10:16] = 40  # bottom-right block: 60 cropland pixels beat 40 tree pixels
+    out = pc.block_mode(fine, 2)
+    assert out.tolist() == [[30, 10], [10, 40]]
+
+
+def test_loss_histories_need_closed_forest_and_one_dominant_year():
+    shape = (1, 5)
+    hansen = {
+        "treecover2000": np.array([[90, 90, 90, 40, 90]], dtype=np.float32),
+        "loss-any": np.array([[0.0, 0.8, 0.8, 0.8, 0.8]], dtype=np.float32),
+        "forest-cut-later": np.zeros(shape, dtype=np.float32),
+        "cut-during-2020": np.array([[0, 0.8, 0.5, 0.8, 0]], dtype=np.float32),
+        "cut-2016-2018": np.array([[0, 0, 0.3, 0, 0.8]], dtype=np.float32),
+    }
+    masks = pc.loss_history_masks(hansen)
+    assert masks["stable-forest"].tolist() == [[True, False, False, False, False]]
+    # Cell 2 mixes 2020 and 2016-18 loss, cell 3 was not closed forest.
+    assert masks["cut-during-2020"].tolist() == [[False, True, False, False, False]]
+    assert masks["cut-2016-2018"].tolist() == [[False, False, False, False, True]]
+
+
+def test_summarize_reports_quartiles_mean_and_shares():
+    values = np.array([0.05, 0.15, 0.25, 0.35, np.nan])
+    out = pc.summarize(values, np.ones(5, dtype=bool), shares=True)
+    assert out["n"] == 4
+    assert out["mean"] == pytest.approx(0.2)
+    assert out["share_above"] == {"0.1": 0.75, "0.2": 0.5, "0.3": 0.25}
+    assert pc.summarize(values, np.zeros(5, dtype=bool)) == {"n": 0}
+
+
+def test_fit_decay_recovers_known_parameters():
+    t = list(pc.INTERVALS_DAYS)
+    g = [(1 - 0.1) * np.exp(-d / 8.0) + 0.1 for d in t]
+    fit = pc.fit_decay(t, g)
+    assert fit["status"] == "ok"
+    assert fit["rho_inf"] == pytest.approx(0.1, abs=1e-3)
+    assert fit["tau_days"] == pytest.approx(8.0, rel=1e-3)
+    assert pc.fit_decay(t, [float("nan")] * 6)["status"] == "too-few-intervals"
+
+
+def _cell(mean: float, n: int = 1000) -> dict:
+    return {"n": n, "mean": mean, "share_above": {"0.1": 0.0, "0.2": mean / 2, "0.3": 0.0}}
+
+
+def test_clearing_contrast_subtracts_the_control_and_skips_thin_classes():
+    def history(mean: float, n: int = 1000) -> dict:
+        curve = {str(d): _cell(mean, n) for d in pc.INTERVALS_DAYS}
+        return {"seasons": {s: {"coherence": curve} for s in pc.SEASONS}}
+
+    result = {
+        "groups": {
+            "loss-history": {
+                pc.CLEARING: history(0.2),
+                pc.CONTROL: history(0.05),
+            }
+        }
+    }
+    contrast = pc.clearing_contrast(result)
+    row = contrast["seasons"]["fall"]["12"]
+    assert row["mean_difference"] == pytest.approx(0.15)
+    result["groups"]["loss-history"][pc.CONTROL] = history(0.05, n=50)
+    assert pc.clearing_contrast(result)["seasons"]["fall"] == {}
+    assert pc.clearing_contrast({"groups": {}}) == {"status": "missing-class"}
+
+
+def test_cli_rejects_unknown_sites(capsys):
+    with pytest.raises(SystemExit):
+        pc.main(["atlantis"])
+    assert "unknown site" in capsys.readouterr().err

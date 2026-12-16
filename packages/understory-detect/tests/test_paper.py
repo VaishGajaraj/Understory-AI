@@ -103,14 +103,31 @@ def _benchmarks(root: Path) -> Path:
     )
     _write(bench / "synthetic-injection/reports/injection.json", _injection())
     _write(bench / "synthetic-geometry/reports/evidence-stress.json", _evidence())
+    for k, site in enumerate(paper.REAL_SITES):
+        _write(root / "results/public-coherence" / f"{site}.json", _real(site, k))
     return bench
+
+
+def _real(site: str, k: int) -> dict[str, Any]:
+    def history(level: float) -> dict[str, Any]:
+        return {
+            "seasons": {
+                season: {"coherence": {"12": {"n": 500, "mean": level + 0.01 * j, "median": level}}}
+                for j, season in enumerate(paper.REAL_SEASONS)
+            }
+        }
+
+    histories = {
+        key: history(0.05 * (i + 1) + 0.01 * k) for i, (key, _) in enumerate(paper.REAL_HISTORIES)
+    }
+    return {"site": site, "groups": {"loss-history": histories}}
 
 
 def test_every_figure_is_drawn_from_reports(tmp_path: Path) -> None:
     bench = _benchmarks(tmp_path)
     manifest = paper.build_figures(bench, tmp_path / "figures")
 
-    assert [f["status"] for f in manifest["figures"]] == ["drawn"] * 4
+    assert [f["status"] for f in manifest["figures"]] == ["drawn"] * len(paper.FIGURE_NAMES)
     for entry in manifest["figures"]:
         svg = (tmp_path / "figures" / entry["svg"]).read_text()
         root = ET.fromstring(svg)
@@ -120,7 +137,7 @@ def test_every_figure_is_drawn_from_reports(tmp_path: Path) -> None:
         assert len(data) > 1
         for source in entry["inputs"]:
             assert len(source["sha256"]) == 64
-            assert source["path"].startswith("benchmarks/")
+            assert source["path"].startswith(("benchmarks/", "results/"))
 
 
 def test_plotted_values_are_the_report_values(tmp_path: Path) -> None:

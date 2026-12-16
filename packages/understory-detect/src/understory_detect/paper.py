@@ -571,17 +571,109 @@ def polygon_evidence(benchmarks: Path) -> Figure | None:
     )
 
 
+REAL_SITES = ["amazon-para", "oregon-coast-range", "eastern-woodland"]
+REAL_SITE_TITLES = {
+    "amazon-para": "Para, Brazil (tropical)",
+    "oregon-coast-range": "Oregon Coast Range (conifer)",
+    "eastern-woodland": "Virginia (broadleaf)",
+}
+REAL_HISTORIES = [
+    ("forest-cut-later", "forest, cleared 2022-23"),
+    ("cut-during-2020", "cleared during 2020"),
+    ("cut-2016-2018", "cleared 2016-18"),
+]
+REAL_SEASONS = ["winter", "spring", "summer", "fall"]
+
+
+def real_clearing_coherence(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 12-day coherence by season for forest cleared in different years."""
+    folder = benchmarks.parent / "results" / "public-coherence"
+    paths = [folder / f"{site}.json" for site in REAL_SITES]
+    if not all(p.exists() for p in paths):
+        return None
+    reports = [_load(p) for p in paths]
+    rows = []
+    for report in reports:
+        history = report["groups"]["loss-history"]
+        for key, label in REAL_HISTORIES:
+            for season in REAL_SEASONS:
+                cell = history[key]["seasons"][season]["coherence"]["12"]
+                rows.append(
+                    {
+                        "site": report["site"],
+                        "history": key,
+                        "history_label": label,
+                        "season": season,
+                        "interval_days": 12,
+                        "n_cells": cell.get("n", 0),
+                        "mean_coherence": cell.get("mean"),
+                        "median_coherence": cell.get("median"),
+                    }
+                )
+    top = max(r["mean_coherence"] or 0.0 for r in rows)
+    ticks = nice_ticks(0.0, top)
+    svg = Svg(780, 340)
+    svg.text(
+        16, 22, "Real Sentinel-1 data: clearing raises 12-day coherence", size=14, weight="bold"
+    )
+    svg.legend(16, 44, [(label, SERIES[i]) for i, (_, label) in enumerate(REAL_HISTORIES)])
+    for k, report in enumerate(reports):
+        axes = Axes(svg, 60 + k * 245, 95, 200, 180, (-0.4, 3.4), (ticks[0], ticks[-1]))
+        axes.y_grid(ticks, "mean 12-day coherence" if k == 0 else None)
+        base = axes.top + axes.height
+        for j, season in enumerate(REAL_SEASONS):
+            svg.text(axes.sx(j), base + 16, season, size=10, anchor="middle", colour=TEXT_MUTED)
+        svg.text(axes.left, 80, REAL_SITE_TITLES[report["site"]], size=11, weight="bold")
+        for i, (key, _) in enumerate(REAL_HISTORIES):
+            points = [
+                (axes.sx(j), axes.sy(r["mean_coherence"]))
+                for j, season in enumerate(REAL_SEASONS)
+                for r in rows
+                if r["site"] == report["site"]
+                and r["history"] == key
+                and r["season"] == season
+                and r["mean_coherence"] is not None
+            ]
+            svg.polyline(points, SERIES[i])
+            for x, y in points:
+                svg.dot(x, y, SERIES[i])
+    svg.text(
+        16,
+        322,
+        "Global Seasonal Sentinel-1 Coherence (Dec 2019 - Nov 2020), C-band VV; forest loss year "
+        "from Hansen GFC v1.11. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "Mean 12-day Sentinel-1 VV coherence by season for 3-arcsecond cells that were closed "
+        "forest in 2000 and were cleared during 2020, cleared in 2022-23 (still forest during "
+        "the coherence year: the control), or cleared in 2016-18. Cells cleared during 2020 "
+        "become more coherent than the control; the control matches undisturbed forest."
+    )
+    return Figure(
+        "real-clearing-coherence",
+        "Real Sentinel-1 data: clearing raises 12-day coherence",
+        caption,
+        paths,
+        svg.render("Real Sentinel-1 data: clearing raises 12-day coherence"),
+        rows,
+    )
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
     threshold_sweep,
     polygon_evidence,
+    real_clearing_coherence,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
     "injection-detectability",
     "threshold-sweep",
     "polygon-evidence",
+    "real-clearing-coherence",
 ]
 
 
