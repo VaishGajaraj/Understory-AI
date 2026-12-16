@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.32.
+can start with the recipe in section 4.33.
 
 ## Abstract
 
@@ -212,6 +212,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     a 24-day pair, what a missed pass leaves, finds 4–35 points less at
     nine. Shorter is not better: 6-day pairs lose to 12 at three of five
     sites that have them (section 4.31).
+33. A recall from one tile is less certain than its cell count suggests.
+    Resampling blocks of about 9 km gives ranges 2–16 times wider than
+    resampling cells: Central Kalimantan's could be 36–72 %. The second
+    signal's gains hold at six sites and its losses in Oregon and Sweden,
+    but at four sites the range includes no change (section 4.32).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community four
@@ -2101,9 +2106,73 @@ the levels are optimistic, as in section 4.3. The result is
 `results/public-coherence/repeat-interval.json`, written by
 `understory-repeat-interval`.
 
-### 4.32 Putting it together: a recipe, and what each choice costs
+### 4.32 How sure are these numbers?
 
-Sections 4.1–4.31 each answered one question. Together they give a recipe
+Every recall in this paper is a share of thousands of cells, which makes
+it look precise. It is less precise than it looks: coherence is estimated
+over windows of up to 7 × 7 cells and clearings come in patches, so
+neighbouring cells are not independent (section 7). We measured how much
+this matters with a spatial block bootstrap: cut each tile into square
+blocks, draw blocks with replacement 200 times, and on each draw set the
+1 % threshold on the draw's stable forest and score its clearings. With
+blocks of one cell this gives the naive interval; with larger blocks,
+cells that share a window or a clearing stay together. The table gives
+95 % ranges with blocks of 100 cells, about 9 km, for September–November
+12-day coherence (section 4.8) and the two-signal watch (section 4.17),
+and for the watch's gain, both scored on the same draw [REAL]:
+
+| Site | Coherence, Sep–Nov | Two-signal watch | Watch range if cells were independent | Watch minus coherence |
+|---|---|---|---|---|
+| Pará, Brazil | 81 % (75–88) | 92 % (88–94) | 91–92 | +4 to +13 |
+| Oregon Coast Range | 69 % (64–75) | 60 % (55–66) | 59–63 | −13 to −4 |
+| Virginia | 62 % (59–68) | 67 % (63–71) | 66–68 | −1 to +6 |
+| Riau, Sumatra | 28 % (19–44) | 43 % (30–56) | 42–44 | +5 to +22 |
+| Central Kalimantan | 57 % (32–74) | 58 % (36–72) | 57–59 | −4 to +6 |
+| Congo basin, DR Congo | 5 % (3–7) | 61 % (58–65) | 59–63 | +52 to +60 |
+| Chiquitania, Bolivia | 25 % (12–42) | 80 % (72–86) | 79–80 | +41 to +65 |
+| Alberta, boreal | 70 % (65–80) | 75 % (70–80) | 74–76 | −4 to +10 |
+| Sweden, boreal | 53 % (46–56) | 42 % (37–46) | 40–43 | −13 to −6 |
+| Georgia, pine | 38 % (31–45) | 39 % (31–44) | 37–40 | −6 to +6 |
+| Mosquitia, Honduras | 10 % (7–15) | 40 % (34–46) | 38–40 | +25 to +33 |
+| Petén, Guatemala | 4 % (3–8) | 20 % (14–29) | 19–21 | +10 to +22 |
+
+What this shows:
+
+- **The naive ranges are 2–16 times too narrow.** For the watch, the
+  range with 9 km blocks is 1.9 times the naive one in the Congo basin,
+  where clearings are small and scattered, and 10–16 times in Pará, Riau,
+  Central Kalimantan and Petén, where they come in large patches. The
+  ranges still widen from 4 km to 9 km blocks at every site, so even
+  these are lower bounds.
+- **One tile says little in some forests.** Central Kalimantan's recall
+  could be anywhere from about a third to three-quarters, and Riau's and
+  Chiquitania's year-end coherence spans 20–30 points. A few large
+  plantation or ranch clearings decide these numbers, so differences of
+  ten points between such sites in sections 4.8 and 4.17 are not
+  findings.
+- **The second signal's big gains hold; its small ones do not.** The
+  range of the watch's gain over year-end coherence lies above zero at
+  six sites (Pará, Riau, the Congo basin, Chiquitania, Mosquitia and
+  Petén) and below zero in Oregon and Sweden. At Virginia, Central
+  Kalimantan, Alberta and Georgia the range includes zero; the naive ranges would have called
+  the gains at Virginia, Kalimantan and Alberta real.
+- **AUC is steadier.** For the watch, the 9 km range is within about
+  ±0.01 of the estimate at six sites; the widest are Central Kalimantan
+  (0.86–0.94) and Petén (0.81–0.90).
+
+**What it means.** A recall from one 1° tile should be reported with a
+range from blocks several kilometres across, not from the cell count, and
+two sites or two methods compared only where the ranges, or the paired
+gain, say so. For a NISAR validation campaign the unit of evidence is
+closer to the clearing or the 9 km block than to the cell, so narrowing
+these ranges takes more tiles, not more cells from the same tile. The result is
+`results/public-coherence/block-bootstrap.json`, written by
+`understory-block-bootstrap`, which also gives AUC ranges and 1, 10 and
+40-cell blocks.
+
+### 4.33 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.32 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2131,6 +2200,7 @@ step measured on the twelve sites [REAL]:
 | Which clean-up step | Choose among none, a 4-cell minimum and a one-cell ring on labelled ground about the size of the watched area | 4.1 points more loss area on average, never more than 1 point lost | Needs a loss map for part of the region; with none, use no step and give up about 4 points | 4.29 |
 | Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 10; labels do better | 4.30 |
 | How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–35 points less at nine sites | 4.31 |
+| Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 
@@ -2351,9 +2421,11 @@ breaks, before anyone commits to hardware.
   by Landsat, so the 2020 class mixes cells cleared before, during and
   after any one season.
 - **Cells are not independent.** Coherence was estimated with windows of up
-  to 7 × 7 cells, so the cell counts overstate the number of independent
-  samples, and AUC confidence intervals would be wider than a naive count
-  suggests.
+  to 7 × 7 cells and clearings come in patches, so the cell counts
+  overstate the number of independent samples. Section 4.32 measures the
+  effect for the headline recalls; the other sections give estimates
+  without ranges, and a difference of a few points between them should
+  not be read as a finding.
 - **Partial clearing is measured, selective logging is not.** Section 4.4
   bins cells by the share Hansen records as lost, but Hansen maps
   stand-replacing loss at 30 m. Degradation that leaves the canopy partly
