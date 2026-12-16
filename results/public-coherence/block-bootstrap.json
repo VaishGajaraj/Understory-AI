@@ -1,0 +1,1582 @@
+{
+  "false_alarm_rate": 0.01,
+  "replicates": 200,
+  "block sizes (cells)": [
+    1,
+    10,
+    40,
+    100
+  ],
+  "cell": "3 arcseconds, about 90 m",
+  "interval": "2.5th to 97.5th percentile of the replicates",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "n cleared": 23318,
+      "n stable forest": 746400,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.9717,
+          "recall at 1 %": 0.8135
+        },
+        "two-signal watch": {
+          "auc": 0.9885,
+          "recall at 1 %": 0.9157
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 769718,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9706,
+              0.973
+            ],
+            "recall at 1 %": [
+              0.8092,
+              0.8181
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9877,
+              0.9892
+            ],
+            "recall at 1 %": [
+              0.9129,
+              0.9188
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.098,
+            0.1058
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 12308,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9675,
+              0.9756
+            ],
+            "recall at 1 %": [
+              0.7929,
+              0.8346
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9864,
+              0.9903
+            ],
+            "recall at 1 %": [
+              0.9045,
+              0.9262
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0907,
+            0.1158
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 900,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9631,
+              0.9777
+            ],
+            "recall at 1 %": [
+              0.7726,
+              0.8479
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9841,
+              0.9915
+            ],
+            "recall at 1 %": [
+              0.8896,
+              0.9353
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.079,
+            0.1275
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.959,
+              0.9788
+            ],
+            "recall at 1 %": [
+              0.7517,
+              0.8821
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.982,
+              0.992
+            ],
+            "recall at 1 %": [
+              0.878,
+              0.9372
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0433,
+            0.1265
+          ]
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "n cleared": 9702,
+      "n stable forest": 521420,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.9709,
+          "recall at 1 %": 0.6932
+        },
+        "two-signal watch": {
+          "auc": 0.9621,
+          "recall at 1 %": 0.6027
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 531122,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.969,
+              0.9727
+            ],
+            "recall at 1 %": [
+              0.6853,
+              0.7027
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9598,
+              0.9641
+            ],
+            "recall at 1 %": [
+              0.5933,
+              0.6316
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0989,
+            -0.0634
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 12325,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9668,
+              0.9746
+            ],
+            "recall at 1 %": [
+              0.673,
+              0.7155
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9567,
+              0.9661
+            ],
+            "recall at 1 %": [
+              0.582,
+              0.6411
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1044,
+            -0.0575
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 888,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9658,
+              0.9752
+            ],
+            "recall at 1 %": [
+              0.6609,
+              0.7233
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.955,
+              0.9682
+            ],
+            "recall at 1 %": [
+              0.5657,
+              0.6557
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1101,
+            -0.0506
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.964,
+              0.9755
+            ],
+            "recall at 1 %": [
+              0.6447,
+              0.7506
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9518,
+              0.9685
+            ],
+            "recall at 1 %": [
+              0.547,
+              0.6635
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1306,
+            -0.045
+          ]
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "n cleared": 7960,
+      "n stable forest": 443776,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.9598,
+          "recall at 1 %": 0.6236
+        },
+        "two-signal watch": {
+          "auc": 0.9556,
+          "recall at 1 %": 0.6692
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 451736,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9574,
+              0.962
+            ],
+            "recall at 1 %": [
+              0.6132,
+              0.6666
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9527,
+              0.9583
+            ],
+            "recall at 1 %": [
+              0.6575,
+              0.6794
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0041,
+            0.056
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 13885,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9543,
+              0.9653
+            ],
+            "recall at 1 %": [
+              0.6057,
+              0.6774
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9484,
+              0.962
+            ],
+            "recall at 1 %": [
+              0.6482,
+              0.693
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0046,
+            0.0572
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 900,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9536,
+              0.9655
+            ],
+            "recall at 1 %": [
+              0.5965,
+              0.6809
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9468,
+              0.9628
+            ],
+            "recall at 1 %": [
+              0.636,
+              0.6987
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.009,
+            0.0642
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9531,
+              0.9654
+            ],
+            "recall at 1 %": [
+              0.5931,
+              0.6828
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9464,
+              0.9638
+            ],
+            "recall at 1 %": [
+              0.63,
+              0.7079
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0052,
+            0.0644
+          ]
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "n cleared": 13402,
+      "n stable forest": 138295,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.7695,
+          "recall at 1 %": 0.2841
+        },
+        "two-signal watch": {
+          "auc": 0.9222,
+          "recall at 1 %": 0.4287
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 151697,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7646,
+              0.7748
+            ],
+            "recall at 1 %": [
+              0.276,
+              0.292
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9192,
+              0.9251
+            ],
+            "recall at 1 %": [
+              0.415,
+              0.4406
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.1266,
+            0.1572
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 7406,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7472,
+              0.7945
+            ],
+            "recall at 1 %": [
+              0.2468,
+              0.3344
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9113,
+              0.9349
+            ],
+            "recall at 1 %": [
+              0.3715,
+              0.4753
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0935,
+            0.1836
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 835,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7139,
+              0.8219
+            ],
+            "recall at 1 %": [
+              0.1947,
+              0.3878
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8944,
+              0.9419
+            ],
+            "recall at 1 %": [
+              0.3388,
+              0.519
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0713,
+            0.2037
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7247,
+              0.8454
+            ],
+            "recall at 1 %": [
+              0.1923,
+              0.4378
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8968,
+              0.9425
+            ],
+            "recall at 1 %": [
+              0.3035,
+              0.5564
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0534,
+            0.2163
+          ]
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "n cleared": 8277,
+      "n stable forest": 557214,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.9162,
+          "recall at 1 %": 0.5681
+        },
+        "two-signal watch": {
+          "auc": 0.9117,
+          "recall at 1 %": 0.5785
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 565491,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9127,
+              0.9197
+            ],
+            "recall at 1 %": [
+              0.5589,
+              0.5784
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9078,
+              0.9159
+            ],
+            "recall at 1 %": [
+              0.5659,
+              0.5881
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0016,
+            0.0188
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 12375,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.905,
+              0.9264
+            ],
+            "recall at 1 %": [
+              0.5256,
+              0.6214
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.898,
+              0.9236
+            ],
+            "recall at 1 %": [
+              0.53,
+              0.6173
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.027,
+            0.0233
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 887,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.8812,
+              0.9383
+            ],
+            "recall at 1 %": [
+              0.4295,
+              0.6812
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8756,
+              0.9372
+            ],
+            "recall at 1 %": [
+              0.4282,
+              0.6834
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0428,
+            0.0403
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.8633,
+              0.9468
+            ],
+            "recall at 1 %": [
+              0.3157,
+              0.736
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8623,
+              0.9424
+            ],
+            "recall at 1 %": [
+              0.3601,
+              0.7176
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0359,
+            0.0646
+          ]
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "n cleared": 2342,
+      "n stable forest": 1167177,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.6198,
+          "recall at 1 %": 0.0529
+        },
+        "two-signal watch": {
+          "auc": 0.9285,
+          "recall at 1 %": 0.6149
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 1169519,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.6092,
+              0.6299
+            ],
+            "recall at 1 %": [
+              0.0445,
+              0.0619
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9221,
+              0.9342
+            ],
+            "recall at 1 %": [
+              0.5941,
+              0.6334
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.5406,
+            0.5814
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 13940,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.6054,
+              0.6345
+            ],
+            "recall at 1 %": [
+              0.0398,
+              0.0712
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9217,
+              0.9356
+            ],
+            "recall at 1 %": [
+              0.5928,
+              0.6413
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.5418,
+            0.5897
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 900,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.6035,
+              0.6356
+            ],
+            "recall at 1 %": [
+              0.0378,
+              0.0707
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9209,
+              0.9352
+            ],
+            "recall at 1 %": [
+              0.586,
+              0.6402
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.5344,
+            0.5923
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.5953,
+              0.6412
+            ],
+            "recall at 1 %": [
+              0.0331,
+              0.0702
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9193,
+              0.936
+            ],
+            "recall at 1 %": [
+              0.5755,
+              0.6488
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.5248,
+            0.5988
+          ]
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "n cleared": 9982,
+      "n stable forest": 808317,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.923,
+          "recall at 1 %": 0.2518
+        },
+        "two-signal watch": {
+          "auc": 0.9697,
+          "recall at 1 %": 0.7952
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 818299,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9204,
+              0.9259
+            ],
+            "recall at 1 %": [
+              0.2436,
+              0.2601
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9676,
+              0.9716
+            ],
+            "recall at 1 %": [
+              0.7877,
+              0.8027
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.5343,
+            0.5524
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 13292,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9144,
+              0.9321
+            ],
+            "recall at 1 %": [
+              0.2068,
+              0.2855
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9634,
+              0.9756
+            ],
+            "recall at 1 %": [
+              0.7647,
+              0.8246
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.515,
+            0.5811
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 897,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9053,
+              0.9374
+            ],
+            "recall at 1 %": [
+              0.1754,
+              0.3442
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9593,
+              0.979
+            ],
+            "recall at 1 %": [
+              0.7384,
+              0.8437
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.4664,
+            0.6066
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.8979,
+              0.941
+            ],
+            "recall at 1 %": [
+              0.1209,
+              0.4248
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9583,
+              0.9795
+            ],
+            "recall at 1 %": [
+              0.7231,
+              0.8607
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.4062,
+            0.6468
+          ]
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "n cleared": 12194,
+      "n stable forest": 437781,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.9798,
+          "recall at 1 %": 0.7044
+        },
+        "two-signal watch": {
+          "auc": 0.9809,
+          "recall at 1 %": 0.7515
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 449975,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9786,
+              0.9809
+            ],
+            "recall at 1 %": [
+              0.6966,
+              0.7136
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9801,
+              0.9818
+            ],
+            "recall at 1 %": [
+              0.7426,
+              0.7594
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.0389,
+            0.0564
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 12705,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9747,
+              0.9834
+            ],
+            "recall at 1 %": [
+              0.6788,
+              0.7573
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9783,
+              0.9831
+            ],
+            "recall at 1 %": [
+              0.7299,
+              0.7751
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0047,
+            0.0711
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 898,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9719,
+              0.9857
+            ],
+            "recall at 1 %": [
+              0.6645,
+              0.7687
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9762,
+              0.985
+            ],
+            "recall at 1 %": [
+              0.7089,
+              0.7955
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0289,
+            0.1023
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9685,
+              0.9882
+            ],
+            "recall at 1 %": [
+              0.6538,
+              0.7951
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9756,
+              0.9858
+            ],
+            "recall at 1 %": [
+              0.703,
+              0.8024
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0426,
+            0.104
+          ]
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "n cleared": 10966,
+      "n stable forest": 382274,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.9588,
+          "recall at 1 %": 0.5282
+        },
+        "two-signal watch": {
+          "auc": 0.926,
+          "recall at 1 %": 0.4203
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 393240,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9573,
+              0.9601
+            ],
+            "recall at 1 %": [
+              0.4799,
+              0.5359
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9239,
+              0.9282
+            ],
+            "recall at 1 %": [
+              0.3955,
+              0.4308
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1306,
+            -0.0625
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 13607,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9552,
+              0.9622
+            ],
+            "recall at 1 %": [
+              0.4673,
+              0.542
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9198,
+              0.9317
+            ],
+            "recall at 1 %": [
+              0.3833,
+              0.4429
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1333,
+            -0.0587
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 900,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9542,
+              0.9624
+            ],
+            "recall at 1 %": [
+              0.4568,
+              0.5497
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.918,
+              0.9323
+            ],
+            "recall at 1 %": [
+              0.3674,
+              0.4512
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1376,
+            -0.0576
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.9543,
+              0.9634
+            ],
+            "recall at 1 %": [
+              0.4582,
+              0.5571
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.9176,
+              0.9339
+            ],
+            "recall at 1 %": [
+              0.3658,
+              0.4601
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.1345,
+            -0.0595
+          ]
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "n cleared": 6635,
+      "n stable forest": 155141,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.8695,
+          "recall at 1 %": 0.3827
+        },
+        "two-signal watch": {
+          "auc": 0.8616,
+          "recall at 1 %": 0.3881
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 161776,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.8646,
+              0.8751
+            ],
+            "recall at 1 %": [
+              0.3715,
+              0.3949
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8553,
+              0.8667
+            ],
+            "recall at 1 %": [
+              0.3665,
+              0.3976
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0146,
+            0.0162
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 11387,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.8524,
+              0.8834
+            ],
+            "recall at 1 %": [
+              0.3476,
+              0.4215
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.844,
+              0.8771
+            ],
+            "recall at 1 %": [
+              0.3572,
+              0.4151
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0296,
+            0.0295
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 900,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.849,
+              0.8898
+            ],
+            "recall at 1 %": [
+              0.314,
+              0.4394
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8401,
+              0.887
+            ],
+            "recall at 1 %": [
+              0.3306,
+              0.4319
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0484,
+            0.0514
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.846,
+              0.8924
+            ],
+            "recall at 1 %": [
+              0.3077,
+              0.4499
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8321,
+              0.8846
+            ],
+            "recall at 1 %": [
+              0.3142,
+              0.4377
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            -0.0578,
+            0.064
+          ]
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "n cleared": 10770,
+      "n stable forest": 450356,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.7483,
+          "recall at 1 %": 0.1036
+        },
+        "two-signal watch": {
+          "auc": 0.9018,
+          "recall at 1 %": 0.3951
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 461126,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7436,
+              0.7532
+            ],
+            "recall at 1 %": [
+              0.0975,
+              0.1094
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8987,
+              0.905
+            ],
+            "recall at 1 %": [
+              0.3837,
+              0.4043
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.2807,
+            0.3009
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 12360,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7369,
+              0.7598
+            ],
+            "recall at 1 %": [
+              0.0912,
+              0.1203
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8957,
+              0.9083
+            ],
+            "recall at 1 %": [
+              0.3745,
+              0.4186
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.2727,
+            0.3151
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 848,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7282,
+              0.7698
+            ],
+            "recall at 1 %": [
+              0.0828,
+              0.1389
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8903,
+              0.9123
+            ],
+            "recall at 1 %": [
+              0.362,
+              0.4364
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.2577,
+            0.3213
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 139,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.7198,
+              0.7795
+            ],
+            "recall at 1 %": [
+              0.0728,
+              0.1508
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8863,
+              0.9154
+            ],
+            "recall at 1 %": [
+              0.3434,
+              0.456
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.251,
+            0.3299
+          ]
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "n cleared": 23346,
+      "n stable forest": 502943,
+      "estimate": {
+        "coherence level, Sep-Nov": {
+          "auc": 0.6164,
+          "recall at 1 %": 0.0435
+        },
+        "two-signal watch": {
+          "auc": 0.8504,
+          "recall at 1 %": 0.1978
+        }
+      },
+      "intervals": [
+        {
+          "block size (cells)": 1,
+          "blocks": 526289,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.6133,
+              0.6202
+            ],
+            "recall at 1 %": [
+              0.0411,
+              0.0462
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8477,
+              0.8531
+            ],
+            "recall at 1 %": [
+              0.1931,
+              0.2049
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.1489,
+            0.1613
+          ]
+        },
+        {
+          "block size (cells)": 10,
+          "blocks": 12346,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.6057,
+              0.6265
+            ],
+            "recall at 1 %": [
+              0.0365,
+              0.0496
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8377,
+              0.861
+            ],
+            "recall at 1 %": [
+              0.179,
+              0.2201
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.1387,
+            0.1737
+          ]
+        },
+        {
+          "block size (cells)": 40,
+          "blocks": 897,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.599,
+              0.6374
+            ],
+            "recall at 1 %": [
+              0.0313,
+              0.0643
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8256,
+              0.8825
+            ],
+            "recall at 1 %": [
+              0.1596,
+              0.2481
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.1209,
+            0.1968
+          ]
+        },
+        {
+          "block size (cells)": 100,
+          "blocks": 144,
+          "coherence level, Sep-Nov": {
+            "auc": [
+              0.587,
+              0.6594
+            ],
+            "recall at 1 %": [
+              0.0285,
+              0.0757
+            ]
+          },
+          "two-signal watch": {
+            "auc": [
+              0.8084,
+              0.9003
+            ],
+            "recall at 1 %": [
+              0.1358,
+              0.2942
+            ]
+          },
+          "two-signal watch minus coherence level, Sep-Nov, recall": [
+            0.1029,
+            0.2172
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

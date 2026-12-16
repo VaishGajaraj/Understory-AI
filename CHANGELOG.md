@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Ranges that allow for neighbouring cells.** `understory-block-bootstrap`
+  resamples 1, 10, 40 and 100-cell blocks to give 95 % ranges for recall
+  at 1 % false alarms and AUC, for year-end coherence and the two-signal
+  watch, and for the watch's paired gain. 9 km blocks give ranges 2–16
+  times the naive ones; the watch's gain holds at six sites and is
+  within noise at four. Whitepaper section 4.32, finding 33 and a
+  revised limitation; the recipe moves to section 4.33.
 - **Which repeat interval.** `understory-repeat-interval` scores
   September–November coherence at 6, 12, 18, 24, 36 and 48 days, and the
   fitted decay, against stable forest at each site. 12 days is best or

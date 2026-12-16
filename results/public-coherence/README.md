@@ -475,6 +475,12 @@ earlier seasons.
     nine, and 6 days loses to 12 on the same cells at three of five. The
     fitted decay time finds 40 % in Riau against 28 %
     (`repeat-interval.json`).
+47. **Ranges from 9 km blocks are 2–16 times the naive ones.** A spatial
+    block bootstrap of recall at 1 % false alarms gives, for the
+    two-signal watch, 36–72 % in Central Kalimantan and 58–65 % in the
+    Congo basin. Its gain over year-end coherence excludes zero at six
+    sites (and its loss at two), but not at Virginia, Kalimantan, Alberta
+    or Georgia (`block-bootstrap.json`).
 
 ## What this means for the detector
 
