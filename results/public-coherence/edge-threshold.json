@@ -1,0 +1,688 @@
+{
+  "interval_days": 12,
+  "negative": "stable-forest",
+  "positive": "cut-during-2020",
+  "distance_from": "Hansen loss 2001-2019 above 5 % of a cell",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 23318,
+      "one_threshold_recall": 0.8587,
+      "by_distance_recall": 0.8283,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 131173,
+          "cleared_cells": 7824,
+          "share_of_clearings": 0.3355,
+          "one_threshold_false_alarm": 0.02687,
+          "one_threshold_recall": 0.7931,
+          "band_threshold": 0.08,
+          "band_recall": 0.6823
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 202301,
+          "cleared_cells": 7548,
+          "share_of_clearings": 0.3237,
+          "one_threshold_false_alarm": 0.00896,
+          "one_threshold_recall": 0.8723,
+          "band_threshold": 0.07,
+          "band_recall": 0.8795
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 207734,
+          "cleared_cells": 6181,
+          "share_of_clearings": 0.2651,
+          "one_threshold_false_alarm": 0.00597,
+          "one_threshold_recall": 0.9051,
+          "band_threshold": 0.06,
+          "band_recall": 0.919
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 205192,
+          "cleared_cells": 1765,
+          "share_of_clearings": 0.0757,
+          "one_threshold_false_alarm": 0.00432,
+          "one_threshold_recall": 0.9281,
+          "band_threshold": 0.06,
+          "band_recall": 0.9395
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 9702,
+      "one_threshold_recall": 0.7192,
+      "by_distance_recall": 0.6889,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 186789,
+          "cleared_cells": 6210,
+          "share_of_clearings": 0.6401,
+          "one_threshold_false_alarm": 0.01642,
+          "one_threshold_recall": 0.7554,
+          "band_threshold": 0.15,
+          "band_recall": 0.681
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 183241,
+          "cleared_cells": 2932,
+          "share_of_clearings": 0.3022,
+          "one_threshold_false_alarm": 0.00837,
+          "one_threshold_recall": 0.6728,
+          "band_threshold": 0.12,
+          "band_recall": 0.7089
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 105204,
+          "cleared_cells": 523,
+          "share_of_clearings": 0.0539,
+          "one_threshold_false_alarm": 0.00461,
+          "one_threshold_recall": 0.5603,
+          "band_threshold": 0.11,
+          "band_recall": 0.6758
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 46186,
+          "cleared_cells": 37,
+          "share_of_clearings": 0.0038,
+          "one_threshold_false_alarm": 0.0028,
+          "one_threshold_recall": 0.5676,
+          "band_threshold": 0.1,
+          "band_recall": 0.6172
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 7960,
+      "one_threshold_recall": 0.6605,
+      "by_distance_recall": 0.6733,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 210375,
+          "cleared_cells": 5227,
+          "share_of_clearings": 0.6567,
+          "one_threshold_false_alarm": 0.00894,
+          "one_threshold_recall": 0.6578,
+          "band_threshold": 0.21,
+          "band_recall": 0.6721
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 173472,
+          "cleared_cells": 2415,
+          "share_of_clearings": 0.3034,
+          "one_threshold_false_alarm": 0.00886,
+          "one_threshold_recall": 0.6645,
+          "band_threshold": 0.21,
+          "band_recall": 0.6821
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 50288,
+          "cleared_cells": 318,
+          "share_of_clearings": 0.0399,
+          "one_threshold_false_alarm": 0.01537,
+          "one_threshold_recall": 0.6733,
+          "band_threshold": 0.23,
+          "band_recall": 0.6269
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 9641,
+          "cleared_cells": 0,
+          "share_of_clearings": 0.0,
+          "one_threshold_false_alarm": 0.02578,
+          "one_threshold_recall": NaN,
+          "band_threshold": 0.25,
+          "band_recall": 0.0
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "season": "spring",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 13402,
+      "one_threshold_recall": 0.3554,
+      "by_distance_recall": 0.3633,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 64703,
+          "cleared_cells": 6744,
+          "share_of_clearings": 0.5032,
+          "one_threshold_false_alarm": 0.01791,
+          "one_threshold_recall": 0.2697,
+          "band_threshold": 0.14,
+          "band_recall": 0.1621
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 46558,
+          "cleared_cells": 4368,
+          "share_of_clearings": 0.3259,
+          "one_threshold_false_alarm": 0.00463,
+          "one_threshold_recall": 0.3931,
+          "band_threshold": 0.08,
+          "band_recall": 0.5058
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 21565,
+          "cleared_cells": 2012,
+          "share_of_clearings": 0.1501,
+          "one_threshold_false_alarm": 0.00034,
+          "one_threshold_recall": 0.5231,
+          "band_threshold": 0.07,
+          "band_recall": 0.6803
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 5469,
+          "cleared_cells": 278,
+          "share_of_clearings": 0.0207,
+          "one_threshold_false_alarm": 0.00021,
+          "one_threshold_recall": 0.6262,
+          "band_threshold": 0.07,
+          "band_recall": 0.7094
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 8277,
+      "one_threshold_recall": 0.591,
+      "by_distance_recall": 0.5593,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 260133,
+          "cleared_cells": 4587,
+          "share_of_clearings": 0.5542,
+          "one_threshold_false_alarm": 0.01441,
+          "one_threshold_recall": 0.4755,
+          "band_threshold": 0.15,
+          "band_recall": 0.4026
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 171212,
+          "cleared_cells": 1922,
+          "share_of_clearings": 0.2322,
+          "one_threshold_false_alarm": 0.00838,
+          "one_threshold_recall": 0.6369,
+          "band_threshold": 0.12,
+          "band_recall": 0.6596
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 85285,
+          "cleared_cells": 1185,
+          "share_of_clearings": 0.1432,
+          "one_threshold_false_alarm": 0.00354,
+          "one_threshold_recall": 0.8537,
+          "band_threshold": 0.11,
+          "band_recall": 0.8707
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 40584,
+          "cleared_cells": 583,
+          "share_of_clearings": 0.0704,
+          "one_threshold_false_alarm": 0.00211,
+          "one_threshold_recall": 0.8139,
+          "band_threshold": 0.1,
+          "band_recall": 0.8285
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "season": "spring",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 2342,
+      "one_threshold_recall": 0.1999,
+      "by_distance_recall": 0.2029,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 89810,
+          "cleared_cells": 2175,
+          "share_of_clearings": 0.9287,
+          "one_threshold_false_alarm": 0.00955,
+          "one_threshold_recall": 0.2035,
+          "band_threshold": 0.07,
+          "band_recall": 0.2065
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 202775,
+          "cleared_cells": 137,
+          "share_of_clearings": 0.0585,
+          "one_threshold_false_alarm": 0.00964,
+          "one_threshold_recall": 0.1684,
+          "band_threshold": 0.07,
+          "band_recall": 0.1718
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 339443,
+          "cleared_cells": 24,
+          "share_of_clearings": 0.0102,
+          "one_threshold_false_alarm": 0.0101,
+          "one_threshold_recall": 0.1022,
+          "band_threshold": 0.07,
+          "band_recall": 0.102
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 535149,
+          "cleared_cells": 6,
+          "share_of_clearings": 0.0026,
+          "one_threshold_false_alarm": 0.01014,
+          "one_threshold_recall": 0.0,
+          "band_threshold": 0.07,
+          "band_recall": 0.0
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 9982,
+      "one_threshold_recall": 0.2667,
+      "by_distance_recall": 0.2017,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 185791,
+          "cleared_cells": 5905,
+          "share_of_clearings": 0.5916,
+          "one_threshold_false_alarm": 0.02229,
+          "one_threshold_recall": 0.2837,
+          "band_threshold": 0.23,
+          "band_recall": 0.1401
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 275371,
+          "cleared_cells": 2947,
+          "share_of_clearings": 0.2952,
+          "one_threshold_false_alarm": 0.01141,
+          "one_threshold_recall": 0.2523,
+          "band_threshold": 0.2,
+          "band_recall": 0.2221
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 211242,
+          "cleared_cells": 1057,
+          "share_of_clearings": 0.1059,
+          "one_threshold_false_alarm": 0.00356,
+          "one_threshold_recall": 0.2277,
+          "band_threshold": 0.14,
+          "band_recall": 0.4742
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 135913,
+          "cleared_cells": 73,
+          "share_of_clearings": 0.0073,
+          "one_threshold_false_alarm": 0.00036,
+          "one_threshold_recall": 0.0411,
+          "band_threshold": 0.11,
+          "band_recall": 0.4204
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 12194,
+      "one_threshold_recall": 0.7388,
+      "by_distance_recall": 0.7369,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 165182,
+          "cleared_cells": 5442,
+          "share_of_clearings": 0.4463,
+          "one_threshold_false_alarm": 0.01129,
+          "one_threshold_recall": 0.7687,
+          "band_threshold": 0.23,
+          "band_recall": 0.7536
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 169915,
+          "cleared_cells": 4988,
+          "share_of_clearings": 0.4091,
+          "one_threshold_false_alarm": 0.01043,
+          "one_threshold_recall": 0.7122,
+          "band_threshold": 0.23,
+          "band_recall": 0.7068
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 80710,
+          "cleared_cells": 1616,
+          "share_of_clearings": 0.1325,
+          "one_threshold_false_alarm": 0.00717,
+          "one_threshold_recall": 0.7346,
+          "band_threshold": 0.21,
+          "band_recall": 0.7823
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 21974,
+          "cleared_cells": 148,
+          "share_of_clearings": 0.0121,
+          "one_threshold_false_alarm": 0.0074,
+          "one_threshold_recall": 0.5818,
+          "band_threshold": 0.21,
+          "band_recall": 0.6439
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 10966,
+      "one_threshold_recall": 0.5289,
+      "by_distance_recall": 0.5289,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 220452,
+          "cleared_cells": 7125,
+          "share_of_clearings": 0.6497,
+          "one_threshold_false_alarm": 0.01256,
+          "one_threshold_recall": 0.565,
+          "band_threshold": 0.24,
+          "band_recall": 0.5275
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 134643,
+          "cleared_cells": 3360,
+          "share_of_clearings": 0.3064,
+          "one_threshold_false_alarm": 0.00669,
+          "one_threshold_recall": 0.4696,
+          "band_threshold": 0.22,
+          "band_recall": 0.5323
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 25004,
+          "cleared_cells": 477,
+          "share_of_clearings": 0.0435,
+          "one_threshold_false_alarm": 0.00562,
+          "one_threshold_recall": 0.4119,
+          "band_threshold": 0.21,
+          "band_recall": 0.5306
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 2175,
+          "cleared_cells": 4,
+          "share_of_clearings": 0.0004,
+          "one_threshold_false_alarm": 0.00558,
+          "one_threshold_recall": 0.0,
+          "band_threshold": 0.22,
+          "band_recall": 0.0
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 6635,
+      "one_threshold_recall": 0.3933,
+      "by_distance_recall": 0.3839,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 105275,
+          "cleared_cells": 5738,
+          "share_of_clearings": 0.8648,
+          "one_threshold_false_alarm": 0.01153,
+          "one_threshold_recall": 0.4086,
+          "band_threshold": 0.34,
+          "band_recall": 0.3915
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 42298,
+          "cleared_cells": 890,
+          "share_of_clearings": 0.1341,
+          "one_threshold_false_alarm": 0.00616,
+          "one_threshold_recall": 0.2967,
+          "band_threshold": 0.31,
+          "band_recall": 0.3366
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 6961,
+          "cleared_cells": 7,
+          "share_of_clearings": 0.0011,
+          "one_threshold_false_alarm": 0.01106,
+          "one_threshold_recall": 0.1429,
+          "band_threshold": 0.34,
+          "band_recall": 0.1429
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 607,
+          "cleared_cells": 0,
+          "share_of_clearings": 0.0,
+          "one_threshold_false_alarm": 0.0,
+          "one_threshold_recall": NaN,
+          "band_threshold": 0.22,
+          "band_recall": 0.0
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "season": "summer",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 10770,
+      "one_threshold_recall": 0.2937,
+      "by_distance_recall": 0.2611,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 180170,
+          "cleared_cells": 8407,
+          "share_of_clearings": 0.7806,
+          "one_threshold_false_alarm": 0.01752,
+          "one_threshold_recall": 0.2816,
+          "band_threshold": 0.24,
+          "band_recall": 0.228
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 123840,
+          "cleared_cells": 2016,
+          "share_of_clearings": 0.1872,
+          "one_threshold_false_alarm": 0.00942,
+          "one_threshold_recall": 0.3351,
+          "band_threshold": 0.21,
+          "band_recall": 0.3399
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 76408,
+          "cleared_cells": 334,
+          "share_of_clearings": 0.031,
+          "one_threshold_false_alarm": 0.00223,
+          "one_threshold_recall": 0.3545,
+          "band_threshold": 0.13,
+          "band_recall": 0.6152
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 69938,
+          "cleared_cells": 13,
+          "share_of_clearings": 0.0012,
+          "one_threshold_false_alarm": 0.00015,
+          "one_threshold_recall": 0.103,
+          "band_threshold": 0.09,
+          "band_recall": 0.3077
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "season": "summer",
+      "target_false_alarm_rate": 0.01,
+      "cleared_cells": 23346,
+      "one_threshold_recall": 0.1301,
+      "by_distance_recall": 0.0952,
+      "by_distance_false_alarm": 0.01,
+      "bands": [
+        {
+          "cells_from": 0,
+          "cells_to": 2,
+          "stable_cells": 126177,
+          "cleared_cells": 15188,
+          "share_of_clearings": 0.6506,
+          "one_threshold_false_alarm": 0.03428,
+          "one_threshold_recall": 0.1542,
+          "band_threshold": 0.13,
+          "band_recall": 0.0688
+        },
+        {
+          "cells_from": 2,
+          "cells_to": 5,
+          "stable_cells": 123422,
+          "cleared_cells": 6511,
+          "share_of_clearings": 0.2789,
+          "one_threshold_false_alarm": 0.00431,
+          "one_threshold_recall": 0.0935,
+          "band_threshold": 0.07,
+          "band_recall": 0.1403
+        },
+        {
+          "cells_from": 5,
+          "cells_to": 10,
+          "stable_cells": 124762,
+          "cleared_cells": 1533,
+          "share_of_clearings": 0.0657,
+          "one_threshold_false_alarm": 0.00111,
+          "one_threshold_recall": 0.0553,
+          "band_threshold": 0.07,
+          "band_recall": 0.17
+        },
+        {
+          "cells_from": 10,
+          "cells_to": null,
+          "stable_cells": 128582,
+          "cleared_cells": 114,
+          "share_of_clearings": 0.0049,
+          "one_threshold_false_alarm": 0.00027,
+          "one_threshold_recall": 0.0088,
+          "band_threshold": 0.06,
+          "band_recall": 0.0418
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

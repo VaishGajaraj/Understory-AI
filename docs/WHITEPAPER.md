@@ -80,6 +80,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     even 200 km², sets it too low and gives three to eleven times the
     intended false alarms at most sites, because false alarms come from
     stable forest next to past clearing (section 4.11).
+12. Making the threshold stricter next to old clearings finds 1–7 points
+    fewer new clearings at seven sites and no more at the rest, because
+    a third to nine-tenths of 2020 clearings lie within about 180 m of
+    earlier loss. The forest that causes false alarms is largely the
+    forest that is cleared next (section 4.12).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -142,7 +147,12 @@ What the real data has taught so far is mostly not obvious:
    finds cells on thin lines of loss no better than a plain average does
    (11 % against 9 % one at a time), so the cell size is the limit. This
    is where L-band and NISAR's finer 20 m posting have to earn their keep.
-6. **Some places defeat this method outright.** At the Congo basin site,
+6. **False alarms and future clearings come from the same place.** Stable
+   forest next to old clearings causes most false alarms, and it is also
+   where a third to nine-tenths of new clearing happens. Making the
+   detector stricter there loses clearings, so edges are where to look
+   harder, not less.
+7. **Some places defeat this method outright.** At the Congo basin site,
    no season separates 2020 loss from standing forest better than AUC
    0.73, and fully cleared cells are found 7 % of the time.
 
@@ -624,6 +634,51 @@ Hansen does not record, and coherence windows of up to 7 × 7 cells that
 mix in neighbouring cleared ground are all possible. The result is
 `results/public-coherence/local-calibration.json`, written by
 `understory-local-calibration`.
+
+### 4.12 Should the threshold be stricter next to old clearings?
+
+Section 4.11 traced false alarms to stable forest next to past clearing.
+The obvious response is a detector with a separate threshold for each band
+of distance to earlier loss: stricter near old clearings, looser deep in
+the forest. We built it with four bands (within 2 cells, 2–5, 5–10 and more
+than 10 cells of Hansen loss recorded in 2001–2019, so a 2020 clearing is
+never measured against itself) and held it, like the single threshold, to
+exactly 1 % false alarms over all stable forest. Each site is read in its
+best season [REAL]:
+
+| Site | 2020 clearings within 2 cells of earlier loss | Stable forest within 2 cells | One threshold | One threshold per band |
+|---|---|---|---|---|
+| Pará, Brazil | 34 % | 18 % | 86 % | 83 % |
+| Oregon Coast Range | 64 % | 36 % | 72 % | 69 % |
+| Virginia | 66 % | 47 % | 66 % | 67 % |
+| Riau, Sumatra | 50 % | 47 % | 36 % | 36 % |
+| Central Kalimantan | 55 % | 47 % | 59 % | 56 % |
+| Congo basin, DR Congo | 93 % | 8 % | 20 % | 20 % |
+| Chiquitania, Bolivia | 59 % | 23 % | 27 % | 20 % |
+| Alberta, boreal | 45 % | 38 % | 74 % | 74 % |
+| Sweden, boreal | 65 % | 58 % | 53 % | 53 % |
+| Georgia, pine | 86 % | 68 % | 39 % | 38 % |
+| Mosquitia, Honduras | 78 % | 40 % | 29 % | 26 % |
+| Petén, Guatemala | 65 % | 25 % | 13 % | 10 % |
+
+Splitting the threshold does not help. It finds 1–7 points fewer 2020
+clearings at seven sites and changes recall by less than 1.5 points at
+the other five. The reason is in the first two columns: new clearing sits
+next to old clearing. Between a third (Pará) and nine-tenths (Congo basin)
+of 2020 clearings lie within two cells, about 180 m, of earlier loss, and
+at six sites they are 1.8 to 12 times as likely to be there as stable
+forest is. A stricter threshold near old clearings is stricter exactly where most
+new clearing happens.
+
+So the forest that produces false alarms and the forest that gets cleared
+next are largely the same forest: the edge of the existing clearing. That
+fits published work showing forest loss rising steeply where roads first
+appear (Engert et al. 2024), and it means some of the "false
+alarms" at edges may be disturbance Hansen does not record, though these
+data cannot show that. For a monitoring programme the practical reading is
+the reverse of the obvious one: edges are where to look harder, not where
+to look less. The result is `results/public-coherence/edge-threshold.json`,
+written by `understory-edge-threshold`.
 
 ## 5. Synthetic results [SYNTHETIC]
 
