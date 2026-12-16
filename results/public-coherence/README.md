@@ -607,6 +607,12 @@ earlier seasons.
     clearings makes the full labels' choice in at least 90 % of draws at
     ten sites. Pará and Central Kalimantan, where the mask moves recall
     by about a point, stay close calls (`mask-label-check.json`).
+71. **Open woodland needs its own watch.** Woodland with 30–70 %
+    canopy holds 6–27 % of the 2020 clearing at nine sites. Watched on
+    its own 1 % budget, its false alarms are 0.6–1.1 % and its mean
+    recall 17 %, against 31 % for forest; pooled with forest, woodland
+    false alarms reach 1.1–18 % and forest recall falls by up to 11
+    points (`woodland-watch.json`).
 
 ## What this means for the detector
 

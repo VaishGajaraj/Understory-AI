@@ -1,0 +1,378 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "bands": {
+    "forest": "canopy >= 70 % in 2000",
+    "woodland": "canopy 30-70 % in 2000",
+    "both": "at most 5 % of the cell lost in 2001-2019"
+  },
+  "labels": "stable: no loss 2001-2023; cleared: at least half lost in 2020, at most a tenth in other years",
+  "min cleared cells for recall": 50,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "forest cells": 882315,
+      "woodland cells": 9709,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0024,
+          "cleared cells": 22625,
+          "2020 clearings found": 0.2781
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0019,
+          "cleared cells": 22625,
+          "2020 clearings found": 0.2268
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0083,
+          "cleared cells": 114,
+          "2020 clearings found": 0.1579
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.18,
+          "cleared cells": 114,
+          "2020 clearings found": 0.6579
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "forest cells": 596353,
+      "woodland cells": 75831,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0037,
+          "cleared cells": 9251,
+          "2020 clearings found": 0.3849
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0019,
+          "cleared cells": 9251,
+          "2020 clearings found": 0.2733
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0089,
+          "cleared cells": 215,
+          "2020 clearings found": 0.1535
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0371,
+          "cleared cells": 215,
+          "2020 clearings found": 0.2465
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "forest cells": 507510,
+      "woodland cells": 138006,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0023,
+          "cleared cells": 7455,
+          "2020 clearings found": 0.4915
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0017,
+          "cleared cells": 7455,
+          "2020 clearings found": 0.4594
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0066,
+          "cleared cells": 1184,
+          "2020 clearings found": 0.3277
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0108,
+          "cleared cells": 1184,
+          "2020 clearings found": 0.3285
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "forest cells": 204603,
+      "woodland cells": 122591,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0016,
+          "cleared cells": 12746,
+          "2020 clearings found": 0.1209
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0006,
+          "cleared cells": 12746,
+          "2020 clearings found": 0.0802
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0064,
+          "cleared cells": 2164,
+          "2020 clearings found": 0.1756
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0132,
+          "cleared cells": 2164,
+          "2020 clearings found": 0.1497
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "forest cells": 649687,
+      "woodland cells": 62118,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0024,
+          "cleared cells": 7749,
+          "2020 clearings found": 0.4843
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0015,
+          "cleared cells": 7749,
+          "2020 clearings found": 0.4181
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0076,
+          "cleared cells": 536,
+          "2020 clearings found": 0.166
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0281,
+          "cleared cells": 536,
+          "2020 clearings found": 0.2668
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "forest cells": 1205382,
+      "woodland cells": 1003,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0085,
+          "cleared cells": 1927,
+          "2020 clearings found": 0.5688
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0083,
+          "cleared cells": 1927,
+          "2020 clearings found": 0.5672
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0111,
+          "cleared cells": 6
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.122,
+          "cleared cells": 6
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "forest cells": 943995,
+      "woodland cells": 124807,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0041,
+          "cleared cells": 9480,
+          "2020 clearings found": 0.5231
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0008,
+          "cleared cells": 9480,
+          "2020 clearings found": 0.411
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0067,
+          "cleared cells": 1143,
+          "2020 clearings found": 0.3228
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0447,
+          "cleared cells": 1143,
+          "2020 clearings found": 0.5862
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "forest cells": 536616,
+      "woodland cells": 285725,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0018,
+          "cleared cells": 11766,
+          "2020 clearings found": 0.3691
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0012,
+          "cleared cells": 11766,
+          "2020 clearings found": 0.3129
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0092,
+          "cleared cells": 1136,
+          "2020 clearings found": 0.2165
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0133,
+          "cleared cells": 1136,
+          "2020 clearings found": 0.1162
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "forest cells": 486964,
+      "woodland cells": 211229,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0052,
+          "cleared cells": 10502,
+          "2020 clearings found": 0.2045
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0024,
+          "cleared cells": 10502,
+          "2020 clearings found": 0.1087
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0102,
+          "cleared cells": 1390,
+          "2020 clearings found": 0.0417
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0224,
+          "cleared cells": 1390,
+          "2020 clearings found": 0.0662
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "forest cells": 204904,
+      "woodland cells": 100010,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.004,
+          "cleared cells": 5911,
+          "2020 clearings found": 0.2203
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0029,
+          "cleared cells": 5911,
+          "2020 clearings found": 0.2012
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0076,
+          "cleared cells": 2178,
+          "2020 clearings found": 0.1469
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0114,
+          "cleared cells": 2178,
+          "2020 clearings found": 0.1382
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "forest cells": 544512,
+      "woodland cells": 118601,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0048,
+          "cleared cells": 9814,
+          "2020 clearings found": 0.2485
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0021,
+          "cleared cells": 9814,
+          "2020 clearings found": 0.1976
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0098,
+          "cleared cells": 643,
+          "2020 clearings found": 0.0855
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.0274,
+          "cleared cells": 643,
+          "2020 clearings found": 0.182
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "forest cells": 599603,
+      "woodland cells": 100909,
+      "forest": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0053,
+          "cleared cells": 21551,
+          "2020 clearings found": 0.0942
+        },
+        "pooled with woodland": {
+          "false alarms on stable cells": 0.0013,
+          "cleared cells": 21551,
+          "2020 clearings found": 0.0281
+        }
+      },
+      "woodland": {
+        "watched alone": {
+          "false alarms on stable cells": 0.0109,
+          "cleared cells": 1314,
+          "2020 clearings found": 0.0213
+        },
+        "pooled with forest": {
+          "false alarms on stable cells": 0.058,
+          "cleared cells": 1314,
+          "2020 clearings found": 0.1142
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
