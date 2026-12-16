@@ -500,6 +500,12 @@ earlier seasons.
     6–14 days (Alberta, Chiquitania) or 38–48 (Sweden, leaf-off
     temperate). Prior sets per site are in `priors/c-band-gssic-2020/`
     (`cband-priors.json`).
+51. **Coherence adds to a backscatter watch at eight of twelve sites.**
+    With 9 km block-bootstrap ranges on the paired gain, adding 12-day
+    coherence to the VH-drop watch finds 2–28 points more at eight
+    sites, none at three, and 6 fewer in Petén. Watching every season
+    holds at four sites, is open at seven and costs 4–12 points in
+    Sweden (`finding-ranges.json`).
 
 ## What this means for the detector
 

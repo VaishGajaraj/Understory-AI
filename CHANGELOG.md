@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Ranges on the watch's design choices.** `understory-finding-ranges`
+  puts 9 km block-bootstrap ranges on the paired recall gain behind four
+  choices at all twelve sites. Adding coherence to a backscatter watch
+  holds at eight sites (+2 to +28 points) and reverses only in Petén;
+  watching every season holds at four and reverses in Sweden. Whitepaper
+  section 4.36 and finding 37; the recipe moves to section 4.37.
+
 - **Who can use section 4.35.** The whitepaper gains lesson 21 (a
   pass/fail rule written before the data is worth having), a section 6
   recommendation to run gate 4 on the first NISAR stacks, and the summary
