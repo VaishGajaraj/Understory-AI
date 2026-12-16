@@ -7,6 +7,18 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `v1-physics` detector: coherence normalized by each pair's geometric and
+  temporal decorrelation before the robust baseline, scored against an
+  estimator-variance null (METHODOLOGY §3b). Registered beside `v0-filters`;
+  both share one filter pipeline.
+- Per-pass diagnostics in every benchmark report (passes suppressed by the
+  scene guard, candidate fraction per pass).
+- Geometry-stress synthetic benchmark and `understory-compare`; CI now fails
+  if v1 stops holding on the stressed stack or v0 stops being stressed.
+- Synthetic scenes can carry per-pair geometry, missed acquisitions and
+  finite-look speckle (complex-look simulation), with legacy scenes unchanged.
+- `docs/BUILD_PLAN.md`: industry research (EUDR timeline, OPERA DIST-ALERT-S1,
+  published S1 coherence results) and the staged plan this work follows.
 - `understory_core.l2_products`: GSLC pair coherence at the GSLC's own posting
   (5 m to 10 m), for events too small for GUNW's 20 m coherence, and a GCOV
   backscatter reader. Both walk the product tree and can read only a window of
