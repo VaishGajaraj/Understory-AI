@@ -362,6 +362,12 @@ earlier seasons.
     basin site goes from 23 % to 61 %, while forest cleared there only in
     later years is flagged 1.3 % of the time. Managed conifer loses 10–11
     points (`two-signal-watch.json`).
+31. **The second signal's gain holds on forest it never saw.** On
+    held-out halves, the two-signal watch lifts mean recall from 52 % to
+    60 % with a borrowed threshold and from 28 % to 34 % with a self-set
+    one; the self-set watch keeps false alarms at 0.2–1.1 % at all twelve
+    sites, and the Congo basin is found 61 % of the time with no labels.
+    Borrowed thresholds still overshoot (`two-signal-held-out.json`).
 
 ## What this means for the detector
 

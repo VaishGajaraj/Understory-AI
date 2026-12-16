@@ -1,0 +1,981 @@
+{
+  "interval_days": 12,
+  "target_false_alarm_rate": 0.01,
+  "detectors": {
+    "coherence watch": [
+      "coherence spring",
+      "coherence summer",
+      "coherence fall"
+    ],
+    "both watch": [
+      "coherence spring",
+      "coherence summer",
+      "coherence fall",
+      "vh-drop spring",
+      "vh-drop summer",
+      "vh-drop fall"
+    ]
+  },
+  "samples": {
+    "nearby": "1,000 stable-forest cells in the other half of the tile",
+    "self": "1,000 cells of forest standing at the end of 2019 in the watched half itself, no 2020 labels"
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0019,
+          "nearby coherence watch recall": 0.7557,
+          "nearby both watch false_alarm": 0.0058,
+          "nearby both watch recall": 0.8533,
+          "self coherence watch false_alarm": 0.0033,
+          "self coherence watch recall": 0.6906,
+          "self both watch false_alarm": 0.0043,
+          "self both watch recall": 0.5874
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0489,
+          "nearby coherence watch recall": 0.8826,
+          "nearby both watch false_alarm": 0.0584,
+          "nearby both watch recall": 0.9485,
+          "self coherence watch false_alarm": 0.0026,
+          "self coherence watch recall": 0.1474,
+          "self both watch false_alarm": 0.0035,
+          "self both watch recall": 0.1462
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0016,
+          0.0151,
+          0.0541
+        ],
+        "recall_p10_p50_p90": [
+          0.7423,
+          0.8247,
+          0.8864
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0036,
+          0.0218,
+          0.0659
+        ],
+        "recall_p10_p50_p90": [
+          0.8333,
+          0.9045,
+          0.9555
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.002,
+          0.003,
+          0.0048
+        ],
+        "recall_p10_p50_p90": [
+          0.1227,
+          0.3251,
+          0.7911
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0022,
+          0.0039,
+          0.0073
+        ],
+        "recall_p10_p50_p90": [
+          0.1114,
+          0.2849,
+          0.7238
+        ]
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0067,
+          "nearby coherence watch recall": 0.6377,
+          "nearby both watch false_alarm": 0.0338,
+          "nearby both watch recall": 0.6129,
+          "self coherence watch false_alarm": 0.0037,
+          "self coherence watch recall": 0.4873,
+          "self both watch false_alarm": 0.0054,
+          "self both watch recall": 0.4017
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0188,
+          "nearby coherence watch recall": 0.7177,
+          "nearby both watch false_alarm": 0.0104,
+          "nearby both watch recall": 0.6607,
+          "self coherence watch false_alarm": 0.0033,
+          "self coherence watch recall": 0.3576,
+          "self both watch false_alarm": 0.004,
+          "self both watch recall": 0.3577
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0051,
+          0.0102,
+          0.0222
+        ],
+        "recall_p10_p50_p90": [
+          0.5814,
+          0.6795,
+          0.7507
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0086,
+          0.0202,
+          0.0437
+        ],
+        "recall_p10_p50_p90": [
+          0.5381,
+          0.6502,
+          0.7201
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0024,
+          0.0036,
+          0.0067
+        ],
+        "recall_p10_p50_p90": [
+          0.2767,
+          0.417,
+          0.6045
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0029,
+          0.0048,
+          0.0083
+        ],
+        "recall_p10_p50_p90": [
+          0.2719,
+          0.3875,
+          0.5004
+        ]
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0358,
+          "nearby coherence watch recall": 0.7362,
+          "nearby both watch false_alarm": 0.0337,
+          "nearby both watch recall": 0.7473,
+          "self coherence watch false_alarm": 0.0048,
+          "self coherence watch recall": 0.4368,
+          "self both watch false_alarm": 0.0049,
+          "self both watch recall": 0.4958
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0078,
+          "nearby coherence watch recall": 0.6479,
+          "nearby both watch false_alarm": 0.0077,
+          "nearby both watch recall": 0.6628,
+          "self coherence watch false_alarm": 0.0034,
+          "self coherence watch recall": 0.4117,
+          "self both watch false_alarm": 0.0029,
+          "self both watch recall": 0.4603
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0063,
+          0.0183,
+          0.0484
+        ],
+        "recall_p10_p50_p90": [
+          0.6053,
+          0.7014,
+          0.7926
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0057,
+          0.0159,
+          0.0447
+        ],
+        "recall_p10_p50_p90": [
+          0.609,
+          0.7018,
+          0.7836
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0024,
+          0.0039,
+          0.007
+        ],
+        "recall_p10_p50_p90": [
+          0.3182,
+          0.4263,
+          0.5677
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0017,
+          0.0039,
+          0.0078
+        ],
+        "recall_p10_p50_p90": [
+          0.3685,
+          0.4715,
+          0.6027
+        ]
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0213,
+          "nearby coherence watch recall": 0.675,
+          "nearby both watch false_alarm": 0.0151,
+          "nearby both watch recall": 0.4823,
+          "self coherence watch false_alarm": 0.0033,
+          "self coherence watch recall": 0.1086,
+          "self both watch false_alarm": 0.0025,
+          "self both watch recall": 0.1206
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0062,
+          "nearby coherence watch recall": 0.5845,
+          "nearby both watch false_alarm": 0.0101,
+          "nearby both watch recall": 0.5355,
+          "self coherence watch false_alarm": 0.0018,
+          "self coherence watch recall": 0.2008,
+          "self both watch false_alarm": 0.0013,
+          "self both watch recall": 0.1999
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0047,
+          0.0097,
+          0.0295
+        ],
+        "recall_p10_p50_p90": [
+          0.524,
+          0.6205,
+          0.7366
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.008,
+          0.012,
+          0.0229
+        ],
+        "recall_p10_p50_p90": [
+          0.3725,
+          0.5211,
+          0.6131
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0012,
+          0.0026,
+          0.0039
+        ],
+        "recall_p10_p50_p90": [
+          0.0786,
+          0.146,
+          0.2274
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.001,
+          0.002,
+          0.0031
+        ],
+        "recall_p10_p50_p90": [
+          0.089,
+          0.1567,
+          0.2374
+        ]
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0185,
+          "nearby coherence watch recall": 0.414,
+          "nearby both watch false_alarm": 0.0309,
+          "nearby both watch recall": 0.5206,
+          "self coherence watch false_alarm": 0.0082,
+          "self coherence watch recall": 0.2697,
+          "self both watch false_alarm": 0.0088,
+          "self both watch recall": 0.3661
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0074,
+          "nearby coherence watch recall": 0.6372,
+          "nearby both watch false_alarm": 0.0056,
+          "nearby both watch recall": 0.5988,
+          "self coherence watch false_alarm": 0.0021,
+          "self coherence watch recall": 0.4493,
+          "self both watch false_alarm": 0.0025,
+          "self both watch recall": 0.3963
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0046,
+          0.0118,
+          0.0237
+        ],
+        "recall_p10_p50_p90": [
+          0.3768,
+          0.5085,
+          0.6807
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0038,
+          0.0149,
+          0.0366
+        ],
+        "recall_p10_p50_p90": [
+          0.4844,
+          0.5625,
+          0.622
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0011,
+          0.0053,
+          0.0095
+        ],
+        "recall_p10_p50_p90": [
+          0.2209,
+          0.3179,
+          0.4972
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0017,
+          0.0058,
+          0.0121
+        ],
+        "recall_p10_p50_p90": [
+          0.2897,
+          0.3814,
+          0.4824
+        ]
+      }
+    },
+    {
+      "site": "congo-basin",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0147,
+          "nearby coherence watch recall": 0.2363,
+          "nearby both watch false_alarm": 0.0119,
+          "nearby both watch recall": 0.6603,
+          "self coherence watch false_alarm": 0.0098,
+          "self coherence watch recall": 0.1945,
+          "self both watch false_alarm": 0.011,
+          "self both watch recall": 0.6712
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0086,
+          "nearby coherence watch recall": 0.2463,
+          "nearby both watch false_alarm": 0.0142,
+          "nearby both watch recall": 0.638,
+          "self coherence watch false_alarm": 0.0104,
+          "self coherence watch recall": 0.2466,
+          "self both watch false_alarm": 0.0102,
+          "self both watch recall": 0.5586
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0065,
+          0.0116,
+          0.017
+        ],
+        "recall_p10_p50_p90": [
+          0.2145,
+          0.2435,
+          0.2775
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0087,
+          0.0135,
+          0.0186
+        ],
+        "recall_p10_p50_p90": [
+          0.6048,
+          0.6467,
+          0.6899
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0065,
+          0.01,
+          0.0142
+        ],
+        "recall_p10_p50_p90": [
+          0.1868,
+          0.2301,
+          0.2849
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0071,
+          0.0106,
+          0.0166
+        ],
+        "recall_p10_p50_p90": [
+          0.5199,
+          0.6283,
+          0.6976
+        ]
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0618,
+          "nearby coherence watch recall": 0.6077,
+          "nearby both watch false_alarm": 0.0641,
+          "nearby both watch recall": 0.8764,
+          "self coherence watch false_alarm": 0.01,
+          "self coherence watch recall": 0.1612,
+          "self both watch false_alarm": 0.008,
+          "self both watch recall": 0.4832
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0005,
+          "nearby coherence watch recall": 0.376,
+          "nearby both watch false_alarm": 0.0026,
+          "nearby both watch recall": 0.7643,
+          "self coherence watch false_alarm": 0.0028,
+          "self coherence watch recall": 0.5126,
+          "self both watch false_alarm": 0.0029,
+          "self both watch recall": 0.5586
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0004,
+          0.0254,
+          0.0656
+        ],
+        "recall_p10_p50_p90": [
+          0.348,
+          0.4718,
+          0.6358
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0022,
+          0.0255,
+          0.0707
+        ],
+        "recall_p10_p50_p90": [
+          0.736,
+          0.7945,
+          0.8923
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0014,
+          0.0058,
+          0.0129
+        ],
+        "recall_p10_p50_p90": [
+          0.141,
+          0.2619,
+          0.5932
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0011,
+          0.0047,
+          0.0113
+        ],
+        "recall_p10_p50_p90": [
+          0.3556,
+          0.5285,
+          0.7183
+        ]
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0088,
+          "nearby coherence watch recall": 0.7381,
+          "nearby both watch false_alarm": 0.0551,
+          "nearby both watch recall": 0.8184,
+          "self coherence watch false_alarm": 0.0035,
+          "self coherence watch recall": 0.3436,
+          "self both watch false_alarm": 0.0026,
+          "self both watch recall": 0.3833
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0229,
+          "nearby coherence watch recall": 0.7786,
+          "nearby both watch false_alarm": 0.0195,
+          "nearby both watch recall": 0.7824,
+          "self coherence watch false_alarm": 0.0043,
+          "self coherence watch recall": 0.4176,
+          "self both watch false_alarm": 0.0039,
+          "self both watch recall": 0.4054
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.007,
+          0.0177,
+          0.0274
+        ],
+        "recall_p10_p50_p90": [
+          0.6927,
+          0.7646,
+          0.8138
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0151,
+          0.0296,
+          0.0692
+        ],
+        "recall_p10_p50_p90": [
+          0.7521,
+          0.8071,
+          0.8464
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0014,
+          0.0036,
+          0.0073
+        ],
+        "recall_p10_p50_p90": [
+          0.2541,
+          0.3661,
+          0.525
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0016,
+          0.0032,
+          0.0064
+        ],
+        "recall_p10_p50_p90": [
+          0.2728,
+          0.3917,
+          0.4988
+        ]
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0115,
+          "nearby coherence watch recall": 0.3885,
+          "nearby both watch false_alarm": 0.0096,
+          "nearby both watch recall": 0.3513,
+          "self coherence watch false_alarm": 0.0073,
+          "self coherence watch recall": 0.2157,
+          "self both watch false_alarm": 0.0078,
+          "self both watch recall": 0.2455
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0109,
+          "nearby coherence watch recall": 0.4689,
+          "nearby both watch false_alarm": 0.0155,
+          "nearby both watch recall": 0.4735,
+          "self coherence watch false_alarm": 0.0057,
+          "self coherence watch recall": 0.1762,
+          "self both watch false_alarm": 0.0068,
+          "self both watch recall": 0.1987
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0075,
+          0.0112,
+          0.0155
+        ],
+        "recall_p10_p50_p90": [
+          0.3489,
+          0.4324,
+          0.5324
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0078,
+          0.0123,
+          0.0189
+        ],
+        "recall_p10_p50_p90": [
+          0.3119,
+          0.4202,
+          0.5184
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0043,
+          0.0062,
+          0.0098
+        ],
+        "recall_p10_p50_p90": [
+          0.1303,
+          0.1982,
+          0.2781
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0047,
+          0.0073,
+          0.0107
+        ],
+        "recall_p10_p50_p90": [
+          0.1515,
+          0.2225,
+          0.2984
+        ]
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.0099,
+          "nearby coherence watch recall": 0.2821,
+          "nearby both watch false_alarm": 0.009,
+          "nearby both watch recall": 0.3231,
+          "self coherence watch false_alarm": 0.0046,
+          "self coherence watch recall": 0.2057,
+          "self both watch false_alarm": 0.0062,
+          "self both watch recall": 0.2317
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0213,
+          "nearby coherence watch recall": 0.5813,
+          "nearby both watch false_alarm": 0.0281,
+          "nearby both watch recall": 0.5576,
+          "self coherence watch false_alarm": 0.0037,
+          "self coherence watch recall": 0.2767,
+          "self both watch false_alarm": 0.0056,
+          "self both watch recall": 0.2544
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0084,
+          0.0151,
+          0.0273
+        ],
+        "recall_p10_p50_p90": [
+          0.2482,
+          0.4198,
+          0.6098
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0071,
+          0.0147,
+          0.0343
+        ],
+        "recall_p10_p50_p90": [
+          0.2915,
+          0.4193,
+          0.6034
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0024,
+          0.0042,
+          0.007
+        ],
+        "recall_p10_p50_p90": [
+          0.1495,
+          0.2223,
+          0.347
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.003,
+          0.0058,
+          0.0101
+        ],
+        "recall_p10_p50_p90": [
+          0.1618,
+          0.2372,
+          0.3191
+        ]
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.1018,
+          "nearby coherence watch recall": 0.3928,
+          "nearby both watch false_alarm": 0.0833,
+          "nearby both watch recall": 0.4958,
+          "self coherence watch false_alarm": 0.009,
+          "self coherence watch recall": 0.1057,
+          "self both watch false_alarm": 0.0084,
+          "self both watch recall": 0.1806
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0008,
+          "nearby coherence watch recall": 0.2012,
+          "nearby both watch false_alarm": 0.0025,
+          "nearby both watch recall": 0.39,
+          "self coherence watch false_alarm": 0.0049,
+          "self coherence watch recall": 0.2871,
+          "self both watch false_alarm": 0.0042,
+          "self both watch recall": 0.3571
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0006,
+          0.0292,
+          0.1327
+        ],
+        "recall_p10_p50_p90": [
+          0.1801,
+          0.2713,
+          0.4341
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0018,
+          0.0223,
+          0.0999
+        ],
+        "recall_p10_p50_p90": [
+          0.348,
+          0.4397,
+          0.5425
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0033,
+          0.0069,
+          0.0122
+        ],
+        "recall_p10_p50_p90": [
+          0.0834,
+          0.1692,
+          0.325
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0024,
+          0.0061,
+          0.0113
+        ],
+        "recall_p10_p50_p90": [
+          0.1426,
+          0.2494,
+          0.4381
+        ]
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "reference_cells": 1000,
+      "median_by_direction": {
+        "east-sets-west": {
+          "nearby coherence watch false_alarm": 0.1258,
+          "nearby coherence watch recall": 0.3262,
+          "nearby both watch false_alarm": 0.1094,
+          "nearby both watch recall": 0.6256,
+          "self coherence watch false_alarm": 0.0078,
+          "self coherence watch recall": 0.0441,
+          "self both watch false_alarm": 0.0074,
+          "self both watch recall": 0.0748
+        },
+        "west-sets-east": {
+          "nearby coherence watch false_alarm": 0.0016,
+          "nearby coherence watch recall": 0.0448,
+          "nearby both watch false_alarm": 0.0018,
+          "nearby both watch recall": 0.057,
+          "self coherence watch false_alarm": 0.0065,
+          "self coherence watch recall": 0.0765,
+          "self both watch false_alarm": 0.006,
+          "self both watch recall": 0.1089
+        }
+      },
+      "nearby coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0011,
+          0.0266,
+          0.1557
+        ],
+        "recall_p10_p50_p90": [
+          0.0386,
+          0.1069,
+          0.3753
+        ]
+      },
+      "nearby both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0014,
+          0.0227,
+          0.1488
+        ],
+        "recall_p10_p50_p90": [
+          0.048,
+          0.2013,
+          0.69
+        ]
+      },
+      "self coherence watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0048,
+          0.0073,
+          0.0108
+        ],
+        "recall_p10_p50_p90": [
+          0.0372,
+          0.0637,
+          0.0954
+        ]
+      },
+      "self both watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0041,
+          0.0069,
+          0.0102
+        ],
+        "recall_p10_p50_p90": [
+          0.055,
+          0.0891,
+          0.1269
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
