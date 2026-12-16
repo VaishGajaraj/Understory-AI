@@ -618,6 +618,12 @@ earlier seasons.
     false-alarm rate at six sites (Petén 5.8 times on ground tilted
     toward the radar); a threshold per slope class moves recall by
     −1.2 to +0.5 points (`terrain-watch.json`).
+73. **Most false alarms last as long as clearings.** At the top-5 %
+    level a later 2020 season confirms 88–100 % of spring and summer
+    alerts on clearing and 73–100 % of false alarms at eleven sites. At
+    the top-1 % level, keeping confirmed and fall alerts cuts false
+    alarms by 75 % in Pará and 67 % in Alberta for a point of recall,
+    and costs the Congo basin 20 points (`confirm-watch.json`).
 
 ## What this means for the detector
 

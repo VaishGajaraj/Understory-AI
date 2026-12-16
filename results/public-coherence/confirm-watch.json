@@ -1,0 +1,771 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "confirmed": "a spring or summer alert whose cell ranks at the level or above on either signal against the watched forest in a later season of 2020",
+  "pending": "fall alerts, with no later season in the data",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "all alerts": {
+        "2020 clearings found": 0.2781,
+        "false alarms on stable forest": 0.0024
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3342,
+          "share of alerts on 2020 clearing": 0.4581
+        },
+        "summer": {
+          "share of alerts": 0.3343,
+          "share of alerts on 2020 clearing": 0.8399
+        },
+        "fall": {
+          "share of alerts": 0.3315,
+          "share of alerts on 2020 clearing": 0.9958
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9637,
+          "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
+          "share of spring and summer false alarms confirmed": 0.8931,
+          "confirmed alone": {
+            "2020 clearings found": 0.1512,
+            "false alarms on stable forest": 0.0021
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2781,
+            "false alarms on stable forest": 0.0022
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.915,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9988,
+          "share of spring and summer false alarms confirmed": 0.7528,
+          "confirmed alone": {
+            "2020 clearings found": 0.151,
+            "false alarms on stable forest": 0.0018
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2779,
+            "false alarms on stable forest": 0.0018
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.6516,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9246,
+          "share of spring and summer false alarms confirmed": 0.2361,
+          "confirmed alone": {
+            "2020 clearings found": 0.1398,
+            "false alarms on stable forest": 0.0006
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2667,
+            "false alarms on stable forest": 0.0006
+          }
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "all alerts": {
+        "2020 clearings found": 0.3849,
+        "false alarms on stable forest": 0.0037
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3343,
+          "share of alerts on 2020 clearing": 0.4857
+        },
+        "summer": {
+          "share of alerts": 0.3338,
+          "share of alerts on 2020 clearing": 0.7503
+        },
+        "fall": {
+          "share of alerts": 0.3319,
+          "share of alerts on 2020 clearing": 0.7048
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9952,
+          "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
+          "share of spring and summer false alarms confirmed": 0.9867,
+          "confirmed alone": {
+            "2020 clearings found": 0.2523,
+            "false alarms on stable forest": 0.0027
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3849,
+            "false alarms on stable forest": 0.0037
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9839,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9991,
+          "share of spring and summer false alarms confirmed": 0.9608,
+          "confirmed alone": {
+            "2020 clearings found": 0.2521,
+            "false alarms on stable forest": 0.0026
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3847,
+            "false alarms on stable forest": 0.0036
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.9095,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.973,
+          "share of spring and summer false alarms confirmed": 0.8097,
+          "confirmed alone": {
+            "2020 clearings found": 0.2455,
+            "false alarms on stable forest": 0.0022
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3781,
+            "false alarms on stable forest": 0.0032
+          }
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "all alerts": {
+        "2020 clearings found": 0.4915,
+        "false alarms on stable forest": 0.0023
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3343,
+          "share of alerts on 2020 clearing": 0.6903
+        },
+        "summer": {
+          "share of alerts": 0.3341,
+          "share of alerts on 2020 clearing": 0.7587
+        },
+        "fall": {
+          "share of alerts": 0.3317,
+          "share of alerts on 2020 clearing": 0.9061
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9947,
+          "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
+          "share of spring and summer false alarms confirmed": 0.9808,
+          "confirmed alone": {
+            "2020 clearings found": 0.3115,
+            "false alarms on stable forest": 0.002
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4915,
+            "false alarms on stable forest": 0.0023
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9876,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9991,
+          "share of spring and summer false alarms confirmed": 0.9559,
+          "confirmed alone": {
+            "2020 clearings found": 0.3112,
+            "false alarms on stable forest": 0.0019
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4912,
+            "false alarms on stable forest": 0.0022
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.9143,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9746,
+          "share of spring and summer false alarms confirmed": 0.7525,
+          "confirmed alone": {
+            "2020 clearings found": 0.3036,
+            "false alarms on stable forest": 0.0015
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4836,
+            "false alarms on stable forest": 0.0018
+          }
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "all alerts": {
+        "2020 clearings found": 0.1209,
+        "false alarms on stable forest": 0.0016
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3343,
+          "share of alerts on 2020 clearing": 0.7412
+        },
+        "summer": {
+          "share of alerts": 0.3333,
+          "share of alerts on 2020 clearing": 0.973
+        },
+        "fall": {
+          "share of alerts": 0.3324,
+          "share of alerts on 2020 clearing": 0.9123
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9927,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9916,
+          "share of spring and summer false alarms confirmed": 1.0,
+          "confirmed alone": {
+            "2020 clearings found": 0.0835,
+            "false alarms on stable forest": 0.0013
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.1202,
+            "false alarms on stable forest": 0.0016
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9604,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9534,
+          "share of spring and summer false alarms confirmed": 1.0,
+          "confirmed alone": {
+            "2020 clearings found": 0.0803,
+            "false alarms on stable forest": 0.0013
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.117,
+            "false alarms on stable forest": 0.0016
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.6535,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.5834,
+          "share of spring and summer false alarms confirmed": 0.9888,
+          "confirmed alone": {
+            "2020 clearings found": 0.0491,
+            "false alarms on stable forest": 0.0013
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.0858,
+            "false alarms on stable forest": 0.0016
+          }
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "all alerts": {
+        "2020 clearings found": 0.4843,
+        "false alarms on stable forest": 0.0024
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3344,
+          "share of alerts on 2020 clearing": 0.4873
+        },
+        "summer": {
+          "share of alerts": 0.3333,
+          "share of alerts on 2020 clearing": 0.8529
+        },
+        "fall": {
+          "share of alerts": 0.3323,
+          "share of alerts on 2020 clearing": 0.882
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9734,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9983,
+          "share of spring and summer false alarms confirmed": 0.9184,
+          "confirmed alone": {
+            "2020 clearings found": 0.3122,
+            "false alarms on stable forest": 0.0019
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4838,
+            "false alarms on stable forest": 0.0023
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9491,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9975,
+          "share of spring and summer false alarms confirmed": 0.8403,
+          "confirmed alone": {
+            "2020 clearings found": 0.3119,
+            "false alarms on stable forest": 0.0018
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4835,
+            "false alarms on stable forest": 0.0021
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.8629,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9839,
+          "share of spring and summer false alarms confirmed": 0.6041,
+          "confirmed alone": {
+            "2020 clearings found": 0.3077,
+            "false alarms on stable forest": 0.0013
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4793,
+            "false alarms on stable forest": 0.0016
+          }
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "all alerts": {
+        "2020 clearings found": 0.5688,
+        "false alarms on stable forest": 0.0085
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3328,
+          "share of alerts on 2020 clearing": 0.2512
+        },
+        "summer": {
+          "share of alerts": 0.3341,
+          "share of alerts on 2020 clearing": 0.0528
+        },
+        "fall": {
+          "share of alerts": 0.3331,
+          "share of alerts on 2020 clearing": 0.0069
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.6097,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.8832,
+          "share of spring and summer false alarms confirmed": 0.5452,
+          "confirmed alone": {
+            "2020 clearings found": 0.4904,
+            "false alarms on stable forest": 0.0029
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.5039,
+            "false alarms on stable forest": 0.0061
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.4376,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.786,
+          "share of spring and summer false alarms confirmed": 0.3569,
+          "confirmed alone": {
+            "2020 clearings found": 0.4364,
+            "false alarms on stable forest": 0.0019
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.4499,
+            "false alarms on stable forest": 0.0051
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.2419,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.6486,
+          "share of spring and summer false alarms confirmed": 0.1517,
+          "confirmed alone": {
+            "2020 clearings found": 0.3601,
+            "false alarms on stable forest": 0.0008
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3736,
+            "false alarms on stable forest": 0.004
+          }
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "all alerts": {
+        "2020 clearings found": 0.5231,
+        "false alarms on stable forest": 0.0041
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3346,
+          "share of alerts on 2020 clearing": 0.4058
+        },
+        "summer": {
+          "share of alerts": 0.333,
+          "share of alerts on 2020 clearing": 0.8333
+        },
+        "fall": {
+          "share of alerts": 0.3324,
+          "share of alerts on 2020 clearing": 0.5455
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.996,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9997,
+          "share of spring and summer false alarms confirmed": 0.9887,
+          "confirmed alone": {
+            "2020 clearings found": 0.3565,
+            "false alarms on stable forest": 0.0025
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.523,
+            "false alarms on stable forest": 0.0041
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9844,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9991,
+          "share of spring and summer false alarms confirmed": 0.9593,
+          "confirmed alone": {
+            "2020 clearings found": 0.3563,
+            "false alarms on stable forest": 0.0024
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.5228,
+            "false alarms on stable forest": 0.004
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.8594,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9542,
+          "share of spring and summer false alarms confirmed": 0.7561,
+          "confirmed alone": {
+            "2020 clearings found": 0.3403,
+            "false alarms on stable forest": 0.0019
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.5068,
+            "false alarms on stable forest": 0.0035
+          }
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "all alerts": {
+        "2020 clearings found": 0.3691,
+        "false alarms on stable forest": 0.0018
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3345,
+          "share of alerts on 2020 clearing": 0.8009
+        },
+        "summer": {
+          "share of alerts": 0.3333,
+          "share of alerts on 2020 clearing": 0.7589
+        },
+        "fall": {
+          "share of alerts": 0.3322,
+          "share of alerts on 2020 clearing": 0.9867
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9686,
+          "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
+          "share of spring and summer false alarms confirmed": 0.865,
+          "confirmed alone": {
+            "2020 clearings found": 0.2303,
+            "false alarms on stable forest": 0.0015
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3691,
+            "false alarms on stable forest": 0.0016
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9331,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9959,
+          "share of spring and summer false alarms confirmed": 0.7261,
+          "confirmed alone": {
+            "2020 clearings found": 0.2294,
+            "false alarms on stable forest": 0.0013
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3682,
+            "false alarms on stable forest": 0.0013
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.7973,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9483,
+          "share of spring and summer false alarms confirmed": 0.3093,
+          "confirmed alone": {
+            "2020 clearings found": 0.2184,
+            "false alarms on stable forest": 0.0005
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.3572,
+            "false alarms on stable forest": 0.0006
+          }
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "all alerts": {
+        "2020 clearings found": 0.2045,
+        "false alarms on stable forest": 0.0052
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3344,
+          "share of alerts on 2020 clearing": 0.5458
+        },
+        "summer": {
+          "share of alerts": 0.3325,
+          "share of alerts on 2020 clearing": 0.3453
+        },
+        "fall": {
+          "share of alerts": 0.3331,
+          "share of alerts on 2020 clearing": 0.6873
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9947,
+          "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
+          "share of spring and summer false alarms confirmed": 0.9919,
+          "confirmed alone": {
+            "2020 clearings found": 0.1221,
+            "false alarms on stable forest": 0.0042
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2045,
+            "false alarms on stable forest": 0.0052
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9852,
+          "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
+          "share of spring and summer false alarms confirmed": 0.9731,
+          "confirmed alone": {
+            "2020 clearings found": 0.1221,
+            "false alarms on stable forest": 0.0041
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2045,
+            "false alarms on stable forest": 0.0051
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.8783,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9633,
+          "share of spring and summer false alarms confirmed": 0.8163,
+          "confirmed alone": {
+            "2020 clearings found": 0.1176,
+            "false alarms on stable forest": 0.0034
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2001,
+            "false alarms on stable forest": 0.0044
+          }
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "all alerts": {
+        "2020 clearings found": 0.2203,
+        "false alarms on stable forest": 0.004
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3346,
+          "share of alerts on 2020 clearing": 0.4867
+        },
+        "summer": {
+          "share of alerts": 0.3332,
+          "share of alerts on 2020 clearing": 0.6351
+        },
+        "fall": {
+          "share of alerts": 0.3322,
+          "share of alerts on 2020 clearing": 0.9022
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9788,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9931,
+          "share of spring and summer false alarms confirmed": 0.9628,
+          "confirmed alone": {
+            "2020 clearings found": 0.1211,
+            "false alarms on stable forest": 0.0035
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2194,
+            "false alarms on stable forest": 0.0039
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9436,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9681,
+          "share of spring and summer false alarms confirmed": 0.9184,
+          "confirmed alone": {
+            "2020 clearings found": 0.1181,
+            "false alarms on stable forest": 0.0033
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2164,
+            "false alarms on stable forest": 0.0037
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.7216,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.835,
+          "share of spring and summer false alarms confirmed": 0.5833,
+          "confirmed alone": {
+            "2020 clearings found": 0.1018,
+            "false alarms on stable forest": 0.0021
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2001,
+            "false alarms on stable forest": 0.0025
+          }
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "all alerts": {
+        "2020 clearings found": 0.2485,
+        "false alarms on stable forest": 0.0048
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3346,
+          "share of alerts on 2020 clearing": 0.3936
+        },
+        "summer": {
+          "share of alerts": 0.3333,
+          "share of alerts on 2020 clearing": 0.7963
+        },
+        "fall": {
+          "share of alerts": 0.3322,
+          "share of alerts on 2020 clearing": 0.3792
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9468,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9551,
+          "share of spring and summer false alarms confirmed": 0.9353,
+          "confirmed alone": {
+            "2020 clearings found": 0.1864,
+            "false alarms on stable forest": 0.0027
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2398,
+            "false alarms on stable forest": 0.0046
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.8927,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9123,
+          "share of spring and summer false alarms confirmed": 0.8744,
+          "confirmed alone": {
+            "2020 clearings found": 0.178,
+            "false alarms on stable forest": 0.0025
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.2314,
+            "false alarms on stable forest": 0.0044
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.6359,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.7201,
+          "share of spring and summer false alarms confirmed": 0.5293,
+          "confirmed alone": {
+            "2020 clearings found": 0.1405,
+            "false alarms on stable forest": 0.0015
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.1939,
+            "false alarms on stable forest": 0.0034
+          }
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "all alerts": {
+        "2020 clearings found": 0.0942,
+        "false alarms on stable forest": 0.0053
+      },
+      "by first season": {
+        "spring": {
+          "share of alerts": 0.3344,
+          "share of alerts on 2020 clearing": 0.427
+        },
+        "summer": {
+          "share of alerts": 0.3334,
+          "share of alerts on 2020 clearing": 0.6339
+        },
+        "fall": {
+          "share of alerts": 0.3322,
+          "share of alerts on 2020 clearing": 0.2186
+        }
+      },
+      "confirmation": {
+        "top 10 %": {
+          "share of spring and summer alerts confirmed": 0.9399,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.9004,
+          "share of spring and summer false alarms confirmed": 0.9725,
+          "confirmed alone": {
+            "2020 clearings found": 0.0713,
+            "false alarms on stable forest": 0.0029
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.0864,
+            "false alarms on stable forest": 0.0052
+          }
+        },
+        "top 5 %": {
+          "share of spring and summer alerts confirmed": 0.9276,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.8822,
+          "share of spring and summer false alarms confirmed": 0.9631,
+          "confirmed alone": {
+            "2020 clearings found": 0.0699,
+            "false alarms on stable forest": 0.0029
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.0849,
+            "false alarms on stable forest": 0.0052
+          }
+        },
+        "top 1 %": {
+          "share of spring and summer alerts confirmed": 0.7425,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.717,
+          "share of spring and summer false alarms confirmed": 0.7592,
+          "confirmed alone": {
+            "2020 clearings found": 0.0568,
+            "false alarms on stable forest": 0.0023
+          },
+          "confirmed and pending": {
+            "2020 clearings found": 0.0718,
+            "false alarms on stable forest": 0.0046
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

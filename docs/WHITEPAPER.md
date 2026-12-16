@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.58.
+can start with the recipe in section 4.59.
 
 ## Abstract
 
@@ -356,6 +356,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     times level ground's false-alarm rate at six sites, and a threshold
     per slope class changes recall by at most 1.2 points (section
     4.57).
+59. Most false alarms last as long as clearings. A later season of 2020
+    confirms 73–100 % of spring and summer false alarms at eleven sites,
+    so waiting for confirmation weeds out few of them; at a strict level
+    it cuts them by a third to three-quarters at four sites for 2 points
+    of recall or less, and costs the Congo basin 20 points (section
+    4.58).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -627,6 +633,11 @@ What the real data has taught so far is mostly not obvious:
     those tilted toward the radar, are false two to six times as often
     at half the sites; a separate threshold for them does not find more
     (section 4.57).
+34. **Grade alerts, but don't wait for them.** A later season confirms
+    clearings and most false alarms alike, because C-band false alarms
+    sit on land that looks open all year. Confirmation is a useful
+    grade in pasture and plantation frontiers; in smallholder farmland
+    an unconfirmed alert is still likely real (section 4.58).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3928,9 +3939,66 @@ untested here [PREDICTION, untested]. The result is
 `results/public-coherence/terrain-watch.json`, written by
 `understory-terrain-watch`.
 
-### 4.58 Putting it together: a recipe, and what each choice costs
+### 4.58 Does asking a later season to confirm an alert weed out false alarms?
 
-Sections 4.1–4.57 each answered one question. Together they give a recipe
+Alert services grade their alerts: a first sighting is low confidence,
+and it becomes high confidence when later images still show the change.
+A clearing stays open for months; noise does not. We graded section
+4.19's no-label watch the same way. A spring or summer 2020 alert is
+confirmed when, in some later season of 2020, the cell still ranks in
+the top 10 %, 5 % or 1 % of the watched forest on either signal. Fall
+alerts have no later season in the data and stay pending. The table
+gives the strictest level, top 1 %, and what happens to the watch when
+it keeps only confirmed and pending alerts [REAL]:
+
+| Site | Spring and summer alerts on 2020 clearing confirmed | Spring and summer false alarms confirmed | False alarms on stable forest: all alerts → confirmed and pending | 2020 clearings found: all → confirmed and pending |
+|---|---|---|---|---|
+| Pará, Brazil | 92 % | 24 % | 0.24 % → 0.06 % | 28 % → 27 % |
+| Alberta, boreal | 95 % | 31 % | 0.18 % → 0.06 % | 37 % → 36 % |
+| Congo basin, DR Congo | 65 % | 15 % | 0.85 % → 0.40 % | 57 % → 37 % |
+| Georgia, pine | 84 % | 58 % | 0.40 % → 0.25 % | 22 % → 20 % |
+| Central Kalimantan | 98 % | 60 % | 0.24 % → 0.16 % | 48 % → 48 % |
+| Mosquitia, Honduras | 72 % | 53 % | 0.48 % → 0.34 % | 25 % → 19 % |
+| Virginia | 97 % | 75 % | 0.23 % → 0.18 % | 49 % → 48 % |
+| Sweden, boreal | 96 % | 82 % | 0.52 % → 0.44 % | 20 % → 20 % |
+| Chiquitania, Bolivia | 95 % | 76 % | 0.41 % → 0.35 % | 52 % → 51 % |
+| Oregon Coast Range | 97 % | 81 % | 0.37 % → 0.32 % | 38 % → 38 % |
+| Petén, Guatemala | 72 % | 76 % | 0.53 % → 0.46 % | 9 % → 7 % |
+| Riau, Sumatra | 58 % | 99 % | 0.16 % → 0.16 % | 12 % → 9 % |
+
+Sites are ordered by how far confirmation cuts false alarms.
+
+What this shows:
+
+- **Most false alarms are as lasting as clearings.** At the looser
+  top-5 % level, 88–100 % of spring and summer alerts on clearing are
+  confirmed at eleven sites, and so are 73–100 % of false alarms. They
+  are places that look open all year, as section 4.51 found, not noise.
+  The Congo basin is the exception: 36 % of its false alarms are
+  confirmed.
+- **At the top-1 % level, confirmation helps at a few sites.** False
+  alarms fall by three-quarters in Pará, two-thirds in Alberta and a
+  third or more in Georgia and Central Kalimantan, for 2 points of
+  recall or less. Elsewhere they fall by 0–29 %.
+- **Where clearings fade, confirmation costs a lot.** The Congo basin's
+  false alarms halve, but recall falls from 57 % to 37 %: smallholder
+  plots there stop looking open within months (section 4.21). Riau
+  loses 3 points and no false alarms, because its false alarms persist
+  and its clearings do not.
+
+**What it means.** Grading alerts by a later season is cheap and worth
+doing where clearing leaves land open, as in pasture and plantation
+frontiers, but it is not a cure for C-band false alarms. Most of them
+sit on land that looks open all year, and the fix for those is a mask
+(sections 4.51–4.53), not waiting. In smallholder farmland, an
+unconfirmed alert is still likely a real clearing. Fall alerts need the
+next year's first season to confirm, which these data do not hold. The
+result is `results/public-coherence/confirm-watch.json`, written by
+`understory-confirm-watch`.
+
+### 4.59 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.58 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3976,6 +4044,7 @@ step measured on the twelve sites [REAL]:
 | Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies; about 200 labelled clearings can, and without labels keep it off | 4.53–4.55 |
 | Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (17 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
 | Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
+| Grading alerts | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
