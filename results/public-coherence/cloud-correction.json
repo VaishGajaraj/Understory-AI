@@ -1,0 +1,760 @@
+{
+  "score": "two-signal watch (section 4.17), ranked against the labelled sample",
+  "labels": "16,000 cells of forest standing at the end of 2019 (section 4.42); the top 4 (1 %) or 64 (0.1 %) times the threshold's cells are checked; a random share is hidden by cloud and dropped; seen cells at least 25% lost in 2020 are dropped",
+  "correction": "threshold set on the kept sample at target * estimated stable cells / (kept cells * checked / seen)",
+  "draws": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01011,
+            "mean recall": 0.9149
+          },
+          "unchecked": {
+            "median false alarms": 0.00325,
+            "mean recall": 0.2545
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.0077,
+            "mean recall": 0.7859
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00588,
+            "mean recall": 0.7583
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01142,
+            "mean recall": 0.7902
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00561,
+            "mean recall": 0.7359
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00118,
+            "mean recall": 0.8
+          },
+          "unchecked": {
+            "median false alarms": 0.00028,
+            "mean recall": 0.0306
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00091,
+            "mean recall": 0.6674
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00073,
+            "mean recall": 0.6465
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00127,
+            "mean recall": 0.6917
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00083,
+            "mean recall": 0.6484
+          }
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01042,
+            "mean recall": 0.6207
+          },
+          "unchecked": {
+            "median false alarms": 0.00444,
+            "mean recall": 0.3606
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.0126,
+            "mean recall": 0.6466
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00986,
+            "mean recall": 0.5974
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01891,
+            "mean recall": 0.704
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.01022,
+            "mean recall": 0.6011
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00112,
+            "mean recall": 0.17
+          },
+          "unchecked": {
+            "median false alarms": 0.00038,
+            "mean recall": 0.0448
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00151,
+            "mean recall": 0.2224
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00113,
+            "mean recall": 0.1817
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00216,
+            "mean recall": 0.2831
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00125,
+            "mean recall": 0.1948
+          }
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01063,
+            "mean recall": 0.6738
+          },
+          "unchecked": {
+            "median false alarms": 0.00322,
+            "mean recall": 0.4539
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01394,
+            "mean recall": 0.7114
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.01051,
+            "mean recall": 0.6734
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01946,
+            "mean recall": 0.7531
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.01036,
+            "mean recall": 0.6761
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00106,
+            "mean recall": 0.4357
+          },
+          "unchecked": {
+            "median false alarms": 0.00035,
+            "mean recall": 0.0515
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00136,
+            "mean recall": 0.4479
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00105,
+            "mean recall": 0.4252
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00202,
+            "mean recall": 0.4767
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00107,
+            "mean recall": 0.4112
+          }
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01029,
+            "mean recall": 0.4384
+          },
+          "unchecked": {
+            "median false alarms": 0.00161,
+            "mean recall": 0.1272
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01046,
+            "mean recall": 0.4637
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00822,
+            "mean recall": 0.4284
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01182,
+            "mean recall": 0.4832
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.0077,
+            "mean recall": 0.4217
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00113,
+            "mean recall": 0.2514
+          },
+          "unchecked": {
+            "median false alarms": 0.00036,
+            "mean recall": 0.0115
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00101,
+            "mean recall": 0.2293
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00075,
+            "mean recall": 0.2114
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00164,
+            "mean recall": 0.2593
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00074,
+            "mean recall": 0.2076
+          }
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01023,
+            "mean recall": 0.5784
+          },
+          "unchecked": {
+            "median false alarms": 0.00359,
+            "mean recall": 0.4164
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.0115,
+            "mean recall": 0.5814
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00837,
+            "mean recall": 0.562
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01735,
+            "mean recall": 0.6169
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00839,
+            "mean recall": 0.5622
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00139,
+            "mean recall": 0.4362
+          },
+          "unchecked": {
+            "median false alarms": 0.00017,
+            "mean recall": 0.0642
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00107,
+            "mean recall": 0.3758
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00079,
+            "mean recall": 0.3258
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00145,
+            "mean recall": 0.4201
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00087,
+            "mean recall": 0.3303
+          }
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01039,
+            "mean recall": 0.619
+          },
+          "unchecked": {
+            "median false alarms": 0.00845,
+            "mean recall": 0.5894
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01311,
+            "mean recall": 0.6424
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00999,
+            "mean recall": 0.6163
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01994,
+            "mean recall": 0.6665
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.01004,
+            "mean recall": 0.6152
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.0013,
+            "mean recall": 0.4642
+          },
+          "unchecked": {
+            "median false alarms": 0.00054,
+            "mean recall": 0.2987
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.0016,
+            "mean recall": 0.4835
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00136,
+            "mean recall": 0.4693
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00225,
+            "mean recall": 0.5157
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00137,
+            "mean recall": 0.4704
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01023,
+            "mean recall": 0.7932
+          },
+          "unchecked": {
+            "median false alarms": 0.0049,
+            "mean recall": 0.4713
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01157,
+            "mean recall": 0.7933
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00891,
+            "mean recall": 0.7737
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01699,
+            "mean recall": 0.811
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.0092,
+            "mean recall": 0.7738
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00107,
+            "mean recall": 0.6251
+          },
+          "unchecked": {
+            "median false alarms": 0.00028,
+            "mean recall": 0.0841
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00119,
+            "mean recall": 0.6222
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00096,
+            "mean recall": 0.6
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00194,
+            "mean recall": 0.6603
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00111,
+            "mean recall": 0.6035
+          }
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01016,
+            "mean recall": 0.7538
+          },
+          "unchecked": {
+            "median false alarms": 0.00246,
+            "mean recall": 0.3482
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01149,
+            "mean recall": 0.7483
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00875,
+            "mean recall": 0.7281
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01511,
+            "mean recall": 0.7634
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.0086,
+            "mean recall": 0.7221
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.0011,
+            "mean recall": 0.529
+          },
+          "unchecked": {
+            "median false alarms": 0.00019,
+            "mean recall": 0.0432
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00128,
+            "mean recall": 0.5324
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00111,
+            "mean recall": 0.5051
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00193,
+            "mean recall": 0.5753
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00113,
+            "mean recall": 0.5013
+          }
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00997,
+            "mean recall": 0.4157
+          },
+          "unchecked": {
+            "median false alarms": 0.00585,
+            "mean recall": 0.2
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01346,
+            "mean recall": 0.4357
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.01015,
+            "mean recall": 0.3919
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01907,
+            "mean recall": 0.4768
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.01019,
+            "mean recall": 0.3916
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00111,
+            "mean recall": 0.1062
+          },
+          "unchecked": {
+            "median false alarms": 0.00068,
+            "mean recall": 0.0206
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00158,
+            "mean recall": 0.1389
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00125,
+            "mean recall": 0.1136
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00216,
+            "mean recall": 0.1752
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.0014,
+            "mean recall": 0.1299
+          }
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00997,
+            "mean recall": 0.3826
+          },
+          "unchecked": {
+            "median false alarms": 0.00452,
+            "mean recall": 0.2076
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01529,
+            "mean recall": 0.4275
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.01167,
+            "mean recall": 0.3948
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.02106,
+            "mean recall": 0.4659
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.01203,
+            "mean recall": 0.3969
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00115,
+            "mean recall": 0.1545
+          },
+          "unchecked": {
+            "median false alarms": 0.00025,
+            "mean recall": 0.0333
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00185,
+            "mean recall": 0.1857
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00146,
+            "mean recall": 0.1663
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00243,
+            "mean recall": 0.2043
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00131,
+            "mean recall": 0.1599
+          }
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00994,
+            "mean recall": 0.3935
+          },
+          "unchecked": {
+            "median false alarms": 0.00525,
+            "mean recall": 0.2458
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01257,
+            "mean recall": 0.4216
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00941,
+            "mean recall": 0.3808
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01862,
+            "mean recall": 0.4827
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00963,
+            "mean recall": 0.383
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.1336
+          },
+          "unchecked": {
+            "median false alarms": 0.00048,
+            "mean recall": 0.0376
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.0013,
+            "mean recall": 0.1573
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.1388
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00205,
+            "mean recall": 0.1955
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.0013,
+            "mean recall": 0.1424
+          }
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.00974,
+            "mean recall": 0.1991
+          },
+          "unchecked": {
+            "median false alarms": 0.00545,
+            "mean recall": 0.0944
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.01098,
+            "mean recall": 0.2011
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00833,
+            "mean recall": 0.1685
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.01579,
+            "mean recall": 0.2487
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00845,
+            "mean recall": 0.1689
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00111,
+            "mean recall": 0.0379
+          },
+          "unchecked": {
+            "median false alarms": 0.00047,
+            "mean recall": 0.0136
+          },
+          "a quarter hidden, dropped": {
+            "median false alarms": 0.00122,
+            "mean recall": 0.0381
+          },
+          "a quarter hidden, dropped and corrected": {
+            "median false alarms": 0.00103,
+            "mean recall": 0.031
+          },
+          "half hidden, dropped": {
+            "median false alarms": 0.00184,
+            "mean recall": 0.0536
+          },
+          "half hidden, dropped and corrected": {
+            "median false alarms": 0.00103,
+            "mean recall": 0.0322
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Correcting for labels hidden by cloud.** `understory-cloud-correction`
+  repeats section 4.45's cloudy label checks, dropping the hidden cells
+  and scaling the rate by the share of checked cells that could be
+  seen. False alarms return to about where clean labels put them at a
+  small cost in recall. Whitepaper section 4.46 and finding 47; the
+  recipe moves to section 4.47.
+
 - **How good the label checker must be.** `understory-audit-sensitivity`
   repeats section 4.44's check of the top labels with checkers who see
   only half- or three-quarter-cleared cells, or have a quarter or half
