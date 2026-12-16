@@ -1041,6 +1041,13 @@ alarms on stable forest.
   channel over most land is HH, not VV, so this says little about it
   until HH is tested.
 
+![For each site, share of 2020 clearings found by a season watch on VV coherence alone and with the VH backscatter drop, with labelled stable forest and with no labels](figures/real-two-signal.svg)
+
+The figure puts sections 4.17 and 4.19 side by side. Without labels every
+number is lower, but the second signal moves the same sites the same way:
+far up in Chiquitania and the Congo basin, a little down in managed
+conifer.
+
 So the second signal does what the season watch did for timing: it
 turns the method's failure cases (the Congo basin, Mosquitia, Petén and
 Chiquitania) into partial successes, at a cost only in managed conifer.

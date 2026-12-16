@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A figure for the second signal.** `real-two-signal` shows, for each
+  site, the share of 2020 clearings found by a season watch on coherence
+  alone and with the VH backscatter drop, with labelled stable forest and
+  with no labels. Whitepaper section 4.17.
 - **A third signal, tested.** `understory-two-signal-watch` now also reads
   the VV backscatter drop and reports a three-signal watch. It moves mean
   recall from 56.5 % to 57.0 %, helping Riau and the Congo basin and
