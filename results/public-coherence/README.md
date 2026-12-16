@@ -528,6 +528,11 @@ earlier seasons.
     at a 1 % target mean recall rises from 33 % to 57 % and false alarms
     on stable forest to 1.06–3.6 % at nine sites; at 0.1 % they are 2–29
     times the target (`forecast-budget.json`).
+56. **A strict rate costs labelled forest.** Drawing 250–16,000 stable
+    cells to rank and threshold the two-signal watch, 100 times a size:
+    1,000 cells hold 1 % and 16,000 hold 0.1 % within a factor of two
+    in 93–100 % of draws at every site; 1,000 cells at 0.1 % give
+    3.6–4.6 times the target (`label-budget.json`).
 
 ## What this means for the detector
 
