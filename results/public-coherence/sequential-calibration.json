@@ -1,0 +1,238 @@
+{
+  "interval_days": 12,
+  "target_false_alarm_rate_per_year": 0.01,
+  "reference": "forest at the end of 2019: canopy >= 70 % in 2000, no loss 2001-2019",
+  "seasons": [
+    "spring",
+    "summer",
+    "fall"
+  ],
+  "negative": "stable-forest",
+  "positive": "cut-during-2020",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "forest_cells": 882315,
+      "forest_cleared_2020_share": 0.0256,
+      "self year-end": {
+        "false_alarm": 0.0003,
+        "recall": 0.3666
+      },
+      "self-watch": {
+        "false_alarm": 0.0015,
+        "recall": 0.2114
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0019,
+        "recall": 0.2896
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "forest_cells": 596353,
+      "forest_cleared_2020_share": 0.0155,
+      "self year-end": {
+        "false_alarm": 0.0024,
+        "recall": 0.4552
+      },
+      "self-watch": {
+        "false_alarm": 0.0017,
+        "recall": 0.272
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0029,
+        "recall": 0.4329
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "forest_cells": 507510,
+      "forest_cleared_2020_share": 0.0147,
+      "self year-end": {
+        "false_alarm": 0.003,
+        "recall": 0.4656
+      },
+      "self-watch": {
+        "false_alarm": 0.0024,
+        "recall": 0.2783
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0034,
+        "recall": 0.4465
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "forest_cells": 204603,
+      "forest_cleared_2020_share": 0.0623,
+      "self year-end": {
+        "false_alarm": 0.0026,
+        "recall": 0.1162
+      },
+      "self-watch": {
+        "false_alarm": 0.0018,
+        "recall": 0.0889
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0021,
+        "recall": 0.1248
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "forest_cells": 649687,
+      "forest_cleared_2020_share": 0.0119,
+      "self year-end": {
+        "false_alarm": 0.0032,
+        "recall": 0.4608
+      },
+      "self-watch": {
+        "false_alarm": 0.0019,
+        "recall": 0.3495
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0031,
+        "recall": 0.4715
+      }
+    },
+    {
+      "site": "congo-basin",
+      "forest_cells": 1205382,
+      "forest_cleared_2020_share": 0.0016,
+      "self year-end": {
+        "false_alarm": 0.0099,
+        "recall": 0.0664
+      },
+      "self-watch": {
+        "false_alarm": 0.0091,
+        "recall": 0.2444
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0093,
+        "recall": 0.2496
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "forest_cells": 943995,
+      "forest_cleared_2020_share": 0.01,
+      "self year-end": {
+        "false_alarm": 0.008,
+        "recall": 0.2165
+      },
+      "self-watch": {
+        "false_alarm": 0.0045,
+        "recall": 0.2443
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0066,
+        "recall": 0.3025
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "forest_cells": 536616,
+      "forest_cleared_2020_share": 0.0219,
+      "self year-end": {
+        "false_alarm": 0.0007,
+        "recall": 0.4191
+      },
+      "self-watch": {
+        "false_alarm": 0.002,
+        "recall": 0.254
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0022,
+        "recall": 0.3606
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "forest_cells": 486964,
+      "forest_cleared_2020_share": 0.0216,
+      "self year-end": {
+        "false_alarm": 0.0027,
+        "recall": 0.2934
+      },
+      "self-watch": {
+        "false_alarm": 0.0038,
+        "recall": 0.1151
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0051,
+        "recall": 0.2145
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "forest_cells": 204904,
+      "forest_cleared_2020_share": 0.0288,
+      "self year-end": {
+        "false_alarm": 0.0027,
+        "recall": 0.248
+      },
+      "self-watch": {
+        "false_alarm": 0.0027,
+        "recall": 0.1546
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0035,
+        "recall": 0.2274
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "forest_cells": 544512,
+      "forest_cleared_2020_share": 0.018,
+      "self year-end": {
+        "false_alarm": 0.008,
+        "recall": 0.1012
+      },
+      "self-watch": {
+        "false_alarm": 0.0054,
+        "recall": 0.1419
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0068,
+        "recall": 0.1589
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "forest_cells": 599603,
+      "forest_cleared_2020_share": 0.0359,
+      "self year-end": {
+        "false_alarm": 0.0072,
+        "recall": 0.0427
+      },
+      "self-watch": {
+        "false_alarm": 0.0047,
+        "recall": 0.0545
+      },
+      "cleaned-watch": {
+        "false_alarm": 0.0062,
+        "recall": 0.0664
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

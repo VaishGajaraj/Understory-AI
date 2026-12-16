@@ -343,6 +343,19 @@ itself.
     0.0–1.0 % at every site but lowers mean recall from 46 % to 29 %,
     because the year's clearings sit in its sample.
 
+### A self-set watch that drops what it already flagged
+
+`sequential-calibration.json` (`understory-sequential-calibration`) sets
+each season's threshold on forest standing at the end of 2019, at a third
+of a 1 % yearly budget, with and without first dropping cells flagged in
+earlier seasons.
+
+29. **Dropping flagged cells helps, but labels help more.** Mean recall
+    rises from 20 % to 28 %, matching the self-set year-end value, against
+    48 % for a watch calibrated on labelled stable forest. False alarms
+    stay at 0.19–0.93 %, under budget, most of all where forest is being
+    cleared fast.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only

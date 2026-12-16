@@ -37,6 +37,7 @@ understory-edge-threshold = "understory_core.edge_threshold:main"
 understory-frontier = "understory_core.frontier:main"
 understory-held-out = "understory_core.held_out:main"
 understory-matched-calibration = "understory_core.matched_calibration:main"
+understory-sequential-calibration = "understory_core.sequential_calibration:main"
 understory-lband = "understory_core.lband_check:main"
 
 [build-system]

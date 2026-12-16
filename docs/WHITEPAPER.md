@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.16.
+can start with the recipe in section 4.17.
 
 ## Abstract
 
@@ -103,6 +103,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     no labels, stays at or under 1 % false alarms everywhere, and it
     lowers mean recall from 46 % to 29 % because the year's clearings
     sit in its sample (section 4.15).
+16. Dropping cells already flagged earlier in the year lifts a self-set
+    season watch from 20 % to 28 % mean recall, still far below the 48 %
+    of a watch calibrated on labelled forest. Each season can only drop
+    as much as its budget flags, so where clearing outpaces the budget,
+    as in Riau and Petén, the gain is small (section 4.16).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -881,9 +886,70 @@ looked for. The result is
 `results/public-coherence/matched-calibration.json`, written by
 `understory-matched-calibration`.
 
-### 4.16 Putting it together: a recipe, and what each choice costs
+### 4.16 Can a self-set threshold win back what it misses?
 
-Sections 4.1–4.15 each answered one question. Together they give a recipe
+Section 4.15 found that a threshold set on the watched forest itself
+keeps its false-alarm promise but loses recall, because the year's
+clearings sit in its sample. A monitor that runs all year can drop what
+it has already flagged before setting the next threshold. We tested that
+on each whole tile, with no labels for 2020: start from forest standing
+at the end of 2019, and in March–May, June–August and September–November
+in turn, set the season's threshold on that forest at a third of the 1 %
+yearly budget and flag what lies above it. The plain self-set watch sets
+every season on the whole forest; the cleaned watch first drops cells
+flagged in earlier seasons. Labels are used only to score the result
+[REAL]:
+
+| Site | Forest cleared in 2020 | Self-set, Sep–Nov only | Self-set watch | Cleaned watch | Cleaned watch false alarms |
+|---|---|---|---|---|---|
+| Pará, Brazil | 2.6 % | 37 % | 21 % | 29 % | 0.19 % |
+| Oregon Coast Range | 1.6 % | 46 % | 27 % | 43 % | 0.29 % |
+| Virginia | 1.5 % | 47 % | 28 % | 45 % | 0.34 % |
+| Riau, Sumatra | 6.2 % | 12 % | 9 % | 12 % | 0.21 % |
+| Central Kalimantan | 1.2 % | 46 % | 35 % | 47 % | 0.31 % |
+| Congo basin, DR Congo | 0.2 % | 7 % | 24 % | 25 % | 0.93 % |
+| Chiquitania, Bolivia | 1.0 % | 22 % | 24 % | 30 % | 0.66 % |
+| Alberta, boreal | 2.2 % | 42 % | 25 % | 36 % | 0.22 % |
+| Sweden, boreal | 2.2 % | 29 % | 12 % | 21 % | 0.51 % |
+| Georgia, pine | 2.9 % | 25 % | 15 % | 23 % | 0.35 % |
+| Mosquitia, Honduras | 1.8 % | 10 % | 14 % | 16 % | 0.68 % |
+| Petén, Guatemala | 3.6 % | 4 % | 5 % | 7 % | 0.62 % |
+| **Mean of the twelve** | | **27 %** | **20 %** | **28 %** | |
+
+Recall is for all 2020 clearings in that forest; false alarms are on its
+stable part.
+
+- **Dropping flagged cells helps the watch, by up to 17 points.** It lifts
+  the self-set watch's mean recall from 20 % to 28 %, the gain largest in
+  Oregon, Virginia and Central Kalimantan, where early clearings had been
+  hiding later ones.
+- **It does not close the gap to labelled calibration.** The cleaned
+  watch only matches the self-set year-end value on average. It wins
+  where loss is seasonal or small (the Congo basin 7 % to 25 %,
+  Chiquitania 22 % to 30 %, Mosquitia 10 % to 16 %) and loses up to 8
+  points where clearing is wholesale (Pará, Sweden). Both sit far below
+  the 48 % a watch reaches when calibrated on labelled stable forest
+  (section 4.10).
+- **The limit is the budget.** Each season can flag only a third of 1 %
+  of the forest, so it can drop at most that much before the next. Where
+  more of the forest than that is cleared, as in Riau (6.2 %) and Petén
+  (3.6 %), the tail stays full of clearings and the gain is small. The
+  same thing leaves the budget unspent: false alarms come to 0.19–0.35 %
+  at seven sites, against the 1 % allowed. A self-set threshold is
+  conservative by construction, and by an amount that depends on how
+  fast the forest is being cleared, which a user does not know in
+  advance.
+
+So the practical choice in section 4.15 stands: labelled stable forest in
+the watched area is worth having. Without it, run the season watch with
+flagged cells dropped, and expect about two-fifths fewer clearings than
+labels would give. The result is
+`results/public-coherence/sequential-calibration.json`, written by
+`understory-sequential-calibration`.
+
+### 4.17 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.16 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -893,7 +959,7 @@ step measured on the twelve sites [REAL]:
 | When to look | Rank every season against its own stable forest and keep each cell's most unusual season | Recall doubles where loss is seasonal or small (Mosquitia, Petén, Riau, the Congo basin) | 0–8 points where clearing is wholesale | 4.10 |
 | What to calibrate on | About 1,000 stable cells scattered across the watched area, edges included | False alarms within a factor of two of the target in 96–100 % of draws | A block of intact forest gives 3–11 times the target | 4.11 |
 | Where to calibrate | Inside the area being watched | Keeps the false-alarm promise | A threshold set 50 km away gives 2.5–8 times the target at half the sites | 4.14 |
-| With no labels for the watched area | Set the threshold on the watched forest itself | At or under 1 % false alarms at all twelve sites | Mean recall 46 % to 29 % | 4.15 |
+| With no labels for the watched area | Set the threshold on the watched forest itself; for a season watch, drop cells already flagged | At or under 1 % false alarms at all twelve sites | Mean recall 46 % to 29 % for one season; 48 % to 28 % for the watch | 4.15, 4.16 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
