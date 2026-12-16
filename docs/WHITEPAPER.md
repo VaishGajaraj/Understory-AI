@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.39.
+can start with the recipe in section 4.40.
 
 ## Abstract
 
@@ -251,6 +251,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     sites, about as at 1 %, because pasture and farmland score as high as
     new clearing. Inside the mask the share rises from 51–79 % at 1 % to
     72–96 % at 0.1 % (section 4.38).
+40. A watch with no labels cannot be made stricter by lowering its
+    budget, because the budget caps alerts and the year's clearing is
+    spent first. At a 1 % budget its false alarms on stable forest are
+    already 0.16–0.85 %; at 0.1 % its mean recall is 6 %, against 34 %
+    for the labelled watch. Matching the labelled watch at 1 % takes a
+    budget of about 1.1–3.7 % (section 4.39).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community nine
@@ -2649,9 +2655,79 @@ with it [PREDICTION, untested at L-band]. The result is
 `understory-tile-alert-rates`, which also gives 0.3 % and 0.03 % and
 the share of each tile flagged.
 
-### 4.39 Putting it together: a recipe, and what each choice costs
+### 4.39 Can a watch with no labels run at stricter rates?
 
-Sections 4.1–4.38 each answered one question. Together they give a recipe
+Section 4.37 found that a stricter false-alarm rate makes alerts worth
+acting on, but its watch set each threshold on labelled stable forest.
+Section 4.19's watch needs no labels: each season it flags the top third
+of a yearly budget of the watched forest's own two-signal scores,
+dropping cells flagged earlier in the year. We ran that watch with
+yearly budgets of 1 %, 0.3 %, 0.1 % and 0.03 % and set its recall
+beside the labelled watch of section 4.37 at the same setting [REAL]:
+
+| Site | Forest cleared in 2020 | Recall at a 1 % budget (most possible) | False alarms on stable forest at 1 % | Labelled watch at 1 % | Recall at a 0.1 % budget | Labelled watch at 0.1 % | Budget to match the labelled watch at 1 % |
+|---|---|---|---|---|---|---|---|
+| Congo basin, DR Congo | 0.2 % | 57 % (100 %) | 0.85 % | 61 % | 28 % | 46 % | 1.1 % |
+| Chiquitania, Bolivia | 1.0 % | 52 % (100 %) | 0.41 % | 80 % | 7 % | 63 % | 1.8 % |
+| Central Kalimantan | 1.2 % | 48 % (84 %) | 0.24 % | 58 % | 5 % | 40 % | 1.7 % |
+| Virginia | 1.5 % | 49 % (68 %) | 0.23 % | 67 % | 5 % | 44 % | 2.0 % |
+| Oregon Coast Range | 1.6 % | 38 % (64 %) | 0.37 % | 62 % | 4 % | 15 % | 2.0 % |
+| Mosquitia, Honduras | 1.8 % | 25 % (55 %) | 0.48 % | 40 % | 3 % | 12 % | 1.7 % |
+| Sweden, boreal | 2.2 % | 20 % (46 %) | 0.52 % | 42 % | 2 % | 10 % | 1.9 % |
+| Alberta, boreal | 2.2 % | 37 % (46 %) | 0.18 % | 75 % | 4 % | 53 % | 2.6 % |
+| Pará, Brazil | 2.6 % | 28 % (39 %) | 0.24 % | 92 % | 3 % | 80 % | 3.3 % |
+| Georgia, pine | 2.9 % | 22 % (35 %) | 0.40 % | 39 % | 3 % | 15 % | 2.1 % |
+| Petén, Guatemala | 3.6 % | 9 % (28 %) | 0.53 % | 20 % | 1 % | 3 % | 1.7 % |
+| Riau, Sumatra | 6.2 % | 12 % (16 %) | 0.16 % | 43 % | 1 % | 25 % | 3.7 % |
+
+The most possible recall is the budget divided by the share of forest
+cleared in 2020, reached only if every flag lands on a 2020 clearing.
+The last column is about what the budget would need to be to flag as
+much as the labelled watch at 1 %: the 1 % of stable forest plus the
+labelled recall times the share cleared.
+
+What this shows:
+
+- **A self-set budget is a cap on alerts, not a false-alarm rate.**
+  At a 1 % budget the watch's false alarms on stable forest are
+  0.16–0.85 %, below target at every site, because a share of the
+  budget is spent on the year's clearings. That is why section 4.19
+  could promise to stay at or under 1 %.
+- **Tightening the budget throws the clearings away first.** At a
+  0.1 % budget the watch's mean recall is 6 % (1–7 % at eleven sites),
+  against 34 % for the labelled watch at 0.1 %. Wherever more than
+  0.1 % of the forest is cleared in a year, which is every site but the
+  Congo basin, a 0.1 % budget cannot flag most of it even with no false
+  alarms at all. The Congo basin keeps 28 %, because its clearing (0.2 %)
+  is close to the budget.
+- **Most flags already land on clearings.** Recall is a median 59 % of
+  the most possible at 1 % and 65 % at 0.1 %, and 71–89 % of it in
+  Pará and Alberta at every budget. Sweden and Petén, where clearing
+  scores close to stable forest (section 4.37), reach 20–46 %.
+  Elsewhere the self-set watch ranks well; its budget is what holds it
+  back.
+- **To match the labelled watch at 1 %, the budget has to cover the
+  clearing as well.** A budget of about 1.1 % in the Congo basin, 1.7–
+  2.1 % at eight sites and 2.6–3.7 % in Alberta, Pará and Riau would
+  flag as many cells as the labelled watch does.
+
+**What it means.** A watch with no labels cannot be made stricter by
+lowering its budget. Its budget should be the false-alarm target plus
+the share of forest expected to be cleared, which a recent loss map, a
+previous year's alerts or a national rate could supply. We have not
+tested such a budget here [PREDICTION]; it would move the self-set
+watch towards the labelled one only as far as the expected clearing is
+right, and an overestimate turns straight into false alarms. For NISAR,
+a disturbance product calibrated on each scene's own statistics will
+report fewer alerts than it should wherever disturbance is common, and
+its stated false-alarm rate will overstate how many of its alerts are
+false [PREDICTION, untested at L-band]. The result is
+`results/public-coherence/self-set-rates.json`, written by
+`understory-self-set-rates`, which also gives 0.3 % and 0.03 %.
+
+### 4.40 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.39 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2685,6 +2761,7 @@ step measured on the twelve sites [REAL]:
 | Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at eight sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
 | Which false-alarm rate | Choose it per region from the recall curve, by what an alert costs to act on | At 0.1 %, 59–87 % of the 1 % recall kept at seven sites, and 86 % of alerts on clearing (median) | Oregon, Sweden, Mosquitia and Petén keep 17–32 %; at 1 % about half of alerts are false | 4.37 |
 | Mask, then rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 58 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
+| Stricter, with no labels | Do not lower a self-set watch's budget to cut false alarms; it caps alerts, so set it to the false-alarm target plus the expected clearing | A 1 % budget already gives 0.16–0.85 % false alarms on stable forest | At a 0.1 % budget mean recall is 6 %, against 34 % with labels; matching the labelled watch at 1 % takes a budget of about 1.1–3.7 % | 4.39 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
