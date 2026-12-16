@@ -492,6 +492,14 @@ earlier seasons.
     and scoring on the other finds 59 % on average over 24 trials,
     against 60 % for all three; the halves agree at three sites and a
     bad choice costs up to 13 points (`signal-choice.json`).
+50. **Gate 4 fails at ten of twelve sites at C-band.** The project's own
+    prior fit and gate, run on each season's 6–48-day medians with
+    WorldCover classes, find 90–100 % of tropical moist stable forest at the
+    estimator floor on the shortest pair. Only Alberta passes for the
+    whole year (Sweden is marginal); measurable forest decay times are
+    6–14 days (Alberta, Chiquitania) or 38–48 (Sweden, leaf-off
+    temperate). Prior sets per site are in `priors/c-band-gssic-2020/`
+    (`cband-priors.json`).
 
 ## What this means for the detector
 

@@ -127,6 +127,7 @@ public-coherence:
 	uv run understory-block-bootstrap --dir results/public-coherence
 	uv run understory-decay-signal --dir results/public-coherence
 	uv run understory-signal-choice --dir results/public-coherence
+	uv run understory-cband-priors --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

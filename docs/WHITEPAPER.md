@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.35.
+can start with the recipe in section 4.36.
 
 ## Abstract
 
@@ -227,6 +227,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     halves agreed at three of twelve sites, and the chosen set found 59 %
     on the other half against 60 % for all three signals, losing up to
     13 points. All three signals is the safer default (section 4.34).
+36. Run on real C-band stacks, the project's gate 4, fixed before any
+    data, fails at ten of twelve sites: 90–100 % of tropical moist forest is
+    already at the estimator floor on the shortest pair. Forest decay is
+    measurable only in boreal forest and leaf-off seasons, at 6–14 or
+    38–48 days, and fits at the floor give meaningless values that the
+    gate flags (section 4.35).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community six
@@ -2334,9 +2340,76 @@ them all is not borne out at this scale. The result is
 `results/public-coherence/signal-choice.json`, written by
 `understory-signal-choice`.
 
-### 4.35 Putting it together: a recipe, and what each choice costs
+### 4.35 Fitting the decay model, and gate 4, on real data
 
-Sections 4.1–4.34 each answered one question. Together they give a recipe
+The physics-normalized detector predicts each pair's coherence from a
+per-class decay time and ceiling, and until now those were uncited
+placeholders (section 7): 18 days and 0.72 for forest. The methodology
+also fixed, before any real stack, a gate for whether an area can carry
+a coherence-drop benchmark at all: gate 4 fails when half or more of
+the stable forest is indistinguishable from fully decorrelated ground on
+the shortest pairs, and passes at a quarter or less. We ran the
+project's own fit, unchanged, on the public C-band coherence: each
+season's medians at 6–48 days form a stack of pairs with known temporal
+baselines, the classes come from WorldCover, and forest is limited to
+Hansen's stable forest [REAL]. Forest results for the whole year's
+stack, and the seasons that pass or come close:
+
+| Site | Forest at the floor, shortest pair | Gate 4, year | Seasons that pass or are marginal | Decay time, those seasons (days) |
+|---|---|---|---|---|
+| Pará, Brazil | 100 % | Fail | none | — |
+| Oregon Coast Range | 93 % | Fail | none | — |
+| Virginia | 66 % | Fail | Dec–Feb pass, Sep–Nov marginal | 44; 14 |
+| Riau, Sumatra | 99 % | Fail | none | — |
+| Central Kalimantan | 98 % | Fail | none | — |
+| Congo basin, DR Congo | 100 % | Fail | none | — |
+| Chiquitania, Bolivia | 56 % | Fail | Jun–Nov marginal | 8–8.5 |
+| Alberta, boreal | 17 % | Pass | Dec–May and Sep–Nov pass | 6–14 |
+| Sweden, boreal | 31 % | Marginal | Jun–Nov marginal | 38–41 |
+| Georgia, pine | 59 % | Fail | Dec–Feb and Sep–Nov marginal | 48; 14 |
+| Mosquitia, Honduras | 90 % | Fail | none | — |
+| Petén, Guatemala | 98 % | Fail | none | — |
+
+What this shows:
+
+- **The gate written before the data works, and it says no in most
+  forests.** C-band coherence cannot carry a benchmark built on a drop
+  in coherence at ten of twelve sites: 90–100 % of tropical moist forest, and
+  most temperate forest in the growing season, already reads as fully
+  decorrelated on the shortest pair. This is finding 1 restated as the
+  project's own pass/fail rule, and it is why the watch looks for a rise
+  in coherence instead.
+- **Where forest decay can be measured, it is short or seasonal.** In
+  Alberta and Chiquitania forest loses its coherence with a time
+  constant of 6–14 days; in Sweden's summer and autumn, and in Virginia's
+  and Georgia's leaf-off winter, 38–48 days. The placeholder's 18 days
+  sits between these and matches neither.
+- **A decay time fitted at the floor is noise, and gate 4 flags it.**
+  Where forest sits at the floor, the fit either keeps the prior or
+  returns numbers with no meaning, such as 5,000 days in Mosquitia and
+  534 days for Virginia's whole year, where seasons that differ are
+  pooled. Every such number comes with a failed gate, so a prior set
+  should be used only where its gate passes.
+- **Other land covers fit cleanly.** Over the whole year, and outside
+  the Congo basin, where they are rare, built-up land decays over 66–346
+  days, bare ground over 18–62, and cropland and grassland over 9–46,
+  each with a zero-lag ceiling of 0.1–0.6 rather than the placeholders'
+  0.7–0.95. These are C-band numbers and short
+  ones; at L-band they set a floor, not a value.
+
+**What it means.** The decay model and its gate are ready for real
+stacks, and the first real run shows what NISAR's first stacks must
+settle: whether L-band lifts tropical forest off the floor on 12-day
+pairs, as the L-band prediction in section 6 expects, so that gate 4
+passes where C-band fails [PREDICTION, untested]. Until then, the C-band prior sets are a
+reference for non-forest classes and for boreal forest, not for the
+tropics. The prior sets are in `priors/c-band-gssic-2020/`, one per
+site, and the summary is `results/public-coherence/cband-priors.json`,
+written by `understory-cband-priors`.
+
+### 4.36 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.35 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2366,6 +2439,7 @@ step measured on the twelve sites [REAL]:
 | How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–35 points less at nine sites | 4.31 |
 | Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal, everywhere unless the region has a known reason to differ, such as burned forest | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
 | Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
+| Before trusting the decay model | Run gate 4 on the stack and use a fitted prior only where it passes | Catches fits at the floor, such as a 5,000-day forest decay | At C-band, ten of twelve sites fail; only Alberta passes for the whole year | 4.35 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -2625,8 +2699,9 @@ breaks, before anyone commits to hardware.
   three forests only.
 - **Placeholder parameters.** The built-in per-class τ and coherence
   ceilings in `decorrelation.py` are uncited placeholders, and the critical
-  baseline is a placeholder value. The fitted-priors path exists to replace
-  them from real stacks.
+  baseline is a placeholder value. Section 4.35 fits C-band replacements
+  from the public data, but they hold only where gate 4 passes, which for
+  forest is boreal and leaf-off seasons; L-band values need NISAR stacks.
 
 ## 8. What is blocked, and what would unblock it
 

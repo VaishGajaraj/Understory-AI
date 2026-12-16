@@ -291,6 +291,11 @@ def _fit_decay(
                 round(rmse, 4),
             )
         note = "no decay across temporal baselines; prior tau kept, ceiling fitted"
+    elif len({s.temporal_baseline_days for s in stats}) > 1:
+        note = (
+            f"only the {dts[0]:g}-day pairs rise above the estimator floor: tau and ceiling "
+            "not separable; prior tau kept, ceiling fitted"
+        )
     else:
         note = (
             f"only {dts[0]:g}-day pairs: tau and ceiling not separable; "

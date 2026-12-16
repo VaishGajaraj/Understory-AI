@@ -1,0 +1,46 @@
+"""Offline tests for fitting priors to the public C-band coherence; no network."""
+
+from __future__ import annotations
+
+import numpy as np
+from understory_core import cband_priors as cp
+from understory_core.priors import fit_priors
+
+
+def test_tree_cover_is_limited_to_stable_forest():
+    worldcover = np.array([[10, 10], [40, 0]], dtype=np.uint8)
+    stable = np.array([[True, False], [True, True]])
+    masks = cp.class_masks(worldcover, stable)
+    assert set(masks) == {"tree-cover", "cropland"}
+    assert masks["tree-cover"].sum() == 1 and masks["tree-cover"][0, 0]
+
+
+def test_forest_at_the_floor_fails_gate_4_and_keeps_the_prior():
+    rng = np.random.default_rng(5)
+    days = [6.0, 12.0, 24.0, 48.0]
+    # Incoherent ground read with 324 looks sits near 0.05 at every interval.
+    stack = np.abs(rng.normal(0.0, 0.035, (4, 60, 60))) + 0.02
+    masks = {"tree-cover": np.ones((60, 60), bool)}
+    priors = cp.fit(stack, days, masks, "test")
+    summary = cp.forest_summary(priors)
+    assert summary["gate 4"] == "FAIL"
+    assert summary["tau fitted"] is False
+    assert summary["share of forest at the estimator floor, shortest pair"] > 0.9
+    assert set(summary["median coherence by interval"]) == {"6", "12", "24", "48"}
+
+
+def test_note_says_when_only_the_shortest_pairs_clear_the_floor():
+    days = [6.0, 12.0, 24.0]
+    stack = np.full((3, 60, 60), 0.03)
+    stack[0] = 0.4
+    priors = fit_priors(
+        stack,
+        {"tree-cover": np.ones((60, 60), bool)},
+        temporal_baseline_days=days,
+        b_perp_m=[0.0] * 3,
+        looks=cp.LOOKS,
+        version="test",
+        source="test",
+    )
+    note = priors.fits[0].tau_note
+    assert "rise above the estimator floor" in note and "not separable" in note

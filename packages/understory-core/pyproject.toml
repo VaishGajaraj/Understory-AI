@@ -55,6 +55,7 @@ understory-repeat-interval = "understory_core.repeat_interval:main"
 understory-block-bootstrap = "understory_core.block_bootstrap:main"
 understory-decay-signal = "understory_core.decay_signal:main"
 understory-signal-choice = "understory_core.signal_choice:main"
+understory-cband-priors = "understory_core.cband_priors:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

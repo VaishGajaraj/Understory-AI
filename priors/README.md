@@ -15,6 +15,14 @@ behind [results/public-coherence](../results/public-coherence/README.md) fits
   values pending citation or fitting; the name says "literature" but no
   source is recorded for any value. A test keeps it identical to the code.
 
+- `c-band-gssic-2020/<site>.yaml`: the first fits to real data, one per
+  public-coherence site, written by `understory-cband-priors` from the
+  Sentinel-1 seasonal coherence at 6–48 days (Kellndorfer et al. 2022) with
+  WorldCover classes and tree cover limited to Hansen stable forest. They are
+  C-band, so forest decays far faster than at L-band, and gate 4 fails at ten
+  of the twelve sites: use a forest value only where its `gate4` is PASS
+  (whitepaper section 4.35).
+
 A real fit is written here by `understory-priors fit` (METHODOLOGY §3c), with
 each class's fit record: the temporal baselines it used, whether tau was
 identifiable, the fit residual, the per-pair distributions and the gate-4
