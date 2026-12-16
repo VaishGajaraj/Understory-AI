@@ -7,8 +7,8 @@ from understory_core import clean_up_choice as cc
 
 
 def test_trial_scores_the_step_chosen_on_the_other_half():
-    chosen_on = {"none": 0.4, "patch of 4": 0.5, "ring at 95 %": 0.45}
-    scored_on = {"none": 0.3, "patch of 4": 0.25, "ring at 95 %": 0.35}
+    chosen_on: dict[str, float | None] = {"none": 0.4, "patch of 4": 0.5, "ring at 95 %": 0.45}
+    scored_on: dict[str, float | None] = {"none": 0.3, "patch of 4": 0.25, "ring at 95 %": 0.35}
     out = cc.trial(chosen_on, scored_on)
     assert out["chosen"] == "patch of 4"
     assert out["best here"] == "ring at 95 %"
