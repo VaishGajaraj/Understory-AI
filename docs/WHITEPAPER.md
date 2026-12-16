@@ -428,14 +428,15 @@ were not reachable either. Nor were the free L-band sources that could
 test the prediction in section 6 sooner: UAVSAR at JPL, ALOS-2 at JAXA, and
 the ORNL DAAC. None of these was replaced with synthetic data.
 
-The first real L-band result needs only:
-
-1. Earthdata credentials, and network access to those hosts, where the
-   pipeline runs.
-2. `uv run understory inventory benchmarks/amazon-para/aoi.yaml` and
-   `build-stack` for the Pará tile already analysed here.
-3. The same per-class, per-loss-history analysis on the L-band stack, which
-   tests the prediction in section 6 directly.
+The first real L-band result needs only Earthdata credentials and a
+computer that can reach those hosts. `scripts/nisar_first_look.sh <site>`
+does the rest on that computer (README, "Run it on real NISAR data"): it
+finds 12-day NISAR GUNW pairs over one of the tiles analysed here, builds
+the stack, labels every cell with the same classes, and writes, pair by
+pair, the L-band coherence of each class beside the C-band value and the
+upper bound from the prediction in section 6 (`understory-lband check`).
+That tests the prediction directly. Its result will be tagged [REAL] here
+when it exists.
 
 ## 9. Reproduce
 
