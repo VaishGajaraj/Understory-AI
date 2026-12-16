@@ -45,7 +45,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    separates 2020 clearings from stable forest with an area under the ROC
    curve of 0.96–0.97 at all three sites, finding 62–81 % of cleared cells
    while flagging at most 1 % of stable-forest cells.
-4. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
+4. That signal comes from cells that are almost entirely cleared. At the
+   same threshold, cells 75–100 % cleared are found 72–85 % of the time,
+   but cells 30–50 % cleared only 12–21 % of the time. Partial clearing and
+   selective logging inside a ~90 m cell are mostly invisible at C-band.
+5. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
    Virginia against 0.07 in summer), so a single forest baseline would read
    the season as a change.
 
@@ -219,7 +223,31 @@ These are seasonal medians, not single pairs, and the detector works pair
 by pair, where noise is higher. They are an upper bound on what one
 seasonal number can do, not the detector's score.
 
-### 4.4 Seasons matter
+### 4.4 Partial clearing is the hard case
+
+The cells in section 4.3 are at least half cleared. Keeping the same
+threshold, we count how many closed-forest cells are found by the share of
+each cell that Hansen records as lost in 2020 (September–November):
+
+| Share of cell cleared | Pará | Oregon | Virginia |
+|---|---|---|---|
+| 75–100 % | 85 % | 76 % | 72 % |
+| 50–75 % | 30 % | 32 % | 25 % |
+| 30–50 % | 21 % | 20 % | 12 % |
+| 15–30 % | 16 % | 14 % | 6 % |
+| 5–15 % | 12 % | 9 % | 3 % |
+
+![Share of cleared cells found at a 1 % false-alarm rate, by how much of the cell was cleared in 2020, at three sites](figures/real-partial-clearing.svg)
+
+Recall falls by more than half between cells 75–100 % cleared and cells
+50–75 % cleared. Below half, a cell is found 4 to 50 times more often than
+a stable-forest cell is falsely flagged, which is a real but weak signal; part
+of it may come from cleared neighbours, since coherence was estimated over
+windows of up to 7 × 7 cells. This is where L-band has the most to prove.
+NISAR's disturbance requirement is set at more than 50 % canopy change,
+which is the regime where even C-band works; selective logging is not.
+
+### 4.5 Seasons matter
 
 Virginia's broadleaf forest has a mean 12-day coherence of 0.27 in
 December–February and 0.07 in June–August. A detector with one forest
@@ -250,7 +278,8 @@ recovery annually at the hectare scale, with 80 % classification accuracy
 for changes of more than 50 % in woody canopy cover ([NASA, NISAR mission
 requirements](https://science.nasa.gov/mission/nisar/mission-requirements)).
 Section 4.3 uses close to the same scale (0.6–0.9 ha cells) and the same
-50 % threshold, on free C-band data, with code anyone can rerun. An L-band
+50 % threshold, on free C-band data, with code anyone can rerun, and
+section 4.4 shows how recall falls below that threshold. An L-band
 product should do clearly better than this. If it does not at a given
 site, that is worth knowing early. The two are not the same test: our
 score is a ranking per cell, and NISAR's accuracy definition should be
@@ -275,7 +304,7 @@ floor. At C-band that is most tropical and summer forest. A detector should
 score both directions and report which it saw. `v1-physics` 0.2.0 does
 this, and the gain benchmark guards it in CI.
 
-**Seasonal baselines for deciduous forest.** Section 4.4 is a concrete case
+**Seasonal baselines for deciduous forest.** Section 4.5 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
 same seasonal table for any 1° tile in the global coherence data set in
 about 30 seconds, so a NISAR team can check a study area before choosing a
@@ -306,9 +335,10 @@ breaks, before anyone commits to hardware.
   to 7 × 7 cells, so the cell counts overstate the number of independent
   samples, and AUC confidence intervals would be wider than a naive count
   suggests.
-- **Only cells at least half cleared.** Partial clearings and selective
-  logging, the hardest and most interesting cases, are left out of the
-  positives. Recall on them will be lower.
+- **Partial clearing is measured, selective logging is not.** Section 4.4
+  bins cells by the share Hansen records as lost, but Hansen maps
+  stand-replacing loss at 30 m. Degradation that leaves the canopy partly
+  standing is not in the labels at all.
 - **Placeholder parameters.** The built-in per-class τ and coherence
   ceilings in `decorrelation.py` are uncited placeholders, and the critical
   baseline is a placeholder value. The fitted-priors path exists to replace

@@ -4125,6 +4125,275 @@
           }
         }
       }
+    },
+    "by_loss_share": {
+      "spring": {
+        "cell_ha": 0.767,
+        "operating_points": [
+          {
+            "target_false_alarm_rate": 0.01,
+            "threshold": 0.5,
+            "false_alarm_rate": 0.00903,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 78
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 63
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 36
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 17
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 15
+              }
+            ]
+          },
+          {
+            "target_false_alarm_rate": 0.001,
+            "threshold": 0.58,
+            "false_alarm_rate": 0.00098,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 78
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 63
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 36
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 17
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 15
+              }
+            ]
+          }
+        ]
+      },
+      "summer": {
+        "cell_ha": 0.767,
+        "operating_points": [
+          {
+            "target_false_alarm_rate": 0.01,
+            "threshold": 0.41,
+            "false_alarm_rate": 0.00841,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 78
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 63
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 36
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 17
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 15
+              }
+            ]
+          },
+          {
+            "target_false_alarm_rate": 0.001,
+            "threshold": 0.51,
+            "false_alarm_rate": 0.00081,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 78
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 63
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 36
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 17
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 15
+              }
+            ]
+          }
+        ]
+      },
+      "fall": {
+        "cell_ha": 0.767,
+        "operating_points": [
+          {
+            "target_false_alarm_rate": 0.01,
+            "threshold": 0.55,
+            "false_alarm_rate": 0.00913,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 78
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 63
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 36
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 17
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 15
+              }
+            ]
+          },
+          {
+            "target_false_alarm_rate": 0.001,
+            "threshold": 0.64,
+            "false_alarm_rate": 0.00093,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 78
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 63
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 36
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 17
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 15
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "sources": {

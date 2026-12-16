@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Real recall on partial clearings.** `detection.by_loss_share` keeps the
+  1 %-false-alarm threshold and reports recall by the share of each cell
+  cleared in 2020. In September–November, cells 75–100 % cleared are found
+  72–85 % of the time; cells 30–50 % cleared, 12–21 %. New paper figure
+  `real-partial-clearing`, embedded in the working paper.
 - **Working paper** (`docs/WHITEPAPER.md`): the code, the real C-band
   results and the synthetic benchmarks, each tagged REAL, SYNTHETIC or
   PREDICTION, and what they offer the NISAR community. `make paper` now

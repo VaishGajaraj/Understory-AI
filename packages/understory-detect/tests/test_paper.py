@@ -120,7 +120,13 @@ def _real(site: str, k: int) -> dict[str, Any]:
     histories = {
         key: history(0.05 * (i + 1) + 0.01 * k) for i, (key, _) in enumerate(paper.REAL_HISTORIES)
     }
-    return {"site": site, "groups": {"loss-history": histories}}
+    bins = [
+        {"loss_share": [0.05, 0.5], "n": 300, "recall": 0.1 + 0.01 * k, "median_cleared_ha": 0.2},
+        {"loss_share": [0.5, 1.0], "n": 300, "recall": 0.8, "median_cleared_ha": 0.6},
+    ]
+    point = {"target_false_alarm_rate": 0.01, "threshold": 0.1, "false_alarm_rate": 0.009}
+    detection = {"by_loss_share": {"fall": {"operating_points": [{**point, "bins": bins}]}}}
+    return {"site": site, "groups": {"loss-history": histories}, "detection": detection}
 
 
 def test_every_figure_is_drawn_from_reports(tmp_path: Path) -> None:

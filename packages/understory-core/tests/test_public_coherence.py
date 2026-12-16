@@ -133,3 +133,30 @@ def test_detection_scores_finds_a_gain_only_in_cleared_cells():
     for score in ("level", "change"):
         assert out["seasons"]["fall"][score][pc.STABLE]["auc"] == pytest.approx(1.0)
     assert pc.detection_scores({"fall": fall}, {pc.STABLE: stable})["status"] == "missing-class"
+
+
+def test_cell_area_shrinks_with_latitude():
+    assert pc.cell_area_ha(0.0) == pytest.approx(0.858, abs=0.002)
+    assert pc.cell_area_ha(60.0) == pytest.approx(pc.cell_area_ha(0.0) / 2, rel=1e-6)
+
+
+def test_recall_by_loss_share_bins_cells_by_how_much_was_cleared():
+    rng = np.random.default_rng(1)
+    n = 3000
+    share = np.concatenate([np.zeros(n), np.full(n, 0.2), np.full(n, 0.9)])[None, :]
+    hansen = {
+        "treecover2000": np.full(share.shape, 90.0),
+        "loss-any": share.copy(),
+        pc.CLEARING: share.copy(),
+    }
+    score = rng.normal(0.05, 0.01, share.shape)
+    score[share >= 0.5] += 1.0  # big clearings stand out, small ones do not
+    stable = share == 0
+    out = pc.recall_by_loss_share(score, hansen, stable, cell_ha=0.8)
+    point = out["operating_points"][0]
+    assert point["false_alarm_rate"] <= 0.0101
+    by_bin = {tuple(b["loss_share"]): b for b in point["bins"]}
+    assert by_bin[(0.15, 0.3)]["recall"] < 0.05
+    assert by_bin[(0.75, 1.0)]["recall"] == 1.0
+    assert by_bin[(0.75, 1.0)]["median_cleared_ha"] == pytest.approx(0.72)
+    assert "recall" not in by_bin[(0.3, 0.5)]  # no cells in that bin
