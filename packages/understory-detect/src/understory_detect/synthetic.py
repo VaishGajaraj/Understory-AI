@@ -439,3 +439,46 @@ GEOMETRY_STRESS_SCENE = SceneConfig(
 GEOMETRY_CONTROL_SCENE = GEOMETRY_STRESS_SCENE.model_copy(
     update={"b_perp_m": [40.0] * 16, "temporal_baseline_days": [12] * 16}
 )
+
+
+# --- Coherence-gain scene ----------------------------------------------------
+#
+# Set from real measurements, not from the priors: results/public-coherence
+# finds closed forest at C-band near the estimator floor at 12 days in the
+# growing season (mean 0.04-0.08), and forest cleared during 2020 at a 12-day
+# mean of 0.14-0.27 by September-November. The scene plants that: forest whose
+# true coherence is 0.06, estimated from 324 looks (the floor of the global
+# coherence data set), and clearings whose true coherence rises to 0.25.
+# A one-pass dry spell raises coherence over a patch and then goes away. The
+# numbers come from real data; the scene itself is synthetic.
+_GAIN_EVENTS = [
+    PlantedDisturbance(
+        id="clearing-a", shape="blob", center=(0.25, 0.3), size_px=10, coherence=0.25, from_step=7
+    ),
+    PlantedDisturbance(
+        id="clearing-b", shape="blob", center=(0.7, 0.25), size_px=8, coherence=0.25, from_step=9
+    ),
+    PlantedDisturbance(
+        id="clearing-c", shape="blob", center=(0.7, 0.75), size_px=12, coherence=0.2, from_step=11
+    ),
+    PlantedDisturbance(
+        id="dry-spell",
+        shape="blob",
+        center=(0.2, 0.8),
+        size_px=12,
+        coherence=0.3,
+        from_step=10,
+        persistent=False,
+    ),
+]
+
+CLEARING_GAIN_SCENE = SceneConfig(
+    n_steps=16,
+    looks=324,
+    base_coherence=0.06,
+    pixel_sigma=0.01,
+    temporal_sigma=0.01,
+    b_perp_m=[40.0] * 16,
+    temporal_baseline_days=[12] * 16,
+    disturbances=_GAIN_EVENTS,
+)

@@ -31,6 +31,12 @@ def main() -> int:
             f"v1 on stress: precision {stress_v1['event_precision']}, "
             f"recall {stress_v1['event_recall']} (expected 1.0 / 1.0)"
         )
+    both = rows.get("geometry-stress-v1-both")
+    if both and (both["event_precision"] != 1.0 or both["event_recall"] != 1.0):
+        failures.append(
+            f"two-sided v1 on stress: precision {both['event_precision']}, "
+            f"recall {both['event_recall']} (reading both directions must not cost the losses)"
+        )
     if stress_v1["suppressed_passes"] != 0:
         failures.append(f"v1 lost {stress_v1['suppressed_passes']} pass(es) to the scene guard")
     if rows["geometry-control-v1"]["f1"] < rows["geometry-control-v0"]["f1"]:

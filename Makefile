@@ -1,7 +1,7 @@
 # Uniform verbs across the whole monorepo (Python + TypeScript).
 # CI runs `make check`; muscle memory is identical in every repo.
 
-.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench paper load-test load-test-full measure-memory public-coherence
+.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench paper load-test load-test-full measure-memory public-coherence gain-bench
 
 fmt: py-fmt ts-fmt
 lint: py-lint ts-lint
@@ -48,6 +48,7 @@ GEOMETRY = benchmarks/synthetic-geometry
 geometry-bench:
 	uv run python scripts/make_geometry_bench.py
 	uv run understory-compare $(GEOMETRY)/stress-v0.yaml $(GEOMETRY)/stress-v1.yaml \
+		$(GEOMETRY)/stress-v1-both.yaml \
 		$(GEOMETRY)/control-v0.yaml $(GEOMETRY)/control-v1.yaml \
 		--out $(GEOMETRY)/reports/comparison.json
 	uv run python scripts/assert_geometry_comparison.py $(GEOMETRY)/reports/comparison.json
@@ -82,6 +83,15 @@ priors-bench:
 
 # Paper figures and Croissant metadata, drawn only from the reports the
 # benches above wrote. Run after them; --require-all fails on a missing report.
+# Loss-only vs two-sided v1-physics on clearings that raise coherence, at
+# levels measured from real Sentinel-1 data. The scene is synthetic.
+GAIN := benchmarks/synthetic-gain
+gain-bench:
+	uv run python scripts/make_gain_bench.py
+	uv run understory-compare $(GAIN)/gain-loss.yaml $(GAIN)/gain-both.yaml \
+		--out $(GAIN)/reports/comparison.json
+	uv run python scripts/assert_gain_comparison.py $(GAIN)/reports/comparison.json
+
 # Real C-band coherence by land cover and forest-loss history. Reads public
 # cloud-optimised GeoTIFFs over HTTPS; no sign-in. Not run in CI.
 public-coherence:
