@@ -7,6 +7,9 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `l2_products`: `bounds_crs` lets callers pass bounds in any CRS (e.g. a
+  lon/lat box); a miss now raises `BoundsOutsideGranuleError`, a `ValueError`
+  subclass, so callers can tell no coverage from bad arguments.
 - `understory-inject`: plants clearings of known size, shape, sub-pixel fill
   and recovery into any stack and reports detection probability, minimum
   detectable area and a threshold sweep with background false alarms

@@ -29,7 +29,16 @@ import xarray as xr
 from understory_core.ingest import _find_coordinates, _find_epsg
 
 Bounds = tuple[float, float, float, float]
-"""(xmin, ymin, xmax, ymax) in the product's own projected CRS."""
+"""(xmin, ymin, xmax, ymax), in the product's own projected CRS unless a
+``bounds_crs`` is given."""
+
+
+class BoundsOutsideGranuleError(ValueError):
+    """The requested bounds do not reach any pixel of this granule.
+
+    A ``ValueError`` so existing callers keep working; catch this subclass to
+    tell "no coverage here" apart from bad arguments.
+    """
 
 
 def windowed_coherence(first: np.ndarray, second: np.ndarray, *, window: int) -> np.ndarray:
@@ -67,15 +76,20 @@ def extract_gslc_coherence(
     polarization: str = "HH",
     frequency: str = "frequencyA",
     bounds: Bounds | None = None,
+    bounds_crs: str | None = None,
 ) -> xr.DataArray:
     """Coherence between two GSLC granules of one track, on their own grid.
 
     Estimated before any resampling, so ``window`` means the same thing for every
     pair. ``window`` is a tunable and belongs in benchmark config. Raises if the
-    two granules (or the windows read from them) are not on the same grid.
+    two granules (or the windows read from them) are not on the same grid, and
+    ``BoundsOutsideGranuleError`` if ``bounds`` miss them. ``bounds_crs`` (any
+    pyproj-readable CRS, e.g. ``"EPSG:4326"``) says what CRS ``bounds`` are in;
+    the window read is the product-CRS box that contains them.
     """
-    a, ax, ay, a_epsg = _read_layer(first, "GSLC", polarization.upper(), frequency, bounds)
-    b, bx, by, b_epsg = _read_layer(second, "GSLC", polarization.upper(), frequency, bounds)
+    layer = polarization.upper()
+    a, ax, ay, a_epsg = _read_layer(first, "GSLC", layer, frequency, bounds, bounds_crs)
+    b, bx, by, b_epsg = _read_layer(second, "GSLC", layer, frequency, bounds, bounds_crs)
     if (
         a_epsg != b_epsg
         or a.shape != b.shape
@@ -111,9 +125,15 @@ def extract_gcov_backscatter(
     polarization: str = "HHHH",
     frequency: str = "frequencyA",
     bounds: Bounds | None = None,
+    bounds_crs: str | None = None,
 ) -> xr.DataArray:
-    """One GCOV covariance term (e.g. HHHH backscatter power, linear) on its grid."""
-    values, x, y, epsg = _read_layer(path, "GCOV", polarization.upper(), frequency, bounds)
+    """One GCOV covariance term (e.g. HHHH backscatter power, linear) on its grid.
+
+    ``bounds`` and ``bounds_crs`` work as in ``extract_gslc_coherence``.
+    """
+    values, x, y, epsg = _read_layer(
+        path, "GCOV", polarization.upper(), frequency, bounds, bounds_crs
+    )
     values = values.astype(np.float32)
     values[~np.isfinite(values)] = np.nan
     return xr.DataArray(
@@ -133,13 +153,20 @@ def extract_gcov_backscatter(
 
 
 def _read_layer(
-    path: Path | str, product: str, layer: str, frequency: str, bounds: Bounds | None
+    path: Path | str,
+    product: str,
+    layer: str,
+    frequency: str,
+    bounds: Bounds | None,
+    bounds_crs: str | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, int | None]:
     with h5py.File(path, "r") as h5:
         dataset_path = _find_layer(h5, product, layer, frequency)
         dataset = cast("h5py.Dataset", h5[dataset_path])
         x, y = _find_coordinates(h5, dataset_path, dataset.shape)
         epsg = _find_epsg(h5, dataset_path)
+        if bounds is not None and bounds_crs is not None:
+            bounds = _to_product_crs(bounds, bounds_crs, epsg)
         rows, cols = _window(x, y, bounds)
         values = np.asarray(dataset[rows[0] : rows[1], cols[0] : cols[1]])
     return values, x[cols[0] : cols[1]], y[rows[0] : rows[1]], epsg
@@ -167,6 +194,17 @@ def _find_layer(h5: h5py.File, product: str, layer: str, frequency: str) -> str:
     return found[0]
 
 
+def _to_product_crs(bounds: Bounds, bounds_crs: str, epsg: int | None) -> Bounds:
+    """The product-CRS box containing ``bounds``, edges densified so curvature counts."""
+    if epsg is None:
+        raise ValueError("this granule has no EPSG code, so bounds_crs cannot be applied")
+    from pyproj import Transformer
+
+    transformer = Transformer.from_crs(bounds_crs, f"EPSG:{epsg}", always_xy=True)
+    xmin, ymin, xmax, ymax = transformer.transform_bounds(*bounds, densify_pts=21)
+    return (xmin, ymin, xmax, ymax)
+
+
 def _window(
     x: np.ndarray, y: np.ndarray, bounds: Bounds | None
 ) -> tuple[tuple[int, int], tuple[int, int]]:
@@ -179,7 +217,7 @@ def _window(
     cols = np.nonzero((x >= xmin) & (x <= xmax))[0]
     rows = np.nonzero((y >= ymin) & (y <= ymax))[0]
     if cols.size == 0 or rows.size == 0:
-        raise ValueError("bounds do not overlap this granule")
+        raise BoundsOutsideGranuleError("bounds do not overlap this granule")
     return (int(rows.min()), int(rows.max()) + 1), (int(cols.min()), int(cols.max()) + 1)
 
 
