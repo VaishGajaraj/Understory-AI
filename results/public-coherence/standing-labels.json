@@ -1,0 +1,883 @@
+{
+  "score": "two-signal watch (section 4.17), ranked against the labelled sample",
+  "designs": {
+    "clean labels": "stable through 2023 (section 4.41)",
+    "standing last year": "forest standing at the end of 2019, which includes 2020's clearing",
+    "standing last year, trimmed": "the same labels, threshold at the target plus 2019's clearing share"
+  },
+  "draws": 50,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "share of labels cleared in 2020": 0.0257,
+      "share of forest cleared in 2019": 0.0157,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01057,
+            "mean recall": 0.9132
+          },
+          "standing last year": {
+            "median false alarms": 0.00342,
+            "mean recall": 0.2565
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01185,
+            "mean recall": 0.5158
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.0016,
+            "mean recall": 0.792
+          },
+          "standing last year": {
+            "median false alarms": 0.00028,
+            "mean recall": 0.041
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00607,
+            "mean recall": 0.3952
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01024,
+            "mean recall": 0.9158
+          },
+          "standing last year": {
+            "median false alarms": 0.00326,
+            "mean recall": 0.2572
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01135,
+            "mean recall": 0.5169
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00117,
+            "mean recall": 0.7937
+          },
+          "standing last year": {
+            "median false alarms": 0.00025,
+            "mean recall": 0.0318
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00608,
+            "mean recall": 0.3842
+          }
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "share of labels cleared in 2020": 0.0156,
+      "share of forest cleared in 2019": 0.0174,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01068,
+            "mean recall": 0.6185
+          },
+          "standing last year": {
+            "median false alarms": 0.00467,
+            "mean recall": 0.3604
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01794,
+            "mean recall": 0.633
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00159,
+            "mean recall": 0.2378
+          },
+          "standing last year": {
+            "median false alarms": 0.00055,
+            "mean recall": 0.0701
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01114,
+            "mean recall": 0.5285
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01019,
+            "mean recall": 0.6154
+          },
+          "standing last year": {
+            "median false alarms": 0.00452,
+            "mean recall": 0.3583
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01724,
+            "mean recall": 0.6283
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.1725
+          },
+          "standing last year": {
+            "median false alarms": 0.0004,
+            "mean recall": 0.0436
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.0108,
+            "mean recall": 0.5241
+          }
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "share of labels cleared in 2020": 0.0147,
+      "share of forest cleared in 2019": 0.0166,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01056,
+            "mean recall": 0.6774
+          },
+          "standing last year": {
+            "median false alarms": 0.00297,
+            "mean recall": 0.442
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01526,
+            "mean recall": 0.6877
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00145,
+            "mean recall": 0.4603
+          },
+          "standing last year": {
+            "median false alarms": 0.00039,
+            "mean recall": 0.0779
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00885,
+            "mean recall": 0.6013
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00982,
+            "mean recall": 0.6696
+          },
+          "standing last year": {
+            "median false alarms": 0.00294,
+            "mean recall": 0.4515
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01593,
+            "mean recall": 0.6948
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00104,
+            "mean recall": 0.4388
+          },
+          "standing last year": {
+            "median false alarms": 0.00032,
+            "mean recall": 0.0483
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00832,
+            "mean recall": 0.5959
+          }
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "share of labels cleared in 2020": 0.0623,
+      "share of forest cleared in 2019": 0.0491,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.0108,
+            "mean recall": 0.4417
+          },
+          "standing last year": {
+            "median false alarms": 0.00166,
+            "mean recall": 0.1342
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.02163,
+            "mean recall": 0.5403
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00148,
+            "mean recall": 0.2603
+          },
+          "standing last year": {
+            "median false alarms": 0.00046,
+            "mean recall": 0.0176
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01467,
+            "mean recall": 0.5058
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00996,
+            "mean recall": 0.4311
+          },
+          "standing last year": {
+            "median false alarms": 0.00161,
+            "mean recall": 0.1283
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.0218,
+            "mean recall": 0.5455
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00111,
+            "mean recall": 0.2562
+          },
+          "standing last year": {
+            "median false alarms": 0.00033,
+            "mean recall": 0.0115
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01485,
+            "mean recall": 0.5066
+          }
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "share of labels cleared in 2020": 0.0119,
+      "share of forest cleared in 2019": 0.0106,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01091,
+            "mean recall": 0.582
+          },
+          "standing last year": {
+            "median false alarms": 0.00372,
+            "mean recall": 0.4203
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01165,
+            "mean recall": 0.5493
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00148,
+            "mean recall": 0.4214
+          },
+          "standing last year": {
+            "median false alarms": 0.00019,
+            "mean recall": 0.0834
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00451,
+            "mean recall": 0.4458
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01031,
+            "mean recall": 0.5807
+          },
+          "standing last year": {
+            "median false alarms": 0.00337,
+            "mean recall": 0.4136
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01088,
+            "mean recall": 0.5457
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00116,
+            "mean recall": 0.4192
+          },
+          "standing last year": {
+            "median false alarms": 0.00014,
+            "mean recall": 0.0647
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00422,
+            "mean recall": 0.4437
+          }
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "share of labels cleared in 2020": 0.0016,
+      "share of forest cleared in 2019": 0.0022,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01067,
+            "mean recall": 0.618
+          },
+          "standing last year": {
+            "median false alarms": 0.00973,
+            "mean recall": 0.5959
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01188,
+            "mean recall": 0.6197
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00159,
+            "mean recall": 0.4777
+          },
+          "standing last year": {
+            "median false alarms": 0.00102,
+            "mean recall": 0.3316
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00296,
+            "mean recall": 0.482
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01053,
+            "mean recall": 0.6181
+          },
+          "standing last year": {
+            "median false alarms": 0.00913,
+            "mean recall": 0.5905
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01111,
+            "mean recall": 0.6133
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.0012,
+            "mean recall": 0.4712
+          },
+          "standing last year": {
+            "median false alarms": 0.00051,
+            "mean recall": 0.2952
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00261,
+            "mean recall": 0.4649
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "share of labels cleared in 2020": 0.0101,
+      "share of forest cleared in 2019": 0.0118,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01072,
+            "mean recall": 0.8023
+          },
+          "standing last year": {
+            "median false alarms": 0.00487,
+            "mean recall": 0.4608
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01427,
+            "mean recall": 0.6768
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00148,
+            "mean recall": 0.6459
+          },
+          "standing last year": {
+            "median false alarms": 0.00036,
+            "mean recall": 0.1132
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00729,
+            "mean recall": 0.5407
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00984,
+            "mean recall": 0.7959
+          },
+          "standing last year": {
+            "median false alarms": 0.00482,
+            "mean recall": 0.4462
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01358,
+            "mean recall": 0.6732
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.0011,
+            "mean recall": 0.6417
+          },
+          "standing last year": {
+            "median false alarms": 0.00027,
+            "mean recall": 0.0734
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.007,
+            "mean recall": 0.5245
+          }
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "share of labels cleared in 2020": 0.022,
+      "share of forest cleared in 2019": 0.0156,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01086,
+            "mean recall": 0.7581
+          },
+          "standing last year": {
+            "median false alarms": 0.00261,
+            "mean recall": 0.3559
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01219,
+            "mean recall": 0.6353
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00163,
+            "mean recall": 0.5496
+          },
+          "standing last year": {
+            "median false alarms": 0.00023,
+            "mean recall": 0.0565
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00593,
+            "mean recall": 0.5029
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00991,
+            "mean recall": 0.7528
+          },
+          "standing last year": {
+            "median false alarms": 0.00249,
+            "mean recall": 0.3455
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01135,
+            "mean recall": 0.6276
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00116,
+            "mean recall": 0.5337
+          },
+          "standing last year": {
+            "median false alarms": 0.00022,
+            "mean recall": 0.0456
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.00582,
+            "mean recall": 0.4967
+          }
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "share of labels cleared in 2020": 0.0218,
+      "share of forest cleared in 2019": 0.0217,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01028,
+            "mean recall": 0.4126
+          },
+          "standing last year": {
+            "median false alarms": 0.00605,
+            "mean recall": 0.2116
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.02192,
+            "mean recall": 0.4315
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.0016,
+            "mean recall": 0.1431
+          },
+          "standing last year": {
+            "median false alarms": 0.00085,
+            "mean recall": 0.0306
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01522,
+            "mean recall": 0.3609
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01009,
+            "mean recall": 0.4158
+          },
+          "standing last year": {
+            "median false alarms": 0.00582,
+            "mean recall": 0.1976
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.02208,
+            "mean recall": 0.4252
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00109,
+            "mean recall": 0.103
+          },
+          "standing last year": {
+            "median false alarms": 0.00069,
+            "mean recall": 0.0204
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01497,
+            "mean recall": 0.3546
+          }
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "share of labels cleared in 2020": 0.0288,
+      "share of forest cleared in 2019": 0.0396,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01049,
+            "mean recall": 0.3918
+          },
+          "standing last year": {
+            "median false alarms": 0.00497,
+            "mean recall": 0.2214
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.03939,
+            "mean recall": 0.518
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00139,
+            "mean recall": 0.1602
+          },
+          "standing last year": {
+            "median false alarms": 0.00037,
+            "mean recall": 0.0437
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.03083,
+            "mean recall": 0.4757
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01017,
+            "mean recall": 0.3882
+          },
+          "standing last year": {
+            "median false alarms": 0.0046,
+            "mean recall": 0.2114
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.03886,
+            "mean recall": 0.5161
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.0012,
+            "mean recall": 0.1567
+          },
+          "standing last year": {
+            "median false alarms": 0.00023,
+            "mean recall": 0.0325
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.03041,
+            "mean recall": 0.4786
+          }
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "share of labels cleared in 2020": 0.0179,
+      "share of forest cleared in 2019": 0.0184,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01009,
+            "mean recall": 0.4012
+          },
+          "standing last year": {
+            "median false alarms": 0.00547,
+            "mean recall": 0.2417
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01927,
+            "mean recall": 0.4524
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00142,
+            "mean recall": 0.1571
+          },
+          "standing last year": {
+            "median false alarms": 0.00051,
+            "mean recall": 0.0486
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01232,
+            "mean recall": 0.3748
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01021,
+            "mean recall": 0.3995
+          },
+          "standing last year": {
+            "median false alarms": 0.00512,
+            "mean recall": 0.2413
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01829,
+            "mean recall": 0.4481
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00116,
+            "mean recall": 0.1345
+          },
+          "standing last year": {
+            "median false alarms": 0.00035,
+            "mean recall": 0.0356
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.0115,
+            "mean recall": 0.3677
+          }
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "share of labels cleared in 2020": 0.0358,
+      "share of forest cleared in 2019": 0.0185,
+      "trials": [
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01046,
+            "mean recall": 0.2062
+          },
+          "standing last year": {
+            "median false alarms": 0.00554,
+            "mean recall": 0.0968
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01669,
+            "mean recall": 0.2124
+          }
+        },
+        {
+          "labelled cells": 4000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00136,
+            "mean recall": 0.054
+          },
+          "standing last year": {
+            "median false alarms": 0.00065,
+            "mean recall": 0.0188
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01016,
+            "mean recall": 0.1558
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01016,
+            "mean recall": 0.2034
+          },
+          "standing last year": {
+            "median false alarms": 0.00542,
+            "mean recall": 0.0956
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.0163,
+            "mean recall": 0.2082
+          }
+        },
+        {
+          "labelled cells": 16000,
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00104,
+            "mean recall": 0.0366
+          },
+          "standing last year": {
+            "median false alarms": 0.00051,
+            "mean recall": 0.0131
+          },
+          "standing last year, trimmed": {
+            "median false alarms": 0.01078,
+            "mean recall": 0.1605
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

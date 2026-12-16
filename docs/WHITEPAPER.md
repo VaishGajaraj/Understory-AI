@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.42.
+can start with the recipe in section 4.43.
 
 ## Abstract
 
@@ -268,6 +268,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     0.1 % the two-signal watch's false alarms are 3.6–4.6 times the
     target, because labelled cells are ranked against themselves
     (section 4.41).
+43. Labels from forest still standing last year include the year's
+    clearing, and at a strict rate that is enough to set the threshold
+    among the clearings: mean recall falls from 57 % to 31 % at 1 % and
+    from 35 % to 6 % at 0.1 %. Strict-rate recall needs stable forest
+    checked for the year being watched (section 4.42).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -2870,9 +2875,67 @@ threshold [PREDICTION, untested at L-band]. The result is
 `understory-label-budget`, which also gives 0.3 % and the 90th
 percentile of false alarms over the draws.
 
-### 4.42 Putting it together: a recipe, and what each choice costs
+### 4.42 Do the labels a user really has hold a strict rate?
 
-Sections 4.1–4.41 each answered one question. Together they give a recipe
+Section 4.41's labels were forest that Hansen records as standing
+through 2023. Someone watching 2020 has only forest standing at the end
+of 2019, and that still holds 2020's clearings. They score far above
+stable forest, so even a few in the sample sit in the tail where a
+strict threshold is set. We drew 16,000 cells, 50 times, from forest
+standing at the end of 2019 (the watched forest of section 4.19) and set
+the two-signal watch's threshold on them, at the target rate and at the
+target plus 2019's clearing share (section 4.40) [REAL]:
+
+| Site | Labels cleared in 2020 | Recall at 1 %: clean labels → standing last year (false alarms) | Recall at 0.1 %: clean labels → standing last year (false alarms) | At 0.1 %, threshold raised by 2019's clearing (false alarms) |
+|---|---|---|---|---|
+| Congo basin, DR Congo | 0.2 % | 62 % → 59 % (0.91 %) | 47 % → 30 % (0.051 %) | 46 % (0.26 %) |
+| Chiquitania, Bolivia | 1.0 % | 80 % → 45 % (0.48 %) | 64 % → 7 % (0.027 %) | 52 % (0.70 %) |
+| Central Kalimantan | 1.2 % | 58 % → 41 % (0.34 %) | 42 % → 6 % (0.014 %) | 44 % (0.42 %) |
+| Virginia | 1.5 % | 67 % → 45 % (0.29 %) | 44 % → 5 % (0.032 %) | 60 % (0.83 %) |
+| Oregon Coast Range | 1.6 % | 62 % → 36 % (0.45 %) | 17 % → 4 % (0.040 %) | 52 % (1.08 %) |
+| Mosquitia, Honduras | 1.8 % | 40 % → 24 % (0.51 %) | 13 % → 4 % (0.035 %) | 37 % (1.15 %) |
+| Sweden, boreal | 2.2 % | 42 % → 20 % (0.58 %) | 10 % → 2 % (0.069 %) | 35 % (1.50 %) |
+| Alberta, boreal | 2.2 % | 75 % → 35 % (0.25 %) | 53 % → 5 % (0.022 %) | 50 % (0.58 %) |
+| Pará, Brazil | 2.6 % | 92 % → 26 % (0.33 %) | 79 % → 3 % (0.025 %) | 38 % (0.61 %) |
+| Georgia, pine | 2.9 % | 39 % → 21 % (0.46 %) | 16 % → 3 % (0.023 %) | 48 % (3.04 %) |
+| Petén, Guatemala | 3.6 % | 20 % → 10 % (0.54 %) | 4 % → 1 % (0.051 %) | 16 % (1.08 %) |
+| Riau, Sumatra | 6.2 % | 43 % → 13 % (0.16 %) | 26 % → 1 % (0.033 %) | 51 % (1.49 %) |
+
+False alarms are the median over the draws, on stable forest. With
+clean labels they are within a fifth of the target at every site.
+
+What this shows:
+
+- **Labels from forest standing last year are little better than no
+  labels.** At 1 % mean recall falls from 57 % to 31 %, about the 33 %
+  of the self-set watch in section 4.39, and false alarms fall to
+  0.16–0.91 %. A sample of the watched forest is a small copy of it, so
+  the threshold it sets is the self-set threshold.
+- **At 0.1 % they find almost nothing.** Mean recall falls from 35 % to
+  6 %, and to 1–7 % at every site but the Congo basin. Even there,
+  where 0.16 % of the labels are the year's clearing, recall falls by a
+  third: about 26 cleared cells among 16,000 outnumber the 16 that set
+  a 0.1 % threshold.
+- **Raising the threshold's rate by last year's clearing is section
+  4.40 again.** Recall comes back to a mean of 44 %, but false alarms
+  are 0.26–3.0 %, 3–30 times the target.
+
+**What it means.** The recall section 4.37 reports at strict rates,
+and section 4.41's label counts, assume stable forest known to have
+stood through the year being watched. A monitor can have that only
+after the fact: when a later loss map is out, or for cells someone has
+checked on this year's cloud-free optical images. Until then, a strict
+threshold set on last year's forest map gives the recall of a no-label
+watch. So a strict-rate alert needs labels that are checked for the
+current year, and a validation that sets its threshold on stable forest
+known after the fact will report recall a monitor cannot reach at the
+time [PREDICTION, untested at L-band]. The result is
+`results/public-coherence/standing-labels.json`, written by
+`understory-standing-labels`, which also gives 4,000 labelled cells.
+
+### 4.43 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.42 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2909,6 +2972,7 @@ step measured on the twelve sites [REAL]:
 | Stricter, with no labels | Do not lower a self-set watch's budget to cut false alarms; it caps alerts | A 1 % budget already gives 0.16–0.85 % false alarms on stable forest | At a 0.1 % budget mean recall is 6 %, against 34 % with labels | 4.39 |
 | A budget with no labels | Add last year's clearing share to the target, and report the result as a budget, not a false-alarm rate; label about 1,000 stable cells for a strict rate | At a 1 % target, mean recall 33 % to 57 %, the labelled watch's figure | False alarms on stable forest 1.06–3.6 % at nine sites; at a 0.1 % target, 2–29 times the target | 4.40 |
 | How many labels | Label about 15 divided by the rate of stable cells, scattered across the region: 1,000 at 1 %, 16,000 at 0.1 %; rank and threshold on them | Within a factor of two of the target in 93–100 % of draws at every site, with fully labelled recall | 1,000 cells at 0.1 % give 3.6–4.6 times the target; ranking on one half and setting on the other holds the rate but finds 13 % | 4.41 |
+| Which labels | Set a strict threshold on stable forest checked for the year being watched, from optical images or a later loss map | Keeps section 4.41's recall | Forest standing last year holds the year's clearing: mean recall 57 % to 31 % at 1 % and 35 % to 6 % at 0.1 % | 4.42 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
