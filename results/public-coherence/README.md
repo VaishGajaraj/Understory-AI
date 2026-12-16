@@ -464,6 +464,11 @@ earlier seasons.
     half gains 4.1 points of the other half's loss area on average and
     never loses more than 0.9; always using the ring gains 2.5 and can
     lose 15.9 (`clean-up-choice.json`).
+45. **Without labels the clean-up step cannot be chosen safely yet.** A
+    rule using the share of top-1 % alerts that are lone cells, with its
+    cut-off tuned on the other sites, gains 3.2 points of loss area on
+    average (patch filter alone 2.7) and loses up to 9.5 (Sweden). Only
+    the Congo basin stands out, at 31–48 % lone (`label-free-choice.json`).
 
 ## What this means for the detector
 

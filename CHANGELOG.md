@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Choosing the clean-up step with no labels.** `understory-label-free-choice`
+  tests a rule that needs no loss map: use the ring where the share of
+  the top-1 % alerts that are lone cells passes a cut-off tuned on other
+  sites, else the patch filter. It gains 3.2 points of loss area on
+  average against 2.7 for the patch filter alone, and loses up to 9.5;
+  labels for half the tile gain 4.1. Whitepaper section 4.30 and finding
+  31; the recipe moves to section 4.31.
 - **Who can use sections 4.27–4.29.** The whitepaper's "why this
   matters" list gains lessons 15 and 16 (cell recall is not area found;
   choose clean-up steps on local labels), section 6 gains two

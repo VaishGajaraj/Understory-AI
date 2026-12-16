@@ -50,6 +50,7 @@ understory-cell-size = "understory_core.cell_size:main"
 understory-loss-area = "understory_core.loss_area:main"
 understory-grow-alerts = "understory_core.grow_alerts:main"
 understory-clean-up-choice = "understory_core.clean_up_choice:main"
+understory-label-free-choice = "understory_core.label_free_choice:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

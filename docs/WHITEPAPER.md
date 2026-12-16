@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.30.
+can start with the recipe in section 4.31.
 
 ## Abstract
 
@@ -200,6 +200,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     average, at the same false alarms, and never loses more than 1 point.
     Using one step everywhere gains less and can lose up to 16 points
     (section 4.29).
+31. Without any loss labels the clean-up step cannot be chosen safely
+    yet. A rule that reads how often the strongest alerts are lone cells,
+    tuned on the other sites, gains 3.2 points of loss area on average,
+    little more than always using the patch filter (2.7), and loses 9.5
+    on one half of Sweden. It does single out the Congo basin, where more
+    than 30 % of top alerts are lone cells and the ring is the right step
+    (section 4.30).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community four
@@ -1973,9 +1980,56 @@ over from C-band to NISAR's L-band is untested [PREDICTION, untested].
 The result is `results/public-coherence/clean-up-choice.json`, written by
 `understory-clean-up-choice`.
 
-### 4.30 Putting it together: a recipe, and what each choice costs
+### 4.30 Can the clean-up step be chosen without labels?
 
-Sections 4.1–4.29 each answered one question. Together they give a recipe
+Section 4.29 needs a loss map for part of the region. Many places that
+most need monitoring have no recent one, so this section looks for a
+rule that needs none [REAL]. The patch filter helps where false alarms
+are lone cells and clearings are blocks; the ring helps where clearings
+are small plots with a strong centre. One number that needs no labels
+might tell these apart: among the watch's top 1 % of scores over closed
+forest (from a tree-cover map, not a loss map), the share with no other
+top-1 % cell among their eight neighbours. The rule uses the ring where
+that share is at least a cut-off and the patch filter elsewhere. For
+each site, the cut-off is the one that gives the most loss area on the
+other eleven sites' half tiles, and it is then scored on this site's two
+halves, exactly as in section 4.29.
+
+| Policy | Gain in loss area over no step, mean | Worst half | Halves losing over half a point |
+|---|---|---|---|
+| Labels for the other half (section 4.29) | 4.1 points | −0.9 | 3 of 24 |
+| Label-free rule, cut-off from other sites | 3.2 points | −9.5 (Sweden) | 5 of 24 |
+| Always the patch filter | 2.7 points | −4.5 (Congo basin) | 4 of 24 |
+| Always the ring | 2.5 points | −15.9 (Oregon) | 6 of 24 |
+| Best step, known in hindsight | 5.3 points | 0 | 0 of 24 |
+
+- **The number does separate one kind of forest.** In the Congo basin
+  31–48 % of the top alerts are lone cells; on every other half it is
+  3–20 %. There the ring is the right step and the patch filter loses
+  clearings, and the rule gets it right.
+- **Below that, it does not choose well.** Among the other halves the
+  number is no guide: Sweden's halves (11 %) lose with the ring, while
+  Kalimantan's western half (20 %) and Mosquitia's eastern half (18 %)
+  gain with it. With Sweden left out, the other sites put the cut-off at
+  10 %, so the rule uses the ring on both of Sweden's halves and loses 4
+  and 9.5 points.
+- **The gain over the simplest choice is small.** On average the rule
+  adds half a point to always using the patch filter, and its worst half
+  is twice as bad.
+
+**What it means.** Labels cannot yet be replaced by this rule. With no
+loss map, the patch filter is the safer default except where a third or
+more of the strongest alerts are lone cells, as in the Congo basin's
+smallholder forest, where the ring is. A small labelled area remains the
+most useful thing a regional user can bring (section 4.29). A better
+label-free measure may exist; this one is the simplest that follows from
+how the two steps work. The result is
+`results/public-coherence/label-free-choice.json`, written by
+`understory-label-free-choice`.
+
+### 4.31 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.30 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2001,6 +2055,7 @@ step measured on the twelve sites [REAL]:
 | Comparing with alert products | Report the share of loss area flagged, weighting each cell by how much of it was lost | A number to set beside a product's accuracy report: 23–82 % across the sites, mean 50 % | 5–14 points below cell recall at ten sites; partly cleared cells are mostly missed | 4.27 |
 | Clearing edges | Flag cells touching an alert at a looser threshold (95 % of stable forest), raising the strict one to hold 1 % false alarms | 1–10 more points of loss area at nine sites; helps the Congo basin, where the patch filter hurts | 4–9 points fewer in Oregon, Sweden and Petén; the connected textbook version cannot hold the rate at most sites | 4.28 |
 | Which clean-up step | Choose among none, a 4-cell minimum and a one-cell ring on labelled ground about the size of the watched area | 4.1 points more loss area on average, never more than 1 point lost | Needs a loss map for part of the region; with none, use no step and give up about 4 points | 4.29 |
+| Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 10; labels do better | 4.30 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 
