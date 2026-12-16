@@ -654,6 +654,12 @@ earlier seasons.
     forest watch cut to the same number of alerts comes within 3 points
     or does better at 21 of 23 tiles with alerts (Congo 53 %, Sabah
     76 %). Recall falls, often by half (`edge-watch.json`).
+79. **The decay grade picks better alerts, not just fewer.** Against a
+    whole-forest watch cut to send as many alerts, the high-grade half
+    is 6–19 points more real at 11 of the 13 tiles where the grade
+    works (Pará 98 % against 79 %) and finds more clearing at 12. Where
+    the grade fails the cut budget wins (Mato Grosso 66 % against 49 %),
+    and in Sabah it wins by 8 points (`grade-vs-budget.json`).
 
 ## What this means for the detector
 

@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Decay grade against a cut budget.** `understory-grade-vs-budget`
+  compares the section 4.59 high grade with the section 4.19 watch cut
+  to send as many alerts, at 24 tiles, against a prediction committed
+  first (whitepaper section 4.64, finding 65, lesson 39). Where the
+  grade works it is cleaner at 11 of 13 tiles and finds more at 12;
+  where it fails, a cut budget is better. The recipe is now section
+  4.65.
 - **Watching near earlier clearing.** `understory-edge-watch` runs the
   section 4.19 watch on all forest and on forest within 2 or 5 cells of
   pre-2020 loss at 24 tiles, with controls for the number of alerts
