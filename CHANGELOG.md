@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A third signal, tested.** `understory-two-signal-watch` now also reads
+  the VV backscatter drop and reports a three-signal watch. It moves mean
+  recall from 56.5 % to 57.0 %, helping Riau and the Congo basin and
+  costing a few points in conifer and pine. Whitepaper section 4.17.
 - **The best no-labels rule so far.** `understory-two-signal-sequential`
   sets each season's threshold on the watched forest over coherence and
   the VH backscatter drop, dropping cells already flagged. Mean recall

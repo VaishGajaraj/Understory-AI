@@ -46,3 +46,15 @@ def test_too_few_cells_is_reported():
     ranks = tw.signal_ranks(coherence, vh, stable)
     out = tw.compare(tw.watch_scores(ranks), stable, cleared & False, np.ones(shape, bool))
     assert out == {"status": "too-few-cells"}
+
+
+def test_third_signal_adds_vv_scores_only_when_given():
+    _, shape, cleared, later, stable, coherence, vh = _scene(3)
+    assert "three watch" not in tw.watch_scores(tw.signal_ranks(coherence, vh, stable))
+    vv = {s: v + 0.0 for s, v in vh.items()}
+    vv["summer"] = vv["summer"] - 6.0 * cleared
+    ranks = tw.signal_ranks(coherence, vh, stable, vv)
+    out = tw.compare(tw.watch_scores(ranks), stable, cleared, np.ones(shape, bool))
+    assert out["vv-drop watch"] > 0.9
+    assert out["three watch"] > 0.8
+    assert out["both watch"] < 0.1

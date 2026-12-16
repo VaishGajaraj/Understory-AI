@@ -1033,14 +1033,23 @@ alarms on stable forest.
   some forest cleared in 2021–2023 may already have been degraded or
   burned in 2020, which neither signal can tell apart from clearing. At
   the other eleven sites the share is 0.2–1.8 %.
+- **A third signal, the VV backscatter drop, adds half a point.**
+  Watching it beside the other two moves mean recall from 56.5 % to
+  57.0 %. It helps in Riau (43 % to 53 %), the Congo basin (61 % to 68 %)
+  and Petén (20 % to 24 %), and costs 2–4 points in Oregon, Georgia and
+  Alberta. Two signals are the better default. On NISAR the like-polarised
+  channel over most land is HH, not VV, so this says little about it
+  until HH is tested.
 
 So the second signal does what the season watch did for timing: it
 turns the method's failure cases (the Congo basin, Mosquitia, Petén and
 Chiquitania) into partial successes, at a cost only in managed conifer.
 NISAR delivers both coherence and
-backscatter at L-band, where VH backscatter is more sensitive to woody
-biomass, so the combined watch is the first rule to rerun on NISAR data
-[PREDICTION, untested]. The result is
+backscatter at L-band. Over most land its polarisations are HH and HV,
+so the cross-polarised drop there is in HV, which at L-band is more
+sensitive to woody biomass than at C-band; the combined watch, with HV in
+place of VH, is the first rule to rerun on NISAR data [PREDICTION,
+untested]. The result is
 `results/public-coherence/two-signal-watch.json`, written by
 `understory-two-signal-watch`.
 
