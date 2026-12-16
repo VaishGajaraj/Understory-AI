@@ -1,0 +1,1706 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget on the watched forest (section 4.19)",
+  "zones": "forest within 2 or 5 cells (~90 m each) of Hansen loss before 2020",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2781,
+        "false alarms on watched stable forest": 0.00242,
+        "alerts on 2020 clearing": 6291,
+        "false alarms": 1808,
+        "real share": 0.7768
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.2152,
+        "share of 2020 clearing inside": 0.3152,
+        "share of 2020 clearing found": 0.0525,
+        "false alarms on watched stable forest": 0.00322,
+        "alerts on 2020 clearing": 1187,
+        "false alarms": 423,
+        "real share": 0.7373
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0465,
+        "share of forest watched": 0.2152,
+        "share of 2020 clearing inside": 0.3152,
+        "share of 2020 clearing found": 0.2057,
+        "false alarms on watched stable forest": 0.01692,
+        "alerts on 2020 clearing": 4653,
+        "false alarms": 2219,
+        "real share": 0.6771
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00215,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0624,
+        "false alarms on watched stable forest": 0.00044,
+        "alerts on 2020 clearing": 1412,
+        "false alarms": 330,
+        "real share": 0.8106
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.4897,
+        "share of 2020 clearing inside": 0.6488,
+        "share of 2020 clearing found": 0.1309,
+        "false alarms on watched stable forest": 0.00267,
+        "alerts on 2020 clearing": 2961,
+        "false alarms": 891,
+        "real share": 0.7687
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0204,
+        "share of forest watched": 0.4897,
+        "share of 2020 clearing inside": 0.6488,
+        "share of 2020 clearing found": 0.251,
+        "false alarms on watched stable forest": 0.00613,
+        "alerts on 2020 clearing": 5679,
+        "false alarms": 2045,
+        "real share": 0.7352
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.0049,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1382,
+        "false alarms on watched stable forest": 0.00111,
+        "alerts on 2020 clearing": 3126,
+        "false alarms": 832,
+        "real share": 0.7898
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.3849,
+        "false alarms on watched stable forest": 0.00373,
+        "alerts on 2020 clearing": 3561,
+        "false alarms": 1943,
+        "real share": 0.647
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.39,
+        "share of 2020 clearing inside": 0.6225,
+        "share of 2020 clearing found": 0.1844,
+        "false alarms on watched stable forest": 0.00239,
+        "alerts on 2020 clearing": 1706,
+        "false alarms": 446,
+        "real share": 0.7928
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0256,
+        "share of forest watched": 0.39,
+        "share of 2020 clearing inside": 0.6225,
+        "share of 2020 clearing found": 0.3579,
+        "false alarms on watched stable forest": 0.01042,
+        "alerts on 2020 clearing": 3311,
+        "false alarms": 1946,
+        "real share": 0.6298
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.0039,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1727,
+        "false alarms on watched stable forest": 0.00111,
+        "alerts on 2020 clearing": 1598,
+        "false alarms": 579,
+        "real share": 0.734
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.7334,
+        "share of 2020 clearing inside": 0.9395,
+        "share of 2020 clearing found": 0.3167,
+        "false alarms on watched stable forest": 0.00302,
+        "alerts on 2020 clearing": 2930,
+        "false alarms": 1118,
+        "real share": 0.7238
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0136,
+        "share of forest watched": 0.7334,
+        "share of 2020 clearing inside": 0.9395,
+        "share of 2020 clearing found": 0.3975,
+        "false alarms on watched stable forest": 0.00484,
+        "alerts on 2020 clearing": 3677,
+        "false alarms": 1790,
+        "real share": 0.6726
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00733,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.3081,
+        "false alarms on watched stable forest": 0.00235,
+        "alerts on 2020 clearing": 2850,
+        "false alarms": 1224,
+        "real share": 0.6996
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4915,
+        "false alarms on watched stable forest": 0.00231,
+        "alerts on 2020 clearing": 3664,
+        "false alarms": 1024,
+        "real share": 0.7816
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.5057,
+        "share of 2020 clearing inside": 0.6334,
+        "share of 2020 clearing found": 0.266,
+        "false alarms on watched stable forest": 0.00188,
+        "alerts on 2020 clearing": 1983,
+        "false alarms": 395,
+        "real share": 0.8339
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0198,
+        "share of forest watched": 0.5057,
+        "share of 2020 clearing inside": 0.6334,
+        "share of 2020 clearing found": 0.4129,
+        "false alarms on watched stable forest": 0.00659,
+        "alerts on 2020 clearing": 3078,
+        "false alarms": 1386,
+        "real share": 0.6895
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00506,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2728,
+        "false alarms on watched stable forest": 0.00099,
+        "alerts on 2020 clearing": 2034,
+        "false alarms": 438,
+        "real share": 0.8228
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.8772,
+        "share of 2020 clearing inside": 0.9573,
+        "share of 2020 clearing found": 0.4471,
+        "false alarms on watched stable forest": 0.00208,
+        "alerts on 2020 clearing": 3333,
+        "false alarms": 797,
+        "real share": 0.807
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0114,
+        "share of forest watched": 0.8772,
+        "share of 2020 clearing inside": 0.9573,
+        "share of 2020 clearing found": 0.4927,
+        "false alarms on watched stable forest": 0.00252,
+        "alerts on 2020 clearing": 3673,
+        "false alarms": 967,
+        "real share": 0.7916
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00877,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4478,
+        "false alarms on watched stable forest": 0.00185,
+        "alerts on 2020 clearing": 3338,
+        "false alarms": 822,
+        "real share": 0.8024
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1209,
+        "false alarms on watched stable forest": 0.00161,
+        "alerts on 2020 clearing": 1541,
+        "false alarms": 223,
+        "real share": 0.8736
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.5185,
+        "share of 2020 clearing inside": 0.4776,
+        "share of 2020 clearing found": 0.0576,
+        "false alarms on watched stable forest": 0.00219,
+        "alerts on 2020 clearing": 734,
+        "false alarms": 142,
+        "real share": 0.8379
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0193,
+        "share of forest watched": 0.5185,
+        "share of 2020 clearing inside": 0.4776,
+        "share of 2020 clearing found": 0.11,
+        "false alarms on watched stable forest": 0.00433,
+        "alerts on 2020 clearing": 1402,
+        "false alarms": 280,
+        "real share": 0.8335
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00519,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0592,
+        "false alarms on watched stable forest": 0.00103,
+        "alerts on 2020 clearing": 754,
+        "false alarms": 143,
+        "real share": 0.8406
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.8233,
+        "share of 2020 clearing inside": 0.8203,
+        "share of 2020 clearing found": 0.0974,
+        "false alarms on watched stable forest": 0.00185,
+        "alerts on 2020 clearing": 1242,
+        "false alarms": 206,
+        "real share": 0.8577
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0121,
+        "share of forest watched": 0.8233,
+        "share of 2020 clearing inside": 0.8203,
+        "share of 2020 clearing found": 0.1193,
+        "false alarms on watched stable forest": 0.00211,
+        "alerts on 2020 clearing": 1520,
+        "false alarms": 235,
+        "real share": 0.8661
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00823,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0984,
+        "false alarms on watched stable forest": 0.00139,
+        "alerts on 2020 clearing": 1254,
+        "false alarms": 192,
+        "real share": 0.8672
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4843,
+        "false alarms on watched stable forest": 0.00243,
+        "alerts on 2020 clearing": 3753,
+        "false alarms": 1355,
+        "real share": 0.7347
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.5052,
+        "share of 2020 clearing inside": 0.5238,
+        "share of 2020 clearing found": 0.1845,
+        "false alarms on watched stable forest": 0.00333,
+        "alerts on 2020 clearing": 1430,
+        "false alarms": 867,
+        "real share": 0.6226
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0198,
+        "share of forest watched": 0.5052,
+        "share of 2020 clearing inside": 0.5238,
+        "share of 2020 clearing found": 0.2377,
+        "false alarms on watched stable forest": 0.00945,
+        "alerts on 2020 clearing": 1842,
+        "false alarms": 2459,
+        "real share": 0.4283
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00505,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2782,
+        "false alarms on watched stable forest": 0.00079,
+        "alerts on 2020 clearing": 2156,
+        "false alarms": 441,
+        "real share": 0.8302
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.794,
+        "share of 2020 clearing inside": 0.7718,
+        "share of 2020 clearing found": 0.3249,
+        "false alarms on watched stable forest": 0.00305,
+        "alerts on 2020 clearing": 2518,
+        "false alarms": 1315,
+        "real share": 0.6569
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0126,
+        "share of forest watched": 0.794,
+        "share of 2020 clearing inside": 0.7718,
+        "share of 2020 clearing found": 0.3501,
+        "false alarms on watched stable forest": 0.00463,
+        "alerts on 2020 clearing": 2713,
+        "false alarms": 1998,
+        "real share": 0.5759
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00794,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4117,
+        "false alarms on watched stable forest": 0.00161,
+        "alerts on 2020 clearing": 3190,
+        "false alarms": 895,
+        "real share": 0.7809
+      }
+    },
+    {
+      "site": "congo-basin",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.5688,
+        "false alarms on watched stable forest": 0.00845,
+        "alerts on 2020 clearing": 1096,
+        "false alarms": 9866,
+        "real share": 0.1
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.1009,
+        "share of 2020 clearing inside": 0.9133,
+        "share of 2020 clearing found": 0.3083,
+        "false alarms on watched stable forest": 0.00284,
+        "alerts on 2020 clearing": 594,
+        "false alarms": 255,
+        "real share": 0.6996
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0991,
+        "share of forest watched": 0.1009,
+        "share of 2020 clearing inside": 0.9133,
+        "share of 2020 clearing found": 0.6679,
+        "false alarms on watched stable forest": 0.07481,
+        "alerts on 2020 clearing": 1287,
+        "false alarms": 6719,
+        "real share": 0.1608
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00101,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2854,
+        "false alarms on watched stable forest": 0.00041,
+        "alerts on 2020 clearing": 550,
+        "false alarms": 482,
+        "real share": 0.5329
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.2731,
+        "share of 2020 clearing inside": 0.9844,
+        "share of 2020 clearing found": 0.4909,
+        "false alarms on watched stable forest": 0.00562,
+        "alerts on 2020 clearing": 946,
+        "false alarms": 1643,
+        "real share": 0.3654
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0366,
+        "share of forest watched": 0.2731,
+        "share of 2020 clearing inside": 0.9844,
+        "share of 2020 clearing found": 0.6653,
+        "false alarms on watched stable forest": 0.02895,
+        "alerts on 2020 clearing": 1282,
+        "false alarms": 8470,
+        "real share": 0.1315
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00273,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4209,
+        "false alarms on watched stable forest": 0.00176,
+        "alerts on 2020 clearing": 811,
+        "false alarms": 2058,
+        "real share": 0.2827
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.5231,
+        "false alarms on watched stable forest": 0.00415,
+        "alerts on 2020 clearing": 4959,
+        "false alarms": 3353,
+        "real share": 0.5966
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.2635,
+        "share of 2020 clearing inside": 0.5699,
+        "share of 2020 clearing found": 0.1694,
+        "false alarms on watched stable forest": 0.00346,
+        "alerts on 2020 clearing": 1606,
+        "false alarms": 643,
+        "real share": 0.7141
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0379,
+        "share of forest watched": 0.2635,
+        "share of 2020 clearing inside": 0.5699,
+        "share of 2020 clearing found": 0.3932,
+        "false alarms on watched stable forest": 0.02215,
+        "alerts on 2020 clearing": 3728,
+        "false alarms": 4115,
+        "real share": 0.4753
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00264,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.187,
+        "false alarms on watched stable forest": 0.00068,
+        "alerts on 2020 clearing": 1773,
+        "false alarms": 552,
+        "real share": 0.7626
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.6012,
+        "share of 2020 clearing inside": 0.8808,
+        "share of 2020 clearing found": 0.3554,
+        "false alarms on watched stable forest": 0.00374,
+        "alerts on 2020 clearing": 3369,
+        "false alarms": 1725,
+        "real share": 0.6614
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0166,
+        "share of forest watched": 0.6012,
+        "share of 2020 clearing inside": 0.8808,
+        "share of 2020 clearing found": 0.4835,
+        "false alarms on watched stable forest": 0.00796,
+        "alerts on 2020 clearing": 4584,
+        "false alarms": 3672,
+        "real share": 0.5552
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00601,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.3602,
+        "false alarms on watched stable forest": 0.00211,
+        "alerts on 2020 clearing": 3415,
+        "false alarms": 1702,
+        "real share": 0.6674
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.3691,
+        "false alarms on watched stable forest": 0.00179,
+        "alerts on 2020 clearing": 4343,
+        "false alarms": 785,
+        "real share": 0.8469
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3933,
+        "share of 2020 clearing inside": 0.4261,
+        "share of 2020 clearing found": 0.1387,
+        "false alarms on watched stable forest": 0.00204,
+        "alerts on 2020 clearing": 1632,
+        "false alarms": 337,
+        "real share": 0.8288
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0254,
+        "share of forest watched": 0.3933,
+        "share of 2020 clearing inside": 0.4261,
+        "share of 2020 clearing found": 0.2815,
+        "false alarms on watched stable forest": 0.00853,
+        "alerts on 2020 clearing": 3312,
+        "false alarms": 1409,
+        "real share": 0.7015
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00393,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1578,
+        "false alarms on watched stable forest": 0.00049,
+        "alerts on 2020 clearing": 1857,
+        "false alarms": 214,
+        "real share": 0.8967
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.7716,
+        "share of 2020 clearing inside": 0.8501,
+        "share of 2020 clearing found": 0.2852,
+        "false alarms on watched stable forest": 0.00167,
+        "alerts on 2020 clearing": 3356,
+        "false alarms": 561,
+        "real share": 0.8568
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.013,
+        "share of forest watched": 0.7716,
+        "share of 2020 clearing inside": 0.8501,
+        "share of 2020 clearing found": 0.3537,
+        "false alarms on watched stable forest": 0.00253,
+        "alerts on 2020 clearing": 4162,
+        "false alarms": 848,
+        "real share": 0.8307
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00772,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2968,
+        "false alarms on watched stable forest": 0.00114,
+        "alerts on 2020 clearing": 3492,
+        "false alarms": 498,
+        "real share": 0.8752
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2045,
+        "false alarms on watched stable forest": 0.00522,
+        "alerts on 2020 clearing": 2148,
+        "false alarms": 1994,
+        "real share": 0.5186
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.6012,
+        "share of 2020 clearing inside": 0.6343,
+        "share of 2020 clearing found": 0.1295,
+        "false alarms on watched stable forest": 0.00474,
+        "alerts on 2020 clearing": 1360,
+        "false alarms": 1045,
+        "real share": 0.5655
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0166,
+        "share of forest watched": 0.6012,
+        "share of 2020 clearing inside": 0.6343,
+        "share of 2020 clearing found": 0.195,
+        "false alarms on watched stable forest": 0.00858,
+        "alerts on 2020 clearing": 2048,
+        "false alarms": 1892,
+        "real share": 0.5198
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00601,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1291,
+        "false alarms on watched stable forest": 0.00303,
+        "alerts on 2020 clearing": 1356,
+        "false alarms": 1160,
+        "real share": 0.539
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.9368,
+        "share of 2020 clearing inside": 0.9542,
+        "share of 2020 clearing found": 0.1936,
+        "false alarms on watched stable forest": 0.00508,
+        "alerts on 2020 clearing": 2033,
+        "false alarms": 1803,
+        "real share": 0.53
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0107,
+        "share of forest watched": 0.9368,
+        "share of 2020 clearing inside": 0.9542,
+        "share of 2020 clearing found": 0.2046,
+        "false alarms on watched stable forest": 0.00549,
+        "alerts on 2020 clearing": 2149,
+        "false alarms": 1951,
+        "real share": 0.5241
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00937,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1902,
+        "false alarms on watched stable forest": 0.0049,
+        "alerts on 2020 clearing": 1998,
+        "false alarms": 1873,
+        "real share": 0.5161
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2203,
+        "false alarms on watched stable forest": 0.00404,
+        "alerts on 2020 clearing": 1302,
+        "false alarms": 627,
+        "real share": 0.675
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.7195,
+        "share of 2020 clearing inside": 0.8482,
+        "share of 2020 clearing found": 0.1677,
+        "false alarms on watched stable forest": 0.00361,
+        "alerts on 2020 clearing": 991,
+        "false alarms": 380,
+        "real share": 0.7228
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0139,
+        "share of forest watched": 0.7195,
+        "share of 2020 clearing inside": 0.8482,
+        "share of 2020 clearing found": 0.2201,
+        "false alarms on watched stable forest": 0.0056,
+        "alerts on 2020 clearing": 1301,
+        "false alarms": 590,
+        "real share": 0.688
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.0072,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1673,
+        "false alarms on watched stable forest": 0.00256,
+        "alerts on 2020 clearing": 989,
+        "false alarms": 397,
+        "real share": 0.7136
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.9612,
+        "share of 2020 clearing inside": 0.9988,
+        "share of 2020 clearing found": 0.2159,
+        "false alarms on watched stable forest": 0.0039,
+        "alerts on 2020 clearing": 1276,
+        "false alarms": 576,
+        "real share": 0.689
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0104,
+        "share of forest watched": 0.9612,
+        "share of 2020 clearing inside": 0.9988,
+        "share of 2020 clearing found": 0.2213,
+        "false alarms on watched stable forest": 0.00419,
+        "alerts on 2020 clearing": 1308,
+        "false alarms": 619,
+        "real share": 0.6788
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00961,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.215,
+        "false alarms on watched stable forest": 0.00377,
+        "alerts on 2020 clearing": 1271,
+        "false alarms": 585,
+        "real share": 0.6848
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2485,
+        "false alarms on watched stable forest": 0.00479,
+        "alerts on 2020 clearing": 2439,
+        "false alarms": 2156,
+        "real share": 0.5308
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.4623,
+        "share of 2020 clearing inside": 0.7592,
+        "share of 2020 clearing found": 0.1233,
+        "false alarms on watched stable forest": 0.00515,
+        "alerts on 2020 clearing": 1210,
+        "false alarms": 928,
+        "real share": 0.5659
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0216,
+        "share of forest watched": 0.4623,
+        "share of 2020 clearing inside": 0.7592,
+        "share of 2020 clearing found": 0.2224,
+        "false alarms on watched stable forest": 0.01258,
+        "alerts on 2020 clearing": 2183,
+        "false alarms": 2267,
+        "real share": 0.4906
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00462,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1325,
+        "false alarms on watched stable forest": 0.00199,
+        "alerts on 2020 clearing": 1300,
+        "false alarms": 895,
+        "real share": 0.5923
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.7216,
+        "share of 2020 clearing inside": 0.9646,
+        "share of 2020 clearing found": 0.1917,
+        "false alarms on watched stable forest": 0.00486,
+        "alerts on 2020 clearing": 1881,
+        "false alarms": 1476,
+        "real share": 0.5603
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0139,
+        "share of forest watched": 0.7216,
+        "share of 2020 clearing inside": 0.9646,
+        "share of 2020 clearing found": 0.2484,
+        "false alarms on watched stable forest": 0.00707,
+        "alerts on 2020 clearing": 2438,
+        "false alarms": 2148,
+        "real share": 0.5316
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00722,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1939,
+        "false alarms on watched stable forest": 0.00324,
+        "alerts on 2020 clearing": 1903,
+        "false alarms": 1461,
+        "real share": 0.5657
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0942,
+        "false alarms on watched stable forest": 0.00527,
+        "alerts on 2020 clearing": 2031,
+        "false alarms": 2649,
+        "real share": 0.434
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3286,
+        "share of 2020 clearing inside": 0.6215,
+        "share of 2020 clearing found": 0.0301,
+        "false alarms on watched stable forest": 0.00686,
+        "alerts on 2020 clearing": 649,
+        "false alarms": 865,
+        "real share": 0.4287
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0304,
+        "share of forest watched": 0.3286,
+        "share of 2020 clearing inside": 0.6215,
+        "share of 2020 clearing found": 0.0872,
+        "false alarms on watched stable forest": 0.02066,
+        "alerts on 2020 clearing": 1879,
+        "false alarms": 2607,
+        "real share": 0.4189
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00329,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0337,
+        "false alarms on watched stable forest": 0.00171,
+        "alerts on 2020 clearing": 726,
+        "false alarms": 860,
+        "real share": 0.4578
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.5695,
+        "share of 2020 clearing inside": 0.9236,
+        "share of 2020 clearing found": 0.0556,
+        "false alarms on watched stable forest": 0.00612,
+        "alerts on 2020 clearing": 1198,
+        "false alarms": 1528,
+        "real share": 0.4395
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0176,
+        "share of forest watched": 0.5695,
+        "share of 2020 clearing inside": 0.9236,
+        "share of 2020 clearing found": 0.0949,
+        "false alarms on watched stable forest": 0.01038,
+        "alerts on 2020 clearing": 2045,
+        "false alarms": 2592,
+        "real share": 0.441
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00569,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0558,
+        "false alarms on watched stable forest": 0.00304,
+        "alerts on 2020 clearing": 1202,
+        "false alarms": 1529,
+        "real share": 0.4401
+      }
+    },
+    {
+      "site": "rondonia",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.392,
+        "false alarms on watched stable forest": 0.00369,
+        "alerts on 2020 clearing": 2895,
+        "false alarms": 1616,
+        "real share": 0.6418
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3839,
+        "share of 2020 clearing inside": 0.7443,
+        "share of 2020 clearing found": 0.1598,
+        "false alarms on watched stable forest": 0.00381,
+        "alerts on 2020 clearing": 1180,
+        "false alarms": 554,
+        "real share": 0.6805
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.026,
+        "share of forest watched": 0.3839,
+        "share of 2020 clearing inside": 0.7443,
+        "share of 2020 clearing found": 0.3717,
+        "false alarms on watched stable forest": 0.01055,
+        "alerts on 2020 clearing": 2745,
+        "false alarms": 1533,
+        "real share": 0.6417
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00384,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.163,
+        "false alarms on watched stable forest": 0.00132,
+        "alerts on 2020 clearing": 1204,
+        "false alarms": 578,
+        "real share": 0.6756
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.684,
+        "share of 2020 clearing inside": 0.9833,
+        "share of 2020 clearing found": 0.2841,
+        "false alarms on watched stable forest": 0.00357,
+        "alerts on 2020 clearing": 2098,
+        "false alarms": 1009,
+        "real share": 0.6752
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0146,
+        "share of forest watched": 0.684,
+        "share of 2020 clearing inside": 0.9833,
+        "share of 2020 clearing found": 0.4027,
+        "false alarms on watched stable forest": 0.00527,
+        "alerts on 2020 clearing": 2974,
+        "false alarms": 1491,
+        "real share": 0.6661
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00684,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2802,
+        "false alarms on watched stable forest": 0.00244,
+        "alerts on 2020 clearing": 2069,
+        "false alarms": 1069,
+        "real share": 0.6593
+      }
+    },
+    {
+      "site": "paraguay-chaco",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.8571,
+        "false alarms on watched stable forest": 0.00919,
+        "alerts on 2020 clearing": 12,
+        "false alarms": 275,
+        "real share": 0.0418
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.1825,
+        "share of 2020 clearing inside": 0.2143,
+        "share of 2020 clearing found": 0.1429,
+        "false alarms on watched stable forest": 0.00962,
+        "alerts on 2020 clearing": 2,
+        "false alarms": 50,
+        "real share": 0.0385
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0548,
+        "share of forest watched": 0.1825,
+        "share of 2020 clearing inside": 0.2143,
+        "share of 2020 clearing found": 0.1429,
+        "false alarms on watched stable forest": 0.05385,
+        "alerts on 2020 clearing": 2,
+        "false alarms": 280,
+        "real share": 0.0071
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00183,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.8571,
+        "false alarms on watched stable forest": 0.0014,
+        "alerts on 2020 clearing": 12,
+        "false alarms": 42,
+        "real share": 0.2222
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.5755,
+        "share of 2020 clearing inside": 0.8571,
+        "share of 2020 clearing found": 0.7143,
+        "false alarms on watched stable forest": 0.0092,
+        "alerts on 2020 clearing": 10,
+        "false alarms": 157,
+        "real share": 0.0599
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0174,
+        "share of forest watched": 0.5755,
+        "share of 2020 clearing inside": 0.8571,
+        "share of 2020 clearing found": 0.7143,
+        "false alarms on watched stable forest": 0.01617,
+        "alerts on 2020 clearing": 10,
+        "false alarms": 276,
+        "real share": 0.035
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00576,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.8571,
+        "false alarms on watched stable forest": 0.00521,
+        "alerts on 2020 clearing": 12,
+        "false alarms": 156,
+        "real share": 0.0714
+      }
+    },
+    {
+      "site": "finland-boreal",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2588,
+        "false alarms on watched stable forest": 0.00439,
+        "alerts on 2020 clearing": 2090,
+        "false alarms": 1442,
+        "real share": 0.5917
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.6368,
+        "share of 2020 clearing inside": 0.6256,
+        "share of 2020 clearing found": 0.1528,
+        "false alarms on watched stable forest": 0.00487,
+        "alerts on 2020 clearing": 1234,
+        "false alarms": 993,
+        "real share": 0.5541
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0157,
+        "share of forest watched": 0.6368,
+        "share of 2020 clearing inside": 0.6256,
+        "share of 2020 clearing found": 0.2136,
+        "false alarms on watched stable forest": 0.00826,
+        "alerts on 2020 clearing": 1725,
+        "false alarms": 1685,
+        "real share": 0.5059
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00637,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1802,
+        "false alarms on watched stable forest": 0.00253,
+        "alerts on 2020 clearing": 1455,
+        "false alarms": 831,
+        "real share": 0.6365
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.9574,
+        "share of 2020 clearing inside": 0.9606,
+        "share of 2020 clearing found": 0.2421,
+        "false alarms on watched stable forest": 0.00453,
+        "alerts on 2020 clearing": 1955,
+        "false alarms": 1421,
+        "real share": 0.5791
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0104,
+        "share of forest watched": 0.9574,
+        "share of 2020 clearing inside": 0.9606,
+        "share of 2020 clearing found": 0.2509,
+        "false alarms on watched stable forest": 0.00479,
+        "alerts on 2020 clearing": 2026,
+        "false alarms": 1503,
+        "real share": 0.5741
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00957,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2488,
+        "false alarms on watched stable forest": 0.00419,
+        "alerts on 2020 clearing": 2009,
+        "false alarms": 1378,
+        "real share": 0.5932
+      }
+    },
+    {
+      "site": "mississippi-pine",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2275,
+        "false alarms on watched stable forest": 0.00367,
+        "alerts on 2020 clearing": 2109,
+        "false alarms": 949,
+        "real share": 0.6897
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.7451,
+        "share of 2020 clearing inside": 0.7823,
+        "share of 2020 clearing found": 0.1705,
+        "false alarms on watched stable forest": 0.00361,
+        "alerts on 2020 clearing": 1581,
+        "false alarms": 669,
+        "real share": 0.7027
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0134,
+        "share of forest watched": 0.7451,
+        "share of 2020 clearing inside": 0.7823,
+        "share of 2020 clearing found": 0.2177,
+        "false alarms on watched stable forest": 0.0052,
+        "alerts on 2020 clearing": 2018,
+        "false alarms": 965,
+        "real share": 0.6765
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00745,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1745,
+        "false alarms on watched stable forest": 0.00259,
+        "alerts on 2020 clearing": 1618,
+        "false alarms": 671,
+        "real share": 0.7069
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.9834,
+        "share of 2020 clearing inside": 0.9906,
+        "share of 2020 clearing found": 0.2249,
+        "false alarms on watched stable forest": 0.00364,
+        "alerts on 2020 clearing": 2085,
+        "false alarms": 923,
+        "real share": 0.6932
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0102,
+        "share of forest watched": 0.9834,
+        "share of 2020 clearing inside": 0.9906,
+        "share of 2020 clearing found": 0.2273,
+        "false alarms on watched stable forest": 0.00371,
+        "alerts on 2020 clearing": 2107,
+        "false alarms": 940,
+        "real share": 0.6915
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00983,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2237,
+        "false alarms on watched stable forest": 0.00359,
+        "alerts on 2020 clearing": 2074,
+        "false alarms": 929,
+        "real share": 0.6906
+      }
+    },
+    {
+      "site": "cote-divoire",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.00876,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 8,
+        "real share": 0.0
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3518,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.01717,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 4,
+        "real share": 0.0
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0284,
+        "share of forest watched": 0.3518,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.03433,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 8,
+        "real share": 0.0
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00352,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.00438,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 4,
+        "real share": 0.0
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.6895,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.00853,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 5,
+        "real share": 0.0
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0145,
+        "share of forest watched": 0.6895,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.01365,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 8,
+        "real share": 0.0
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00689,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0,
+        "false alarms on watched stable forest": 0.00548,
+        "alerts on 2020 clearing": 0,
+        "false alarms": 5,
+        "real share": 0.0
+      }
+    },
+    {
+      "site": "liberia",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4777,
+        "false alarms on watched stable forest": 0.00072,
+        "alerts on 2020 clearing": 2320,
+        "false alarms": 201,
+        "real share": 0.9203
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.5285,
+        "share of 2020 clearing inside": 0.9434,
+        "share of 2020 clearing found": 0.2843,
+        "false alarms on watched stable forest": 0.00061,
+        "alerts on 2020 clearing": 1381,
+        "false alarms": 75,
+        "real share": 0.9485
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0189,
+        "share of forest watched": 0.5285,
+        "share of 2020 clearing inside": 0.9434,
+        "share of 2020 clearing found": 0.4746,
+        "false alarms on watched stable forest": 0.00143,
+        "alerts on 2020 clearing": 2305,
+        "false alarms": 176,
+        "real share": 0.9291
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00528,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2864,
+        "false alarms on watched stable forest": 0.00029,
+        "alerts on 2020 clearing": 1391,
+        "false alarms": 80,
+        "real share": 0.9456
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.8558,
+        "share of 2020 clearing inside": 0.9949,
+        "share of 2020 clearing found": 0.4239,
+        "false alarms on watched stable forest": 0.00068,
+        "alerts on 2020 clearing": 2059,
+        "false alarms": 157,
+        "real share": 0.9292
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0117,
+        "share of forest watched": 0.8558,
+        "share of 2020 clearing inside": 0.9949,
+        "share of 2020 clearing found": 0.4775,
+        "false alarms on watched stable forest": 0.00085,
+        "alerts on 2020 clearing": 2319,
+        "false alarms": 196,
+        "real share": 0.9221
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00856,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4241,
+        "false alarms on watched stable forest": 0.00057,
+        "alerts on 2020 clearing": 2060,
+        "false alarms": 160,
+        "real share": 0.9279
+      }
+    },
+    {
+      "site": "mato-grosso",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1957,
+        "false alarms on watched stable forest": 0.0054,
+        "alerts on 2020 clearing": 2214,
+        "false alarms": 2568,
+        "real share": 0.463
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3719,
+        "share of 2020 clearing inside": 0.5113,
+        "share of 2020 clearing found": 0.1076,
+        "false alarms on watched stable forest": 0.0034,
+        "alerts on 2020 clearing": 1217,
+        "false alarms": 561,
+        "real share": 0.6845
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0269,
+        "share of forest watched": 0.3719,
+        "share of 2020 clearing inside": 0.5113,
+        "share of 2020 clearing found": 0.1695,
+        "false alarms on watched stable forest": 0.01494,
+        "alerts on 2020 clearing": 1917,
+        "false alarms": 2467,
+        "real share": 0.4373
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00372,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1193,
+        "false alarms on watched stable forest": 0.00115,
+        "alerts on 2020 clearing": 1350,
+        "false alarms": 546,
+        "real share": 0.712
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.7419,
+        "share of 2020 clearing inside": 0.826,
+        "share of 2020 clearing found": 0.168,
+        "false alarms on watched stable forest": 0.00477,
+        "alerts on 2020 clearing": 1901,
+        "false alarms": 1669,
+        "real share": 0.5325
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0135,
+        "share of forest watched": 0.7419,
+        "share of 2020 clearing inside": 0.826,
+        "share of 2020 clearing found": 0.1931,
+        "false alarms on watched stable forest": 0.00738,
+        "alerts on 2020 clearing": 2184,
+        "false alarms": 2585,
+        "real share": 0.458
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00742,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1718,
+        "false alarms on watched stable forest": 0.00353,
+        "alerts on 2020 clearing": 1944,
+        "false alarms": 1677,
+        "real share": 0.5369
+      }
+    },
+    {
+      "site": "new-brunswick",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1726,
+        "false alarms on watched stable forest": 0.00779,
+        "alerts on 2020 clearing": 2058,
+        "false alarms": 5053,
+        "real share": 0.2894
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3907,
+        "share of 2020 clearing inside": 0.4906,
+        "share of 2020 clearing found": 0.0744,
+        "false alarms on watched stable forest": 0.00763,
+        "alerts on 2020 clearing": 887,
+        "false alarms": 1834,
+        "real share": 0.326
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0256,
+        "share of forest watched": 0.3907,
+        "share of 2020 clearing inside": 0.4906,
+        "share of 2020 clearing found": 0.1477,
+        "false alarms on watched stable forest": 0.02081,
+        "alerts on 2020 clearing": 1762,
+        "false alarms": 4998,
+        "real share": 0.2607
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00391,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0822,
+        "false alarms on watched stable forest": 0.00286,
+        "alerts on 2020 clearing": 980,
+        "false alarms": 1851,
+        "real share": 0.3462
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.7699,
+        "share of 2020 clearing inside": 0.8795,
+        "share of 2020 clearing found": 0.1463,
+        "false alarms on watched stable forest": 0.0076,
+        "alerts on 2020 clearing": 1745,
+        "false alarms": 3738,
+        "real share": 0.3183
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.013,
+        "share of forest watched": 0.7699,
+        "share of 2020 clearing inside": 0.8795,
+        "share of 2020 clearing found": 0.1775,
+        "false alarms on watched stable forest": 0.0101,
+        "alerts on 2020 clearing": 2117,
+        "false alarms": 4962,
+        "real share": 0.2991
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.0077,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1414,
+        "false alarms on watched stable forest": 0.00589,
+        "alerts on 2020 clearing": 1686,
+        "false alarms": 3816,
+        "real share": 0.3064
+      }
+    },
+    {
+      "site": "chile-plantation",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2271,
+        "false alarms on watched stable forest": 0.00466,
+        "alerts on 2020 clearing": 654,
+        "false alarms": 346,
+        "real share": 0.654
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.6987,
+        "share of 2020 clearing inside": 0.8309,
+        "share of 2020 clearing found": 0.1611,
+        "false alarms on watched stable forest": 0.00504,
+        "alerts on 2020 clearing": 464,
+        "false alarms": 238,
+        "real share": 0.661
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0143,
+        "share of forest watched": 0.6987,
+        "share of 2020 clearing inside": 0.8309,
+        "share of 2020 clearing found": 0.2194,
+        "false alarms on watched stable forest": 0.00704,
+        "alerts on 2020 clearing": 632,
+        "false alarms": 332,
+        "real share": 0.6556
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00699,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.1601,
+        "false alarms on watched stable forest": 0.00334,
+        "alerts on 2020 clearing": 461,
+        "false alarms": 248,
+        "real share": 0.6502
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.9513,
+        "share of 2020 clearing inside": 0.9819,
+        "share of 2020 clearing found": 0.2177,
+        "false alarms on watched stable forest": 0.00469,
+        "alerts on 2020 clearing": 627,
+        "false alarms": 326,
+        "real share": 0.6579
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0105,
+        "share of forest watched": 0.9513,
+        "share of 2020 clearing inside": 0.9819,
+        "share of 2020 clearing found": 0.2274,
+        "false alarms on watched stable forest": 0.00492,
+        "alerts on 2020 clearing": 655,
+        "false alarms": 342,
+        "real share": 0.657
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00951,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.2174,
+        "false alarms on watched stable forest": 0.00444,
+        "alerts on 2020 clearing": 626,
+        "false alarms": 330,
+        "real share": 0.6548
+      }
+    },
+    {
+      "site": "sabah",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.7159,
+        "false alarms on watched stable forest": 0.00633,
+        "alerts on 2020 clearing": 1822,
+        "false alarms": 3711,
+        "real share": 0.3293
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.3383,
+        "share of 2020 clearing inside": 0.7096,
+        "share of 2020 clearing found": 0.4373,
+        "false alarms on watched stable forest": 0.00365,
+        "alerts on 2020 clearing": 1113,
+        "false alarms": 645,
+        "real share": 0.6331
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0296,
+        "share of forest watched": 0.3383,
+        "share of 2020 clearing inside": 0.7096,
+        "share of 2020 clearing found": 0.5525,
+        "false alarms on watched stable forest": 0.02093,
+        "alerts on 2020 clearing": 1406,
+        "false alarms": 3703,
+        "real share": 0.2752
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00338,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.5458,
+        "false alarms on watched stable forest": 0.00075,
+        "alerts on 2020 clearing": 1389,
+        "false alarms": 437,
+        "real share": 0.7607
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.643,
+        "share of 2020 clearing inside": 0.9481,
+        "share of 2020 clearing found": 0.6546,
+        "false alarms on watched stable forest": 0.00491,
+        "alerts on 2020 clearing": 1666,
+        "false alarms": 1784,
+        "real share": 0.4829
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0156,
+        "share of forest watched": 0.643,
+        "share of 2020 clearing inside": 0.9481,
+        "share of 2020 clearing found": 0.6971,
+        "false alarms on watched stable forest": 0.01017,
+        "alerts on 2020 clearing": 1774,
+        "false alarms": 3695,
+        "real share": 0.3244
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00643,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.6637,
+        "false alarms on watched stable forest": 0.00312,
+        "alerts on 2020 clearing": 1689,
+        "false alarms": 1832,
+        "real share": 0.4797
+      }
+    },
+    {
+      "site": "cameroon-east",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4692,
+        "false alarms on watched stable forest": 0.00945,
+        "alerts on 2020 clearing": 327,
+        "false alarms": 11981,
+        "real share": 0.0266
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.2886,
+        "share of 2020 clearing inside": 0.8307,
+        "share of 2020 clearing found": 0.3687,
+        "false alarms on watched stable forest": 0.00888,
+        "alerts on 2020 clearing": 257,
+        "false alarms": 3030,
+        "real share": 0.0782
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0346,
+        "share of forest watched": 0.2886,
+        "share of 2020 clearing inside": 0.8307,
+        "share of 2020 clearing found": 0.5237,
+        "false alarms on watched stable forest": 0.03263,
+        "alerts on 2020 clearing": 365,
+        "false alarms": 11133,
+        "real share": 0.0317
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00289,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.3572,
+        "false alarms on watched stable forest": 0.00254,
+        "alerts on 2020 clearing": 249,
+        "false alarms": 3222,
+        "real share": 0.0717
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.6896,
+        "share of 2020 clearing inside": 0.944,
+        "share of 2020 clearing found": 0.4491,
+        "false alarms on watched stable forest": 0.00933,
+        "alerts on 2020 clearing": 313,
+        "false alarms": 8049,
+        "real share": 0.0374
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0145,
+        "share of forest watched": 0.6896,
+        "share of 2020 clearing inside": 0.944,
+        "share of 2020 clearing found": 0.4978,
+        "false alarms on watched stable forest": 0.01372,
+        "alerts on 2020 clearing": 347,
+        "false alarms": 11842,
+        "real share": 0.0285
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.0069,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.4605,
+        "false alarms on watched stable forest": 0.00636,
+        "alerts on 2020 clearing": 321,
+        "false alarms": 8070,
+        "real share": 0.0383
+      }
+    },
+    {
+      "site": "madagascar-east",
+      "all forest": {
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0751,
+        "false alarms on watched stable forest": 0.00894,
+        "alerts on 2020 clearing": 127,
+        "false alarms": 4256,
+        "real share": 0.029
+      },
+      "within 2 cells": {
+        "share of forest watched": 0.4491,
+        "share of 2020 clearing inside": 0.8912,
+        "share of 2020 clearing found": 0.0491,
+        "false alarms on watched stable forest": 0.00933,
+        "alerts on 2020 clearing": 83,
+        "false alarms": 1716,
+        "real share": 0.0461
+      },
+      "within 2 cells, same number of alerts": {
+        "yearly budget": 0.0223,
+        "share of forest watched": 0.4491,
+        "share of 2020 clearing inside": 0.8912,
+        "share of 2020 clearing found": 0.0816,
+        "false alarms on watched stable forest": 0.02072,
+        "alerts on 2020 clearing": 138,
+        "false alarms": 3812,
+        "real share": 0.0349
+      },
+      "all forest, as few alerts as within 2 cells": {
+        "yearly budget": 0.00449,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0485,
+        "false alarms on watched stable forest": 0.00393,
+        "alerts on 2020 clearing": 82,
+        "false alarms": 1868,
+        "real share": 0.0421
+      },
+      "within 5 cells": {
+        "share of forest watched": 0.7449,
+        "share of 2020 clearing inside": 0.9781,
+        "share of 2020 clearing found": 0.0656,
+        "false alarms on watched stable forest": 0.00897,
+        "alerts on 2020 clearing": 111,
+        "false alarms": 3042,
+        "real share": 0.0352
+      },
+      "within 5 cells, same number of alerts": {
+        "yearly budget": 0.0134,
+        "share of forest watched": 0.7449,
+        "share of 2020 clearing inside": 0.9781,
+        "share of 2020 clearing found": 0.0745,
+        "false alarms on watched stable forest": 0.01216,
+        "alerts on 2020 clearing": 126,
+        "false alarms": 4123,
+        "real share": 0.0297
+      },
+      "all forest, as few alerts as within 5 cells": {
+        "yearly budget": 0.00745,
+        "share of forest watched": 1.0,
+        "share of 2020 clearing inside": 1.0,
+        "share of 2020 clearing found": 0.0609,
+        "false alarms on watched stable forest": 0.00659,
+        "alerts on 2020 clearing": 103,
+        "false alarms": 3136,
+        "real share": 0.0318
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

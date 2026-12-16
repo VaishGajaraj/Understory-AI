@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Watching near earlier clearing.** `understory-edge-watch` runs the
+  section 4.19 watch on all forest and on forest within 2 or 5 cells of
+  pre-2020 loss at 24 tiles, with controls for the number of alerts
+  (whitepaper section 4.63, finding 64, lesson 38). The narrow zone helps
+  only by sending fewer alerts, except in the Congo basin. The recipe is
+  now section 4.64.
 - **Real-alert forecast.** `understory-precision-forecast` forecasts
   each tile's share of real alerts from Hansen's 2019 loss and the study
   sites' mean recall and false-alarm rate, and checks it against what the

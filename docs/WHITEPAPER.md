@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.63.
+can start with the recipe in section 4.64.
 
 ## Abstract
 
@@ -384,6 +384,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     19 of 23 tiles and misses the share by 14 points on average; where
     under half a percent of forest was cut, 3–10 % of alerts were real
     (section 4.62).
+64. Narrowing the watch to forest next to earlier clearing raises the
+    share of real alerts mostly because it sends fewer: a tighter budget
+    over the whole forest comes within 3 points or does better at 21 of
+    23 tiles with alerts. The zone leads in the Congo basin, 70 % real
+    against 53 %, and in Oregon by 6 points. In Cameroon
+    and Madagascar no run passes 8 % (section 4.63).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -677,6 +683,11 @@ What the real data has taught so far is mostly not obvious:
     tests, says whether a region's alerts will be mostly real at 19 of
     23 tiles. Where well under half a percent of forest is cut a year,
     tighten the budget or narrow the area first (section 4.62).
+38. **Cut the budget before you cut the map.** Sending fewer alerts
+    from the top of the ranking raises their real share as much as
+    watching only near old clearing, at a cost in recall either way.
+    Narrow the area only in smallholder mosaics where new clearing hugs
+    old plots (section 4.63).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4271,9 +4282,72 @@ anyone can download. The result is
 `results/public-coherence/precision-forecast.json`, written by
 `understory-precision-forecast`.
 
-### 4.63 Putting it together: a recipe, and what each choice costs
+### 4.63 Does watching only forest next to earlier clearing make alerts worth reading?
 
-Sections 4.1–4.62 each answered one question. Together they give a recipe
+Lesson 37 says to tighten the budget or narrow the area where alerts
+will be mostly false, and section 4.13 found where to narrow it: in
+smallholder landscapes nearly all of a year's clearing lies within two
+cells of earlier loss. We ran section 4.19's watch at all 24 tiles on
+the whole forest and on forest within 2 cells (about 180 m) or 5 cells
+of Hansen loss before 2020, each with its 1 % budget set on the forest
+it watches. Because a smaller zone at 1 % sends fewer alerts, we then
+added two runs after seeing the first: the whole forest with a budget
+cut to send as few alerts as the zone, and the zone with a budget raised
+to send as many as the whole forest [REAL]. The table gives each run's
+share of all 2020 clearing found and share of alerts that are real, at
+the tiles where anything changed:
+
+| Site | Clearing inside the 2-cell zone, in this share of forest | All forest, 1 % | 2-cell zone, 1 % of it | All forest, as few alerts as the zone | 2-cell zone, as many alerts as all forest |
+|---|---|---|---|---|---|
+| Congo basin, DR Congo | 91 % in 10 % | 57 % / 10 % | 31 % / 70 % | 29 % / 53 % | 67 % / 16 % |
+| Sabah, Malaysia* | 71 % in 34 % | 72 % / 33 % | 44 % / 63 % | 55 % / 76 % | 55 % / 28 % |
+| Mato Grosso, Brazil* | 51 % in 37 % | 20 % / 46 % | 11 % / 68 % | 12 % / 71 % | 17 % / 44 % |
+| Chiquitania, Bolivia | 57 % in 26 % | 52 % / 60 % | 17 % / 71 % | 19 % / 76 % | 39 % / 48 % |
+| Oregon Coast Range | 62 % in 39 % | 38 % / 65 % | 18 % / 79 % | 17 % / 73 % | 36 % / 63 % |
+| Central Kalimantan | 52 % in 51 % | 48 % / 73 % | 18 % / 62 % | 28 % / 83 % | 24 % / 43 % |
+| Cameroon, east* | 83 % in 29 % | 47 % / 3 % | 37 % / 8 % | 36 % / 7 % | 52 % / 3 % |
+| Madagascar, east* | 89 % in 45 % | 8 % / 3 % | 5 % / 5 % | 5 % / 4 % | 8 % / 3 % |
+| Paraguayan Chaco* | 21 % in 18 % | 86 % / 4 % | 14 % / 4 % | 86 % / 22 % | 14 % / 1 % |
+
+Tiles marked * are new tiles from sections 4.60 and 4.61. At the other
+fourteen tiles with alerts, the zone and the tighter whole-forest budget
+are within 8 points of each other on the real share; Côte d'Ivoire gave
+no alerts in any run.
+
+What this shows:
+
+- **Narrowing helps by sending fewer alerts, not by where it looks.**
+  Run on the zone at 1 %, the watch's real share rises from 10 % to 70 %
+  in the Congo basin, from 33 % to 63 % in Sabah and from 46 % to 68 % in
+  Mato Grosso, and recall falls by about half. Spending the whole-forest
+  number of alerts inside the zone takes the gain away: 16 %, 28 % and
+  44 % real. Sending as few alerts over the whole forest gives
+  53 %, 76 % and 71 % real, so in Sabah and Mato Grosso it gives the
+  whole gain.
+- **The zone clearly beats a tighter budget at one tile.** In the Congo basin,
+  where 91 % of the year's clearing sat inside a zone of a tenth of the
+  forest, the zone gives 70 % real alerts against 53 % for the tighter
+  budget at the same recall; in Oregon it leads by 6 points (79 % against
+  73 %). In Sabah and Central Kalimantan a tighter
+  budget over the whole forest is better on both counts (Sabah 55 %
+  found and 76 % real, against 44 % and 63 %).
+- **Neither rescues the rarest clearing.** In eastern Cameroon and
+  Madagascar at most 8 % of alerts are real in any run, and in the
+  Chaco the zone holds only a fifth of the clearing.
+
+**What it means.** Where a region's alerts will be mostly false, the
+lever is the budget: send fewer alerts, from the top of the ranking,
+and accept finding about half as much. A zone around old clearing is
+worth it only in a smallholder mosaic where nearly all new clearing
+hugs old plots, as in the Congo basin. Where clearing is as rare as in
+the Cameroon and Madagascar tiles, neither lever makes C-band alerts
+worth sending on their own. The result is
+`results/public-coherence/edge-watch.json`, written by
+`understory-edge-watch`.
+
+### 4.64 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.63 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4322,6 +4396,7 @@ step measured on the twelve sites [REAL]:
 | Grading alerts | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
 | Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in smallholder and fire frontiers (seven tiles) and unreliable in ranching and soy (Mato Grosso, Rondônia); held at all five new timber, plantation, boreal and oil-palm tiles | 4.59–4.61 |
 | Before starting a region | Forecast the share of real alerts as r q / (r q + f (1 − q)), with r and f from published tests and q from last year's loss map | Calls whether alerts will be mostly real at 19 of 23 tiles; right at all four tiles with under half a percent cut | Misses the share by 14 points on average, up to 34 in New Brunswick | 4.62 |
+| Too many false alerts | Cut the yearly budget so fewer alerts go out; watch only forest within about 180 m of earlier loss only in a smallholder mosaic | Real share up from 10 % to 53–70 % in the Congo basin and from 33 % to 76 % in Sabah | Recall falls, often by half; neither helps where clearing is rare (Cameroon and Madagascar 8 % real at best) | 4.63 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
