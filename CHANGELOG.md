@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A no-label budget from last year's clearing.** `understory-forecast-budget`
+  runs the self-set two-signal watch with the false-alarm target plus
+  2019's clearing share from Hansen, and with 2020's own share as the
+  best a forecast could do. At a 1 % target mean recall rises from 33 %
+  to 57 %, but false alarms on stable forest exceed the target at nine
+  sites. Whitepaper section 4.40 and finding 41; the recipe moves to
+  section 4.41.
+
 - **A watch with no labels at stricter rates.** `understory-self-set-rates`
   runs section 4.19's self-set two-signal watch at yearly budgets of
   1 %, 0.3 %, 0.1 % and 0.03 %, beside the most recall each budget
