@@ -293,7 +293,9 @@ keeps when false alarms must be rarer than 1 %, and how many alerts are
 real at each rate, inside a forest mask that has to come first
 (sections 4.37 and 4.38); why a watch calibrated on each scene's own
 statistics cannot promise a strict false-alarm rate, with or without a
-forecast of the year's clearing (sections 4.39 and 4.40); and a measured
+forecast of the year's clearing (sections 4.39 and 4.40), and how many
+labels a strict rate needs and why they must be checked for the year
+being watched (sections 4.41 and 4.42); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -488,6 +490,12 @@ What the real data has taught so far is mostly not obvious:
     clearing brings the clearing back but lets false alarms run past the
     target (section 4.40). A strict rate needs some labelled stable
     forest.
+26. **A strict rate is only as good as this year's labels.** About 15
+    labelled stable cells over the rate hold it: 1,000 at 1 %, 16,000
+    at 0.1 % (section 4.41). But they must be forest known to have stood
+    through the year being watched. Labels from last year's forest map
+    hold the year's clearing, and at 0.1 % that leaves the watch with
+    the recall of one with no labels at all (section 4.42).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3120,7 +3128,12 @@ rather than false alarms, so it either misses most of the year's
 clearing or, with a forecast of it added, overshoots its rate at nine
 of twelve sites. A product calibrated on each scene's own statistics
 should state its alerts as a budget beside the clearing it expects
-[PREDICTION, untested for L-band].
+[PREDICTION, untested for L-band]. Sections 4.41 and 4.42 say what the
+labels must be: about 15 stable cells over the rate, scattered across
+the region, and checked as standing in the year being watched, for
+example on that year's cloud-free optical images. Last year's forest
+map is not enough at a strict rate, because it still holds the year's
+clearing.
 
 **Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
@@ -3214,7 +3227,10 @@ per biome, so each user can choose a rate from what acting on an alert
 costs them [PREDICTION, untested for L-band]. Section 4.38 adds the
 order: report these inside the published forest mask, because without
 one a stricter rate leaves the share of alerts on the year's loss about
-where it was.
+where it was. Section 4.42 adds what the threshold may be set on: a
+validation that sets it on stable forest known only after the fact
+reports recall that a monitor running at the time cannot reach, so the
+labels used should be ones a monitor could have had.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
@@ -3245,6 +3261,13 @@ breaks, before anyone commits to hardware.
   offered in sections 4.8 and 4.20 are likely, not measured. GLAD's map
   of forest loss due to fire (Tyukavina et al. 2022) would separate
   fire from clearing, but its server was not reachable from here.
+- **Labels known after the fact.** Most recalls in section 4 set the
+  threshold on forest that Hansen records as standing through 2023,
+  which a monitor watching 2020 could not know. Section 4.42 shows that
+  with last year's forest map instead, mean recall at 1 % falls from
+  57 % to 31 %, about what the no-label watch of section 4.19 finds.
+  The labelled figures are what a monitor reaches with stable forest
+  checked for the current year.
 - **Seasonal medians.** Each value is a median over a season's pairs, which
   is smoother than one pair. Single-pair detection will be noisier.
 - **Year of loss, not date.** Hansen gives the year a loss was first seen

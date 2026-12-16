@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.41 and 4.42.** The whitepaper gains lesson 26
+  (a strict rate is only as good as this year's labels), a limitation
+  saying most labelled recalls use labels known after the fact, and
+  section 6's advice on calibration and on reporting several rates now
+  says which labels a threshold may be set on.
+
 - **Labels a user really has.** `understory-standing-labels` sets the
   two-signal watch's threshold on forest standing at the end of 2019,
   which holds 2020's clearing, beside section 4.41's clean labels. At
