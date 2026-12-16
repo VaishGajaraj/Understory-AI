@@ -123,6 +123,7 @@ public-coherence:
 	uv run understory-grow-alerts --dir results/public-coherence
 	uv run understory-clean-up-choice --dir results/public-coherence
 	uv run understory-label-free-choice --dir results/public-coherence
+	uv run understory-repeat-interval --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

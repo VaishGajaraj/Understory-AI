@@ -1,0 +1,1335 @@
+{
+  "season": "Sep-Nov 2020",
+  "score": "seasonal median coherence (or fitted rho, tau), stable forest negatives",
+  "false_alarm_rate": 0.01,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "by interval (days)": {
+        "6": {
+          "median, cleared": 0.19,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.9887,
+          "recall at 1 %": 0.911,
+          "false alarms": 0.00471,
+          "12-day on the same cells": {
+            "auc": 0.9717,
+            "recall at 1 %": 0.8135,
+            "n cleared": 23318
+          }
+        },
+        "12": {
+          "median, cleared": 0.12,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.9717,
+          "recall at 1 %": 0.8135,
+          "false alarms": 0.00386
+        },
+        "18": {
+          "median, cleared": 0.09,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.9493,
+          "recall at 1 %": 0.7543,
+          "false alarms": 0.00762,
+          "12-day on the same cells": {
+            "auc": 0.9717,
+            "recall at 1 %": 0.8135,
+            "n cleared": 23318
+          }
+        },
+        "24": {
+          "median, cleared": 0.07,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.9211,
+          "recall at 1 %": 0.6106,
+          "false alarms": 0.00543,
+          "12-day on the same cells": {
+            "auc": 0.9717,
+            "recall at 1 %": 0.8135,
+            "n cleared": 23318
+          }
+        },
+        "36": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.8036,
+          "recall at 1 %": 0.3118,
+          "false alarms": 0.00458,
+          "12-day on the same cells": {
+            "auc": 0.9717,
+            "recall at 1 %": 0.8135,
+            "n cleared": 23318
+          }
+        },
+        "48": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.7275,
+          "recall at 1 %": 0.1582,
+          "false alarms": 0.00503,
+          "12-day on the same cells": {
+            "auc": 0.9717,
+            "recall at 1 %": 0.8135,
+            "n cleared": 23318
+          }
+        }
+      },
+      "best interval (days)": "6",
+      "mean over intervals": {
+        "median, cleared": 0.095,
+        "median, stable forest": 0.0383,
+        "clearings score": "higher",
+        "n cleared": 23318,
+        "n stable forest": 746400,
+        "auc": 0.9866,
+        "recall at 1 %": 0.9067,
+        "false alarms": 0.00995
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.072,
+          "median, stable forest": 0.039,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.9738,
+          "recall at 1 %": 0.8153,
+          "false alarms": 0.00964
+        },
+        "tau": {
+          "median, cleared": 2.994,
+          "median, stable forest": 1.15,
+          "clearings score": "higher",
+          "n cleared": 23318,
+          "n stable forest": 746400,
+          "auc": 0.9607,
+          "recall at 1 %": 0.9008,
+          "false alarms": 0.00987
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.17,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 9702,
+          "n stable forest": 521420,
+          "auc": 0.9709,
+          "recall at 1 %": 0.6932,
+          "false alarms": 0.00843
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.11,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 9702,
+          "n stable forest": 521420,
+          "auc": 0.9366,
+          "recall at 1 %": 0.5589,
+          "false alarms": 0.00802,
+          "12-day on the same cells": {
+            "auc": 0.9709,
+            "recall at 1 %": 0.6932,
+            "n cleared": 9702
+          }
+        },
+        "36": {
+          "median, cleared": 0.07,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 9702,
+          "n stable forest": 521420,
+          "auc": 0.8635,
+          "recall at 1 %": 0.3558,
+          "false alarms": 0.00984,
+          "12-day on the same cells": {
+            "auc": 0.9709,
+            "recall at 1 %": 0.6932,
+            "n cleared": 9702
+          }
+        },
+        "48": {
+          "median, cleared": 0.07,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 9702,
+          "n stable forest": 521420,
+          "auc": 0.8068,
+          "recall at 1 %": 0.1867,
+          "false alarms": 0.00637,
+          "12-day on the same cells": {
+            "auc": 0.9709,
+            "recall at 1 %": 0.6932,
+            "n cleared": 9702
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.1075,
+        "median, stable forest": 0.045,
+        "clearings score": "higher",
+        "n cleared": 9702,
+        "n stable forest": 521420,
+        "auc": 0.9611,
+        "recall at 1 %": 0.638,
+        "false alarms": 0.00968
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.078,
+          "median, stable forest": 0.044,
+          "clearings score": "higher",
+          "n cleared": 9702,
+          "n stable forest": 521420,
+          "auc": 0.9137,
+          "recall at 1 %": 0.4271,
+          "false alarms": 0.00959
+        },
+        "tau": {
+          "median, cleared": 5.3845,
+          "median, stable forest": 2.651,
+          "clearings score": "higher",
+          "n cleared": 9702,
+          "n stable forest": 521420,
+          "auc": 0.9576,
+          "recall at 1 %": 0.7142,
+          "false alarms": 0.00998
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.26,
+          "median, stable forest": 0.1,
+          "clearings score": "higher",
+          "n cleared": 7960,
+          "n stable forest": 443776,
+          "auc": 0.9598,
+          "recall at 1 %": 0.6236,
+          "false alarms": 0.00784
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.18,
+          "median, stable forest": 0.06,
+          "clearings score": "higher",
+          "n cleared": 7960,
+          "n stable forest": 443776,
+          "auc": 0.9596,
+          "recall at 1 %": 0.6755,
+          "false alarms": 0.00879,
+          "12-day on the same cells": {
+            "auc": 0.9598,
+            "recall at 1 %": 0.6236,
+            "n cleared": 7960
+          }
+        },
+        "36": {
+          "median, cleared": 0.13,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 7960,
+          "n stable forest": 443776,
+          "auc": 0.9324,
+          "recall at 1 %": 0.5783,
+          "false alarms": 0.00915,
+          "12-day on the same cells": {
+            "auc": 0.9598,
+            "recall at 1 %": 0.6236,
+            "n cleared": 7960
+          }
+        },
+        "48": {
+          "median, cleared": 0.1,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 7960,
+          "n stable forest": 443776,
+          "auc": 0.8801,
+          "recall at 1 %": 0.3717,
+          "false alarms": 0.00726,
+          "12-day on the same cells": {
+            "auc": 0.9598,
+            "recall at 1 %": 0.6236,
+            "n cleared": 7960
+          }
+        }
+      },
+      "best interval (days)": "24",
+      "mean over intervals": {
+        "median, cleared": 0.1675,
+        "median, stable forest": 0.06,
+        "clearings score": "higher",
+        "n cleared": 7960,
+        "n stable forest": 443776,
+        "auc": 0.9662,
+        "recall at 1 %": 0.6697,
+        "false alarms": 0.00946
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.12,
+          "median, stable forest": 0.047,
+          "clearings score": "higher",
+          "n cleared": 7960,
+          "n stable forest": 443776,
+          "auc": 0.9265,
+          "recall at 1 %": 0.5666,
+          "false alarms": 0.00997
+        },
+        "tau": {
+          "median, cleared": 6.5325,
+          "median, stable forest": 4.125,
+          "clearings score": "higher",
+          "n cleared": 7960,
+          "n stable forest": 443776,
+          "auc": 0.9184,
+          "recall at 1 %": 0.5303,
+          "false alarms": 0.01
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.06,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 13402,
+          "n stable forest": 138295,
+          "auc": 0.7695,
+          "recall at 1 %": 0.2841,
+          "false alarms": 0.00857
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 13402,
+          "n stable forest": 138295,
+          "auc": 0.6743,
+          "recall at 1 %": 0.1396,
+          "false alarms": 0.00952,
+          "12-day on the same cells": {
+            "auc": 0.7695,
+            "recall at 1 %": 0.2841,
+            "n cleared": 13402
+          }
+        },
+        "36": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 13402,
+          "n stable forest": 138295,
+          "auc": 0.5983,
+          "recall at 1 %": 0.0398,
+          "false alarms": 0.00855,
+          "12-day on the same cells": {
+            "auc": 0.7695,
+            "recall at 1 %": 0.2841,
+            "n cleared": 13402
+          }
+        },
+        "48": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 13402,
+          "n stable forest": 138295,
+          "auc": 0.5474,
+          "recall at 1 %": 0.0118,
+          "false alarms": 0.00806,
+          "12-day on the same cells": {
+            "auc": 0.7695,
+            "recall at 1 %": 0.2841,
+            "n cleared": 13402
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.045,
+        "median, stable forest": 0.0375,
+        "clearings score": "higher",
+        "n cleared": 13402,
+        "n stable forest": 138295,
+        "auc": 0.7083,
+        "recall at 1 %": 0.1646,
+        "false alarms": 0.00983
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.042,
+          "median, stable forest": 0.039,
+          "clearings score": "higher",
+          "n cleared": 13402,
+          "n stable forest": 138295,
+          "auc": 0.6313,
+          "recall at 1 %": 0.0368,
+          "false alarms": 0.01
+        },
+        "tau": {
+          "median, cleared": 3.241,
+          "median, stable forest": 2.119,
+          "clearings score": "higher",
+          "n cleared": 13402,
+          "n stable forest": 138295,
+          "auc": 0.7911,
+          "recall at 1 %": 0.3959,
+          "false alarms": 0.00996
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.17,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 8277,
+          "n stable forest": 557214,
+          "auc": 0.9162,
+          "recall at 1 %": 0.5681,
+          "false alarms": 0.00838
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.1,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 8277,
+          "n stable forest": 557214,
+          "auc": 0.8563,
+          "recall at 1 %": 0.4985,
+          "false alarms": 0.00736,
+          "12-day on the same cells": {
+            "auc": 0.9162,
+            "recall at 1 %": 0.5681,
+            "n cleared": 8277
+          }
+        },
+        "36": {
+          "median, cleared": 0.08,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 8277,
+          "n stable forest": 557214,
+          "auc": 0.813,
+          "recall at 1 %": 0.4701,
+          "false alarms": 0.00744,
+          "12-day on the same cells": {
+            "auc": 0.9162,
+            "recall at 1 %": 0.5681,
+            "n cleared": 8277
+          }
+        },
+        "48": {
+          "median, cleared": 0.06,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 8277,
+          "n stable forest": 557214,
+          "auc": 0.7711,
+          "recall at 1 %": 0.4266,
+          "false alarms": 0.00939,
+          "12-day on the same cells": {
+            "auc": 0.9162,
+            "recall at 1 %": 0.5681,
+            "n cleared": 8277
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.1025,
+        "median, stable forest": 0.0425,
+        "clearings score": "higher",
+        "n cleared": 8277,
+        "n stable forest": 557214,
+        "auc": 0.9041,
+        "recall at 1 %": 0.5742,
+        "false alarms": 0.00978
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.071,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 8277,
+          "n stable forest": 557214,
+          "auc": 0.8391,
+          "recall at 1 %": 0.5002,
+          "false alarms": 0.00967
+        },
+        "tau": {
+          "median, cleared": 5.377,
+          "median, stable forest": 2.318,
+          "clearings score": "higher",
+          "n cleared": 8277,
+          "n stable forest": 557214,
+          "auc": 0.8976,
+          "recall at 1 %": 0.5756,
+          "false alarms": 0.00999
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 2342,
+          "n stable forest": 1167177,
+          "auc": 0.6198,
+          "recall at 1 %": 0.0529,
+          "false alarms": 0.00709
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 2342,
+          "n stable forest": 1167177,
+          "auc": 0.5393,
+          "recall at 1 %": 0.0081,
+          "false alarms": 0.00403,
+          "12-day on the same cells": {
+            "auc": 0.6198,
+            "recall at 1 %": 0.0529,
+            "n cleared": 2342
+          }
+        },
+        "36": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 2342,
+          "n stable forest": 1167177,
+          "auc": 0.5227,
+          "recall at 1 %": 0.0051,
+          "false alarms": 0.00387,
+          "12-day on the same cells": {
+            "auc": 0.6198,
+            "recall at 1 %": 0.0529,
+            "n cleared": 2342
+          }
+        },
+        "48": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 2342,
+          "n stable forest": 1167177,
+          "auc": 0.5097,
+          "recall at 1 %": 0.0038,
+          "false alarms": 0.00282,
+          "12-day on the same cells": {
+            "auc": 0.6198,
+            "recall at 1 %": 0.0529,
+            "n cleared": 2342
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.0425,
+        "median, stable forest": 0.04,
+        "clearings score": "higher",
+        "n cleared": 2342,
+        "n stable forest": 1167177,
+        "auc": 0.5917,
+        "recall at 1 %": 0.0436,
+        "false alarms": 0.00976
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.039,
+          "clearings score": "higher",
+          "n cleared": 2342,
+          "n stable forest": 1167177,
+          "auc": 0.5544,
+          "recall at 1 %": 0.0248,
+          "false alarms": 0.00758
+        },
+        "tau": {
+          "median, cleared": 2.286,
+          "median, stable forest": 0.814,
+          "clearings score": "higher",
+          "n cleared": 2342,
+          "n stable forest": 1167177,
+          "auc": 0.5933,
+          "recall at 1 %": 0.0461,
+          "false alarms": 0.00992
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "by interval (days)": {
+        "6": {
+          "median, cleared": 0.26,
+          "median, stable forest": 0.11,
+          "clearings score": "higher",
+          "n cleared": 7989,
+          "n stable forest": 326227,
+          "auc": 0.9445,
+          "recall at 1 %": 0.5267,
+          "false alarms": 0.00903,
+          "12-day on the same cells": {
+            "auc": 0.9455,
+            "recall at 1 %": 0.6241,
+            "n cleared": 7989
+          }
+        },
+        "12": {
+          "median, cleared": 0.15,
+          "median, stable forest": 0.06,
+          "clearings score": "higher",
+          "n cleared": 9982,
+          "n stable forest": 808317,
+          "auc": 0.923,
+          "recall at 1 %": 0.2518,
+          "false alarms": 0.00935
+        },
+        "18": {
+          "median, cleared": 0.1,
+          "median, stable forest": 0.06,
+          "clearings score": "higher",
+          "n cleared": 7989,
+          "n stable forest": 326227,
+          "auc": 0.8814,
+          "recall at 1 %": 0.4904,
+          "false alarms": 0.00944,
+          "12-day on the same cells": {
+            "auc": 0.9455,
+            "recall at 1 %": 0.6241,
+            "n cleared": 7989
+          }
+        },
+        "24": {
+          "median, cleared": 0.07,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 9982,
+          "n stable forest": 808317,
+          "auc": 0.8226,
+          "recall at 1 %": 0.1248,
+          "false alarms": 0.00856,
+          "12-day on the same cells": {
+            "auc": 0.923,
+            "recall at 1 %": 0.2518,
+            "n cleared": 9982
+          }
+        },
+        "36": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 9982,
+          "n stable forest": 808317,
+          "auc": 0.7389,
+          "recall at 1 %": 0.0925,
+          "false alarms": 0.00926,
+          "12-day on the same cells": {
+            "auc": 0.923,
+            "recall at 1 %": 0.2518,
+            "n cleared": 9982
+          }
+        },
+        "48": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 9982,
+          "n stable forest": 808317,
+          "auc": 0.6781,
+          "recall at 1 %": 0.0351,
+          "false alarms": 0.00753,
+          "12-day on the same cells": {
+            "auc": 0.923,
+            "recall at 1 %": 0.2518,
+            "n cleared": 9982
+          }
+        }
+      },
+      "best interval (days)": "6",
+      "mean over intervals": {
+        "median, cleared": 0.1083,
+        "median, stable forest": 0.05,
+        "clearings score": "higher",
+        "n cleared": 9982,
+        "n stable forest": 808317,
+        "auc": 0.9215,
+        "recall at 1 %": 0.3909,
+        "false alarms": 0.00965
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.066,
+          "median, stable forest": 0.045,
+          "clearings score": "higher",
+          "n cleared": 9982,
+          "n stable forest": 808317,
+          "auc": 0.8227,
+          "recall at 1 %": 0.1918,
+          "false alarms": 0.00999
+        },
+        "tau": {
+          "median, cleared": 4.008,
+          "median, stable forest": 2.553,
+          "clearings score": "higher",
+          "n cleared": 9982,
+          "n stable forest": 808317,
+          "auc": 0.8385,
+          "recall at 1 %": 0.1589,
+          "false alarms": 0.01
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "by interval (days)": {
+        "6": {
+          "median, cleared": 0.37,
+          "median, stable forest": 0.15,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9717,
+          "recall at 1 %": 0.5887,
+          "false alarms": 0.00974,
+          "12-day on the same cells": {
+            "auc": 0.9798,
+            "recall at 1 %": 0.7044,
+            "n cleared": 12194
+          }
+        },
+        "12": {
+          "median, cleared": 0.29,
+          "median, stable forest": 0.1,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9798,
+          "recall at 1 %": 0.7044,
+          "false alarms": 0.00753
+        },
+        "18": {
+          "median, cleared": 0.26,
+          "median, stable forest": 0.09,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9689,
+          "recall at 1 %": 0.5927,
+          "false alarms": 0.00941,
+          "12-day on the same cells": {
+            "auc": 0.9798,
+            "recall at 1 %": 0.7044,
+            "n cleared": 12194
+          }
+        },
+        "24": {
+          "median, cleared": 0.21,
+          "median, stable forest": 0.08,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9511,
+          "recall at 1 %": 0.3544,
+          "false alarms": 0.00848,
+          "12-day on the same cells": {
+            "auc": 0.9798,
+            "recall at 1 %": 0.7044,
+            "n cleared": 12194
+          }
+        },
+        "36": {
+          "median, cleared": 0.15,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9603,
+          "recall at 1 %": 0.5847,
+          "false alarms": 0.00982,
+          "12-day on the same cells": {
+            "auc": 0.9798,
+            "recall at 1 %": 0.7044,
+            "n cleared": 12194
+          }
+        },
+        "48": {
+          "median, cleared": 0.13,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9506,
+          "recall at 1 %": 0.5823,
+          "false alarms": 0.00686,
+          "12-day on the same cells": {
+            "auc": 0.9798,
+            "recall at 1 %": 0.7044,
+            "n cleared": 12194
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.2317,
+        "median, stable forest": 0.0867,
+        "clearings score": "higher",
+        "n cleared": 12194,
+        "n stable forest": 437781,
+        "auc": 0.9787,
+        "recall at 1 %": 0.657,
+        "false alarms": 0.00994
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.181,
+          "median, stable forest": 0.073,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9614,
+          "recall at 1 %": 0.58,
+          "false alarms": 0.00956
+        },
+        "tau": {
+          "median, cleared": 4.531,
+          "median, stable forest": 2.429,
+          "clearings score": "higher",
+          "n cleared": 12194,
+          "n stable forest": 437781,
+          "auc": 0.9514,
+          "recall at 1 %": 0.5341,
+          "false alarms": 0.00999
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "by interval (days)": {
+        "6": {
+          "median, cleared": 0.26,
+          "median, stable forest": 0.11,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9557,
+          "recall at 1 %": 0.5017,
+          "false alarms": 0.00907,
+          "12-day on the same cells": {
+            "auc": 0.9588,
+            "recall at 1 %": 0.5282,
+            "n cleared": 10966
+          }
+        },
+        "12": {
+          "median, cleared": 0.24,
+          "median, stable forest": 0.11,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9588,
+          "recall at 1 %": 0.5282,
+          "false alarms": 0.00995
+        },
+        "18": {
+          "median, cleared": 0.2,
+          "median, stable forest": 0.09,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9491,
+          "recall at 1 %": 0.4305,
+          "false alarms": 0.00769,
+          "12-day on the same cells": {
+            "auc": 0.9588,
+            "recall at 1 %": 0.5282,
+            "n cleared": 10966
+          }
+        },
+        "24": {
+          "median, cleared": 0.18,
+          "median, stable forest": 0.09,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9402,
+          "recall at 1 %": 0.3855,
+          "false alarms": 0.00753,
+          "12-day on the same cells": {
+            "auc": 0.9588,
+            "recall at 1 %": 0.5282,
+            "n cleared": 10966
+          }
+        },
+        "36": {
+          "median, cleared": 0.14,
+          "median, stable forest": 0.07,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9249,
+          "recall at 1 %": 0.3251,
+          "false alarms": 0.00816,
+          "12-day on the same cells": {
+            "auc": 0.9588,
+            "recall at 1 %": 0.5282,
+            "n cleared": 10966
+          }
+        },
+        "48": {
+          "median, cleared": 0.11,
+          "median, stable forest": 0.06,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.8764,
+          "recall at 1 %": 0.2304,
+          "false alarms": 0.0097,
+          "12-day on the same cells": {
+            "auc": 0.9588,
+            "recall at 1 %": 0.5282,
+            "n cleared": 10966
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.1883,
+        "median, stable forest": 0.0883,
+        "clearings score": "higher",
+        "n cleared": 10966,
+        "n stable forest": 382274,
+        "auc": 0.956,
+        "recall at 1 %": 0.4738,
+        "false alarms": 0.00998
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.166,
+          "median, stable forest": 0.085,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9465,
+          "recall at 1 %": 0.3977,
+          "false alarms": 0.00991
+        },
+        "tau": {
+          "median, cleared": 2.876,
+          "median, stable forest": 1.603,
+          "clearings score": "higher",
+          "n cleared": 10966,
+          "n stable forest": 382274,
+          "auc": 0.9216,
+          "recall at 1 %": 0.4934,
+          "false alarms": 0.00998
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.28,
+          "median, stable forest": 0.11,
+          "clearings score": "higher",
+          "n cleared": 6635,
+          "n stable forest": 155141,
+          "auc": 0.8695,
+          "recall at 1 %": 0.3827,
+          "false alarms": 0.009
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.16,
+          "median, stable forest": 0.06,
+          "clearings score": "higher",
+          "n cleared": 6635,
+          "n stable forest": 155141,
+          "auc": 0.8688,
+          "recall at 1 %": 0.3447,
+          "false alarms": 0.00852,
+          "12-day on the same cells": {
+            "auc": 0.8695,
+            "recall at 1 %": 0.3827,
+            "n cleared": 6635
+          }
+        },
+        "36": {
+          "median, cleared": 0.12,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 6635,
+          "n stable forest": 155141,
+          "auc": 0.8314,
+          "recall at 1 %": 0.3249,
+          "false alarms": 0.00954,
+          "12-day on the same cells": {
+            "auc": 0.8695,
+            "recall at 1 %": 0.3827,
+            "n cleared": 6635
+          }
+        },
+        "48": {
+          "median, cleared": 0.09,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 6635,
+          "n stable forest": 155141,
+          "auc": 0.7966,
+          "recall at 1 %": 0.2746,
+          "false alarms": 0.00949,
+          "12-day on the same cells": {
+            "auc": 0.8695,
+            "recall at 1 %": 0.3827,
+            "n cleared": 6635
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.165,
+        "median, stable forest": 0.065,
+        "clearings score": "higher",
+        "n cleared": 6635,
+        "n stable forest": 155141,
+        "auc": 0.8764,
+        "recall at 1 %": 0.386,
+        "false alarms": 0.00995
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.101,
+          "median, stable forest": 0.052,
+          "clearings score": "higher",
+          "n cleared": 6635,
+          "n stable forest": 155141,
+          "auc": 0.7797,
+          "recall at 1 %": 0.2732,
+          "false alarms": 0.00971
+        },
+        "tau": {
+          "median, cleared": 7.116,
+          "median, stable forest": 4.3,
+          "clearings score": "higher",
+          "n cleared": 6635,
+          "n stable forest": 155141,
+          "auc": 0.8456,
+          "recall at 1 %": 0.321,
+          "false alarms": 0.01
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "by interval (days)": {
+        "6": {
+          "status": "missing"
+        },
+        "12": {
+          "median, cleared": 0.08,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 10770,
+          "n stable forest": 450356,
+          "auc": 0.7483,
+          "recall at 1 %": 0.1036,
+          "false alarms": 0.00847
+        },
+        "18": {
+          "status": "missing"
+        },
+        "24": {
+          "median, cleared": 0.06,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 10770,
+          "n stable forest": 450356,
+          "auc": 0.698,
+          "recall at 1 %": 0.092,
+          "false alarms": 0.00835,
+          "12-day on the same cells": {
+            "auc": 0.7483,
+            "recall at 1 %": 0.1036,
+            "n cleared": 10770
+          }
+        },
+        "36": {
+          "median, cleared": 0.06,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 10770,
+          "n stable forest": 450356,
+          "auc": 0.6673,
+          "recall at 1 %": 0.1159,
+          "false alarms": 0.00994,
+          "12-day on the same cells": {
+            "auc": 0.7483,
+            "recall at 1 %": 0.1036,
+            "n cleared": 10770
+          }
+        },
+        "48": {
+          "median, cleared": 0.06,
+          "median, stable forest": 0.05,
+          "clearings score": "higher",
+          "n cleared": 10770,
+          "n stable forest": 450356,
+          "auc": 0.6433,
+          "recall at 1 %": 0.0797,
+          "false alarms": 0.00668,
+          "12-day on the same cells": {
+            "auc": 0.7483,
+            "recall at 1 %": 0.1036,
+            "n cleared": 10770
+          }
+        }
+      },
+      "best interval (days)": "36",
+      "mean over intervals": {
+        "median, cleared": 0.0625,
+        "median, stable forest": 0.0475,
+        "clearings score": "higher",
+        "n cleared": 10770,
+        "n stable forest": 450356,
+        "auc": 0.7375,
+        "recall at 1 %": 0.1125,
+        "false alarms": 0.00944
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.059,
+          "median, stable forest": 0.045,
+          "clearings score": "higher",
+          "n cleared": 10770,
+          "n stable forest": 450356,
+          "auc": 0.7105,
+          "recall at 1 %": 0.1112,
+          "false alarms": 0.00976
+        },
+        "tau": {
+          "median, cleared": 3.2255,
+          "median, stable forest": 2.288,
+          "clearings score": "higher",
+          "n cleared": 10770,
+          "n stable forest": 450356,
+          "auc": 0.6977,
+          "recall at 1 %": 0.0896,
+          "false alarms": 0.01
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "by interval (days)": {
+        "6": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 21573,
+          "n stable forest": 245816,
+          "auc": 0.6473,
+          "recall at 1 %": 0.033,
+          "false alarms": 0.00989,
+          "12-day on the same cells": {
+            "auc": 0.5897,
+            "recall at 1 %": 0.026,
+            "n cleared": 21573
+          }
+        },
+        "12": {
+          "median, cleared": 0.05,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23346,
+          "n stable forest": 502943,
+          "auc": 0.6164,
+          "recall at 1 %": 0.0435,
+          "false alarms": 0.00705
+        },
+        "18": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 21573,
+          "n stable forest": 245491,
+          "auc": 0.5222,
+          "recall at 1 %": 0.0212,
+          "false alarms": 0.00755,
+          "12-day on the same cells": {
+            "auc": 0.5896,
+            "recall at 1 %": 0.026,
+            "n cleared": 21573
+          }
+        },
+        "24": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23346,
+          "n stable forest": 502943,
+          "auc": 0.6098,
+          "recall at 1 %": 0.0279,
+          "false alarms": 0.00508,
+          "12-day on the same cells": {
+            "auc": 0.6164,
+            "recall at 1 %": 0.0435,
+            "n cleared": 23346
+          }
+        },
+        "36": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.03,
+          "clearings score": "higher",
+          "n cleared": 23346,
+          "n stable forest": 502943,
+          "auc": 0.5733,
+          "recall at 1 %": 0.0264,
+          "false alarms": 0.00833,
+          "12-day on the same cells": {
+            "auc": 0.6164,
+            "recall at 1 %": 0.0435,
+            "n cleared": 23346
+          }
+        },
+        "48": {
+          "median, cleared": 0.04,
+          "median, stable forest": 0.04,
+          "clearings score": "higher",
+          "n cleared": 23346,
+          "n stable forest": 502943,
+          "auc": 0.5399,
+          "recall at 1 %": 0.0085,
+          "false alarms": 0.00357,
+          "12-day on the same cells": {
+            "auc": 0.6164,
+            "recall at 1 %": 0.0435,
+            "n cleared": 23346
+          }
+        }
+      },
+      "best interval (days)": "12",
+      "mean over intervals": {
+        "median, cleared": 0.0417,
+        "median, stable forest": 0.0375,
+        "clearings score": "higher",
+        "n cleared": 23346,
+        "n stable forest": 502943,
+        "auc": 0.7005,
+        "recall at 1 %": 0.0532,
+        "false alarms": 0.00964
+      },
+      "decay fit": {
+        "rho": {
+          "median, cleared": 0.041,
+          "median, stable forest": 0.038,
+          "clearings score": "higher",
+          "n cleared": 23346,
+          "n stable forest": 502943,
+          "auc": 0.6801,
+          "recall at 1 %": 0.0462,
+          "false alarms": 0.00958
+        },
+        "tau": {
+          "median, cleared": 1.371,
+          "median, stable forest": 1.292,
+          "clearings score": "lower",
+          "n cleared": 23346,
+          "n stable forest": 502943,
+          "auc": 0.5148,
+          "recall at 1 %": 0.012,
+          "false alarms": 0.00957
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Which repeat interval.** `understory-repeat-interval` scores
+  September–November coherence at 6, 12, 18, 24, 36 and 48 days, and the
+  fitted decay, against stable forest at each site. 12 days is best or
+  within 2 points at ten of twelve sites; a 24-day pair finds 4–35 points
+  less at nine. Whitepaper section 4.31 and finding 32; the recipe moves
+  to section 4.32.
 - **Choosing the clean-up step with no labels.** `understory-label-free-choice`
   tests a rule that needs no loss map: use the ring where the share of
   the top-1 % alerts that are lone cells passes a cut-off tuned on other
