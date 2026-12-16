@@ -35,6 +35,7 @@ understory-season-watch = "understory_core.season_watch:main"
 understory-local-calibration = "understory_core.local_calibration:main"
 understory-edge-threshold = "understory_core.edge_threshold:main"
 understory-frontier = "understory_core.frontier:main"
+understory-held-out = "understory_core.held_out:main"
 understory-lband = "understory_core.lband_check:main"
 
 [build-system]

@@ -90,6 +90,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     in 12 % of the standing forest, in both 2020 and 2021. On frontiers the
     saving from watching edges first is modest, and in managed forest
     there is none (section 4.13).
+14. Tested end to end, a threshold set from a thousand stable cells in
+    one half of a tile gives 0.5–2.1 % false alarms in the other half at
+    six sites, against a 1 % target, and 2.5–8.2 % in one direction at
+    the other six. The overshoot mostly runs from the less fragmented
+    half to the more fragmented one. The season watch keeps its gains in
+    Riau and the Congo basin (section 4.14).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -145,7 +151,9 @@ What the real data has taught so far is mostly not obvious:
    not, so every region needs local calibration. Calibrating on a clean
    block of intact forest gives three to eleven times the intended false
    alarms; about a thousand stable cells scattered across the region,
-   including forest next to old clearings, gets it right.
+   including forest next to old clearings, gets it right. The region has
+   to be the one being watched: a threshold set 50 km away gives up to
+   eight times the intended false alarms at half the sites (section 4.14).
 5. **Narrow and partial loss is mostly invisible at about 90 m, and a
    cleverer detector does not rescue it.** That covers selective logging
    and the roads that open forest to everything else. Reading along lines
@@ -735,6 +743,69 @@ This describes where clearing happens at the scale of a 1° tile, using
 the labels alone. It is not a forecast for any particular place and says
 nothing about who clears. The result is `results/public-coherence/frontier.json`,
 written by `understory-frontier`.
+
+### 4.14 Does a threshold set nearby hold next door?
+
+Sections 4.3–4.13 set each threshold on a site's own stable forest and
+score on the same site. A user would set it on forest they already know
+and apply it to forest they are watching. We ran that end to end: split
+each 1° tile into an east and a west half, draw 1,000 stable-forest cells
+at random in one half (the sample size section 4.11 recommends), set both
+the year-end threshold and the season watch (section 4.10) from those
+cells alone, and score the other half. Each direction gets 50 draws; the
+target is 1 % false alarms. The halves are about 50 km apart, centre to
+centre [REAL]:
+
+| Site | Stable forest within 2 cells of earlier loss, east / west | Year-end false alarms, east sets west / west sets east | Season-watch false alarms, same | Year-end recall (median) | Season-watch recall (median) |
+|---|---|---|---|---|---|
+| Pará, Brazil | 32 % / 12 % | 0.1 % / 3.7 % | 0.2 % / 4.4 % | 85 % | 84 % |
+| Oregon Coast Range | 47 % / 29 % | 0.5 % / 1.9 % | 0.7 % / 1.8 % | 73 % | 69 % |
+| Virginia | 54 % / 42 % | 2.0 % / 0.5 % | 3.9 % / 0.8 % | 68 % | 71 % |
+| Riau, Sumatra | 63 % / 38 % | 2.1 % / 0.5 % | 2.1 % / 0.7 % | 32 % | 61 % |
+| Central Kalimantan | 41 % / 54 % | 1.1 % / 0.9 % | 1.8 % / 0.7 % | 47 % | 49 % |
+| Congo basin, DR Congo | 11 % / 5 % | 1.2 % / 0.8 % | 1.5 % / 0.9 % | 6 % | 24 % |
+| Chiquitania, Bolivia | 19 % / 26 % | 5.4 % / 0.0 % | 6.1 % / 0.1 % | 42 % | 46 % |
+| Alberta, boreal | 40 % / 35 % | 0.3 % / 2.5 % | 1.0 % / 2.2 % | 77 % | 75 % |
+| Sweden, boreal | 59 % / 56 % | 0.7 % / 1.6 % | 1.1 % / 1.3 % | 53 % | 45 % |
+| Georgia, pine | 65 % / 72 % | 0.3 % / 3.5 % | 1.1 % / 2.1 % | 40 % | 41 % |
+| Mosquitia, Honduras | 29 % / 57 % | 8.2 % / 0.1 % | 10.4 % / 0.1 % | 13 % | 25 % |
+| Petén, Guatemala | 16 % / 63 % | 4.2 % / 0.2 % | 12.5 % / 0.2 % | 5 % | 13 % |
+
+What this shows:
+
+- **At half the sites a threshold does not carry 50 km.** At Oregon,
+  Virginia, Riau, Central Kalimantan, the Congo basin and Sweden, the
+  year-end threshold set in one half gives 0.5–2.1 % false alarms in the
+  other, within about a factor of two of the target in both directions.
+  At Pará, Chiquitania, Alberta, Georgia, Mosquitia and Petén, one
+  direction gives 2.5–8.2 % and the other 0.0–0.3 %. The season watch
+  behaves the same way and is worse in Petén (12.5 %), because it takes
+  three chances at each cell. Section 4.11's thousand cells set the
+  threshold well only when they are drawn from the forest being watched.
+- **Where the halves differ in how fragmented they are, the error has a
+  direction.** At five of the six failing sites the overshoot happens
+  when the threshold is set on the half with less forest next to earlier
+  loss and applied to the half with more: Petén's east half has 16 % of
+  its stable forest near old loss and its west half 63 %, and the east
+  half's threshold gives 4.2 % false alarms in the west. That is section
+  4.11's finding at the scale of a landscape. It does not explain
+  everything: Georgia overshoots the other way, and Riau and Virginia
+  have gaps as large as Pará's and hold. Terrain, plantation type and
+  look geometry also differ between halves, and we have not separated
+  them.
+- **The season watch's gains survive, where its threshold does.** With
+  nothing tuned on the scored cells, the watch still lifts median recall
+  from 32 % to 61 % in Riau and from 6 % to 24 % in the Congo basin, at
+  about 1 % false alarms in both directions. Its higher recall in
+  Mosquitia and Petén comes partly from the direction that overshoots,
+  so those two gains should not be taken at face value here.
+
+For NISAR this is a design rule for anyone building a monitoring layer:
+set thresholds within the area being watched, and check them against the
+share of forest near earlier clearing before carrying them anywhere else.
+The medians pool both directions and all 100 draws; the per-direction
+values are in `results/public-coherence/held-out.json`, written by
+`understory-held-out`.
 
 ## 5. Synthetic results [SYNTHETIC]
 

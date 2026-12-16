@@ -1,0 +1,606 @@
+{
+  "interval_days": 12,
+  "target_false_alarm_rate": 0.01,
+  "split": "east and west halves of each tile, each calibrating the other",
+  "draws_per_direction": 50,
+  "negative": "stable-forest",
+  "positive": "cut-during-2020",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.3198,
+        "west": 0.1154
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.001,
+          "year-end recall": 0.8214,
+          "season-watch false_alarm": 0.0021,
+          "season-watch recall": 0.7721
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0371,
+          "year-end recall": 0.8776,
+          "season-watch false_alarm": 0.0438,
+          "season-watch recall": 0.8802
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0006,
+          0.0138,
+          0.0409
+        ],
+        "recall_p10_p50_p90": [
+          0.7928,
+          0.8549,
+          0.8804
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0016,
+          0.0156,
+          0.0526
+        ],
+        "recall_p10_p50_p90": [
+          0.7394,
+          0.837,
+          0.8861
+        ]
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.4728,
+        "west": 0.2934
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0054,
+          "year-end recall": 0.6531,
+          "season-watch false_alarm": 0.0072,
+          "season-watch recall": 0.6497
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0191,
+          "year-end recall": 0.7752,
+          "season-watch false_alarm": 0.0177,
+          "season-watch recall": 0.7162
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0046,
+          0.0099,
+          0.0248
+        ],
+        "recall_p10_p50_p90": [
+          0.6247,
+          0.7256,
+          0.8103
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0055,
+          0.0103,
+          0.0237
+        ],
+        "recall_p10_p50_p90": [
+          0.5955,
+          0.6882,
+          0.7646
+        ]
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.5428,
+        "west": 0.4166
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0203,
+          "year-end recall": 0.7136,
+          "season-watch false_alarm": 0.0393,
+          "season-watch recall": 0.7536
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0052,
+          "year-end recall": 0.6392,
+          "season-watch false_alarm": 0.0084,
+          "season-watch recall": 0.6591
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0043,
+          0.0088,
+          0.0264
+        ],
+        "recall_p10_p50_p90": [
+          0.5918,
+          0.6802,
+          0.7465
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0066,
+          0.0198,
+          0.0521
+        ],
+        "recall_p10_p50_p90": [
+          0.6195,
+          0.7142,
+          0.7927
+        ]
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.6329,
+        "west": 0.3779
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0212,
+          "year-end recall": 0.2707,
+          "season-watch false_alarm": 0.0205,
+          "season-watch recall": 0.6691
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0054,
+          "year-end recall": 0.4883,
+          "season-watch false_alarm": 0.0066,
+          "season-watch recall": 0.5915
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0041,
+          0.0092,
+          0.0279
+        ],
+        "recall_p10_p50_p90": [
+          0.2295,
+          0.3151,
+          0.5351
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.004,
+          0.0095,
+          0.0312
+        ],
+        "recall_p10_p50_p90": [
+          0.4997,
+          0.6137,
+          0.7347
+        ]
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.4092,
+        "west": 0.5393
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0111,
+          "year-end recall": 0.3876,
+          "season-watch false_alarm": 0.0185,
+          "season-watch recall": 0.4007
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0086,
+          "year-end recall": 0.6397,
+          "season-watch false_alarm": 0.0067,
+          "season-watch recall": 0.6303
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0049,
+          0.0105,
+          0.0139
+        ],
+        "recall_p10_p50_p90": [
+          0.341,
+          0.4665,
+          0.673
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0045,
+          0.0112,
+          0.0223
+        ],
+        "recall_p10_p50_p90": [
+          0.356,
+          0.4899,
+          0.6567
+        ]
+      }
+    },
+    {
+      "site": "congo-basin",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.1083,
+        "west": 0.0527
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0125,
+          "year-end recall": 0.0644,
+          "season-watch false_alarm": 0.0148,
+          "season-watch recall": 0.234
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0083,
+          "year-end recall": 0.0609,
+          "season-watch false_alarm": 0.0087,
+          "season-watch recall": 0.2388
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0056,
+          0.0103,
+          0.0156
+        ],
+        "recall_p10_p50_p90": [
+          0.0512,
+          0.0619,
+          0.0768
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0059,
+          0.0113,
+          0.0176
+        ],
+        "recall_p10_p50_p90": [
+          0.2066,
+          0.2378,
+          0.2754
+        ]
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.1933,
+        "west": 0.2624
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0541,
+          "year-end recall": 0.6175,
+          "season-watch false_alarm": 0.0606,
+          "season-watch recall": 0.6077
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0001,
+          "year-end recall": 0.1581,
+          "season-watch false_alarm": 0.0005,
+          "season-watch recall": 0.3683
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0,
+          0.0229,
+          0.0564
+        ],
+        "recall_p10_p50_p90": [
+          0.1135,
+          0.4164,
+          0.6317
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0004,
+          0.0244,
+          0.064
+        ],
+        "recall_p10_p50_p90": [
+          0.3454,
+          0.4619,
+          0.6207
+        ]
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.401,
+        "west": 0.3503
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.003,
+          "year-end recall": 0.6795,
+          "season-watch false_alarm": 0.0099,
+          "season-watch recall": 0.7442
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0251,
+          "year-end recall": 0.8312,
+          "season-watch false_alarm": 0.0221,
+          "season-watch recall": 0.7475
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0023,
+          0.0117,
+          0.0321
+        ],
+        "recall_p10_p50_p90": [
+          0.6535,
+          0.7663,
+          0.8611
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.008,
+          0.0153,
+          0.0269
+        ],
+        "recall_p10_p50_p90": [
+          0.6835,
+          0.7457,
+          0.8087
+        ]
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.5913,
+        "west": 0.5637
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0067,
+          "year-end recall": 0.4766,
+          "season-watch false_alarm": 0.0114,
+          "season-watch recall": 0.3948
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.016,
+          "year-end recall": 0.5938,
+          "season-watch false_alarm": 0.0127,
+          "season-watch recall": 0.5087
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0051,
+          0.0101,
+          0.0198
+        ],
+        "recall_p10_p50_p90": [
+          0.4331,
+          0.5284,
+          0.6279
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0078,
+          0.0119,
+          0.0174
+        ],
+        "recall_p10_p50_p90": [
+          0.351,
+          0.4543,
+          0.5501
+        ]
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.6473,
+        "west": 0.7152
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0029,
+          "year-end recall": 0.2343,
+          "season-watch false_alarm": 0.0106,
+          "season-watch recall": 0.286
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.0345,
+          "year-end recall": 0.6131,
+          "season-watch false_alarm": 0.0211,
+          "season-watch recall": 0.5812
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0023,
+          0.0099,
+          0.0439
+        ],
+        "recall_p10_p50_p90": [
+          0.2103,
+          0.4015,
+          0.6414
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0084,
+          0.0136,
+          0.0257
+        ],
+        "recall_p10_p50_p90": [
+          0.2446,
+          0.41,
+          0.6015
+        ]
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.2908,
+        "west": 0.5701
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0824,
+          "year-end recall": 0.2123,
+          "season-watch false_alarm": 0.1044,
+          "season-watch recall": 0.3951
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.001,
+          "year-end recall": 0.0917,
+          "season-watch false_alarm": 0.0009,
+          "season-watch recall": 0.1996
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0008,
+          0.0165,
+          0.1015
+        ],
+        "recall_p10_p50_p90": [
+          0.0839,
+          0.1266,
+          0.2488
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0007,
+          0.0266,
+          0.1232
+        ],
+        "recall_p10_p50_p90": [
+          0.1769,
+          0.2498,
+          0.4283
+        ]
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "reference_cells": 1000,
+      "stable_near_old_loss_share": {
+        "east": 0.1585,
+        "west": 0.6349
+      },
+      "median_by_direction": {
+        "east-sets-west": {
+          "year-end false_alarm": 0.0422,
+          "year-end recall": 0.0976,
+          "season-watch false_alarm": 0.125,
+          "season-watch recall": 0.3184
+        },
+        "west-sets-east": {
+          "year-end false_alarm": 0.002,
+          "year-end recall": 0.0202,
+          "season-watch false_alarm": 0.0016,
+          "season-watch recall": 0.043
+        }
+      },
+      "year-end": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0013,
+          0.0144,
+          0.0488
+        ],
+        "recall_p10_p50_p90": [
+          0.0157,
+          0.0493,
+          0.109
+        ]
+      },
+      "season-watch": {
+        "trials": 100,
+        "false_alarm_p10_p50_p90": [
+          0.0012,
+          0.0338,
+          0.1747
+        ],
+        "recall_p10_p50_p90": [
+          0.0382,
+          0.132,
+          0.4082
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
