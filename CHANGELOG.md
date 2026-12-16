@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Coherence against backscatter, on real data.** `read_gssic` decodes the
+  data set's seasonal backscatter (`AMP`, terrain-flattened γ0 in dB), and
+  `understory_core.public_fusion` compares coherence, VH + VV backscatter
+  and both on the 2020 clearings, fitted on one half of each tile and
+  scored on the other. In September–November, recall at 1 % false alarms
+  in Oregon is 67–82 % with coherence against 37–40 % with backscatter; in
+  Pará backscatter matches or beats coherence; the combination has the
+  highest AUC in all 12 cases. New whitepaper section 4.5.
 - **Real recall on partial clearings.** `detection.by_loss_share` keeps the
   1 %-false-alarm threshold and reports recall by the share of each cell
   cleared in 2020. In September–November, cells 75–100 % cleared are found

@@ -145,7 +145,13 @@ def coherence_url(site: Site, season: str, layer: str, pol: str = "vv") -> str:
 
 
 def read_gssic(site: Site, season: str, layer: str, pol: str = "vv") -> np.ndarray | None:
-    """One layer as float on the site grid (coherence 0-1, tau in days); None if absent."""
+    """One layer as float on the site grid; None if absent.
+
+    Coherence comes back as 0-1 and tau in days. ``AMP`` (seasonal mean
+    backscatter, terrain-flattened gamma0) comes back in dB, using the data
+    set's encoding ``DN = 10 ** ((dB + 83) / 20)`` (Kellndorfer et al. 2022,
+    table 3).
+    """
     try:
         with rasterio.open(_vsicurl(coherence_url(site, season, layer, pol))) as src:
             dn = src.read(1).astype(np.float64)
@@ -153,8 +159,11 @@ def read_gssic(site: Site, season: str, layer: str, pol: str = "vv") -> np.ndarr
         return None
     if dn.shape != (TILE_PX, TILE_PX):
         raise ValueError(f"unexpected tile shape {dn.shape} for {site.name}")
-    scale = 100.0 if layer.startswith("COH") else 1000.0
-    out = dn / scale
+    if layer == "AMP":
+        with np.errstate(divide="ignore"):
+            out = 20.0 * np.log10(dn) - 83.0
+    else:
+        out = dn / (100.0 if layer.startswith("COH") else 1000.0)
     out[dn == 0] = np.nan
     return out
 
@@ -613,6 +622,9 @@ def main(argv: list[str] | None = None) -> int:
         result = analyze_site(site)
         result["clearing_contrast"] = clearing_contrast(result)
         result["detection"] = site_detection(site)
+        from understory_core.public_fusion import site_fusion
+
+        result["backscatter_fusion"] = site_fusion(site)
         result["sources"] = SOURCES
         write_result(result, args.out_dir / f"{name}.json")
         print(f"wrote {args.out_dir / f'{name}.json'}")

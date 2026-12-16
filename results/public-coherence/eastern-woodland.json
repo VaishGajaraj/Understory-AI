@@ -4375,6 +4375,508 @@
       }
     }
   },
+  "backscatter_fusion": {
+    "interval_days": 12,
+    "baseline_season": "winter",
+    "positive": "cut-during-2020",
+    "negative": "stable-forest",
+    "backscatter_units": "gamma0 dB, terrain-flattened",
+    "split": "fit on one half of the tile (by longitude), score on the other",
+    "seasons": {
+      "summer": {
+        "splits": [
+          {
+            "train": "west",
+            "test": "east",
+            "n_train_positive": 3656,
+            "n_train_negative": 241861,
+            "scores": {
+              "coherence-level": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.8385,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 0.12,
+                    "false_alarm_rate": 0.00964,
+                    "recall": 0.5139
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 0.27,
+                    "false_alarm_rate": 0.00099,
+                    "recall": 0.1015
+                  }
+                ]
+              },
+              "vh-drop": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.6662,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.4474,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.3334
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 1.8102,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.2414
+                  }
+                ]
+              },
+              "coherence": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.8467,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 2.4165,
+                    "false_alarm_rate": 0.00997,
+                    "recall": 0.5344
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 9.5716,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.1241
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 1.413,
+                  "coh_base": -0.254
+                }
+              },
+              "backscatter": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.861,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 2.5969,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.2821
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 4.8387,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.0346
+                  }
+                ],
+                "standardised_coefficients": {
+                  "vh": -0.703,
+                  "vh_base": -0.194,
+                  "vv": -0.425,
+                  "vv_base": -0.007
+                }
+              },
+              "both": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.9065,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 3.1506,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.53
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 8.1059,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.2212
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 1.37,
+                  "coh_base": -0.06,
+                  "vh": -0.015,
+                  "vh_base": 0.336,
+                  "vv": -0.819,
+                  "vv_base": -0.569
+                }
+              }
+            }
+          },
+          {
+            "train": "east",
+            "test": "west",
+            "n_train_positive": 4304,
+            "n_train_negative": 201915,
+            "scores": {
+              "coherence-level": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.8883,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 0.11,
+                    "false_alarm_rate": 0.00793,
+                    "recall": 0.5451
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 0.23,
+                    "false_alarm_rate": 0.00098,
+                    "recall": 0.1879
+                  }
+                ]
+              },
+              "vh-drop": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.6046,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.5454,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.2579
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 1.937,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.1882
+                  }
+                ]
+              },
+              "coherence": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.885,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 0.7058,
+                    "false_alarm_rate": 0.00991,
+                    "recall": 0.5755
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 5.1779,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.2309
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 1.282,
+                  "coh_base": -0.41
+                }
+              },
+              "backscatter": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.8446,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 2.0091,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.3714
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 4.2994,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.1247
+                  }
+                ],
+                "standardised_coefficients": {
+                  "vh": -1.259,
+                  "vh_base": -0.184,
+                  "vv": 0.274,
+                  "vv_base": -0.13
+                }
+              },
+              "both": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.9237,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.2323,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.6004
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 4.5669,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.3296
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 1.082,
+                  "coh_base": -0.235,
+                  "vh": -0.602,
+                  "vh_base": 0.149,
+                  "vv": -0.045,
+                  "vv_base": -0.532
+                }
+              }
+            }
+          }
+        ]
+      },
+      "fall": {
+        "splits": [
+          {
+            "train": "west",
+            "test": "east",
+            "n_train_positive": 3656,
+            "n_train_negative": 241861,
+            "scores": {
+              "coherence-level": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.9682,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 0.2,
+                    "false_alarm_rate": 0.00856,
+                    "recall": 0.711
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 0.33,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.2358
+                  }
+                ]
+              },
+              "vh-drop": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.7957,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.2171,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.5342
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 1.4704,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.437
+                  }
+                ]
+              },
+              "coherence": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.9727,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.5246,
+                    "false_alarm_rate": 0.00998,
+                    "recall": 0.7728
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 6.2474,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.3271
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 1.91,
+                  "coh_base": -0.381
+                }
+              },
+              "backscatter": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.9378,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.9356,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.6259
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 4.3637,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.3037
+                  }
+                ],
+                "standardised_coefficients": {
+                  "vh": -2.173,
+                  "vh_base": -0.027,
+                  "vv": 0.773,
+                  "vv_base": -0.038
+                }
+              },
+              "both": {
+                "n_positive": 4304,
+                "n_negative": 201915,
+                "auc": 0.9815,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 2.0491,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.8046
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 5.6254,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.5188
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 1.577,
+                  "coh_base": -0.227,
+                  "vh": -1.43,
+                  "vh_base": 0.254,
+                  "vv": 0.182,
+                  "vv_base": -0.217
+                }
+              }
+            }
+          },
+          {
+            "train": "east",
+            "test": "west",
+            "n_train_positive": 4304,
+            "n_train_negative": 201915,
+            "scores": {
+              "coherence-level": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.9512,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 0.23,
+                    "false_alarm_rate": 0.00769,
+                    "recall": 0.5769
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 0.34,
+                    "false_alarm_rate": 0.00091,
+                    "recall": 0.2207
+                  }
+                ]
+              },
+              "vh-drop": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.8123,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.2353,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.5517
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 1.5595,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.4527
+                  }
+                ]
+              },
+              "coherence": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.9494,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 2.4646,
+                    "false_alarm_rate": 0.00997,
+                    "recall": 0.6611
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 7.5788,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.3362
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 2.426,
+                  "coh_base": -0.736
+                }
+              },
+              "backscatter": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.9303,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.7002,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.6447
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 4.2139,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.4125
+                  }
+                ],
+                "standardised_coefficients": {
+                  "vh": -2.893,
+                  "vh_base": 0.106,
+                  "vv": 1.955,
+                  "vv_base": -0.476
+                }
+              },
+              "both": {
+                "n_positive": 3656,
+                "n_negative": 241861,
+                "auc": 0.9683,
+                "operating_points": [
+                  {
+                    "target_false_alarm_rate": 0.01,
+                    "threshold": 1.6726,
+                    "false_alarm_rate": 0.01,
+                    "recall": 0.7691
+                  },
+                  {
+                    "target_false_alarm_rate": 0.001,
+                    "threshold": 6.7972,
+                    "false_alarm_rate": 0.001,
+                    "recall": 0.4893
+                  }
+                ],
+                "standardised_coefficients": {
+                  "coh": 2.068,
+                  "coh_base": -0.602,
+                  "vh": -1.849,
+                  "vh_base": 0.176,
+                  "vv": 1.407,
+                  "vv_base": -0.629
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
   "sources": {
     "coherence": {
       "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",

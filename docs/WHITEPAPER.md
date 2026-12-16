@@ -49,7 +49,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    same threshold, cells 75–100 % cleared are found 72–85 % of the time,
    but cells 30–50 % cleared only 12–21 % of the time. Partial clearing and
    selective logging inside a ~90 m cell are mostly invisible at C-band.
-5. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
+5. Coherence and backscatter see different things. In tropical Pará the
+   drop in VH backscatter separates clearings as well as coherence does; in
+   Oregon's conifer forest it does not, and coherence finds about twice as
+   many clearings at the same false-alarm rate. A model using both is never
+   worse than either alone.
+6. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
    Virginia against 0.07 in summer), so a single forest baseline would read
    the season as a change.
 
@@ -247,7 +252,34 @@ windows of up to 7 × 7 cells. This is where L-band has the most to prove.
 NISAR's disturbance requirement is set at more than 50 % canopy change,
 which is the regime where even C-band works; selective logging is not.
 
-### 4.5 Seasons matter
+### 4.5 Coherence against backscatter
+
+Most radar disturbance alerts read backscatter, chiefly the drop in
+cross-polarised (VH) return when canopy is removed. NISAR delivers both
+backscatter and coherence, so it matters whether coherence adds anything.
+The coherence data set also carries seasonal VH and VV backscatter
+(terrain-flattened γ0). We fit the same simple model (class-balanced
+logistic regression on each season and the winter baseline) to three
+feature sets, on one half of each tile, and score it on the other half,
+both ways round.
+
+September–November, recall at ≤ 1 % false alarms on the held-out half
+(east / west):
+
+| Site | Coherence | Backscatter (VH + VV) | Both |
+|---|---|---|---|
+| Pará | 77 % / 88 % | 92 % / 92 % | 92 % / 96 % |
+| Oregon Coast Range | 67 % / 82 % | 37 % / 40 % | 69 % / 84 % |
+| Virginia | 77 % / 66 % | 63 % / 64 % | 80 % / 77 % |
+
+In Pará, the VH drop since winter is a strong signal by itself (AUC
+0.97–0.98 without any fitting). In Oregon it is weak (0.74–0.79), and
+coherence carries the detection. Across both seasons, both halves and all
+three sites (12 cases), the combined model has the highest AUC, and its
+recall is the highest or within half a point of it. A detector that reads
+backscatter alone would miss many conifer clearcuts that coherence finds.
+
+### 4.6 Seasons matter
 
 Virginia's broadleaf forest has a mean 12-day coherence of 0.27 in
 December–February and 0.07 in June–August. A detector with one forest
@@ -304,7 +336,13 @@ floor. At C-band that is most tropical and summer forest. A detector should
 score both directions and report which it saw. `v1-physics` 0.2.0 does
 this, and the gain benchmark guards it in CI.
 
-**Seasonal baselines for deciduous forest.** Section 4.5 is a concrete case
+**Use coherence and backscatter together.** Section 4.5 shows that
+neither signal is enough everywhere: backscatter carries the tropical
+site, coherence carries the conifer site, and the combination is never
+worse. NISAR's products include both, and a disturbance detector built on
+them should read both.
+
+**Seasonal baselines for deciduous forest.** Section 4.6 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
 same seasonal table for any 1° tile in the global coherence data set in
 about 30 seconds, so a NISAR team can check a study area before choosing a
@@ -339,6 +377,9 @@ breaks, before anyone commits to hardware.
   bins cells by the share Hansen records as lost, but Hansen maps
   stand-replacing loss at 30 m. Degradation that leaves the canopy partly
   standing is not in the labels at all.
+- **A simple, local fusion model.** Section 4.5 fits one logistic
+  regression per site and tests it on the other half of the same tile.
+  Whether a model transfers between sites or forest types is not tested.
 - **Placeholder parameters.** The built-in per-class τ and coherence
   ceilings in `decorrelation.py` are uncited placeholders, and the critical
   baseline is a placeholder value. The fitted-priors path exists to replace
@@ -350,7 +391,9 @@ The NISAR and OPERA products need a NASA Earthdata sign-in, and the hosts
 that serve them (`cmr.earthdata.nasa.gov`, ASF, `urs.earthdata.nasa.gov`)
 are not reachable from the environment that produced this paper. Hugging
 Face, Zenodo, the GLAD/UMD data server and Microsoft Planetary Computer
-were not reachable either. None of these was replaced with synthetic data.
+were not reachable either. Nor were the free L-band sources that could
+test the prediction in section 6 sooner: UAVSAR at JPL, ALOS-2 at JAXA, and
+the ORNL DAAC. None of these was replaced with synthetic data.
 
 The first real L-band result needs only:
 
