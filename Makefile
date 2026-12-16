@@ -1,7 +1,7 @@
 # Uniform verbs across the whole monorepo (Python + TypeScript).
 # CI runs `make check`; muscle memory is identical in every repo.
 
-.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench load-test load-test-full measure-memory
+.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench load-test load-test-full measure-memory
 
 fmt: py-fmt ts-fmt
 lint: py-lint ts-lint
@@ -55,11 +55,17 @@ geometry-bench:
 # v1-physics vs OPERA DIST-ALERT-S1 replayed as a detector, on the same labels.
 # The DIST archive is a synthetic fixture with known answers.
 REFERENCE := benchmarks/synthetic-reference
+INJECTION := benchmarks/synthetic-injection
 reference-bench:
 	uv run python scripts/make_reference_bench.py
 	uv run understory-compare $(REFERENCE)/v1.yaml $(REFERENCE)/opera-s1.yaml \
 		--out $(REFERENCE)/reports/comparison.json
 	uv run python scripts/assert_reference_comparison.py $(REFERENCE)/reports/comparison.json
+
+injection-bench:
+	uv run python scripts/make_injection_stack.py
+	uv run understory-inject $(INJECTION)/config.yaml
+	uv run python scripts/assert_injection_report.py $(INJECTION)/reports/injection.json
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

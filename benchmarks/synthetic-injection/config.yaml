@@ -1,0 +1,43 @@
+# Injection characterization on a quiet synthetic stack (scaffolding, not a
+# claim). On a real stack, point aoi/stack_store at it and keep the rest:
+# implants are placed away from everything the detectors find on the
+# untouched stack, and re-sampled through the estimator with its measured looks.
+name: synthetic-injection
+aoi: aoi.yaml
+stack_store: data/quiet.zarr # generated: uv run python scripts/make_injection_stack.py
+detectors:
+  - name: v0-filters
+    config: &filters
+      baseline: {window_pairs: 8, min_history_pairs: 4}
+      filters:
+        min_persistence_pairs: 2
+        min_cluster_pixels: 12
+        min_linearity: 0.0
+        max_scene_fraction: 0.10
+        bridge_pixels: 1
+  - name: v1-physics
+    config:
+      <<: *filters
+      land_cover_class: tree-cover
+      environmental_sigma: 0.03
+grid:
+  shapes: [blob, line]
+  lengths_px: [3, 4, 6, 9, 12]
+  widths_px: [1, 2]
+  fills: [1.0, 0.5, 0.25]
+  recovery: [persistent, drop-recover]
+  replicates: 3
+  post_coherence: 0.05
+  bare_coherence: 0.7
+  power_ratio: 0.2
+# One run per entry per detector. The cluster minimum, not the sigma
+# threshold, is what bounds small-clearing recall on this stack.
+sweep:
+  - {baseline.anomaly_sigma: 3.0}
+  - {baseline.anomaly_sigma: 2.5}
+  - {filters.min_cluster_pixels: 6}
+  - {filters.min_cluster_pixels: 6, filters.min_persistence_pairs: 1}
+spacing_px: 20
+seed: 11
+report_out: reports/injection.json
+synthetic: true

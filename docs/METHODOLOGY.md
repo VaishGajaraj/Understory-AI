@@ -119,6 +119,58 @@ the real file layout with known answers (two tiles overlapping one alert, an
 older granule per tile, one missed event, one alert on a rejected natural
 transient, one low-confidence alert) must score exactly TP 2, FP 1, FN 1.
 
+## 4c. Injection characterization
+
+`understory-inject` plants clearings of known size, shape, sub-pixel fill and
+onset into any coherence stack, real or synthetic, and runs every registered
+detector on the result. It answers two questions a label set cannot: how
+small a clearing each detector reliably finds, and what a looser threshold
+costs in false alarms.
+
+- **Physics of an implant.** A cell holding a clearing of fill *f* is the
+  backscatter-weighted mix of cleared and standing forest. The cleared part
+  returns less power (ratio *r*, default 0.2, about −7 dB), so its weight is
+  *w = f·r / (f·r + 1 − f)*. A half-filled cell is weighted 1/6, not 1/2.
+  Two recovery models: **persistent** (the cleared part stays decorrelated
+  at 0.05 after onset) and **drop-recover** (only the pair spanning the cut
+  decorrelates; later pairs see coherent bare ground at 0.7). When the stack
+  carries its effective looks, implanted values are re-estimated from
+  simulated complex looks, so they carry the estimator's bias floor
+  (about 0.886/√L) and its noise. Otherwise the deficit is applied as a shift.
+- **Placement.** One implant per grid cell (default 20 px), away from every
+  detection the untouched stack already raises and from invalid pixels.
+  Onsets cycle across the pairs where every detector has full history. The
+  same implants are shared by every detector and setting, so differences
+  between them are paired.
+- **Scoring.** A detection on the untouched stack is background and is never
+  credited to an implant. Implants are matched with the harness tolerances.
+  Reported per class: detection probability and median latency. Minimum
+  detectable area is the smallest area from which every larger class reaches
+  P ≥ 0.9. The threshold sweep reports implant recall beside background
+  detections per 100 km² per pass, which is the false-alarm side of an ROC.
+- **Caveat.** On real stacks this is still characterization bounded by the
+  eval-mirror caveat (RESEARCH.md §7). The implant model is the same one the
+  detector assumes, so it measures sensitivity to that model, not the truth.
+
+**Synthetic gate** (`make injection-bench`, 120 px quiet stack, 2,160
+implant trials, about 30 s): what it shows at the reference settings
+(3σ, two-pass persistence, 12-pixel cluster minimum):
+
+- v1-physics reliably finds full-fill persistent blobs from about 3.5 ha and
+  narrow full-fill lines from about 2.6 ha.
+- A clean cut that decorrelates for one pair and then recovers is almost
+  never found under two-pass persistence (recall 0 to 0.07). With one-pass
+  persistence and a 6-pixel cluster minimum, v1-physics finds 87% of them at
+  0.23 background detections per 100 km² per pass. v0 at the same setting
+  loses whole passes to its scene guard and finds almost nothing.
+- Partial-fill implants (50% and 25%) are not reliably found at any size in
+  the grid. Backscatter weighting dilutes them more than the linear mixing in
+  §5b's size sweep, so §5b's partial-fill floors are optimistic.
+- The cluster minimum, not the sigma threshold, bounds small-clearing recall.
+
+These are properties of the detectors' design, and the gate fails if they
+change.
+
 ## 5. Success and kill criteria (stated before building)
 
 - Precision ≥ 70% against external ground truth at operationally useful recall.
@@ -142,6 +194,10 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.7** (2026-12): injection characterization (§4c): implanted clearings
+  with backscatter-weighted sub-pixel fill and two recovery models, minimum
+  detectable area and a threshold sweep with background false alarms; CI gate.
 
 - **0.1.6** (2026-12): reference products scored through the harness
   (§4b): OPERA DIST-ALERT-S1 replayed as a detector, DIST-ALERT-HLS imported
