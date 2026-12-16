@@ -636,6 +636,12 @@ earlier seasons.
     predicted. Rondônia scored 0.69 against a bar of 0.70; the Chaco
     and Côte d'Ivoire tiles had too little forest to test
     (`decay-grade-new-sites.json`).
+76. **The watch kept its promise at six more new tiles.** With
+    predictions committed first, false alarms stayed at 0.47–0.94 % and
+    mean recall was 31 % (Sabah 72 %, Madagascar 8 %). In the Cameroon
+    and Madagascar tiles, where under a third of a percent of forest was
+    cleared, 3 % of alerts are real. The decay grade held at five of six
+    and failed in Mato Grosso (AUC 0.57) (`watch-new-sites.json`).
 
 ## What this means for the detector
 

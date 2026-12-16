@@ -79,6 +79,7 @@ understory-terrain-watch = "understory_core.terrain_watch:main"
 understory-confirm-watch = "understory_core.confirm_watch:main"
 understory-decay-grade = "understory_core.decay_grade:main"
 understory-decay-grade-new-sites = "understory_core.decay_grade_new_sites:main"
+understory-watch-new-sites = "understory_core.watch_new_sites:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

@@ -1,0 +1,211 @@
+{
+  "test": "section 4.19 watch and section 4.59 grade at six tiles never used before",
+  "predictions committed in": "git commit 3582cdb, before any run",
+  "prediction 1": "false alarms at most 1% at every read tile",
+  "prediction 1 held": true,
+  "prediction 2": "mean recall within 12% of 33%",
+  "mean recall": 0.3093,
+  "prediction 2 held": true,
+  "sites": [
+    {
+      "site": "mato-grosso",
+      "biome": "tropical forest, soy and pasture, northern Mato Grosso, Brazil",
+      "forest_cells": 551893,
+      "forest_cleared_2020_share": 0.0205,
+      "watch, both signals, cleaned": {
+        "false_alarm": 0.0054,
+        "recall": 0.1957
+      },
+      "kept false-alarm promise": true,
+      "decay grade": {
+        "alerts on 2020 clearing": 2214,
+        "false alarms": 2568,
+        "share of alerts on 2020 clearing": 0.463,
+        "AUC, clearing above false alarm": {
+          "tau": 0.57,
+          "rho": 0.33,
+          "rmse": 0.577
+        },
+        "grade by tau": {
+          "median": 5.235,
+          "share of alerts on 2020 clearing, high grade": 0.4915,
+          "share of alerts on 2020 clearing, low grade": 0.4277,
+          "share of found clearings in the high grade": 0.5872,
+          "share of false alarms in the high grade": 0.5238
+        }
+      },
+      "grade prediction": "works",
+      "grade outcome": "fails"
+    },
+    {
+      "site": "new-brunswick",
+      "biome": "Acadian managed forest, New Brunswick, Canada",
+      "forest_cells": 747206,
+      "forest_cleared_2020_share": 0.016,
+      "watch, both signals, cleaned": {
+        "false_alarm": 0.0078,
+        "recall": 0.1726
+      },
+      "kept false-alarm promise": true,
+      "decay grade": {
+        "alerts on 2020 clearing": 2058,
+        "false alarms": 5053,
+        "share of alerts on 2020 clearing": 0.2894,
+        "AUC, clearing above false alarm": {
+          "tau": 0.825,
+          "rho": 0.439,
+          "rmse": 0.805
+        },
+        "grade by tau": {
+          "median": 7.385,
+          "share of alerts on 2020 clearing, high grade": 0.4572,
+          "share of alerts on 2020 clearing, low grade": 0.1205,
+          "share of found clearings in the high grade": 0.7925,
+          "share of false alarms in the high grade": 0.3831
+        }
+      },
+      "grade prediction": "works",
+      "grade outcome": "works"
+    },
+    {
+      "site": "chile-plantation",
+      "biome": "pine and eucalyptus plantations, Biobio, Chile",
+      "forest_cells": 110050,
+      "forest_cleared_2020_share": 0.0262,
+      "watch, both signals, cleaned": {
+        "false_alarm": 0.0047,
+        "recall": 0.2271
+      },
+      "kept false-alarm promise": true,
+      "decay grade": {
+        "alerts on 2020 clearing": 654,
+        "false alarms": 346,
+        "share of alerts on 2020 clearing": 0.654,
+        "AUC, clearing above false alarm": {
+          "tau": 0.723,
+          "rho": 0.565,
+          "rmse": 0.541
+        },
+        "grade by tau": {
+          "median": 8.891,
+          "share of alerts on 2020 clearing, high grade": 0.8046,
+          "share of alerts on 2020 clearing, low grade": 0.4863,
+          "share of found clearings in the high grade": 0.6483,
+          "share of false alarms in the high grade": 0.2977
+        }
+      },
+      "grade prediction": "works",
+      "grade outcome": "works"
+    },
+    {
+      "site": "sabah",
+      "biome": "tropical forest, logging and oil palm, Sabah, Malaysia",
+      "forest_cells": 633457,
+      "forest_cleared_2020_share": 0.004,
+      "watch, both signals, cleaned": {
+        "false_alarm": 0.0063,
+        "recall": 0.7159
+      },
+      "kept false-alarm promise": true,
+      "decay grade": {
+        "alerts on 2020 clearing": 1822,
+        "false alarms": 3711,
+        "share of alerts on 2020 clearing": 0.3293,
+        "AUC, clearing above false alarm": {
+          "tau": 0.815,
+          "rho": 0.664,
+          "rmse": 0.81
+        },
+        "grade by tau": {
+          "median": 4.685,
+          "share of alerts on 2020 clearing, high grade": 0.52,
+          "share of alerts on 2020 clearing, low grade": 0.1366,
+          "share of found clearings in the high grade": 0.7936,
+          "share of false alarms in the high grade": 0.3597
+        }
+      },
+      "grade prediction": "works",
+      "grade outcome": "works"
+    },
+    {
+      "site": "cameroon-east",
+      "biome": "tropical moist forest, logging and smallholder farms, Cameroon",
+      "forest_cells": 1318987,
+      "forest_cleared_2020_share": 0.0005,
+      "watch, both signals, cleaned": {
+        "false_alarm": 0.0094,
+        "recall": 0.4692
+      },
+      "kept false-alarm promise": true,
+      "decay grade": {
+        "alerts on 2020 clearing": 327,
+        "false alarms": 11981,
+        "share of alerts on 2020 clearing": 0.0266,
+        "AUC, clearing above false alarm": {
+          "tau": 0.272,
+          "rho": 0.678,
+          "rmse": 0.594
+        },
+        "grade by tau": {
+          "median": 3.809,
+          "share of alerts on 2020 clearing, high grade": 0.0056,
+          "share of alerts on 2020 clearing, low grade": 0.0491,
+          "share of found clearings in the high grade": 0.1101,
+          "share of false alarms in the high grade": 0.5296
+        }
+      },
+      "grade prediction": "fails",
+      "grade outcome": "fails"
+    },
+    {
+      "site": "madagascar-east",
+      "biome": "humid forest and smallholder shifting farming, Madagascar",
+      "forest_cells": 539608,
+      "forest_cleared_2020_share": 0.0031,
+      "watch, both signals, cleaned": {
+        "false_alarm": 0.0089,
+        "recall": 0.0751
+      },
+      "kept false-alarm promise": true,
+      "decay grade": {
+        "alerts on 2020 clearing": 127,
+        "false alarms": 4256,
+        "share of alerts on 2020 clearing": 0.029,
+        "AUC, clearing above false alarm": {
+          "tau": 0.477,
+          "rho": 0.406,
+          "rmse": 0.443
+        },
+        "grade by tau": {
+          "median": 3.9225,
+          "share of alerts on 2020 clearing, high grade": 0.0242,
+          "share of alerts on 2020 clearing, low grade": 0.0336,
+          "share of found clearings in the high grade": 0.4094,
+          "share of false alarms in the high grade": 0.493
+        }
+      },
+      "grade prediction": "fails",
+      "grade outcome": "fails"
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

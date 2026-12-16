@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **New-site test of the watch.** `understory-watch-new-sites` runs the
+  section 4.19 watch and the section 4.59 grade at six more tiles never
+  used before, against predictions committed first (whitepaper section
+  4.61, finding 62, lesson 36). The false-alarm promise and typical
+  recall held; the decay grade failed in Mato Grosso's soy and pasture.
+  The recipe is now section 4.62.
 - **New-site test of the decay-time grade.**
   `understory-decay-grade-new-sites` runs the section 4.59 grade at six
   tiles never used before, against predictions committed first

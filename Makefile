@@ -151,6 +151,7 @@ public-coherence:
 	uv run understory-confirm-watch --dir results/public-coherence
 	uv run understory-decay-grade --dir results/public-coherence
 	uv run understory-decay-grade-new-sites --dir results/public-coherence
+	uv run understory-watch-new-sites --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
