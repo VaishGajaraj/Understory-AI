@@ -140,6 +140,7 @@ public-coherence:
 	uv run understory-audit-sensitivity --dir results/public-coherence
 	uv run understory-cloud-correction --dir results/public-coherence
 	uv run understory-patchy-cloud --dir results/public-coherence
+	uv run understory-later-clearing --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

@@ -68,6 +68,7 @@ understory-label-audit = "understory_core.label_audit:main"
 understory-audit-sensitivity = "understory_core.audit_sensitivity:main"
 understory-cloud-correction = "understory_core.cloud_correction:main"
 understory-patchy-cloud = "understory_core.patchy_cloud:main"
+understory-later-clearing = "understory_core.later_clearing:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

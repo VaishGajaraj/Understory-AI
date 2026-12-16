@@ -565,6 +565,12 @@ earlier seasons.
     0.1 % have medians of 0.8–1.5 times the target, but the worst
     site's 90th percentile is 2.6 times, against 1.9 with cloud at
     random and 1.6 with clean labels (`patchy-cloud.json`).
+63. **False alarms are a weak, short warning at some sites.** Forest
+    flagged at 1 % in 2020 is cleared in 2021 1.5–4.7 times as often as
+    unflagged forest at the same distance from old clearing in Pará,
+    Riau, Central Kalimantan, the Congo basin, Alberta and Sweden, and
+    0.1–0.2 times as often in Georgia, the Mosquitia and Petén; the
+    watch flags 0.1–5.2 % of 2021's clearing (`later-clearing.json`).
 
 ## What this means for the detector
 

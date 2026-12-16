@@ -1,0 +1,51 @@
+"""Offline tests for later clearing of flagged forest; no network."""
+
+from __future__ import annotations
+
+import numpy as np
+from understory_core import later_clearing as lc
+
+
+def test_lift_matched_on_distance_removes_a_frontier_effect():
+    # Near old clearing, a tenth of the forest is cut later; far away, none.
+    # The watch flags only near old clearing, and no more often on forest cut later.
+    near = np.zeros((100, 100), bool)
+    near[:, :50] = True
+    distance = np.where(near, 1.0, 20.0)
+    bands = lc.band_masks(distance)
+    standing = np.ones((100, 100), bool)
+    rng = np.random.default_rng(0)
+    later = near & (rng.random((100, 100)) < 0.1)
+    flagged = near & (rng.random((100, 100)) < 0.2)
+    out = lc.lift(flagged, later, standing, bands)
+    assert out["lift"] > 1.5
+    assert 0.7 < out["lift matched on distance"] < 1.3
+
+
+def test_lift_finds_a_real_warning():
+    distance = np.full((100, 100), 5.0)
+    bands = lc.band_masks(distance)
+    standing = np.ones((100, 100), bool)
+    rng = np.random.default_rng(1)
+    flagged = rng.random((100, 100)) < 0.1
+    later = np.where(flagged, rng.random((100, 100)) < 0.3, rng.random((100, 100)) < 0.03)
+    out = lc.lift(flagged, later, standing, bands)
+    assert out["lift matched on distance"] > 5
+    assert out["by distance"]["3-10 cells"]["flagged cells"] == int(flagged.sum())
+
+
+def test_band_masks_cover_every_cell_off_the_old_loss_once():
+    distance = np.array([0.0, 1.0, 2.0, 3.0, 10.0, 11.0, np.inf])
+    masks = lc.band_masks(distance)
+    total = np.sum([m.astype(int) for m in masks.values()], axis=0)
+    assert total.tolist() == [0, 1, 1, 1, 1, 1, 1]
+
+
+def test_distance_to_loss_with_no_loss_is_infinite():
+    assert np.isinf(lc.distance_to_loss(np.zeros((3, 3)))).all()
+
+
+def test_lift_with_nothing_flagged_reports_counts_only():
+    standing = np.ones((4, 4), bool)
+    out = lc.lift(np.zeros((4, 4), bool), standing, standing, lc.band_masks(np.ones((4, 4))))
+    assert out == {"flagged cells": 0, "unflagged cells": 16}
