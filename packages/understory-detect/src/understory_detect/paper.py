@@ -1464,6 +1464,86 @@ def real_label_timing(benchmarks: Path) -> Figure | None:
     return Figure("real-label-timing", title, caption, [path], svg.render(title), rows)
 
 
+AUDIT_DESIGNS = ("unchecked", "top 64x checked", "clean labels")
+AUDIT_DESIGN_NAMES = (
+    "Last year's forest, unchecked",
+    "Top 1,024 checked for this year",
+    "Every label clean",
+)
+
+
+def real_label_audit(benchmarks: Path) -> Figure | None:
+    """Recall at 0.1 % with unchecked, top-checked and clean labels, by site."""
+    path = benchmarks.parent / "results" / "public-coherence" / "label-audit.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        trial = next(
+            (t for t in site.get("trials", []) if t["false alarm rate"] == LABEL_RATE), None
+        )
+        if trial is None or not all(trial.get(d) for d in AUDIT_DESIGNS):
+            continue
+        row: dict[str, Any] = {"site": site["site"]}
+        for design in AUDIT_DESIGNS:
+            row[f"recall, {design}"] = trial[design]["mean recall"]
+            row[f"false alarms, {design}"] = trial[design]["median false alarms"]
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["recall, clean labels"])
+    title = "Real C-band: checking the top 1,024 of 16,000 labels restores most of a 0.1 % rate"
+    row_h, top, left, plot_w = 22, 92, 170, 560
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, list(zip(AUDIT_DESIGN_NAMES, SERIES, strict=True)))
+    axes = Axes(svg, left, top, plot_w, plot_h, (0.0, 1.0), (0.0, 1.0))
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, GRID)
+        svg.text(
+            x,
+            top + plot_h + 16,
+            f"{round(tick * 100):d}%",
+            size=10,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Share of 2020 clearings found at a 0.1 % false-alarm target",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        xs = [axes.sx(row[f"recall, {d}"]) for d in AUDIT_DESIGNS]
+        svg.line(min(xs), y, max(xs), y, AXIS, 2)
+        for k, x in enumerate(xs):
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "16,000 labels from forest standing at the end of 2019, 30 draws; checks simulated with "
+        "the Hansen loss map.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the share of 2020 clearings the two-signal watch finds at a 0.1 % target "
+        "when its threshold is set on last year's forest unchecked, on that forest with visibly "
+        "cleared cells dropped from the top 1,024 by score, and on clean labels."
+    )
+    return Figure("real-label-audit", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1479,6 +1559,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_cell_size,
     real_operating_points,
     real_label_timing,
+    real_label_audit,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1495,6 +1576,7 @@ FIGURE_NAMES = [
     "real-cell-size",
     "real-operating-points",
     "real-label-timing",
+    "real-label-audit",
 ]
 
 

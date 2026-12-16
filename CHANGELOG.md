@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Figure for section 4.44.** `real-label-audit` plots, per site, the
+  recall at a 0.1 % target with last year's forest unchecked, with the
+  top 1,024 labels checked, and with every label clean.
+
 - **Who can use sections 4.43 and 4.44.** The whitepaper gains lesson
   27 (check the top of the labels, not all of them, and not their
   distance), and its NISAR advice, limitations and summary now say how

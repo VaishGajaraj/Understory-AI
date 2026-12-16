@@ -236,6 +236,28 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/label-audit.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "trials": [
+                        {
+                            "false alarm rate": 0.001,
+                            "unchecked": {"median false alarms": 0.0003, "mean recall": 0.05},
+                            "top 64x checked": {
+                                "median false alarms": 0.0009,
+                                "mean recall": 0.3,
+                            },
+                            "clean labels": {"median false alarms": 0.001, "mean recall": 0.35},
+                        }
+                    ],
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 
