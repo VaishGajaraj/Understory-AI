@@ -45,6 +45,7 @@ def test_where_alerts_land_shares():
     }
     out = aa.where_alerts_land(flagged, parts, valid)
     assert out["alerts"] == 2
+    assert out["alerts on 2020 loss"] == 1
     assert out["share of alerts on 2020 loss"] == 0.5
     assert out["by category"]["stable forest"] == {
         "share of alerts": 0.5,

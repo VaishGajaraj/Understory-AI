@@ -9,14 +9,20 @@ forest, to every cell with data, and reports where the alerts land, using
 the Hansen year of loss and WorldCover 2020.
 
 Section 4.21 found that old clearings stay open for years in pasture and
-managed forest, so they will pass the threshold too. The module tries two
-fixes and both together. The first needs no other data: drop any alert on
-a cell that already looked open in December-February, before the year
-began (the test of section 4.20). The second is what operational alert
-systems do: watch only a forest mask, here cells that were at least 70 %
-tree cover in 2000 and lost no more than a tenth of their area in
-2001-2019. For each it reports where the remaining alerts land and what
-it costs in 2020 clearings found.
+managed forest, so they will pass the threshold too. The module tries
+three fixes, and the first two together:
+
+* drop any alert on a cell that already looked open in December-February,
+  before the year began (the test of section 4.20); this needs no other
+  data;
+* watch only a forest mask, as operational alert systems do: cells at
+  least 70 % tree cover in 2000 that lost no more than a tenth of their
+  area in 2001-2019;
+* watch forest in 2000 and drop cells open in winter, so land cleared
+  before 2020 that has grown back, such as fallow, stays in view.
+
+For each it reports where the remaining alerts land and what it costs in
+2020 clearings found.
 """
 
 from __future__ import annotations
@@ -143,6 +149,7 @@ def where_alerts_land(
     touches = parts["2020 clearing"] | parts["other 2020 loss"]
     return {
         "alerts": n,
+        "alerts on 2020 loss": int((alerts & touches).sum()),
         "share of area flagged": round(n / area, 4) if area else None,
         "share of alerts on 2020 loss": round(float((alerts & touches).sum() / n), 4)
         if n
@@ -180,11 +187,14 @@ def site_alerts(site: Site) -> dict[str, Any]:
     parts = categorize(hansen, masks, shares, read_worldcover(site))
     winter_open = opened_early(coherence[BASELINE], vh[BASELINE], stable)
     mask = forest_mask(hansen, shares)
+    with np.errstate(invalid="ignore"):
+        forest_2000 = hansen["treecover2000"] >= MIN_TREECOVER_FOREST
     variants = {
         "all alerts": flagged,
         "dropping cells open in winter": flagged & ~winter_open,
         "inside a 2019 forest mask": flagged & mask,
         "forest mask, dropping cells open in winter": flagged & mask & ~winter_open,
+        "forest in 2000, dropping cells open in winter": flagged & forest_2000 & ~winter_open,
     }
     out: dict[str, Any] = {"site": site.name, WATCH: round(found, 4)}
     for name, alerts in variants.items():
