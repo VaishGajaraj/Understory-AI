@@ -156,6 +156,7 @@ paper:
 	cmp paper/figures/real-operating-points.svg docs/figures/real-operating-points.svg
 	cmp paper/figures/real-label-timing.svg docs/figures/real-label-timing.svg
 	cmp paper/figures/real-label-audit.svg docs/figures/real-label-audit.svg
+	cmp paper/figures/real-cloud-correction.svg docs/figures/real-cloud-correction.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

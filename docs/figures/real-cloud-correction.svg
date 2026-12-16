@@ -1,0 +1,82 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='440' viewBox='0 0 780 440' role='img'>
+<title>Real C-band: scaling the rate for cloud-hidden labels removes the overshoot</title>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='16' y='22' font-size='14' text-anchor='start' fill='#191919' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Real C-band: scaling the rate for cloud-hidden labels removes the overshoot</text>
+<rect x='16' y='37' width='10' height='10' rx='2' fill='#257de0'/>
+<text x='30' y='46' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>half hidden by cloud, dropped</text>
+<rect x='219.8' y='37' width='10' height='10' rx='2' fill='#f47230'/>
+<text x='233.8' y='46' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>dropped and corrected</text>
+<rect x='374' y='37' width='10' height='10' rx='2' fill='#00b894'/>
+<text x='388' y='46' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>clean labels</text>
+<line x1='170' y1='92' x2='170' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='170' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.5×</text>
+<line x1='356.67' y1='92' x2='356.67' y2='356' stroke='#b3b3b3' stroke-width='2'/>
+<text x='356.67' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>1×</text>
+<line x1='543.33' y1='92' x2='543.33' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='543.33' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>2×</text>
+<line x1='730' y1='92' x2='730' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='730' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>4×</text>
+<line x1='170' y1='356' x2='730' y2='356' stroke='#b3b3b3' stroke-width='1'/>
+<text x='450' y='390' font-size='11' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Median false alarms as a multiple of a 0.1 % target (log scale)</text>
+<text x='162' y='107' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Georgia, pine</text>
+<line x1='394.3' y1='103' x2='595.78' y2='103' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='595.78' cy='103' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='429.39' cy='103' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='394.3' cy='103' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='129' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Congo basin</text>
+<line x1='427.32' y1='125' x2='575.05' y2='125' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='575.05' cy='125' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='441.45' cy='125' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='427.32' cy='125' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='151' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Oregon Coast Range</text>
+<line x1='387.19' y1='147' x2='564.06' y2='147' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='564.06' cy='147' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='416.76' cy='147' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='387.19' cy='147' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='173' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Sweden, boreal</text>
+<line x1='384.77' y1='169' x2='564.06' y2='169' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='564.06' cy='169' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='447.28' cy='169' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='384.77' cy='169' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='195' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Mosquitia, Honduras</text>
+<line x1='391.95' y1='191' x2='549.98' y2='191' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='549.98' cy='191' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='427.32' cy='191' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='391.95' cy='191' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='217' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Virginia</text>
+<line x1='372.36' y1='213' x2='546.01' y2='213' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='546.01' cy='213' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='374.89' cy='213' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='372.36' cy='213' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='239' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Chiquitania, Bolivia</text>
+<line x1='374.89' y1='235' x2='535.13' y2='235' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='535.13' cy='235' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='384.77' cy='235' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='374.89' cy='235' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='261' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Alberta, boreal</text>
+<line x1='382.33' y1='257' x2='533.74' y2='257' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='533.74' cy='257' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='389.58' cy='257' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='382.33' cy='257' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='283' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Peten, Guatemala</text>
+<line x1='364.63' y1='279' x2='520.88' y2='279' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='520.88' cy='279' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='364.63' cy='279' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='384.77' cy='279' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='305' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Riau, Sumatra</text>
+<line x1='275.58' y1='301' x2='489.89' y2='301' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='489.89' cy='301' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='275.58' cy='301' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='389.58' cy='301' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='327' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Central Kalimantan</text>
+<line x1='319.16' y1='323' x2='456.73' y2='323' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='456.73' cy='323' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='319.16' cy='323' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='445.35' cy='323' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='349' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Para, Brazil</text>
+<line x1='306.49' y1='345' x2='421.03' y2='345' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='421.03' cy='345' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='306.49' cy='345' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='401.24' cy='345' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='16' y='428' font-size='10' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>16,000 labels from forest standing at the end of 2019, top 1,024 checked, 30 draws; checks and cloud simulated.</text>
+</svg>

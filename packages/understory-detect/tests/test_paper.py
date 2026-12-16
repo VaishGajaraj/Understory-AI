@@ -258,6 +258,31 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/cloud-correction.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "trials": [
+                        {
+                            "false alarm rate": 0.001,
+                            "half hidden, dropped": {
+                                "median false alarms": 0.002,
+                                "mean recall": 0.38,
+                            },
+                            "half hidden, dropped and corrected": {
+                                "median false alarms": 0.0011,
+                                "mean recall": 0.32,
+                            },
+                            "clean labels": {"median false alarms": 0.0011, "mean recall": 0.35},
+                        }
+                    ],
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 

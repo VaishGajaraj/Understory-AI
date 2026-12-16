@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Figure for section 4.46.** `real-cloud-correction` plots, per site,
+  false alarms at a 0.1 % target, as a multiple of the target, with
+  cloud-hidden labels dropped, dropped and corrected, and clean.
+
 - **Cloud in patches.** `understory-patchy-cloud` repeats section 4.46's
   correction with half of each site hidden at random or in smooth
   patches about 1 km or 10 km across. Patches leave the median rate in
