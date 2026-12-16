@@ -648,6 +648,12 @@ earlier seasons.
     whether most alerts are real at 19 of 23 tiles, with a mean miss of
     14 points. Where under half a percent was cleared it forecast 3–28 %
     and the watch gave 3–10 % (`precision-forecast.json`).
+78. **Fewer alerts, not a narrower map, make alerts worth reading.**
+    Watching only forest within 2 cells of pre-2020 loss raises the real
+    share (Congo basin 10 % to 70 %, Sabah 33 % to 63 %), but a whole-
+    forest watch cut to the same number of alerts comes within 3 points
+    or does better at 21 of 23 tiles with alerts (Congo 53 %, Sabah
+    76 %). Recall falls, often by half (`edge-watch.json`).
 
 ## What this means for the detector
 
