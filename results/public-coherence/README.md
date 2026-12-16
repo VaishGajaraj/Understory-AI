@@ -544,6 +544,11 @@ earlier seasons.
     recall at 0.1 % from 6 % to 12 % (35 % with clean labels); at 10
     or more cells the labels hold almost no 2020 clearing, but false
     alarms are 0.3–55 times the target (`distant-labels.json`).
+59. **Checking the top of the labels is enough.** Ranking 16,000 labels
+    from last year's forest and dropping visibly cleared cells among the
+    top 1,024 brings mean recall at 0.1 % from 6 % to 32 % (35 % with
+    clean labels), false alarms 0.7–1.3 times the target; at 1 % the top
+    640 give 54 % against 57 % (`label-audit.json`).
 
 ## What this means for the detector
 

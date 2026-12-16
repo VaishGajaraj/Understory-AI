@@ -64,6 +64,7 @@ understory-forecast-budget = "understory_core.forecast_budget:main"
 understory-label-budget = "understory_core.label_budget:main"
 understory-standing-labels = "understory_core.standing_labels:main"
 understory-distant-labels = "understory_core.distant_labels:main"
+understory-label-audit = "understory_core.label_audit:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

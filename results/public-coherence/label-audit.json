@@ -1,0 +1,1035 @@
+{
+  "score": "two-signal watch (section 4.17), ranked against the labelled sample",
+  "labels": "16,000 cells of forest standing at the end of 2019 (section 4.42); the top N times the cells above the threshold are checked, and a checked cell is dropped when Hansen records at least 25% of it lost in 2020",
+  "draws": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "share of labels visibly cleared in 2020": 0.0339,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01002,
+            "mean recall": 0.9152,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00345,
+            "mean recall": 0.2497,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00444,
+            "mean recall": 0.4398,
+            "cells checked": 160,
+            "mean cells dropped": 105.0
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00604,
+            "mean recall": 0.7766,
+            "cells checked": 640,
+            "mean cells dropped": 311.2
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00717,
+            "mean recall": 0.8901,
+            "cells checked": 2560,
+            "mean cells dropped": 490.9
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00715,
+            "mean recall": 0.8901,
+            "cells checked": 10240,
+            "mean cells dropped": 536.9
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00119,
+            "mean recall": 0.8036,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00022,
+            "mean recall": 0.034,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00036,
+            "mean recall": 0.0577,
+            "cells checked": 16,
+            "mean cells dropped": 12.1
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00052,
+            "mean recall": 0.116,
+            "cells checked": 64,
+            "mean cells dropped": 45.1
+          },
+          "top 16x checked": {
+            "median false alarms": 0.0006,
+            "mean recall": 0.3028,
+            "cells checked": 256,
+            "mean cells dropped": 156.2
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00071,
+            "mean recall": 0.6513,
+            "cells checked": 1024,
+            "mean cells dropped": 369.5
+          }
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "share of labels visibly cleared in 2020": 0.0215,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01002,
+            "mean recall": 0.6172,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.0046,
+            "mean recall": 0.3581,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.0077,
+            "mean recall": 0.5004,
+            "cells checked": 160,
+            "mean cells dropped": 89.7
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00991,
+            "mean recall": 0.6033,
+            "cells checked": 640,
+            "mean cells dropped": 197.0
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00988,
+            "mean recall": 0.602,
+            "cells checked": 2560,
+            "mean cells dropped": 288.2
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00982,
+            "mean recall": 0.6013,
+            "cells checked": 10240,
+            "mean cells dropped": 340.2
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00124,
+            "mean recall": 0.1798,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00042,
+            "mean recall": 0.0441,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00058,
+            "mean recall": 0.0717,
+            "cells checked": 16,
+            "mean cells dropped": 9.3
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00094,
+            "mean recall": 0.1387,
+            "cells checked": 64,
+            "mean cells dropped": 40.6
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00103,
+            "mean recall": 0.162,
+            "cells checked": 256,
+            "mean cells dropped": 122.1
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00103,
+            "mean recall": 0.1619,
+            "cells checked": 1024,
+            "mean cells dropped": 234.9
+          }
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "share of labels visibly cleared in 2020": 0.0192,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01038,
+            "mean recall": 0.6752,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00352,
+            "mean recall": 0.4641,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00775,
+            "mean recall": 0.6125,
+            "cells checked": 160,
+            "mean cells dropped": 110.1
+          },
+          "top 4x checked": {
+            "median false alarms": 0.01052,
+            "mean recall": 0.67,
+            "cells checked": 640,
+            "mean cells dropped": 199.6
+          },
+          "top 16x checked": {
+            "median false alarms": 0.01044,
+            "mean recall": 0.6694,
+            "cells checked": 2560,
+            "mean cells dropped": 256.3
+          },
+          "top 64x checked": {
+            "median false alarms": 0.01039,
+            "mean recall": 0.669,
+            "cells checked": 10240,
+            "mean cells dropped": 292.8
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00121,
+            "mean recall": 0.4452,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00039,
+            "mean recall": 0.0512,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00038,
+            "mean recall": 0.0968,
+            "cells checked": 16,
+            "mean cells dropped": 10.4
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00046,
+            "mean recall": 0.2206,
+            "cells checked": 64,
+            "mean cells dropped": 48.9
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00106,
+            "mean recall": 0.4201,
+            "cells checked": 256,
+            "mean cells dropped": 143.9
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00106,
+            "mean recall": 0.4301,
+            "cells checked": 1024,
+            "mean cells dropped": 221.3
+          }
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "share of labels visibly cleared in 2020": 0.0786,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01006,
+            "mean recall": 0.43,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00158,
+            "mean recall": 0.1281,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00237,
+            "mean recall": 0.2337,
+            "cells checked": 160,
+            "mean cells dropped": 132.4
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00863,
+            "mean recall": 0.4348,
+            "cells checked": 640,
+            "mean cells dropped": 496.5
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00921,
+            "mean recall": 0.4336,
+            "cells checked": 2560,
+            "mean cells dropped": 902.6
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00893,
+            "mean recall": 0.4305,
+            "cells checked": 10240,
+            "mean cells dropped": 1181.9
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.2539,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00033,
+            "mean recall": 0.0117,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00035,
+            "mean recall": 0.0202,
+            "cells checked": 16,
+            "mean cells dropped": 10.5
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00041,
+            "mean recall": 0.0457,
+            "cells checked": 64,
+            "mean cells dropped": 49.2
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00048,
+            "mean recall": 0.1314,
+            "cells checked": 256,
+            "mean cells dropped": 215.8
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00066,
+            "mean recall": 0.2111,
+            "cells checked": 1024,
+            "mean cells dropped": 622.8
+          }
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "share of labels visibly cleared in 2020": 0.0184,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01048,
+            "mean recall": 0.5778,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00343,
+            "mean recall": 0.4175,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.0065,
+            "mean recall": 0.5329,
+            "cells checked": 160,
+            "mean cells dropped": 93.2
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00811,
+            "mean recall": 0.5613,
+            "cells checked": 640,
+            "mean cells dropped": 158.4
+          },
+          "top 16x checked": {
+            "median false alarms": 0.0081,
+            "mean recall": 0.5611,
+            "cells checked": 2560,
+            "mean cells dropped": 218.9
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00807,
+            "mean recall": 0.5609,
+            "cells checked": 10240,
+            "mean cells dropped": 276.1
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.416,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00012,
+            "mean recall": 0.0654,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00019,
+            "mean recall": 0.1097,
+            "cells checked": 16,
+            "mean cells dropped": 12.6
+          },
+          "top 4x checked": {
+            "median false alarms": 0.0005,
+            "mean recall": 0.2125,
+            "cells checked": 64,
+            "mean cells dropped": 46.8
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00067,
+            "mean recall": 0.3306,
+            "cells checked": 256,
+            "mean cells dropped": 117.5
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00067,
+            "mean recall": 0.3304,
+            "cells checked": 1024,
+            "mean cells dropped": 178.0
+          }
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "share of labels visibly cleared in 2020": 0.0038,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01001,
+            "mean recall": 0.6202,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00846,
+            "mean recall": 0.5932,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00979,
+            "mean recall": 0.6177,
+            "cells checked": 160,
+            "mean cells dropped": 22.0
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00991,
+            "mean recall": 0.6192,
+            "cells checked": 640,
+            "mean cells dropped": 30.1
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00986,
+            "mean recall": 0.6191,
+            "cells checked": 2560,
+            "mean cells dropped": 42.9
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00983,
+            "mean recall": 0.6188,
+            "cells checked": 10240,
+            "mean cells dropped": 58.3
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00099,
+            "mean recall": 0.4662,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00043,
+            "mean recall": 0.3099,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00074,
+            "mean recall": 0.4052,
+            "cells checked": 16,
+            "mean cells dropped": 8.5
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00107,
+            "mean recall": 0.4652,
+            "cells checked": 64,
+            "mean cells dropped": 16.2
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00108,
+            "mean recall": 0.469,
+            "cells checked": 256,
+            "mean cells dropped": 25.0
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00108,
+            "mean recall": 0.469,
+            "cells checked": 1024,
+            "mean cells dropped": 33.8
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "share of labels visibly cleared in 2020": 0.0153,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01036,
+            "mean recall": 0.7948,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.0055,
+            "mean recall": 0.4611,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.0078,
+            "mean recall": 0.653,
+            "cells checked": 160,
+            "mean cells dropped": 79.6
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00983,
+            "mean recall": 0.7782,
+            "cells checked": 640,
+            "mean cells dropped": 161.6
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00982,
+            "mean recall": 0.7789,
+            "cells checked": 2560,
+            "mean cells dropped": 210.5
+          },
+          "top 64x checked": {
+            "median false alarms": 0.0098,
+            "mean recall": 0.7789,
+            "cells checked": 10240,
+            "mean cells dropped": 239.6
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00118,
+            "mean recall": 0.6408,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00029,
+            "mean recall": 0.0807,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00051,
+            "mean recall": 0.1463,
+            "cells checked": 16,
+            "mean cells dropped": 12.0
+          },
+          "top 4x checked": {
+            "median false alarms": 0.0008,
+            "mean recall": 0.2744,
+            "cells checked": 64,
+            "mean cells dropped": 40.9
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00104,
+            "mean recall": 0.5501,
+            "cells checked": 256,
+            "mean cells dropped": 105.4
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.6077,
+            "cells checked": 1024,
+            "mean cells dropped": 184.8
+          }
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "share of labels visibly cleared in 2020": 0.0258,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01012,
+            "mean recall": 0.7558,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00265,
+            "mean recall": 0.3617,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00522,
+            "mean recall": 0.573,
+            "cells checked": 160,
+            "mean cells dropped": 123.1
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00886,
+            "mean recall": 0.7329,
+            "cells checked": 640,
+            "mean cells dropped": 271.1
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00904,
+            "mean recall": 0.7425,
+            "cells checked": 2560,
+            "mean cells dropped": 367.9
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00904,
+            "mean recall": 0.7423,
+            "cells checked": 10240,
+            "mean cells dropped": 406.1
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00108,
+            "mean recall": 0.5264,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.0002,
+            "mean recall": 0.0475,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00028,
+            "mean recall": 0.0852,
+            "cells checked": 16,
+            "mean cells dropped": 13.7
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00054,
+            "mean recall": 0.1964,
+            "cells checked": 64,
+            "mean cells dropped": 55.8
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00093,
+            "mean recall": 0.4568,
+            "cells checked": 256,
+            "mean cells dropped": 173.5
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00109,
+            "mean recall": 0.5007,
+            "cells checked": 1024,
+            "mean cells dropped": 308.2
+          }
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "share of labels visibly cleared in 2020": 0.0315,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01012,
+            "mean recall": 0.4113,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00591,
+            "mean recall": 0.2022,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00835,
+            "mean recall": 0.3058,
+            "cells checked": 160,
+            "mean cells dropped": 73.6
+          },
+          "top 4x checked": {
+            "median false alarms": 0.01015,
+            "mean recall": 0.3891,
+            "cells checked": 640,
+            "mean cells dropped": 187.2
+          },
+          "top 16x checked": {
+            "median false alarms": 0.01008,
+            "mean recall": 0.3877,
+            "cells checked": 2560,
+            "mean cells dropped": 346.1
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00997,
+            "mean recall": 0.3866,
+            "cells checked": 10240,
+            "mean cells dropped": 484.6
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00112,
+            "mean recall": 0.1082,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00067,
+            "mean recall": 0.0217,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00082,
+            "mean recall": 0.0341,
+            "cells checked": 16,
+            "mean cells dropped": 6.7
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00109,
+            "mean recall": 0.0681,
+            "cells checked": 64,
+            "mean cells dropped": 31.5
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00127,
+            "mean recall": 0.1212,
+            "cells checked": 256,
+            "mean cells dropped": 105.5
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00127,
+            "mean recall": 0.1212,
+            "cells checked": 1024,
+            "mean cells dropped": 236.1
+          }
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "share of labels visibly cleared in 2020": 0.038,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.00998,
+            "mean recall": 0.3826,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00452,
+            "mean recall": 0.2085,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00821,
+            "mean recall": 0.3046,
+            "cells checked": 160,
+            "mean cells dropped": 99.0
+          },
+          "top 4x checked": {
+            "median false alarms": 0.01139,
+            "mean recall": 0.3918,
+            "cells checked": 640,
+            "mean cells dropped": 229.1
+          },
+          "top 16x checked": {
+            "median false alarms": 0.01128,
+            "mean recall": 0.3907,
+            "cells checked": 2560,
+            "mean cells dropped": 378.7
+          },
+          "top 64x checked": {
+            "median false alarms": 0.01117,
+            "mean recall": 0.3889,
+            "cells checked": 10240,
+            "mean cells dropped": 547.9
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00103,
+            "mean recall": 0.1529,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00023,
+            "mean recall": 0.0309,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00037,
+            "mean recall": 0.0517,
+            "cells checked": 16,
+            "mean cells dropped": 12.1
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00083,
+            "mean recall": 0.0976,
+            "cells checked": 64,
+            "mean cells dropped": 46.5
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00118,
+            "mean recall": 0.1567,
+            "cells checked": 256,
+            "mean cells dropped": 138.3
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00118,
+            "mean recall": 0.1568,
+            "cells checked": 1024,
+            "mean cells dropped": 279.6
+          }
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "share of labels visibly cleared in 2020": 0.0282,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.01014,
+            "mean recall": 0.3977,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00504,
+            "mean recall": 0.2346,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00749,
+            "mean recall": 0.3335,
+            "cells checked": 160,
+            "mean cells dropped": 79.1
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00937,
+            "mean recall": 0.3819,
+            "cells checked": 640,
+            "mean cells dropped": 180.5
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00936,
+            "mean recall": 0.3804,
+            "cells checked": 2560,
+            "mean cells dropped": 304.9
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00926,
+            "mean recall": 0.3796,
+            "cells checked": 10240,
+            "mean cells dropped": 423.6
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00124,
+            "mean recall": 0.1415,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00035,
+            "mean recall": 0.0304,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00051,
+            "mean recall": 0.0532,
+            "cells checked": 16,
+            "mean cells dropped": 9.3
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00089,
+            "mean recall": 0.1063,
+            "cells checked": 64,
+            "mean cells dropped": 36.0
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00105,
+            "mean recall": 0.1329,
+            "cells checked": 256,
+            "mean cells dropped": 110.0
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00105,
+            "mean recall": 0.1327,
+            "cells checked": 1024,
+            "mean cells dropped": 223.8
+          }
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "share of labels visibly cleared in 2020": 0.0515,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "clean labels": {
+            "median false alarms": 0.0096,
+            "mean recall": 0.199,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00549,
+            "mean recall": 0.0957,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00728,
+            "mean recall": 0.1374,
+            "cells checked": 160,
+            "mean cells dropped": 60.0
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00841,
+            "mean recall": 0.1705,
+            "cells checked": 640,
+            "mean cells dropped": 178.6
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00827,
+            "mean recall": 0.1682,
+            "cells checked": 2560,
+            "mean cells dropped": 462.1
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00809,
+            "mean recall": 0.1656,
+            "cells checked": 10240,
+            "mean cells dropped": 767.9
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "clean labels": {
+            "median false alarms": 0.00114,
+            "mean recall": 0.0399,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "unchecked": {
+            "median false alarms": 0.00047,
+            "mean recall": 0.0117,
+            "cells checked": 0,
+            "mean cells dropped": 0.0
+          },
+          "top 1x checked": {
+            "median false alarms": 0.00068,
+            "mean recall": 0.0179,
+            "cells checked": 16,
+            "mean cells dropped": 7.1
+          },
+          "top 4x checked": {
+            "median false alarms": 0.00094,
+            "mean recall": 0.0311,
+            "cells checked": 64,
+            "mean cells dropped": 26.8
+          },
+          "top 16x checked": {
+            "median false alarms": 0.00095,
+            "mean recall": 0.0331,
+            "cells checked": 256,
+            "mean cells dropped": 88.3
+          },
+          "top 64x checked": {
+            "median false alarms": 0.00095,
+            "mean recall": 0.033,
+            "cells checked": 1024,
+            "mean cells dropped": 258.0
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
