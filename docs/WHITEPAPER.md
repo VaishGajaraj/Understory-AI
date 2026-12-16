@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.52.
+can start with the recipe in section 4.53.
 
 ## Abstract
 
@@ -323,6 +323,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     forest both maps agree on takes Petén's recall at 1 % from 20 % to
     33 % and the Mosquitia's from 40 % to 49 %, and moves the other
     eight sites by 2 points or less (section 4.51).
+53. Masking a no-label watch with a land-cover map made in the watched
+    year hides that year's clearings. WorldCover 2020 drops 29–61 % of
+    the 2020 clearings in Riau, Central Kalimantan, the Chiquitania and
+    Alberta; the watch's recall there falls by up to 35 points and its
+    false alarms rise, while Petén and the Mosquitia gain only a fifth
+    fewer false alarms (section 4.52).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -579,7 +585,9 @@ What the real data has taught so far is mostly not obvious:
     forest another calls open land, and that is where a strict watch's
     false alarms gather. Setting the threshold on forest both Hansen and
     WorldCover map as forest takes Petén's recall at 1 % from 20 % to
-    33 % and costs nothing elsewhere (section 4.51).
+    33 % and costs nothing elsewhere (section 4.51). Mask the watch
+    itself only with maps made before the watched year: a same-year map
+    hides up to 61 % of that year's clearings (section 4.52).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3644,18 +3652,76 @@ cells unbroken forest; a 2020 land-cover map calls them open. Either
 Hansen missed loss there, such as fire, grazing or slow degradation,
 or WorldCover is wrong; the radar sides with WorldCover often enough
 that some of the "false" alarms are probably right [inferred]. For a
-user the fix is cheap: set the threshold, and watch, only where both
-maps agree on forest, as section 4.22's forest mask already asks. That
-drops 0–5 % of the stable forest and changes nothing where the maps
-agree. For a NISAR validation in fire-prone or ranching frontiers, a
+user the fix is cheap: set the threshold only where both maps agree
+on forest. That drops 0–5 % of the stable forest and changes nothing
+where the maps agree. Masking the watch itself with the same 2020 map
+is another matter (section 4.52). For a NISAR validation in fire-prone or ranching frontiers, a
 false alarm on such a cell should be checked on images before it is
 counted. The result is `results/public-coherence/hotspot-cover.json`,
 written by `understory-hotspot-cover`, which also gives the WorldCover
 classes and closeness to old loss for each group.
 
-### 4.52 Putting it together: a recipe, and what each choice costs
+### 4.52 Does the agreed forest help a watch with no labels?
 
-Sections 4.1–4.51 each answered one question. Together they give a recipe
+Section 4.51 set the threshold on forest both maps agree on, which needs
+loss labels. Most NISAR users will run the watch of section 4.19
+instead: no labels, a 1 % yearly budget, and the two cleaned signals
+both raised. We ran that watch twice, once on all forest and once only
+on forest that WorldCover 2020 also maps as tree cover, and scored both
+on every 2020 clearing in the full forest, so a clearing the mask drops
+counts as missed [REAL]:
+
+| Site | 2020 clearings outside agreed forest | 2020 clearings found, all → agreed forest | False alarms on stable forest, all → agreed |
+|---|---|---|---|
+| Pará, Brazil | 1 % | 28 % → 28 % | 0.24 % → 0.24 % |
+| Oregon Coast Range | 3 % | 38 % → 38 % | 0.37 % → 0.38 % |
+| Virginia | 14 % | 49 % → 43 % | 0.23 % → 0.31 % |
+| Riau, Sumatra | 30 % | 12 % → 11 % | 0.16 % → 0.19 % |
+| Central Kalimantan | 29 % | 48 % → 30 % | 0.24 % → 0.43 % |
+| Congo basin, DR Congo | 1 % | 57 % → 56 % | 0.85 % → 0.85 % |
+| Chiquitania, Bolivia | 61 % | 52 % → 17 % | 0.41 % → 0.67 % |
+| Alberta, boreal | 46 % | 37 % → 25 % | 0.18 % → 0.40 % |
+| Sweden, boreal | 0 % | 20 % → 21 % | 0.52 % → 0.51 % |
+| Georgia, pine | 6 % | 22 % → 20 % | 0.40 % → 0.47 % |
+| Mosquitia, Honduras | 13 % | 25 % → 25 % | 0.48 % → 0.39 % |
+| Petén, Guatemala | 11 % | 9 % → 10 % | 0.53 % → 0.43 % |
+
+What this shows:
+
+- **A map made in the watched year removes the year's clearings.**
+  WorldCover 2020 was built from 2020 images, so land cleared in 2020
+  often already shows as open. Masking the watch with it drops 29–61 %
+  of the 2020 clearings in Riau, Central Kalimantan, the Chiquitania
+  and Alberta, and 6–14 % in Virginia, Georgia, Petén and the Mosquitia.
+- **The lost clearings cost twice.** The watch flags a fixed share of
+  what it watches, so the budget that went to those clearings moves to
+  stable forest. In the Chiquitania recall falls from 52 % to 17 % and
+  false alarms rise from 0.41 % to 0.67 %; Central Kalimantan and
+  Alberta lose 12–18 points and about double their false alarms.
+- **Where the maps disagree most, it helps a little.** In Petén and the
+  Mosquitia false alarms on stable forest fall by about a fifth (0.53 %
+  to 0.43 % and 0.48 % to 0.39 %) and recall stays where it was, even
+  though 11–13 % of the clearings are outside the mask.
+
+**What it means.** Map agreement is safe for setting a threshold, where
+only stable forest is masked (section 4.51), but not for choosing what
+to watch, unless the map predates the watched year. A land-cover map
+describes the year it was made from; using it to mask that same year
+hides the very changes the watch is for.
+For a NISAR watch the rule is simple: build the forest mask from maps
+of earlier years, and report what share of the watched year's loss
+the mask leaves out. We have not tested a pre-2020 land-cover map here,
+so whether one keeps the Petén and Mosquitia gain without the losses
+elsewhere is open [PREDICTION: a mask from a map made before the
+watched year keeps nearly all of that year's clearings and keeps most
+of the false-alarm drop in Petén and the Mosquitia; running the watch
+on 2021 loss with a WorldCover 2020 mask would test it]. The result
+is `results/public-coherence/agreed-forest-watch.json`, written by
+`understory-agreed-forest-watch`.
+
+### 4.53 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.52 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3698,7 +3764,7 @@ step measured on the twelve sites [REAL]:
 | Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target, though wide cloud patches let one year land at up to 2.6 times | 4.45–4.47 |
 | Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
-| Forest the maps disagree on | Set the threshold, and watch, only where Hansen and WorldCover both map forest | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | 0–5 % of stable forest left unwatched; nothing gained where the maps agree | 4.51 |
+| Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -3972,7 +4038,11 @@ Mosquitia, the Chiquitania and Central Kalimantan most strict false
 alarms are on cells that WorldCover maps as open land and Hansen as
 forest. A validation there should define stable forest as forest both
 maps agree on, or check alarms on such cells against images before
-counting them, and report which it did.
+counting them, and report which it did. It should not mask the
+watched area with a map of the same year: section 4.52 shows that
+WorldCover 2020 hides up to 61 % of the 2020 clearings it would be
+scored on. A forest mask built from earlier years, with the share of
+the year's loss it leaves out reported, avoids that.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
