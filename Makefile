@@ -131,6 +131,7 @@ public-coherence:
 	uv run understory-finding-ranges --dir results/public-coherence
 	uv run understory-operating-points --dir results/public-coherence
 	uv run understory-tile-alert-rates --dir results/public-coherence
+	uv run understory-self-set-rates --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

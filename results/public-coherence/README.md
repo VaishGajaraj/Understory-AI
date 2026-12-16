@@ -517,6 +517,12 @@ earlier seasons.
     alerts on 2020 loss stays at 2–16 % at nine sites at 0.1 % (Pará 10 %
     at every rate); inside the section 4.22 mask it rises from 51–79 %
     at 1 % to 72–96 % at 0.1 % (`tile-alert-rates.json`).
+54. **A watch with no labels cannot be made stricter by lowering its
+    budget.** The section 4.19 self-set two-signal watch at yearly
+    budgets of 1 %, 0.3 %, 0.1 % and 0.03 %: at 1 % its false alarms on
+    stable forest are 0.16–0.85 %, and at 0.1 % its mean recall is 6 %
+    against 34 % for the labelled watch, because the budget caps alerts
+    and is spent on the year's clearing first (`self-set-rates.json`).
 
 ## What this means for the detector
 

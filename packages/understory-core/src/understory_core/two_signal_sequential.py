@@ -81,6 +81,23 @@ def sequential_flags(
 
 def site_two_signal_sequential(site: Site) -> dict[str, Any]:
     """Read one site's coherence, VH backscatter and labels, flag with no 2020 labels, score."""
+    inputs = site_signals(site)
+    if "status" in inputs:
+        return inputs
+    forest, stable, cleared = inputs["forest"], inputs["stable"], inputs["cleared"]
+    return {
+        "site": site.name,
+        "forest_cells": int(forest.sum()),
+        "forest_cleared_2020_share": round(float(np.mean(cleared[forest])), 4),
+        **score(sequential_flags(inputs["signals"], forest), stable, cleared),
+    }
+
+
+def site_signals(site: Site) -> dict[str, Any]:
+    """One site's coherence and VH-drop layers, its watched forest and its labels.
+
+    Returns a dict with ``status`` set when the site cannot be read.
+    """
     hansen = read_hansen(site)
     masks = loss_history_masks(hansen)
     coherence: dict[str, np.ndarray] = {}
@@ -107,12 +124,11 @@ def site_two_signal_sequential(site: Site) -> dict[str, Any]:
             & (hansen["treecover2000"] >= MIN_TREECOVER_FOREST)
             & (np.nan_to_num(prior, nan=1.0) <= PRIOR_LOSS_SHARE)
         )
-    stable, cleared = masks[STABLE] & forest, masks[CLEARING] & forest
     return {
-        "site": site.name,
-        "forest_cells": int(forest.sum()),
-        "forest_cleared_2020_share": round(float(np.mean(cleared[forest])), 4),
-        **score(sequential_flags(signals, forest), stable, cleared),
+        "signals": signals,
+        "forest": forest,
+        "stable": masks[STABLE] & forest,
+        "cleared": masks[CLEARING] & forest,
     }
 
 

@@ -1,0 +1,453 @@
+{
+  "score": "self-set two-signal watch, dropping cells flagged earlier (section 4.19)",
+  "yearly budgets": [
+    0.01,
+    0.003,
+    0.001,
+    0.0003
+  ],
+  "ceiling": "budget divided by the share of watched forest cleared in 2020",
+  "labelled watch": "two-signal watch with thresholds on stable forest (section 4.37)",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "forest cells": 882315,
+      "share of forest cleared in 2020": 0.0256,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0024,
+          "recall": 0.2781,
+          "ceiling": 0.39,
+          "labelled watch recall": 0.9157
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0006,
+          "recall": 0.0857,
+          "ceiling": 0.117,
+          "labelled watch recall": 0.8632
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0002,
+          "recall": 0.0307,
+          "ceiling": 0.039,
+          "labelled watch recall": 0.7976
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0092,
+          "ceiling": 0.0117,
+          "labelled watch recall": 0.6526
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "forest cells": 596353,
+      "share of forest cleared in 2020": 0.0155,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0037,
+          "recall": 0.3849,
+          "ceiling": 0.6446,
+          "labelled watch recall": 0.6179
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0008,
+          "recall": 0.1326,
+          "ceiling": 0.1934,
+          "labelled watch recall": 0.3566
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0003,
+          "recall": 0.0418,
+          "ceiling": 0.0645,
+          "labelled watch recall": 0.1486
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0095,
+          "ceiling": 0.0193,
+          "labelled watch recall": 0.0629
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "forest cells": 507510,
+      "share of forest cleared in 2020": 0.0147,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0023,
+          "recall": 0.4915,
+          "ceiling": 0.6808,
+          "labelled watch recall": 0.6692
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0007,
+          "recall": 0.1575,
+          "ceiling": 0.2042,
+          "labelled watch recall": 0.5249
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0003,
+          "recall": 0.0453,
+          "ceiling": 0.0681,
+          "labelled watch recall": 0.4411
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0106,
+          "ceiling": 0.0204,
+          "labelled watch recall": 0.3538
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "forest cells": 204603,
+      "share of forest cleared in 2020": 0.0623,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0016,
+          "recall": 0.1209,
+          "ceiling": 0.1605,
+          "labelled watch recall": 0.4296
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0007,
+          "recall": 0.0321,
+          "ceiling": 0.0482,
+          "labelled watch recall": 0.3082
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0004,
+          "recall": 0.0082,
+          "ceiling": 0.0161,
+          "labelled watch recall": 0.2521
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0002,
+          "recall": 0.0016,
+          "ceiling": 0.0048,
+          "labelled watch recall": 0.1883
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "forest cells": 649687,
+      "share of forest cleared in 2020": 0.0119,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0024,
+          "recall": 0.4843,
+          "ceiling": 0.8384,
+          "labelled watch recall": 0.5785
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0004,
+          "recall": 0.1709,
+          "ceiling": 0.2515,
+          "labelled watch recall": 0.515
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0546,
+          "ceiling": 0.0838,
+          "labelled watch recall": 0.4024
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0151,
+          "ceiling": 0.0252,
+          "labelled watch recall": 0.2221
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "forest cells": 1205382,
+      "share of forest cleared in 2020": 0.0016,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0085,
+          "recall": 0.5688,
+          "ceiling": 1.0,
+          "labelled watch recall": 0.6149
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.002,
+          "recall": 0.4432,
+          "ceiling": 1.0,
+          "labelled watch recall": 0.5347
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0004,
+          "recall": 0.2833,
+          "ceiling": 0.6255,
+          "labelled watch recall": 0.4563
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.1282,
+          "ceiling": 0.1877,
+          "labelled watch recall": 0.4137
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "forest cells": 943995,
+      "share of forest cleared in 2020": 0.01,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0041,
+          "recall": 0.5231,
+          "ceiling": 0.9958,
+          "labelled watch recall": 0.7956
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0009,
+          "recall": 0.2047,
+          "ceiling": 0.2987,
+          "labelled watch recall": 0.709
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0002,
+          "recall": 0.0743,
+          "ceiling": 0.0996,
+          "labelled watch recall": 0.6333
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0235,
+          "ceiling": 0.0299,
+          "labelled watch recall": 0.5437
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "forest cells": 536616,
+      "share of forest cleared in 2020": 0.0219,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0018,
+          "recall": 0.3691,
+          "ceiling": 0.4561,
+          "labelled watch recall": 0.7527
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0004,
+          "recall": 0.1219,
+          "ceiling": 0.1368,
+          "labelled watch recall": 0.642
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0002,
+          "recall": 0.038,
+          "ceiling": 0.0456,
+          "labelled watch recall": 0.5312
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0097,
+          "ceiling": 0.0137,
+          "labelled watch recall": 0.3171
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "forest cells": 486964,
+      "share of forest cleared in 2020": 0.0216,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0052,
+          "recall": 0.2045,
+          "ceiling": 0.4637,
+          "labelled watch recall": 0.4203
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0015,
+          "recall": 0.0643,
+          "ceiling": 0.1391,
+          "labelled watch recall": 0.221
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0006,
+          "recall": 0.0175,
+          "ceiling": 0.0464,
+          "labelled watch recall": 0.102
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0002,
+          "recall": 0.0028,
+          "ceiling": 0.0139,
+          "labelled watch recall": 0.0133
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "forest cells": 204904,
+      "share of forest cleared in 2020": 0.0288,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.004,
+          "recall": 0.2203,
+          "ceiling": 0.3466,
+          "labelled watch recall": 0.3881
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0007,
+          "recall": 0.0815,
+          "ceiling": 0.104,
+          "labelled watch recall": 0.2279
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0002,
+          "recall": 0.0264,
+          "ceiling": 0.0347,
+          "labelled watch recall": 0.1543
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0073,
+          "ceiling": 0.0104,
+          "labelled watch recall": 0.1034
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "forest cells": 544512,
+      "share of forest cleared in 2020": 0.018,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0048,
+          "recall": 0.2485,
+          "ceiling": 0.5548,
+          "labelled watch recall": 0.3951
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0012,
+          "recall": 0.091,
+          "ceiling": 0.1664,
+          "labelled watch recall": 0.2337
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0004,
+          "recall": 0.0317,
+          "ceiling": 0.0555,
+          "labelled watch recall": 0.1247
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0091,
+          "ceiling": 0.0166,
+          "labelled watch recall": 0.0503
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "forest cells": 599603,
+      "share of forest cleared in 2020": 0.0359,
+      "rates": [
+        {
+          "yearly budget": 0.01,
+          "false alarms on stable forest": 0.0053,
+          "recall": 0.0942,
+          "ceiling": 0.2782,
+          "labelled watch recall": 0.1978
+        },
+        {
+          "yearly budget": 0.003,
+          "false alarms on stable forest": 0.0015,
+          "recall": 0.0307,
+          "ceiling": 0.0835,
+          "labelled watch recall": 0.0851
+        },
+        {
+          "yearly budget": 0.001,
+          "false alarms on stable forest": 0.0005,
+          "recall": 0.0104,
+          "ceiling": 0.0278,
+          "labelled watch recall": 0.0342
+        },
+        {
+          "yearly budget": 0.0003,
+          "false alarms on stable forest": 0.0001,
+          "recall": 0.0031,
+          "ceiling": 0.0083,
+          "labelled watch recall": 0.0111
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

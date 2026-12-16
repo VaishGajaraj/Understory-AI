@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A watch with no labels at stricter rates.** `understory-self-set-rates`
+  runs section 4.19's self-set two-signal watch at yearly budgets of
+  1 %, 0.3 %, 0.1 % and 0.03 %, beside the most recall each budget
+  allows and the labelled watch of section 4.37. A self-set budget caps
+  alerts: lowering it to 0.1 % drops mean recall to 6 %, against 34 %
+  with labels. Whitepaper section 4.39 and finding 40; the recipe moves
+  to section 4.40.
+
 - **Who can use section 4.38.** The whitepaper gains lesson 24 (decide
   what counts as forest before deciding how sure to be), and section 6's
   advice on forest masks and on reporting several false-alarm rates now
