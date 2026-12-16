@@ -1,0 +1,986 @@
+{
+  "interval_days": 12,
+  "watch": "both watch",
+  "false_alarm_rate": 0.01,
+  "grow_quantiles": [
+    0.9,
+    0.95,
+    0.97,
+    0.98
+  ],
+  "neighbours": "eight-way",
+  "modes": {
+    "connected": "loose cells joined to a seed through loose cells",
+    "ring": "loose cells touching a seed"
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.9157,
+        "loss area found": 0.8223,
+        "partly cleared loss flagged": 0.5553
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0215,
+            "2020 clearings found": 0.8334,
+            "loss area found": 0.7969,
+            "partly cleared loss flagged": 0.6622
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0116,
+            "2020 clearings found": 0.7985,
+            "loss area found": 0.7498,
+            "partly cleared loss flagged": 0.5887
+          },
+          "0.97": {
+            "seed quantile": 0.9982,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.9383,
+            "loss area found": 0.8642,
+            "partly cleared loss flagged": 0.645
+          },
+          "0.98": {
+            "seed quantile": 0.996,
+            "holds the rate": true,
+            "false alarms": 0.0096,
+            "2020 clearings found": 0.9343,
+            "loss area found": 0.8544,
+            "partly cleared loss flagged": 0.6207
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.998,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.9472,
+            "loss area found": 0.8812,
+            "partly cleared loss flagged": 0.6818
+          },
+          "0.95": {
+            "seed quantile": 0.997,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.9466,
+            "loss area found": 0.8767,
+            "partly cleared loss flagged": 0.6691
+          },
+          "0.97": {
+            "seed quantile": 0.996,
+            "holds the rate": true,
+            "false alarms": 0.0093,
+            "2020 clearings found": 0.9374,
+            "loss area found": 0.8598,
+            "partly cleared loss flagged": 0.6345
+          },
+          "0.98": {
+            "seed quantile": 0.9944,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.9328,
+            "loss area found": 0.8518,
+            "partly cleared loss flagged": 0.6157
+          }
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "plain": {
+        "false alarms": 0.0098,
+        "2020 clearings found": 0.6027,
+        "loss area found": 0.5502,
+        "partly cleared loss flagged": 0.2992
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0393,
+            "2020 clearings found": 0.3732,
+            "loss area found": 0.3772,
+            "partly cleared loss flagged": 0.3362
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0173,
+            "2020 clearings found": 0.1751,
+            "loss area found": 0.1875,
+            "partly cleared loss flagged": 0.1874
+          },
+          "0.97": {
+            "seed quantile": 1.0,
+            "holds the rate": true,
+            "false alarms": 0.0101,
+            "2020 clearings found": 0.109,
+            "loss area found": 0.1228,
+            "partly cleared loss flagged": 0.1337
+          },
+          "0.98": {
+            "seed quantile": 0.9994,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.5733,
+            "loss area found": 0.5377,
+            "partly cleared loss flagged": 0.3465
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9988,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4463,
+            "loss area found": 0.4217,
+            "partly cleared loss flagged": 0.2936
+          },
+          "0.95": {
+            "seed quantile": 0.9982,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.526,
+            "loss area found": 0.4904,
+            "partly cleared loss flagged": 0.3184
+          },
+          "0.97": {
+            "seed quantile": 0.9976,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.5805,
+            "loss area found": 0.5386,
+            "partly cleared loss flagged": 0.3375
+          },
+          "0.98": {
+            "seed quantile": 0.9963,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6238,
+            "loss area found": 0.575,
+            "partly cleared loss flagged": 0.3439
+          }
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.6692,
+        "loss area found": 0.559,
+        "partly cleared loss flagged": 0.2699
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": true,
+            "false alarms": 0.0073,
+            "2020 clearings found": 0.1742,
+            "loss area found": 0.1725,
+            "partly cleared loss flagged": 0.1289
+          },
+          "0.95": {
+            "seed quantile": 0.9997,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7853,
+            "loss area found": 0.6795,
+            "partly cleared loss flagged": 0.4312
+          },
+          "0.97": {
+            "seed quantile": 0.9984,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.7812,
+            "loss area found": 0.6728,
+            "partly cleared loss flagged": 0.4062
+          },
+          "0.98": {
+            "seed quantile": 0.9964,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7511,
+            "loss area found": 0.6403,
+            "partly cleared loss flagged": 0.3576
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9978,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7698,
+            "loss area found": 0.6577,
+            "partly cleared loss flagged": 0.4215
+          },
+          "0.95": {
+            "seed quantile": 0.9969,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.769,
+            "loss area found": 0.6568,
+            "partly cleared loss flagged": 0.3964
+          },
+          "0.97": {
+            "seed quantile": 0.9959,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7629,
+            "loss area found": 0.6493,
+            "partly cleared loss flagged": 0.3769
+          },
+          "0.98": {
+            "seed quantile": 0.9948,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7388,
+            "loss area found": 0.6264,
+            "partly cleared loss flagged": 0.3431
+          }
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.4287,
+        "loss area found": 0.4638,
+        "partly cleared loss flagged": 0.2919
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0239,
+            "2020 clearings found": 0.6985,
+            "loss area found": 0.6551,
+            "partly cleared loss flagged": 0.4628
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0106,
+            "2020 clearings found": 0.5573,
+            "loss area found": 0.5302,
+            "partly cleared loss flagged": 0.3361
+          },
+          "0.97": {
+            "seed quantile": 0.9994,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.5623,
+            "loss area found": 0.5582,
+            "partly cleared loss flagged": 0.3489
+          },
+          "0.98": {
+            "seed quantile": 0.9966,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.5079,
+            "loss area found": 0.5297,
+            "partly cleared loss flagged": 0.3393
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9984,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4259,
+            "loss area found": 0.4865,
+            "partly cleared loss flagged": 0.3864
+          },
+          "0.95": {
+            "seed quantile": 0.9977,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.4381,
+            "loss area found": 0.4901,
+            "partly cleared loss flagged": 0.3652
+          },
+          "0.97": {
+            "seed quantile": 0.9965,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.445,
+            "loss area found": 0.4906,
+            "partly cleared loss flagged": 0.3422
+          },
+          "0.98": {
+            "seed quantile": 0.995,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4537,
+            "loss area found": 0.4905,
+            "partly cleared loss flagged": 0.3256
+          }
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.5785,
+        "loss area found": 0.4709,
+        "partly cleared loss flagged": 0.2672
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0157,
+            "2020 clearings found": 0.1917,
+            "loss area found": 0.2621,
+            "partly cleared loss flagged": 0.291
+          },
+          "0.95": {
+            "seed quantile": 0.9999,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.6031,
+            "loss area found": 0.5162,
+            "partly cleared loss flagged": 0.3317
+          },
+          "0.97": {
+            "seed quantile": 0.998,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6512,
+            "loss area found": 0.5623,
+            "partly cleared loss flagged": 0.3693
+          },
+          "0.98": {
+            "seed quantile": 0.9956,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6241,
+            "loss area found": 0.5315,
+            "partly cleared loss flagged": 0.3344
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9965,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6569,
+            "loss area found": 0.5537,
+            "partly cleared loss flagged": 0.3592
+          },
+          "0.95": {
+            "seed quantile": 0.9953,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6447,
+            "loss area found": 0.5459,
+            "partly cleared loss flagged": 0.3503
+          },
+          "0.97": {
+            "seed quantile": 0.9944,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6328,
+            "loss area found": 0.5345,
+            "partly cleared loss flagged": 0.3364
+          },
+          "0.98": {
+            "seed quantile": 0.9935,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6164,
+            "loss area found": 0.5172,
+            "partly cleared loss flagged": 0.3186
+          }
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.6149,
+        "loss area found": 0.473,
+        "partly cleared loss flagged": 0.3702
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 0.9976,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7357,
+            "loss area found": 0.6132,
+            "partly cleared loss flagged": 0.5251
+          },
+          "0.95": {
+            "seed quantile": 0.9961,
+            "holds the rate": true,
+            "false alarms": 0.0083,
+            "2020 clearings found": 0.6926,
+            "loss area found": 0.5533,
+            "partly cleared loss flagged": 0.4571
+          },
+          "0.97": {
+            "seed quantile": 0.9928,
+            "holds the rate": true,
+            "false alarms": 0.0098,
+            "2020 clearings found": 0.661,
+            "loss area found": 0.5172,
+            "partly cleared loss flagged": 0.4165
+          },
+          "0.98": {
+            "seed quantile": 0.9928,
+            "holds the rate": true,
+            "false alarms": 0.0086,
+            "2020 clearings found": 0.6439,
+            "loss area found": 0.5047,
+            "partly cleared loss flagged": 0.4042
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9961,
+            "holds the rate": true,
+            "false alarms": 0.0091,
+            "2020 clearings found": 0.7173,
+            "loss area found": 0.5901,
+            "partly cleared loss flagged": 0.4999
+          },
+          "0.95": {
+            "seed quantile": 0.9942,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.6943,
+            "loss area found": 0.5497,
+            "partly cleared loss flagged": 0.4523
+          },
+          "0.97": {
+            "seed quantile": 0.9928,
+            "holds the rate": true,
+            "false alarms": 0.0095,
+            "2020 clearings found": 0.6593,
+            "loss area found": 0.5148,
+            "partly cleared loss flagged": 0.4138
+          },
+          "0.98": {
+            "seed quantile": 0.9928,
+            "holds the rate": true,
+            "false alarms": 0.0084,
+            "2020 clearings found": 0.6422,
+            "loss area found": 0.503,
+            "partly cleared loss flagged": 0.4022
+          }
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "plain": {
+        "false alarms": 0.0098,
+        "2020 clearings found": 0.7952,
+        "loss area found": 0.7218,
+        "partly cleared loss flagged": 0.4486
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.039,
+            "2020 clearings found": 0.6996,
+            "loss area found": 0.6905,
+            "partly cleared loss flagged": 0.5547
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0172,
+            "2020 clearings found": 0.5593,
+            "loss area found": 0.5537,
+            "partly cleared loss flagged": 0.4158
+          },
+          "0.97": {
+            "seed quantile": 1.0,
+            "holds the rate": true,
+            "false alarms": 0.0094,
+            "2020 clearings found": 0.6151,
+            "loss area found": 0.6021,
+            "partly cleared loss flagged": 0.4133
+          },
+          "0.98": {
+            "seed quantile": 0.9999,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7871,
+            "loss area found": 0.7254,
+            "partly cleared loss flagged": 0.4675
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9987,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7857,
+            "loss area found": 0.7356,
+            "partly cleared loss flagged": 0.5443
+          },
+          "0.95": {
+            "seed quantile": 0.9983,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7888,
+            "loss area found": 0.7336,
+            "partly cleared loss flagged": 0.5253
+          },
+          "0.97": {
+            "seed quantile": 0.9978,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.7934,
+            "loss area found": 0.7336,
+            "partly cleared loss flagged": 0.5057
+          },
+          "0.98": {
+            "seed quantile": 0.997,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7983,
+            "loss area found": 0.7338,
+            "partly cleared loss flagged": 0.486
+          }
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "plain": {
+        "false alarms": 0.0099,
+        "2020 clearings found": 0.7515,
+        "loss area found": 0.7024,
+        "partly cleared loss flagged": 0.2322
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0418,
+            "2020 clearings found": 0.48,
+            "loss area found": 0.4638,
+            "partly cleared loss flagged": 0.3159
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0155,
+            "2020 clearings found": 0.3165,
+            "loss area found": 0.2978,
+            "partly cleared loss flagged": 0.1654
+          },
+          "0.97": {
+            "seed quantile": 1.0,
+            "holds the rate": true,
+            "false alarms": 0.0077,
+            "2020 clearings found": 0.2837,
+            "loss area found": 0.2714,
+            "partly cleared loss flagged": 0.1331
+          },
+          "0.98": {
+            "seed quantile": 0.9995,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.7924,
+            "loss area found": 0.7435,
+            "partly cleared loss flagged": 0.2962
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9988,
+            "holds the rate": true,
+            "false alarms": 0.0097,
+            "2020 clearings found": 0.8329,
+            "loss area found": 0.7911,
+            "partly cleared loss flagged": 0.4365
+          },
+          "0.95": {
+            "seed quantile": 0.9983,
+            "holds the rate": true,
+            "false alarms": 0.0097,
+            "2020 clearings found": 0.8235,
+            "loss area found": 0.7786,
+            "partly cleared loss flagged": 0.3724
+          },
+          "0.97": {
+            "seed quantile": 0.9977,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.8052,
+            "loss area found": 0.7588,
+            "partly cleared loss flagged": 0.3221
+          },
+          "0.98": {
+            "seed quantile": 0.9969,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.7981,
+            "loss area found": 0.7479,
+            "partly cleared loss flagged": 0.2914
+          }
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.4203,
+        "loss area found": 0.3744,
+        "partly cleared loss flagged": 0.1836
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.036,
+            "2020 clearings found": 0.172,
+            "loss area found": 0.1763,
+            "partly cleared loss flagged": 0.1624
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0172,
+            "2020 clearings found": 0.0856,
+            "loss area found": 0.0882,
+            "partly cleared loss flagged": 0.078
+          },
+          "0.97": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0108,
+            "2020 clearings found": 0.0577,
+            "loss area found": 0.0599,
+            "partly cleared loss flagged": 0.0527
+          },
+          "0.98": {
+            "seed quantile": 0.9999,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.0986,
+            "loss area found": 0.0974,
+            "partly cleared loss flagged": 0.0703
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9987,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.299,
+            "loss area found": 0.2613,
+            "partly cleared loss flagged": 0.1474
+          },
+          "0.95": {
+            "seed quantile": 0.9983,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.3297,
+            "loss area found": 0.2852,
+            "partly cleared loss flagged": 0.1508
+          },
+          "0.97": {
+            "seed quantile": 0.9978,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.3586,
+            "loss area found": 0.3108,
+            "partly cleared loss flagged": 0.1585
+          },
+          "0.98": {
+            "seed quantile": 0.9971,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.3851,
+            "loss area found": 0.3356,
+            "partly cleared loss flagged": 0.1663
+          }
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.3881,
+        "loss area found": 0.312,
+        "partly cleared loss flagged": 0.1726
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0287,
+            "2020 clearings found": 0.3607,
+            "loss area found": 0.3521,
+            "partly cleared loss flagged": 0.3196
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": true,
+            "false alarms": 0.0054,
+            "2020 clearings found": 0.143,
+            "loss area found": 0.1333,
+            "partly cleared loss flagged": 0.1221
+          },
+          "0.97": {
+            "seed quantile": 0.9997,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.4393,
+            "loss area found": 0.3611,
+            "partly cleared loss flagged": 0.2482
+          },
+          "0.98": {
+            "seed quantile": 0.9982,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4404,
+            "loss area found": 0.3656,
+            "partly cleared loss flagged": 0.2284
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9982,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.4015,
+            "loss area found": 0.3271,
+            "partly cleared loss flagged": 0.2202
+          },
+          "0.95": {
+            "seed quantile": 0.9975,
+            "holds the rate": true,
+            "false alarms": 0.0098,
+            "2020 clearings found": 0.419,
+            "loss area found": 0.3428,
+            "partly cleared loss flagged": 0.2264
+          },
+          "0.97": {
+            "seed quantile": 0.9965,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4288,
+            "loss area found": 0.3505,
+            "partly cleared loss flagged": 0.2252
+          },
+          "0.98": {
+            "seed quantile": 0.9956,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4259,
+            "loss area found": 0.3481,
+            "partly cleared loss flagged": 0.2127
+          }
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.3951,
+        "loss area found": 0.3122,
+        "partly cleared loss flagged": 0.1401
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0347,
+            "2020 clearings found": 0.0897,
+            "loss area found": 0.1093,
+            "partly cleared loss flagged": 0.1148
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0111,
+            "2020 clearings found": 0.0298,
+            "loss area found": 0.0393,
+            "partly cleared loss flagged": 0.0393
+          },
+          "0.97": {
+            "seed quantile": 0.9997,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.2802,
+            "loss area found": 0.2158,
+            "partly cleared loss flagged": 0.099
+          },
+          "0.98": {
+            "seed quantile": 0.9985,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.389,
+            "loss area found": 0.3021,
+            "partly cleared loss flagged": 0.1351
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9977,
+            "holds the rate": true,
+            "false alarms": 0.0098,
+            "2020 clearings found": 0.4435,
+            "loss area found": 0.3508,
+            "partly cleared loss flagged": 0.1772
+          },
+          "0.95": {
+            "seed quantile": 0.9972,
+            "holds the rate": true,
+            "false alarms": 0.0098,
+            "2020 clearings found": 0.4466,
+            "loss area found": 0.3515,
+            "partly cleared loss flagged": 0.1688
+          },
+          "0.97": {
+            "seed quantile": 0.9967,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4461,
+            "loss area found": 0.3485,
+            "partly cleared loss flagged": 0.1618
+          },
+          "0.98": {
+            "seed quantile": 0.996,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.4331,
+            "loss area found": 0.3377,
+            "partly cleared loss flagged": 0.1529
+          }
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "plain": {
+        "false alarms": 0.01,
+        "2020 clearings found": 0.1978,
+        "loss area found": 0.2307,
+        "partly cleared loss flagged": 0.1875
+      },
+      "grown": {
+        "connected": {
+          "0.90": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0605,
+            "2020 clearings found": 0.5492,
+            "loss area found": 0.6141,
+            "partly cleared loss flagged": 0.6406
+          },
+          "0.95": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0319,
+            "2020 clearings found": 0.3709,
+            "loss area found": 0.4271,
+            "partly cleared loss flagged": 0.4323
+          },
+          "0.97": {
+            "seed quantile": 1.0,
+            "holds the rate": false,
+            "false alarms": 0.0189,
+            "2020 clearings found": 0.2425,
+            "loss area found": 0.2881,
+            "partly cleared loss flagged": 0.2845
+          },
+          "0.98": {
+            "seed quantile": 1.0,
+            "holds the rate": true,
+            "false alarms": 0.0103,
+            "2020 clearings found": 0.151,
+            "loss area found": 0.181,
+            "partly cleared loss flagged": 0.1715
+          }
+        },
+        "ring": {
+          "0.90": {
+            "seed quantile": 0.9982,
+            "holds the rate": true,
+            "false alarms": 0.0099,
+            "2020 clearings found": 0.1428,
+            "loss area found": 0.1785,
+            "partly cleared loss flagged": 0.1728
+          },
+          "0.95": {
+            "seed quantile": 0.9978,
+            "holds the rate": true,
+            "false alarms": 0.0098,
+            "2020 clearings found": 0.1513,
+            "loss area found": 0.1879,
+            "partly cleared loss flagged": 0.1777
+          },
+          "0.97": {
+            "seed quantile": 0.9973,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.1672,
+            "loss area found": 0.2065,
+            "partly cleared loss flagged": 0.1944
+          },
+          "0.98": {
+            "seed quantile": 0.9967,
+            "holds the rate": true,
+            "false alarms": 0.01,
+            "2020 clearings found": 0.176,
+            "loss area found": 0.2152,
+            "partly cleared loss flagged": 0.1947
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

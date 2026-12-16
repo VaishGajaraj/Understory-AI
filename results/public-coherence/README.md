@@ -453,6 +453,12 @@ earlier seasons.
     23–82 % of each site's loss area, 5–14 points below its cell recall at
     ten sites; it flags 10–58 % of the loss in cells less than half lost
     (`loss-area.json`).
+43. **One ring around each alert finds more of the clearing edges.**
+    Flagging cells that touch an alert at a looser threshold, with the
+    strict one raised to keep 1 % false alarms, finds 1–10 more points of
+    loss area at nine sites and loses 4–9 in Oregon, Sweden and Petén.
+    Classic hysteresis cannot hold the rate at eight sites
+    (`grow-alerts.json`).
 
 ## What this means for the detector
 

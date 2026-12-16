@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Growing alerts into clearing edges.** `understory-grow-alerts` adds
+  cells next to an alert at a looser threshold and raises the strict one
+  to keep 1 % false alarms. A one-cell ring finds 1–10 more points of
+  2020 loss area at nine sites and 4–9 fewer at three; classic
+  hysteresis cannot hold the rate at most sites. Whitepaper section 4.28
+  and finding 29; the recipe moves to section 4.29.
 - **Loss area found.** `understory-loss-area` scores the two-signal
   watch the way alert products are scored: by the share of each site's
   2020 loss area it flags, each cell weighted by how much of it was lost.
