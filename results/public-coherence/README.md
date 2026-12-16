@@ -601,6 +601,12 @@ earlier seasons.
     the Chiquitania from 52 % to 17 %. Petén and the Mosquitia get about
     a fifth fewer false alarms at the same recall
     (`agreed-forest-watch.json`).
+68. **The radar's own winter makes a safer mask.** Dropping the 3 % of
+    forest that looked most open in winter VH and 12-day coherence cuts
+    the no-label watch's false alarms by 15–24 % in Petén, the
+    Mosquitia, the Chiquitania and Pará, raises recall by 1–4 points
+    and drops at most 6 % of their 2020 clearings. In Alberta it drops
+    32 % and costs 6 points (`radar-forest-mask.json`).
 
 ## What this means for the detector
 

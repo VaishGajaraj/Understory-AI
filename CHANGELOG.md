@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A forest mask from the radar itself.** `understory-radar-forest-mask`
+  drops the forest that looked most open in the winter radar before
+  running the section 4.19 watch (whitepaper section 4.53, finding 54).
+  It helps in the dry-season frontiers and hurts in the boreal, where the
+  winter is the cutting season.
 - **Agreed forest and the no-label watch.** `understory-agreed-forest-watch`
   runs the section 4.19 watch on all forest and on forest both Hansen and
   WorldCover 2020 map as forest, scoring both on every 2020 clearing
