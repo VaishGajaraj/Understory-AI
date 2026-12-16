@@ -107,6 +107,7 @@ public-coherence:
 	uv run understory-edge-threshold --dir results/public-coherence
 	uv run understory-frontier --dir results/public-coherence
 	uv run understory-held-out --dir results/public-coherence
+	uv run understory-matched-calibration --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

@@ -96,6 +96,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     the other six. The overshoot mostly runs from the less fragmented
     half to the more fragmented one. The season watch keeps its gains in
     Riau and the Congo basin (section 4.14).
+15. Neither matching the calibration sample to the watched forest's
+    edges nor shifting the threshold by its typical level removes that
+    overshoot. Only a threshold set on the watched forest itself, with
+    no labels, stays at or under 1 % false alarms everywhere, and it
+    lowers mean recall from 46 % to 29 % because the year's clearings
+    sit in its sample (section 4.15).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -154,6 +160,9 @@ What the real data has taught so far is mostly not obvious:
    including forest next to old clearings, gets it right. The region has
    to be the one being watched: a threshold set 50 km away gives up to
    eight times the intended false alarms at half the sites (section 4.14).
+   Setting it on the watched forest itself, with no labels, never
+   overshoots but gives up about a third of recall where forest is being
+   cleared fast (section 4.15).
 5. **Narrow and partial loss is mostly invisible at about 90 m, and a
    cleverer detector does not rescue it.** That covers selective logging
    and the roads that open forest to everything else. Reading along lines
@@ -788,8 +797,10 @@ What this shows:
   loss and applied to the half with more: Petén's east half has 16 % of
   its stable forest near old loss and its west half 63 %, and the east
   half's threshold gives 4.2 % false alarms in the west. That is section
-  4.11's finding at the scale of a landscape. It does not explain
-  everything: Georgia overshoots the other way, and Riau and Virginia
+  4.11's finding at the scale of a landscape, but section 4.15 shows
+  that matching the share does not remove the overshoot except in Petén,
+  so it is more a symptom than the cause. It does not explain
+  everything either: Georgia overshoots the other way, and Riau and Virginia
   have gaps as large as Pará's and hold. Terrain, plantation type and
   look geometry also differ between halves, and we have not separated
   them.
@@ -806,6 +817,68 @@ share of forest near earlier clearing before carrying them anywhere else.
 The medians pool both directions and all 100 draws; the per-direction
 values are in `results/public-coherence/held-out.json`, written by
 `understory-held-out`.
+
+### 4.15 Can the threshold be fixed for the forest being watched?
+
+Section 4.14 found that a threshold set 50 km away overshoots at half the
+sites. We tried three fixes on the same east–west splits, none of which
+use labels for 2020. Matching: draw the 1,000 calibration cells so that
+their share near earlier loss equals the watched half's. Shifting: keep
+the plain threshold, but move the watched half's values by the difference
+in each season's trimmed mean (the middle 80 %) of forest. Self: draw the
+1,000 cells from the watched half's own forest, as a forest map from the
+end of 2019 shows it, so the few per cent of it cleared in 2020 stay in
+the sample. Year-end values, worst of the two directions, 1 % target
+[REAL]:
+
+| Site | False alarms: plain | Matched | Shifted | Self | Watched forest cleared in 2020 | Recall: plain → self (mean of both directions) |
+|---|---|---|---|---|---|---|
+| Pará, Brazil | 3.6 % | 3.5 % | 2.7 % | 0.1 % | 1.0–5.4 % | 85 % → 51 % |
+| Oregon Coast Range | 1.9 % | 1.6 % | 1.7 % | 0.3 % | 1.5–1.7 % | 71 % → 48 % |
+| Virginia | 2.1 % | 2.1 % | 1.8 % | 0.4 % | 1.2–1.7 % | 68 % → 47 % |
+| Riau, Sumatra | 1.9 % | 3.3 % | 1.6 % | 0.3 % | 4.8–7.0 % | 37 % → 14 % |
+| Central Kalimantan | 1.1 % | 1.1 % | 1.3 % | 0.8 % | 0.5–1.7 % | 52 % → 37 % |
+| Congo basin, DR Congo | 1.2 % | 1.3 % | 3.2 % | 1.0 % | 0.1–0.3 % | 6 % → 6 % |
+| Chiquitania, Bolivia | 5.5 % | 5.3 % | 6.4 % | 1.0 % | 0.8–1.2 % | 40 % → 32 % |
+| Alberta, boreal | 2.7 % | 2.5 % | 2.7 % | 0.2 % | 1.7–2.7 % | 76 % → 42 % |
+| Sweden, boreal | 1.6 % | 1.6 % | 1.2 % | 0.3 % | 1.9–2.5 % | 53 % → 29 % |
+| Georgia, pine | 3.6 % | 3.3 % | 2.0 % | 0.2 % | 2.7–3.1 % | 42 % → 25 % |
+| Mosquitia, Honduras | 8.1 % | 5.7 % | 6.4 % | 1.0 % | 1.7–1.9 % | 15 % → 13 % |
+| Petén, Guatemala | 4.5 % | 2.1 % | 3.2 % | 0.8 % | 2.8–6.0 % | 6 % → 4 % |
+
+What this shows:
+
+- **Matching the edges does not fix it.** Drawing the sample with the
+  watched half's share of forest near old loss halves the overshoot in
+  Petén (4.5 % to 2.1 %, and 14.8 % to 3.4 % for the season watch) and
+  helps a little in Mosquitia, but leaves Pará, Chiquitania, Alberta and
+  Georgia where they were and makes Riau worse. The link to
+  fragmentation in section 4.14 is mostly a symptom, not the cause.
+- **Shifting the level does not fix it either.** It helps in Georgia
+  (3.6 % to 2.0 %) and a little in Petén and Mosquitia, and breaks the
+  Congo basin (1.2 % to 3.2 %). The halves differ in the upper tail of
+  forest coherence, where false alarms live, not in its typical value.
+- **Only a threshold set on the watched forest itself never overshoots.**
+  Self-set thresholds give 0.0–1.0 % false alarms at every site in both
+  directions, with no labels for the year being scored. The price is
+  recall: the year's clearings are in the sample and sit in its top
+  tail, so the threshold rises above many of them. Mean recall over the
+  twelve sites falls from 46 % to 29 %, by 15–34 points at eight sites.
+  Where little forest is cleared (the Congo basin, 0.1–0.3 %) it costs
+  nothing. The season watch behaves the same way (at most 1.1 % false
+  alarms, recall down by up to 46 points in Riau).
+
+This gives a monitoring programme a real choice rather than a hidden
+one. A threshold carried in from nearby keeps recall and risks two to
+eight times the intended false alarms, with no warning. A threshold set
+on the watched forest keeps its promise on false alarms and gives up
+recall in proportion to how fast the forest is being cleared. A
+plausible middle path, not tested here, is to set the threshold on the
+watched forest after removing cells already flagged in earlier passes,
+so that the sample's top tail is less made up of the clearings being
+looked for. The result is
+`results/public-coherence/matched-calibration.json`, written by
+`understory-matched-calibration`.
 
 ## 5. Synthetic results [SYNTHETIC]
 
