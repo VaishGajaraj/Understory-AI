@@ -418,6 +418,14 @@ earlier seasons.
     Watching forest in 2000 and dropping cells open in Dec–Feb keeps
     regrown fallow: in the Congo basin it keeps 97 % of the alerts on
     2020 loss at a 38 % share, and elsewhere 46–90 % at 14–50 %.
+38. **One year of radar dates managed-forest harvests to 2–3 years.** A
+    straight-line fit of the Hansen loss year on seasonal coherence, VH
+    and VV, fit on the west half of each tile and tested on the east,
+    separates 2016–2019 cuts from 2001–2010 cuts with AUC 0.83–0.98 in
+    Oregon, Alberta, Virginia, Sweden and Georgia, and dates 48–67 % of
+    cuts within 3 years against 33–40 % for the median guess. At the
+    seven tropical and frontier sites it is no better than the guess
+    (`harvest-age.json`).
 
 ## What this means for the detector
 
