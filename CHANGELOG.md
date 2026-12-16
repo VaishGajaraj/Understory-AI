@@ -5,6 +5,14 @@ separately (`docs/METHODOLOGY.md` carries its own changelog); label data
 releases are tagged `labels-vX.Y.Z` with their changelog in
 `packages/understory-labels/data/CHANGELOG.md`.
 
+## Unreleased
+
+- `understory_core.l2_products`: GSLC pair coherence at the GSLC's own posting
+  (5 m to 10 m), for events too small for GUNW's 20 m coherence, and a GCOV
+  backscatter reader. Both walk the product tree and can read only a window of
+  a frame. GSLC coherence assumes topographic phase is already compensated;
+  confirm on a real pair before reporting numbers from it.
+
 ## v0.2.0 — 2026-07-30
 
 First production-shaped cut: the full pipeline runs end-to-end on synthetic
