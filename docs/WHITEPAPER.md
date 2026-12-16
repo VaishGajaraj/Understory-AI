@@ -195,6 +195,9 @@ The people who need the answer are:
 - **researchers and journalists studying illicit land use**, such as
   forest cleared to launder money or claim land, where published work
   already shows a measurable share of loss (section 6);
+- **forestry regulators and certification bodies**, who check harvest
+  and replanting records and need to know what one year of free radar
+  can say about when a stand was cut;
 - **the NISAR science team and users**, who need an independent, public
   check of what L-band adds.
 
@@ -253,6 +256,28 @@ What the real data has taught so far is mostly not obvious:
    recorded tens of thousands of hectares burned that spring. A clearing
    detector is the wrong tool for forest that dies standing; a burned-area
    product is the right comparison (section 4.20).
+9. **How long the evidence lasts depends on what the land becomes.**
+   Land cleared for smallholder crops in Mosquitia and the Congo basin
+   mostly looks like forest again to the radar within a year; land cleared for
+   pasture in Pará and Chiquitania still looks open twenty years later;
+   managed forest closes over 10–15 years as the replanting grows. A
+   monitor has to look within months in the first case and can catch up
+   later in the second (section 4.21).
+10. **A false-alarm rate on stable forest is not a monitor's precision,
+    and the forest mask is part of the definition.** Run over a whole
+    tile with no mask, 3–14 % of the watch's alerts fall on the year's
+    loss at eleven sites; the rest are old clearings and farmland. A
+    forest mask fixes that, but a mask built from past loss also throws
+    away fields cleared again from fallow, which in the Congo basin is
+    84 % of the year's flagged loss. Anyone reporting forest loss, or
+    checking a supply chain against a cut-off date, has to say which
+    mask they used (section 4.22).
+11. **One year of radar can roughly date a harvest in managed forest.**
+    Fit on half of each tile and tested on the other half, seasonal
+    coherence and backscatter date half to two-thirds of cuts within
+    three years in five managed forests, enough to catch a harvest record
+    that is badly wrong. In tropical and frontier forest it does no
+    better than a guess (section 4.23).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -1698,6 +1723,25 @@ for comparing like seasons. The `public_coherence` module can produce the
 same seasonal table for any 1° tile in the global coherence data set in
 about 30 seconds, so a NISAR team can check a study area before choosing a
 baseline.
+
+**Say which forest mask.** Section 4.22 shows that the same detector
+puts four to seventeen times more of its alerts on the year's loss
+inside a forest mask than over the whole tile at eleven sites, and that a mask built from past loss decides whether
+land cleared again from fallow counts. A NISAR disturbance product, and
+any comparison against one, should publish its mask with its alerts.
+
+**Match the revisit to the land use.** Section 4.21 measures how long a
+clearing stays visible in each kind of forest. Where farming rotates
+through small plots the evidence fades within a year, so NISAR's 12-day
+revisit is what makes those forests watchable at all; where clearing is
+for pasture an annual inventory catches up [PREDICTION, untested at
+L-band].
+
+**Check harvest records with one year of data.** Section 4.23 dates
+managed-forest harvests to within about three years from one year of
+C-band data. The same test on a NISAR year, where L-band sees more of the
+young stems, is a direct measure of what the longer wavelength adds for
+forestry [PREDICTION, untested].
 
 **A benchmark that is hard to fool.** Detectors plug into one interface and
 are scored against versioned labels. Kill criteria are fixed in advance,

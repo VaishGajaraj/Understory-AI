@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.20–4.23.** The whitepaper's "why this
+  matters" list gains forestry regulators and lessons 9–11 (how long the
+  evidence lasts, which mask, dating a harvest), and section 6 gains
+  three recommendations for NISAR users built on them.
 - **Dating a harvest from one year of radar.** `understory-harvest-age`
   fits the Hansen year of loss on seasonal coherence and backscatter on
   the west half of each tile and tests it on the east. In managed forest
