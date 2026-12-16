@@ -75,6 +75,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     24 %, Petén 5 % to 11 %, the Congo basin 6 % to 23 %), costs 0–8
     points where clearing is wholesale, and over twelve sites matches the
     best single season without knowing it in advance (section 4.10).
+11. A local threshold needs about a thousand stable-forest cells drawn at
+    random across the region, edges included. A block of intact forest,
+    even 200 km², sets it too low and gives three to eleven times the
+    intended false alarms at most sites, because false alarms come from
+    stable forest next to past clearing (section 4.11).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -125,9 +130,12 @@ What the real data has taught so far is mostly not obvious:
    most of them. Watching every season instead doubles what is found
    there, at a cost of a few points where clearing is wholesale
    (section 4.10).
-4. **Thresholds do not travel.** A model's ranking carries from one forest
-   to another, its threshold does not, so every region needs local
-   calibration.
+4. **Thresholds do not travel, and the obvious local fix is wrong.** A
+   model's ranking carries from one forest to another, its threshold does
+   not, so every region needs local calibration. Calibrating on a clean
+   block of intact forest gives three to eleven times the intended false
+   alarms; about a thousand stable cells scattered across the region,
+   including forest next to old clearings, gets it right.
 5. **Narrow and partial loss is mostly invisible at about 90 m, and a
    cleverer detector does not rescue it.** That covers selective logging
    and the roads that open forest to everything else. Reading along lines
@@ -572,6 +580,50 @@ single 12-day pairs, so an operational watch over every NISAR pass will
 face more noise than this; the direction of the trade is the result, not
 the exact numbers. The result is `results/public-coherence/season-watch.json`,
 written by `understory-season-watch`.
+
+### 4.11 How much known forest does a region need to set its own threshold?
+
+Sections 4.6 and 4.8 show that thresholds must be set locally, against
+forest known to be standing. Someone has to mark that forest, so the
+practical question is how much, and where. At each site, in its best
+season, we set the 1 % threshold from a reference sample of stable forest
+and measured the false-alarm rate it actually gives over all of the
+site's stable forest. Each design was drawn 200 times [REAL]:
+
+| Reference forest | Stable cells | Draws within 0.5–2 % false alarms, range over sites | Median false alarms, range over sites |
+|---|---|---|---|
+| Cells scattered at random over the tile | 60–100 | 42–65 % | about 1 % |
+| Cells scattered at random over the tile | 230–400 | 76–90 % | about 1 % |
+| Cells scattered at random over the tile | 850–1,600 | 96–100 % | about 1 % |
+| One square block, 7–14 km², at least half stable forest | 850–1,600 | 6–90 % | 1.1–10.7 % |
+| One square block, 130–220 km² (nine sites with room) | 13,000–25,000 | 3–97 % | 0.7–10.9 % |
+| 64 small blocks of 10 × 10 cells spread over the tile | about 6,000 | 3–100 % | 1.0–3.5 % |
+
+A thousand or so stable cells drawn at random across the region set the
+threshold within a factor of two of the target almost every time, at
+every site. A block of intact forest does not, however large: at nine of
+the twelve sites a 7–14 km² block gives a median of 3–11 % false alarms,
+three to eleven times the target, and growing the block to 200 km² barely
+helps. Even 64 small blocks spread over the tile overshoot at most sites.
+The cause is where blocks can go. Blocks that are mostly stable forest lie
+away from past clearing, and stable forest next to past clearing is where
+false alarms come from. With one threshold for the whole tile, stable
+cells within two cells (about 180 m) of any Hansen loss since 2001 are
+flagged 1.1–3.2 % of the time at eight of the twelve sites, against
+0–0.4 % for cells more than ten cells away. Alberta and Sweden show a
+weaker version of the same gradient. Virginia and the Congo basin show
+none, and they are the two sites where a block comes closest to the
+target (median 1.1–1.2 %).
+
+The design rule is that the reference must look like the forest the
+detector will watch, edges included. A clean reserve interior, the
+natural thing to mark as "known stable", is the wrong reference for a
+landscape that is being cleared. Why forest next to old clearings looks
+more coherent is not settled by these data: edge effects, degradation
+Hansen does not record, and coherence windows of up to 7 × 7 cells that
+mix in neighbouring cleared ground are all possible. The result is
+`results/public-coherence/local-calibration.json`, written by
+`understory-local-calibration`.
 
 ## 5. Synthetic results [SYNTHETIC]
 
