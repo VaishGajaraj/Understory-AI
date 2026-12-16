@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.50–4.51.** The whitepaper gains lesson 31
+  (calibrate only on forest two maps agree on), its NISAR validation
+  advice says where to look for false alarms and how to define stable
+  forest in frontier forests, and its limitations say what was not
+  checked on images.
+
 - **What false alarms sit on.** `understory-hotspot-cover` reads
   WorldCover 2020 under the watch's false alarms and sets the threshold
   again on forest both Hansen and WorldCover agree on. In four forests

@@ -574,6 +574,12 @@ What the real data has taught so far is mostly not obvious:
     kilometres. Checking those first finds what raises them and turns it
     into a mask or an explanation; in rotating smallholder farmland like
     the Congo basin's there is no such shortcut (section 4.50).
+31. **Calibrate only on forest two maps agree on.** In fire-prone and
+    ranching frontiers, much of what one forest map calls unbroken
+    forest another calls open land, and that is where a strict watch's
+    false alarms gather. Setting the threshold on forest both Hansen and
+    WorldCover map as forest takes Petén's recall at 1 % from 20 % to
+    33 % and costs nothing elsewhere (section 4.51).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3960,6 +3966,13 @@ loss, and say how many of its false alarms that moves. Section 4.49
 measures it: at 0.1 % the rule takes Riau from 1.6 to 1.2 times the
 target and Alberta from 1.2 to 1.0, and moves the other ten sites by
 0.1 or less, because most false alarms are on forest no one cut.
+Sections 4.50 and 4.51 add where to look: at eleven sites half the
+false alarms sit in a few dozen square kilometres, and in Petén, the
+Mosquitia, the Chiquitania and Central Kalimantan most strict false
+alarms are on cells that WorldCover maps as open land and Hansen as
+forest. A validation there should define stable forest as forest both
+maps agree on, or check alarms on such cells against images before
+counting them, and report which it did.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
@@ -4003,6 +4016,12 @@ breaks, before anyone commits to hardware.
   Sections 4.45–4.47 simulate a less sharp checker and cloud as random
   noise or random patches; cloud that tracks terrain, season or
   clearing itself is not simulated.
+- **Two maps, no images.** Section 4.51 finds that many false alarms
+  sit where Hansen and WorldCover disagree, but we did not check those
+  cells on images, so we cannot say which map is right there. The
+  causes of the hotspots in section 4.50 are not measured, and whether
+  the same places raise false alarms every year needs a second year of
+  radar.
 - **Seasonal medians.** Each value is a median over a season's pairs, which
   is smoother than one pair. Single-pair detection will be noisier.
 - **Year of loss, not date.** Hansen gives the year a loss was first seen
