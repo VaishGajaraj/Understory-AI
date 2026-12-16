@@ -40,6 +40,7 @@ understory-matched-calibration = "understory_core.matched_calibration:main"
 understory-sequential-calibration = "understory_core.sequential_calibration:main"
 understory-two-signal-watch = "understory_core.two_signal_watch:main"
 understory-two-signal-held-out = "understory_core.two_signal_held_out:main"
+understory-two-signal-sequential = "understory_core.two_signal_sequential:main"
 understory-lband = "understory_core.lband_check:main"
 
 [build-system]

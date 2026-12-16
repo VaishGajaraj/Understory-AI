@@ -368,6 +368,12 @@ earlier seasons.
     one; the self-set watch keeps false alarms at 0.2–1.1 % at all twelve
     sites, and the Congo basin is found 61 % of the time with no labels.
     Borrowed thresholds still overshoot (`two-signal-held-out.json`).
+32. **The two no-label gains add up.** A self-set season watch over
+    coherence and the VH drop that also drops cells already flagged finds
+    33 % of 2020 clearings on average, against 20 % for a plain self-set
+    coherence watch, 28 % with cleaning alone and 25 % with the second
+    signal alone. False alarms stay at 0.16–0.85 %
+    (`two-signal-sequential.json`).
 
 ## What this means for the detector
 

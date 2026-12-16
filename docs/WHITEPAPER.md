@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.19.
+can start with the recipe in section 4.20.
 
 ## Abstract
 
@@ -120,6 +120,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     forest itself, which still keeps false alarms at 0.2–1.1 % at all
     twelve sites. It does not stop borrowed thresholds from overshooting
     (section 4.18).
+19. With no labels for 2020, the two gains add up: a self-set season
+    watch that reads both signals and drops cells already flagged finds
+    33 % of clearings on average, against 20 % for a plain self-set
+    coherence watch, with false alarms at 0.16–0.85 % at every site
+    (section 4.19).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1090,14 +1095,67 @@ directions), against a 1 % target.
 This adds to the no-labels advice in section 4.16. A self-set watch over
 both signals finds 34 % of clearings on average here, against 28 % for
 the coherence watch set the same way. Dropping already-flagged cells gave
-coherence a gain of about the same size in section 4.16; whether the two
-gains add up is the obvious next test. The result
+coherence a gain of about the same size in section 4.16; section 4.19
+finds that the two gains add up. The result
 is `results/public-coherence/two-signal-held-out.json`, written by
 `understory-two-signal-held-out`.
 
-### 4.19 Putting it together: a recipe, and what each choice costs
+### 4.19 Do the two no-label gains add up?
 
-Sections 4.1–4.18 each answered one question. Together they give a recipe
+Two things lifted a self-set watch without labels: dropping cells flagged
+earlier in the year (section 4.16) and reading the VH backscatter drop
+beside coherence (section 4.18). We ran them together on each whole tile,
+as in section 4.16. Starting from forest standing at the end of 2019, in
+March–May, June–August and September–November in turn, each signal is
+ranked against the season's reference forest, each cell keeps its higher
+rank, and the cells above a threshold set on the same forest at a third of
+the 1 % yearly budget are flagged. The cleaned watch drops cells flagged
+in earlier seasons from the reference forest first. Labels are used only
+to score the result [REAL]:
+
+| Site | Coherence, self-set watch | Coherence, cleaned watch | Both, self-set watch | Both, cleaned watch | Both, cleaned watch false alarms |
+|---|---|---|---|---|---|
+| Pará, Brazil | 21 % | 29 % | 20 % | 28 % | 0.24 % |
+| Oregon Coast Range | 27 % | 43 % | 25 % | 38 % | 0.37 % |
+| Virginia | 28 % | 45 % | 32 % | 49 % | 0.23 % |
+| Riau, Sumatra | 9 % | 12 % | 9 % | 12 % | 0.16 % |
+| Central Kalimantan | 35 % | 47 % | 33 % | 48 % | 0.24 % |
+| Congo basin, DR Congo | 25 % | 24 % | 57 % | 57 % | 0.85 % |
+| Chiquitania, Bolivia | 24 % | 30 % | 37 % | 52 % | 0.41 % |
+| Alberta, boreal | 25 % | 36 % | 26 % | 37 % | 0.18 % |
+| Sweden, boreal | 12 % | 21 % | 13 % | 20 % | 0.52 % |
+| Georgia, pine | 15 % | 23 % | 17 % | 22 % | 0.40 % |
+| Mosquitia, Honduras | 14 % | 16 % | 20 % | 25 % | 0.48 % |
+| Petén, Guatemala | 5 % | 7 % | 8 % | 9 % | 0.53 % |
+| **Mean of the twelve** | **20 %** | **28 %** | **25 %** | **33 %** | |
+
+Recall is for all 2020 clearings in that forest; false alarms are on its
+stable part. The coherence columns repeat section 4.16 on the slightly
+smaller set of cells where VH backscatter is also valid.
+
+- **The gains add up.** Dropping flagged cells adds 8 points to the
+  coherence watch, the second signal adds 5, and the two together add
+  13, from 20 % to 33 % mean recall. False alarms stay at 0.16–0.85 % at
+  every site.
+- **Each helps a different place.** Cleaning helps most where early
+  clearings hide later ones (Oregon, Virginia, Central Kalimantan); the
+  second signal helps most where coherence is blind (the Congo basin
+  25 % to 57 %). Chiquitania needs both: 24 % with neither, 52 % with
+  both.
+- **The second signal costs in managed conifer here too.** In Oregon the
+  cleaned two-signal watch finds 38 %, against 43 % for cleaned
+  coherence, and Pará, Sweden and Georgia lose about a point.
+
+With no labels for 2020, this is now the best rule we have measured: it
+keeps its false-alarm promise at all twelve sites and finds a third of
+the year's clearings on average, against 57 % for the two-signal watch
+calibrated on labelled stable forest (section 4.17). The result is
+`results/public-coherence/two-signal-sequential.json`, written by
+`understory-two-signal-sequential`.
+
+### 4.20 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.19 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1107,7 +1165,7 @@ step measured on the twelve sites [REAL]:
 | When to look | Rank every season against its own stable forest and keep each cell's most unusual season | Recall doubles where loss is seasonal or small (Mosquitia, Petén, Riau, the Congo basin) | 0–8 points where clearing is wholesale | 4.10 |
 | What to calibrate on | About 1,000 stable cells scattered across the watched area, edges included | False alarms within a factor of two of the target in 96–100 % of draws | A block of intact forest gives 3–11 times the target | 4.11 |
 | Where to calibrate | Inside the area being watched | Keeps the false-alarm promise | A threshold set 50 km away gives 2.5–8 times the target at half the sites | 4.14 |
-| With no labels for the watched area | Set the threshold on the watched forest itself; for a season watch, drop cells already flagged | At or under 1 % false alarms at all twelve sites | Mean recall 46 % to 29 % for one season; 48 % to 28 % for the watch | 4.15, 4.16, 4.18 |
+| With no labels for the watched area | Set each season's threshold on the watched forest itself, over both signals, dropping cells already flagged | At or under 1 % false alarms at all twelve sites; 33 % mean recall, against 20 % for a plain self-set coherence watch | 57 % with labelled stable forest | 4.15, 4.16, 4.18, 4.19 |
 | Which signal | Watch VV coherence and the VH backscatter drop together, every season | Mean recall 48 % to 57 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
