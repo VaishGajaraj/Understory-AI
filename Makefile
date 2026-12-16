@@ -146,6 +146,7 @@ public-coherence:
 	uv run understory-hotspot-cover --dir results/public-coherence
 	uv run understory-agreed-forest-watch --dir results/public-coherence
 	uv run understory-radar-forest-mask --dir results/public-coherence
+	uv run understory-mask-warning --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

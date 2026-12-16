@@ -607,6 +607,11 @@ earlier seasons.
     Mosquitia, the Chiquitania and Pará, raises recall by 1–4 points
     and drops at most 6 % of their 2020 clearings. In Alberta it drops
     32 % and costs 6 points (`radar-forest-mask.json`).
+69. **No warning from the radar alone.** Dropped cells sit next to the
+    watch's flags 9–11 times as often as kept forest both in the
+    Chiquitania, where the mask helps, and in Alberta, where it hurts;
+    the rank correlation with the labelled answer is −0.06
+    (`mask-warning.json`).
 
 ## What this means for the detector
 

@@ -1,0 +1,122 @@
+{
+  "mask": "drop the 3 % of forest that looked most open in the winter radar (section 4.53)",
+  "warning": "share of dropped cells within 2 cells of a no-label watch flag, over the same share for kept forest",
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "dropped cells near an alert": 0.0706,
+      "kept forest near an alert": 0.0355,
+      "warning ratio": 1.99,
+      "share of 2020 clearings dropped": 0.0253,
+      "clearings in dropped cells, times the forest rate": 0.84
+    },
+    {
+      "site": "oregon-coast-range",
+      "dropped cells near an alert": 0.0857,
+      "kept forest near an alert": 0.0364,
+      "warning ratio": 2.36,
+      "share of 2020 clearings dropped": 0.0709,
+      "clearings in dropped cells, times the forest rate": 2.36
+    },
+    {
+      "site": "eastern-woodland",
+      "dropped cells near an alert": 0.0872,
+      "kept forest near an alert": 0.0282,
+      "warning ratio": 3.09,
+      "share of 2020 clearings dropped": 0.1328,
+      "clearings in dropped cells, times the forest rate": 4.42
+    },
+    {
+      "site": "sumatra-riau",
+      "dropped cells near an alert": 0.0515,
+      "kept forest near an alert": 0.0272,
+      "warning ratio": 1.89,
+      "share of 2020 clearings dropped": 0.3395,
+      "clearings in dropped cells, times the forest rate": 11.31
+    },
+    {
+      "site": "central-kalimantan",
+      "dropped cells near an alert": 0.1109,
+      "kept forest near an alert": 0.0279,
+      "warning ratio": 3.97,
+      "share of 2020 clearings dropped": 0.1474,
+      "clearings in dropped cells, times the forest rate": 4.9
+    },
+    {
+      "site": "congo-basin",
+      "dropped cells near an alert": 0.1014,
+      "kept forest near an alert": 0.102,
+      "warning ratio": 0.99,
+      "share of 2020 clearings dropped": 0.0509,
+      "clearings in dropped cells, times the forest rate": 1.69
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "dropped cells near an alert": 0.2347,
+      "kept forest near an alert": 0.0218,
+      "warning ratio": 10.75,
+      "share of 2020 clearings dropped": 0.0589,
+      "clearings in dropped cells, times the forest rate": 1.96
+    },
+    {
+      "site": "alberta-boreal",
+      "dropped cells near an alert": 0.2243,
+      "kept forest near an alert": 0.0244,
+      "warning ratio": 9.2,
+      "share of 2020 clearings dropped": 0.3188,
+      "clearings in dropped cells, times the forest rate": 10.62
+    },
+    {
+      "site": "sweden-boreal",
+      "dropped cells near an alert": 0.1259,
+      "kept forest near an alert": 0.0292,
+      "warning ratio": 4.31,
+      "share of 2020 clearings dropped": 0.1628,
+      "clearings in dropped cells, times the forest rate": 5.42
+    },
+    {
+      "site": "georgia-pine",
+      "dropped cells near an alert": 0.0545,
+      "kept forest near an alert": 0.0339,
+      "warning ratio": 1.61,
+      "share of 2020 clearings dropped": 0.0612,
+      "clearings in dropped cells, times the forest rate": 2.04
+    },
+    {
+      "site": "honduras-moskitia",
+      "dropped cells near an alert": 0.16,
+      "kept forest near an alert": 0.0299,
+      "warning ratio": 5.35,
+      "share of 2020 clearings dropped": 0.0119,
+      "clearings in dropped cells, times the forest rate": 0.4
+    },
+    {
+      "site": "guatemala-peten",
+      "dropped cells near an alert": 0.1861,
+      "kept forest near an alert": 0.0234,
+      "warning ratio": 7.97,
+      "share of 2020 clearings dropped": 0.0073,
+      "clearings in dropped cells, times the forest rate": 0.24
+    }
+  ]
+}
