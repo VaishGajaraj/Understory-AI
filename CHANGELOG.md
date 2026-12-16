@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- OPERA DIST-ALERT reader (`understory_core.opera_dist`): S1 and HLS status
+  and date layers, status table from the producer's source, alert polygons
+  split by date, AOI clip, cross-tile merge, CMR link selection.
+- `reference-replay` detector: DIST-ALERT-S1 scored through the harness on
+  the same labels as the L-band detectors; `make reference-bench` is a CI
+  gate with known answers.
+- DIST-ALERT-HLS alerts import as label records (`understory_labels.opera`,
+  `scripts/import_opera_labels.py`); `scripts/fetch_opera_dist.py` downloads
+  the two layers needed, newest granule per tile, with Earthdata credentials.
+- Benchmark configs may name detector folders relative to the config file.
 - `v1-physics` detector: coherence normalized by each pair's geometric and
   temporal decorrelation before the robust baseline, scored against an
   estimator-variance null (METHODOLOGY §3b). Registered beside `v0-filters`;

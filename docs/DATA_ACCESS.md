@@ -34,6 +34,21 @@ uv run understory build-stack benchmarks/amazon-para/aoi.yaml \
 - **ESA WorldCover** (forest mask): public S3 / ESA downloads, no credentials. Class 10 = tree cover. Local GeoTIFF → `scripts/apply_masks.py --landcover ...`.
 - **Copernicus DEM** (terrain mask): public, via OpenTopography or AWS Open Data. Local GeoTIFF → `scripts/apply_masks.py --dem ...`.
 
+## OPERA DIST-ALERT (reference alerts and labels)
+
+The same Earthdata login downloads OPERA DIST-ALERT layers. Only two layers
+per granule are needed (STATUS and DATE), and only the newest granule per MGRS
+tile in the period:
+
+```
+uv run python scripts/fetch_opera_dist.py --aoi benchmarks/<aoi>/aoi.yaml \
+    --product S1 --start 2026-06-01 --end 2026-08-31 --out benchmarks/<aoi>/data/dist-s1
+```
+
+S1 layers feed the `reference-replay` detector (`granule_dir: data/dist-s1`);
+HLS layers become label records with `scripts/import_opera_labels.py`. If the
+catalog short name has changed, the script prints the current one.
+
 ## Watch item: OPERA
 
 NASA OPERA produces free analysis-ready surface-disturbance products from Sentinel-1 and (planned) NISAR. If an official NISAR disturbance product line ships, this project should **build on it rather than compete** — free government upstream processing is a gift. Until then, GUNW coherence stacks remain the v0 input. Track releases via the [OPERA project pages](https://www.jpl.nasa.gov/go/opera/) and ASF OPERA collections; note status changes in [`ARCHIVE_STATUS.md`](ARCHIVE_STATUS.md).
