@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.27–4.29.** The whitepaper's "why this
+  matters" list gains lessons 15 and 16 (cell recall is not area found;
+  choose clean-up steps on local labels), section 6 gains two
+  recommendations for NISAR products, and the abstract names four things
+  NISAR users can use now.
 - **Choosing the clean-up step from half a tile.** `understory-clean-up-choice`
   picks none, a 4-cell minimum or a one-cell ring on one half of each
   tile using the Hansen labels and scores the pick on the other half. It

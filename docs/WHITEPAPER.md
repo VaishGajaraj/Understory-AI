@@ -202,13 +202,15 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     (section 4.29).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community three
+rise in coherence as well as a fall. They also give the NISAR community four
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
-NISAR's disturbance requirement uses; a testable prediction of how much
-more slowly forest should decorrelate at L-band; and, from a loss map
-alone, how much of each region's clearing a given cell size can score
-(section 4.26).
+NISAR's disturbance requirement uses, scored both by cleared cells and by
+loss area, the way alert products are judged (section 4.27); a testable
+prediction of how much more slowly forest should decorrelate at L-band;
+from a loss map alone, how much of each region's clearing a given cell
+size can score (section 4.26); and a tested way to choose a region's
+clean-up step from labels for part of it (section 4.29).
 
 ## Why this matters, and to whom
 
@@ -337,6 +339,19 @@ What the real data has taught so far is mostly not obvious:
     where most clearing never fills half a cell. At 56 m that share is
     76 %. The finer cell gains most exactly where clearing is hardest to
     see, which is a measured case for NISAR's 20 m posting (section 4.26).
+15. **A recall on cells is not the share of clearing a user sees.**
+    Weighted by how much of each cell was lost, the watch flags 5–14
+    points less of the year's loss area than its cell recall at ten
+    sites, because the edges of clearings sit in partly cleared cells.
+    Any comparison with an alert product's accuracy report should use the
+    area figure (section 4.27).
+16. **Every clean-up rule helps somewhere and hurts somewhere else, so
+    choose it on local labels.** A minimum patch size and a ring of looser
+    alerts around strong ones each lose loss area on some forest, up to
+    16 points for the ring on one half of Oregon. Choosing between them on half a tile of labels gains 4
+    points on average and never loses more than 1, which makes a modest
+    labelled area the most useful thing a regional NISAR user can bring
+    (sections 4.28 and 4.29).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2161,6 +2176,21 @@ recall in plantation and managed forest, and a 6 ha minimum costs a
 fifth of what the watch finds in the Congo basin's smallholder forest. A NISAR disturbance product with a
 fixed minimum unit should report the check in that section for each
 region it covers.
+
+**Report loss area found beside cell recall.** Section 4.27 shows that
+the share of a year's loss area a detector flags is 5–14 points below its
+cell recall at most sites, because partly cleared cells at clearing
+edges are mostly missed. A NISAR disturbance product's validation should
+report both, so that users can set it beside optical alert products,
+which report area.
+
+**Choose clean-up steps on a labelled part of each region.** Section 4.29
+shows that a loss map for about half of a watched area is enough to
+choose between no clean-up, a minimum patch size and a ring of looser
+alerts, gaining about 4 points of loss area on average and never losing
+more than 1, while any one fixed step can lose up to 16. A NISAR
+processing chain should leave this choice open per region rather than fix
+it globally.
 
 **A benchmark that is hard to fool.** Detectors plug into one interface and
 are scored against versioned labels. Kill criteria are fixed in advance,
