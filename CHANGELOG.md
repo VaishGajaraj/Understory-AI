@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A mask that keeps regrown fallow.** `understory-alert-anatomy` adds a
+  fifth setting, forest in 2000 with cells open in December–February
+  dropped, and counts the alerts that land on 2020 loss. In the Congo
+  basin it keeps 97 % of them, against 16 % for the strict forest mask.
+  Whitepaper section 4.22.
 - **Where a whole site's alerts land.** `understory-alert-anatomy`
   applies the two-signal watch's threshold to every cell in each tile and
   splits the alerts by Hansen history and WorldCover 2020, with no mask,

@@ -415,6 +415,9 @@ earlier seasons.
     with no 2020 clearing lost, but drops 84 % of the Congo basin's
     alerts on 2020 loss, land cleared again from fallow. Dropping cells
     open in Dec–Feb, with no map, lifts it to 6–41 % (`alert-anatomy.json`).
+    Watching forest in 2000 and dropping cells open in Dec–Feb keeps
+    regrown fallow: in the Congo basin it keeps 97 % of the alerts on
+    2020 loss at a 38 % share, and elsewhere 46–90 % at 14–50 %.
 
 ## What this means for the detector
 

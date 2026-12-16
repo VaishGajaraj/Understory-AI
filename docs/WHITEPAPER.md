@@ -155,7 +155,8 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     clearings and farmland. A forest mask lifts that to 40–73 % without
     losing a 2020 clearing, but in the Congo basin it also drops 84 % of
     the alerts on 2020 loss, because that loss is land cleared again from
-    fallow. The mask decides what counts as clearing (section 4.22).
+    fallow; a mask that keeps regrown fallow keeps 97 % of them there. The
+    mask decides what counts as clearing (section 4.22).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1429,7 +1430,7 @@ cells and 37 % of alerts fall on 2020 loss.
 
 ![For each site, the share of the two-signal watch's alerts that fall on cells with 2020 loss, with no mask, dropping cells open in December–February, and inside a forest mask](figures/real-alert-share.svg)
 
-Two fixes were tried:
+Three fixes were tried, and the first two together:
 
 | Fix | Data needed | Alerts kept | Share of alerts on 2020 loss | 2020 clearings found |
 |---|---|---|---|---|
@@ -1437,6 +1438,7 @@ Two fixes were tried:
 | Drop cells already open in December–February | The same radar | 11–59 % (Congo basin 96 %) | 6–41 % | 0–12 points fewer, Alberta 27 |
 | Watch only a forest mask: 70 %+ tree cover in 2000, at most a tenth lost in 2001–2019 | A past-loss map | 2–13 % (Congo basin 34 %) | 40–73 % (Congo basin 17 %) | No change |
 | Both | Both | 2–9 % (Congo basin 34 %) | 51–79 % (Congo basin 17 %) | As for the radar-only fix |
+| Forest in 2000, dropping cells open in December–February | A 2000 tree-cover map and the same radar | 7–40 % (Congo basin 96 %) | 14–50 % (Congo basin 38 %) | As for the radar-only fix |
 
 - **A forest mask does most of the work.** It removes the old clearings
   and farmland outright and loses no 2020 clearing, because a clearing
@@ -1457,6 +1459,14 @@ Two fixes were tried:
   not deforestation; a programme that counts it has to keep those cells
   and accept the extra alerts. Neither choice is wrong, but the mask is
   part of the definition, not a detail.
+- **Keeping regrown fallow suits the Congo basin and costs elsewhere.**
+  Watching all forest in 2000 and dropping only the cells open in winter
+  keeps fallow that has grown back in view. In the Congo basin it keeps
+  97 % of the alerts that fell on 2020 loss, with 38 % of its alerts on
+  2020 loss, better on both counts than the strict mask (16 % and 17 %).
+  At the other sites it keeps 46–90 % of them, but only 14–50 % of its
+  alerts are 2020 loss: old clearings that look closed in winter and
+  open again in the growing season take 15–75 % of its alerts.
 
 **What it means.** The "1 % false alarms" in the rest of this paper is
 a rate on stable forest. It does not say what share of a monitor's
@@ -1486,7 +1496,7 @@ step measured on the twelve sites [REAL]:
 | Before scoring | Count how much labelled loss already looks open in the baseline season | Separates detector misses from label timing: Riau's 43 % is about 60 % on loss that opened during the year | Nothing extra; uses the same winter data | 4.20 |
 | What it will miss | Large losses that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
 | How soon to look | Read each forest's clearings of past years in one season of data | Shows whether evidence lasts months (smallholder crops: Mosquitia, Congo basin) or decades (pasture: Pará, Chiquitania) | Nothing extra; uses the Hansen year of loss and the same winter data | 4.21 |
-| Where to watch | Watch only a forest mask, and say which | 40–73 % of alerts fall on 2020 loss, against 3–14 % with no mask; no 2020 clearing lost | Drops forest cleared again from fallow: 84 % of the alerts on 2020 loss in the Congo basin | 4.22 |
+| Where to watch | Watch only a forest mask, and say which | 40–73 % of alerts fall on 2020 loss, against 3–14 % with no mask; no 2020 clearing lost | Drops forest cleared again from fallow: 84 % of the alerts on 2020 loss in the Congo basin, where a mask that keeps regrown fallow does better | 4.22 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
