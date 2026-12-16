@@ -1,0 +1,483 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "grade": "high when the alert's GSSIC tau (VV, season it was raised) is at or above the median of the tile's alerts (section 4.59)",
+  "cut budget": "the same watch with its yearly budget scaled by the high grade's share of alerts",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "full watch, 1 %": {
+        "alerts": 8815,
+        "share of 2020 clearing found": 0.2781,
+        "real share": 0.7768
+      },
+      "high grade only": {
+        "alerts": 4408,
+        "share of 2020 clearing found": 0.1875,
+        "real share": 0.977
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 4415,
+        "share of 2020 clearing found": 0.141,
+        "real share": 0.7866
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "full watch, 1 %": {
+        "alerts": 5938,
+        "share of 2020 clearing found": 0.3849,
+        "real share": 0.647
+      },
+      "high grade only": {
+        "alerts": 2969,
+        "share of 2020 clearing found": 0.2699,
+        "real share": 0.8786
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2970,
+        "share of 2020 clearing found": 0.2188,
+        "real share": 0.7281
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "full watch, 1 %": {
+        "alerts": 5062,
+        "share of 2020 clearing found": 0.4915,
+        "real share": 0.7816
+      },
+      "high grade only": {
+        "alerts": 2531,
+        "share of 2020 clearing found": 0.2861,
+        "real share": 0.8858
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2539,
+        "share of 2020 clearing found": 0.27,
+        "real share": 0.8213
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "full watch, 1 %": {
+        "alerts": 2040,
+        "share of 2020 clearing found": 0.1209,
+        "real share": 0.8736
+      },
+      "high grade only": {
+        "alerts": 1020,
+        "share of 2020 clearing found": 0.0748,
+        "real share": 0.9715
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 1023,
+        "share of 2020 clearing found": 0.0566,
+        "real share": 0.8374
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "full watch, 1 %": {
+        "alerts": 6477,
+        "share of 2020 clearing found": 0.4843,
+        "real share": 0.7347
+      },
+      "high grade only": {
+        "alerts": 3239,
+        "share of 2020 clearing found": 0.3092,
+        "real share": 0.8357
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 3236,
+        "share of 2020 clearing found": 0.2751,
+        "real share": 0.8318
+      }
+    },
+    {
+      "site": "congo-basin",
+      "full watch, 1 %": {
+        "alerts": 11986,
+        "share of 2020 clearing found": 0.5688,
+        "real share": 0.1
+      },
+      "high grade only": {
+        "alerts": 5995,
+        "share of 2020 clearing found": 0.2792,
+        "real share": 0.097
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 5991,
+        "share of 2020 clearing found": 0.5148,
+        "real share": 0.1855
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "full watch, 1 %": {
+        "alerts": 9405,
+        "share of 2020 clearing found": 0.5231,
+        "real share": 0.5966
+      },
+      "high grade only": {
+        "alerts": 4705,
+        "share of 2020 clearing found": 0.2387,
+        "real share": 0.5347
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 4718,
+        "share of 2020 clearing found": 0.3114,
+        "real share": 0.6889
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "full watch, 1 %": {
+        "alerts": 5349,
+        "share of 2020 clearing found": 0.3691,
+        "real share": 0.8469
+      },
+      "high grade only": {
+        "alerts": 2675,
+        "share of 2020 clearing found": 0.1945,
+        "real share": 0.9005
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2683,
+        "share of 2020 clearing found": 0.2002,
+        "real share": 0.8975
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "full watch, 1 %": {
+        "alerts": 4854,
+        "share of 2020 clearing found": 0.2045,
+        "real share": 0.5186
+      },
+      "high grade only": {
+        "alerts": 2427,
+        "share of 2020 clearing found": 0.1445,
+        "real share": 0.7113
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2430,
+        "share of 2020 clearing found": 0.1074,
+        "real share": 0.5402
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "full watch, 1 %": {
+        "alerts": 2044,
+        "share of 2020 clearing found": 0.2203,
+        "real share": 0.675
+      },
+      "high grade only": {
+        "alerts": 1022,
+        "share of 2020 clearing found": 0.1492,
+        "real share": 0.8918
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 1024,
+        "share of 2020 clearing found": 0.1252,
+        "real share": 0.7598
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "full watch, 1 %": {
+        "alerts": 5428,
+        "share of 2020 clearing found": 0.2485,
+        "real share": 0.5308
+      },
+      "high grade only": {
+        "alerts": 2716,
+        "share of 2020 clearing found": 0.1184,
+        "real share": 0.4886
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2727,
+        "share of 2020 clearing found": 0.1435,
+        "real share": 0.5911
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "full watch, 1 %": {
+        "alerts": 5978,
+        "share of 2020 clearing found": 0.0942,
+        "real share": 0.434
+      },
+      "high grade only": {
+        "alerts": 2990,
+        "share of 2020 clearing found": 0.0541,
+        "real share": 0.4832
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2988,
+        "share of 2020 clearing found": 0.0501,
+        "real share": 0.4519
+      }
+    },
+    {
+      "site": "rondonia",
+      "full watch, 1 %": {
+        "alerts": 4986,
+        "share of 2020 clearing found": 0.392,
+        "real share": 0.6418
+      },
+      "high grade only": {
+        "alerts": 2494,
+        "share of 2020 clearing found": 0.2435,
+        "real share": 0.7645
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2501,
+        "share of 2020 clearing found": 0.2077,
+        "real share": 0.6595
+      }
+    },
+    {
+      "site": "paraguay-chaco",
+      "full watch, 1 %": {
+        "alerts": 302,
+        "share of 2020 clearing found": 0.8571,
+        "real share": 0.0418
+      },
+      "high grade only": {
+        "alerts": 151,
+        "share of 2020 clearing found": 0.7143,
+        "real share": 0.0685
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 157,
+        "share of 2020 clearing found": 0.8571,
+        "real share": 0.08
+      }
+    },
+    {
+      "site": "finland-boreal",
+      "full watch, 1 %": {
+        "alerts": 4154,
+        "share of 2020 clearing found": 0.2588,
+        "real share": 0.5917
+      },
+      "high grade only": {
+        "alerts": 2077,
+        "share of 2020 clearing found": 0.1619,
+        "real share": 0.708
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2082,
+        "share of 2020 clearing found": 0.1458,
+        "real share": 0.6506
+      }
+    },
+    {
+      "site": "mississippi-pine",
+      "full watch, 1 %": {
+        "alerts": 3207,
+        "share of 2020 clearing found": 0.2275,
+        "real share": 0.6897
+      },
+      "high grade only": {
+        "alerts": 1604,
+        "share of 2020 clearing found": 0.1394,
+        "real share": 0.8256
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 1608,
+        "share of 2020 clearing found": 0.1161,
+        "real share": 0.6937
+      }
+    },
+    {
+      "site": "cote-divoire",
+      "full watch, 1 %": {
+        "alerts": 12,
+        "share of 2020 clearing found": 0.0,
+        "real share": 0.0
+      },
+      "high grade only": {
+        "alerts": 6,
+        "share of 2020 clearing found": 0.0,
+        "real share": 0.0
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 5,
+        "share of 2020 clearing found": 0.0,
+        "real share": 0.0
+      }
+    },
+    {
+      "site": "liberia",
+      "full watch, 1 %": {
+        "alerts": 3430,
+        "share of 2020 clearing found": 0.4777,
+        "real share": 0.9203
+      },
+      "high grade only": {
+        "alerts": 1716,
+        "share of 2020 clearing found": 0.2275,
+        "real share": 0.9155
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 1716,
+        "share of 2020 clearing found": 0.2714,
+        "real share": 0.9448
+      }
+    },
+    {
+      "site": "mato-grosso",
+      "full watch, 1 %": {
+        "alerts": 5502,
+        "share of 2020 clearing found": 0.1957,
+        "real share": 0.463
+      },
+      "high grade only": {
+        "alerts": 2751,
+        "share of 2020 clearing found": 0.1149,
+        "real share": 0.4915
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2752,
+        "share of 2020 clearing found": 0.1448,
+        "real share": 0.6565
+      }
+    },
+    {
+      "site": "new-brunswick",
+      "full watch, 1 %": {
+        "alerts": 7446,
+        "share of 2020 clearing found": 0.1726,
+        "real share": 0.2894
+      },
+      "high grade only": {
+        "alerts": 3724,
+        "share of 2020 clearing found": 0.1368,
+        "real share": 0.4572
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 3743,
+        "share of 2020 clearing found": 0.1012,
+        "real share": 0.3331
+      }
+    },
+    {
+      "site": "chile-plantation",
+      "full watch, 1 %": {
+        "alerts": 1099,
+        "share of 2020 clearing found": 0.2271,
+        "real share": 0.654
+      },
+      "high grade only": {
+        "alerts": 550,
+        "share of 2020 clearing found": 0.1472,
+        "real share": 0.8046
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 550,
+        "share of 2020 clearing found": 0.1118,
+        "real share": 0.6265
+      }
+    },
+    {
+      "site": "sabah",
+      "full watch, 1 %": {
+        "alerts": 6298,
+        "share of 2020 clearing found": 0.7159,
+        "real share": 0.3293
+      },
+      "high grade only": {
+        "alerts": 3150,
+        "share of 2020 clearing found": 0.5682,
+        "real share": 0.52
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 3161,
+        "share of 2020 clearing found": 0.6342,
+        "real share": 0.5956
+      }
+    },
+    {
+      "site": "cameroon-east",
+      "full watch, 1 %": {
+        "alerts": 13127,
+        "share of 2020 clearing found": 0.4692,
+        "real share": 0.0266
+      },
+      "high grade only": {
+        "alerts": 6564,
+        "share of 2020 clearing found": 0.0516,
+        "real share": 0.0056
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 6586,
+        "share of 2020 clearing found": 0.4347,
+        "real share": 0.0502
+      }
+    },
+    {
+      "site": "madagascar-east",
+      "full watch, 1 %": {
+        "alerts": 5378,
+        "share of 2020 clearing found": 0.0751,
+        "real share": 0.029
+      },
+      "high grade only": {
+        "alerts": 2689,
+        "share of 2020 clearing found": 0.0308,
+        "real share": 0.0242
+      },
+      "cut budget, as many alerts": {
+        "yearly budget": 0.005,
+        "alerts": 2704,
+        "share of 2020 clearing found": 0.0497,
+        "real share": 0.0384
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

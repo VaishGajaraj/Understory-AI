@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.64.
+can start with the recipe in section 4.65.
 
 ## Abstract
 
@@ -390,6 +390,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     23 tiles with alerts. The zone leads in the Congo basin, 70 % real
     against 53 %, and in Oregon by 6 points. In Cameroon
     and Madagascar no run passes 8 % (section 4.63).
+65. The decay-time grade picks better alerts, not just fewer. At the
+    same number of alerts, its high grade is 6–19 points more real than
+    a cut budget at 11 of the 13 tiles where the grade works, and finds
+    more clearing at 12, as predicted before the run. Where the grade
+    fails, a cut budget is better (Mato Grosso 66 % real against 49 %),
+    and in Borneo's oil palm it adds nothing (section 4.64).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -688,6 +694,11 @@ What the real data has taught so far is mostly not obvious:
     watching only near old clearing, at a cost in recall either way.
     Narrow the area only in smallholder mosaics where new clearing hugs
     old plots (section 4.63).
+39. **Choose the half to check by landscape.** Where the decay grade
+    works (timber, pine, boreal), check its high grade first; it is
+    both cleaner and finds more than sending fewer alerts. In
+    smallholder and fire frontiers, soy and Borneo's oil palm, cut the
+    budget instead (section 4.64).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4345,9 +4356,96 @@ worth sending on their own. The result is
 `results/public-coherence/edge-watch.json`, written by
 `understory-edge-watch`.
 
-### 4.64 Putting it together: a recipe, and what each choice costs
+### 4.64 Does the decay grade add anything beyond sending fewer alerts?
 
-Sections 4.1–4.63 each answered one question. Together they give a recipe
+Section 4.63 found that most of what narrowing the watch gains comes
+from sending fewer alerts. The decay-time grade of sections 4.59–4.61
+also halves the alerts, so the same doubt applies to it: is its top
+half cleaner because it picks better alerts, or only because it is
+half? We ran section 4.19's watch at all 24 tiles three ways: at its
+1 % budget; keeping only the high grade, the alerts whose τ is at or
+above the tile's median; and at a yearly budget cut until it sends as
+many alerts as the high grade, which keeps the top of the watch's own
+ranking. Before the run we committed the prediction to the code: at
+tiles where the grade worked (high grade at least 15 points more real
+than the low grade), the high grade would beat the cut budget's real
+share by at least 5 points at most of them, and where it did not work,
+it would not [REAL]. The two runs send the same number of alerts to
+within 1 % at every tile but the Paraguayan Chaco (151 against 157)
+and Côte d'Ivoire:
+
+| Site | High grade minus low grade, real share (4.59–4.61) | High grade: found / real | Cut budget, as many alerts: found / real | Real share, grade minus cut |
+|---|---|---|---|---|
+| Oregon Coast Range | +48 | 27 % / 88 % | 22 % / 73 % | +15 |
+| Georgia, pine | +45 | 15 % / 89 % | 13 % / 76 % | +13 |
+| Pará, Brazil | +43 | 19 % / 98 % | 14 % / 79 % | +19 |
+| Sweden, boreal | +40 | 14 % / 71 % | 11 % / 54 % | +17 |
+| Sabah, Malaysia* | +38 | 57 % / 52 % | 63 % / 60 % | -8 |
+| New Brunswick, Canada* | +34 | 14 % / 46 % | 10 % / 33 % | +12 |
+| Chile, plantation* | +32 | 15 % / 80 % | 11 % / 63 % | +18 |
+| Mississippi, pine* | +28 | 14 % / 83 % | 12 % / 69 % | +13 |
+| Rondônia, Brazil* | +26 | 24 % / 76 % | 21 % / 66 % | +10 |
+| Finland, boreal* | +24 | 16 % / 71 % | 15 % / 65 % | +6 |
+| Central Kalimantan | +23 | 31 % / 84 % | 28 % / 83 % | 0 |
+| Riau, Sumatra | +22 | 7 % / 97 % | 6 % / 84 % | +13 |
+| Virginia | +21 | 29 % / 89 % | 27 % / 82 % | +6 |
+| *Tiles where the grade did not work* | | | | |
+| Alberta, boreal | +11 | 19 % / 90 % | 20 % / 90 % | 0 |
+| Petén, Guatemala | +10 | 5 % / 48 % | 5 % / 45 % | +3 |
+| Mato Grosso, Brazil* | +6 | 11 % / 49 % | 14 % / 66 % | -16 |
+| Paraguayan Chaco* | +5 | 71 % / 7 % | 86 % / 8 % | -1 |
+| Congo basin, DR Congo | -1 | 28 % / 10 % | 51 % / 19 % | -9 |
+| Liberia* | -1 | 23 % / 92 % | 27 % / 94 % | -3 |
+| Madagascar, east* | -1 | 3 % / 2 % | 5 % / 4 % | -1 |
+| Cameroon, east* | -4 | 5 % / 1 % | 43 % / 5 % | -4 |
+| Mosquitia, Honduras | -9 | 12 % / 49 % | 14 % / 59 % | -10 |
+| Chiquitania, Bolivia | -13 | 24 % / 53 % | 31 % / 69 % | -15 |
+
+Tiles marked * are new tiles from sections 4.60 and 4.61. Côte
+d'Ivoire sent 12 alerts at the full budget, 6 and 5 in the other two
+runs, and none was on 2020 clearing.
+
+What this shows:
+
+- **The prediction held.** At 11 of the 13 tiles where the grade
+  worked, its alerts are 6–19 points more real than a cut budget's
+  (Pará 98 % against 79 %, Chile 80 % against 63 %). At none of the 11
+  tiles where it did not work is it more than 3 points ahead.
+- **Where it works, the grade also finds more.** At 12 of those 13
+  tiles the high grade finds more of the year's clearing than the cut
+  budget does with the same number of alerts (Pará 19 % against 14 %,
+  Oregon 27 % against 22 %). So it is better on both counts, not a
+  trade.
+- **Where it fails, sending fewer alerts is the better cut.** In Mato
+  Grosso the cut budget is 66 % real against 49 %, in the Chiquitania
+  69 % against 53 % and in the Congo basin 19 % against 10 %. In
+  eastern Cameroon the high grade finds only 5 % of the year's clearing,
+  against 43 % for the cut budget: there the grade keeps the wrong half.
+- **Two tiles break the pattern.** In Central Kalimantan the grade
+  splits real from false by 23 points, but the watch's own ranking
+  splits them as well, so the two tie. In Sabah, where the grade split
+  them by 38 points, the cut budget is 8 points more real and finds
+  more; there the watch's top alerts are already mostly clearing,
+  which is why cutting the budget alone took Sabah from 33 % to 60 %
+  real.
+
+**What it means.** The decay grade is not a second way of sending
+fewer alerts. In the timber, pine and boreal tiles, and in Pará,
+Rondônia and Riau, it picks alerts the watch's own ranking would not,
+and an analyst with time for half the alerts should take the
+high-grade half. In smallholder and fire frontiers and in Mato
+Grosso's soy and pasture, where sections 4.59–4.61 found the grade
+fails, the same analyst should cut the budget instead. In the two
+Borneo oil-palm tiles the grade adds nothing over a cut budget, so the
+cut budget is the safer default there. Which one to use follows the
+landscape split sections 4.59–4.61 found, with Borneo as the
+exception. The result is
+`results/public-coherence/grade-vs-budget.json`, written by
+`understory-grade-vs-budget`.
+
+### 4.65 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.64 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4397,6 +4495,7 @@ step measured on the twelve sites [REAL]:
 | Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in smallholder and fire frontiers (seven tiles) and unreliable in ranching and soy (Mato Grosso, Rondônia); held at all five new timber, plantation, boreal and oil-palm tiles | 4.59–4.61 |
 | Before starting a region | Forecast the share of real alerts as r q / (r q + f (1 − q)), with r and f from published tests and q from last year's loss map | Calls whether alerts will be mostly real at 19 of 23 tiles; right at all four tiles with under half a percent cut | Misses the share by 14 points on average, up to 34 in New Brunswick | 4.62 |
 | Too many false alerts | Cut the yearly budget so fewer alerts go out; watch only forest within about 180 m of earlier loss only in a smallholder mosaic | Real share up from 10 % to 53–70 % in the Congo basin and from 33 % to 76 % in Sabah | Recall falls, often by half; neither helps where clearing is rare (Cameroon and Madagascar 8 % real at best) | 4.63 |
+| Which half to check | In timber, pine and boreal tiles check the high decay-time grade; elsewhere cut the budget | High grade 6–19 points more real than a cut budget with as many alerts at 11 of 13 tiles where the grade works, and finds more at 12 | Worse where the grade fails (Mato Grosso 49 % real against 66 %, the Chiquitania 53 % against 69 %); in Sabah a cut budget is 8 points better | 4.64 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
