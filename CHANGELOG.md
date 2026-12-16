@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use section 4.35.** The whitepaper gains lesson 21 (a
+  pass/fail rule written before the data is worth having), a section 6
+  recommendation to run gate 4 on the first NISAR stacks, and the summary
+  now lists seven things the NISAR community can use.
 - **No decay time fitted at the floor.** `fit_priors` now keeps the prior
   decay time for any class with half or more of its pixels at the estimator
   floor on the shortest pairs, gate 4's failure line, and records why. On the

@@ -235,7 +235,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     the floor, after first giving meaningless values there (section 4.35).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community six
+rise in coherence as well as a fall. They also give the NISAR community seven
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, scored both by cleared cells and by
@@ -245,7 +245,8 @@ from a loss map alone, how much of each region's clearing a given cell
 size can score (section 4.26); a tested way to choose a region's
 clean-up step from labels for part of it (section 4.29); evidence that
 the longer pairs a 12-day mission collects anyway add a signal of their
-own (section 4.33); and a measured
+own (section 4.33); C-band decay priors and a pass/fail gate, run on
+real data, to set L-band against (section 4.35); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -410,6 +411,13 @@ What the real data has taught so far is mostly not obvious:
     signals swung from half to half and did no better than using all
     three, losing up to 13 points when the choice went wrong. A few close
     options and wide ranges make such a choice mostly noise (section 4.34).
+21. **A pass/fail rule written before the data is worth having.** Gate
+    4, fixed in the methodology before any real stack, fails C-band
+    forest at ten of twelve sites, and the first real fit showed why it
+    matters: at the floor the decay fit returned 5,000-day forest decay
+    times until it was made to respect the gate. Run on the first NISAR
+    stacks, the same rule says where an L-band coherence-drop detector
+    can work at all (section 4.35).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2652,6 +2660,15 @@ disturbance chain could fit the decay from each season's stack of pairs
 and pass it to the detector beside the 12-day coherence. Whether L-band's
 slower decorrelation makes the fit steadier is a test for the first NISAR
 stacks [PREDICTION, untested].
+
+**Run gate 4 on the first NISAR stacks.** Section 4.35 shows that at
+C-band 90–100 % of tropical moist forest is indistinguishable from fully
+decorrelated ground on the shortest pair, so a detector that waits for
+coherence to drop cannot work there. `understory-priors fit` on a
+NISAR GUNW stack gives the same verdict at L-band in one command, and
+the C-band prior sets in `priors/c-band-gssic-2020/` are the comparison.
+If L-band forest clears the gate where C-band fails, both a drop and a
+rise become usable signals [PREDICTION, untested].
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
