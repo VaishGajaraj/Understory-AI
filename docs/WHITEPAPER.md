@@ -184,11 +184,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     the others' to 88–97 % (section 4.26).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community two
+rise in coherence as well as a fall. They also give the NISAR community three
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
-NISAR's disturbance requirement uses, and a testable prediction of how much
-more slowly forest should decorrelate at L-band.
+NISAR's disturbance requirement uses; a testable prediction of how much
+more slowly forest should decorrelate at L-band; and, from a loss map
+alone, how much of each region's clearing a given cell size can score
+(section 4.26).
 
 ## Why this matters, and to whom
 
@@ -302,8 +304,21 @@ What the real data has taught so far is mostly not obvious:
     finds up to 14 points more clearing at the same false-alarm rate
     where clearings are plantation blocks or harvest units. In the Congo
     basin, where most clearing sits in patches under 4 ha, a 6 ha minimum
-    finds a fifth less. A quick count on stable forest says which case a site is
-    (section 4.24).
+    finds a fifth less. A quick count on stable forest says which case a
+    site is (section 4.24).
+13. **A smarter model does not replace a map.** Trained on eleven other
+    forests, a fit on a whole year of radar sorts a site's alerts into new
+    and old clearing no better than one rule: drop what was already open
+    before the year began. In the Congo basin nothing in a year of C-band
+    data tells land cleared again from fallow from older fields, so the
+    place where a past-loss mask does the most harm is the place the
+    radar cannot fill in (section 4.25).
+14. **Part of a weak result in smallholder forest is the cell, not the
+    detector.** At ~90 m, the cells a detector is scored on hold 70–90 %
+    of the year's loss at most sites but only a third in the Congo basin,
+    where most clearing never fills half a cell. At 56 m that share is
+    76 %. The finer cell gains most exactly where clearing is hardest to
+    see, which is a measured case for NISAR's 20 m posting (section 4.26).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section

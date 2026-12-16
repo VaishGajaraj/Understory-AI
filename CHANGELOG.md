@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.24–4.26.** The whitepaper's "why this
+  matters" list gains lessons 13 and 14 (a model does not replace a
+  map; part of a weak smallholder result is the cell size), and the
+  abstract names the cell-size ceiling as a third thing NISAR users can
+  use now.
 - **How much loss a cell can see.** `understory-cell-size` groups
   Hansen's ~30 m 2020 loss into cells of 56–223 m and reports the share
   of loss area in cells at least half lost. At ~90 m it is 70–90 % at nine
