@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.39 and 4.40.** The whitepaper gains lesson
+  25 (with no labels, a watch can keep its false-alarm promise or find
+  the year's clearing, not both), section 6's advice on calibrating per
+  region now says the stable forest should be labelled, and the summary
+  lists ten things the NISAR community can use.
+
 - **A no-label budget from last year's clearing.** `understory-forecast-budget`
   runs the self-set two-signal watch with the false-alarm target plus
   2019's clearing share from Hansen, and with 2020's own share as the

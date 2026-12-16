@@ -265,7 +265,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     (section 4.40).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community nine
+rise in coherence as well as a fall. They also give the NISAR community ten
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, scored both by cleared cells and by
@@ -281,7 +281,9 @@ with honest ranges, that coherence adds clearings to a backscatter
 watch at eight of twelve sites (section 4.36); the recall each forest
 keeps when false alarms must be rarer than 1 %, and how many alerts are
 real at each rate, inside a forest mask that has to come first
-(sections 4.37 and 4.38); and a measured
+(sections 4.37 and 4.38); why a watch calibrated on each scene's own
+statistics cannot promise a strict false-alarm rate, with or without a
+forecast of the year's clearing (sections 4.39 and 4.40); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -469,6 +471,13 @@ What the real data has taught so far is mostly not obvious:
     farmland score as high as new clearing, so tightening the threshold
     removes them no faster. Mask first, then choose the rate (section
     4.38).
+25. **With no labels, a watch can keep its false-alarm promise or find
+    the year's clearing, not both.** A budget set on the watched forest
+    itself caps alerts and spends them on clearing first, so lowering it
+    finds almost nothing (section 4.39). Raising it by last year's
+    clearing brings the clearing back but lets false alarms run past the
+    target (section 4.40). A strict rate needs some labelled stable
+    forest.
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2966,7 +2975,14 @@ L-band gain is the next thing to score [PREDICTION, untested].
 global coherence threshold cannot hold a false-alarm rate across forest
 types, while the ranking of cells does carry. A practical recipe is to
 ship the model and set its threshold in each region on that region's own
-stable forest, which any forest mask provides.
+stable forest, which any forest mask provides. Sections 4.39 and 4.40
+show why that stable forest should be labelled, not taken to be the
+whole watched area: a threshold set on the scene itself caps alerts
+rather than false alarms, so it either misses most of the year's
+clearing or, with a forecast of it added, overshoots its rate at nine
+of twelve sites. A product calibrated on each scene's own statistics
+should state its alerts as a budget beside the clearing it expects
+[PREDICTION, untested for L-band].
 
 **Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
