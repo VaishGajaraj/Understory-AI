@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A failed warning, kept.** `understory-mask-warning` tests whether the
+  radar alone can warn that the section 4.53 mask hides clearings, by how
+  close the dropped cells sit to the watch's flags. It cannot (whitepaper
+  section 4.54, finding 55): the same closeness marks false-alarm
+  hotspots in the frontiers and cutting fronts in the boreal.
 - **A forest mask from the radar itself.** `understory-radar-forest-mask`
   drops the forest that looked most open in the winter radar before
   running the section 4.19 watch (whitepaper section 4.53, finding 54).
