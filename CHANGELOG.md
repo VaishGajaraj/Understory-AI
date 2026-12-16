@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Where false alarms fall.** `understory-false-alarm-hotspots` counts
+  how many 1 km and 5 km blocks hold half the watch's false alarms,
+  against chance. At eleven sites they crowd 2–9 times more than
+  chance; the Congo basin's are scattered. Whitepaper section 4.50,
+  finding 51, lesson 30 and a recipe row; the recipe moves to 4.51.
+
 - **Figure for section 4.49.** `real-dating-lag` shows each site's
   year-end false alarms at 0.1 %, split by what Hansen records later.
 
