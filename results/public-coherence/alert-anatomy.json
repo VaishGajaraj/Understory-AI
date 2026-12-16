@@ -1,0 +1,2679 @@
+{
+  "interval_days": 12,
+  "watch": "both watch",
+  "false_alarm_rate": 0.01,
+  "categories": [
+    "2020 clearing",
+    "other 2020 loss",
+    "stable forest",
+    "cleared 2001-2019",
+    "cut 2021-2023",
+    "other forest, mixed loss",
+    "not forest in 2000: tree cover",
+    "not forest in 2000: shrub, grass or crop",
+    "not forest in 2000: other"
+  ],
+  "open_in_winter": "coherence higher or VH darker than 99 % of stable forest, Dec 2019 - Feb 2020",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "both watch": 0.9157,
+      "all alerts": {
+        "2020 clearings found": 0.9157,
+        "false alarms on stable forest": 0.01,
+        "alerts": 405913,
+        "share of area flagged": 0.2819,
+        "share of alerts on 2020 loss": 0.099,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0526,
+            "share of area": 0.0162,
+            "share flagged": 0.9157
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0464,
+            "share of area": 0.0221,
+            "share flagged": 0.5909
+          },
+          "stable forest": {
+            "share of alerts": 0.0184,
+            "share of area": 0.5183,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.6467,
+            "share of area": 0.2445,
+            "share flagged": 0.7455
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0043,
+            "share of area": 0.0394,
+            "share flagged": 0.0306
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0536,
+            "share of area": 0.0981,
+            "share flagged": 0.154
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0197,
+            "share of area": 0.0121,
+            "share flagged": 0.4606
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.1537,
+            "share of area": 0.0468,
+            "share flagged": 0.925
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0047,
+            "share of area": 0.0025,
+            "share flagged": 0.5346
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.8907,
+        "false alarms on stable forest": 0.0079,
+        "alerts": 191923,
+        "share of area flagged": 0.1333,
+        "share of alerts on 2020 loss": 0.1922,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.1082,
+            "share of area": 0.0162,
+            "share flagged": 0.8907
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.084,
+            "share of area": 0.0221,
+            "share flagged": 0.5056
+          },
+          "stable forest": {
+            "share of alerts": 0.0309,
+            "share of area": 0.5183,
+            "share flagged": 0.0079
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.5438,
+            "share of area": 0.2445,
+            "share flagged": 0.2964
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0083,
+            "share of area": 0.0394,
+            "share flagged": 0.028
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0763,
+            "share of area": 0.0981,
+            "share flagged": 0.1036
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0229,
+            "share of area": 0.0121,
+            "share flagged": 0.2527
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.1256,
+            "share of area": 0.0468,
+            "share flagged": 0.3575
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0001,
+            "share of area": 0.0025,
+            "share flagged": 0.0056
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.9157,
+        "false alarms on stable forest": 0.01,
+        "alerts": 39236,
+        "share of area flagged": 0.0272,
+        "share of alerts on 2020 loss": 0.6639,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.5442,
+            "share of area": 0.0162,
+            "share flagged": 0.9157
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1196,
+            "share of area": 0.0221,
+            "share flagged": 0.1472
+          },
+          "stable forest": {
+            "share of alerts": 0.1902,
+            "share of area": 0.5183,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.2445,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0441,
+            "share of area": 0.0394,
+            "share flagged": 0.0306
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1018,
+            "share of area": 0.0981,
+            "share flagged": 0.0283
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0121,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0468,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0025,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.8907,
+        "false alarms on stable forest": 0.0079,
+        "alerts": 35337,
+        "share of area flagged": 0.0245,
+        "share of alerts on 2020 loss": 0.7092,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.5877,
+            "share of area": 0.0162,
+            "share flagged": 0.8907
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1215,
+            "share of area": 0.0221,
+            "share flagged": 0.1346
+          },
+          "stable forest": {
+            "share of alerts": 0.1679,
+            "share of area": 0.5183,
+            "share flagged": 0.0079
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.2445,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0449,
+            "share of area": 0.0394,
+            "share flagged": 0.028
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.078,
+            "share of area": 0.0981,
+            "share flagged": 0.0195
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0121,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0468,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0025,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "both watch": 0.6179,
+      "all alerts": {
+        "2020 clearings found": 0.6027,
+        "false alarms on stable forest": 0.0098,
+        "alerts": 358994,
+        "share of area flagged": 0.2493,
+        "share of alerts on 2020 loss": 0.0301,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0163,
+            "share of area": 0.0067,
+            "share flagged": 0.6027
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0138,
+            "share of area": 0.0096,
+            "share flagged": 0.3588
+          },
+          "stable forest": {
+            "share of alerts": 0.0142,
+            "share of area": 0.3621,
+            "share flagged": 0.0098
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2857,
+            "share of area": 0.1978,
+            "share flagged": 0.3602
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0006,
+            "share of area": 0.0223,
+            "share flagged": 0.0067
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0115,
+            "share of area": 0.0902,
+            "share flagged": 0.0319
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1131,
+            "share of area": 0.1312,
+            "share flagged": 0.2149
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.4025,
+            "share of area": 0.1266,
+            "share flagged": 0.7924
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.1423,
+            "share of area": 0.0535,
+            "share flagged": 0.6625
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.4971,
+        "false alarms on stable forest": 0.0077,
+        "alerts": 115371,
+        "share of area flagged": 0.0801,
+        "share of alerts on 2020 loss": 0.0643,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0418,
+            "share of area": 0.0067,
+            "share flagged": 0.4971
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0225,
+            "share of area": 0.0096,
+            "share flagged": 0.1883
+          },
+          "stable forest": {
+            "share of alerts": 0.0347,
+            "share of area": 0.3621,
+            "share flagged": 0.0077
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.334,
+            "share of area": 0.1978,
+            "share flagged": 0.1353
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0014,
+            "share of area": 0.0223,
+            "share flagged": 0.005
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0193,
+            "share of area": 0.0902,
+            "share flagged": 0.0172
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0945,
+            "share of area": 0.1312,
+            "share flagged": 0.0577
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.1094,
+            "share of area": 0.1266,
+            "share flagged": 0.0692
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.3425,
+            "share of area": 0.0535,
+            "share flagged": 0.5124
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.6027,
+        "false alarms on stable forest": 0.0098,
+        "alerts": 12722,
+        "share of area flagged": 0.0088,
+        "share of alerts on 2020 loss": 0.5127,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4596,
+            "share of area": 0.0067,
+            "share flagged": 0.6027
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0531,
+            "share of area": 0.0096,
+            "share flagged": 0.049
+          },
+          "stable forest": {
+            "share of alerts": 0.4009,
+            "share of area": 0.3621,
+            "share flagged": 0.0098
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1978,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.017,
+            "share of area": 0.0223,
+            "share flagged": 0.0067
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0695,
+            "share of area": 0.0902,
+            "share flagged": 0.0068
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1312,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1266,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0535,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.4971,
+        "false alarms on stable forest": 0.0077,
+        "alerts": 10097,
+        "share of area flagged": 0.007,
+        "share of alerts on 2020 loss": 0.5335,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4777,
+            "share of area": 0.0067,
+            "share flagged": 0.4971
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0559,
+            "share of area": 0.0096,
+            "share flagged": 0.0409
+          },
+          "stable forest": {
+            "share of alerts": 0.3961,
+            "share of area": 0.3621,
+            "share flagged": 0.0077
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1978,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0158,
+            "share of area": 0.0223,
+            "share flagged": 0.005
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0546,
+            "share of area": 0.0902,
+            "share flagged": 0.0042
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1312,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1266,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0535,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "both watch": 0.6692,
+      "all alerts": {
+        "2020 clearings found": 0.6692,
+        "false alarms on stable forest": 0.01,
+        "alerts": 113025,
+        "share of area flagged": 0.0785,
+        "share of alerts on 2020 loss": 0.1034,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0471,
+            "share of area": 0.0055,
+            "share flagged": 0.6692
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0563,
+            "share of area": 0.0125,
+            "share flagged": 0.3527
+          },
+          "stable forest": {
+            "share of alerts": 0.0393,
+            "share of area": 0.3082,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.3612,
+            "share of area": 0.1894,
+            "share flagged": 0.1496
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0012,
+            "share of area": 0.0153,
+            "share flagged": 0.0063
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0154,
+            "share of area": 0.1137,
+            "share flagged": 0.0107
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1215,
+            "share of area": 0.1891,
+            "share flagged": 0.0504
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.3262,
+            "share of area": 0.1593,
+            "share flagged": 0.1608
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0317,
+            "share of area": 0.0069,
+            "share flagged": 0.3614
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.5657,
+        "false alarms on stable forest": 0.0082,
+        "alerts": 20176,
+        "share of area flagged": 0.014,
+        "share of alerts on 2020 loss": 0.4141,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.2232,
+            "share of area": 0.0055,
+            "share flagged": 0.5657
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1909,
+            "share of area": 0.0125,
+            "share flagged": 0.2135
+          },
+          "stable forest": {
+            "share of alerts": 0.1801,
+            "share of area": 0.3082,
+            "share flagged": 0.0082
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.1031,
+            "share of area": 0.1894,
+            "share flagged": 0.0076
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0064,
+            "share of area": 0.0153,
+            "share flagged": 0.0059
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0529,
+            "share of area": 0.1137,
+            "share flagged": 0.0065
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.202,
+            "share of area": 0.1891,
+            "share flagged": 0.015
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.026,
+            "share of area": 0.1593,
+            "share flagged": 0.0023
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0154,
+            "share of area": 0.0069,
+            "share flagged": 0.0313
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.6692,
+        "false alarms on stable forest": 0.01,
+        "alerts": 11240,
+        "share of area flagged": 0.0078,
+        "share of alerts on 2020 loss": 0.5419,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4739,
+            "share of area": 0.0055,
+            "share flagged": 0.6692
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.068,
+            "share of area": 0.0125,
+            "share flagged": 0.0424
+          },
+          "stable forest": {
+            "share of alerts": 0.3948,
+            "share of area": 0.3082,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1894,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0123,
+            "share of area": 0.0153,
+            "share flagged": 0.0063
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0511,
+            "share of area": 0.1137,
+            "share flagged": 0.0035
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1891,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1593,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0069,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.5657,
+        "false alarms on stable forest": 0.0082,
+        "alerts": 9443,
+        "share of area flagged": 0.0066,
+        "share of alerts on 2020 loss": 0.555,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4769,
+            "share of area": 0.0055,
+            "share flagged": 0.5657
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0782,
+            "share of area": 0.0125,
+            "share flagged": 0.0409
+          },
+          "stable forest": {
+            "share of alerts": 0.3848,
+            "share of area": 0.3082,
+            "share flagged": 0.0082
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1894,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0138,
+            "share of area": 0.0153,
+            "share flagged": 0.0059
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0464,
+            "share of area": 0.1137,
+            "share flagged": 0.0027
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1891,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1593,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0069,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "both watch": 0.4296,
+      "all alerts": {
+        "2020 clearings found": 0.4287,
+        "false alarms on stable forest": 0.01,
+        "alerts": 146531,
+        "share of area flagged": 0.1018,
+        "share of alerts on 2020 loss": 0.1363,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0392,
+            "share of area": 0.0093,
+            "share flagged": 0.4287
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0971,
+            "share of area": 0.0259,
+            "share flagged": 0.3821
+          },
+          "stable forest": {
+            "share of alerts": 0.0094,
+            "share of area": 0.096,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.3891,
+            "share of area": 0.393,
+            "share flagged": 0.1008
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0023,
+            "share of area": 0.0198,
+            "share flagged": 0.0116
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0251,
+            "share of area": 0.0935,
+            "share flagged": 0.0274
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.2513,
+            "share of area": 0.3308,
+            "share flagged": 0.0773
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0231,
+            "share of area": 0.0079,
+            "share flagged": 0.2963
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.1633,
+            "share of area": 0.0238,
+            "share flagged": 0.697
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.383,
+        "false alarms on stable forest": 0.0066,
+        "alerts": 71899,
+        "share of area flagged": 0.0499,
+        "share of alerts on 2020 loss": 0.2314,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0714,
+            "share of area": 0.0093,
+            "share flagged": 0.383
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.16,
+            "share of area": 0.0259,
+            "share flagged": 0.3089
+          },
+          "stable forest": {
+            "share of alerts": 0.0128,
+            "share of area": 0.096,
+            "share flagged": 0.0066
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.583,
+            "share of area": 0.393,
+            "share flagged": 0.0741
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0044,
+            "share of area": 0.0198,
+            "share flagged": 0.0111
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0297,
+            "share of area": 0.0935,
+            "share flagged": 0.0159
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.117,
+            "share of area": 0.3308,
+            "share flagged": 0.0177
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0178,
+            "share of area": 0.0079,
+            "share flagged": 0.1118
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.004,
+            "share of area": 0.0238,
+            "share flagged": 0.0083
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.4287,
+        "false alarms on stable forest": 0.01,
+        "alerts": 9149,
+        "share of area flagged": 0.0064,
+        "share of alerts on 2020 loss": 0.7333,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.6279,
+            "share of area": 0.0093,
+            "share flagged": 0.4287
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1054,
+            "share of area": 0.0259,
+            "share flagged": 0.0259
+          },
+          "stable forest": {
+            "share of alerts": 0.1508,
+            "share of area": 0.096,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.393,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0362,
+            "share of area": 0.0198,
+            "share flagged": 0.0116
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0797,
+            "share of area": 0.0935,
+            "share flagged": 0.0054
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.3308,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0079,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0238,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.383,
+        "false alarms on stable forest": 0.0066,
+        "alerts": 7688,
+        "share of area flagged": 0.0053,
+        "share of alerts on 2020 loss": 0.7856,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.6677,
+            "share of area": 0.0093,
+            "share flagged": 0.383
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.118,
+            "share of area": 0.0259,
+            "share flagged": 0.0243
+          },
+          "stable forest": {
+            "share of alerts": 0.1195,
+            "share of area": 0.096,
+            "share flagged": 0.0066
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.393,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0411,
+            "share of area": 0.0198,
+            "share flagged": 0.0111
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0537,
+            "share of area": 0.0935,
+            "share flagged": 0.0031
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.3308,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0079,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0238,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "both watch": 0.5785,
+      "all alerts": {
+        "2020 clearings found": 0.5785,
+        "false alarms on stable forest": 0.01,
+        "alerts": 120632,
+        "share of area flagged": 0.0838,
+        "share of alerts on 2020 loss": 0.1025,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0397,
+            "share of area": 0.0057,
+            "share flagged": 0.5785
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0628,
+            "share of area": 0.0171,
+            "share flagged": 0.3068
+          },
+          "stable forest": {
+            "share of alerts": 0.0462,
+            "share of area": 0.387,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.3321,
+            "share of area": 0.2317,
+            "share flagged": 0.1201
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0045,
+            "share of area": 0.0145,
+            "share flagged": 0.026
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0957,
+            "share of area": 0.1875,
+            "share flagged": 0.0427
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1367,
+            "share of area": 0.1092,
+            "share flagged": 0.1049
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.1187,
+            "share of area": 0.0227,
+            "share flagged": 0.438
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.1636,
+            "share of area": 0.0245,
+            "share flagged": 0.5587
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.5265,
+        "false alarms on stable forest": 0.0064,
+        "alerts": 26177,
+        "share of area flagged": 0.0182,
+        "share of alerts on 2020 loss": 0.3367,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.1665,
+            "share of area": 0.0057,
+            "share flagged": 0.5265
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1702,
+            "share of area": 0.0171,
+            "share flagged": 0.1805
+          },
+          "stable forest": {
+            "share of alerts": 0.1368,
+            "share of area": 0.387,
+            "share flagged": 0.0064
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2301,
+            "share of area": 0.2317,
+            "share flagged": 0.0181
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0147,
+            "share of area": 0.0145,
+            "share flagged": 0.0185
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1332,
+            "share of area": 0.1875,
+            "share flagged": 0.0129
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1038,
+            "share of area": 0.1092,
+            "share flagged": 0.0173
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0353,
+            "share of area": 0.0227,
+            "share flagged": 0.0282
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0095,
+            "share of area": 0.0245,
+            "share flagged": 0.007
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.5785,
+        "false alarms on stable forest": 0.01,
+        "alerts": 15440,
+        "share of area flagged": 0.0107,
+        "share of alerts on 2020 loss": 0.4335,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.3101,
+            "share of area": 0.0057,
+            "share flagged": 0.5785
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1234,
+            "share of area": 0.0171,
+            "share flagged": 0.0772
+          },
+          "stable forest": {
+            "share of alerts": 0.3609,
+            "share of area": 0.387,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.2317,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0352,
+            "share of area": 0.0145,
+            "share flagged": 0.026
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1704,
+            "share of area": 0.1875,
+            "share flagged": 0.0097
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1092,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0227,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0245,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.5265,
+        "false alarms on stable forest": 0.0064,
+        "alerts": 11242,
+        "share of area flagged": 0.0078,
+        "share of alerts on 2020 loss": 0.5341,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.3877,
+            "share of area": 0.0057,
+            "share flagged": 0.5265
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1464,
+            "share of area": 0.0171,
+            "share flagged": 0.0667
+          },
+          "stable forest": {
+            "share of alerts": 0.3184,
+            "share of area": 0.387,
+            "share flagged": 0.0064
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.2317,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0342,
+            "share of area": 0.0145,
+            "share flagged": 0.0185
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1132,
+            "share of area": 0.1875,
+            "share flagged": 0.0047
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1092,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0227,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0245,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "both watch": 0.6149,
+      "all alerts": {
+        "2020 clearings found": 0.6149,
+        "false alarms on stable forest": 0.01,
+        "alerts": 43499,
+        "share of area flagged": 0.0302,
+        "share of alerts on 2020 loss": 0.3734,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0331,
+            "share of area": 0.0016,
+            "share flagged": 0.6149
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.3403,
+            "share of area": 0.0258,
+            "share flagged": 0.3984
+          },
+          "stable forest": {
+            "share of alerts": 0.2683,
+            "share of area": 0.8105,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2507,
+            "share of area": 0.0678,
+            "share flagged": 0.1117
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0034,
+            "share of area": 0.0067,
+            "share flagged": 0.0152
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0895,
+            "share of area": 0.0845,
+            "share flagged": 0.032
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0093,
+            "share of area": 0.0025,
+            "share flagged": 0.1123
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.002,
+            "share of area": 0.0002,
+            "share flagged": 0.2566
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0034,
+            "share of area": 0.0003,
+            "share flagged": 0.3254
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.5995,
+        "false alarms on stable forest": 0.0098,
+        "alerts": 41861,
+        "share of area flagged": 0.0291,
+        "share of alerts on 2020 loss": 0.3803,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0335,
+            "share of area": 0.0016,
+            "share flagged": 0.5995
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.3467,
+            "share of area": 0.0258,
+            "share flagged": 0.3906
+          },
+          "stable forest": {
+            "share of alerts": 0.2734,
+            "share of area": 0.8105,
+            "share flagged": 0.0098
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.248,
+            "share of area": 0.0678,
+            "share flagged": 0.1063
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0035,
+            "share of area": 0.0067,
+            "share flagged": 0.0151
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0904,
+            "share of area": 0.0845,
+            "share flagged": 0.0311
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0037,
+            "share of area": 0.0025,
+            "share flagged": 0.0426
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0008,
+            "share of area": 0.0002,
+            "share flagged": 0.1003
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0003,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.6149,
+        "false alarms on stable forest": 0.01,
+        "alerts": 14904,
+        "share of area flagged": 0.0103,
+        "share of alerts on 2020 loss": 0.1699,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0966,
+            "share of area": 0.0016,
+            "share flagged": 0.6149
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0733,
+            "share of area": 0.0258,
+            "share flagged": 0.0294
+          },
+          "stable forest": {
+            "share of alerts": 0.7831,
+            "share of area": 0.8105,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.0678,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0098,
+            "share of area": 0.0067,
+            "share flagged": 0.0152
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0372,
+            "share of area": 0.0845,
+            "share flagged": 0.0046
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0025,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0002,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0003,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.5995,
+        "false alarms on stable forest": 0.0098,
+        "alerts": 14597,
+        "share of area flagged": 0.0101,
+        "share of alerts on 2020 loss": 0.1696,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0962,
+            "share of area": 0.0016,
+            "share flagged": 0.5995
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0734,
+            "share of area": 0.0258,
+            "share flagged": 0.0288
+          },
+          "stable forest": {
+            "share of alerts": 0.7839,
+            "share of area": 0.8105,
+            "share flagged": 0.0098
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.0678,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0099,
+            "share of area": 0.0067,
+            "share flagged": 0.0151
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0366,
+            "share of area": 0.0845,
+            "share flagged": 0.0044
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0025,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.0002,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0003,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "both watch": 0.7956,
+      "all alerts": {
+        "2020 clearings found": 0.7952,
+        "false alarms on stable forest": 0.0098,
+        "alerts": 220864,
+        "share of area flagged": 0.1534,
+        "share of alerts on 2020 loss": 0.081,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0359,
+            "share of area": 0.0069,
+            "share flagged": 0.7952
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.045,
+            "share of area": 0.0128,
+            "share flagged": 0.5398
+          },
+          "stable forest": {
+            "share of alerts": 0.0358,
+            "share of area": 0.5613,
+            "share flagged": 0.0098
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2775,
+            "share of area": 0.0868,
+            "share flagged": 0.4902
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0049,
+            "share of area": 0.0568,
+            "share flagged": 0.0133
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0336,
+            "share of area": 0.0935,
+            "share flagged": 0.0552
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0679,
+            "share of area": 0.0797,
+            "share flagged": 0.1307
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.4946,
+            "share of area": 0.1012,
+            "share flagged": 0.7496
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0048,
+            "share of area": 0.001,
+            "share flagged": 0.7365
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.7727,
+        "false alarms on stable forest": 0.0059,
+        "alerts": 70263,
+        "share of area flagged": 0.0488,
+        "share of alerts on 2020 loss": 0.2274,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.1098,
+            "share of area": 0.0069,
+            "share flagged": 0.7727
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1177,
+            "share of area": 0.0128,
+            "share flagged": 0.449
+          },
+          "stable forest": {
+            "share of alerts": 0.068,
+            "share of area": 0.5613,
+            "share flagged": 0.0059
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.3047,
+            "share of area": 0.0868,
+            "share flagged": 0.1712
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0138,
+            "share of area": 0.0568,
+            "share flagged": 0.0119
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0695,
+            "share of area": 0.0935,
+            "share flagged": 0.0363
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0923,
+            "share of area": 0.0797,
+            "share flagged": 0.0565
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.2236,
+            "share of area": 0.1012,
+            "share flagged": 0.1078
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0007,
+            "share of area": 0.001,
+            "share flagged": 0.0336
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.7952,
+        "false alarms on stable forest": 0.0098,
+        "alerts": 21131,
+        "share of area flagged": 0.0147,
+        "share of alerts on 2020 loss": 0.49,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.3757,
+            "share of area": 0.0069,
+            "share flagged": 0.7952
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1144,
+            "share of area": 0.0128,
+            "share flagged": 0.1312
+          },
+          "stable forest": {
+            "share of alerts": 0.3739,
+            "share of area": 0.5613,
+            "share flagged": 0.0098
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.0868,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0513,
+            "share of area": 0.0568,
+            "share flagged": 0.0133
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0848,
+            "share of area": 0.0935,
+            "share flagged": 0.0133
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0797,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1012,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.001,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.7727,
+        "false alarms on stable forest": 0.0059,
+        "alerts": 16915,
+        "share of area flagged": 0.0117,
+        "share of alerts on 2020 loss": 0.5908,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.456,
+            "share of area": 0.0069,
+            "share flagged": 0.7727
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1349,
+            "share of area": 0.0128,
+            "share flagged": 0.1239
+          },
+          "stable forest": {
+            "share of alerts": 0.2824,
+            "share of area": 0.5613,
+            "share flagged": 0.0059
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.0868,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0573,
+            "share of area": 0.0568,
+            "share flagged": 0.0119
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0695,
+            "share of area": 0.0935,
+            "share flagged": 0.0087
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0797,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1012,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.001,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "both watch": 0.7527,
+      "all alerts": {
+        "2020 clearings found": 0.7515,
+        "false alarms on stable forest": 0.0099,
+        "alerts": 211955,
+        "share of area flagged": 0.1472,
+        "share of alerts on 2020 loss": 0.0578,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0432,
+            "share of area": 0.0085,
+            "share flagged": 0.7515
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0146,
+            "share of area": 0.0062,
+            "share flagged": 0.3488
+          },
+          "stable forest": {
+            "share of alerts": 0.0204,
+            "share of area": 0.304,
+            "share flagged": 0.0099
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2876,
+            "share of area": 0.1235,
+            "share flagged": 0.3426
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0064,
+            "share of area": 0.0407,
+            "share flagged": 0.0231
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0101,
+            "share of area": 0.0779,
+            "share flagged": 0.019
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.2349,
+            "share of area": 0.3145,
+            "share flagged": 0.1099
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.32,
+            "share of area": 0.1115,
+            "share flagged": 0.4224
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0627,
+            "share of area": 0.0132,
+            "share flagged": 0.6989
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.484,
+        "false alarms on stable forest": 0.0077,
+        "alerts": 50504,
+        "share of area flagged": 0.0351,
+        "share of alerts on 2020 loss": 0.1534,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.1169,
+            "share of area": 0.0085,
+            "share flagged": 0.484
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0365,
+            "share of area": 0.0062,
+            "share flagged": 0.2077
+          },
+          "stable forest": {
+            "share of alerts": 0.0668,
+            "share of area": 0.304,
+            "share flagged": 0.0077
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.1685,
+            "share of area": 0.1235,
+            "share flagged": 0.0478
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0264,
+            "share of area": 0.0407,
+            "share flagged": 0.0228
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.027,
+            "share of area": 0.0779,
+            "share flagged": 0.0122
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.3932,
+            "share of area": 0.3145,
+            "share flagged": 0.0438
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0937,
+            "share of area": 0.1115,
+            "share flagged": 0.0295
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.071,
+            "share of area": 0.0132,
+            "share flagged": 0.1887
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.7515,
+        "false alarms on stable forest": 0.0099,
+        "alerts": 16074,
+        "share of area flagged": 0.0112,
+        "share of alerts on 2020 loss": 0.6127,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.5701,
+            "share of area": 0.0085,
+            "share flagged": 0.7515
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0426,
+            "share of area": 0.0062,
+            "share flagged": 0.077
+          },
+          "stable forest": {
+            "share of alerts": 0.2694,
+            "share of area": 0.304,
+            "share flagged": 0.0099
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1235,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0843,
+            "share of area": 0.0407,
+            "share flagged": 0.0231
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0336,
+            "share of area": 0.0779,
+            "share flagged": 0.0048
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.3145,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1115,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0132,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.484,
+        "false alarms on stable forest": 0.0077,
+        "alerts": 11661,
+        "share of area flagged": 0.0081,
+        "share of alerts on 2020 loss": 0.5594,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.5061,
+            "share of area": 0.0085,
+            "share flagged": 0.484
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0533,
+            "share of area": 0.0062,
+            "share flagged": 0.0699
+          },
+          "stable forest": {
+            "share of alerts": 0.2893,
+            "share of area": 0.304,
+            "share flagged": 0.0077
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1235,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.1143,
+            "share of area": 0.0407,
+            "share flagged": 0.0228
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.037,
+            "share of area": 0.0779,
+            "share flagged": 0.0039
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.3145,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1115,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0132,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "both watch": 0.4203,
+      "all alerts": {
+        "2020 clearings found": 0.4203,
+        "false alarms on stable forest": 0.01,
+        "alerts": 262118,
+        "share of area flagged": 0.182,
+        "share of alerts on 2020 loss": 0.0368,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0176,
+            "share of area": 0.0076,
+            "share flagged": 0.4203
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0192,
+            "share of area": 0.0155,
+            "share flagged": 0.2255
+          },
+          "stable forest": {
+            "share of alerts": 0.0146,
+            "share of area": 0.2655,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2372,
+            "share of area": 0.1411,
+            "share flagged": 0.306
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0015,
+            "share of area": 0.0279,
+            "share flagged": 0.0101
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0205,
+            "share of area": 0.1313,
+            "share flagged": 0.0285
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1954,
+            "share of area": 0.2367,
+            "share flagged": 0.1503
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.261,
+            "share of area": 0.072,
+            "share flagged": 0.6602
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.233,
+            "share of area": 0.1025,
+            "share flagged": 0.4137
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.3055,
+        "false alarms on stable forest": 0.0057,
+        "alerts": 34019,
+        "share of area flagged": 0.0236,
+        "share of alerts on 2020 loss": 0.1849,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0985,
+            "share of area": 0.0076,
+            "share flagged": 0.3055
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0864,
+            "share of area": 0.0155,
+            "share flagged": 0.1315
+          },
+          "stable forest": {
+            "share of alerts": 0.0641,
+            "share of area": 0.2655,
+            "share flagged": 0.0057
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2997,
+            "share of area": 0.1411,
+            "share flagged": 0.0502
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0098,
+            "share of area": 0.0279,
+            "share flagged": 0.0083
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0644,
+            "share of area": 0.1313,
+            "share flagged": 0.0116
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.2972,
+            "share of area": 0.2367,
+            "share flagged": 0.0297
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0722,
+            "share of area": 0.072,
+            "share flagged": 0.0237
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0077,
+            "share of area": 0.1025,
+            "share flagged": 0.0018
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.4203,
+        "false alarms on stable forest": 0.01,
+        "alerts": 10805,
+        "share of area flagged": 0.0075,
+        "share of alerts on 2020 loss": 0.5074,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4266,
+            "share of area": 0.0076,
+            "share flagged": 0.4203
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0808,
+            "share of area": 0.0155,
+            "share flagged": 0.0391
+          },
+          "stable forest": {
+            "share of alerts": 0.3538,
+            "share of area": 0.2655,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1411,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0374,
+            "share of area": 0.0279,
+            "share flagged": 0.0101
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1014,
+            "share of area": 0.1313,
+            "share flagged": 0.0058
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.2367,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.072,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.1025,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.3055,
+        "false alarms on stable forest": 0.0057,
+        "alerts": 7112,
+        "share of area flagged": 0.0049,
+        "share of alerts on 2020 loss": 0.5716,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.471,
+            "share of area": 0.0076,
+            "share flagged": 0.3055
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1005,
+            "share of area": 0.0155,
+            "share flagged": 0.032
+          },
+          "stable forest": {
+            "share of alerts": 0.3068,
+            "share of area": 0.2655,
+            "share flagged": 0.0057
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1411,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0471,
+            "share of area": 0.0279,
+            "share flagged": 0.0083
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0745,
+            "share of area": 0.1313,
+            "share flagged": 0.0028
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.2367,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.072,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.1025,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "both watch": 0.3881,
+      "all alerts": {
+        "2020 clearings found": 0.3881,
+        "false alarms on stable forest": 0.01,
+        "alerts": 220404,
+        "share of area flagged": 0.1531,
+        "share of alerts on 2020 loss": 0.044,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0117,
+            "share of area": 0.0046,
+            "share flagged": 0.3881
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0323,
+            "share of area": 0.0219,
+            "share flagged": 0.2261
+          },
+          "stable forest": {
+            "share of alerts": 0.007,
+            "share of area": 0.1077,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.3722,
+            "share of area": 0.2801,
+            "share flagged": 0.2034
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0002,
+            "share of area": 0.0148,
+            "share flagged": 0.0016
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.013,
+            "share of area": 0.1019,
+            "share flagged": 0.0195
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1432,
+            "share of area": 0.2763,
+            "share flagged": 0.0793
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.3788,
+            "share of area": 0.1781,
+            "share flagged": 0.3255
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0417,
+            "share of area": 0.0145,
+            "share flagged": 0.4395
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.3486,
+        "false alarms on stable forest": 0.0067,
+        "alerts": 24735,
+        "share of area flagged": 0.0172,
+        "share of alerts on 2020 loss": 0.2775,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0935,
+            "share of area": 0.0046,
+            "share flagged": 0.3486
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1839,
+            "share of area": 0.0219,
+            "share flagged": 0.1444
+          },
+          "stable forest": {
+            "share of alerts": 0.042,
+            "share of area": 0.1077,
+            "share flagged": 0.0067
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.3104,
+            "share of area": 0.2801,
+            "share flagged": 0.019
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0006,
+            "share of area": 0.0148,
+            "share flagged": 0.0008
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.041,
+            "share of area": 0.1019,
+            "share flagged": 0.0069
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.1892,
+            "share of area": 0.2763,
+            "share flagged": 0.0118
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.1285,
+            "share of area": 0.1781,
+            "share flagged": 0.0124
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0108,
+            "share of area": 0.0145,
+            "share flagged": 0.0128
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.3881,
+        "false alarms on stable forest": 0.01,
+        "alerts": 4848,
+        "share of area flagged": 0.0034,
+        "share of alerts on 2020 loss": 0.5675,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.5311,
+            "share of area": 0.0046,
+            "share flagged": 0.3881
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0363,
+            "share of area": 0.0219,
+            "share flagged": 0.0056
+          },
+          "stable forest": {
+            "share of alerts": 0.3201,
+            "share of area": 0.1077,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.2801,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.007,
+            "share of area": 0.0148,
+            "share flagged": 0.0016
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1054,
+            "share of area": 0.1019,
+            "share flagged": 0.0035
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.2763,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1781,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0145,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.3486,
+        "false alarms on stable forest": 0.0067,
+        "alerts": 3748,
+        "share of area flagged": 0.0026,
+        "share of alerts on 2020 loss": 0.6582,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.6171,
+            "share of area": 0.0046,
+            "share flagged": 0.3486
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0411,
+            "share of area": 0.0219,
+            "share flagged": 0.0049
+          },
+          "stable forest": {
+            "share of alerts": 0.2772,
+            "share of area": 0.1077,
+            "share flagged": 0.0067
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.2801,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0043,
+            "share of area": 0.0148,
+            "share flagged": 0.0008
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0603,
+            "share of area": 0.1019,
+            "share flagged": 0.0015
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.2763,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1781,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0145,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "both watch": 0.3951,
+      "all alerts": {
+        "2020 clearings found": 0.3951,
+        "false alarms on stable forest": 0.01,
+        "alerts": 126349,
+        "share of area flagged": 0.0877,
+        "share of alerts on 2020 loss": 0.0778,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0337,
+            "share of area": 0.0075,
+            "share flagged": 0.3951
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0441,
+            "share of area": 0.022,
+            "share flagged": 0.1758
+          },
+          "stable forest": {
+            "share of alerts": 0.0356,
+            "share of area": 0.3127,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.1592,
+            "share of area": 0.141,
+            "share flagged": 0.0991
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.001,
+            "share of area": 0.0187,
+            "share flagged": 0.0045
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0684,
+            "share of area": 0.1628,
+            "share flagged": 0.0369
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0948,
+            "share of area": 0.1087,
+            "share flagged": 0.0765
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.487,
+            "share of area": 0.1443,
+            "share flagged": 0.296
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0761,
+            "share of area": 0.0822,
+            "share flagged": 0.0813
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.3925,
+        "false alarms on stable forest": 0.0069,
+        "alerts": 74471,
+        "share of area flagged": 0.0517,
+        "share of alerts on 2020 loss": 0.1299,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0568,
+            "share of area": 0.0075,
+            "share flagged": 0.3925
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0732,
+            "share of area": 0.022,
+            "share flagged": 0.1717
+          },
+          "stable forest": {
+            "share of alerts": 0.0416,
+            "share of area": 0.3127,
+            "share flagged": 0.0069
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2425,
+            "share of area": 0.141,
+            "share flagged": 0.0889
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0015,
+            "share of area": 0.0187,
+            "share flagged": 0.0041
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.097,
+            "share of area": 0.1628,
+            "share flagged": 0.0308
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0638,
+            "share of area": 0.1087,
+            "share flagged": 0.0304
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.41,
+            "share of area": 0.1443,
+            "share flagged": 0.1469
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0138,
+            "share of area": 0.0822,
+            "share flagged": 0.0087
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.3951,
+        "false alarms on stable forest": 0.01,
+        "alerts": 12269,
+        "share of area flagged": 0.0085,
+        "share of alerts on 2020 loss": 0.4313,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.3468,
+            "share of area": 0.0075,
+            "share flagged": 0.3951
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0845,
+            "share of area": 0.022,
+            "share flagged": 0.0327
+          },
+          "stable forest": {
+            "share of alerts": 0.367,
+            "share of area": 0.3127,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.141,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0099,
+            "share of area": 0.0187,
+            "share flagged": 0.0045
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1918,
+            "share of area": 0.1628,
+            "share flagged": 0.01
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1087,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1443,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0822,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.3925,
+        "false alarms on stable forest": 0.0069,
+        "alerts": 10312,
+        "share of area flagged": 0.0072,
+        "share of alerts on 2020 loss": 0.5082,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4099,
+            "share of area": 0.0075,
+            "share flagged": 0.3925
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0983,
+            "share of area": 0.022,
+            "share flagged": 0.032
+          },
+          "stable forest": {
+            "share of alerts": 0.3003,
+            "share of area": 0.3127,
+            "share flagged": 0.0069
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.141,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0108,
+            "share of area": 0.0187,
+            "share flagged": 0.0041
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.1807,
+            "share of area": 0.1628,
+            "share flagged": 0.0079
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.1087,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.1443,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0822,
+            "share flagged": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "both watch": 0.1978,
+      "all alerts": {
+        "2020 clearings found": 0.1978,
+        "false alarms on stable forest": 0.01,
+        "alerts": 268323,
+        "share of area flagged": 0.1863,
+        "share of alerts on 2020 loss": 0.0539,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0172,
+            "share of area": 0.0162,
+            "share flagged": 0.1978
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0367,
+            "share of area": 0.031,
+            "share flagged": 0.2208
+          },
+          "stable forest": {
+            "share of alerts": 0.0187,
+            "share of area": 0.3493,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2703,
+            "share of area": 0.1828,
+            "share flagged": 0.2755
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0007,
+            "share of area": 0.0188,
+            "share flagged": 0.0072
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0619,
+            "share of area": 0.1226,
+            "share flagged": 0.0941
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0183,
+            "share of area": 0.0428,
+            "share flagged": 0.0795
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.5521,
+            "share of area": 0.227,
+            "share flagged": 0.4532
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.024,
+            "share of area": 0.0095,
+            "share flagged": 0.4687
+          }
+        }
+      },
+      "dropping cells open in winter": {
+        "2020 clearings found": 0.1947,
+        "false alarms on stable forest": 0.005,
+        "alerts": 91916,
+        "share of area flagged": 0.0638,
+        "share of alerts on 2020 loss": 0.1468,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.0494,
+            "share of area": 0.0162,
+            "share flagged": 0.1947
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0973,
+            "share of area": 0.031,
+            "share flagged": 0.2006
+          },
+          "stable forest": {
+            "share of alerts": 0.0276,
+            "share of area": 0.3493,
+            "share flagged": 0.005
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.2801,
+            "share of area": 0.1828,
+            "share flagged": 0.0978
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0016,
+            "share of area": 0.0188,
+            "share flagged": 0.0056
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.0787,
+            "share of area": 0.1226,
+            "share flagged": 0.041
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0249,
+            "share of area": 0.0428,
+            "share flagged": 0.0371
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.4312,
+            "share of area": 0.227,
+            "share flagged": 0.1213
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.009,
+            "share of area": 0.0095,
+            "share flagged": 0.0604
+          }
+        }
+      },
+      "inside a 2019 forest mask": {
+        "2020 clearings found": 0.1978,
+        "false alarms on stable forest": 0.01,
+        "alerts": 15004,
+        "share of area flagged": 0.0104,
+        "share of alerts on 2020 loss": 0.3993,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.3079,
+            "share of area": 0.0162,
+            "share flagged": 0.1978
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.0914,
+            "share of area": 0.031,
+            "share flagged": 0.0308
+          },
+          "stable forest": {
+            "share of alerts": 0.3352,
+            "share of area": 0.3493,
+            "share flagged": 0.01
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1828,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0131,
+            "share of area": 0.0188,
+            "share flagged": 0.0072
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.2524,
+            "share of area": 0.1226,
+            "share flagged": 0.0215
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0428,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.227,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0095,
+            "share flagged": 0.0
+          }
+        }
+      },
+      "forest mask, dropping cells open in winter": {
+        "2020 clearings found": 0.1947,
+        "false alarms on stable forest": 0.005,
+        "alerts": 10404,
+        "share of area flagged": 0.0072,
+        "share of alerts on 2020 loss": 0.5577,
+        "by category": {
+          "2020 clearing": {
+            "share of alerts": 0.4369,
+            "share of area": 0.0162,
+            "share flagged": 0.1947
+          },
+          "other 2020 loss": {
+            "share of alerts": 0.1208,
+            "share of area": 0.031,
+            "share flagged": 0.0282
+          },
+          "stable forest": {
+            "share of alerts": 0.2438,
+            "share of area": 0.3493,
+            "share flagged": 0.005
+          },
+          "cleared 2001-2019": {
+            "share of alerts": 0.0,
+            "share of area": 0.1828,
+            "share flagged": 0.0
+          },
+          "cut 2021-2023": {
+            "share of alerts": 0.0145,
+            "share of area": 0.0188,
+            "share flagged": 0.0056
+          },
+          "other forest, mixed loss": {
+            "share of alerts": 0.184,
+            "share of area": 0.1226,
+            "share flagged": 0.0108
+          },
+          "not forest in 2000: tree cover": {
+            "share of alerts": 0.0,
+            "share of area": 0.0428,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: shrub, grass or crop": {
+            "share of alerts": 0.0,
+            "share of area": 0.227,
+            "share flagged": 0.0
+          },
+          "not forest in 2000: other": {
+            "share of alerts": 0.0,
+            "share of area": 0.0095,
+            "share flagged": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

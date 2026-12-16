@@ -114,6 +114,7 @@ public-coherence:
 	uv run understory-two-signal-sequential --dir results/public-coherence
 	uv run understory-miss-anatomy --dir results/public-coherence
 	uv run understory-clearing-persistence --dir results/public-coherence
+	uv run understory-alert-anatomy --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
@@ -124,6 +125,7 @@ paper:
 	cmp paper/figures/real-threshold-choice.svg docs/figures/real-threshold-choice.svg
 	cmp paper/figures/real-two-signal.svg docs/figures/real-two-signal.svg
 	cmp paper/figures/real-clearing-persistence.svg docs/figures/real-clearing-persistence.svg
+	cmp paper/figures/real-alert-share.svg docs/figures/real-alert-share.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

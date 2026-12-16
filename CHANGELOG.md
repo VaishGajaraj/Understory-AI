@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Where a whole site's alerts land.** `understory-alert-anatomy`
+  applies the two-signal watch's threshold to every cell in each tile and
+  splits the alerts by Hansen history and WorldCover 2020, with no mask,
+  dropping cells open in December–February, inside a forest mask, and
+  both. With no mask 3–14 % of alerts are 2020 loss at eleven sites; a
+  forest mask lifts that to 40–73 % but drops land cleared again from
+  fallow. New figure `real-alert-share`; whitepaper section 4.22 and
+  finding 23; the recipe moves to section 4.23.
 - **How long a clearing stays visible.** `understory-clearing-persistence`
   scores every Hansen loss year from 2001 to 2023 in the 2019–2020 radar
   stack and reports, per site and season, the share of each year's

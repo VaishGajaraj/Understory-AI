@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.22.
+can start with the recipe in section 4.23.
 
 ## Abstract
 
@@ -149,6 +149,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     time, and managed forest stays open for 10–15 years until the
     replanting closes. Petén's old clearings stay open like pasture,
     while its 2020 loss does not (section 4.21).
+23. A false-alarm rate on stable forest is not a monitor's precision.
+    Applied to every cell in a tile with no mask, the watch's alerts fall
+    on 2020 loss 3–14 % of the time at eleven sites; most land on old
+    clearings and farmland. A forest mask lifts that to 40–73 % without
+    losing a 2020 clearing, but in the Congo basin it also drops 84 % of
+    the alerts on 2020 loss, because that loss is land cleared again from
+    fallow. The mask decides what counts as clearing (section 4.22).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1395,14 +1402,74 @@ of forest watchable [PREDICTION, untested]. Where it is for pasture, a
 clearing can be found years later, which also means a new alert there
 has to be told apart from land that was cleared long ago: an
 inventory of what already looks open, as in this section, is the
-baseline to subtract. In managed forest a recent harvest can be dated
-to within a few years from how open it still looks. The result is
+baseline to subtract (section 4.22 measures what that does). In managed
+forest a recent harvest can be dated to within a few years from how open
+it still looks. The result is
 `results/public-coherence/clearing-persistence.json`, written by
 `understory-clearing-persistence`.
 
-### 4.22 Putting it together: a recipe, and what each choice costs
+### 4.22 What the watch flags across a whole site
 
-Sections 4.1–4.21 each answered one question. Together they give a recipe
+Every recall and false-alarm figure so far scores two kinds of cell:
+2020 clearings and stable forest. A monitor run over a real area scores
+every cell, including land cleared years ago, partly cleared forest and
+land that was never forest. This section applies the two-signal watch's
+threshold, set for 1 % false alarms on stable forest, to every cell with
+data at each site, and asks where the alerts land [REAL].
+
+**With no mask, most alerts are old clearings and farmland.** At eleven
+of the twelve sites the watch flags 8–28 % of all cells, and only 3–14 %
+of those alerts fall on cells with any 2020 loss. Land cleared in
+2001–2019 takes 16–65 % of the alerts and land that was not forest in
+2000 takes 18–69 %; stable forest, the false alarms the earlier sections
+count, takes 1–5 %. Section 4.21 explains why: pasture, fields and young
+plantations look as open in 2020 as a new clearing does. The Congo basin
+is the exception. Its tile is mostly forest, so the watch flags 3 % of
+cells and 37 % of alerts fall on 2020 loss.
+
+![For each site, the share of the two-signal watch's alerts that fall on cells with 2020 loss, with no mask, dropping cells open in December–February, and inside a forest mask](figures/real-alert-share.svg)
+
+Two fixes were tried:
+
+| Fix | Data needed | Alerts kept | Share of alerts on 2020 loss | 2020 clearings found |
+|---|---|---|---|---|
+| None | None | All | 3–14 % (Congo basin 37 %) | 20–92 % |
+| Drop cells already open in December–February | The same radar | 11–59 % (Congo basin 96 %) | 6–41 % | 0–12 points fewer, Alberta 27 |
+| Watch only a forest mask: 70 %+ tree cover in 2000, at most a tenth lost in 2001–2019 | A past-loss map | 2–13 % (Congo basin 34 %) | 40–73 % (Congo basin 17 %) | No change |
+| Both | Both | 2–9 % (Congo basin 34 %) | 51–79 % (Congo basin 17 %) | As for the radar-only fix |
+
+- **A forest mask does most of the work.** It removes the old clearings
+  and farmland outright and loses no 2020 clearing, because a clearing
+  in this benchmark is forest in 2000 with no earlier loss. Inside the
+  mask, 40 % or more of the alerts are 2020 loss at every site but the
+  Congo basin.
+- **The radar-only fix helps where no map exists.** Dropping cells that
+  already looked open before the year began halves the alerts or better
+  at ten sites and keeps 63–98 % of the alerts that were on 2020 loss.
+  It costs most in Alberta (75 % to 48 % of clearings found), where
+  section 4.20 found a third of 2020 loss already open in winter.
+- **A forest mask decides what counts as clearing.** It drops 20–72 %
+  of the alerts that fell on cells with 2020 loss at eleven sites, and
+  84 % in the Congo basin: those cells had lost forest before 2020 and
+  were cleared again. In the Congo basin that is most of the year's
+  flagged loss, which fits fields cleared again from fallow, the pattern
+  section 4.13 found there. A mask built from past loss treats that as
+  not deforestation; a programme that counts it has to keep those cells
+  and accept the extra alerts. Neither choice is wrong, but the mask is
+  part of the definition, not a detail.
+
+**What it means.** The "1 % false alarms" in the rest of this paper is
+a rate on stable forest. It does not say what share of a monitor's
+alerts miss the year's loss; across a whole tile with no mask that share
+is 86–97 % at eleven sites. Anyone comparing a coherence detector against an alert product
+has to apply the same mask first, and anyone building a NISAR forest
+monitor has to choose a mask and say which. The result is
+`results/public-coherence/alert-anatomy.json`, written by
+`understory-alert-anatomy`.
+
+### 4.23 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.22 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1419,6 +1486,7 @@ step measured on the twelve sites [REAL]:
 | Before scoring | Count how much labelled loss already looks open in the baseline season | Separates detector misses from label timing: Riau's 43 % is about 60 % on loss that opened during the year | Nothing extra; uses the same winter data | 4.20 |
 | What it will miss | Large losses that barely change the radar, likely standing burned forest | Converted land is found 69–99 % of the time at nine of ten sites | Petén's largest patches are found 10 % of the time; compare against a burned-area product there | 4.20 |
 | How soon to look | Read each forest's clearings of past years in one season of data | Shows whether evidence lasts months (smallholder crops: Mosquitia, Congo basin) or decades (pasture: Pará, Chiquitania) | Nothing extra; uses the Hansen year of loss and the same winter data | 4.21 |
+| Where to watch | Watch only a forest mask, and say which | 40–73 % of alerts fall on 2020 loss, against 3–14 % with no mask; no 2020 clearing lost | Drops forest cleared again from fallow: 84 % of the alerts on 2020 loss in the Congo basin | 4.22 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
