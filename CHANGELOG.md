@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **A season watch, tested on real data.** `understory-season-watch` ranks
+  each season's coherence against its own stable forest and flags a cell
+  by its most unusual season. At 1 % false alarms it roughly doubles
+  recall where clearing is seasonal or small (Mosquitia 11 % to 24 %, the
+  Congo basin 6 % to 23 %) and costs 0–8 points where clearing is
+  wholesale. Whitepaper section 4.10.
 - **Reading along lines, tested on real data.** `understory-line-reading`
   asks whether averaging coherence along 5-cell lines finds narrow
   clearings such as roads better than one cell at a time. Across twelve

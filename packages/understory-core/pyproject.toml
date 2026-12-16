@@ -31,6 +31,7 @@ understory-public-coherence = "understory_core.public_coherence:main"
 understory-public-transfer = "understory_core.public_fusion:main_transfer"
 understory-public-summary = "understory_core.public_fusion:main_summary"
 understory-line-reading = "understory_core.line_reading:main"
+understory-season-watch = "understory_core.season_watch:main"
 understory-lband = "understory_core.lband_check:main"
 
 [build-system]

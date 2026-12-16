@@ -102,6 +102,7 @@ public-coherence:
 	uv run understory-public-transfer --sites all --season summer --out results/public-coherence/transfer-all-summer.json
 	uv run understory-public-summary --dir results/public-coherence
 	uv run understory-line-reading --dir results/public-coherence
+	uv run understory-season-watch --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

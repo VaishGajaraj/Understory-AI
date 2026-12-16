@@ -257,6 +257,20 @@ cells 5–30 % cleared by the loss around them.
     basin (5 % to 22 %, 179 cells) and Georgia (6 % to 12 %, 78 cells), and
     halves recall in Oregon and Sweden. At ~90 m the cell is the limit.
 
+### Watching every season
+
+`season-watch.json` (`understory-season-watch`) ranks each season's 12-day
+coherence against that season's own stable forest and compares the
+Sep–Nov rank with a watch over Mar–Nov (each cell's highest rank), both
+held to exactly 1 % false alarms.
+
+23. **Watching doubles recall where loss is seasonal or small.** All 2020
+    clearings: Mosquitia 11 % to 24 %, Petén 5 % to 11 %, Riau 30 % to
+    57 %, the Congo basin 6 % to 23 %, Chiquitania 27 % to 34 %. At the
+    seven sites where Sep–Nov is already the best season it costs 0–8
+    points (Sweden 53 % to 45 %). Mean over twelve sites: 44 % year-end,
+    48 % watch, 48 % for the best single season chosen after the fact.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only
