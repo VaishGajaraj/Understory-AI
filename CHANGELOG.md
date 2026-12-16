@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **What false alarms sit on.** `understory-hotspot-cover` reads
+  WorldCover 2020 under the watch's false alarms and sets the threshold
+  again on forest both Hansen and WorldCover agree on. In four forests
+  most strict false alarms are where the maps disagree, and agreement
+  raises Petén's recall at 1 % from 20 % to 33 %. Whitepaper section
+  4.51, finding 52 and a recipe row; the recipe moves to 4.52.
+
 - **Where false alarms fall.** `understory-false-alarm-hotspots` counts
   how many 1 km and 5 km blocks hold half the watch's false alarms,
   against chance. At eleven sites they crowd 2–9 times more than

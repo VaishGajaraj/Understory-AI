@@ -587,6 +587,13 @@ earlier seasons.
     blocks, 2.3–8.7 times fewer blocks than chance, and at 0.1 % half
     sit in 8–74 blocks. The Congo basin's are spread almost as chance
     would spread them (1.2–1.3 times) (`false-alarm-hotspots.json`).
+66. **Many false alarms are where the forest maps disagree.** In Petén,
+    the Mosquitia, the Chiquitania and Central Kalimantan, 16–70 % of
+    the 1 % false alarms sit on Hansen stable forest that WorldCover
+    2020 maps as open, against 0.4–5.2 % of the stable forest. Setting
+    the threshold on forest both maps agree on takes Petén's recall at
+    1 % from 20 % to 33 % and the Mosquitia's from 40 % to 49 %
+    (`hotspot-cover.json`).
 
 ## What this means for the detector
 
