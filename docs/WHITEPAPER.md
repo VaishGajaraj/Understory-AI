@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.36.
+can start with the recipe in section 4.37.
 
 ## Abstract
 
@@ -233,6 +233,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     measurable only in boreal forest and leaf-off seasons, at 6–14 or
     38–48 days, and the fit now refuses a decay time where a class is at
     the floor, after first giving meaningless values there (section 4.35).
+37. With 9 km ranges on each design choice, adding 12-day coherence to a
+    VH backscatter watch gains 2–28 points at eight of twelve sites with
+    every range clear of zero, and costs points only in Petén. Neither
+    signal is better everywhere: each wins clearly at five or seven
+    sites, and using both gives up 2 points on average against the
+    better one chosen after the fact (section 4.36).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community seven
@@ -2418,9 +2424,79 @@ tropics. The prior sets are in `priors/c-band-gssic-2020/`, one per
 site, and the summary is `results/public-coherence/cband-priors.json`,
 written by `understory-cband-priors`.
 
-### 4.36 Putting it together: a recipe, and what each choice costs
+### 4.36 Which of the watch's design choices hold?
 
-Sections 4.1–4.35 each answered one question. Together they give a recipe
+Section 4.32 put honest ranges on two headline recalls; the choices
+that built the watch were each reported as a single number. We put the
+same 9 km block-bootstrap ranges on the recall gain behind four of them,
+at all twelve sites: watching every season instead of reading
+September–November (section 4.10), backscatter instead of coherence
+(sections 4.5 and 4.17), and adding each signal to the other (section
+4.17). The scores are the section 4.17 ones, every threshold is reset to
+1 % false alarms on each draw's stable forest, and each gain is paired
+on the same 200 draws. A choice is called held where its whole 95 %
+range is above zero, reversed where it is below, and open where it
+spans zero. Recall at 1 % false alarms, and the gain from adding
+coherence to a backscatter watch with its range [REAL]:
+
+| Site | Coherence watch | VH-drop watch | Both watch | Adding coherence to backscatter |
+|---|---|---|---|---|
+| Pará, Brazil | 83 % | 89 % | 92 % | +2 (+2 to +3) |
+| Oregon Coast Range | 66 % | 34 % | 60 % | +27 (+23 to +31) |
+| Virginia | 64 % | 57 % | 67 % | +10 (+8 to +13) |
+| Riau, Sumatra | 57 % | 36 % | 43 % | +7 (+3 to +11) |
+| Central Kalimantan | 58 % | 47 % | 58 % | +11 (+5 to +15) |
+| Congo basin, DR Congo | 22 % | 59 % | 61 % | +3 (0 to +4) |
+| Chiquitania, Bolivia | 34 % | 81 % | 80 % | −1 (−4 to +2) |
+| Alberta, boreal | 71 % | 48 % | 75 % | +28 (+21 to +37) |
+| Sweden, boreal | 45 % | 30 % | 42 % | +12 (+9 to +14) |
+| Georgia, pine | 39 % | 18 % | 39 % | +21 (+13 to +26) |
+| Mosquitia, Honduras | 22 % | 39 % | 40 % | 0 (−3 to +4) |
+| Petén, Guatemala | 9 % | 26 % | 20 % | −6 (−9 to −4) |
+
+| Choice | Held | Open | Reversed |
+|---|---|---|---|
+| Add coherence to a backscatter watch | 8 | 3 (Congo basin, Chiquitania, Mosquitia) | 1 (Petén) |
+| Add backscatter to a coherence watch | 5 | 5 | 2 (Oregon, Riau) |
+| Backscatter instead of coherence | 5 | 0 | 7 |
+| Watch every season, not only Sep–Nov | 4 (Riau, Congo basin, Mosquitia, Petén) | 7 | 1 (Sweden) |
+
+What this shows:
+
+- **Coherence earns its place beside backscatter.** Most radar
+  disturbance alerts read backscatter alone. Adding 12-day coherence to
+  a VH-drop watch, at the same 1 % false alarms, gains 2–28 points at
+  eight sites, with every range clear of zero: all the managed
+  temperate and boreal forest, and Pará, Riau and Central Kalimantan.
+  Where it adds nothing (the Congo basin, Chiquitania, Mosquitia) the
+  range includes zero, and only in Petén does it cost points, 4–9.
+- **Neither signal is the better one everywhere, and the gap is never
+  small.** At every site one signal beats the other with a range clear
+  of zero: coherence at seven, backscatter at five (Pará and the four
+  smallholder, fire and fallow forests). On average each finds 47 %,
+  the two together 56 %, and the better one chosen after the fact 58 %.
+  Using both gives up 2 points on average, and at most 14 (Riau), for not
+  having to know which forest one is in.
+- **Watching every season is a targeted gain, not a general one.** Its
+  gain over September–November coherence holds at the four sites
+  section 4.10 picked out, where loss is seasonal or small, is reversed
+  in Sweden (−12 to −4) and is open at the other seven. Section 4.10's
+  cost of 0–8 points where clearing is wholesale is within the ranges
+  everywhere but Sweden, where the cost is real.
+
+**What it means.** The two-signal watch is the right default for a
+region nobody has scored, because the better single signal is decided
+by the forest and a wrong guess costs 7–47 points; NISAR's coherence and
+backscatter together should be scored the same way, with these ranges,
+before either is dropped [PREDICTION, untested]. For a backscatter-only
+alert system the measured case is direct: at eight of twelve sites,
+coherence from the same passes adds clearings at no extra false alarms.
+The result is `results/public-coherence/finding-ranges.json`, written by
+`understory-finding-ranges`.
+
+### 4.37 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.36 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2451,6 +2527,7 @@ step measured on the twelve sites [REAL]:
 | Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal, everywhere unless the region has a known reason to differ, such as burned forest | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
 | Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
 | Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, ten of twelve sites fail; only Alberta passes for the whole year | 4.35 |
+| Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at eight sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
