@@ -70,6 +70,7 @@ understory-cloud-correction = "understory_core.cloud_correction:main"
 understory-patchy-cloud = "understory_core.patchy_cloud:main"
 understory-later-clearing = "understory_core.later_clearing:main"
 understory-dating-lag = "understory_core.dating_lag:main"
+understory-false-alarm-hotspots = "understory_core.false_alarm_hotspots:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

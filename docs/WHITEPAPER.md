@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.50.
+can start with the recipe in section 4.51.
 
 ## Abstract
 
@@ -312,6 +312,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     1.20 to 0.99 at 0.1 %, and moves other rates by 0.1 or less; 57–98 %
     of the false alarms are on forest with no loss through 2023
     (section 4.49).
+51. False alarms crowd. At eleven sites half of them sit in 1.3–6.2 %
+    of the 1 km forest blocks at 1 %, 2.3–8.7 times fewer than chance;
+    at 0.1 %, in 8–74 square kilometres per site. Only in the Congo
+    basin are they spread about as chance would spread them (section
+    4.50).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -558,6 +563,11 @@ What the real data has taught so far is mostly not obvious:
     matters at a strict rate where clearing is fast: at 0.1 % it takes
     Riau from 1.6 to 1.2 times the target and Alberta to 1.0, and moves
     other sites little (section 4.49).
+30. **Check false alarms where they crowd.** At eleven of twelve sites
+    half of a strict watch's false alarms sit in 8–74 square
+    kilometres. Checking those first finds what raises them and turns it
+    into a mask or an explanation; in rotating smallholder farmland like
+    the Congo basin's there is no such shortcut (section 4.50).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3512,9 +3522,71 @@ the canopy, the share of fall alerts on next year's loss may grow
 `results/public-coherence/dating-lag.json`, written by
 `understory-dating-lag`, which also gives the 1 % shares.
 
-### 4.50 Putting it together: a recipe, and what each choice costs
+### 4.50 Do false alarms come in hotspots a field team could check once?
 
-Sections 4.1–4.49 each answered one question. Together they give a recipe
+Section 4.49 found that most false alarms are on forest no one cut. What
+that costs a user depends on where they fall. If they are scattered,
+each is its own visit or image check. If they crowd into a few square
+kilometres, a team can check those places once, learn what raises the
+alarm there, and mask or explain the rest. We cut each site into square
+blocks about 1 km and 5 km across, keep blocks that are at least a
+quarter stable forest, and count how many blocks hold half of the
+watch's false alarms, taking the busiest first. We compare that with the
+same count when the same number of false alarms is placed at random on
+the same stable forest (20 draws); the ratio is how many times fewer
+blocks a team needs than chance would send it to [REAL]:
+
+| Site | 1 km blocks holding half the false alarms, at 1 % | Times fewer than chance, 1 km | Times fewer than chance, 5 km | 1 km blocks holding half, at 0.1 % (times fewer than chance) |
+|---|---|---|---|---|
+| Pará, Brazil | 382 of 7,288 (5.2 %) | 3.2× | 2.4× | 50 (4.0×) |
+| Oregon Coast Range | 269 of 6,213 (4.3 %) | 3.1× | 2.7× | 60 (2.6×) |
+| Virginia | 274 of 5,920 (4.6 %) | 3.0× | 3.0× | 74 (2.1×) |
+| Riau, Sumatra | 82 of 1,505 (5.5 %) | 2.4× | 2.2× | 8 (2.7×) |
+| Central Kalimantan | 403 of 6,540 (6.2 %) | 2.3× | 1.9× | 23 (6.8×) |
+| Congo basin, DR Congo | 1,682 of 10,216 (16.5 %) | 1.3× | 1.2× | 367 (1.2×) |
+| Chiquitania, Bolivia | 192 of 8,388 (2.3 %) | 7.3× | 6.7× | 56 (5.0×) |
+| Alberta, boreal | 142 of 5,761 (2.5 %) | 5.7× | 4.7× | 29 (5.4×) |
+| Sweden, boreal | 112 of 5,444 (2.1 %) | 5.2× | 3.9× | 23 (3.5×) |
+| Georgia, pine | 42 of 1,471 (2.9 %) | 4.8× | 2.4× | 15 (2.1×) |
+| Mosquitia, Honduras | 102 of 4,915 (2.1 %) | 6.2× | 3.1× | 21 (3.2×) |
+| Petén, Guatemala | 63 of 4,732 (1.3 %) | 8.7× | 4.1× | 12 (5.0×) |
+
+False alarms are 730–11,489 cells per site at 1 % and 43–999 at 0.1 %,
+counted inside the kept blocks.
+
+What this shows:
+
+- **At eleven sites false alarms crowd.** Half of them sit in 1.3–6.2 %
+  of the 1 km forest blocks at 1 %, 2.3–8.7 times fewer blocks than
+  chance. At 0.1 % half sit in 8–74 square kilometres per site, 2.1–6.8
+  times fewer than chance.
+- **They crowd most in dry, boreal and Central American forest.** In
+  the Chiquitania, Petén, the Mosquitia, Alberta and Sweden half of the
+  1 % false alarms sit in 5–9 times fewer blocks than chance, against
+  2.3–3.2 times in Pará, Riau and Central Kalimantan. Crowding at the
+  5 km scale too (1.9–6.7 times) means the hotspots are patches of
+  landscape, not single odd cells.
+- **The Congo basin is the exception.** Its false alarms are spread
+  almost as chance would spread them (1.2–1.3 times), across a sixth of
+  its blocks. This fits farmland that rotates through fallow across the
+  whole landscape (sections 4.13 and 4.22) [inferred].
+
+**What it means.** At most sites a team checking the watch's false
+alarms can start with the 8–74 square kilometres that hold half of them
+at 0.1 %, and what it learns there, whatever the cause turns out to be,
+can become a mask or an explanation for the rest. We have not checked
+what raises them.
+In the Congo basin no such shortcut exists. Whether the same places
+raise false alarms every year, which would make a mask learned this
+year work next year, needs a second year of data and is untested
+[PREDICTION, untested]. The result is
+`results/public-coherence/false-alarm-hotspots.json`, written by
+`understory-false-alarm-hotspots`, which also gives the 5 km counts at
+both rates.
+
+### 4.51 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.50 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -3556,6 +3628,7 @@ step measured on the twelve sites [REAL]:
 | Checking labels | Rank the labelled sample with the watch and check the top 64 times the cells the threshold sets aside on this year's images | Mean recall at 0.1 % 32 % against 35 % with every label checked; about 1,000 of 16,000 cells checked | Partly cleared cells a checker misses keep the threshold up in Pará, Kalimantan and Riau | 4.44 |
 | Cloud in the check | Never keep a checked label that could not be seen as stable; drop it, and scale the rate by the share of checked cells that could be seen | Keeps a 0.1 % rate's recall | Keeping a quarter of them unseen drops mean recall from 32 % to 13 %; dropping them without the correction overshoots the rate 1.3–2.6 times; with it, 32 % recall at 0.7–1.4 times the target, though wide cloud patches let one year land at up to 2.6 times | 4.45–4.47 |
 | Validating a year | Score against forest standing at the year's end, counting fall alerts on next year's optical loss as hits, and report how far that moves the rate | Riau 1.6 to 1.2 and Alberta 1.2 to 1.0 times the target at 0.1 % | Nothing elsewhere; 57–98 % of false alarms are on forest with no loss through 2023 | 4.49 |
+| Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

@@ -1,0 +1,627 @@
+{
+  "score": "two-signal watch (section 4.17), threshold on Hansen stable forest",
+  "blocks": "squares of 11 cells (1 km), 55 cells (5 km), kept if at least 25% stable forest",
+  "random": "same count of false alarms on the same stable forest, 20 draws",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "stable forest cells": 746400,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.9157,
+          "1 km": {
+            "blocks": 7288,
+            "false alarms in them": 5903,
+            "blocks holding half the false alarms": 382,
+            "the same, placed at random": 1226.2,
+            "share of blocks holding half": 0.0524,
+            "crowding": 3.21,
+            "blocks with no false alarm": 0.671
+          },
+          "5 km": {
+            "blocks": 321,
+            "false alarms in them": 5008,
+            "blocks holding half the false alarms": 43,
+            "the same, placed at random": 105.0,
+            "share of blocks holding half": 0.134,
+            "crowding": 2.443,
+            "blocks with no false alarm": 0.0561
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.7976,
+          "1 km": {
+            "blocks": 7288,
+            "false alarms in them": 423,
+            "blocks holding half the false alarms": 50,
+            "the same, placed at random": 199.9,
+            "share of blocks holding half": 0.0069,
+            "crowding": 3.999,
+            "blocks with no false alarm": 0.9662
+          },
+          "5 km": {
+            "blocks": 321,
+            "false alarms in them": 393,
+            "blocks holding half the false alarms": 18,
+            "the same, placed at random": 64.6,
+            "share of blocks holding half": 0.0561,
+            "crowding": 3.589,
+            "blocks with no false alarm": 0.5794
+          }
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "stable forest cells": 521420,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.6179,
+          "1 km": {
+            "blocks": 6213,
+            "false alarms in them": 3558,
+            "blocks holding half the false alarms": 269,
+            "the same, placed at random": 842.9,
+            "share of blocks holding half": 0.0433,
+            "crowding": 3.133,
+            "blocks with no false alarm": 0.7822
+          },
+          "5 km": {
+            "blocks": 280,
+            "false alarms in them": 3043,
+            "blocks holding half the false alarms": 33,
+            "the same, placed at random": 88.0,
+            "share of blocks holding half": 0.1179,
+            "crowding": 2.667,
+            "blocks with no false alarm": 0.175
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.1486,
+          "1 km": {
+            "blocks": 6213,
+            "false alarms in them": 336,
+            "blocks holding half the false alarms": 60,
+            "the same, placed at random": 158.6,
+            "share of blocks holding half": 0.0097,
+            "crowding": 2.643,
+            "blocks with no false alarm": 0.9657
+          },
+          "5 km": {
+            "blocks": 280,
+            "false alarms in them": 299,
+            "blocks holding half the false alarms": 20,
+            "the same, placed at random": 55.1,
+            "share of blocks holding half": 0.0714,
+            "crowding": 2.755,
+            "blocks with no false alarm": 0.6214
+          }
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "stable forest cells": 443776,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.6692,
+          "1 km": {
+            "blocks": 5920,
+            "false alarms in them": 3620,
+            "blocks holding half the false alarms": 274,
+            "the same, placed at random": 820.6,
+            "share of blocks holding half": 0.0463,
+            "crowding": 2.995,
+            "blocks with no false alarm": 0.7458
+          },
+          "5 km": {
+            "blocks": 252,
+            "false alarms in them": 3454,
+            "blocks holding half the false alarms": 27,
+            "the same, placed at random": 82.0,
+            "share of blocks holding half": 0.1071,
+            "crowding": 3.037,
+            "blocks with no false alarm": 0.0595
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.4411,
+          "1 km": {
+            "blocks": 5920,
+            "false alarms in them": 337,
+            "blocks holding half the false alarms": 74,
+            "the same, placed at random": 158.7,
+            "share of blocks holding half": 0.0125,
+            "crowding": 2.144,
+            "blocks with no false alarm": 0.9591
+          },
+          "5 km": {
+            "blocks": 252,
+            "false alarms in them": 329,
+            "blocks holding half the false alarms": 25,
+            "the same, placed at random": 52.0,
+            "share of blocks holding half": 0.0992,
+            "crowding": 2.08,
+            "blocks with no false alarm": 0.504
+          }
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "stable forest cells": 138295,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.4296,
+          "1 km": {
+            "blocks": 1505,
+            "false alarms in them": 730,
+            "blocks holding half the false alarms": 82,
+            "the same, placed at random": 199.8,
+            "share of blocks holding half": 0.0545,
+            "crowding": 2.437,
+            "blocks with no false alarm": 0.7641
+          },
+          "5 km": {
+            "blocks": 53,
+            "false alarms in them": 468,
+            "blocks holding half the false alarms": 8,
+            "the same, placed at random": 17.8,
+            "share of blocks holding half": 0.1509,
+            "crowding": 2.219,
+            "blocks with no false alarm": 0.1132
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.2521,
+          "1 km": {
+            "blocks": 1505,
+            "false alarms in them": 43,
+            "blocks holding half the false alarms": 8,
+            "the same, placed at random": 21.2,
+            "share of blocks holding half": 0.0053,
+            "crowding": 2.656,
+            "blocks with no false alarm": 0.9807
+          },
+          "5 km": {
+            "blocks": 53,
+            "false alarms in them": 15,
+            "blocks holding half the false alarms": 3,
+            "the same, placed at random": 6.2,
+            "share of blocks holding half": 0.0566,
+            "crowding": 2.05,
+            "blocks with no false alarm": 0.8302
+          }
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "stable forest cells": 557214,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.5785,
+          "1 km": {
+            "blocks": 6540,
+            "false alarms in them": 4135,
+            "blocks holding half the false alarms": 403,
+            "the same, placed at random": 917.3,
+            "share of blocks holding half": 0.0616,
+            "crowding": 2.276,
+            "blocks with no false alarm": 0.6809
+          },
+          "5 km": {
+            "blocks": 283,
+            "false alarms in them": 3380,
+            "blocks holding half the false alarms": 48,
+            "the same, placed at random": 90.8,
+            "share of blocks holding half": 0.1696,
+            "crowding": 1.891,
+            "blocks with no false alarm": 0.0106
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.4024,
+          "1 km": {
+            "blocks": 6540,
+            "false alarms in them": 332,
+            "blocks holding half the false alarms": 23,
+            "the same, placed at random": 156.3,
+            "share of blocks holding half": 0.0035,
+            "crowding": 6.798,
+            "blocks with no false alarm": 0.9725
+          },
+          "5 km": {
+            "blocks": 283,
+            "false alarms in them": 248,
+            "blocks holding half the false alarms": 14,
+            "the same, placed at random": 48.2,
+            "share of blocks holding half": 0.0495,
+            "crowding": 3.446,
+            "blocks with no false alarm": 0.6608
+          }
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "stable forest cells": 1167177,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.6149,
+          "1 km": {
+            "blocks": 10216,
+            "false alarms in them": 11489,
+            "blocks holding half the false alarms": 1682,
+            "the same, placed at random": 2136.9,
+            "share of blocks holding half": 0.1646,
+            "crowding": 1.27,
+            "blocks with no false alarm": 0.4011
+          },
+          "5 km": {
+            "blocks": 406,
+            "false alarms in them": 10606,
+            "blocks holding half the false alarms": 128,
+            "the same, placed at random": 158.9,
+            "share of blocks holding half": 0.3153,
+            "crowding": 1.242,
+            "blocks with no false alarm": 0.0
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.4563,
+          "1 km": {
+            "blocks": 10216,
+            "false alarms in them": 999,
+            "blocks holding half the false alarms": 367,
+            "the same, placed at random": 451.3,
+            "share of blocks holding half": 0.0359,
+            "crowding": 1.23,
+            "blocks with no false alarm": 0.9152
+          },
+          "5 km": {
+            "blocks": 406,
+            "false alarms in them": 902,
+            "blocks holding half the false alarms": 86,
+            "the same, placed at random": 106.5,
+            "share of blocks holding half": 0.2118,
+            "crowding": 1.238,
+            "blocks with no false alarm": 0.1773
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "stable forest cells": 808317,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.7956,
+          "1 km": {
+            "blocks": 8388,
+            "false alarms in them": 6716,
+            "blocks holding half the false alarms": 192,
+            "the same, placed at random": 1392.8,
+            "share of blocks holding half": 0.0229,
+            "crowding": 7.254,
+            "blocks with no false alarm": 0.8273
+          },
+          "5 km": {
+            "blocks": 357,
+            "false alarms in them": 6578,
+            "blocks holding half the false alarms": 18,
+            "the same, placed at random": 120.8,
+            "share of blocks holding half": 0.0504,
+            "crowding": 6.714,
+            "blocks with no false alarm": 0.3193
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.6333,
+          "1 km": {
+            "blocks": 8388,
+            "false alarms in them": 602,
+            "blocks holding half the false alarms": 56,
+            "the same, placed at random": 280.2,
+            "share of blocks holding half": 0.0067,
+            "crowding": 5.004,
+            "blocks with no false alarm": 0.9684
+          },
+          "5 km": {
+            "blocks": 357,
+            "false alarms in them": 594,
+            "blocks holding half the false alarms": 12,
+            "the same, placed at random": 79.8,
+            "share of blocks holding half": 0.0336,
+            "crowding": 6.654,
+            "blocks with no false alarm": 0.7087
+          }
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "stable forest cells": 437781,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.7527,
+          "1 km": {
+            "blocks": 5761,
+            "false alarms in them": 3442,
+            "blocks holding half the false alarms": 142,
+            "the same, placed at random": 813.4,
+            "share of blocks holding half": 0.0246,
+            "crowding": 5.728,
+            "blocks with no false alarm": 0.8426
+          },
+          "5 km": {
+            "blocks": 245,
+            "false alarms in them": 2970,
+            "blocks holding half the false alarms": 18,
+            "the same, placed at random": 84.7,
+            "share of blocks holding half": 0.0735,
+            "crowding": 4.706,
+            "blocks with no false alarm": 0.2694
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.5312,
+          "1 km": {
+            "blocks": 5761,
+            "false alarms in them": 334,
+            "blocks holding half the false alarms": 29,
+            "the same, placed at random": 156.7,
+            "share of blocks holding half": 0.005,
+            "crowding": 5.403,
+            "blocks with no false alarm": 0.9741
+          },
+          "5 km": {
+            "blocks": 245,
+            "false alarms in them": 355,
+            "blocks holding half the false alarms": 10,
+            "the same, placed at random": 54.7,
+            "share of blocks holding half": 0.0408,
+            "crowding": 5.47,
+            "blocks with no false alarm": 0.702
+          }
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "stable forest cells": 382274,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.4203,
+          "1 km": {
+            "blocks": 5444,
+            "false alarms in them": 1633,
+            "blocks holding half the false alarms": 112,
+            "the same, placed at random": 576.8,
+            "share of blocks holding half": 0.0206,
+            "crowding": 5.15,
+            "blocks with no false alarm": 0.8815
+          },
+          "5 km": {
+            "blocks": 244,
+            "false alarms in them": 1488,
+            "blocks holding half the false alarms": 21,
+            "the same, placed at random": 81.3,
+            "share of blocks holding half": 0.0861,
+            "crowding": 3.874,
+            "blocks with no false alarm": 0.1967
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.102,
+          "1 km": {
+            "blocks": 5444,
+            "false alarms in them": 166,
+            "blocks holding half the false alarms": 23,
+            "the same, placed at random": 80.0,
+            "share of blocks holding half": 0.0042,
+            "crowding": 3.478,
+            "blocks with no false alarm": 0.9831
+          },
+          "5 km": {
+            "blocks": 244,
+            "false alarms in them": 130,
+            "blocks holding half the false alarms": 9,
+            "the same, placed at random": 36.0,
+            "share of blocks holding half": 0.0369,
+            "crowding": 4.0,
+            "blocks with no false alarm": 0.8156
+          }
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "stable forest cells": 155141,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.3881,
+          "1 km": {
+            "blocks": 1471,
+            "false alarms in them": 910,
+            "blocks holding half the false alarms": 42,
+            "the same, placed at random": 200.9,
+            "share of blocks holding half": 0.0286,
+            "crowding": 4.785,
+            "blocks with no false alarm": 0.8328
+          },
+          "5 km": {
+            "blocks": 20,
+            "false alarms in them": 347,
+            "blocks holding half the false alarms": 3,
+            "the same, placed at random": 7.2,
+            "share of blocks holding half": 0.15,
+            "crowding": 2.417,
+            "blocks with no false alarm": 0.3
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.1543,
+          "1 km": {
+            "blocks": 1471,
+            "false alarms in them": 66,
+            "blocks holding half the false alarms": 15,
+            "the same, placed at random": 30.8,
+            "share of blocks holding half": 0.0102,
+            "crowding": 2.053,
+            "blocks with no false alarm": 0.9674
+          },
+          "5 km": {
+            "blocks": 20,
+            "false alarms in them": 33,
+            "blocks holding half the false alarms": 3,
+            "the same, placed at random": 5.3,
+            "share of blocks holding half": 0.15,
+            "crowding": 1.767,
+            "blocks with no false alarm": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "stable forest cells": 450356,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.3951,
+          "1 km": {
+            "blocks": 4915,
+            "false alarms in them": 2206,
+            "blocks holding half the false alarms": 102,
+            "the same, placed at random": 627.8,
+            "share of blocks holding half": 0.0208,
+            "crowding": 6.155,
+            "blocks with no false alarm": 0.856
+          },
+          "5 km": {
+            "blocks": 200,
+            "false alarms in them": 1334,
+            "blocks holding half the false alarms": 18,
+            "the same, placed at random": 55.5,
+            "share of blocks holding half": 0.09,
+            "crowding": 3.083,
+            "blocks with no false alarm": 0.14
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.1247,
+          "1 km": {
+            "blocks": 4915,
+            "false alarms in them": 137,
+            "blocks holding half the false alarms": 21,
+            "the same, placed at random": 66.8,
+            "share of blocks holding half": 0.0043,
+            "crowding": 3.181,
+            "blocks with no false alarm": 0.9843
+          },
+          "5 km": {
+            "blocks": 200,
+            "false alarms in them": 99,
+            "blocks holding half the false alarms": 5,
+            "the same, placed at random": 25.6,
+            "share of blocks holding half": 0.025,
+            "crowding": 5.11,
+            "blocks with no false alarm": 0.84
+          }
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "stable forest cells": 502943,
+      "rates": [
+        {
+          "false alarm rate": 0.01,
+          "2020 clearings found": 0.1978,
+          "1 km": {
+            "blocks": 4732,
+            "false alarms in them": 1664,
+            "blocks holding half the false alarms": 63,
+            "the same, placed at random": 548.5,
+            "share of blocks holding half": 0.0133,
+            "crowding": 8.706,
+            "blocks with no false alarm": 0.9079
+          },
+          "5 km": {
+            "blocks": 167,
+            "false alarms in them": 768,
+            "blocks holding half the false alarms": 12,
+            "the same, placed at random": 49.4,
+            "share of blocks holding half": 0.0719,
+            "crowding": 4.112,
+            "blocks with no false alarm": 0.503
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "2020 clearings found": 0.0342,
+          "1 km": {
+            "blocks": 4732,
+            "false alarms in them": 124,
+            "blocks holding half the false alarms": 12,
+            "the same, placed at random": 60.3,
+            "share of blocks holding half": 0.0025,
+            "crowding": 5.025,
+            "blocks with no false alarm": 0.9886
+          },
+          "5 km": {
+            "blocks": 167,
+            "false alarms in them": 46,
+            "blocks holding half the false alarms": 4,
+            "the same, placed at random": 16.5,
+            "share of blocks holding half": 0.024,
+            "crowding": 4.125,
+            "blocks with no false alarm": 0.8862
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

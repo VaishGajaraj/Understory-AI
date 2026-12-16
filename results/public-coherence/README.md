@@ -582,6 +582,11 @@ earlier seasons.
     target at 0.1 %, and moves the other sites by 0.1 or less; 57–98 %
     of the false alarms are on forest with no loss through 2023
     (`dating-lag.json`).
+65. **False alarms crowd into a few square kilometres.** At eleven sites
+    half of the 1 % false alarms sit in 1.3–6.2 % of the 1 km forest
+    blocks, 2.3–8.7 times fewer blocks than chance, and at 0.1 % half
+    sit in 8–74 blocks. The Congo basin's are spread almost as chance
+    would spread them (1.2–1.3 times) (`false-alarm-hotspots.json`).
 
 ## What this means for the detector
 
