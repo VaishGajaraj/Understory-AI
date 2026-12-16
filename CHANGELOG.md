@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Decay-time grade.** `understory-decay-grade` reads the coherence
+  data set's fitted decay time, long-term coherence and fit error in
+  the season each section 4.19 alert was raised, and grades alerts by
+  decay time (whitepaper section 4.59, finding 60, lesson 35). At eight
+  sites the high grade is 71–98 % clearing; at four smallholder and
+  fire frontiers it does not help. The recipe is now section 4.60.
 - **Confirmed alerts.** `understory-confirm-watch` grades the section
   4.19 watch's alerts by whether a later 2020 season still shows the
   change (whitepaper section 4.58, finding 59, lesson 34). Most false
