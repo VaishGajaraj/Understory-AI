@@ -4375,6 +4375,259 @@
       }
     }
   },
+  "detection": {
+    "interval_days": 12,
+    "baseline_season": "winter",
+    "positive": "cut-during-2020",
+    "seasons": {
+      "spring": {
+        "level": {
+          "stable-forest": {
+            "n_positive": 23318,
+            "n_negative": 746400,
+            "auc": 0.6664,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.07,
+                "false_alarm_rate": 0.00395,
+                "recall": 0.1379
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.09,
+                "false_alarm_rate": 0.00069,
+                "recall": 0.0545
+              }
+            ]
+          },
+          "forest-cut-later": {
+            "n_positive": 23318,
+            "n_negative": 31736,
+            "auc": 0.6345,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.07,
+                "false_alarm_rate": 0.00763,
+                "recall": 0.1379
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.09,
+                "false_alarm_rate": 0.00076,
+                "recall": 0.0545
+              }
+            ]
+          }
+        },
+        "change": {
+          "stable-forest": {
+            "n_positive": 23318,
+            "n_negative": 746400,
+            "auc": 0.5857,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.04,
+                "false_alarm_rate": 0.00637,
+                "recall": 0.1074
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.05,
+                "false_alarm_rate": 0.00021,
+                "recall": 0.0431
+              }
+            ]
+          },
+          "forest-cut-later": {
+            "n_positive": 23318,
+            "n_negative": 31736,
+            "auc": 0.6196,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.04,
+                "false_alarm_rate": 0.0063,
+                "recall": 0.1074
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.05,
+                "false_alarm_rate": 0.00054,
+                "recall": 0.0431
+              }
+            ]
+          }
+        }
+      },
+      "summer": {
+        "level": {
+          "stable-forest": {
+            "n_positive": 23318,
+            "n_negative": 746400,
+            "auc": 0.8532,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.08,
+                "false_alarm_rate": 0.00612,
+                "recall": 0.3936
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.13,
+                "false_alarm_rate": 0.00096,
+                "recall": 0.0855
+              }
+            ]
+          },
+          "forest-cut-later": {
+            "n_positive": 23318,
+            "n_negative": 31736,
+            "auc": 0.8227,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.08,
+                "false_alarm_rate": 0.00882,
+                "recall": 0.3936
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.12,
+                "false_alarm_rate": 0.00072,
+                "recall": 0.1225
+              }
+            ]
+          }
+        },
+        "change": {
+          "stable-forest": {
+            "n_positive": 23318,
+            "n_negative": 746400,
+            "auc": 0.7839,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.04,
+                "false_alarm_rate": 0.00615,
+                "recall": 0.3653
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.07,
+                "false_alarm_rate": 0.00098,
+                "recall": 0.1962
+              }
+            ]
+          },
+          "forest-cut-later": {
+            "n_positive": 23318,
+            "n_negative": 31736,
+            "auc": 0.7925,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.04,
+                "false_alarm_rate": 0.0069,
+                "recall": 0.3653
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.06,
+                "false_alarm_rate": 0.00082,
+                "recall": 0.2358
+              }
+            ]
+          }
+        }
+      },
+      "fall": {
+        "level": {
+          "stable-forest": {
+            "n_positive": 23318,
+            "n_negative": 746400,
+            "auc": 0.9717,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.07,
+                "false_alarm_rate": 0.00386,
+                "recall": 0.8135
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.1,
+                "false_alarm_rate": 0.00099,
+                "recall": 0.6172
+              }
+            ]
+          },
+          "forest-cut-later": {
+            "n_positive": 23318,
+            "n_negative": 31736,
+            "auc": 0.9631,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.08,
+                "false_alarm_rate": 0.0063,
+                "recall": 0.7528
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.12,
+                "false_alarm_rate": 0.00082,
+                "recall": 0.4817
+              }
+            ]
+          }
+        },
+        "change": {
+          "stable-forest": {
+            "n_positive": 23318,
+            "n_negative": 746400,
+            "auc": 0.9401,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.03,
+                "false_alarm_rate": 0.00929,
+                "recall": 0.8058
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.05,
+                "false_alarm_rate": 0.00049,
+                "recall": 0.6592
+              }
+            ]
+          },
+          "forest-cut-later": {
+            "n_positive": 23318,
+            "n_negative": 31736,
+            "auc": 0.9418,
+            "operating_points": [
+              {
+                "target_false_alarm_rate": 0.01,
+                "threshold": 0.04,
+                "false_alarm_rate": 0.0092,
+                "recall": 0.7658
+              },
+              {
+                "target_false_alarm_rate": 0.001,
+                "threshold": 0.07,
+                "false_alarm_rate": 0.00069,
+                "recall": 0.5276
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sources": {
     "coherence": {
       "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",

@@ -1,0 +1,356 @@
+# Understory: an open benchmark for forest disturbance from repeat-pass radar coherence
+
+*Working paper, draft of 16 December 2026. Apache-2.0 code; results CC BY 4.0
+where the source data allows.*
+
+## How to read this paper
+
+Every result here carries one of three tags, and the tag is part of the
+result:
+
+- **[REAL]** measured on real satellite data that anyone can download
+  without a sign-in. Today that means C-band (Sentinel-1) coherence, not
+  NISAR.
+- **[SYNTHETIC]** measured on scenes this repository generates. These test
+  that the code does what it claims. They say nothing about any real forest,
+  and the scoring code refuses to give them a pass or fail verdict.
+- **[PREDICTION]** a number derived from a model and not yet measured. Each
+  one says what measurement would confirm or reject it.
+
+Nothing in this paper has been measured on NISAR data yet. Section 8 says
+why and what it would take.
+
+## Abstract
+
+NISAR, the NASA–ISRO L-band radar launched in 2025, will image almost every
+forest on Earth every 12 days, through cloud, and its mission requirements
+include mapping the area of forest disturbance at the hectare scale every
+year. Understory is an open, reproducible test bench for one way of doing
+that: watching repeat-pass interferometric coherence for changes that
+natural decorrelation does not explain. It contains a data pipeline, two
+detectors, a scoring harness with pre-registered kill criteria, a labelled
+event library, a capacity harness and paper tooling.
+
+On real, public C-band coherence over 1.8 million forest cells at three
+sites (tropical moist forest in Pará, Brazil; conifer forest in the Oregon
+Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
+
+1. Closed forest at C-band is already at the coherence estimator floor
+   after 12 days in the growing season (mean 0.04–0.08). There is no
+   coherence left for a clearing to lose.
+2. Clearing *raises* coherence. Cells cleared during 2020 are more coherent
+   than both stable forest and forest of the same kind cleared two years
+   later.
+3. By the end of the clearing year, one 12-day seasonal coherence value
+   separates 2020 clearings from stable forest with an area under the ROC
+   curve of 0.96–0.97 at all three sites, finding 62–81 % of cleared cells
+   while flagging at most 1 % of stable-forest cells.
+4. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
+   Virginia against 0.07 in summer), so a single forest baseline would read
+   the season as a change.
+
+These findings changed the software: the main detector now looks for a
+rise in coherence as well as a fall. They also give the NISAR community two
+things it can use before NISAR results exist: a public C-band comparison
+point at close to the hectare scale and the 50 %-canopy threshold that
+NISAR's disturbance requirement uses, and a testable prediction of how much
+more slowly forest should decorrelate at L-band.
+
+## 1. The problem
+
+Optical satellites cannot see through cloud, which covers tropical forest
+for much of the year, and they see the canopy, not the ground beneath it.
+Radar sees through cloud. Repeat-pass interferometric coherence, γ, measures
+how similar the radar echo from a ground cell is between two passes, from 0
+(nothing in common) to 1 (unchanged). Bare rock stays near 1; water and
+moving canopy fall towards 0; a disturbance changes the scatterers and so
+changes γ.
+
+The difficulty is that forests decorrelate on their own. Wind moves leaves
+and branches, rain and dew change the dielectric constant, and the pair's
+geometry and time span set a ceiling before the ground does anything. A
+detector has to tell "this cell changed more than its kind of forest
+changes in 12 days" from "this was a windy fortnight" or "this pair was 24
+days apart".
+
+NISAR's L-band (24 cm) wavelength is about four times C-band's (5.6 cm).
+Longer waves interact with larger, steadier parts of the tree and penetrate
+further, so L-band coherence over forest should stay higher for longer.
+Whether it stays high enough, often enough, to support a 12-day disturbance
+alert is the open question this project is built to answer.
+
+## 2. What the code does
+
+The repository is a monorepo with four Python packages and a TypeScript
+viewer.
+
+| Part | What it does |
+|---|---|
+| `understory-core` | Finds and downloads NISAR GUNW products from ASF, builds per-AOI coherence stacks with each pair's perpendicular baseline and time span, tiles and caches them. Holds the decorrelation model (`decorrelation.py`) and the public-data analysis behind every [REAL] result here (`public_coherence.py`). |
+| `understory-detect` | Two detectors behind one interface, the scoring harness, the kill criteria, synthetic scene generators, injection tests and paper figures. |
+| `understory-labels` | A versioned schema for disturbance events (polygon, date window, type, source, confidence), with importers for INPE DETER and OPERA DIST and a validator. |
+| `understory-perf` | A load harness that replays a 12-day cycle's work at real NISAR dimensions and reports whether it finishes before the next cycle. |
+| `apps/viewer` | Reads benchmark reports and shows the triage queue, map and kill-criteria table. |
+
+**Detectors.**
+
+- `v0-filters` compares each pixel with its own rolling median and flags
+  persistent, spatially coherent drops. It treats a 24-day pair or a large
+  baseline as an anomaly everywhere, so a scene guard then discards the
+  pass.
+- `v1-physics` first predicts what each pair *should* cost: a geometric
+  factor from the perpendicular baseline times an exponential temporal
+  factor from the time span. It divides the history by that prediction to
+  estimate each pixel's own ceiling, then scores
+  `z = (γ_pred − γ_obs) / σ_null`. Here σ_null is the analytic spread of the
+  coherence estimator for the stack's number of looks, widened for the
+  ceiling estimate and for weather. Since version 0.2.0 it takes
+  `direction: loss | gain | both`; `gain` and `both` exist because of the
+  real result in section 4.
+
+**Scoring and kill criteria.** The harness matches detected events to
+labelled ones and reports event precision, recall, latency and the minimum
+detectable size. Three kill criteria were written down before any real
+result: precision, minimum detectable event size, and lead time over optical
+alerts. A run on synthetic data reports `SYNTHETIC` for each of them, with
+the pass or fail it *would* have given kept only as a debugging aid, so a
+synthetic benchmark can never be read as evidence for the thesis.
+
+**Reproducibility.** Every figure reads reports, never stacks, and records
+the sha256 of what it read. `make paper` writes the figures and Croissant
+1.0 metadata for the benchmark suite; the same reports give byte-identical
+figures on any machine.
+
+## 3. Data
+
+| Source | Band | Used for | Sign-in |
+|---|---|---|---|
+| Global Seasonal Sentinel-1 Interferometric Coherence (Kellndorfer et al. 2022) | C, VV | Seasonal median coherence at 6–48 days, Dec 2019–Nov 2020, 3″ grid, with a per-pixel decay fit | None |
+| ESA WorldCover 2020 v100 | — | Land-cover class per cell (majority of 10 m pixels) | None |
+| Hansen et al. Global Forest Change v1.11 | — | 2000 tree cover and year of loss per 30 m pixel, aggregated per cell | None |
+| NISAR L2 GUNW (ASF) | L | The real benchmark | NASA Earthdata |
+| OPERA DIST-ALERT-S1 | C | A reference detector to compare against | NASA Earthdata |
+
+Every [REAL] number below comes from the first three rows, through
+`uv run understory-public-coherence`, and is stored in
+[`results/public-coherence/`](../results/public-coherence).
+
+## 4. Real results at C-band [REAL]
+
+**Method.** For each 1° × 1° site, every 3-arcsecond cell (about 93 m by
+93 m × cos latitude; 0.6–0.9 ha at these sites) is labelled with its land
+cover and its forest-loss history:
+
+- `stable-forest`: at least 70 % canopy in 2000 and no loss through 2023;
+- `cut-during-2020`: closed forest with at least half its area lost in 2020;
+- `forest-cut-later`: closed forest with at least half lost in 2022–23.
+  This is still forest during the coherence year, in the kinds of places
+  people clear, and is the control.
+
+The control matters. Clearings happen near roads and edges, where coherence
+may differ anyway. Comparing 2020 clearings with places cleared two years
+later isolates the clearing from the place.
+
+### 4.1 Clearing raises coherence
+
+Mean 12-day coherence (share of cells above 0.2 in brackets):
+
+| Site | Season | Stable forest | Control | Cleared in 2020 |
+|---|---|---|---|---|
+| Pará, Brazil | Dec–Feb | 0.040 | 0.044 (0 %) | 0.044 (0 %) |
+| | Sep–Nov | 0.040 | 0.043 (0 %) | **0.135 (14 %)** |
+| Oregon Coast Range | Dec–Feb | 0.069 | 0.070 (2 %) | 0.130 (18 %) |
+| | Sep–Nov | 0.057 | 0.055 (0.1 %) | **0.186 (36 %)** |
+| Virginia | Dec–Feb | 0.229 | 0.199 (41 %) | 0.232 (50 %) |
+| | Sep–Nov | 0.102 | 0.102 (0.8 %) | **0.269 (70 %)** |
+
+Cells (stable / control / cleared): Pará 746,400 / 31,736 / 23,318;
+Oregon 521,420 / 20,182 / 9,702; Virginia 443,776 / 13,825 / 7,960. A fourth
+site in the Sierra Madre Occidental had only 32 cells cleared in 2020 and is
+left out of every contrast.
+
+The control matches stable forest, so the contrast is the clearing. In
+Pará it is absent in December–February and grows through the dry season,
+when most clearing there happens. The likely reason is that bare or burned
+ground holds still between passes and canopy does not.
+
+![Mean 12-day coherence by season, for stable forest, forest cleared in 2022–23 and forest cleared in 2020, at three sites](figures/real-clearing-coherence.svg)
+
+### 4.2 Forest at C-band sits at the floor
+
+Over tree cover, mean 12-day coherence is 0.04–0.05 in Pará all year and
+0.07–0.08 in Oregon and Virginia in summer. The data set's own per-pixel
+decay time τ has a median of 1.3–2.1 days in Pará, about 3 days in Oregon
+and 2.9–5.7 days in Virginia. (Values below the 6-day minimum repeat are an
+extrapolation of the fit.) With at least 324 looks, the estimator floor for
+incoherent ground is about 0.04–0.05, so after 12 days most C-band forest
+cells have nothing left to lose.
+
+### 4.3 Detection: how well one value separates clearings from forest
+
+For each cell and season we take one 12-day coherence value and ask how
+well it ranks 2020 clearings above stable forest. The threshold is set so
+that at most 1 % (or 0.1 %) of stable-forest cells are flagged.
+
+September–November, coherence level as the score:
+
+| Site | AUC vs stable forest | AUC vs control | Recall at ≤ 1 % false alarms | Recall at ≤ 0.1 % |
+|---|---|---|---|---|
+| Pará | 0.97 | 0.96 | 81 % | 62 % |
+| Oregon Coast Range | 0.97 | 0.97 | 69 % | 23 % |
+| Virginia | 0.96 | 0.96 | 62 % | 21 % |
+
+What else the measurement shows:
+
+- **Earlier in the year it is weaker.** In June–August, AUC is 0.85–0.87
+  and recall at 1 % false alarms is 39–51 %. Some cells labelled as cleared
+  in 2020 had likely not yet been cleared.
+- **Subtracting each cell's own winter value helps only in Pará** (AUC
+  0.94). It hurts in Oregon (0.77) and Virginia (0.85), where winter
+  coherence varies a lot from cell to cell. A same-season baseline from the
+  year before would be the better reference; this one-year data set cannot
+  supply it.
+- **One percent is still a lot of forest.** It means about 10 km² of false
+  alarms for every 1,000 km² of standing forest per season. An operational
+  alert would need a second filter, such as persistence over several pairs,
+  a minimum size, or a second sensor.
+
+These are seasonal medians, not single pairs, and the detector works pair
+by pair, where noise is higher. They are an upper bound on what one
+seasonal number can do, not the detector's score.
+
+### 4.4 Seasons matter
+
+Virginia's broadleaf forest has a mean 12-day coherence of 0.27 in
+December–February and 0.07 in June–August. A detector with one forest
+baseline would read every autumn leaf-off as a widespread change. The
+baseline has to be seasonal, or the detector has to compare like seasons.
+
+## 5. Synthetic results [SYNTHETIC]
+
+These test the code, not the thesis. Each runs in CI from one `make`
+target.
+
+| Benchmark | Question | Result |
+|---|---|---|
+| Geometry stress (`make geometry-bench`) | Does modelling pair geometry stop 24-day pairs and baseline jumps from hiding events? | `v0-filters` 0.33 precision / 0.33 recall; `v1-physics` 1.0 / 1.0, in both loss-only and two-sided mode. On the control scene both score 1.0 / 1.0. |
+| Coherence gain (`make gain-bench`) | Can the detector see clearings that *raise* coherence, at the levels measured in section 4? | Loss-only finds 0 of 3; two-sided finds 2 of 3 with no false alarm. The one it misses is a 0.20 rise, about 2.5 σ. |
+| Fitted priors (`make priors-bench`) | Does fitting τ from the stack beat the built-in prior when the forest decorrelates more slowly than assumed? | The fit recovers τ = 39.4 days against a true 40; recall rises from 0.33 to 0.67. |
+| Reference replay (`make reference-bench`) | Does the harness score an external product (OPERA DIST-ALERT-S1) the same way as our own? | `v1-physics` 1.0 / 1.0, replayed reference 0.67 / 0.67, on a scene built so the answers are known. |
+| Injection (`make injection-bench`) | What is the smallest implanted clearing the filters let through? | About 3.5 ha for a blob under the reference filters (an artefact of the filter settings, not a physical limit); loosening the size and persistence filters raises implant recall from 0.09 to 0.38. |
+
+The scene levels in the gain benchmark are set from the real C-band
+numbers; everything else in these scenes is invented.
+
+## 6. What the NISAR community can use this for
+
+**A public C-band comparison point for NISAR's disturbance product.**
+NISAR's threshold requirement is to map the area of disturbance and
+recovery annually at the hectare scale, with 80 % classification accuracy
+for changes of more than 50 % in woody canopy cover ([NASA, NISAR mission
+requirements](https://science.nasa.gov/mission/nisar/mission-requirements)).
+Section 4.3 uses close to the same scale (0.6–0.9 ha cells) and the same
+50 % threshold, on free C-band data, with code anyone can rerun. An L-band
+product should do clearly better than this. If it does not at a given
+site, that is worth knowing early. The two are not the same test: our
+score is a ranking per cell, and NISAR's accuracy definition should be
+checked before quoting one against the other.
+
+**A testable L-band prediction [PREDICTION].** If forest decorrelation
+over time comes mainly from scatterers moving at random, the decay time
+grows with the square of the wavelength (Zebker and Villasenor 1992). Then
+τ at L-band (23.8 cm) would be about (23.8 / 5.55)² ≈ 18 times τ at C-band.
+The C-band medians in section 4.2 would become roughly 24–39 days in Pará
+and 50–100 days in Oregon and Virginia, and 12-day L-band forest coherence
+would sit far above the estimator floor. That would make a loss detector
+viable again at L-band, the opposite of C-band. Wind-driven sway is not
+purely random motion, and L-band scatters from different parts of the tree,
+so treat the factor of 18 as an upper bound to test. The first NISAR GUNW
+stacks over these same three tiles, put through the same analysis, would
+confirm or reject it; ALOS-2 L-band pairs could do it sooner.
+
+**Two-sided change detection.** Any coherence-change product that looks
+only for loss will miss clearings wherever forest already sits at the
+floor. At C-band that is most tropical and summer forest. A detector should
+score both directions and report which it saw. `v1-physics` 0.2.0 does
+this, and the gain benchmark guards it in CI.
+
+**Seasonal baselines for deciduous forest.** Section 4.4 is a concrete case
+for comparing like seasons. The `public_coherence` module can produce the
+same seasonal table for any 1° tile in the global coherence data set in
+about 30 seconds, so a NISAR team can check a study area before choosing a
+baseline.
+
+**A benchmark that is hard to fool.** Detectors plug into one interface and
+are scored against versioned labels. Kill criteria are fixed in advance,
+synthetic runs cannot pass them, and figures record the hash of every
+report they read. Bringing a new detector means implementing one `Detector` protocol
+and a benchmark config.
+
+**Capacity planning.** `understory-perf` shows how many AOIs a node can
+process inside a 12-day cycle at real NISAR dimensions, and where it
+breaks, before anyone commits to hardware.
+
+## 7. Limitations
+
+- **No NISAR data yet.** Every real number is C-band. Section 8 explains
+  why.
+- **Four sites, one year.** These are case studies, and coherence comes
+  from a single year (Dec 2019–Nov 2020).
+- **Seasonal medians.** Each value is a median over a season's pairs, which
+  is smoother than one pair. Single-pair detection will be noisier.
+- **Year of loss, not date.** Hansen gives the year a loss was first seen
+  by Landsat, so the 2020 class mixes cells cleared before, during and
+  after any one season.
+- **Cells are not independent.** Coherence was estimated with windows of up
+  to 7 × 7 cells, so the cell counts overstate the number of independent
+  samples, and AUC confidence intervals would be wider than a naive count
+  suggests.
+- **Only cells at least half cleared.** Partial clearings and selective
+  logging, the hardest and most interesting cases, are left out of the
+  positives. Recall on them will be lower.
+- **Placeholder parameters.** The built-in per-class τ and coherence
+  ceilings in `decorrelation.py` are uncited placeholders, and the critical
+  baseline is a placeholder value. The fitted-priors path exists to replace
+  them from real stacks.
+
+## 8. What is blocked, and what would unblock it
+
+The NISAR and OPERA products need a NASA Earthdata sign-in, and the hosts
+that serve them (`cmr.earthdata.nasa.gov`, ASF, `urs.earthdata.nasa.gov`)
+are not reachable from the environment that produced this paper. Hugging
+Face, Zenodo, the GLAD/UMD data server and Microsoft Planetary Computer
+were not reachable either. None of these was replaced with synthetic data.
+
+The first real L-band result needs only:
+
+1. Earthdata credentials, and network access to those hosts, where the
+   pipeline runs.
+2. `uv run understory inventory benchmarks/amazon-para/aoi.yaml` and
+   `build-stack` for the Pará tile already analysed here.
+3. The same per-class, per-loss-history analysis on the L-band stack, which
+   tests the prediction in section 6 directly.
+
+## 9. Reproduce
+
+```bash
+uv sync
+make public-coherence   # every [REAL] number here, about 2 minutes, no sign-in
+make geometry-bench gain-bench priors-bench reference-bench injection-bench
+make paper              # figures and Croissant metadata from the reports
+```
+
+## References
+
+- Hansen, M. C. et al. High-resolution global maps of 21st-century forest
+  cover change. *Science* 342, 850–853 (2013). Data v1.11.
+- Kellndorfer, J., Cartus, O., Lavalle, M. et al. Global seasonal
+  Sentinel-1 interferometric coherence and backscatter data set.
+  *Scientific Data* 9, 73 (2022).
+- NASA. NISAR mission requirements.
+  https://science.nasa.gov/mission/nisar/mission-requirements
+- Zanaga, D. et al. ESA WorldCover 10 m 2020 v100 (2021).
+  doi:10.5281/zenodo.5571936.
+- Zebker, H. A. and Villasenor, J. Decorrelation in interferometric radar
+  echoes. *IEEE Transactions on Geoscience and Remote Sensing* 30, 950–959
+  (1992).

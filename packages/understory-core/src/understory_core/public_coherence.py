@@ -18,7 +18,9 @@ already answer questions the detector depends on, at C-band:
 
 The analysis aggregates every product onto the coherence grid and reports,
 per land-cover class and per forest-loss history, the distribution of
-coherence by season and repeat interval, plus a decay fit. Everything here
+coherence by season and repeat interval, plus a decay fit. It also scores how well
+one 12-day seasonal coherence value separates cells cleared in 2020 from
+stable forest (``detection_scores``). Everything here
 is C-band. NISAR is L-band, which decorrelates more slowly over vegetation,
 so C-band decay constants are a lower bound for what NISAR will see, not an
 estimate of it. That bound, and the direction of the coherence change after
@@ -42,6 +44,7 @@ from rasterio.errors import RasterioIOError
 from rasterio.transform import Affine
 from rasterio.warp import reproject
 from rasterio.windows import from_bounds
+from scipy.stats import rankdata
 
 GSSIC_BASE = (
     "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
@@ -404,6 +407,105 @@ def clearing_contrast(result: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+STABLE = "stable-forest"
+DETECTION_INTERVAL_DAYS = 12  # NISAR's repeat cycle
+BASELINE_SEASON = "winter"  # Dec 2019 to Feb 2020: before most 2020 clearings
+FALSE_ALARM_RATES = (0.01, 0.001)
+MIN_DETECTION_CELLS = 200
+
+
+def roc_summary(
+    positives: np.ndarray,
+    negatives: np.ndarray,
+    *,
+    false_alarm_rates: Sequence[float] = FALSE_ALARM_RATES,
+) -> dict[str, Any]:
+    """How well a score separates positives from negatives; a higher score means "flag".
+
+    ``auc`` is the probability that a random positive outscores a random
+    negative (ties count half). For each target false-alarm rate, the
+    threshold is the negatives' quantile at ``1 - rate``; a cell is flagged
+    when its score is strictly above it. Scores here are quantised to 0.01,
+    so the achieved false-alarm rate is reported, and can sit below the
+    target.
+    """
+    pos = positives[np.isfinite(positives)]
+    neg = negatives[np.isfinite(negatives)]
+    out: dict[str, Any] = {"n_positive": int(pos.size), "n_negative": int(neg.size)}
+    if pos.size < MIN_DETECTION_CELLS or neg.size < MIN_DETECTION_CELLS:
+        out["status"] = "too-few-cells"
+        return out
+    ranks = rankdata(np.concatenate([pos, neg]))
+    auc = (ranks[: pos.size].sum() - pos.size * (pos.size + 1) / 2) / (pos.size * neg.size)
+    out["auc"] = round(float(auc), 4)
+    out["operating_points"] = []
+    for rate in false_alarm_rates:
+        threshold = float(np.quantile(neg, 1 - rate))
+        out["operating_points"].append(
+            {
+                "target_false_alarm_rate": rate,
+                "threshold": round(threshold, 4),
+                "false_alarm_rate": round(float((neg > threshold).mean()), 5),
+                "recall": round(float((pos > threshold).mean()), 4),
+            }
+        )
+    return out
+
+
+def detection_scores(
+    coherence: dict[str, np.ndarray | None], masks: dict[str, np.ndarray]
+) -> dict[str, Any]:
+    """Real separability of 2020 clearings from forest, on one interval's seasonal coherence.
+
+    ``coherence`` maps season to a coherence layer. Two gain scores per season:
+
+    - ``level``: the season's coherence, as a detector with one fixed forest
+      threshold would see it;
+    - ``change``: the season's coherence minus the same cell's coherence in
+      the baseline season, as a detector that compares each cell with its own
+      history would see it.
+
+    Positives are cells cleared during 2020. Negatives are stable forest
+    (the false-alarm population an operator would face) and, separately, the
+    control of forest cleared in 2022-23 (same kind of place, still standing).
+    """
+    baseline = coherence.get(BASELINE_SEASON)
+    out: dict[str, Any] = {
+        "interval_days": DETECTION_INTERVAL_DAYS,
+        "baseline_season": BASELINE_SEASON,
+        "positive": CLEARING,
+        "seasons": {},
+    }
+    if CLEARING not in masks:
+        out["status"] = "missing-class"
+        return out
+    for season, layer in coherence.items():
+        if season == BASELINE_SEASON or layer is None:
+            continue
+        scores = {"level": layer}
+        if baseline is not None:
+            scores["change"] = layer - baseline
+        rows: dict[str, Any] = {}
+        for score_name, score in scores.items():
+            rows[score_name] = {
+                negative: roc_summary(score[masks[CLEARING]], score[masks[negative]])
+                for negative in (STABLE, CONTROL)
+                if negative in masks
+            }
+        out["seasons"][season] = rows
+    return out
+
+
+def site_detection(site: Site, *, pol: str = "vv") -> dict[str, Any]:
+    """Read one site's 12-day seasonal coherence and score the 2020 clearings."""
+    masks = loss_history_masks(read_hansen(site))
+    coherence = {
+        season: read_gssic(site, season, f"COH{DETECTION_INTERVAL_DAYS:02d}", pol)
+        for season in SEASONS
+    }
+    return detection_scores(coherence, masks)
+
+
 SITES = {
     "amazon-para": Site(
         "amazon-para", -7, -56, "tropical moist forest, Para, Brazil", "amazon-para"
@@ -438,8 +540,10 @@ def main(argv: list[str] | None = None) -> int:
     if unknown:
         parser.error(f"unknown site(s): {', '.join(unknown)}")
     for name in args.sites or list(SITES):
-        result = analyze_site(SITES[name])
+        site = SITES[name]
+        result = analyze_site(site)
         result["clearing_contrast"] = clearing_contrast(result)
+        result["detection"] = site_detection(site)
         result["sources"] = SOURCES
         write_result(result, args.out_dir / f"{name}.json")
         print(f"wrote {args.out_dir / f'{name}.json'}")

@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Working paper** (`docs/WHITEPAPER.md`): the code, the real C-band
+  results and the synthetic benchmarks, each tagged REAL, SYNTHETIC or
+  PREDICTION, and what they offer the NISAR community. `make paper` now
+  checks that the figure embedded in it matches the reports.
+- **Real detection scores.** `understory-public-coherence` adds a
+  `detection` block per site: how well one 12-day seasonal coherence value
+  separates 2020 clearings from stable forest and from the cleared-later
+  control (AUC, and recall at 1 % and 0.1 % false alarms). In
+  September–November the AUC is 0.96–0.97 at all three sites, with 62–81 %
+  recall at 1 % false alarms.
 - `v1-physics` 0.2.0: `direction: loss | gain | both`. The default stays
   `loss`, so existing runs score the same. `gain` and `both` flag coherence
   above the prediction, which is how real clearings show at C-band.

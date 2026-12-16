@@ -4042,6 +4042,91 @@
       "fall": {}
     }
   },
+  "detection": {
+    "interval_days": 12,
+    "baseline_season": "winter",
+    "positive": "cut-during-2020",
+    "seasons": {
+      "spring": {
+        "level": {
+          "stable-forest": {
+            "n_positive": 32,
+            "n_negative": 327175,
+            "status": "too-few-cells"
+          },
+          "forest-cut-later": {
+            "n_positive": 32,
+            "n_negative": 191,
+            "status": "too-few-cells"
+          }
+        },
+        "change": {
+          "stable-forest": {
+            "n_positive": 32,
+            "n_negative": 327175,
+            "status": "too-few-cells"
+          },
+          "forest-cut-later": {
+            "n_positive": 32,
+            "n_negative": 191,
+            "status": "too-few-cells"
+          }
+        }
+      },
+      "summer": {
+        "level": {
+          "stable-forest": {
+            "n_positive": 32,
+            "n_negative": 327175,
+            "status": "too-few-cells"
+          },
+          "forest-cut-later": {
+            "n_positive": 32,
+            "n_negative": 191,
+            "status": "too-few-cells"
+          }
+        },
+        "change": {
+          "stable-forest": {
+            "n_positive": 32,
+            "n_negative": 327175,
+            "status": "too-few-cells"
+          },
+          "forest-cut-later": {
+            "n_positive": 32,
+            "n_negative": 191,
+            "status": "too-few-cells"
+          }
+        }
+      },
+      "fall": {
+        "level": {
+          "stable-forest": {
+            "n_positive": 32,
+            "n_negative": 327175,
+            "status": "too-few-cells"
+          },
+          "forest-cut-later": {
+            "n_positive": 32,
+            "n_negative": 191,
+            "status": "too-few-cells"
+          }
+        },
+        "change": {
+          "stable-forest": {
+            "n_positive": 32,
+            "n_negative": 327175,
+            "status": "too-few-cells"
+          },
+          "forest-cut-later": {
+            "n_positive": 32,
+            "n_negative": 191,
+            "status": "too-few-cells"
+          }
+        }
+      }
+    }
+  },
   "sources": {
     "coherence": {
       "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",

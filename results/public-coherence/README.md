@@ -78,14 +78,58 @@ Sierra Madre site has only 32 cells cleared in 2020, too few for a contrast.
    Landsat first sees it, so late-2019 harvests and patch edges near older
    clearcuts can land in the 2020 class.
 
+## Can a detector find them?
+
+Each JSON file's `detection` block scores how well one 12-day coherence
+value per cell separates the 2020 clearings from forest. Two scores:
+`level` is the season's coherence itself (one fixed threshold for all
+forest); `change` is that season minus the same cell in December–February,
+before most 2020 clearing. The false-alarm population is every
+stable-forest cell; the threshold is set so that about 1 % of them, or
+0.1 %, are flagged.
+
+12-day coherence, September–November 2020, `level` score:
+
+| Site | AUC vs stable forest | Recall at ≤ 1 % false alarms | Recall at ≤ 0.1 % |
+|---|---|---|---|
+| Pará | 0.97 | 81 % (threshold 0.07) | 62 % (0.10) |
+| Oregon Coast Range | 0.97 | 69 % (0.13) | 23 % (0.24) |
+| Virginia | 0.96 | 62 % (0.22) | 21 % (0.34) |
+
+Achieved false-alarm rates sit a little under the target because coherence
+is stored in steps of 0.01 (Pará 0.39 % and 0.10 %; Oregon 0.84 % and
+0.09 %; Virginia 0.78 % and 0.09 %).
+
+6. **By the end of the clearing year, real C-band coherence separates most
+   2020 clearings from standing forest.** AUC is 0.96–0.97 at all three
+   sites, and the separation against the cleared-later control is as good
+   (0.96–0.97), so it is the clearing being seen, not the kind of place.
+7. **Earlier in the year it is much weaker.** In June–August, AUC falls to
+   0.85–0.87 and recall at 1 % false alarms to 39–51 %, likely in part because
+   many cells marked as cleared in 2020 had not yet been cleared.
+8. **Comparing a cell with its own winter value helps only in Pará.**
+   There the `change` score is close to `level` (AUC 0.94); in Oregon
+   (0.77) and Virginia (0.85) it is worse, because winter coherence varies
+   from cell to cell (and Virginia's leaf-off winter is itself high), so
+   subtracting it adds noise. A better baseline is the same season a year
+   earlier, which this one-year data set cannot provide.
+
+What a 1 % false-alarm rate means on the ground: about 10 km² of false
+alarms for every 1,000 km² of standing forest, per season. For a
+monitoring product that is still too many to hand to a person without a
+second filter (persistence over several pairs, minimum size, or a second
+sensor).
+
 ## What this means for the detector
 
-The `v1-physics` detector in this repository scores only **loss** of
-coherence (`z = (γ_pred − γ_obs)/σ`, flagged when `z` is large). Where
-forest coherence is already at the floor, as at C-band in all three
-forests in summer, there is no loss left to see, and the real signal of a
-clearing is a **gain**. A detector that reads both directions is needed;
-this is now on the build plan.
+The `v1-physics` detector in this repository originally scored only
+**loss** of coherence (`z = (γ_pred − γ_obs)/σ`). Where forest coherence is
+already at the floor, as at C-band in all three forests in summer, there
+is no loss left to see, and the real signal of a clearing is a **gain**.
+`v1-physics` 0.2.0 adds `direction: gain | both` for this. The numbers
+above are for a single seasonal composite, not the detector itself: the
+detector works pair by pair, where noise is higher, and adds persistence
+and size filters, which lower false alarms.
 
 ## Limits
 
@@ -108,6 +152,11 @@ this is now on the build plan.
   0.04 (at least 324 looks); means are given alongside medians for that
   reason.
 - **Four sites, one year.** These are case studies, not a global result.
+- **Detection scores are per cell, on seasonal medians.** A cell counts as
+  cleared when at least half of its 30 m pixels were lost in 2020, so
+  partly cleared cells, and cells cleared in December 2020 (after the last
+  season), are left out or count as misses. Recall on small or partial
+  clearings will be lower.
 
 ## Sources and licences
 

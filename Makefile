@@ -100,6 +100,8 @@ public-coherence:
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
 	uv run understory-paper croissant --benchmarks benchmarks --out paper/croissant.json
+	@# The whitepaper embeds the real-data figure; it must match what the reports draw.
+	cmp paper/figures/real-clearing-coherence.svg docs/figures/real-clearing-coherence.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.
