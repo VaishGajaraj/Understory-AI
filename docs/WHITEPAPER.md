@@ -528,6 +528,12 @@ What the real data has taught so far is mostly not obvious:
     of 16,000 on this year's images gets most of a 0.1 % rate's recall
     back, because the clearings that spoil a strict threshold are the
     labels the watch scores highest (section 4.44).
+28. **Count what the cloud hid.** A checker who misses small clearings
+    costs little; one who keeps cloud-hidden labels as stable loses most
+    of a strict rate's recall (section 4.45). Dropping them and scaling
+    the rate by the share of checked cells that could be seen holds the
+    rate from counts the checker already has (section 4.46), and patchy
+    cloud adds spread, not bias (section 4.47).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3508,7 +3514,11 @@ it (section 4.43). The check need not cover every label: rank them with
 the score that will be thresholded and check the top, about 64 times
 the cells the threshold sets aside, which is about 1,000 cells for
 0.1 % (section 4.44). The same pass is a first look at the year's
-strongest alerts.
+strongest alerts. A label the checker cannot see for cloud must not be
+kept as stable; drop it and scale the rate by the share of checked
+cells that could be seen, which holds the rate when cloud comes in
+patches too, though a single year can then land at up to about twice
+the target at 0.1 % (sections 4.45–4.47).
 
 **Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
@@ -3646,6 +3656,9 @@ breaks, before anyone commits to hardware.
   top 1,024 labels gets most of the way back, but its checks are
   simulated with the loss map itself; a person checking cloudy optical
   images will miss some clearings, so its recalls are an upper bound.
+  Sections 4.45–4.47 simulate a less sharp checker and cloud as random
+  noise or random patches; cloud that tracks terrain, season or
+  clearing itself is not simulated.
 - **Seasonal medians.** Each value is a median over a season's pairs, which
   is smoother than one pair. Single-pair detection will be noisier.
 - **Year of loss, not date.** Hansen gives the year a loss was first seen

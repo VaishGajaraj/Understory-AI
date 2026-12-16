@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.45–4.47.** The whitepaper gains lesson 28
+  (count what the cloud hid), and its NISAR advice and limitations now
+  say how to handle cloud-hidden labels and what was not simulated.
+
 - **Figure for section 4.46.** `real-cloud-correction` plots, per site,
   false alarms at a 0.1 % target, as a multiple of the target, with
   cloud-hidden labels dropped, dropped and corrected, and clean.
