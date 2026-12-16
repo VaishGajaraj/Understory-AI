@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Confirmed alerts.** `understory-confirm-watch` grades the section
+  4.19 watch's alerts by whether a later 2020 season still shows the
+  change (whitepaper section 4.58, finding 59, lesson 34). Most false
+  alarms are confirmed as often as clearings, so confirmation is a grade,
+  not a filter. The recipe is now section 4.59.
+
 - **Terrain and the watch.** `understory-terrain-watch` reads each
   Sentinel-1 pass's local incidence angle from the coherence data set and
   scores the section 4.19 watch on ground tilted toward the radar, level

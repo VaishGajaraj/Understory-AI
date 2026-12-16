@@ -76,6 +76,7 @@ understory-mask-warning = "understory_core.mask_warning:main"
 understory-mask-label-check = "understory_core.mask_label_check:main"
 understory-woodland-watch = "understory_core.woodland_watch:main"
 understory-terrain-watch = "understory_core.terrain_watch:main"
+understory-confirm-watch = "understory_core.confirm_watch:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 
