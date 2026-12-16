@@ -60,7 +60,7 @@ class BenchmarkConfig(BaseModel):
 
 # Detector settings that name files or folders. A relative value resolves
 # against the benchmark config's own directory, as aoi/labels/stack_store do.
-PATH_KEYS = frozenset({"granule_dir"})
+PATH_KEYS = frozenset({"granule_dir", "priors"})
 
 
 def resolve_config_paths(detector_config: dict, base: Path) -> dict:

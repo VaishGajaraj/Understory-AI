@@ -109,6 +109,7 @@ def pair_decorrelation_factor(
     temporal_baseline_days: float,
     land_cover_class: str = DEFAULT_CLASS,
     critical_baseline_m: float = CRITICAL_BASELINE_M,
+    tau_days: float | None = None,
 ) -> float:
     """The pair-dependent part of the budget: gamma_geometric * gamma_temporal.
 
@@ -117,8 +118,11 @@ def pair_decorrelation_factor(
     ceiling is deliberately excluded: it is a property of the pixel, not of the
     pair, and the physics-normalized detector estimates it per pixel from the
     pixel's own history rather than trusting a land-cover prior.
+
+    ``tau_days`` overrides the class prior, for a re-fit prior set
+    (``understory_core.priors``).
     """
-    tau, _ = CLASS_PRIORS[resolve_class(land_cover_class)]
+    tau = tau_days if tau_days is not None else CLASS_PRIORS[resolve_class(land_cover_class)][0]
     return geometric_coherence(b_perp_m, critical_baseline_m) * temporal_coherence(
         temporal_baseline_days, tau
     )

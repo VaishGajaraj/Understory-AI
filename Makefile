@@ -1,7 +1,7 @@
 # Uniform verbs across the whole monorepo (Python + TypeScript).
 # CI runs `make check`; muscle memory is identical in every repo.
 
-.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench load-test load-test-full measure-memory
+.PHONY: fmt lint typecheck test check py-fmt py-lint py-typecheck py-test ts-fmt ts-lint ts-typecheck ts-test toy-bench geometry-bench reference-bench injection-bench priors-bench load-test load-test-full measure-memory
 
 fmt: py-fmt ts-fmt
 lint: py-lint ts-lint
@@ -56,6 +56,7 @@ geometry-bench:
 # The DIST archive is a synthetic fixture with known answers.
 REFERENCE := benchmarks/synthetic-reference
 INJECTION := benchmarks/synthetic-injection
+PRIORS := benchmarks/synthetic-priors
 reference-bench:
 	uv run python scripts/make_reference_bench.py
 	uv run understory-compare $(REFERENCE)/v1.yaml $(REFERENCE)/opera-s1.yaml \
@@ -66,6 +67,15 @@ injection-bench:
 	uv run python scripts/make_injection_stack.py
 	uv run understory-inject $(INJECTION)/config.yaml
 	uv run python scripts/assert_injection_report.py $(INJECTION)/reports/injection.json
+
+# Re-fit priors on a forest the built-in priors get wrong, then score v1 both ways.
+priors-bench:
+	uv run python scripts/make_priors_bench.py
+	uv run understory-priors fit $(PRIORS)/data/slow-forest.zarr --aoi $(PRIORS)/aoi.yaml \
+		--version synthetic-slow-forest --out $(PRIORS)/data/fitted-priors.yaml
+	uv run understory-compare $(PRIORS)/v1-builtin.yaml $(PRIORS)/v1-fitted.yaml \
+		--out $(PRIORS)/reports/comparison.json
+	uv run python scripts/assert_priors_bench.py $(PRIORS)
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

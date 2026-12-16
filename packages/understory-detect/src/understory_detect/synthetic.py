@@ -93,6 +93,9 @@ class SceneConfig(BaseModel):
     b_perp_m: list[float] | None = None
     temporal_baseline_days: list[int] | None = None
     land_cover_class: str = DEFAULT_CLASS
+    # True temporal decorrelation constant of the scene; unset = the class
+    # prior. Setting it lets a test plant a world the priors get wrong.
+    tau_days: float | None = Field(default=None, gt=0)
 
     model_config = {"frozen": True}
 
@@ -140,12 +143,18 @@ class SceneConfig(BaseModel):
     def pair_factors(self) -> np.ndarray:
         """Per-pair coherence scaling relative to a zero-baseline 12-day pair."""
         nominal = pair_decorrelation_factor(
-            b_perp_m=0.0, temporal_baseline_days=12, land_cover_class=self.land_cover_class
+            b_perp_m=0.0,
+            temporal_baseline_days=12,
+            land_cover_class=self.land_cover_class,
+            tau_days=self.tau_days,
         )
         return np.array(
             [
                 pair_decorrelation_factor(
-                    b_perp_m=b, temporal_baseline_days=d, land_cover_class=self.land_cover_class
+                    b_perp_m=b,
+                    temporal_baseline_days=d,
+                    land_cover_class=self.land_cover_class,
+                    tau_days=self.tau_days,
                 )
                 / nominal
                 for b, d in zip(self.pair_b_perp(), self.pair_days(), strict=True)

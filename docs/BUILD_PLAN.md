@@ -121,6 +121,11 @@ suggests.*
 
 ### Stage 4 — Coherence characterization and prior refit
 
+*Built: `understory-priors fit` and versioned prior sets (METHODOLOGY §3c).
+On the synthetic gate the fit recovers tau 39.4 days against a true 40, and
+v1-physics with the fitted priors doubles recall. Real stacks need pairs of
+more than one temporal baseline for tau to be measured.*
+
 - Per-land-cover coherence distributions per pair (median, IQR, fraction
   near the estimator floor), gate-4 verdict as code.
 - Fit `tau` and ceiling per class from a real stack and write a versioned

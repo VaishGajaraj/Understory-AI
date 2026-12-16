@@ -1,0 +1,40 @@
+version: v0-literature-priors
+source: literature-scale starting points (understory_core.decorrelation)
+classes:
+  tree-cover:
+    tau_days: 18.0
+    ceiling: 0.72
+  shrubland:
+    tau_days: 30.0
+    ceiling: 0.8
+  grassland:
+    tau_days: 22.0
+    ceiling: 0.78
+  cropland:
+    tau_days: 12.0
+    ceiling: 0.7
+  built-up:
+    tau_days: 400.0
+    ceiling: 0.95
+  bare-sparse:
+    tau_days: 250.0
+    ceiling: 0.92
+  water:
+    tau_days: 0.5
+    ceiling: 0.05
+  herbaceous-wetland:
+    tau_days: 10.0
+    ceiling: 0.55
+  mangroves:
+    tau_days: 16.0
+    ceiling: 0.68
+  moss-lichen:
+    tau_days: 60.0
+    ceiling: 0.85
+  snow-ice:
+    tau_days: 2.0
+    ceiling: 0.2
+environmental_sigma: null
+looks_effective: null
+gate4: null
+fits: []

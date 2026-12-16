@@ -32,6 +32,8 @@ jobs:
         run: make reference-bench
       - name: Injection gate — minimum detectable clearing
         run: make injection-bench
+      - name: Priors gate — re-fit tau and score v1 with fitted priors
+        run: make priors-bench
   typescript:
     runs-on: ubuntu-latest
     steps:
