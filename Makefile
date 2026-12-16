@@ -96,6 +96,8 @@ gain-bench:
 # cloud-optimised GeoTIFFs over HTTPS; no sign-in. Not run in CI.
 public-coherence:
 	uv run understory-public-coherence --out-dir results/public-coherence
+	uv run understory-public-transfer --season fall --out results/public-coherence/transfer-fall.json
+	uv run understory-public-transfer --season summer --out results/public-coherence/transfer-summer.json
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

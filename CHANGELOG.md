@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Cross-site transfer, on real data.** `understory-public-transfer` fits
+  the coherence, backscatter and combined models at one or two sites and
+  tests them at the third. In September–November a coherence model ranks
+  clearings at AUC 0.92–0.97 at a new site and, with a threshold set on
+  local stable forest, finds 62–86 % of them; the threshold carried from
+  the fitting site gives 0.01–90 % false alarms. Results in
+  `results/public-coherence/transfer-{fall,summer}.json`; whitepaper
+  section 4.6.
 - **Coherence against backscatter, on real data.** `read_gssic` decodes the
   data set's seasonal backscatter (`AMP`, terrain-flattened γ0 in dB), and
   `understory_core.public_fusion` compares coherence, VH + VV backscatter

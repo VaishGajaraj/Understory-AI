@@ -171,3 +171,112 @@ def site_fusion(site: Site) -> dict[str, Any]:
         features = {k: v for k, v in merged.items() if v is not None}
         out["seasons"][season] = fusion_scores(features, masks[CLEARING], masks[STABLE])
     return out
+
+
+TRANSFER_SITES = ("amazon-para", "oregon-coast-range", "eastern-woodland")
+TRANSFER_FALSE_ALARM_RATE = 0.01
+
+SiteData = tuple[np.ndarray, np.ndarray, np.ndarray]  # features (n, 6), positive, negative
+
+
+def read_site_cells(site: Site, season: str) -> SiteData:
+    """Every valid closed-forest cell of one site: the six features and its label."""
+    masks = loss_history_masks(read_hansen(site))
+    coherence = f"COH{DETECTION_INTERVAL_DAYS:02d}"
+    layers: dict[str, np.ndarray | None] = {}
+    for suffix, when in (("", season), ("_base", BASELINE_SEASON)):
+        layers[f"coh{suffix}"] = read_gssic(site, when, coherence)
+        layers[f"vh{suffix}"] = read_gssic(site, when, "AMP", "vh")
+        layers[f"vv{suffix}"] = read_gssic(site, when, "AMP", "vv")
+    missing = [k for k, v in layers.items() if v is None]
+    if missing or CLEARING not in masks:
+        raise ValueError(f"{site.name}: missing {missing or [CLEARING]}")
+    stack = np.stack([layers[k] for k in FEATURE_SETS["both"]], axis=-1)
+    valid = np.all(np.isfinite(stack), axis=-1)
+    positive = masks[CLEARING] & valid
+    negative = masks[STABLE] & valid
+    keep = positive | negative
+    return stack[keep], positive[keep], negative[keep]
+
+
+def transfer_scores(
+    cells: dict[str, SiteData], *, false_alarm_rate: float = TRANSFER_FALSE_ALARM_RATE
+) -> dict[str, Any]:
+    """Fit at some sites, test at another: ranking quality and whether the threshold carries.
+
+    For every test site, the model is fitted on each other site alone and on
+    all other sites pooled. ``local`` sets the threshold on the test site's
+    own stable forest (possible wherever a forest mask exists); ``carried``
+    keeps the threshold that gave ``false_alarm_rate`` at the training
+    sites, which is what shipping a fitted detector to a new region does.
+    """
+    rows = []
+    names = list(cells)
+    for test in names:
+        others = [n for n in names if n != test]
+        trainings = [[n] for n in others] + ([others] if len(others) > 1 else [])
+        x_test, pos_test, neg_test = cells[test]
+        for train in trainings:
+            x_train = np.concatenate([cells[n][0] for n in train])
+            pos_train = np.concatenate([cells[n][1] for n in train])
+            neg_train = np.concatenate([cells[n][2] for n in train])
+            row: dict[str, Any] = {"train": train, "test": test, "sets": {}}
+            for name, keys in FEATURE_SETS.items():
+                idx = [FEATURE_SETS["both"].index(k) for k in keys]
+                fit_rows = pos_train | neg_train
+                model = fit_logistic(x_train[fit_rows][:, idx], pos_train[fit_rows].astype(float))
+                train_neg_scores = score_logistic(model, x_train[neg_train][:, idx])
+                carried = float(np.quantile(train_neg_scores, 1 - false_alarm_rate))
+                s_pos = score_logistic(model, x_test[pos_test][:, idx])
+                s_neg = score_logistic(model, x_test[neg_test][:, idx])
+                local = roc_summary(s_pos, s_neg, false_alarm_rates=[false_alarm_rate])
+                row["sets"][name] = {
+                    "auc": local.get("auc"),
+                    "local": {
+                        "false_alarm_rate": local["operating_points"][0]["false_alarm_rate"],
+                        "recall": local["operating_points"][0]["recall"],
+                    }
+                    if "operating_points" in local
+                    else {"status": local.get("status")},
+                    "carried": {
+                        "false_alarm_rate": round(float((s_neg > carried).mean()), 5),
+                        "recall": round(float((s_pos > carried).mean()), 4),
+                    },
+                }
+            rows.append(row)
+    return {"target_false_alarm_rate": false_alarm_rate, "runs": rows}
+
+
+def main_transfer(argv: list[str] | None = None) -> int:
+    """Fit a clearing detector on real data at some sites and test it at another."""
+    import argparse
+    import json
+    from pathlib import Path
+
+    from understory_core.public_coherence import SITES, SOURCES
+
+    parser = argparse.ArgumentParser(
+        prog="understory-public-transfer", description=main_transfer.__doc__
+    )
+    parser.add_argument("--season", choices=FUSION_SEASONS, default="fall")
+    parser.add_argument(
+        "--out", type=Path, default=Path("results/public-coherence/transfer-fall.json")
+    )
+    args = parser.parse_args(argv)
+    cells = {name: read_site_cells(SITES[name], args.season) for name in TRANSFER_SITES}
+    result = {
+        "season": args.season,
+        "baseline_season": BASELINE_SEASON,
+        "interval_days": DETECTION_INTERVAL_DAYS,
+        "positive": CLEARING,
+        "negative": STABLE,
+        "cells": {
+            n: {"positive": int(c[1].sum()), "negative": int(c[2].sum())} for n, c in cells.items()
+        },
+        **transfer_scores(cells),
+        "sources": SOURCES,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2) + "\n")
+    print(f"wrote {args.out}")
+    return 0
