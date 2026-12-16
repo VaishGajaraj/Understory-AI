@@ -1,0 +1,852 @@
+{
+  "interval_days": 12,
+  "negative": "stable-forest",
+  "line_length_cells": 5,
+  "partial_share": [
+    0.05,
+    0.3
+  ],
+  "pooled": {
+    "cell": {
+      "partial-linear": {
+        "n": 2748,
+        "recall": 0.0894
+      },
+      "partial-edge": {
+        "n": 21001,
+        "recall": 0.0814
+      },
+      "partial-other": {
+        "n": 27039,
+        "recall": 0.0703
+      },
+      "mostly-cleared": {
+        "n": 114509,
+        "recall": 0.5578
+      }
+    },
+    "box3": {
+      "partial-linear": {
+        "n": 2748,
+        "recall": 0.1102
+      },
+      "partial-edge": {
+        "n": 21001,
+        "recall": 0.1021
+      },
+      "partial-other": {
+        "n": 27039,
+        "recall": 0.0816
+      },
+      "mostly-cleared": {
+        "n": 114509,
+        "recall": 0.5395
+      }
+    },
+    "line5": {
+      "partial-linear": {
+        "n": 2748,
+        "recall": 0.106
+      },
+      "partial-edge": {
+        "n": 21001,
+        "recall": 0.0968
+      },
+      "partial-other": {
+        "n": 27039,
+        "recall": 0.0762
+      },
+      "mostly-cleared": {
+        "n": 114509,
+        "recall": 0.4821
+      }
+    }
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 360,
+            "recall": 0.2476
+          },
+          "threshold": 0.07,
+          "partial-edge": {
+            "n": 1126,
+            "recall": 0.2061
+          },
+          "partial-other": {
+            "n": 2969,
+            "recall": 0.1931
+          },
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.8871
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 360,
+            "recall": 0.3485
+          },
+          "threshold": 0.06,
+          "partial-edge": {
+            "n": 1126,
+            "recall": 0.4017
+          },
+          "partial-other": {
+            "n": 2969,
+            "recall": 0.286
+          },
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.9367
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 360,
+            "recall": 0.3301
+          },
+          "threshold": 0.076,
+          "partial-edge": {
+            "n": 1126,
+            "recall": 0.3987
+          },
+          "partial-other": {
+            "n": 2969,
+            "recall": 0.2567
+          },
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.9114
+          }
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 82,
+            "recall": 0.1098
+          },
+          "threshold": 0.13,
+          "partial-edge": {
+            "n": 1436,
+            "recall": 0.1546
+          },
+          "partial-other": {
+            "n": 988,
+            "recall": 0.0987
+          },
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.7836
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 82,
+            "recall": 0.0732
+          },
+          "threshold": 0.1344,
+          "partial-edge": {
+            "n": 1436,
+            "recall": 0.1454
+          },
+          "partial-other": {
+            "n": 988,
+            "recall": 0.09
+          },
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.7508
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 82,
+            "recall": 0.0366
+          },
+          "threshold": 0.182,
+          "partial-edge": {
+            "n": 1436,
+            "recall": 0.0793
+          },
+          "partial-other": {
+            "n": 988,
+            "recall": 0.0601
+          },
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.5509
+          }
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 88,
+            "recall": 0.1014
+          },
+          "threshold": 0.22,
+          "partial-edge": {
+            "n": 1606,
+            "recall": 0.0625
+          },
+          "partial-other": {
+            "n": 1100,
+            "recall": 0.0482
+          },
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.7512
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 88,
+            "recall": 0.1477
+          },
+          "threshold": 0.2067,
+          "partial-edge": {
+            "n": 1606,
+            "recall": 0.1211
+          },
+          "partial-other": {
+            "n": 1100,
+            "recall": 0.0792
+          },
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.7655
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 88,
+            "recall": 0.1136
+          },
+          "threshold": 0.25,
+          "partial-edge": {
+            "n": 1606,
+            "recall": 0.1192
+          },
+          "partial-other": {
+            "n": 1100,
+            "recall": 0.071
+          },
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.6611
+          }
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "season": "spring",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 128,
+            "recall": 0.0092
+          },
+          "threshold": 0.1,
+          "partial-edge": {
+            "n": 1051,
+            "recall": 0.0296
+          },
+          "partial-other": {
+            "n": 1364,
+            "recall": 0.0574
+          },
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.3852
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 128,
+            "recall": 0.0234
+          },
+          "threshold": 0.12,
+          "partial-edge": {
+            "n": 1051,
+            "recall": 0.0238
+          },
+          "partial-other": {
+            "n": 1364,
+            "recall": 0.0404
+          },
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.3058
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 128,
+            "recall": 0.0156
+          },
+          "threshold": 0.17,
+          "partial-edge": {
+            "n": 1051,
+            "recall": 0.0165
+          },
+          "partial-other": {
+            "n": 1364,
+            "recall": 0.0293
+          },
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.1728
+          }
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 302,
+            "recall": 0.0833
+          },
+          "threshold": 0.13,
+          "partial-edge": {
+            "n": 1522,
+            "recall": 0.0839
+          },
+          "partial-other": {
+            "n": 3560,
+            "recall": 0.0653
+          },
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.6932
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 302,
+            "recall": 0.1015
+          },
+          "threshold": 0.1256,
+          "partial-edge": {
+            "n": 1522,
+            "recall": 0.0994
+          },
+          "partial-other": {
+            "n": 3560,
+            "recall": 0.0698
+          },
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.6737
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 302,
+            "recall": 0.0828
+          },
+          "threshold": 0.156,
+          "partial-edge": {
+            "n": 1522,
+            "recall": 0.1066
+          },
+          "partial-other": {
+            "n": 3560,
+            "recall": 0.0725
+          },
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.6516
+          }
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "season": "spring",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 179,
+            "recall": 0.0477
+          },
+          "threshold": 0.07,
+          "partial-edge": {
+            "n": 870,
+            "recall": 0.0612
+          },
+          "partial-other": {
+            "n": 2189,
+            "recall": 0.0271
+          },
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.274
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 179,
+            "recall": 0.1598
+          },
+          "threshold": 0.0544,
+          "partial-edge": {
+            "n": 870,
+            "recall": 0.1111
+          },
+          "partial-other": {
+            "n": 2189,
+            "recall": 0.0637
+          },
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.3694
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 179,
+            "recall": 0.2217
+          },
+          "threshold": 0.06,
+          "partial-edge": {
+            "n": 870,
+            "recall": 0.1387
+          },
+          "partial-other": {
+            "n": 2189,
+            "recall": 0.0756
+          },
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.3561
+          }
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 161,
+            "recall": 0.0373
+          },
+          "threshold": 0.19,
+          "partial-edge": {
+            "n": 983,
+            "recall": 0.0365
+          },
+          "partial-other": {
+            "n": 1702,
+            "recall": 0.0265
+          },
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.2911
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 161,
+            "recall": 0.0373
+          },
+          "threshold": 0.1933,
+          "partial-edge": {
+            "n": 983,
+            "recall": 0.0315
+          },
+          "partial-other": {
+            "n": 1702,
+            "recall": 0.0237
+          },
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.2283
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 161,
+            "recall": 0.0232
+          },
+          "threshold": 0.216,
+          "partial-edge": {
+            "n": 983,
+            "recall": 0.0259
+          },
+          "partial-other": {
+            "n": 1702,
+            "recall": 0.0235
+          },
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.2031
+          }
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 41
+          },
+          "threshold": 0.23,
+          "partial-edge": {
+            "n": 1518,
+            "recall": 0.089
+          },
+          "partial-other": {
+            "n": 314,
+            "recall": 0.1014
+          },
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.8096
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 41
+          },
+          "threshold": 0.2222,
+          "partial-edge": {
+            "n": 1518,
+            "recall": 0.1579
+          },
+          "partial-other": {
+            "n": 314,
+            "recall": 0.1274
+          },
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.8002
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 41
+          },
+          "threshold": 0.246,
+          "partial-edge": {
+            "n": 1518,
+            "recall": 0.1957
+          },
+          "partial-other": {
+            "n": 314,
+            "recall": 0.1503
+          },
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.7732
+          }
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 253,
+            "recall": 0.0677
+          },
+          "threshold": 0.23,
+          "partial-edge": {
+            "n": 2778,
+            "recall": 0.1016
+          },
+          "partial-other": {
+            "n": 2660,
+            "recall": 0.0629
+          },
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.6331
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 253,
+            "recall": 0.0514
+          },
+          "threshold": 0.2433,
+          "partial-edge": {
+            "n": 2778,
+            "recall": 0.089
+          },
+          "partial-other": {
+            "n": 2660,
+            "recall": 0.0452
+          },
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.5326
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 253,
+            "recall": 0.0317
+          },
+          "threshold": 0.294,
+          "partial-edge": {
+            "n": 2778,
+            "recall": 0.0461
+          },
+          "partial-other": {
+            "n": 2660,
+            "recall": 0.0312
+          },
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.4025
+          }
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "season": "fall",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 78,
+            "recall": 0.0577
+          },
+          "threshold": 0.33,
+          "partial-edge": {
+            "n": 829,
+            "recall": 0.0308
+          },
+          "partial-other": {
+            "n": 676,
+            "recall": 0.0266
+          },
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.4455
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 78,
+            "recall": 0.0641
+          },
+          "threshold": 0.3211,
+          "partial-edge": {
+            "n": 829,
+            "recall": 0.0646
+          },
+          "partial-other": {
+            "n": 676,
+            "recall": 0.0444
+          },
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.4125
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 78,
+            "recall": 0.1154
+          },
+          "threshold": 0.358,
+          "partial-edge": {
+            "n": 829,
+            "recall": 0.0844
+          },
+          "partial-other": {
+            "n": 676,
+            "recall": 0.0562
+          },
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.3826
+          }
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "season": "summer",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 433,
+            "recall": 0.0748
+          },
+          "threshold": 0.21,
+          "partial-edge": {
+            "n": 3051,
+            "recall": 0.0736
+          },
+          "partial-other": {
+            "n": 4993,
+            "recall": 0.0429
+          },
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.3587
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 433,
+            "recall": 0.06
+          },
+          "threshold": 0.1956,
+          "partial-edge": {
+            "n": 3051,
+            "recall": 0.0626
+          },
+          "partial-other": {
+            "n": 4993,
+            "recall": 0.033
+          },
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.335
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 433,
+            "recall": 0.0624
+          },
+          "threshold": 0.216,
+          "partial-edge": {
+            "n": 3051,
+            "recall": 0.0718
+          },
+          "partial-other": {
+            "n": 4993,
+            "recall": 0.0352
+          },
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.3352
+          }
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "season": "summer",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "cell": {
+          "partial-linear": {
+            "n": 684,
+            "recall": 0.0641
+          },
+          "threshold": 0.09,
+          "partial-edge": {
+            "n": 4231,
+            "recall": 0.0564
+          },
+          "partial-other": {
+            "n": 4524,
+            "recall": 0.0732
+          },
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.1448
+          }
+        },
+        "box3": {
+          "partial-linear": {
+            "n": 684,
+            "recall": 0.0673
+          },
+          "threshold": 0.0889,
+          "partial-edge": {
+            "n": 4231,
+            "recall": 0.0596
+          },
+          "partial-other": {
+            "n": 4524,
+            "recall": 0.076
+          },
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.1299
+          }
+        },
+        "line5": {
+          "partial-linear": {
+            "n": 684,
+            "recall": 0.0658
+          },
+          "threshold": 0.104,
+          "partial-edge": {
+            "n": 4231,
+            "recall": 0.0564
+          },
+          "partial-other": {
+            "n": 4524,
+            "recall": 0.0692
+          },
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.114
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

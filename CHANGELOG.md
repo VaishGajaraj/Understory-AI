@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Reading along lines, tested on real data.** `understory-line-reading`
+  asks whether averaging coherence along 5-cell lines finds narrow
+  clearings such as roads better than one cell at a time. Across twelve
+  sites it does not beat a plain 3 × 3 average: cells 5–30 % cleared on a
+  thin line of loss are found about 11 % of the time against 9 % one at a
+  time, and wholly cleared cells lose recall. Whitepaper section 4.9.
 - **Twelve real sites, and a story for the whitepaper.** Nine more 1°
   tiles (Indonesia, DR Congo, Bolivia, Alberta, Sweden, Georgia, Honduras,
   Guatemala) run through the same analysis; `understory-public-summary`
