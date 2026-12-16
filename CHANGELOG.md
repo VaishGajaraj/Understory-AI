@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Agreed forest and the no-label watch.** `understory-agreed-forest-watch`
+  runs the section 4.19 watch on all forest and on forest both Hansen and
+  WorldCover 2020 map as forest, scoring both on every 2020 clearing
+  (whitepaper section 4.52, finding 53). A same-year map hides up to 61 %
+  of the year's clearings, so the recipe, lesson 31 and the NISAR advice
+  now say to mask the watch only with earlier maps.
 - **Who can use sections 4.50–4.51.** The whitepaper gains lesson 31
   (calibrate only on forest two maps agree on), its NISAR validation
   advice says where to look for false alarms and how to define stable

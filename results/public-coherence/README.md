@@ -594,6 +594,13 @@ earlier seasons.
     the threshold on forest both maps agree on takes Petén's recall at
     1 % from 20 % to 33 % and the Mosquitia's from 40 % to 49 %
     (`hotspot-cover.json`).
+67. **A same-year map is the wrong mask for a watch.** Running the
+    no-label watch of section 4.19 only on forest WorldCover 2020 also
+    maps as tree cover drops 29–61 % of the 2020 clearings in Riau,
+    Central Kalimantan, the Chiquitania and Alberta, and cuts recall in
+    the Chiquitania from 52 % to 17 %. Petén and the Mosquitia get about
+    a fifth fewer false alarms at the same recall
+    (`agreed-forest-watch.json`).
 
 ## What this means for the detector
 

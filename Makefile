@@ -144,6 +144,7 @@ public-coherence:
 	uv run understory-dating-lag --dir results/public-coherence
 	uv run understory-false-alarm-hotspots --dir results/public-coherence
 	uv run understory-hotspot-cover --dir results/public-coherence
+	uv run understory-agreed-forest-watch --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
