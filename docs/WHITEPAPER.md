@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.37.
+can start with the recipe in section 4.38.
 
 ## Abstract
 
@@ -239,6 +239,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     signal is better everywhere: each wins clearly at five or seven
     sites, and using both gives up 2 points on average against the
     better one chosen after the fact (section 4.36).
+38. At 1 % false alarms about half of the watch's alerts fall off
+    clearing (median 54 % on it). At 0.1 % seven sites keep 59–87 % of
+    their recall and 86 % of alerts are on clearing, while managed
+    conifer and Central American forest keep 17–32 %. Where clearing is
+    rare in a large forest, as in the Congo basin (11 % of alerts on
+    clearing at 1 %), a stricter rate is what makes alerts worth acting
+    on (section 4.37).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community eight
@@ -2502,9 +2509,68 @@ coherence from the same passes adds clearings at no extra false alarms.
 The result is `results/public-coherence/finding-ranges.json`, written by
 `understory-finding-ranges`.
 
-### 4.37 Putting it together: a recipe, and what each choice costs
+### 4.37 What the watch finds when false alarms must be rarer
 
-Sections 4.1–4.36 each answered one question. Together they give a recipe
+Every recall so far is read at 1 % false alarms on stable forest. On a
+1° tile that is 11–100 km² of standing forest flagged in a year, and an
+alert that sends someone to look, or a report that names a place, may
+not be able to afford it. We read the two-signal watch (section 4.17) at
+1 %, 0.3 %, 0.1 % and 0.03 % false alarms, with 9 km block-bootstrap
+ranges on recall, and counted the share of its alerts that fall on 2020
+clearing. That share counts only stable forest and 2020 clearing, so it
+is an upper bound on what a user sees; section 4.22 gives the whole-tile
+share at 1 % [REAL]:
+
+| Site | Recall at 1 % | Recall at 0.1 % | Alerts on clearing, 1 % | Alerts on clearing, 0.1 % | Forest flagged at 1 % |
+|---|---|---|---|---|---|
+| Pará, Brazil | 92 % (88–94) | 80 % (73–85) | 74 % | 96 % | 64 km² |
+| Chiquitania, Bolivia | 80 % (72–86) | 63 % (55–72) | 50 % | 89 % | 67 km² |
+| Alberta, boreal | 75 % (70–80) | 53 % (45–61) | 68 % | 94 % | 22 km² |
+| Congo basin, DR Congo | 61 % (58–65) | 46 % (42–48) | 11 % | 48 % | 100 km² |
+| Central Kalimantan | 58 % (36–72) | 40 % (22–54) | 46 % | 86 % | 48 km² |
+| Virginia | 67 % (63–71) | 44 % (40–48) | 55 % | 89 % | 30 km² |
+| Riau, Sumatra | 43 % (30–56) | 25 % (18–35) | 81 % | 96 % | 12 km² |
+| Georgia, pine | 39 % (31–44) | 15 % (12–18) | 62 % | 87 % | 11 km² |
+| Oregon Coast Range | 62 % (55–66) | 15 % (11–21) | 53 % | 73 % | 31 km² |
+| Mosquitia, Honduras | 40 % (34–46) | 12 % (10–17) | 49 % | 75 % | 37 km² |
+| Sweden, boreal | 42 % (37–46) | 10 % (8–14) | 55 % | 75 % | 16 km² |
+| Petén, Guatemala | 20 % (14–29) | 3 % (2–6) | 48 % | 61 % | 41 km² |
+
+What this shows:
+
+- **At 1 %, about half the alerts are false.** The share on 2020
+  clearing is 46–81 % at every site but the Congo basin (median 54 %
+  over all twelve) even with all other land left out. At 0.1 % the median rises to 86 % and mean recall falls
+  from 57 % to 34 %; at 0.03 %, 93 % and 24 %.
+- **Forests split into those that hold and those that fall off a
+  cliff.** Seven sites keep 59–87 % of their 1 % recall at 0.1 % (Pará,
+  Chiquitania, the Congo basin, Alberta, Central Kalimantan, Virginia
+  and Riau): there, many clearings score far above any stable forest.
+  Oregon, Sweden, Mosquitia and Petén keep 17–32 %, and Georgia 40 %:
+  there, most clearings score only just above the 1 % line, so the watch
+  is finding them at the edge of the stable forest's own spread.
+- **How much clearing there is decides what an alert is worth.** The
+  Congo basin's recall is middling but its alerts are the least
+  reliable, 11 % on clearing at 1 %, because 2,342 cleared cells sit in
+  1.2 million of stable forest. In Riau, where clearing is a tenth of
+  the forest, the same detector puts 81 % of its alerts on clearing. Only at 0.03 % do half or more of the Congo basin's alerts
+  fall on clearing, and it still finds 41 % there.
+
+**What it means.** A false-alarm rate is a decision about what each
+alert costs, and should be chosen per region from this curve, not fixed
+at 1 %. Where clearing is rare in a large forest, as in the Congo
+basin, a strict rate keeps most of the recall and makes alerts worth
+acting on; in managed conifer and Central American forest a strict rate
+leaves little, so those alerts are a screen to check, not a finding.
+NISAR's disturbance product will face the same trade, and its accuracy
+should be reported at more than one rate [PREDICTION, untested]. The
+result is `results/public-coherence/operating-points.json`, written by
+`understory-operating-points`, which also gives 0.3 % and 0.03 % and the
+area found.
+
+### 4.38 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.37 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -2536,6 +2602,7 @@ step measured on the twelve sites [REAL]:
 | Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
 | Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, ten of twelve sites fail; only Alberta passes for the whole year | 4.35 |
 | Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at eight sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
+| Which false-alarm rate | Choose it per region from the recall curve, by what an alert costs to act on | At 0.1 %, 59–87 % of the 1 % recall kept at seven sites, and 86 % of alerts on clearing (median) | Oregon, Sweden, Mosquitia and Petén keep 17–32 %; at 1 % about half of alerts are false | 4.37 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
