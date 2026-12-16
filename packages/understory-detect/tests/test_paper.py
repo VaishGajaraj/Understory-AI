@@ -1,0 +1,234 @@
+"""Paper packaging: figures come from reports only, and Croissant stays loadable."""
+
+from __future__ import annotations
+
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+import yaml
+from understory_detect import paper
+
+ROW_KEYS = {
+    "event_precision": 1.0,
+    "event_recall": 0.5,
+    "synthetic": True,
+}
+
+
+def _comparison(names: list[tuple[str, str]]) -> dict[str, Any]:
+    return {"rows": [{"benchmark": b, "detector": f"{d} 0.1.0", **ROW_KEYS} for b, d in names]}
+
+
+def _write(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data))
+
+
+def _injection() -> dict[str, Any]:
+    classes = []
+    for detector in ("v0-filters", "v1-physics"):
+        for setting in (paper.REFERENCE_SETTING, paper.ONE_PASS_SETTING):
+            for recovery in ("persistent", "drop-recover"):
+                for area, p in ((2.0, 0.0), (8.0, 0.67), (30.0, 1.0)):
+                    classes.append(
+                        {
+                            "detector": detector,
+                            "setting": setting,
+                            "shape": "blob",
+                            "fill": 1.0,
+                            "recovery": recovery,
+                            "area_ha": area,
+                            "p_detect": p,
+                        }
+                    )
+    sweep = [
+        {
+            "detector": d,
+            "setting": s,
+            "implant_recall": 0.2,
+            "background_per_100km2_per_pass": 0.0,
+        }
+        for d in ("v0-filters", "v1-physics")
+        for s in (paper.REFERENCE_SETTING, paper.ONE_PASS_SETTING)
+    ]
+    return {"grid": {"replicates": 3}, "classes": classes, "threshold_sweep": sweep}
+
+
+def _evidence() -> dict[str, Any]:
+    def series(jump_at: int) -> list[dict[str, Any]]:
+        return [
+            {
+                "pair": i,
+                "date": f"2026-01-{i + 1:02d}",
+                "temporal_baseline_days": 12.0,
+                "contrast": 0.3 if i >= jump_at else 0.0,
+                "z_median": 4.0 if i == jump_at else 0.1,
+            }
+            for i in range(10)
+        ]
+
+    return {
+        "polygons": [
+            {
+                "id": "gap-clearing",
+                "properties": {"status": "confirmed"},
+                "onset_pair": 4,
+                "series": series(4),
+            },
+            {
+                "id": "rain",
+                "properties": {"status": "rejected"},
+                "onset_pair": None,
+                "series": series(6),
+            },
+        ]
+    }
+
+
+def _benchmarks(root: Path) -> Path:
+    bench = root / "benchmarks"
+    _write(
+        bench / "synthetic-geometry/reports/comparison.json",
+        _comparison([("geometry-stress-v0", "v0-filters"), ("geometry-stress-v1", "v1-physics")]),
+    )
+    _write(
+        bench / "synthetic-reference/reports/comparison.json",
+        _comparison([("reference-v1", "v1-physics")]),
+    )
+    _write(
+        bench / "synthetic-priors/reports/comparison.json",
+        _comparison([("priors-v1-fitted", "v1-physics")]),
+    )
+    _write(bench / "synthetic-injection/reports/injection.json", _injection())
+    _write(bench / "synthetic-geometry/reports/evidence-stress.json", _evidence())
+    return bench
+
+
+def test_every_figure_is_drawn_from_reports(tmp_path: Path) -> None:
+    bench = _benchmarks(tmp_path)
+    manifest = paper.build_figures(bench, tmp_path / "figures")
+
+    assert [f["status"] for f in manifest["figures"]] == ["drawn"] * 4
+    for entry in manifest["figures"]:
+        svg = (tmp_path / "figures" / entry["svg"]).read_text()
+        root = ET.fromstring(svg)
+        assert root.tag.endswith("svg")
+        assert root.find("{http://www.w3.org/2000/svg}title") is not None
+        data = (tmp_path / "figures" / entry["data"]).read_text().splitlines()
+        assert len(data) > 1
+        for source in entry["inputs"]:
+            assert len(source["sha256"]) == 64
+            assert source["path"].startswith("benchmarks/")
+
+
+def test_plotted_values_are_the_report_values(tmp_path: Path) -> None:
+    bench = _benchmarks(tmp_path)
+    figure = paper.detector_comparison(bench)
+    assert figure is not None
+    assert {r["benchmark"] for r in figure.rows} == {
+        "geometry-stress-v0",
+        "geometry-stress-v1",
+        "reference-v1",
+        "priors-v1-fitted",
+    }
+    assert all(r["event_recall"] == 0.5 for r in figure.rows)
+
+
+def test_figures_are_byte_identical_across_runs(tmp_path: Path) -> None:
+    bench = _benchmarks(tmp_path)
+    paper.build_figures(bench, tmp_path / "a")
+    paper.build_figures(bench, tmp_path / "b")
+    for path in sorted((tmp_path / "a").iterdir()):
+        assert path.read_bytes() == (tmp_path / "b" / path.name).read_bytes()
+
+
+def test_missing_report_is_listed_not_guessed(tmp_path: Path) -> None:
+    bench = _benchmarks(tmp_path)
+    (bench / "synthetic-injection/reports/injection.json").unlink()
+    manifest = paper.build_figures(bench, tmp_path / "figures")
+    status = {f["name"]: f["status"] for f in manifest["figures"]}
+    assert status["injection-detectability"] == "missing"
+    assert status["threshold-sweep"] == "missing"
+    assert not (tmp_path / "figures" / "injection-detectability.svg").exists()
+    code = paper.main(
+        ["figures", "--benchmarks", str(bench), "--out", str(tmp_path / "f2"), "--require-all"]
+    )
+    assert code == 1
+
+
+def test_evidence_figure_prefers_the_named_polygons(tmp_path: Path) -> None:
+    bench = _benchmarks(tmp_path)
+    figure = paper.polygon_evidence(bench)
+    assert figure is not None
+    assert [r["polygon_id"] for r in figure.rows][:1] == ["gap-clearing"]
+    assert {r["status"] for r in figure.rows} == {"confirmed", "rejected"}
+
+
+def test_nice_ticks_cover_the_range_with_round_steps() -> None:
+    assert paper.nice_ticks(0, 15) == [0, 5, 10, 15]
+    ticks = paper.nice_ticks(-0.03, 0.43)
+    assert ticks[0] <= -0.03 and ticks[-1] >= 0.43
+    steps = {round(b - a, 6) for a, b in zip(ticks, ticks[1:], strict=False)}
+    assert len(steps) == 1
+
+
+def _croissant_repo(root: Path) -> tuple[Path, Path, Path]:
+    bench = root / "benchmarks" / "demo"
+    bench.mkdir(parents=True)
+    (bench / "aoi.yaml").write_text(
+        yaml.safe_dump({"name": "demo", "description": "Demo region", "biome": "synthetic"})
+    )
+    labels = bench / "data" / "labels.geojson"
+    labels.parent.mkdir()
+    labels.write_text(json.dumps({"type": "FeatureCollection", "features": []}))
+    (bench / "config.yaml").write_text(
+        yaml.safe_dump(
+            {"name": "demo", "labels": "data/labels.geojson", "stack_store": "data/demo.zarr"}
+        )
+    )
+    citation = root / "CITATION.cff"
+    citation.write_text(
+        yaml.safe_dump(
+            {
+                "title": "Demo benchmark",
+                "version": "0.0.1",
+                "repository-code": "https://example.org/demo",
+                "authors": [{"given-names": "A", "family-names": "Person"}],
+            }
+        )
+    )
+    rai = root / "rai.yaml"
+    rai.write_text(yaml.safe_dump({key: "stated" for key in paper.RAI_FIELDS}))
+    return root / "benchmarks", citation, rai
+
+
+def test_croissant_lists_labels_with_hashes_and_validates(tmp_path: Path) -> None:
+    benchmarks, citation, rai = _croissant_repo(tmp_path)
+    document = paper.build_croissant(benchmarks, citation, rai=rai)
+
+    assert paper.validate_croissant(document) == []
+    assert document["conformsTo"] == "http://mlcommons.org/croissant/1.0"
+    files = {d["@id"]: d for d in document["distribution"]}
+    label = files["demo/labels.geojson"]
+    assert label["sha256"] == paper.sha256_file(benchmarks / "demo/data/labels.geojson")
+    # Not tracked by git here, so it is named by path rather than by a URL that would 404.
+    assert label["contentUrl"] == "benchmarks/demo/data/labels.geojson"
+    assert files["demo/demo.zarr"]["includes"] == "benchmarks/demo/data/demo.zarr/**"
+    fields = document["recordSet"][0]["field"]
+    assert {f["source"]["fileObject"]["@id"] for f in fields} == {"demo/labels.geojson"}
+
+
+def test_croissant_without_rai_fields_fails_validation(tmp_path: Path) -> None:
+    benchmarks, citation, _ = _croissant_repo(tmp_path)
+    document = paper.build_croissant(benchmarks, citation, rai=None)
+    problems = paper.validate_croissant(document)
+    assert "missing rai:dataLimitations" in problems
+
+
+def test_repository_rai_file_covers_every_field() -> None:
+    rai = Path(__file__).resolve().parents[3] / "paper" / "rai.yaml"
+    data = yaml.safe_load(rai.read_text())
+    assert set(paper.RAI_FIELDS) <= set(data)
+    assert data["hasSyntheticData"] is True

@@ -31,7 +31,7 @@ Primary AOI: `benchmarks/sierra-madre-t99` (Golden Triangle pine-oak, track 99 �
 4. **DIST-ALERT ground-truth join** — *tooling merged (METHODOLOGY §4b): HLS alerts → labels, S1 alerts replayed as a detector; needs a real download for the AOI.* AOI/window events → label records (`published-record`), confusion tables in scoring.
 5. **Sentinel-1 C-band baseline** through the same harness — *DIST-ALERT-S1 replay is the first C-band comparator; a coherence chain only if it proves insufficient;* raw-coherence and intensity baselines from what exists.
 6. **Synthetic injection into real granules** — *tool merged (`understory-inject`, METHODOLOGY §4c); runs on any stack, waiting on the first real one.* ROC / minimum-detectable-clearing-size, presented as characterization bounded by the eval-mirror caveat.
-7. **Write + ship**: figures, benchmark packaging, one recognized co-author review, EarthArXiv preprint, JSTARS submission (~week 16 from first stack).
+7. **Write + ship** — *figure and Croissant tooling merged (`make paper`, [PAPER.md](PAPER.md)); the real-data figures come from the first real reports.* figures, benchmark packaging, one recognized co-author review, EarthArXiv preprint, JSTARS submission (~week 16 from first stack).
 
 ## Next (after first real report)
 

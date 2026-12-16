@@ -1,0 +1,943 @@
+"""Paper packaging: figures drawn from benchmark reports, and Croissant metadata.
+
+Every figure here reads machine-generated reports and nothing else. No
+detector runs, no stack opens, no number is typed in. A figure that cannot
+find its report is listed as missing rather than drawn from a guess, and
+each figure ships with the CSV of exactly the values it plots plus the
+sha256 of every report it read, so a reviewer can check a bar against its
+source without rerunning anything.
+
+Figures are plain SVG written by hand: no plotting dependency, and the same
+reports give byte-identical files on every machine.
+
+Usage:
+    uv run understory-paper figures --benchmarks benchmarks --out paper/figures
+    uv run understory-paper croissant --benchmarks benchmarks --out paper/croissant.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import math
+import subprocess
+import sys
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+from xml.sax.saxutils import escape
+
+import yaml
+
+# Static, light-mode figures for print. Categorical slots 1-3 of the reference
+# palette, which validate for every pair at once; text in text inks, never in
+# a series colour; identity always carried by a legend or a direct label too.
+SURFACE = "#ffffff"
+TEXT = "#191919"
+TEXT_MUTED = "#666666"
+GRID = "#e5e5e5"
+AXIS = "#b3b3b3"
+SERIES = ("#257de0", "#f47230", "#00b894")
+FONT = "font-family='Helvetica, Arial, sans-serif'"
+
+
+def _num(value: float) -> str:
+    """Fixed formatting so the same report always gives the same bytes."""
+    text = f"{value:.2f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def nice_ticks(lo: float, hi: float, target: int = 4) -> list[float]:
+    """Round tick values covering [lo, hi], about ``target`` intervals."""
+    if hi <= lo:
+        hi = lo + 1.0
+    raw = (hi - lo) / target
+    magnitude = 10.0 ** math.floor(math.log10(raw))
+    step = next(m * magnitude for m in (1, 2, 2.5, 5, 10) if m * magnitude >= raw)
+    start = math.floor(lo / step + 1e-9) * step
+    ticks: list[float] = []
+    value = start
+    while value < hi - 1e-9:
+        ticks.append(round(value, 10))
+        value += step
+    ticks.append(round(value, 10))
+    return ticks
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+# --- SVG primitives -------------------------------------------------------
+
+
+@dataclass
+class Svg:
+    width: int
+    height: int
+    parts: list[str] = field(default_factory=list)
+
+    def add(self, element: str) -> None:
+        self.parts.append(element)
+
+    def text(
+        self,
+        x: float,
+        y: float,
+        content: str,
+        *,
+        size: int = 11,
+        anchor: str = "start",
+        colour: str = TEXT,
+        weight: str = "normal",
+    ) -> None:
+        self.add(
+            f"<text x='{_num(x)}' y='{_num(y)}' font-size='{size}' text-anchor='{anchor}' "
+            f"fill='{colour}' font-weight='{weight}' {FONT}>{escape(content)}</text>"
+        )
+
+    def line(
+        self, x1: float, y1: float, x2: float, y2: float, colour: str, width: float = 1
+    ) -> None:
+        self.add(
+            f"<line x1='{_num(x1)}' y1='{_num(y1)}' x2='{_num(x2)}' y2='{_num(y2)}' "
+            f"stroke='{colour}' stroke-width='{_num(width)}'/>"
+        )
+
+    def bar(self, x: float, y: float, w: float, h: float, colour: str) -> None:
+        """A bar anchored on its baseline, rounded only at the data end."""
+        if h <= 0:
+            return
+        r = min(4.0, w / 2, h)
+        d = (
+            f"M{_num(x)},{_num(y + h)} V{_num(y + r)} Q{_num(x)},{_num(y)} {_num(x + r)},{_num(y)} "
+            f"H{_num(x + w - r)} Q{_num(x + w)},{_num(y)} {_num(x + w)},{_num(y + r)} "
+            f"V{_num(y + h)} Z"
+        )
+        self.add(f"<path d='{d}' fill='{colour}'/>")
+
+    def polyline(
+        self, points: Sequence[tuple[float, float]], colour: str, dashed: bool = False
+    ) -> None:
+        coords = " ".join(f"{_num(x)},{_num(y)}" for x, y in points)
+        dash = " stroke-dasharray='6 4'" if dashed else ""
+        self.add(
+            f"<polyline points='{coords}' fill='none' stroke='{colour}' stroke-width='2' "
+            f"stroke-linejoin='round' stroke-linecap='round'{dash}/>"
+        )
+
+    def dot(self, x: float, y: float, colour: str, hollow: bool = False) -> None:
+        if hollow:
+            self.add(
+                f"<circle cx='{_num(x)}' cy='{_num(y)}' r='4' fill='{SURFACE}' "
+                f"stroke='{colour}' stroke-width='2'/>"
+            )
+            return
+        self.add(
+            f"<circle cx='{_num(x)}' cy='{_num(y)}' r='4' fill='{colour}' "
+            f"stroke='{SURFACE}' stroke-width='2'/>"
+        )
+
+    def legend(self, x: float, y: float, entries: Sequence[tuple[str, str]]) -> None:
+        cursor = x
+        for label, colour in entries:
+            self.add(
+                f"<rect x='{_num(cursor)}' y='{_num(y - 9)}' width='10' height='10' rx='2' "
+                f"fill='{colour}'/>"
+            )
+            self.text(cursor + 14, y, label, colour=TEXT_MUTED)
+            cursor += 24 + 6.2 * len(label)
+
+    def render(self, title: str) -> str:
+        body = "\n".join(self.parts)
+        return (
+            f"<svg xmlns='http://www.w3.org/2000/svg' width='{self.width}' "
+            f"height='{self.height}' viewBox='0 0 {self.width} {self.height}' role='img'>\n"
+            f"<title>{escape(title)}</title>\n"
+            f"<rect width='100%' height='100%' fill='{SURFACE}'/>\n{body}\n</svg>\n"
+        )
+
+
+@dataclass
+class Axes:
+    """A plotting box with linear scales; y grows upward."""
+
+    svg: Svg
+    left: float
+    top: float
+    width: float
+    height: float
+    x_range: tuple[float, float]
+    y_range: tuple[float, float]
+    log_x: bool = False
+
+    def sx(self, value: float) -> float:
+        lo, hi = self.x_range
+        if self.log_x:
+            lo, hi, value = math.log10(lo), math.log10(hi), math.log10(value)
+        return self.left + (value - lo) / (hi - lo) * self.width
+
+    def sy(self, value: float) -> float:
+        lo, hi = self.y_range
+        return self.top + self.height - (value - lo) / (hi - lo) * self.height
+
+    def y_grid(self, ticks: Sequence[float], label: str | None = None) -> None:
+        for tick in ticks:
+            y = self.sy(tick)
+            self.svg.line(self.left, y, self.left + self.width, y, GRID)
+            self.svg.text(
+                self.left - 6, y + 4, _num(tick), size=10, anchor="end", colour=TEXT_MUTED
+            )
+        self.svg.line(
+            self.left, self.top + self.height, self.left + self.width, self.top + self.height, AXIS
+        )
+        if label:
+            cx, cy = self.left - 38, self.top + self.height / 2
+            self.svg.add(
+                f"<text transform='translate({_num(cx)},{_num(cy)}) rotate(-90)' font-size='11' "
+                f"text-anchor='middle' fill='{TEXT_MUTED}' {FONT}>{escape(label)}</text>"
+            )
+
+    def x_ticks(self, ticks: Sequence[float], label: str | None = None) -> None:
+        base = self.top + self.height
+        for tick in ticks:
+            x = self.sx(tick)
+            self.svg.line(x, base, x, base + 4, AXIS)
+            self.svg.text(x, base + 16, _num(tick), size=10, anchor="middle", colour=TEXT_MUTED)
+        if label:
+            self.svg.text(
+                self.left + self.width / 2, base + 32, label, anchor="middle", colour=TEXT_MUTED
+            )
+
+
+# --- Figures ----------------------------------------------------------------
+
+
+@dataclass
+class Figure:
+    name: str
+    title: str
+    caption: str
+    inputs: list[Path]
+    svg: str
+    rows: list[dict[str, Any]]
+
+
+def _load(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text())
+
+
+def detector_comparison(benchmarks: Path) -> Figure | None:
+    """Event precision and recall for every scored run, one panel per scene."""
+    scenes = [
+        ("synthetic-geometry", "Geometry stress and control"),
+        ("synthetic-reference", "Against OPERA DIST-ALERT-S1"),
+        ("synthetic-priors", "Built-in vs fitted priors"),
+    ]
+    inputs = [benchmarks / name / "reports" / "comparison.json" for name, _ in scenes]
+    if not all(path.exists() for path in inputs):
+        return None
+    panels = [(title, _load(path)["rows"]) for (_, title), path in zip(scenes, inputs, strict=True)]
+    rows = [
+        {
+            "scene": title,
+            "benchmark": row["benchmark"],
+            "detector": row["detector"],
+            "event_precision": row["event_precision"],
+            "event_recall": row["event_recall"],
+            "synthetic": row.get("synthetic"),
+        }
+        for title, scene_rows in panels
+        for row in scene_rows
+    ]
+    n_runs = sum(len(r) for _, r in panels)
+    width = 120 + 92 * n_runs + 40 * len(panels)
+    svg = Svg(width, 345)
+    svg.text(16, 22, "Event precision and recall by run", size=14, weight="bold")
+    svg.legend(16, 44, [("precision", SERIES[0]), ("recall", SERIES[1])])
+    left = 64.0
+    for title, scene_rows in panels:
+        panel_width = 92 * len(scene_rows)
+        axes = Axes(svg, left, 95, panel_width, 170, (0, 1), (0, 1))
+        axes.y_grid([0, 0.5, 1], "fraction of events" if left == 64 else None)
+        svg.text(left, 74, title, size=11, weight="bold")
+        for i, row in enumerate(scene_rows):
+            x0 = left + 92 * i + 18
+            for j, key in enumerate(("event_precision", "event_recall")):
+                value = float(row[key])
+                x = x0 + j * 28
+                top = axes.sy(value)
+                svg.bar(x, top, 26, axes.sy(0) - top, SERIES[j])
+                svg.text(x + 13, top - 4, _num(value), size=9, anchor="middle", colour=TEXT_MUTED)
+            short = row["benchmark"].split("-", 1)[-1]
+            svg.text(x0 + 27, 283, short, size=10, anchor="middle")
+            svg.text(
+                x0 + 27,
+                297,
+                row["detector"].split(" ")[0],
+                size=9,
+                anchor="middle",
+                colour=TEXT_MUTED,
+            )
+        left += panel_width + 40
+    svg.text(
+        16,
+        333,
+        "Synthetic scenes: scaffolding for the method, not claims about any forest.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "Event-level precision and recall of each scored run on the synthetic scenes. "
+        "Each bar is lifted from that run's report; nothing is recomputed."
+    )
+    return Figure(
+        "detector-comparison",
+        "Event precision and recall by run",
+        caption,
+        inputs,
+        svg.render("Event precision and recall by run"),
+        rows,
+    )
+
+
+REFERENCE_SETTING = "anomaly_sigma=3"
+ONE_PASS_SETTING = "min_cluster_pixels=6, min_persistence_pairs=1"
+
+
+def injection_detectability(benchmarks: Path) -> Figure | None:
+    """Probability of detecting a full-fill blob against its area.
+
+    Columns are the two recovery models; rows are the reference filter setting
+    and the one-pass setting, because the contrast between them is the finding:
+    a clearing that regrows is invisible under two-pass persistence.
+    """
+    path = benchmarks / "synthetic-injection" / "reports" / "injection.json"
+    if not path.exists():
+        return None
+    report = _load(path)
+    modes = [("persistent", "stays cleared"), ("drop-recover", "regrows to bare ground")]
+    settings = [
+        (REFERENCE_SETTING, "reference setting"),
+        (ONE_PASS_SETTING, "one-pass persistence"),
+    ]
+    detectors = sorted({c["detector"] for c in report["classes"]})[:2]
+    series: dict[tuple[str, str, str], list[tuple[float, float]]] = {}
+    for c in report["classes"]:
+        if c["shape"] != "blob" or c["fill"] != 1.0 or c["detector"] not in detectors:
+            continue
+        key = (c["setting"], c["recovery"], c["detector"])
+        series.setdefault(key, []).append((float(c["area_ha"]), float(c["p_detect"])))
+    if not series:
+        return None
+    rows = [
+        {"setting": st, "recovery": mode, "detector": det, "area_ha": a, "p_detect": p}
+        for (st, mode, det), points in sorted(series.items())
+        if st in dict(settings) and mode in dict(modes)
+        for a, p in sorted(points)
+    ]
+    areas = [a for points in series.values() for a, _ in points if a > 0]
+    x_lo = 10.0 ** math.floor(math.log10(min(areas)))
+    x_hi = 10.0 ** math.ceil(math.log10(max(areas)))
+    x_ticks = [t for t in (0.1, 0.3, 1, 3, 10, 30, 100, 300) if x_lo <= t <= x_hi]
+    svg = Svg(720, 560)
+    svg.text(16, 22, "Detection probability of an implanted clearing", size=14, weight="bold")
+    svg.legend(16, 44, [(d, SERIES[i]) for i, d in enumerate(detectors)])
+    if len(detectors) > 1:
+        svg.text(
+            260,
+            44,
+            f"{detectors[1]} dashed with hollow markers, so coinciding lines stay visible",
+            size=10,
+            colour=TEXT_MUTED,
+        )
+    for r, (setting, setting_label) in enumerate(settings):
+        for k, (mode, mode_label) in enumerate(modes):
+            axes = Axes(svg, 80 + k * 330, 95 + r * 225, 260, 150, (x_lo, x_hi), (0, 1), log_x=True)
+            axes.y_grid([0, 0.5, 1], "P(detect)" if k == 0 else None)
+            axes.x_ticks(x_ticks, "clearing area (ha, log scale)" if r == 1 else None)
+            svg.text(
+                axes.left, axes.top - 12, f"{mode_label}, {setting_label}", size=11, weight="bold"
+            )
+            for i, det in enumerate(detectors):
+                points = sorted(series.get((setting, mode, det), []))
+                xy = [(axes.sx(a), axes.sy(p)) for a, p in points if a > 0]
+                if xy:
+                    svg.polyline(xy, SERIES[i], dashed=i == 1)
+                    for x, y in xy:
+                        svg.dot(x, y, SERIES[i], hollow=i == 1)
+    svg.text(
+        16,
+        548,
+        f"Full-fill blobs, {report['grid']['replicates']} replicates per size; synthetic stack. "
+        f"Settings: {REFERENCE_SETTING}; {ONE_PASS_SETTING}.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "Probability that each detector reports an implanted, fully cleared blob, "
+        "against its area, for a clearing that stays bare and one that regrows to "
+        "bare-ground coherence, under the reference filters and with one-pass persistence."
+    )
+    return Figure(
+        "injection-detectability",
+        "Detection probability of an implanted clearing",
+        caption,
+        [path],
+        svg.render("Detection probability of an implanted clearing"),
+        rows,
+    )
+
+
+def threshold_sweep(benchmarks: Path) -> Figure | None:
+    """Implant recall per filter setting, with the false-alarm cost written beside it."""
+    path = benchmarks / "synthetic-injection" / "reports" / "injection.json"
+    if not path.exists():
+        return None
+    sweep = _load(path)["threshold_sweep"]
+    if not sweep:
+        return None
+    settings: list[str] = []
+    for entry in sweep:
+        if entry["setting"] not in settings:
+            settings.append(entry["setting"])
+    detectors: list[str] = []
+    for entry in sweep:
+        if entry["detector"] not in detectors:
+            detectors.append(entry["detector"])
+    detectors = detectors[:2]
+    lookup = {(e["detector"], e["setting"]): e for e in sweep}
+    rows = [
+        {
+            "detector": e["detector"],
+            "setting": e["setting"],
+            "implant_recall": e["implant_recall"],
+            "background_per_100km2_per_pass": e["background_per_100km2_per_pass"],
+        }
+        for e in sweep
+        if e["detector"] in detectors
+    ]
+    row_height = 22 * len(detectors) + 14
+    height = 100 + row_height * len(settings)
+    svg = Svg(760, int(height))
+    svg.text(16, 22, "Implant recall and background alarms by setting", size=14, weight="bold")
+    svg.legend(16, 44, [(d, SERIES[i]) for i, d in enumerate(detectors)])
+    plot_left, plot_width = 290.0, 300.0
+    x_hi = max(0.5, max(float(e["implant_recall"]) for e in sweep))
+    top = 70.0
+    svg.text(
+        plot_left + plot_width + 12,
+        top - 6,
+        "background / 100 km² / pass",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    for s, setting in enumerate(settings):
+        y0 = top + s * row_height
+        svg.text(plot_left - 10, y0 + row_height / 2 + 2, setting, size=10, anchor="end")
+        for i, det in enumerate(detectors):
+            entry = lookup.get((det, setting))
+            if entry is None:
+                continue
+            value = float(entry["implant_recall"])
+            y = y0 + 4 + i * 22
+            length = value / x_hi * plot_width
+            svg.add(
+                f"<path d='M{_num(plot_left)},{_num(y)} H{_num(plot_left + max(length - 4, 0))} "
+                f"Q{_num(plot_left + length)},{_num(y)} {_num(plot_left + length)},{_num(y + 4)} "
+                f"V{_num(y + 16)} Q{_num(plot_left + length)},{_num(y + 20)} "
+                f"{_num(plot_left + max(length - 4, 0))},{_num(y + 20)} H{_num(plot_left)} Z' "
+                f"fill='{SERIES[i]}'/>"
+                if length > 4
+                else f"<rect x='{_num(plot_left)}' y='{_num(y)}' width='{_num(length)}' "
+                f"height='20' fill='{SERIES[i]}'/>"
+            )
+            svg.text(plot_left + length + 6, y + 14, _num(value), size=10, colour=TEXT_MUTED)
+            svg.text(
+                plot_left + plot_width + 12,
+                y + 14,
+                _num(float(entry["background_per_100km2_per_pass"])),
+                size=10,
+                colour=TEXT_MUTED,
+            )
+    axis_y = top + row_height * len(settings)
+    svg.line(plot_left, top - 2, plot_left, axis_y, AXIS)
+    svg.text(plot_left, axis_y + 16, "implant recall (all implants)", size=10, colour=TEXT_MUTED)
+    caption = (
+        "Share of all implanted clearings each detector finds under each filter setting, with "
+        "the rate of detections on the untouched background beside it."
+    )
+    return Figure(
+        "threshold-sweep",
+        "Implant recall and background alarms by setting",
+        caption,
+        [path],
+        svg.render("Implant recall and background alarms by setting"),
+        rows,
+    )
+
+
+EVIDENCE_POLYGONS = ["gap-clearing", "baseline-clearing", "rain"]
+
+
+def polygon_evidence(benchmarks: Path) -> Figure | None:
+    """Ring contrast and residual z, pair by pair, for labelled polygons."""
+    path = benchmarks / "synthetic-geometry" / "reports" / "evidence-stress.json"
+    if not path.exists():
+        return None
+    report = _load(path)
+    usable = [p for p in report["polygons"] if any(s["contrast"] is not None for s in p["series"])]
+    by_id = {p["id"]: p for p in usable}
+    polygons = [by_id[i] for i in EVIDENCE_POLYGONS if i in by_id] or usable
+    polygons = polygons[:3]
+    if not polygons:
+        return None
+    rows = [
+        {
+            "polygon_id": p["id"],
+            "status": p["properties"].get("status"),
+            "pair": s["pair"],
+            "date": s["date"],
+            "temporal_baseline_days": s["temporal_baseline_days"],
+            "contrast": s["contrast"],
+            "z_median": s["z_median"],
+        }
+        for p in polygons
+        for s in p["series"]
+    ]
+    n_pairs = max(s["pair"] for p in polygons for s in p["series"])
+    measures = [
+        ("contrast", "ring minus inside coherence"),
+        ("z_median", "median residual z (v1-physics)"),
+    ]
+    svg = Svg(760, 365)
+    svg.text(16, 22, "Per-polygon evidence, pair by pair", size=14, weight="bold")
+    legend = [
+        (f"{p['id']} ({p['properties'].get('status', 'unlabelled')})", SERIES[i])
+        for i, p in enumerate(polygons)
+    ]
+    svg.legend(16, 44, legend)
+    for k, (key, label) in enumerate(measures):
+        values = [s[key] for p in polygons for s in p["series"] if s[key] is not None]
+        ticks = nice_ticks(min(0.0, min(values)), max(values))
+        axes = Axes(svg, 70 + k * 350, 95, 290, 190, (0, n_pairs), (ticks[0], ticks[-1]))
+        axes.y_grid(ticks)
+        axes.x_ticks(nice_ticks(0, n_pairs), "pair index")
+        svg.text(axes.left, 80, label, size=11, weight="bold")
+        for i, polygon in enumerate(polygons):
+            xy = [
+                (axes.sx(s["pair"]), axes.sy(s[key]))
+                for s in polygon["series"]
+                if s[key] is not None
+            ]
+            if xy:
+                svg.polyline(xy, SERIES[i])
+            onset = polygon.get("onset_pair")
+            if onset is not None:
+                ox = axes.sx(onset)
+                svg.add(
+                    f"<line x1='{_num(ox)}' y1='{_num(axes.top)}' x2='{_num(ox)}' "
+                    f"y2='{_num(axes.top + axes.height)}' stroke='{SERIES[i]}' "
+                    "stroke-width='1' stroke-dasharray='3 3'/>"
+                )
+    svg.text(
+        16,
+        352,
+        "Dashed line: onset under the detection rule. Synthetic stack.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each labelled polygon, the coherence contrast with a ring of surrounding forest and "
+        "the median v1-physics residual, pair by pair; the dashed line marks onset under the rule. "
+        "The residual fades once the rolling baseline absorbs a clearing; "
+        "the ring contrast does not."
+    )
+    return Figure(
+        "polygon-evidence",
+        "Per-polygon evidence, pair by pair",
+        caption,
+        [path],
+        svg.render("Per-polygon evidence, pair by pair"),
+        rows,
+    )
+
+
+FIGURES: list[Callable[[Path], Figure | None]] = [
+    detector_comparison,
+    injection_detectability,
+    threshold_sweep,
+    polygon_evidence,
+]
+FIGURE_NAMES = [
+    "detector-comparison",
+    "injection-detectability",
+    "threshold-sweep",
+    "polygon-evidence",
+]
+
+
+def _csv(rows: list[dict[str, Any]]) -> str:
+    if not rows:
+        return ""
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
+def build_figures(benchmarks: Path, out: Path) -> dict[str, Any]:
+    """Write every figure whose reports exist; return the manifest."""
+    out.mkdir(parents=True, exist_ok=True)
+    entries: list[dict[str, Any]] = []
+    for name, builder in zip(FIGURE_NAMES, FIGURES, strict=True):
+        figure = builder(benchmarks)
+        if figure is None:
+            entries.append({"name": name, "status": "missing"})
+            continue
+        (out / f"{figure.name}.svg").write_text(figure.svg)
+        (out / f"{figure.name}.csv").write_text(_csv(figure.rows))
+        entries.append(
+            {
+                "name": figure.name,
+                "status": "drawn",
+                "title": figure.title,
+                "caption": figure.caption,
+                "svg": f"{figure.name}.svg",
+                "data": f"{figure.name}.csv",
+                "inputs": [
+                    {
+                        "path": p.relative_to(benchmarks.parent).as_posix()
+                        if p.is_relative_to(benchmarks.parent)
+                        else p.as_posix(),
+                        "sha256": sha256_file(p),
+                    }
+                    for p in figure.inputs
+                ],
+            }
+        )
+    manifest = {"figures": entries}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest
+
+
+# --- Croissant ---------------------------------------------------------------
+
+CROISSANT_CONTEXT: dict[str, Any] = {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {"@id": "cr:data", "@type": "@json"},
+    "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {"@id": "cr:examples", "@type": "@json"},
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+}
+
+LABEL_FIELDS: list[tuple[str, str, str]] = [
+    ("id", "sc:Text", "$.properties.id"),
+    ("event_class", "sc:Text", "$.properties.event_class"),
+    ("status", "sc:Text", "$.properties.status"),
+    ("window_start", "sc:Date", "$.properties.date_window.start"),
+    ("window_end", "sc:Date", "$.properties.date_window.end"),
+    ("area_ha", "sc:Float", "$.properties.area_ha"),
+    ("evidence_source", "sc:Text", "$.properties.evidence_source"),
+]
+
+
+def _repo_relative(path: Path, root: Path) -> str:
+    try:
+        return path.resolve().relative_to(root).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def _tracked(path: Path, root: Path) -> bool:
+    """True when git tracks the file, so the repository URL will serve it."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "--error-unmatch", _repo_relative(path, root)],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return False
+    return result.returncode == 0
+
+
+def _benchmark_entries(benchmarks: Path) -> list[dict[str, Any]]:
+    """Each benchmark directory with an AOI, and the label files its configs name."""
+    entries = []
+    for aoi in sorted(benchmarks.glob("*/aoi.yaml")):
+        directory = aoi.parent
+        meta = yaml.safe_load(aoi.read_text()) or {}
+        labels: list[Path] = []
+        stores: list[str] = []
+        for config in sorted(directory.glob("*.yaml")):
+            if config.name == "aoi.yaml":
+                continue
+            data = yaml.safe_load(config.read_text()) or {}
+            if not isinstance(data, dict):
+                continue
+            if isinstance(data.get("labels"), str):
+                path = (directory / data["labels"]).resolve()
+                if path not in labels:
+                    labels.append(path)
+            if isinstance(data.get("stack_store"), str) and data["stack_store"] not in stores:
+                stores.append(data["stack_store"])
+        entries.append(
+            {
+                "name": directory.name,
+                "dir": directory,
+                "description": str(meta.get("description", "")).strip(),
+                "synthetic": meta.get("biome") == "synthetic",
+                "labels": labels,
+                "stores": stores,
+            }
+        )
+    return entries
+
+
+RAI_FIELDS = [
+    "dataCollection",
+    "hasSyntheticData",
+    "dataLimitations",
+    "dataBiases",
+    "dataUseCases",
+    "dataSocialImpact",
+    "personalSensitiveInformation",
+]
+
+
+def build_croissant(
+    benchmarks: Path,
+    citation: Path,
+    *,
+    rai: Path | None = None,
+    base_url: str | None = None,
+) -> dict[str, Any]:
+    """Croissant 1.0 metadata for the benchmark suite.
+
+    Label files that exist locally are listed as FileObjects with their sha256
+    and described by a RecordSet; coherence stacks are FileSets, since a Zarr
+    store is a directory. Benchmarks whose labels are not built yet are still
+    named, so the metadata never implies more data than is on disk.
+    """
+    cite = yaml.safe_load(citation.read_text()) or {}
+    repo = str(cite.get("repository-code", "")).rstrip("/")
+    base = (base_url or f"{repo}/raw/main").rstrip("/")
+    root = benchmarks.parent.resolve()
+    authors = [
+        {
+            "@type": "sc:Person",
+            "name": f"{a.get('given-names', '')} {a.get('family-names', '')}".strip(),
+        }
+        for a in cite.get("authors", [])
+    ]
+    distribution: list[dict[str, Any]] = []
+    record_sets: list[dict[str, Any]] = []
+    described: list[str] = []
+    for bench in _benchmark_entries(benchmarks):
+        described.append(f"{bench['name']}: {bench['description'] or 'no description'}")
+        for store in bench["stores"]:
+            store_rel = _repo_relative((bench["dir"] / store).resolve(), root)
+            distribution.append(
+                {
+                    "@type": "cr:FileSet",
+                    "@id": f"{bench['name']}/{Path(store).name}",
+                    "name": f"{bench['name']}/{Path(store).name}",
+                    "description": (
+                        "Coherence stack (Zarr store, one array per pair); built locally, "
+                        "not hosted."
+                    ),
+                    "encodingFormat": "application/x-zarr",
+                    "includes": f"{store_rel}/**",
+                }
+            )
+        for label_path in bench["labels"]:
+            if not label_path.exists():
+                continue
+            rel = _repo_relative(label_path, root)
+            file_id = f"{bench['name']}/{label_path.name}"
+            hosted = _tracked(label_path, root)
+            distribution.append(
+                {
+                    "@type": "cr:FileObject",
+                    "@id": file_id,
+                    "name": file_id,
+                    "description": "Event labels (GeoJSON FeatureCollection)."
+                    + ("" if hosted else " Generated by the benchmark's script, not hosted."),
+                    # A file in the repository is fetched from it; a generated one is
+                    # named by its path in a checkout after `make` has written it.
+                    "contentUrl": f"{base}/{rel}" if hosted else rel,
+                    "encodingFormat": "application/geo+json",
+                    "sha256": sha256_file(label_path),
+                }
+            )
+            record_id = f"{file_id}#events"
+            record_sets.append(
+                {
+                    "@type": "cr:RecordSet",
+                    "@id": record_id,
+                    "name": record_id,
+                    "description": f"One record per labelled event in {bench['name']}.",
+                    "field": [
+                        {
+                            "@type": "cr:Field",
+                            "@id": f"{record_id}/{name}",
+                            "name": name,
+                            "dataType": dtype,
+                            "source": {
+                                "fileObject": {"@id": file_id},
+                                "extract": {"jsonPath": path},
+                            },
+                        }
+                        for name, dtype, path in LABEL_FIELDS
+                    ],
+                }
+            )
+    rai_fields: dict[str, Any] = {}
+    if rai is not None and rai.exists():
+        loaded = yaml.safe_load(rai.read_text()) or {}
+        rai_fields = {f"rai:{key}": loaded[key] for key in RAI_FIELDS if key in loaded}
+    return {
+        "@context": CROISSANT_CONTEXT,
+        "@type": "sc:Dataset",
+        "conformsTo": "http://mlcommons.org/croissant/1.0",
+        "name": "understory-benchmarks",
+        "description": (
+            str(cite.get("title", "Understory benchmarks"))
+            + ". Benchmarks: "
+            + "; ".join(described)
+        ),
+        "citeAs": str(cite.get("title", "")),
+        "creator": authors,
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "url": repo,
+        "version": str(cite.get("version", "0.0.0")),
+        "isLiveDataset": False,
+        "keywords": list(cite.get("keywords", [])),
+        "distribution": distribution,
+        "recordSet": record_sets,
+        **rai_fields,
+    }
+
+
+def validate_croissant(document: dict[str, Any]) -> list[str]:
+    """Structural checks a reviewer's loader would trip on first."""
+    problems: list[str] = []
+    for key in (
+        "@context",
+        "@type",
+        "conformsTo",
+        "name",
+        "description",
+        "license",
+        "url",
+        "distribution",
+    ):
+        if key not in document:
+            problems.append(f"missing {key}")
+    for key in RAI_FIELDS:
+        if f"rai:{key}" not in document:
+            problems.append(f"missing rai:{key}")
+    ids = [d.get("@id") for d in document.get("distribution", [])]
+    if len(ids) != len(set(ids)):
+        problems.append("duplicate distribution @id")
+    for item in document.get("distribution", []):
+        if item.get("@type") == "cr:FileObject":
+            if not item.get("contentUrl") or not item.get("sha256"):
+                problems.append(f"{item.get('@id')}: FileObject needs contentUrl and sha256")
+        elif item.get("@type") == "cr:FileSet":
+            if not item.get("includes"):
+                problems.append(f"{item.get('@id')}: FileSet needs includes")
+        else:
+            problems.append(f"{item.get('@id')}: unknown distribution type")
+    known = set(ids)
+    for record in document.get("recordSet", []):
+        for fld in record.get("field", []):
+            ref = fld.get("source", {}).get("fileObject", {}).get("@id")
+            if ref not in known:
+                problems.append(f"{fld.get('@id')}: source {ref} not in distribution")
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="understory-paper", description=(__doc__ or "").split("\n")[0]
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+    figures = sub.add_parser("figures", help="draw paper figures from benchmark reports")
+    figures.add_argument("--benchmarks", type=Path, default=Path("benchmarks"))
+    figures.add_argument("--out", type=Path, default=Path("paper/figures"))
+    figures.add_argument(
+        "--require-all", action="store_true", help="exit 1 if any report is missing"
+    )
+    crois = sub.add_parser("croissant", help="write Croissant metadata for the benchmarks")
+    crois.add_argument("--benchmarks", type=Path, default=Path("benchmarks"))
+    crois.add_argument("--citation", type=Path, default=Path("CITATION.cff"))
+    crois.add_argument("--rai", type=Path, default=Path("paper/rai.yaml"))
+    crois.add_argument("--base-url", default=None)
+    crois.add_argument("--out", type=Path, default=Path("paper/croissant.json"))
+    args = parser.parse_args(argv)
+
+    if args.command == "figures":
+        manifest = build_figures(args.benchmarks, args.out)
+        missing = [f["name"] for f in manifest["figures"] if f["status"] == "missing"]
+        for entry in manifest["figures"]:
+            print(f"{entry['name']}: {entry['status']}")
+        if missing and args.require_all:
+            print(f"missing reports for: {', '.join(missing)}", file=sys.stderr)
+            return 1
+        return 0
+
+    document = build_croissant(args.benchmarks, args.citation, rai=args.rai, base_url=args.base_url)
+    problems = validate_croissant(document)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(document, indent=2) + "\n")
+    print(
+        f"{args.out}: {len(document['distribution'])} distribution entries, "
+        f"{len(document['recordSet'])} record sets"
+    )
+    for problem in problems:
+        print(f"problem: {problem}", file=sys.stderr)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
