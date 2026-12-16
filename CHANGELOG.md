@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Labels for the mask choice.** `understory-mask-label-check` draws 10
+  to 200 labelled 2020 clearings per site and measures how often they make
+  the right call on the section 4.53 winter mask (whitepaper section 4.55,
+  finding 56). About 200 are enough where the choice matters.
 - **A failed warning, kept.** `understory-mask-warning` tests whether the
   radar alone can warn that the section 4.53 mask hides clearings, by how
   close the dropped cells sit to the watch's flags. It cannot (whitepaper

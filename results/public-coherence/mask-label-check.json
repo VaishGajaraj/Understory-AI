@@ -1,0 +1,159 @@
+{
+  "mask": "the 3 % winter radar mask of section 4.53",
+  "call": "mask when a random set of labelled 2020 clearings shows the mask finding more of them; right when it matches the full labels, with changes under half a point counted as either",
+  "draws": 400,
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "2020 clearings": 22625,
+      "recall gain": 0.011,
+      "right call": "mask",
+      "10 clearings": 0.18,
+      "25 clearings": 0.352,
+      "50 clearings": 0.507,
+      "100 clearings": 0.593,
+      "200 clearings": 0.772
+    },
+    {
+      "site": "oregon-coast-range",
+      "2020 clearings": 7979,
+      "recall gain": -0.0004,
+      "right call": "either",
+      "10 clearings": 1.0,
+      "25 clearings": 1.0,
+      "50 clearings": 1.0,
+      "100 clearings": 1.0,
+      "200 clearings": 1.0
+    },
+    {
+      "site": "eastern-woodland",
+      "2020 clearings": 7455,
+      "recall gain": -0.0254,
+      "right call": "no mask",
+      "10 clearings": 0.843,
+      "25 clearings": 0.748,
+      "50 clearings": 0.825,
+      "100 clearings": 0.868,
+      "200 clearings": 0.905
+    },
+    {
+      "site": "sumatra-riau",
+      "2020 clearings": 12746,
+      "recall gain": -0.0044,
+      "right call": "either",
+      "10 clearings": 1.0,
+      "25 clearings": 1.0,
+      "50 clearings": 1.0,
+      "100 clearings": 1.0,
+      "200 clearings": 1.0
+    },
+    {
+      "site": "central-kalimantan",
+      "2020 clearings": 7749,
+      "recall gain": -0.007,
+      "right call": "no mask",
+      "10 clearings": 0.795,
+      "25 clearings": 0.698,
+      "50 clearings": 0.67,
+      "100 clearings": 0.677,
+      "200 clearings": 0.682
+    },
+    {
+      "site": "congo-basin",
+      "2020 clearings": 1927,
+      "recall gain": -0.0343,
+      "right call": "no mask",
+      "10 clearings": 0.983,
+      "25 clearings": 0.983,
+      "50 clearings": 0.983,
+      "100 clearings": 0.988,
+      "200 clearings": 1.0
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "2020 clearings": 9480,
+      "recall gain": 0.0417,
+      "right call": "mask",
+      "10 clearings": 0.407,
+      "25 clearings": 0.652,
+      "50 clearings": 0.86,
+      "100 clearings": 0.915,
+      "200 clearings": 0.995
+    },
+    {
+      "site": "alberta-boreal",
+      "2020 clearings": 11766,
+      "recall gain": -0.058,
+      "right call": "no mask",
+      "10 clearings": 0.82,
+      "25 clearings": 0.84,
+      "50 clearings": 0.875,
+      "100 clearings": 0.953,
+      "200 clearings": 0.98
+    },
+    {
+      "site": "sweden-boreal",
+      "2020 clearings": 10502,
+      "recall gain": -0.0242,
+      "right call": "no mask",
+      "10 clearings": 0.87,
+      "25 clearings": 0.835,
+      "50 clearings": 0.823,
+      "100 clearings": 0.845,
+      "200 clearings": 0.897
+    },
+    {
+      "site": "georgia-pine",
+      "2020 clearings": 5911,
+      "recall gain": -0.003,
+      "right call": "either",
+      "10 clearings": 1.0,
+      "25 clearings": 1.0,
+      "50 clearings": 1.0,
+      "100 clearings": 1.0,
+      "200 clearings": 1.0
+    },
+    {
+      "site": "honduras-moskitia",
+      "2020 clearings": 9814,
+      "recall gain": 0.0154,
+      "right call": "mask",
+      "10 clearings": 0.163,
+      "25 clearings": 0.362,
+      "50 clearings": 0.52,
+      "100 clearings": 0.8,
+      "200 clearings": 0.92
+    },
+    {
+      "site": "guatemala-peten",
+      "2020 clearings": 21551,
+      "recall gain": 0.0144,
+      "right call": "mask",
+      "10 clearings": 0.18,
+      "25 clearings": 0.33,
+      "50 clearings": 0.512,
+      "100 clearings": 0.695,
+      "200 clearings": 0.902
+    }
+  ]
+}
