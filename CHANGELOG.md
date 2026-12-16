@@ -7,6 +7,17 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `understory-evidence`: per-polygon coherence evidence (inside, ring,
+  contrast, prediction, residual, onset) for labels, detections or any
+  polygons, as JSON and long-format CSV with provenance (METHODOLOGY §4d).
+- Methodology version in reports is 0.1.9; a test now keeps it equal to the
+  document's.
+- `understory-priors fit`: re-fits per-class tau, ceiling and the
+  environmental term from a coherence stack, with the estimator bias removed,
+  and writes a versioned prior set with a gate-4 verdict (METHODOLOGY §3c).
+  `v1-physics` loads one with `priors:` and records its version in every
+  report. `make priors-bench` is a CI gate.
+- `priors/v0-literature-priors.yaml`: the built-in priors as a file.
 - `l2_products`: `bounds_crs` lets callers pass bounds in any CRS (e.g. a
   lon/lat box); a miss now raises `BoundsOutsideGranuleError`, a `ValueError`
   subclass, so callers can tell no coverage from bad arguments.

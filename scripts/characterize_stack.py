@@ -34,24 +34,11 @@ from pathlib import Path
 import numpy as np
 from understory_core.aoi import AreaOfInterest
 from understory_core.masks import _load_raster, _sample_onto_grid
+from understory_core.priors_cli import WORLDCOVER_CLASSES
 from understory_core.stack import CoherenceStack
 
 CHARACTERIZATION_SCHEMA_VERSION = "1"
 
-# ESA WorldCover v200 legend.
-WORLDCOVER_CLASSES = {
-    10: "tree-cover",
-    20: "shrubland",
-    30: "grassland",
-    40: "cropland",
-    50: "built-up",
-    60: "bare-sparse",
-    70: "snow-ice",
-    80: "water",
-    90: "herbaceous-wetland",
-    95: "mangroves",
-    100: "moss-lichen",
-}
 STABLE_GROUND_CLASSES = (50, 60)
 WATER_CLASS = 80
 HISTOGRAM_BINS = 64

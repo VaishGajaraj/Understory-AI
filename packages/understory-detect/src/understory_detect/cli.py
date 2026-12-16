@@ -31,7 +31,7 @@ from understory_detect.detectors import build_detector
 from understory_detect.report import render_markdown
 from understory_detect.scoring import score
 
-METHODOLOGY_VERSION = "0.1.4"
+METHODOLOGY_VERSION = "0.1.9"
 # 2 adds the radiometric and geometric provenance block: without looks,
 # baseline, and DEM identity a coherence number cannot be interpreted, so the
 # report carries them rather than referring to a stack that may move.
@@ -60,7 +60,7 @@ class BenchmarkConfig(BaseModel):
 
 # Detector settings that name files or folders. A relative value resolves
 # against the benchmark config's own directory, as aoi/labels/stack_store do.
-PATH_KEYS = frozenset({"granule_dir"})
+PATH_KEYS = frozenset({"granule_dir", "priors"})
 
 
 def resolve_config_paths(detector_config: dict, base: Path) -> dict:

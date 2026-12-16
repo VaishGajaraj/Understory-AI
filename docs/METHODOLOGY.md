@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.4 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
+**Version 0.1.9 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
 
 ## 1. Question
 
@@ -72,6 +72,46 @@ orbit. On synthetic data v0 loses three passes to its scene guard and scores
 P = R = 0.33; v1 loses none and scores 1.0/1.0; both score 1.0/1.0 on the
 control. Synthetic, therefore scaffolding: it shows the statistic does what
 it says, not how it performs on NISAR.
+
+## 3c. Re-fitting the priors from a stack
+
+The tau values behind §3b are literature starting points. `understory-priors
+fit` replaces them with values measured on a stack and writes a versioned
+prior set (`priors/`) that a v1-physics config names with `priors:`. Every
+v1 report records the prior set's version and the environmental term it used.
+
+- **De-biasing.** Sample coherence over L looks reads high: a fully
+  decorrelated cell reads about 0.886/√L. Each class's per-pair median is
+  mapped back to true coherence by inverting the estimator's exact expected
+  value (Touzi et al. 1999), then divided by the pair's geometric factor.
+- **Fit.** Per class, log(level) against temporal baseline by weighted least
+  squares gives tau and the ceiling. This needs pairs of at least two
+  temporal baselines. With 12-day pairs only, tau and the ceiling are not
+  separable: the prior tau is kept and the ceiling fitted, and if the prior
+  tau would need a ceiling above 1, tau is raised to the smallest value
+  consistent with the data. The fit record says which happened.
+- **Environmental term.** Per pixel, the variance over the shortest pairs
+  minus the estimator's exact variance at that pixel's level; the class value
+  is the square root of the mean excess, with the top 5% of pixels dropped.
+- **Gate 4.** The fraction of forest pixels indistinguishable from fully
+  decorrelated ground (below the 95th percentile of the zero-coherence
+  estimator, closed form since |γ̂|² ~ Beta(1, L−1)) on the shortest pairs:
+  PASS at 25% or less, FAIL at 50% or more, MARGINAL between. These
+  thresholds are fixed here before any real stack is fitted.
+
+**Synthetic gate** (`make priors-bench`): a forest with tau = 40 days (the
+prior says 18) observed with 12- to 48-day pairs and three clearings that
+start on long pairs. The fit must recover tau within 10%, and v1-physics must
+find more clearings with the fitted priors than with the built-in ones. It
+does: tau 39.4 days, recall 0.33 with the built-in priors and 0.67 with the
+fitted ones. The clearing missed by both starts on a 48-day pair, where
+forest and clearing both sit near the estimator floor, and two-pass
+persistence then needs two more passes.
+
+**For the first real stack.** Standard NISAR GUNW pairs are mostly 12-day
+nearest neighbours, so tau is identifiable only where acquisitions were
+missed or skip pairs exist. Processing a few 24- and 36-day pairs over the
+first AOI is the cheapest way to measure tau rather than assume it.
 
 ## 4. Scoring
 
@@ -171,6 +211,28 @@ implant trials, about 30 s): what it shows at the reference settings
 These are properties of the detectors' design, and the gate fails if they
 change.
 
+## 4d. Per-polygon evidence
+
+`understory-evidence` extracts, for any polygons (labels, detections, plots
+handed over by a partner), the record behind a claim about them: per pair,
+coherence inside the polygon (median, IQR), the median of a ring of forest
+around it (default 3 px wide, 1 px out, other polygons excluded), their
+contrast, the v1-physics prediction and residual, the share of inside pixels
+above the detection threshold, and the pair's temporal and perpendicular
+baseline and granule. An onset is reported where at least half the inside
+pixels exceed the threshold for two consecutive pairs: the detection rule
+applied to the polygon as a whole. JSON for review, long-format CSV for
+figures; the polygon file's SHA-256, the prior set and the noise term are
+recorded. Evidence describes; it never says a clearing happened.
+
+What it already shows on the geometry-stress scene: on the 24-day pair a
+clearing starts on, the clearing's contrast with its ring is 0.20 while its
+median z is 1.8. On a long pair the temporal prediction is uncertain enough to
+hide a drop that the spatial comparison shows plainly. A ring-referenced
+statistic for long pairs is the next detector change worth testing. A
+labelled road drawn as a bounding box shows 7% anomalous pixels: evidence is
+only as sharp as the polygon it is given.
+
 ## 5. Success and kill criteria (stated before building)
 
 - Precision ≥ 70% against external ground truth at operationally useful recall.
@@ -194,6 +256,14 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.9** (2026-12): per-polygon evidence (§4d). Reports now carry this
+  version; 0.1.5 to 0.1.8 were documented without the code constant moving,
+  so reports produced under them say 0.1.4.
+
+- **0.1.8** (2026-12): priors re-fit from a stack (§3c): de-biased per-class
+  decay fit, environmental term, gate-4 verdict as code, versioned prior sets
+  recorded in every v1 report; synthetic gate.
 
 - **0.1.7** (2026-12): injection characterization (§4c): implanted clearings
   with backscatter-weighted sub-pixel fill and two recovery models, minimum

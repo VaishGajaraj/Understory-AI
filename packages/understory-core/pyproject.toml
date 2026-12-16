@@ -26,6 +26,7 @@ dependencies = [
 
 [project.scripts]
 understory-watch = "understory_core.watch:main"
+understory-priors = "understory_core.priors_cli:main"
 
 [build-system]
 requires = ["hatchling"]
