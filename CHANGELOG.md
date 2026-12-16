@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use sections 4.33–4.34.** The whitepaper gains lessons 19
+  (a 12-day mission's longer pairs carry a signal of their own) and 20
+  (signals, unlike clean-up steps, should not be chosen per region on a
+  little labelled ground), a section 6 recommendation to keep the longer
+  pairs and fit each season's decay, and the summary now lists six things
+  the NISAR community can use.
 - **Choosing the watch's signals on half a tile.** New
   `understory-signal-choice` picks the best of the seven sets of
   coherence, VH drop and τ on one half of each tile and scores it on the

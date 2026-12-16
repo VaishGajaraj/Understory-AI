@@ -229,7 +229,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     13 points. All three signals is the safer default (section 4.34).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community five
+rise in coherence as well as a fall. They also give the NISAR community six
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, scored both by cleared cells and by
@@ -237,7 +237,9 @@ loss area, the way alert products are judged (section 4.27); a testable
 prediction of how much more slowly forest should decorrelate at L-band;
 from a loss map alone, how much of each region's clearing a given cell
 size can score (section 4.26); a tested way to choose a region's
-clean-up step from labels for part of it (section 4.29); and a measured
+clean-up step from labels for part of it (section 4.29); evidence that
+the longer pairs a 12-day mission collects anyway add a signal of their
+own (section 4.33); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -392,6 +394,16 @@ What the real data has taught so far is mostly not obvious:
     points between two plantation sites can be noise, and four of the
     twelve gains from watching backscatter beside coherence are too small
     to call (section 4.32).
+19. **A 12-day mission's longer pairs carry a signal of their own.** The
+    decay time fitted to each season's 12–48-day pairs adds 25 points of
+    recall in Riau's peat and plantation forest and a few points at five
+    other sites, so a watch should not discard the longer pairs once it
+    has the 12-day one (section 4.33).
+20. **Signals, unlike clean-up steps, should not be chosen per region on
+    a little labelled ground.** Chosen on half a tile, the best set of
+    signals swung from half to half and did no better than using all
+    three, losing up to 13 points when the choice went wrong. A few close
+    options and wide ranges make such a choice mostly noise (section 4.34).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2553,6 +2565,16 @@ threshold for pairs that span a skipped acquisition and flag the lower
 recall to users, rather than score them against the 12-day threshold.
 Whether L-band's slower decorrelation shrinks this cost is a direct test
 for the first NISAR stacks [PREDICTION, untested].
+
+**Keep the longer pairs and fit each season's decay.** Section 4.33
+shows that the decay time fitted to 12–48-day pairs, which a 12-day
+mission collects in every season, adds up to 25 points of recall at
+C-band, and section 4.34 that it is safer to add it everywhere than to
+choose signals region by region on a little labelled ground. A NISAR
+disturbance chain could fit the decay from each season's stack of pairs
+and pass it to the detector beside the 12-day coherence. Whether L-band's
+slower decorrelation makes the fit steadier is a test for the first NISAR
+stacks [PREDICTION, untested].
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
