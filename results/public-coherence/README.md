@@ -301,6 +301,20 @@ site's best season.
     1.8 to 12 times the share of stable forest there at six sites, so the
     stricter band is where most new clearing is.
 
+### How much new clearing lies next to old
+
+`frontier.json` (`understory-frontier`) uses Hansen labels alone. For bands
+of 1–20 cells around all loss before a target year, it reports the share
+of that year's clearing inside the band and the share of standing forest
+the band covers, area-weighted, for 2020 and again for 2021.
+
+26. **Smallholder rotation concentrates; managed forest does not.** At the
+    Congo basin site, 90 % of each year's clearing lies within one cell of
+    earlier loss, in 12 % of the standing forest (2020 and 2021 alike). On
+    the Pará, Chiquitania, Mosquitia and Petén frontiers, covering 90 % of
+    clearing needs a band spanning 47–87 % of the forest. In Sweden,
+    Alberta, Georgia, Riau and Central Kalimantan it needs 83–98 %.
+
 ## What this means for the detector
 
 The `v1-physics` detector in this repository originally scored only

@@ -85,6 +85,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     a third to nine-tenths of 2020 clearings lie within about 180 m of
     earlier loss. The forest that causes false alarms is largely the
     forest that is cleared next (section 4.12).
+13. Where farming rotates through small plots, as at the Congo basin
+    site, 90 % of a year's clearing lies within one cell of earlier loss,
+    in 12 % of the standing forest, in both 2020 and 2021. On frontiers the
+    saving from watching edges first is modest, and in managed forest
+    there is none (section 4.13).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -151,7 +156,8 @@ What the real data has taught so far is mostly not obvious:
    forest next to old clearings causes most false alarms, and it is also
    where a third to nine-tenths of new clearing happens. Making the
    detector stricter there loses clearings, so edges are where to look
-   harder, not less.
+   harder, not less. Where farming rotates through small plots, watching
+   an eighth of the forest would cover nine-tenths of a year's clearing.
 7. **Some places defeat this method outright.** At the Congo basin site,
    no season separates 2020 loss from standing forest better than AUC
    0.73, and fully cleared cells are found 7 % of the time.
@@ -679,6 +685,56 @@ data cannot show that. For a monitoring programme the practical reading is
 the reverse of the obvious one: edges are where to look harder, not where
 to look less. The result is `results/public-coherence/edge-threshold.json`,
 written by `understory-edge-threshold`.
+
+### 4.13 How much of a year's clearing lies next to earlier clearing?
+
+Section 4.12 found most 2020 clearing close to earlier loss. If attention
+is limited, a monitoring programme could watch a band around existing
+clearings first. This needs no radar, only the public labels, so we
+measured it directly: for a band of a given width around all loss Hansen
+records before a target year, what share of that year's clearing falls
+inside, and what share of the forest still standing does the band cover?
+Everything is area-weighted on the ~90 m grid, for forest with at least
+70 % canopy in 2000. We ran it for 2020 and again for 2021, each year using
+only earlier loss, as an out-of-sample check [REAL]:
+
+| Site | 2020: clearing within 2 cells, in this share of forest | 2020: band holding 90 % of clearing, forest covered | 2021: clearing within 2 cells, in this share of forest | 2021: band holding 90 % of clearing, forest covered |
+|---|---|---|---|---|
+| Pará, Brazil | 49 % in 30 % | 10 cells, 78 % | 44 % in 31 % | 10 cells, 79 % |
+| Oregon Coast Range | 69 % in 48 % | 5 cells, 77 % | 74 % in 49 % | 5 cells, 78 % |
+| Virginia | 74 % in 61 % | 5 cells, 90 % | 76 % in 62 % | 5 cells, 91 % |
+| Riau, Sumatra | 66 % in 70 % | 10 cells, 98 % | 77 % in 72 % | 5 cells, 90 % |
+| Central Kalimantan | 71 % in 62 % | 10 cells, 95 % | 82 % in 64 % | 5 cells, 85 % |
+| Congo basin, DR Congo | 98 % in 17 % | 1 cell, 12 % | 98 % in 16 % | 1 cell, 12 % |
+| Chiquitania, Bolivia | 68 % in 33 % | 5 cells, 64 % | 53 % in 33 % | 10 cells, 87 % |
+| Alberta, boreal | 48 % in 48 % | 10 cells, 96 % | 53 % in 49 % | 10 cells, 96 % |
+| Sweden, boreal | 72 % in 69 % | 5 cells, 95 % | 74 % in 72 % | 5 cells, 96 % |
+| Georgia, pine | 91 % in 83 % | 2 cells, 83 % | 87 % in 83 % | 3 cells, 92 % |
+| Mosquitia, Honduras | 85 % in 60 % | 3 cells, 69 % | 80 % in 61 % | 5 cells, 80 % |
+| Petén, Guatemala | 74 % in 46 % | 5 cells, 66 % | 93 % in 47 % | 2 cells, 47 % |
+
+Three kinds of landscape show up, and they hold in both years:
+
+- **Smallholder rotation: almost all new clearing is next to old.** At the
+  Congo basin site, 98 % of the year's clearing lies within two cells of
+  earlier loss, a band holding 16–17 % of the standing forest, and 90 %
+  lies within one cell, in 12 % of the forest. Watching an eighth of the
+  forest would cover nine-tenths of new clearing. The same pattern
+  explains why the site defeats the single-value detector (section 4.8):
+  new plots are small and sit inside a mosaic of old ones.
+- **Frontiers: a real but modest saving.** In Pará, Chiquitania,
+  Mosquitia and Petén, the two-cell band holds 1.3–2.1 times its share of
+  new clearing, but covering 90 % of it takes a band of 2–10 cells that
+  spans 47–87 % of the forest.
+- **Managed forest: no shortcut.** In Sweden, Alberta, Georgia, Riau and
+  Central Kalimantan, nearly all forest is already close to past harvest,
+  so the band that holds 90 % of clearing covers 83–98 % of the forest.
+  Oregon and Virginia sit between the frontiers and this group (77–91 %).
+
+This describes where clearing happens at the scale of a 1° tile, using
+the labels alone. It is not a forecast for any particular place and says
+nothing about who clears. The result is `results/public-coherence/frontier.json`,
+written by `understory-frontier`.
 
 ## 5. Synthetic results [SYNTHETIC]
 
