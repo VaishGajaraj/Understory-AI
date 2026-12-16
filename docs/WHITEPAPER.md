@@ -54,7 +54,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    Oregon's conifer forest it does not, and coherence finds about twice as
    many clearings at the same false-alarm rate. A model using both is never
    worse than either alone.
-6. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
+6. A model fitted in one forest ranks clearings well in another (AUC
+   0.92–0.97 for coherence), but its threshold does not carry: the false
+   alarms it gives at a new site range from 0.01 % to 90 %. Thresholds
+   have to be set per region against local stable forest.
+7. Leaf-off broadleaf forest is coherent in winter (0.27 at 12 days in
    Virginia against 0.07 in summer), so a single forest baseline would read
    the season as a change.
 
@@ -279,7 +283,30 @@ three sites (12 cases), the combined model has the highest AUC, and its
 recall is the highest or within half a point of it. A detector that reads
 backscatter alone would miss many conifer clearcuts that coherence finds.
 
-### 4.6 Seasons matter
+### 4.6 Does a fitted model carry to another forest?
+
+We fit the same models at one or two sites and test them at the third,
+with two thresholds: one set on the test site's own stable forest, and one
+carried over from where the model was fitted (the threshold that gave 1 %
+false alarms there). September–November, fitted on the other two sites
+pooled:
+
+| Test site | Coherence AUC | Recall, local threshold | False alarms, carried threshold |
+|---|---|---|---|
+| Pará | 0.97 | 86 % | 0.02 % |
+| Oregon Coast Range | 0.92 | 75 % | 0.8 % |
+| Virginia | 0.96 | 72 % | 21 % |
+
+The ranking carries: with a local threshold, a coherence model fitted
+elsewhere finds 62–86 % of clearings, about as many as a model fitted at
+the site. The threshold does not: a coherence threshold from Pará flags
+22 % of Oregon's stable forest and 90 % of Virginia's, and one from
+Virginia flags 0.01 % of Pará's and finds only a quarter of its clearings.
+Backscatter carries less well than coherence (AUC 0.75–0.95 at a new site),
+and a combined model fitted in Pará or Virginia does worse in Oregon (AUC
+0.93–0.94) than coherence alone fitted at the same place (0.97).
+
+### 4.7 Seasons matter
 
 Virginia's broadleaf forest has a mean 12-day coherence of 0.27 in
 December–February and 0.07 in June–August. A detector with one forest
@@ -342,7 +369,13 @@ site, coherence carries the conifer site, and the combination is never
 worse. NISAR's products include both, and a disturbance detector built on
 them should read both.
 
-**Seasonal baselines for deciduous forest.** Section 4.6 is a concrete case
+**Calibrate thresholds per region.** Section 4.6 shows that a single
+global coherence threshold cannot hold a false-alarm rate across forest
+types, while the ranking of cells does carry. A practical recipe is to
+ship the model and set its threshold in each region on that region's own
+stable forest, which any forest mask provides.
+
+**Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
 same seasonal table for any 1° tile in the global coherence data set in
 about 30 seconds, so a NISAR team can check a study area before choosing a
@@ -377,9 +410,9 @@ breaks, before anyone commits to hardware.
   bins cells by the share Hansen records as lost, but Hansen maps
   stand-replacing loss at 30 m. Degradation that leaves the canopy partly
   standing is not in the labels at all.
-- **A simple, local fusion model.** Section 4.5 fits one logistic
-  regression per site and tests it on the other half of the same tile.
-  Whether a model transfers between sites or forest types is not tested.
+- **A simple fusion model, three sites.** Sections 4.5 and 4.6 use one
+  logistic regression on six seasonal values. Transfer is tested between
+  three forests only.
 - **Placeholder parameters.** The built-in per-class τ and coherence
   ceilings in `decorrelation.py` are uncited placeholders, and the critical
   baseline is a placeholder value. The fitted-priors path exists to replace
@@ -408,7 +441,7 @@ The first real L-band result needs only:
 
 ```bash
 uv sync
-make public-coherence   # every [REAL] number here, about 2 minutes, no sign-in
+make public-coherence   # every [REAL] number here, a few minutes, no sign-in
 make geometry-bench gain-bench priors-bench reference-bench injection-bench
 make paper              # figures and Croissant metadata from the reports
 ```

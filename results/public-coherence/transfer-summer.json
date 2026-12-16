@@ -1,0 +1,416 @@
+{
+  "season": "summer",
+  "baseline_season": "winter",
+  "interval_days": 12,
+  "positive": "cut-during-2020",
+  "negative": "stable-forest",
+  "cells": {
+    "amazon-para": {
+      "positive": 23318,
+      "negative": 746400
+    },
+    "oregon-coast-range": {
+      "positive": 8379,
+      "negative": 395571
+    },
+    "eastern-woodland": {
+      "positive": 7960,
+      "negative": 443776
+    }
+  },
+  "target_false_alarm_rate": 0.01,
+  "runs": [
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.8584,
+          "local": {
+            "false_alarm_rate": 0.00842,
+            "recall": 0.4122
+          },
+          "carried": {
+            "false_alarm_rate": 0.00114,
+            "recall": 0.0885
+          }
+        },
+        "backscatter": {
+          "auc": 0.8237,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3633
+          },
+          "carried": {
+            "false_alarm_rate": 0.00474,
+            "recall": 0.2963
+          }
+        },
+        "both": {
+          "auc": 0.8954,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5598
+          },
+          "carried": {
+            "false_alarm_rate": 0.00184,
+            "recall": 0.3229
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.848,
+          "local": {
+            "false_alarm_rate": 0.00911,
+            "recall": 0.4462
+          },
+          "carried": {
+            "false_alarm_rate": 0.00378,
+            "recall": 0.3149
+          }
+        },
+        "backscatter": {
+          "auc": 0.7858,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.0707
+          },
+          "carried": {
+            "false_alarm_rate": 0.00244,
+            "recall": 0.0148
+          }
+        },
+        "both": {
+          "auc": 0.8759,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3527
+          },
+          "carried": {
+            "false_alarm_rate": 0.00126,
+            "recall": 0.0502
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range",
+        "eastern-woodland"
+      ],
+      "test": "amazon-para",
+      "sets": {
+        "coherence": {
+          "auc": 0.848,
+          "local": {
+            "false_alarm_rate": 0.00911,
+            "recall": 0.4463
+          },
+          "carried": {
+            "false_alarm_rate": 0.0016,
+            "recall": 0.1685
+          }
+        },
+        "backscatter": {
+          "auc": 0.8307,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2427
+          },
+          "carried": {
+            "false_alarm_rate": 0.00238,
+            "recall": 0.0838
+          }
+        },
+        "both": {
+          "auc": 0.8968,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4796
+          },
+          "carried": {
+            "false_alarm_rate": 0.00165,
+            "recall": 0.1662
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8754,
+          "local": {
+            "false_alarm_rate": 0.00988,
+            "recall": 0.4842
+          },
+          "carried": {
+            "false_alarm_rate": 0.14895,
+            "recall": 0.7689
+          }
+        },
+        "backscatter": {
+          "auc": 0.8345,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4207
+          },
+          "carried": {
+            "false_alarm_rate": 0.08441,
+            "recall": 0.6355
+          }
+        },
+        "both": {
+          "auc": 0.8795,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5585
+          },
+          "carried": {
+            "false_alarm_rate": 0.09946,
+            "recall": 0.7456
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "eastern-woodland"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8694,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5124
+          },
+          "carried": {
+            "false_alarm_rate": 0.0399,
+            "recall": 0.6429
+          }
+        },
+        "backscatter": {
+          "auc": 0.8074,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.2015
+          },
+          "carried": {
+            "false_alarm_rate": 0.0207,
+            "recall": 0.3055
+          }
+        },
+        "both": {
+          "auc": 0.8739,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.457
+          },
+          "carried": {
+            "false_alarm_rate": 0.01177,
+            "recall": 0.4732
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "eastern-woodland"
+      ],
+      "test": "oregon-coast-range",
+      "sets": {
+        "coherence": {
+          "auc": 0.8684,
+          "local": {
+            "false_alarm_rate": 0.00989,
+            "recall": 0.51
+          },
+          "carried": {
+            "false_alarm_rate": 0.0792,
+            "recall": 0.7044
+          }
+        },
+        "backscatter": {
+          "auc": 0.8586,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.4464
+          },
+          "carried": {
+            "false_alarm_rate": 0.03497,
+            "recall": 0.5908
+          }
+        },
+        "both": {
+          "auc": 0.8937,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5872
+          },
+          "carried": {
+            "false_alarm_rate": 0.05296,
+            "recall": 0.7223
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8456,
+          "local": {
+            "false_alarm_rate": 0.00995,
+            "recall": 0.503
+          },
+          "carried": {
+            "false_alarm_rate": 0.33037,
+            "recall": 0.8156
+          }
+        },
+        "backscatter": {
+          "auc": 0.6953,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3172
+          },
+          "carried": {
+            "false_alarm_rate": 0.08698,
+            "recall": 0.4722
+          }
+        },
+        "both": {
+          "auc": 0.8267,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.547
+          },
+          "carried": {
+            "false_alarm_rate": 0.13126,
+            "recall": 0.7107
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "oregon-coast-range"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8606,
+          "local": {
+            "false_alarm_rate": 0.00992,
+            "recall": 0.5281
+          },
+          "carried": {
+            "false_alarm_rate": 0.00774,
+            "recall": 0.5123
+          }
+        },
+        "backscatter": {
+          "auc": 0.723,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3774
+          },
+          "carried": {
+            "false_alarm_rate": 0.00263,
+            "recall": 0.2653
+          }
+        },
+        "both": {
+          "auc": 0.8455,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5704
+          },
+          "carried": {
+            "false_alarm_rate": 0.00324,
+            "recall": 0.4528
+          }
+        }
+      }
+    },
+    {
+      "train": [
+        "amazon-para",
+        "oregon-coast-range"
+      ],
+      "test": "eastern-woodland",
+      "sets": {
+        "coherence": {
+          "auc": 0.8742,
+          "local": {
+            "false_alarm_rate": 0.00984,
+            "recall": 0.5642
+          },
+          "carried": {
+            "false_alarm_rate": 0.0053,
+            "recall": 0.4913
+          }
+        },
+        "backscatter": {
+          "auc": 0.7397,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.3829
+          },
+          "carried": {
+            "false_alarm_rate": 0.01011,
+            "recall": 0.384
+          }
+        },
+        "both": {
+          "auc": 0.8491,
+          "local": {
+            "false_alarm_rate": 0.01,
+            "recall": 0.5658
+          },
+          "carried": {
+            "false_alarm_rate": 0.00402,
+            "recall": 0.496
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

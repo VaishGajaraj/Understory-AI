@@ -32,7 +32,7 @@ subtracts the control from the 2020 clearings.
 Regenerate (reads windows of public cloud-optimised GeoTIFFs over HTTPS; no sign-in):
 
 ```bash
-make public-coherence        # all four sites, about 2 minutes
+make public-coherence        # all four sites and the transfer test, a few minutes
 uv run understory-public-coherence amazon-para   # one site
 ```
 
@@ -176,6 +176,36 @@ AUC on the same halves: Pará 0.96–0.97 / 0.98 / 0.99; Oregon 0.97–0.98 /
     model has the highest AUC; its recall at 1 % false alarms is the
     highest or within half a point of it.
 
+### Does a fitted model carry to another forest?
+
+`transfer-fall.json` and `transfer-summer.json` (from
+`understory-public-transfer`) fit the same models at one or two sites and
+test them at the third. Two thresholds are scored: **local**, set on the
+test site's own stable forest (possible wherever a forest mask exists), and
+**carried**, the one that gave 1 % false alarms where the model was fitted.
+
+September–November, model fitted on the other two sites pooled:
+
+| Test site | Coherence AUC | Recall, local threshold | False alarms, carried threshold | Both: AUC / recall / false alarms |
+|---|---|---|---|---|
+| Pará | 0.97 | 86 % | 0.02 % | 0.98 / 90 % / 0.07 % |
+| Oregon Coast Range | 0.92 | 75 % | 0.8 % | 0.94 / 71 % / 1.1 % |
+| Virginia | 0.96 | 72 % | 21 % | 0.96 / 78 % / 22 % |
+
+13. **The ranking carries; the threshold does not.** A coherence model
+    fitted elsewhere ranks clearings at AUC 0.92–0.97, and with a threshold
+    set on the new site's stable forest it finds 62–86 % of clearings
+    (single-site and pooled fits), about what a model fitted at the site
+    finds. Carrying the threshold instead gives anywhere from 0.01 % to
+    90 % false alarms: a coherence threshold from Pará flags 22 % of
+    Oregon's stable forest and 90 % of Virginia's.
+14. **Backscatter carries less well.** Its AUC at a new site is 0.75–0.95,
+    lowest in Oregon (0.75–0.78). A combined model fitted in Pará or
+    Virginia scores lower in Oregon (AUC 0.93–0.94) than a coherence-only
+    model fitted at the same place (0.97).
+15. **June–August is weaker everywhere** (AUC 0.83–0.90 for coherence and
+    for the combination), with the same pattern.
+
 What a 1 % false-alarm rate means on the ground: about 10 km² of false
 alarms for every 1,000 km² of standing forest, per season. For a
 monitoring product that is still too many to hand to a person without a
@@ -213,10 +243,8 @@ and size filters, which lower false alarms.
 - **Coherence is stored in steps of 0.01** with an estimator floor near
   0.04 (at least 324 looks); means are given alongside medians for that
   reason.
-- **The fusion model is deliberately simple.** One logistic regression per
-  site on six seasonal values, fitted and tested within the same 1° tile.
-  How well a model fitted at one site transfers to another is not tested
-  here.
+- **The fusion model is deliberately simple.** One logistic regression on
+  six seasonal values. Transfer is tested between three sites only.
 - **Four sites, one year.** These are case studies, not a global result.
 - **Detection scores are per cell, on seasonal medians.** A cell counts as
   cleared when at least half of its 30 m pixels were lost in 2020, so

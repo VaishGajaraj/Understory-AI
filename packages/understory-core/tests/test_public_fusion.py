@@ -55,3 +55,25 @@ def test_amp_layers_decode_to_db(monkeypatch):
     assert out is not None
     assert out[0, 0] == pytest.approx(-23.0)
     assert np.isnan(out[0, 1])
+
+
+def _site(rng: np.random.Generator, shift: float, n: int = 3000) -> pf.SiteData:
+    positive = rng.random(n) < 0.1
+    x = rng.normal(0, 1, (n, len(pf.FEATURE_SETS["both"])))
+    x[:, 0] += 3.0 * positive  # coherence rises where cleared
+    x[:, 0] += shift  # and the whole site sits higher
+    return x, positive, ~positive
+
+
+def test_transfer_keeps_ranking_but_a_carried_threshold_drifts():
+    rng = np.random.default_rng(3)
+    cells = {"a": _site(rng, 0.0), "b": _site(rng, 0.0), "c": _site(rng, 2.0)}
+    out = pf.transfer_scores(cells)
+    runs = {(tuple(r["train"]), r["test"]): r["sets"] for r in out["runs"]}
+    assert len(runs) == 9  # 3 test sites x (2 single + 1 pooled)
+    same = runs[(("a",), "b")]["coherence"]
+    shifted = runs[(("a",), "c")]["coherence"]
+    assert same["auc"] > 0.95 and shifted["auc"] > 0.95
+    assert same["carried"]["false_alarm_rate"] < 0.03
+    assert shifted["carried"]["false_alarm_rate"] > 0.2  # the threshold no longer fits
+    assert shifted["local"]["false_alarm_rate"] <= 0.0101
