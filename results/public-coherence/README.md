@@ -114,6 +114,35 @@ is stored in steps of 0.01 (Pará 0.39 % and 0.10 %; Oregon 0.84 % and
    subtracting it adds noise. A better baseline is the same season a year
    earlier, which this one-year data set cannot provide.
 
+### Partly cleared cells
+
+The cells above are at least half cleared. `detection.by_loss_share`
+keeps the same threshold (at most 1 % of stable forest flagged) and asks
+how many closed-forest cells are found by how much of each cell Hansen
+records as lost in 2020 (September–November, 12-day coherence):
+
+| Share of cell cleared | Pará | Oregon | Virginia |
+|---|---|---|---|
+| 75–100 % | 85 % | 76 % | 72 % |
+| 50–75 % | 30 % | 32 % | 25 % |
+| 30–50 % | 21 % | 20 % | 12 % |
+| 15–30 % | 16 % | 14 % | 6 % |
+| 5–15 % | 12 % | 9 % | 3 % |
+
+Achieved false-alarm rates: 0.39 %, 0.84 % and 0.78 %. Each bin has at
+least 1,100 cells.
+
+9. **The signal comes from cells that are almost entirely cleared.**
+   Recall drops from 72–85 % for cells 75–100 % cleared to 25–32 % for
+   cells 50–75 % cleared. A cell 30–50 % cleared (a median of 0.2–0.3 ha
+   lost) is found 12–21 % of the time, and smaller losses less often. Selective logging and
+   small gaps inside a cell are mostly invisible to a ~90 m seasonal C-band
+   composite.
+10. **Partly cleared cells are still found well above chance in Pará and
+    Oregon** (9–21 % against a false-alarm rate under 1 %). Part of this may
+    come from neighbouring cleared cells, since coherence was estimated over
+    windows of up to 7 × 7 cells; this data set cannot separate the two.
+
 What a 1 % false-alarm rate means on the ground: about 10 km² of false
 alarms for every 1,000 km² of standing forest, per season. For a
 monitoring product that is still too many to hand to a person without a

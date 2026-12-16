@@ -661,12 +661,98 @@ def real_clearing_coherence(benchmarks: Path) -> Figure | None:
     )
 
 
+REAL_DETECTION_SEASON = "fall"
+REAL_FALSE_ALARM_TARGET = 0.01
+
+
+def _share_label(bounds: Sequence[float]) -> str:
+    lo, hi = bounds
+    return f"{round(lo * 100)}-{round(hi * 100)}%"
+
+
+def real_partial_clearing(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 recall at a fixed false-alarm rate, by how much of a cell was cleared."""
+    folder = benchmarks.parent / "results" / "public-coherence"
+    paths = [folder / f"{site}.json" for site in REAL_SITES]
+    if not all(p.exists() for p in paths):
+        return None
+    reports = [_load(p) for p in paths]
+    rows = []
+    for report in reports:
+        by_share = report.get("detection", {}).get("by_loss_share", {})
+        season = by_share.get(REAL_DETECTION_SEASON, {})
+        points = [
+            p
+            for p in season.get("operating_points", [])
+            if p["target_false_alarm_rate"] == REAL_FALSE_ALARM_TARGET
+        ]
+        if not points:
+            return None
+        point = points[0]
+        for j, row in enumerate(point["bins"]):
+            rows.append(
+                {
+                    "site": report["site"],
+                    "season": REAL_DETECTION_SEASON,
+                    "bin": j,
+                    "loss_share": _share_label(row["loss_share"]),
+                    "n_cells": row["n"],
+                    "median_cleared_ha": row.get("median_cleared_ha"),
+                    "threshold": point["threshold"],
+                    "false_alarm_rate": point["false_alarm_rate"],
+                    "recall": row.get("recall"),
+                }
+            )
+    labels = sorted({(r["bin"], r["loss_share"]) for r in rows})
+    title = "Real Sentinel-1 data: partly cleared cells are mostly missed"
+    svg = Svg(780, 360)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 44, [(REAL_SITE_TITLES[r["site"]], SERIES[k]) for k, r in enumerate(reports)])
+    axes = Axes(svg, 80, 70, 660, 210, (-0.4, len(labels) - 0.6), (0.0, 1.0))
+    axes.y_grid([0.0, 0.25, 0.5, 0.75, 1.0], "share of cleared cells found")
+    base = axes.top + axes.height
+    for j, label in labels:
+        svg.text(axes.sx(j), base + 16, label, size=10, anchor="middle", colour=TEXT_MUTED)
+    svg.text(
+        axes.left + axes.width / 2,
+        base + 34,
+        "share of the cell cleared during 2020",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for k, report in enumerate(reports):
+        points = [
+            (axes.sx(r["bin"]), axes.sy(r["recall"]))
+            for r in rows
+            if r["site"] == report["site"] and r["recall"] is not None
+        ]
+        svg.polyline(points, SERIES[k])
+        for x, y in points:
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        344,
+        "12-day Sentinel-1 VV coherence, Sep - Nov 2020; threshold flags at most 1% of stable "
+        "forest at each site. Forest loss from Hansen GFC v1.11. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "Share of closed-forest 3-arcsecond cells found, by how much of the cell Hansen GFC "
+        "records as lost in 2020, when the 12-day coherence threshold is set so that at most 1% "
+        "of stable-forest cells are flagged. Mostly cleared cells are found; cells less than "
+        "half cleared are found at a few times the false-alarm rate."
+    )
+    return Figure("real-partial-clearing", title, caption, paths, svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
     threshold_sweep,
     polygon_evidence,
     real_clearing_coherence,
+    real_partial_clearing,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -674,6 +760,7 @@ FIGURE_NAMES = [
     "threshold-sweep",
     "polygon-evidence",
     "real-clearing-coherence",
+    "real-partial-clearing",
 ]
 
 

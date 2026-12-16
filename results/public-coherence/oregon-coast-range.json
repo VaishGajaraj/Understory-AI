@@ -4409,6 +4409,335 @@
           }
         }
       }
+    },
+    "by_loss_share": {
+      "spring": {
+        "cell_ha": 0.601,
+        "operating_points": [
+          {
+            "target_false_alarm_rate": 0.01,
+            "threshold": 0.16,
+            "false_alarm_rate": 0.00822,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 1339,
+                "recall": 0.0508,
+                "median_cleared_ha": 0.054
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 1167,
+                "recall": 0.0865,
+                "median_cleared_ha": 0.12
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 1245,
+                "recall": 0.1253,
+                "median_cleared_ha": 0.234
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 1459,
+                "recall": 0.194,
+                "median_cleared_ha": 0.367
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 8243,
+                "recall": 0.3847,
+                "median_cleared_ha": 0.601
+              }
+            ]
+          },
+          {
+            "target_false_alarm_rate": 0.001,
+            "threshold": 0.28,
+            "false_alarm_rate": 0.001,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 1339,
+                "recall": 0.003,
+                "median_cleared_ha": 0.054
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 1167,
+                "recall": 0.0043,
+                "median_cleared_ha": 0.12
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 1245,
+                "recall": 0.0056,
+                "median_cleared_ha": 0.234
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 1459,
+                "recall": 0.0137,
+                "median_cleared_ha": 0.367
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 8243,
+                "recall": 0.1094,
+                "median_cleared_ha": 0.601
+              }
+            ]
+          }
+        ]
+      },
+      "summer": {
+        "cell_ha": 0.601,
+        "operating_points": [
+          {
+            "target_false_alarm_rate": 0.01,
+            "threshold": 0.13,
+            "false_alarm_rate": 0.00839,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 1339,
+                "recall": 0.0448,
+                "median_cleared_ha": 0.054
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 1167,
+                "recall": 0.0677,
+                "median_cleared_ha": 0.12
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 1245,
+                "recall": 0.1012,
+                "median_cleared_ha": 0.234
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 1459,
+                "recall": 0.1693,
+                "median_cleared_ha": 0.367
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 8243,
+                "recall": 0.5224,
+                "median_cleared_ha": 0.601
+              }
+            ]
+          },
+          {
+            "target_false_alarm_rate": 0.001,
+            "threshold": 0.22,
+            "false_alarm_rate": 0.00092,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 1339,
+                "recall": 0.0022,
+                "median_cleared_ha": 0.054
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 1167,
+                "recall": 0.0043,
+                "median_cleared_ha": 0.12
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 1245,
+                "recall": 0.0056,
+                "median_cleared_ha": 0.234
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 1459,
+                "recall": 0.0096,
+                "median_cleared_ha": 0.367
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 8243,
+                "recall": 0.1897,
+                "median_cleared_ha": 0.601
+              }
+            ]
+          }
+        ]
+      },
+      "fall": {
+        "cell_ha": 0.601,
+        "operating_points": [
+          {
+            "target_false_alarm_rate": 0.01,
+            "threshold": 0.13,
+            "false_alarm_rate": 0.00843,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 1339,
+                "recall": 0.0866,
+                "median_cleared_ha": 0.054
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 1167,
+                "recall": 0.1388,
+                "median_cleared_ha": 0.12
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 1245,
+                "recall": 0.2024,
+                "median_cleared_ha": 0.234
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 1459,
+                "recall": 0.3173,
+                "median_cleared_ha": 0.367
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 8243,
+                "recall": 0.7597,
+                "median_cleared_ha": 0.601
+              }
+            ]
+          },
+          {
+            "target_false_alarm_rate": 0.001,
+            "threshold": 0.24,
+            "false_alarm_rate": 0.00088,
+            "bins": [
+              {
+                "loss_share": [
+                  0.05,
+                  0.15
+                ],
+                "n": 1339,
+                "recall": 0.0037,
+                "median_cleared_ha": 0.054
+              },
+              {
+                "loss_share": [
+                  0.15,
+                  0.3
+                ],
+                "n": 1167,
+                "recall": 0.0043,
+                "median_cleared_ha": 0.12
+              },
+              {
+                "loss_share": [
+                  0.3,
+                  0.5
+                ],
+                "n": 1245,
+                "recall": 0.0096,
+                "median_cleared_ha": 0.234
+              },
+              {
+                "loss_share": [
+                  0.5,
+                  0.75
+                ],
+                "n": 1459,
+                "recall": 0.0144,
+                "median_cleared_ha": 0.367
+              },
+              {
+                "loss_share": [
+                  0.75,
+                  1.0
+                ],
+                "n": 8243,
+                "recall": 0.2653,
+                "median_cleared_ha": 0.601
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "sources": {

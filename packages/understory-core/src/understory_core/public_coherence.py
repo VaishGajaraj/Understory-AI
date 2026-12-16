@@ -496,14 +496,83 @@ def detection_scores(
     return out
 
 
+LOSS_SHARE_BINS = ((0.05, 0.15), (0.15, 0.3), (0.3, 0.5), (0.5, 0.75), (0.75, 1.0))
+METRES_PER_ARCSEC = 1852.0 / 60.0  # one arcsecond of latitude, ~30.9 m
+
+
+def cell_area_ha(lat: float) -> float:
+    """Area of one 3-arcsecond coherence cell at a latitude, in hectares."""
+    side = 3 * METRES_PER_ARCSEC
+    return side * side * math.cos(math.radians(lat)) / 10_000
+
+
+def recall_by_loss_share(
+    score: np.ndarray,
+    hansen: dict[str, np.ndarray],
+    stable: np.ndarray,
+    *,
+    cell_ha: float,
+    false_alarm_rates: Sequence[float] = FALSE_ALARM_RATES,
+    bins: Sequence[tuple[float, float]] = LOSS_SHARE_BINS,
+) -> dict[str, Any]:
+    """Recall on closed-forest cells by the share of the cell cleared in 2020.
+
+    The threshold for each false-alarm rate is set on stable forest, exactly
+    as in ``roc_summary``. A cell counts towards a bin when it was closed
+    forest in 2000, its 2020 loss share falls in the bin (upper edge
+    inclusive for the last bin), and loss in every other year covers no more
+    than 10 % of it. The share times the cell's area is the cleared area,
+    reported as the bin's median in hectares.
+    """
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=RuntimeWarning)
+        forest = hansen["treecover2000"] >= MIN_TREECOVER_FOREST
+        share = hansen[CLEARING]
+        only_2020 = (hansen["loss-any"] - share) <= 0.1
+    neg = score[stable & np.isfinite(score)]
+    out: dict[str, Any] = {"cell_ha": round(cell_ha, 3), "operating_points": []}
+    if neg.size < MIN_DETECTION_CELLS:
+        out["status"] = "too-few-cells"
+        return out
+    for rate in false_alarm_rates:
+        threshold = float(np.quantile(neg, 1 - rate))
+        rows = []
+        for i, (lo, hi) in enumerate(bins):
+            upper = share <= hi if i == len(bins) - 1 else share < hi
+            cells = forest & only_2020 & (share >= lo) & upper & np.isfinite(score)
+            n = int(cells.sum())
+            row: dict[str, Any] = {"loss_share": [lo, hi], "n": n}
+            if n >= MIN_DETECTION_CELLS:
+                row["recall"] = round(float((score[cells] > threshold).mean()), 4)
+                row["median_cleared_ha"] = round(float(np.median(share[cells])) * cell_ha, 3)
+            rows.append(row)
+        out["operating_points"].append(
+            {
+                "target_false_alarm_rate": rate,
+                "threshold": round(threshold, 4),
+                "false_alarm_rate": round(float((neg > threshold).mean()), 5),
+                "bins": rows,
+            }
+        )
+    return out
+
+
 def site_detection(site: Site, *, pol: str = "vv") -> dict[str, Any]:
     """Read one site's 12-day seasonal coherence and score the 2020 clearings."""
-    masks = loss_history_masks(read_hansen(site))
+    hansen = read_hansen(site)
+    masks = loss_history_masks(hansen)
     coherence = {
         season: read_gssic(site, season, f"COH{DETECTION_INTERVAL_DAYS:02d}", pol)
         for season in SEASONS
     }
-    return detection_scores(coherence, masks)
+    out = detection_scores(coherence, masks)
+    cell_ha = cell_area_ha(site.lat_top - 0.5)
+    out["by_loss_share"] = {
+        season: recall_by_loss_share(layer, hansen, masks[STABLE], cell_ha=cell_ha)
+        for season, layer in coherence.items()
+        if season != BASELINE_SEASON and layer is not None
+    }
+    return out
 
 
 SITES = {
