@@ -120,6 +120,7 @@ paper:
 	cmp paper/figures/real-clearing-coherence.svg docs/figures/real-clearing-coherence.svg
 	cmp paper/figures/real-partial-clearing.svg docs/figures/real-partial-clearing.svg
 	cmp paper/figures/real-threshold-choice.svg docs/figures/real-threshold-choice.svg
+	cmp paper/figures/real-two-signal.svg docs/figures/real-two-signal.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

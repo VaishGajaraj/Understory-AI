@@ -859,6 +859,98 @@ def real_threshold_choice(benchmarks: Path) -> Figure | None:
     return Figure("real-threshold-choice", title, caption, [path], svg.render(title), rows)
 
 
+TWO_SIGNAL_PANELS = (
+    ("two-signal-watch.json", "coherence watch", "both watch", "With labelled stable forest"),
+    (
+        "two-signal-sequential.json",
+        "coherence cleaned-watch",
+        "both cleaned-watch",
+        "With no labels for 2020",
+    ),
+)
+
+
+def real_two_signal(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 recall of a coherence watch and a coherence + VH-drop watch."""
+    root = benchmarks.parent / "results" / "public-coherence"
+    paths = [root / name for name, *_ in TWO_SIGNAL_PANELS]
+    if not all(p.exists() for p in paths):
+        return None
+    by_site: dict[str, dict[str, Any]] = {}
+    for (_, one, both, _), path in zip(TWO_SIGNAL_PANELS, paths, strict=True):
+        for site in _load(path)["sites"]:
+            if "status" in site:
+                continue
+            row = by_site.setdefault(site["site"], {"site": site["site"]})
+            for key in (one, both):
+                value = site[key]
+                row[key] = value["recall"] if isinstance(value, dict) else value
+    keys = [k for _, one, both, _ in TWO_SIGNAL_PANELS for k in (one, both)]
+    rows = [r for r in by_site.values() if all(k in r for k in keys)]
+    if not rows:
+        return None
+    rows.sort(key=lambda r: r["coherence watch"] - r["both watch"])
+    title = "Real Sentinel-1 data: watching backscatter beside coherence finds more"
+    row_h = 22
+    top = 92
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, [("VV coherence", SERIES[0]), ("VV coherence + VH drop", SERIES[1])])
+    panels = [
+        Axes(svg, 170, top, 270, plot_h, (0.0, 1.0), (0.0, 1.0)),
+        Axes(svg, 490, top, 270, plot_h, (0.0, 1.0), (0.0, 1.0)),
+    ]
+    ticks = [0.0, 0.25, 0.5, 0.75, 1.0]
+    for axes, (_, _, _, heading) in zip(panels, TWO_SIGNAL_PANELS, strict=True):
+        svg.text(axes.left + axes.width / 2, top - 12, heading, anchor="middle")
+        for tick in ticks:
+            x = axes.sx(tick)
+            svg.line(x, top, x, top + plot_h, GRID)
+            svg.text(
+                x,
+                top + plot_h + 16,
+                f"{round(tick * 100):d}%",
+                size=10,
+                anchor="middle",
+                colour=TEXT_MUTED,
+            )
+        svg.line(axes.left, top + plot_h, axes.left + axes.width, top + plot_h, AXIS)
+        svg.text(
+            axes.left + axes.width / 2,
+            top + plot_h + 34,
+            "2020 clearings found at 1% false alarms",
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            162, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        for axes, (_, one, both, _) in zip(panels, TWO_SIGNAL_PANELS, strict=True):
+            xs = [axes.sx(row[one]), axes.sx(row[both])]
+            svg.line(min(xs), y, max(xs), y, AXIS, 2)
+            for k, x in enumerate(xs):
+                svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "12-day Sentinel-1 VV coherence and VH backscatter drop since Dec - Feb, "
+        "Mar - Nov 2020 season watch. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, the share of 2020 clearings found at 1% false alarms by a season watch "
+        "on VV coherence alone and on VV coherence with the VH backscatter drop. Left: "
+        "thresholds set on labelled stable forest. Right: thresholds set on the watched forest "
+        "itself, season by season, dropping cells already flagged."
+    )
+    return Figure("real-two-signal", title, caption, paths, svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -867,6 +959,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_clearing_coherence,
     real_partial_clearing,
     real_threshold_choice,
+    real_two_signal,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -876,6 +969,7 @@ FIGURE_NAMES = [
     "real-clearing-coherence",
     "real-partial-clearing",
     "real-threshold-choice",
+    "real-two-signal",
 ]
 
 

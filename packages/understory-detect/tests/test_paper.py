@@ -106,6 +106,27 @@ def _benchmarks(root: Path) -> Path:
     for k, site in enumerate(paper.REAL_SITES):
         _write(root / "results/public-coherence" / f"{site}.json", _real(site, k))
     _write(root / "results/public-coherence/matched-calibration.json", _choice())
+    _write(
+        root / "results/public-coherence/two-signal-watch.json",
+        {
+            "sites": [
+                {"site": s, "coherence watch": 0.4, "both watch": 0.5} for s in paper.REAL_SITES
+            ]
+        },
+    )
+    _write(
+        root / "results/public-coherence/two-signal-sequential.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "coherence cleaned-watch": {"recall": 0.2, "false_alarm": 0.005},
+                    "both cleaned-watch": {"recall": 0.3, "false_alarm": 0.005},
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 
