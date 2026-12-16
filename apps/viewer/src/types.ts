@@ -103,7 +103,7 @@ export interface RecallByAreaBin {
   recall: number
 }
 
-export type KillCriterionStatus = 'PASS' | 'FAIL' | 'INSUFFICIENT_DATA'
+export type KillCriterionStatus = 'PASS' | 'FAIL' | 'INSUFFICIENT_DATA' | 'SYNTHETIC'
 
 /** kill_criteria.Criterion. */
 export interface KillCriterion {

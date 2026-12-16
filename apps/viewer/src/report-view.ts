@@ -57,13 +57,19 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
       <div class="verdict-dot"></div>
       <div>
         <div class="verdict-title">
-          VERDICT: ${verdict.alive ? 'THESIS ALIVE' : 'KILL CONDITION MET'}
+          VERDICT: ${
+            verdict.synthetic
+              ? 'NONE (SYNTHETIC DATA)'
+              : verdict.alive
+                ? 'THESIS ALIVE'
+                : 'KILL CONDITION MET'
+          }
         </div>
         <div class="verdict-note">
           ${notes.join(' · ')}.
           ${
             verdict.synthetic
-              ? 'Synthetic benchmark — these passes are scaffolding, never claims. '
+              ? 'Synthetic benchmark: it cannot pass or fail a kill criterion; it only tests the scaffolding. '
               : ''
           }Pre-calibration NISAR stream: re-validation on calibrated data is a mandatory
           gate.
@@ -88,7 +94,9 @@ function statusClass(status: KillCriterionStatus): string {
 }
 
 function statusLabel(status: KillCriterionStatus): string {
-  return status === 'INSUFFICIENT_DATA' ? 'INSUFF. DATA' : status
+  if (status === 'INSUFFICIENT_DATA') return 'INSUFF. DATA'
+  if (status === 'SYNTHETIC') return 'SYNTHETIC: NO VERDICT'
+  return status
 }
 
 function renderCriteria(report: BenchmarkReport): Raw {

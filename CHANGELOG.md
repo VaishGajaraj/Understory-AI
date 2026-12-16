@@ -22,7 +22,15 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   Results in `results/public-coherence/`, with the paper figure
   `real-clearing-coherence`. Clearing raised coherence in all three sites
   with enough clearings, so the loss-only `v1-physics` statistic cannot see
-  it at C-band.
+  it at C-band. Nothing here is an L-band result.
+- Kill criteria on synthetic benchmarks no longer report PASS or FAIL. Each
+  criterion reports SYNTHETIC with no verdict, keeping the status the same
+  numbers would have given as `scaffold_status`, and the table prints no
+  "thesis alive" line for a synthetic run.
+- Docs audit: synthetic results are labelled as synthetic wherever they
+  appear, minimum-area figures are restated as cluster-minimum filter floors,
+  the v0 priors are labelled uncited placeholders, and gate statuses in
+  `docs/RESEARCH.md` are restated to match the evidence.
 - `understory-paper`: paper figures drawn only from benchmark reports
   (detector comparison, implanted-clearing detectability, threshold sweep,
   per-polygon evidence), each with its plotted values as CSV and the sha256
@@ -36,12 +44,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   polygons, as JSON and long-format CSV with provenance (METHODOLOGY §4d).
 - Methodology version in reports is 0.1.9; a test now keeps it equal to the
   document's.
-- `understory-priors fit`: re-fits per-class tau, ceiling and the
+- `understory-priors fit`: re-fits per-class tau, zero-lag ceiling and the
   environmental term from a coherence stack, with the estimator bias removed,
   and writes a versioned prior set with a gate-4 verdict (METHODOLOGY §3c).
   `v1-physics` loads one with `priors:` and records its version in every
   report. `make priors-bench` is a CI gate.
-- `priors/v0-literature-priors.yaml`: the built-in priors as a file.
+- `priors/v0-literature-priors.yaml`: the built-in priors as a file
+  (uncited placeholder values pending citation or fitting).
 - `l2_products`: `bounds_crs` lets callers pass bounds in any CRS (e.g. a
   lon/lat box); a miss now raises `BoundsOutsideGranuleError`, a `ValueError`
   subclass, so callers can tell no coverage from bad arguments.
@@ -103,12 +112,15 @@ backfill; nothing in this release claims otherwise.
 ### Benchmark & science
 
 - Kill criteria as code: PASS / FAIL / INSUFFICIENT_DATA verdict embedded in
-  every report; synthetic passes marked "scaffolding, not a claim".
+  every report; synthetic passes marked "scaffolding, not a claim" (since
+  replaced: synthetic runs now give no verdict, see Unreleased).
 - Confidence calibration table (per-score-bin confirm rate + ECE) in every
   report.
-- Width- and fill-aware minimum-detectable-size sweep. Measured v0 synthetic
-  floors: ~3.7 ha at full fill; nothing detected at 25% sub-pixel fill —
-  dilution, not cluster support, binds for narrow features.
+- Width- and fill-aware minimum-detectable-size sweep. v0 synthetic floors:
+  ~3.7 ha at full fill, which is the 12-pixel cluster minimum at ~55 m
+  pixels (a filter floor, not a measured detection limit); nothing detected
+  at 25% sub-pixel fill. On synthetic data, dilution, not cluster support,
+  binds for narrow features.
 - Publishable Markdown report generation from machine-readable results.
 - Benchmark label collections scaffolded: Pará (Imazon/IBAMA), eastern
   woodland (controlled disturbances), mining.

@@ -15,7 +15,8 @@ Findings that changed the plan, with sources:
    applies to large and medium operators from 30 December 2026 and to micro
    and small non-timber operators from 30 June 2027; the Commission's May 2026
    simplification package says there is no third postponement
-   ([Hogan Lovells summary](https://www.hlc.com/en/publications/eu-deforestation-regulation-commission-publishes-simplification-package-ahead-of-december-2026),
+   ([Hogan Lovells summary](https://www.hlc.com/en/publications/eu-deforestation-regulation-commission-publishes-simplification-package-ahead-of-december-2026)
+   (citation to verify: Hogan Lovells normally publishes at hoganlovells.com, not hlc.com),
    [Council, Dec 2025](https://www.consilium.europa.eu/en/press/press-releases/2025/12/18/deforestation-council-signs-off-targeted-revision-to-simplify-and-postpone-the-regulation/)).
    Operators need plot-level evidence that land was not deforested after
    31 Dec 2020. Persistent cloud in the tropics is the cited weak spot of
@@ -26,9 +27,11 @@ Findings that changed the plan, with sources:
    ([WRI](https://www.wri.org/update/supporting-eudr-compliance-whisp)).
    Understory does not become a compliance product (see GOVERNANCE.md and the
    "no application layer without a named user" rule), but the two failure
-   modes buyers name, false alarms and opaque confidence, are exactly what a
-   physics-normalized statistic with a calibration table addresses. That is
-   the story the paper can tell to an applied audience.
+   modes buyers name, false alarms and opaque confidence, are what a
+   physics-normalized statistic with a calibration table is designed to
+   address. Whether it does is untested on real data, and calibration has not
+   been measured. That is the story the paper can test for an applied
+   audience.
 
 2. **A free radar disturbance product now exists.** OPERA DIST-ALERT-S1
    (Sentinel-1 C-band *backscatter*, validated by UMD GLAD) entered
@@ -41,7 +44,8 @@ Findings that changed the plan, with sources:
    reader serves both the optical reference and the radar comparator.
 
 3. **The closest prior art is C-band coherence, and it is honest about
-   recall.** Ceccherini et al. (*Remote Sensing* 18(19):3338, Sep 2026) ran
+   recall.** Ceccherini et al. (*Remote Sensing* 18(19):3338, Sep 2026;
+   citation to verify) ran
    12-day Sentinel-1 VV coherence through CCDC over Estonia against
    airborne-lidar loss maps: precision about 77%, recall about 41%, and a third
    of patches at or under 1 ha detected
@@ -49,7 +53,10 @@ Findings that changed the plan, with sources:
    list is our methods section: raw coherence is moved by moisture, snow and
    *baseline effects*, and needs a forest mask to stay usable. A detector that
    normalizes the baseline and temporal budget per pair, and reports
-   calibrated confidence, is a direct answer.
+   calibrated confidence, is meant to answer this; that is untested on real
+   data. Note also that at C-band our own first real-data result found
+   clearing *raises* coherence over closed forest
+   ([results/public-coherence/README.md](../results/public-coherence/README.md)).
 
 4. **NISAR ecosystems results are starting to appear** (AGU25 abstracts on
    ecosystems performance and timber disturbance). The scoop risk in
@@ -60,7 +67,7 @@ Findings that changed the plan, with sources:
 
 | Gap | Who has it today | What Understory adds |
 |---|---|---|
-| A detection statistic that does not false-alarm when pair geometry or temporal baseline changes | Nobody publicly for L-band; C-band work uses raw coherence | `v1-physics` detector (Stage 1) |
+| A detection statistic that does not false-alarm when pair geometry or temporal baseline changes | None found for L-band in a non-systematic search (the prior-art sweep in RESEARCH.md is still to do); the C-band work cited above uses raw coherence | `v1-physics` detector (Stage 1) |
 | Apples-to-apples scoring of public alert products and new detectors on the same labels | Products publish their own validation, on their own samples | Reference-product adapters scored by our harness (Stage 2) |
 | Minimum-detectable-size and ROC on *real* noise, not synthetic | Synthetic sweeps only (ours included) | Injection into real stacks (Stage 3) |
 | Early-mission L-band coherence statistics by land cover | NISAR science team, unpublished | Characterization and prior-refit tool (Stage 4) |
@@ -91,7 +98,8 @@ Each stage is one branch and one PR, merged only with CI green.
   stack and writes a head-to-head table.
 - **Exit:** v1 recovers the events v0 loses or delays on the stressed pass,
   with no loss on the toy benchmark; all numbers machine-generated and
-  marked synthetic.
+  marked synthetic. Meeting this exit shows the scaffolding works; it is not
+  a finding about real forests.
 
 ### Stage 2 — OPERA DIST reference adapters (HLS and S1)
 
@@ -107,24 +115,28 @@ Each stage is one branch and one PR, merged only with CI green.
 
 ### Stage 3 — Injection into real stacks
 
-*Built: `understory-inject` (METHODOLOGY §4c). First findings on the
-synthetic gate: two-pass persistence misses clean cuts that recover after one
-pair, which argues for a one-pass step-change mode in v1-physics; and
+*Built: `understory-inject` (METHODOLOGY §4c). On the synthetic injection
+scene (scaffolding, not evidence about real forests): two-pass persistence
+misses clean cuts that recover after one pair, which argues for testing a
+one-pass step-change mode in v1-physics; and under the implant model,
 backscatter weighting makes partial-fill pixels far harder than linear mixing
 suggests.*
 
 - Implant known coherence drops (size, shape, depth, sub-pixel fill, onset)
   into any stack, real or synthetic, recording truth; run every registered
   detector; emit ROC and minimum-detectable-size curves.
-- Reported as characterization bounded by the eval-mirror caveat, exactly as
-  RESEARCH.md section 7 frames it.
+- Reported as characterization bounded by the eval-mirror caveat: the
+  implant model is the one the detector assumes, so injection measures
+  sensitivity to that model, not the truth (METHODOLOGY §4c).
 
 ### Stage 4 — Coherence characterization and prior refit
 
 *Built: `understory-priors fit` and versioned prior sets (METHODOLOGY §3c).
-On the synthetic gate the fit recovers tau 39.4 days against a true 40, and
-v1-physics with the fitted priors doubles recall. Real stacks need pairs of
-more than one temporal baseline for tau to be measured.*
+On the synthetic priors scene the fit recovers tau 39.4 days against a true
+40, and v1-physics recall went from 1 of 3 clearings with the built-in priors
+to 2 of 3 with the fitted ones. Three synthetic events are too few to read as
+an effect size. Real stacks need pairs of more than one temporal baseline for
+tau to be measured.*
 
 - Per-land-cover coherence distributions per pair (median, IQR, fraction
   near the estimator floor), gate-4 verdict as code.
@@ -135,8 +147,9 @@ more than one temporal baseline for tau to be measured.*
 ### Stage 5 — Per-polygon evidence extraction (core)
 
 *Built: `understory-evidence` (METHODOLOGY §4d), in the detect package
-because it reports the v1-physics residual. First finding: on long pairs the
-ring contrast shows a clearing that the residual does not.*
+because it reports the v1-physics residual. On the synthetic
+geometry-stress scene, on a long pair the ring contrast shows a clearing that
+the residual does not (one clearing; scaffolding, not evidence).*
 
 - Given polygons (labels, or any GeoJSON), extract the per-pair coherence,
   predicted band and residual time series with provenance. Serves the paper

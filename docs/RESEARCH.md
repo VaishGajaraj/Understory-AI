@@ -15,16 +15,31 @@ in the repo serves this until it ships.
 
 Raw 12-day L-band coherence is a biased disturbance detector: the
 decorrelation budget varies with SNR, geometry, and volume scattering across
-a scene. Understory computes a predicted coherence from granule metadata
-(γ_SNR x γ_geom x γ_reg x γ_vol x γ_temporal) and tests the residual
-(observed − predicted) as a z-score against the estimator's known noise
-floor (σ_γ ≈ (1−γ²)/√(2L)), yielding a scene-portable detection statistic.
-Applied to consecutive NISAR 12-day pairs over the Sierra Madre Occidental,
-validated against OPERA DIST-ALERT and Hansen GFC, against raw-coherence,
-intensity, and Sentinel-1 C-band baselines, with an honest
-minimum-detectable-clearing-size curve.
+a scene. Understory is designed to compute a predicted coherence from
+granule metadata (γ_SNR x γ_geom x γ_reg x γ_vol x γ_temporal) and test the
+residual (observed − predicted) as a z-score against the estimator's known
+noise (σ_γ ≈ (1−γ²)/√(2L)), aiming at a scene-portable detection statistic.
+The current `v1-physics` detector implements the geometric and temporal
+terms and learns the rest per pixel. The plan is to apply it to consecutive
+NISAR 12-day pairs over the Sierra Madre Occidental, validate it against
+OPERA DIST-ALERT and Hansen GFC, compare it with raw-coherence, intensity and
+Sentinel-1 C-band baselines, and report a minimum-detectable-clearing-size
+curve. None of this has been run on NISAR data yet.
+
+The statistic as built scores only a coherence *loss*. The first real-data
+result, at C-band, found the opposite: clearing raised coherence relative to
+a control at three sites, and closed forest sat near the estimator floor
+([results/public-coherence/README.md](../results/public-coherence/README.md)).
+That says nothing yet about L-band, but it means the paper must test both
+directions; the two-sided option `direction: both` is now in `v1-physics` 0.2.0.
 
 ## Primary AOI — corrected and live-verified (2026-08-02)
+
+*Coverage note (2026-12-14):* a later validated-tier inventory in
+[`benchmarks/sierra-madre-t99/README.md`](../benchmarks/sierra-madre-t99/README.md)
+finds 4 contiguous pairs on tracks 99 and 48 and 5 on tracks 171 and 149.
+The track history below is the August record; which track the first stack
+uses is not yet settled.
 
 **Sierra Madre Occidental "Golden Triangle" (Chihuahua/Durango pine-oak,
 documented illegal logging), NISAR track 99 frames 74–76 descending.**
@@ -32,6 +47,11 @@ Live probe: 3 consecutive 12-day pairs per frame (2026-06-21, 07-03, 07-15),
 plus track 48 frames 14–16 ascending (3 pairs each) as an independent
 geometry. No flagged calibration tracks (161/174, 161/175, 169/090, 169/091)
 touch the AOI. ≥7 pairs expected ~October at mission cadence.
+
+This is a dry, fairly open-canopy forest. Optical alerts are fast where the
+canopy is open, so a detection lead over optical will be hard to show here;
+the lead criterion is stated for cloudy-season tropics and may not be
+testable on this AOI.
 
 Correction recorded: earlier notes said "track 99 = NW Mexico" based on a
 Baja California Sur probe — desert, wrong biome. Track 99 also crosses the
@@ -45,7 +65,7 @@ shakeout; the Pará benchmark waits for its archive and Imazon/IBAMA labels.
 
 - **Primary: OPERA DIST-ALERT** — global, 30 m, HLS-based, dry-forest
   capable, peer-reviewed (Pickens et al. 2025, *Nat. Commun.* 16:8948,
-  DOI 10.1038/s41467-025-64014-9; product DOI
+  DOI 10.1038/s41467-025-64014-9 (citation to verify); product DOI
   10.5067/SNWG/OPERA_L3_DIST-ALERT-HLS_V1.001), in GFW since Jan 2026.
   RADD does **not** cover NW Mexico; free Planet/NICFI ended 2025.
 - **Secondary: Hansen GFC v1.13** annual loss (elevated dry-forest error,
@@ -58,10 +78,10 @@ shakeout; the Pará benchmark waits for its archive and Imazon/IBAMA labels.
 | # | Gate | Status |
 |---|---|---|
 | 1 | Extractor agrees with the GUNW coherence layer | **By construction** — the pipeline reads the authoritative GUNW `coherenceMagnitude` directly; only clip/align is ours, covered by bit-identity tests |
-| 2 | ≥5–7 usable pairs on a non-flagged track over the AOI | **PASSED 2026-08-02** — 3 pairs today on two independent tracks, ≥7 ~October |
-| 3 | DIST-ALERT shows real disturbance in the AOI during the window | **NEXT ACTION** — overlay DIST-ALERT + Hansen on the AOI; kill/repick if quiet |
-| 4 | Pine-oak coherence sits well above the ~0.15–0.2 estimator floor (L=25) | Needs first stack — blocked on Earthdata creds |
-| 5 | Ionosphere does not dominate the residual at 26°N | Favorable (low latitude, solar-max caveat); check on first stack |
+| 2 | ≥5–7 usable pairs on a non-flagged track over the AOI | **Pending.** On 2026-08-02 there were 3 provisional pairs per track, below the 5 required. The 2026-12-14 validated-tier inventory shows 4 pairs on track 99 and 5 on tracks 171 and 149; no stack has been built, so "usable" is unchecked |
+| 3 | DIST-ALERT shows real disturbance in the AOI during the window | **Open, preliminary evidence only.** On 2026-12-14 DIST-ALERT-HLS browse images showed flagged pixels rising Jun–Aug 2026 and Hansen showed recent annual loss, but the browse images are not georeferenced to the AOI and the palette is undocumented. Closing it needs the georeferenced GeoTIFFs (Earthdata login). See [`benchmarks/sierra-madre-t99/README.md`](../benchmarks/sierra-madre-t99/README.md) |
+| 4 | Pine-oak coherence sits well above the ~0.18 estimator floor (0.886/√L at L=25) | Needs first stack — blocked on Earthdata creds |
+| 5 | Ionosphere does not dominate the residual at 26°N | **Not yet assessed.** Low latitude is not favourable: ionospheric scintillation and TEC gradients are strongest near the magnetic equator and the equatorial anomaly crests, and worse near solar maximum. Check on first stack |
 
 ## What the codebase already has vs what the paper needs
 
@@ -82,8 +102,10 @@ Build next, in order:
    same harness (the #2 reviewer kill reason).
 4. **Synthetic injection into real granules** — implant known coherence
    drops into real stacks for ROC/min-size curves; present as
-   characterization bounded by the eval-mirror caveat (Section 7 of the
-   paper), with DIST-ALERT validation as the independent robustness claim.
+   characterization bounded by the eval-mirror caveat (the implant model is
+   the one the detector assumes, so injection measures sensitivity to that
+   model, not the truth; METHODOLOGY §4c), with DIST-ALERT validation as the
+   independent robustness claim.
 5. **Per-land-cover coherence statistics** in the report (the
    early-mission characterization spine; also gate #4).
 
