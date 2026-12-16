@@ -116,6 +116,7 @@ public-coherence:
 	uv run understory-clearing-persistence --dir results/public-coherence
 	uv run understory-alert-anatomy --dir results/public-coherence
 	uv run understory-harvest-age --dir results/public-coherence
+	uv run understory-patch-filter --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
@@ -127,6 +128,7 @@ paper:
 	cmp paper/figures/real-two-signal.svg docs/figures/real-two-signal.svg
 	cmp paper/figures/real-clearing-persistence.svg docs/figures/real-clearing-persistence.svg
 	cmp paper/figures/real-alert-share.svg docs/figures/real-alert-share.svg
+	cmp paper/figures/real-patch-filter.svg docs/figures/real-patch-filter.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

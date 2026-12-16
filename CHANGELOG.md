@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Minimum patch size.** `understory-patch-filter` keeps only the
+  two-signal watch's alerts in groups of 2–16 touching cells and lowers
+  the threshold to hold 1 % false alarms on stable forest. A 4–8 cell
+  minimum finds 2–14 points more clearing at seven sites and 1–11 fewer
+  at five, most in the Congo basin. New figure `real-patch-filter`;
+  whitepaper section 4.24, finding 25 and lesson 12; the recipe moves
+  to section 4.25.
 - **Who can use sections 4.20–4.23.** The whitepaper's "why this
   matters" list gains forestry regulators and lessons 9–11 (how long the
   evidence lasts, which mask, dating a harvest), and section 6 gains

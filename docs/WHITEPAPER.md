@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.24.
+can start with the recipe in section 4.25.
 
 ## Abstract
 
@@ -163,6 +163,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     of 2001–2010 with an AUC of 0.83–0.98 and dates half to two-thirds of
     them within three years. In tropical and frontier forest it does no
     better than a guess (section 4.23).
+25. A minimum patch size is a site-level choice. Keeping only alerts in
+    groups of 4–8 touching cells, and lowering the threshold to hold 1 %
+    false alarms, finds 2–14 points more of the year's clearing at seven
+    sites (Riau 43 % to 57 %) and 1–11 points less at five, most in the
+    Congo basin, where 87 % of clearing sits in patches of 1–4 cells. How
+    much of the stable-forest false alarm a 4-cell minimum removes
+    predicts which way it goes (section 4.24).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -278,6 +285,13 @@ What the real data has taught so far is mostly not obvious:
     three years in five managed forests, enough to catch a harvest record
     that is badly wrong. In tropical and frontier forest it does no
     better than a guess (section 4.23).
+12. **A minimum patch size copied from optical products can help or
+    hurt.** Dropping alerts smaller than 3–6 ha, as DETER and PRODES do,
+    finds up to 14 points more clearing at the same false-alarm rate
+    where clearings are plantation blocks or harvest units. In the Congo
+    basin, where most clearing sits in patches under 4 ha, a 6 ha minimum
+    finds a fifth less. A quick count on stable forest says which case a site is
+    (section 4.24).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -1559,9 +1573,70 @@ young trees' stems, may hold the regrowth signal for longer [PREDICTION,
 untested]. The result is `results/public-coherence/harvest-age.json`,
 written by `understory-harvest-age`.
 
-### 4.24 Putting it together: a recipe, and what each choice costs
+### 4.24 Does a minimum patch size clean up the alerts?
 
-Sections 4.1–4.23 each answered one question. Together they give a recipe
+Optical alert systems drop any alert smaller than a minimum mapping
+unit: about 3 ha for Brazil's DETER and 6.25 ha for PRODES. A cell here
+is about 0.8 ha near the equator, so those units are roughly four and
+eight cells. The hope is that speckle and one-off coherence drops flag
+lone cells while a clearing covers several, so the rule removes false
+alarms the threshold cannot. This section keeps only the two-signal
+watch's alerts that sit in a group of at least 2, 4, 8 or 16 touching
+cells (counting diagonals) and asks what that buys [REAL].
+
+**Method.** First keep the threshold set for 1 % false alarms on stable
+forest and drop the small groups. Then, for the fair comparison, lower
+the threshold until the grouped map again flags 1 % of stable forest,
+and count the 2020 clearings it finds. Grouping is worth having only if
+it finds more at the same false-alarm rate.
+
+![For each site, the change in 2020 clearings found at 1 % false alarms when alerts are kept only in groups of at least 4 or 8 touching cells](figures/real-patch-filter.svg)
+
+| Minimum group, same false-alarm rate | Sites where it finds more | Sites where it finds fewer |
+|---|---|---|
+| 4 cells (about 3 ha) | Riau +12, Oregon +7, Virginia +6, Kalimantan +5, Georgia +4, Alberta +2, Pará +2 points | Congo basin −5, Mosquitia −2, Sweden −2, Petén −1; Chiquitania no change |
+| 8 cells (about 6 ha) | Riau +14, Virginia +10, Oregon +9, Kalimantan +4, Georgia +4, Alberta +2, Pará +2 points | Congo basin −11, Mosquitia −5, Sweden −3, Petén −1, Chiquitania −1 |
+
+- **Where it helps, it helps a lot.** At seven sites a minimum of 4–8
+  cells finds 2–14 points more of the year's clearing at the same
+  false-alarm rate. Riau goes from 43 % to 57 %, and Virginia and
+  Oregon gain 9–10 points with an 8-cell minimum.
+- **Where it hurts, the clearings are small or the false alarms come
+  in groups.** In the Congo basin 87 % of the 2020 clearing cells sit in
+  patches of 1–4 cells (section 4.20), so the rule throws away the
+  clearings with the speckle. In Sweden, Petén, Mosquitia and
+  Chiquitania a 4-cell minimum removes only 8–22 % of the false alarms
+  on stable forest at the plain threshold, so most of those false alarms
+  sit in groups too and the rule cannot tell them from clearings.
+- **One number predicts which kind of site you have.** At the plain
+  threshold, a 4-cell minimum removes 27–59 % of the stable-forest false
+  alarms at every site where it later helps, and 8–22 % at every site
+  where it does not, the Congo basin aside. That share needs only the
+  stable-forest cells already used to set the threshold, so a user can
+  check it before turning the rule on. With twelve sites the cut-off is
+  a pattern, not a fitted rule.
+- **It does not fix the whole-site problem.** At the plain threshold a
+  4-cell minimum keeps 86–98 % of all alerts at eleven sites, and the
+  share of alerts on 2020 loss moves by about a point. Old clearings
+  and farmland, which make up most alerts (section 4.22), come in large
+  patches, so a size rule keeps them. A forest mask is still the fix
+  for that.
+
+**What it means.** A minimum mapping unit is a site-level choice, not a
+default. Where clearings come in blocks and stable-forest false alarms
+are scattered, it is the cheapest gain in this paper: no extra data, and
+up to 14 points of recall. Where clearing is smallholder farming a 6 ha
+minimum costs a fifth of what the watch finds in the Congo basin, so an alert
+system that copies an optical product's 3–6 ha unit onto C-band would
+lose those clearings without saying so. NISAR's finer posting puts more
+cells in each clearing, which should make the rule safer for small
+clearings [PREDICTION, untested].
+The result is `results/public-coherence/patch-filter.json`, written by
+`understory-patch-filter`.
+
+### 4.25 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.24 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1580,6 +1655,7 @@ step measured on the twelve sites [REAL]:
 | How soon to look | Read each forest's clearings of past years in one season of data | Shows whether evidence lasts months (smallholder crops: Mosquitia, Congo basin) or decades (pasture: Pará, Chiquitania) | Nothing extra; uses the Hansen year of loss and the same winter data | 4.21 |
 | Where to watch | Watch only a forest mask, and say which | 40–73 % of alerts fall on 2020 loss, against 3–14 % with no mask; no 2020 clearing lost | Drops forest cleared again from fallow: 84 % of the alerts on 2020 loss in the Congo basin, where a mask that keeps regrown fallow does better | 4.22 |
 | Dating old cuts | Fit the year of loss on one year's seasonal coherence and backscatter | In managed forest, half to two-thirds of cuts dated within 3 years (median error 2–3 years) | No better than a guess in tropical and frontier forest | 4.23 |
+| Minimum patch size | Keep only alerts in groups of 4–8 touching cells, and lower the threshold to hold the false-alarm rate | 2–14 points more clearing found at seven sites, where a 4-cell minimum removes a quarter or more of stable-forest false alarms | 1–11 points fewer where clearings are smallholder plots or false alarms come in groups; no help with old clearings | 4.24 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -1742,6 +1818,13 @@ managed-forest harvests to within about three years from one year of
 C-band data. The same test on a NISAR year, where L-band sees more of the
 young stems, is a direct measure of what the longer wavelength adds for
 forestry [PREDICTION, untested].
+
+**Test the minimum mapping unit per region.** Section 4.24 shows that a
+3–6 ha minimum, standard for optical alerts, adds up to 14 points of
+recall in plantation and managed forest, and a 6 ha minimum costs a
+fifth of what the watch finds in the Congo basin's smallholder forest. A NISAR disturbance product with a
+fixed minimum unit should report the check in that section for each
+region it covers.
 
 **A benchmark that is hard to fool.** Detectors plug into one interface and
 are scored against versioned labels. Kill criteria are fixed in advance,

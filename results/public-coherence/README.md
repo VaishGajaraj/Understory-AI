@@ -426,6 +426,15 @@ earlier seasons.
     cuts within 3 years against 33–40 % for the median guess. At the
     seven tropical and frontier sites it is no better than the guess
     (`harvest-age.json`).
+39. **A minimum patch size helps at seven sites and hurts at five.**
+    Keeping only alerts in groups of 4–8 touching cells (about 3–6 ha),
+    with the threshold lowered to hold 1 % false alarms on stable forest,
+    finds 2–14 points more 2020 clearing in Riau, Virginia, Oregon,
+    Kalimantan, Georgia, Alberta and Pará, and 1–11 points less in
+    Chiquitania, Petén, Sweden, Mosquitia and the Congo basin. It helps
+    where a 4-cell minimum removes 27–59 % of stable-forest false alarms
+    at the plain threshold, and not where it removes 8–22 % or where
+    clearings are tiny (Congo basin) (`patch-filter.json`).
 
 ## What this means for the detector
 
