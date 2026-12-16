@@ -143,6 +143,7 @@ paper:
 	cmp paper/figures/real-alert-share.svg docs/figures/real-alert-share.svg
 	cmp paper/figures/real-patch-filter.svg docs/figures/real-patch-filter.svg
 	cmp paper/figures/real-cell-size.svg docs/figures/real-cell-size.svg
+	cmp paper/figures/real-operating-points.svg docs/figures/real-operating-points.svg
 
 # --- Load and capacity ---
 # Exit status is the ship / no-ship call: 0 when every SLO passes, 1 otherwise.

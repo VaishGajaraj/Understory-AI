@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Figure for section 4.37.** `understory-paper figures` draws
+  `real-operating-points`, the two-signal watch's recall at 1 % and
+  0.1 % false alarms by site, and the whitepaper embeds it; `make paper`
+  checks the two copies match.
+
 - **Who can use section 4.37.** The whitepaper gains lesson 23 (a
   false-alarm rate is a decision about what an alert costs), a section 6
   recommendation to report accuracy at more than one false-alarm rate,

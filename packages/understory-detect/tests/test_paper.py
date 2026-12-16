@@ -191,6 +191,25 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/operating-points.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "points": [
+                        {
+                            "false alarm rate": rate,
+                            "recall": recall,
+                            "share of alerts on 2020 clearing": share,
+                        }
+                        for rate, recall, share in ((0.01, 0.6, 0.5), (0.001, 0.3, 0.8))
+                    ],
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 
