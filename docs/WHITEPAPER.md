@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.48.
+can start with the recipe in section 4.49.
 
 ## Abstract
 
@@ -297,6 +297,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     each site in patches about 10 km across leaves corrected false
     alarms at 0.8–1.5 times the target, but one year's draw can land at
     up to 2.6 times, against 1.6 with clean labels (section 4.47).
+49. A false alarm is at best a weak, short sign of clearing to come.
+    At six sites forest the watch flags at 1 % is cleared in 2021
+    1.5–4.7 times as often as forest left alone at the same distance
+    from old clearing, but the watch flags only 0.1–5.2 % of 2021's
+    clearing, the sign fades by 2022–2023, and at three sites flagged
+    forest is cleared less often (section 4.48).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -3314,9 +3320,78 @@ tested that [PREDICTION, untested at L-band and with real cloud masks].
 The result is `results/public-coherence/patchy-cloud.json`, written by
 `understory-patchy-cloud`, which also gives the 1 % rate.
 
-### 4.48 Putting it together: a recipe, and what each choice costs
+### 4.48 Are the watch's false alarms early warnings?
 
-Sections 4.1–4.47 each answered one question. Together they give a recipe
+Every false alarm so far is an alert on forest that Hansen records as
+standing through 2020. Some of that forest is cleared in 2021–2023. If
+the radar already saw something there in 2020, such as the first cuts
+of a clearing, a road pushed in ahead of it, or logging, then forest the
+watch flags should be cleared later more often than forest it leaves
+alone. Forest near old clearing is also cleared more often whatever the
+radar says, so we compare flagged and unflagged forest at the same
+distance from loss recorded in 2001–2020 (within 2 cells, 3–10 cells,
+or further), and give the ratio of later clearing among flagged cells
+to what the unflagged cells' rate in each band predicts. Forest is
+cells with at least 70 % canopy in 2000 and under 5 % lost in
+2001–2020; a cell counts as cleared later if at least half of it is
+lost in the period. The watch is section 4.17's, set on stable forest
+[REAL]:
+
+| Site | Cut in 2021, flagged / unflagged forest, at 1 % | Ratio matched on distance, 2021, at 1 % | The same at 0.1 % | Ratio matched on distance, 2022–2023, at 1 % | Share of 2021 clearing flagged in 2020, at 1 % |
+|---|---|---|---|---|---|
+| Pará, Brazil | 4.4 % / 2.4 % | 1.5× | 2.5× | 1.6× | 2.3 % |
+| Oregon Coast Range | 1.9 % / 1.7 % | 1.1× | 1.3× | 0.4× | 1.1 % |
+| Virginia | 1.3 % / 1.4 % | 1.0× | 3.7× | 0.5× | 0.9 % |
+| Riau, Sumatra | 9.3 % / 4.4 % | 2.1× | 6.4× | 0.4× | 2.3 % |
+| Central Kalimantan | 3.0 % / 0.7 % | 3.8× | 6.9× | 1.2× | 4.8 % |
+| Congo basin, DR Congo | 0.3 % / 0.2 % | 1.7× | 2.5× | 1.0× | 1.9 % |
+| Chiquitania, Bolivia | 2.6 % / 2.6 % | 0.8× | 1.4× | 1.1× | 1.0 % |
+| Alberta, boreal | 8.4 % / 1.8 % | 4.7× | 9.9× | 1.5× | 5.2 % |
+| Sweden, boreal | 5.7 % / 2.5 % | 2.3× | 1.1× | 0.4× | 2.3 % |
+| Georgia, pine | 0.2 % / 3.3 % | 0.1× | 0.0× | 0.3× | 0.1 % |
+| Mosquitia, Honduras | 0.4 % / 1.6 % | 0.2× | 0.2× | 0.4× | 0.2 % |
+| Petén, Guatemala | 0.3 % / 0.8 % | 0.1× | 0.2× | 0.3× | 0.4 % |
+
+Flagged forest at 1 % is 1,786–12,066 cells per site; at 0.1 %,
+177–1,256.
+
+What this shows:
+
+- **At six sites a false alarm is a weak sign of clearing next year.**
+  Flagged forest is cleared in 2021 1.5–4.7 times as often as unflagged
+  forest at the same distance from old clearing in Pará, Riau, Central
+  Kalimantan, the Congo basin, Alberta and Sweden, and 2.5–9.9 times at
+  the stricter 0.1 % rate, except in Sweden. Matching on distance
+  lowers the ratio by at most a fifth at these six sites, so the alerts
+  are not just sitting on frontiers.
+- **It is not an early-warning system.** The watch flags only 0.1–5.2 %
+  of the forest cleared in 2021, and at most 22 % of its 1 % false
+  alarms (Alberta), and 1–13 % elsewhere, are cleared by 2023. Most
+  false alarms stay false.
+- **The sign fades within a year.** For clearing in 2022–2023 the
+  matched ratio at 1 % is 0.3–1.6, and above 1.2 only in Pará and
+  Alberta.
+- **At three sites flagged forest is cleared less often.** In Georgia,
+  the Mosquitia and Petén, flagged forest is cleared in 2021 at 0.1–0.2
+  times the rate of forest left alone. Whatever raises those alerts is
+  not forest about to be cleared.
+
+**What it means.** Part of what section 4 counts as false alarms is
+clearing a few months early, but only a small part, and only at some
+sites. Two readings fit the fast fade: clearing that began in 2020 but
+that Landsat first saw, and Hansen dated, in 2021; or work that comes
+just before clearing, such as roads and landings. These data cannot
+separate them [inferred]. For a user, a false alarm near the 1 % rate is
+worth a second look the next year in the six sites above, and not
+elsewhere; it is not a forecast. At L-band, which sees through more of
+the canopy to the ground, work under the canopy may show earlier and
+more strongly [PREDICTION, untested]. The result is
+`results/public-coherence/later-clearing.json`, written by
+`understory-later-clearing`, which also gives each distance band.
+
+### 4.49 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.48 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 

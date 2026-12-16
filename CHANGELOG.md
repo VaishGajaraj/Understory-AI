@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Are false alarms early warnings?** `understory-later-clearing`
+  measures how often forest the watch flags in 2020 is cleared in 2021
+  and in 2022–2023, against unflagged forest at the same distance from
+  old clearing. A weak, short sign at six sites, none or the reverse at
+  the rest. Whitepaper section 4.48 and finding 49; the recipe moves to
+  section 4.49.
+
 - **Who can use sections 4.45–4.47.** The whitepaper gains lesson 28
   (count what the cloud hid), and its NISAR advice and limitations now
   say how to handle cloud-hidden labels and what was not simulated.
