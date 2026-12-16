@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use section 4.37.** The whitepaper gains lesson 23 (a
+  false-alarm rate is a decision about what an alert costs), a section 6
+  recommendation to report accuracy at more than one false-alarm rate,
+  and the summary lists nine things the NISAR community can use.
+
 - **The watch at stricter false-alarm rates.** `understory-operating-points`
   reads the two-signal watch at 1 %, 0.3 %, 0.1 % and 0.03 % false
   alarms at all twelve sites, with 9 km ranges on recall, the area of

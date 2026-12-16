@@ -248,7 +248,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     on (section 4.37).
 
 These findings changed the software: the main detector now looks for a
-rise in coherence as well as a fall. They also give the NISAR community eight
+rise in coherence as well as a fall. They also give the NISAR community nine
 things it can use before NISAR results exist: a public C-band comparison
 point at close to the hectare scale and the 50 %-canopy threshold that
 NISAR's disturbance requirement uses, scored both by cleared cells and by
@@ -261,7 +261,9 @@ the longer pairs a 12-day mission collects anyway add a signal of their
 own (section 4.33); C-band decay priors and a pass/fail gate, run on
 real data, to set L-band against (section 4.35); a measured case,
 with honest ranges, that coherence adds clearings to a backscatter
-watch at eight of twelve sites (section 4.36); and a measured
+watch at eight of twelve sites (section 4.36); the recall each forest
+keeps when false alarms must be rarer than 1 %, and how many alerts are
+real at each rate (section 4.37); and a measured
 C-band cost of a missed 12-day pass, with honest ranges for every
 headline recall (sections 4.31 and 4.32).
 
@@ -439,6 +441,11 @@ What the real data has taught so far is mostly not obvious:
     coherence is never close. The choices that survive are the ones to
     carry to NISAR; the rest need more tiles before anyone argues for
     them (section 4.36).
+23. **A false-alarm rate is a decision about what an alert costs.** At
+    the conventional 1 %, about half the watch's alerts are false. How
+    much recall survives a stricter rate depends on the forest, and how
+    many alerts are real depends on how rare clearing is, so the rate
+    should be set per region from the recall curve (section 4.37).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -2825,6 +2832,14 @@ NISAR GUNW stack gives the same verdict at L-band in one command, and
 the C-band prior sets in `priors/c-band-gssic-2020/` are the comparison.
 If L-band forest clears the gate where C-band fails, both a drop and a
 rise become usable signals [PREDICTION, untested].
+
+**Report accuracy at more than one false-alarm rate.** Section 4.37
+shows that at 1 % false alarms about half the watch's alerts fall off
+clearing, and that at 0.1 % some forests keep most of their recall while
+others keep a fifth. A NISAR disturbance product's validation should
+report recall and the share of alerts that are real at several rates,
+per biome, so each user can choose a rate from what acting on an alert
+costs them [PREDICTION, untested for L-band].
 
 **Report ranges from spatial blocks, and validate on many tiles.**
 Section 4.32 shows that ranges built from single cells are 2–16 times too
