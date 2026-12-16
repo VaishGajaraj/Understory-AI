@@ -158,8 +158,11 @@ def where_alerts_land(
     }
 
 
-def site_alerts(site: Site) -> dict[str, Any]:
-    """Score every cell with the two-signal watch and report where the alerts fall."""
+def site_inputs(site: Site) -> dict[str, Any]:
+    """Read a site's radar and Hansen layers and score every cell with the watch.
+
+    Returns a dict with ``status`` set when the site cannot be scored.
+    """
     hansen = read_hansen(site)
     masks = loss_history_masks(hansen)
     seasons = (BASELINE, *GROWING)
@@ -181,6 +184,25 @@ def site_alerts(site: Site) -> dict[str, Any]:
     if stable.sum() < MIN_DETECTION_CELLS or cleared.sum() < MIN_DETECTION_CELLS:
         return {"site": site.name, "status": "too-few-cells"}
     score = watch_scores(signal_ranks(grow_coh, vh, stable, vv))[WATCH]
+    return {
+        "hansen": hansen,
+        "masks": masks,
+        "coherence": coherence,
+        "vh": vh,
+        "valid": valid,
+        "stable": stable,
+        "cleared": cleared,
+        "score": score,
+    }
+
+
+def site_alerts(site: Site) -> dict[str, Any]:
+    """Score every cell with the two-signal watch and report where the alerts fall."""
+    inputs = site_inputs(site)
+    if "status" in inputs:
+        return inputs
+    hansen, masks, coherence, vh = (inputs[k] for k in ("hansen", "masks", "coherence", "vh"))
+    valid, stable, cleared, score = (inputs[k] for k in ("valid", "stable", "cleared", "score"))
     threshold, found = recall_at_rate(score[cleared], score[stable], FALSE_ALARM_RATE)
     flagged = score > threshold
     shares = read_loss_shares(site)

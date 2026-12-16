@@ -1,0 +1,74 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='440' viewBox='0 0 780 440' role='img'>
+<title>Real Sentinel-1 data: what a minimum patch size does at 1% false alarms</title>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='16' y='22' font-size='14' text-anchor='start' fill='#191919' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Real Sentinel-1 data: what a minimum patch size does at 1% false alarms</text>
+<rect x='16' y='37' width='10' height='10' rx='2' fill='#257de0'/>
+<text x='30' y='46' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Keep groups of 4+ cells (about 3 ha)</text>
+<rect x='263.2' y='37' width='10' height='10' rx='2' fill='#f47230'/>
+<text x='277.2' y='46' font-size='11' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Keep groups of 8+ cells (about 6 ha)</text>
+<line x1='170' y1='92' x2='170' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='170' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>-15</text>
+<line x1='263.33' y1='92' x2='263.33' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='263.33' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>-10</text>
+<line x1='356.67' y1='92' x2='356.67' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='356.67' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>-5</text>
+<line x1='450' y1='92' x2='450' y2='356' stroke='#b3b3b3' stroke-width='1'/>
+<text x='450' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0</text>
+<line x1='543.33' y1='92' x2='543.33' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='543.33' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>+5</text>
+<line x1='636.67' y1='92' x2='636.67' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='636.67' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>+10</text>
+<line x1='730' y1='92' x2='730' y2='356' stroke='#e5e5e5' stroke-width='1'/>
+<text x='730' y='372' font-size='10' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>+15</text>
+<line x1='170' y1='356' x2='730' y2='356' stroke='#b3b3b3' stroke-width='1'/>
+<text x='450' y='390' font-size='11' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Change in 2020 clearings found, percentage points, against no minimum</text>
+<text x='162' y='107' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Riau, Sumatra</text>
+<line x1='666.72' y1='103' x2='709.65' y2='103' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='666.72' cy='103' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='709.65' cy='103' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='129' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Virginia</text>
+<line x1='566.29' y1='125' x2='632.93' y2='125' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='566.29' cy='125' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='632.93' cy='125' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='151' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Oregon Coast Range</text>
+<line x1='573.39' y1='147' x2='617.44' y2='147' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='573.39' cy='147' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='617.44' cy='147' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='173' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Central Kalimantan</text>
+<line x1='530.27' y1='169' x2='539.23' y2='169' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='539.23' cy='169' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='530.27' cy='169' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='195' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Georgia, pine</text>
+<line x1='520' y1='191' x2='526.72' y2='191' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='520' cy='191' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='526.72' cy='191' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='217' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Alberta, boreal</text>
+<line x1='493.87' y1='213' x2='494.8' y2='213' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='494.8' cy='213' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='493.87' cy='213' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='239' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Para, Brazil</text>
+<line x1='481.17' y1='235' x2='487.15' y2='235' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='481.17' cy='235' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='487.15' cy='235' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='261' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Chiquitania, Bolivia</text>
+<line x1='427.6' y1='257' x2='455.97' y2='257' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='455.97' cy='257' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='427.6' cy='257' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='283' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Peten, Guatemala</text>
+<line x1='424.05' y1='279' x2='432.83' y2='279' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='432.83' cy='279' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='424.05' cy='279' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='305' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Sweden, boreal</text>
+<line x1='401.84' y1='301' x2='416.4' y2='301' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='416.4' cy='301' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='401.84' cy='301' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='327' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Mosquitia, Honduras</text>
+<line x1='356.11' y1='323' x2='404.08' y2='323' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='404.08' cy='323' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='356.11' cy='323' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='162' y='349' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Congo basin</text>
+<line x1='237.2' y1='345' x2='355.92' y2='345' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='355.92' cy='345' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='237.2' cy='345' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='16' y='428' font-size='10' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Two-signal season watch; threshold lowered until the grouped map flags 1% of stable forest. Real data.</text>
+</svg>

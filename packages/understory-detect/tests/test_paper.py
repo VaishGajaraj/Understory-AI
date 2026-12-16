@@ -161,6 +161,21 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/patch-filter.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "same false-alarm rate": {
+                        k: {"2020 clearings found": found}
+                        for k, found in (("1", 0.5), ("4", 0.55), ("8", 0.45))
+                    },
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 

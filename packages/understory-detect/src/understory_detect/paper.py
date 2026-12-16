@@ -1147,6 +1147,87 @@ def real_alert_share(benchmarks: Path) -> Figure | None:
     return Figure("real-alert-share", title, caption, [path], svg.render(title), rows)
 
 
+PATCH_SIZES = ("4", "8")
+
+
+def real_patch_filter(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 change in clearings found when small groups of alerts are dropped."""
+    path = benchmarks.parent / "results" / "public-coherence" / "patch-filter.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        matched = site.get("same false-alarm rate")
+        if not matched or not all(k in matched for k in ("1", *PATCH_SIZES)):
+            continue
+        base = matched["1"]["2020 clearings found"]
+        row: dict[str, Any] = {"site": site["site"], "found, no minimum": base}
+        for k in PATCH_SIZES:
+            row[f"change, {k} cells"] = round(matched[k]["2020 clearings found"] - base, 4)
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r[f"change, {PATCH_SIZES[-1]} cells"])
+    title = "Real Sentinel-1 data: what a minimum patch size does at 1% false alarms"
+    row_h, top, left, plot_w = 22, 92, 170, 560
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    lo, hi = -0.15, 0.15
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(
+        16,
+        46,
+        [
+            (f"Keep groups of {k}+ cells (about {round(int(k) * 0.8)} ha)", SERIES[i])
+            for i, k in enumerate(PATCH_SIZES)
+        ],
+    )
+    axes = Axes(svg, left, top, plot_w, plot_h, (lo, hi), (0.0, 1.0))
+    for tick in (-0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15):
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, AXIS if tick == 0 else GRID)
+        svg.text(
+            x,
+            top + plot_h + 16,
+            f"{round(tick * 100):+d}" if tick else "0",
+            size=10,
+            anchor="middle",
+            colour=TEXT_MUTED,
+        )
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Change in 2020 clearings found, percentage points, against no minimum",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * (i + 0.5)
+        svg.text(
+            left - 8, y + 4, SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])), anchor="end"
+        )
+        xs = [axes.sx(row[f"change, {k} cells"]) for k in PATCH_SIZES]
+        svg.line(min(xs), y, max(xs), y, AXIS, 2)
+        for k, x in enumerate(xs):
+            svg.dot(x, y, SERIES[k])
+    svg.text(
+        16,
+        height - 12,
+        "Two-signal season watch; threshold lowered until the grouped map flags 1% of stable "
+        "forest. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, how many more or fewer 2020 clearings the two-signal watch finds when "
+        "alerts are kept only in groups of at least 4 or 8 touching cells and the threshold "
+        "is lowered until the grouped map again flags 1% of stable forest."
+    )
+    return Figure("real-patch-filter", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1158,6 +1239,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_two_signal,
     real_clearing_persistence,
     real_alert_share,
+    real_patch_filter,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1170,6 +1252,7 @@ FIGURE_NAMES = [
     "real-two-signal",
     "real-clearing-persistence",
     "real-alert-share",
+    "real-patch-filter",
 ]
 
 
