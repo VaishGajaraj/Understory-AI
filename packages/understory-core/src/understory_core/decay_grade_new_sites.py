@@ -76,3 +76,57 @@ def outcome(result: dict[str, Any]) -> str:
     if tau < FAILS_AUC:
         return "fails"
     return "unclear"
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the decay-time grade at the six new sites and score the predictions."""
+    import argparse
+    import json
+    from pathlib import Path
+
+    from understory_core.decay_grade import site_decay_grade
+    from understory_core.public_coherence import SOURCES
+
+    parser = argparse.ArgumentParser(
+        prog="understory-decay-grade-new-sites", description=main.__doc__
+    )
+    parser.add_argument("--dir", type=Path, default=Path("results/public-coherence"))
+    parser.add_argument(
+        "--sites", nargs="*", help="run only these sites and keep the others from the last run"
+    )
+    args = parser.parse_args(argv)
+    out = args.dir / "decay-grade-new-sites.json"
+    kept = {}
+    if args.sites and out.exists():
+        kept = {s["site"]: s for s in json.loads(out.read_text())["sites"]}
+    rows = []
+    for name, site in NEW_SITES.items():
+        if args.sites and name not in args.sites:
+            if name in kept:
+                rows.append(kept[name])
+            continue
+        result = {"biome": site.biome, **site_decay_grade(site)}
+        result["site"] = name
+        result["prediction"] = PREDICTIONS[name]
+        result["outcome"] = outcome(result)
+        rows.append(result)
+        print(f"{name:18s} predicted {result['prediction']:5s} got {result['outcome']}", flush=True)
+    out.write_text(
+        json.dumps(
+            {
+                "test": "decay-time grade of section 4.59 at six tiles never used before",
+                "rule": {
+                    "works": f"tau AUC >= {WORKS_AUC} and high grade at least "
+                    f"{round(100 * WORKS_GAP)} points more clearing than low grade",
+                    "fails": f"tau AUC < {FAILS_AUC}",
+                },
+                "predictions committed in": "git commit 6124b92, before any run",
+                "sites": rows,
+                "sources": SOURCES,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(f"wrote {out}")
+    return 0

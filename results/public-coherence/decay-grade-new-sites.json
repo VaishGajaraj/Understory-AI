@@ -1,0 +1,156 @@
+{
+  "test": "decay-time grade of section 4.59 at six tiles never used before",
+  "rule": {
+    "works": "tau AUC >= 0.7 and high grade at least 15 points more clearing than low grade",
+    "fails": "tau AUC < 0.6"
+  },
+  "predictions committed in": "git commit 6124b92, before any run",
+  "sites": [
+    {
+      "biome": "tropical moist forest and cattle pasture, Rondonia, Brazil",
+      "site": "rondonia",
+      "alerts on 2020 clearing": 2895,
+      "false alarms": 1616,
+      "share of alerts on 2020 clearing": 0.6418,
+      "AUC, clearing above false alarm": {
+        "tau": 0.688,
+        "rho": 0.323,
+        "rmse": 0.6
+      },
+      "grade by tau": {
+        "median": 3.667,
+        "share of alerts on 2020 clearing, high grade": 0.7645,
+        "share of alerts on 2020 clearing, low grade": 0.5081,
+        "share of found clearings in the high grade": 0.6211,
+        "share of false alarms in the high grade": 0.3428
+      },
+      "prediction": "works",
+      "outcome": "unclear"
+    },
+    {
+      "biome": "dry Chaco forest and ranch clearing, Boqueron, Paraguay",
+      "site": "paraguay-chaco",
+      "alerts on 2020 clearing": 12,
+      "false alarms": 275,
+      "share of alerts on 2020 clearing": 0.0418,
+      "AUC, clearing above false alarm": {
+        "tau": 0.86,
+        "rho": 0.459,
+        "rmse": 0.78
+      },
+      "grade by tau": {
+        "median": 5.5045,
+        "share of alerts on 2020 clearing, high grade": 0.0685,
+        "share of alerts on 2020 clearing, low grade": 0.0142,
+        "share of found clearings in the high grade": 0.8333,
+        "share of false alarms in the high grade": 0.4945
+      },
+      "prediction": "works",
+      "outcome": "unclear"
+    },
+    {
+      "biome": "boreal managed forest, Kainuu, Finland",
+      "site": "finland-boreal",
+      "alerts on 2020 clearing": 2090,
+      "false alarms": 1442,
+      "share of alerts on 2020 clearing": 0.5917,
+      "AUC, clearing above false alarm": {
+        "tau": 0.71,
+        "rho": 0.535,
+        "rmse": 0.547
+      },
+      "grade by tau": {
+        "median": 3.8425,
+        "share of alerts on 2020 clearing, high grade": 0.708,
+        "share of alerts on 2020 clearing, low grade": 0.4644,
+        "share of found clearings in the high grade": 0.6254,
+        "share of false alarms in the high grade": 0.3738
+      },
+      "prediction": "works",
+      "outcome": "works"
+    },
+    {
+      "biome": "southern pine plantation forest, Mississippi, USA",
+      "site": "mississippi-pine",
+      "alerts on 2020 clearing": 2109,
+      "false alarms": 949,
+      "share of alerts on 2020 clearing": 0.6897,
+      "AUC, clearing above false alarm": {
+        "tau": 0.727,
+        "rho": 0.563,
+        "rmse": 0.696
+      },
+      "grade by tau": {
+        "median": 6.657,
+        "share of alerts on 2020 clearing, high grade": 0.8256,
+        "share of alerts on 2020 clearing, low grade": 0.5472,
+        "share of found clearings in the high grade": 0.6126,
+        "share of false alarms in the high grade": 0.2877
+      },
+      "prediction": "works",
+      "outcome": "works"
+    },
+    {
+      "biome": "tropical forest and smallholder cocoa, west-central Cote d'Ivoire",
+      "site": "cote-divoire",
+      "alerts on 2020 clearing": 0,
+      "false alarms": 8,
+      "share of alerts on 2020 clearing": 0.0,
+      "AUC, clearing above false alarm": {
+        "tau": null,
+        "rho": null,
+        "rmse": null
+      },
+      "grade by tau": {
+        "median": 3.2745,
+        "share of alerts on 2020 clearing, high grade": 0.0,
+        "share of alerts on 2020 clearing, low grade": 0.0,
+        "share of found clearings in the high grade": 0.0,
+        "share of false alarms in the high grade": 0.25
+      },
+      "prediction": "fails",
+      "outcome": "unread"
+    },
+    {
+      "biome": "tropical forest and smallholder farming, Liberia",
+      "site": "liberia",
+      "alerts on 2020 clearing": 2320,
+      "false alarms": 201,
+      "share of alerts on 2020 clearing": 0.9203,
+      "AUC, clearing above false alarm": {
+        "tau": 0.484,
+        "rho": 0.273,
+        "rmse": 0.349
+      },
+      "grade by tau": {
+        "median": 4.176,
+        "share of alerts on 2020 clearing, high grade": 0.9155,
+        "share of alerts on 2020 clearing, low grade": 0.9247,
+        "share of found clearings in the high grade": 0.4763,
+        "share of false alarms in the high grade": 0.5075
+      },
+      "prediction": "fails",
+      "outcome": "fails"
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

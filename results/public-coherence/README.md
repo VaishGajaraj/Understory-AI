@@ -630,6 +630,12 @@ earlier seasons.
     against 31–79 % for the low grade, holding 53–71 % of found
     clearings and 6–35 % of false alarms. It fails in the Congo basin,
     Petén, the Mosquitia and the Chiquitania (`decay-grade.json`).
+75. **The decay-time grade held at new sites.** At six tiles never used
+    before, with predictions committed first, it worked in Finland (AUC
+    0.71) and Mississippi (0.73) and failed in Liberia (0.48), as
+    predicted. Rondônia scored 0.69 against a bar of 0.70; the Chaco
+    and Côte d'Ivoire tiles had too little forest to test
+    (`decay-grade-new-sites.json`).
 
 ## What this means for the detector
 

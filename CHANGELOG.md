@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **New-site test of the decay-time grade.**
+  `understory-decay-grade-new-sites` runs the section 4.59 grade at six
+  tiles never used before, against predictions committed first
+  (whitepaper section 4.60, finding 61). Three held, none was
+  contradicted, Rondônia fell just short and two tiles could not be
+  tested. The recipe is now section 4.61.
 - **Decay-time grade.** `understory-decay-grade` reads the coherence
   data set's fitted decay time, long-term coherence and fit error in
   the season each section 4.19 alert was raised, and grades alerts by
