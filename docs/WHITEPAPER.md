@@ -19,7 +19,7 @@ result:
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.26.
+can start with the recipe in section 4.27.
 
 ## Abstract
 
@@ -177,6 +177,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     new loss than dropping cells already open in winter, at ten of twelve
     sites. In the Congo basin neither can tell land cleared again from
     fallow from older fields (section 4.25).
+27. The cell size caps what any ~90 m detector can see. At nine sites the
+    cells at least half lost in 2020 hold 70–90 % of the year's loss
+    area; in the Congo basin they hold 31–41 %, so most of its clearing
+    never fills a cell. At 56 m the Congo basin's share rises to 76 % and
+    the others' to 88–97 % (section 4.26).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -1697,9 +1702,60 @@ may separate a field cleared this season from one cleared last year
 `results/public-coherence/alert-sorting.json`, written by
 `understory-alert-sorting`.
 
-### 4.26 Putting it together: a recipe, and what each choice costs
+### 4.26 How much of the year's loss fills a ~90 m cell?
 
-Sections 4.1–4.25 each answered one question. Together they give a recipe
+Every recall figure in this paper counts cells at least half cleared in
+2020, and section 4.4 found that cells cleared less than that are mostly
+missed. So the cell size sets a ceiling before any detector runs. This
+section measures that ceiling from the Hansen loss map alone, with no
+radar: it reads 2020 loss at its native ~30 m, groups the pixels into
+square cells of about 56, 83, 111, 167 and 223 m (sizes at the equator),
+and asks what share of the year's loss area lies in cells at least half
+lost [REAL]. The coherence grid, about 93 m, sits between the 83 m and
+111 m cells.
+
+![For each site, the share of its 2020 loss area that lies in cells at least half lost, for cells of about 56, 83 and 111 m](figures/real-cell-size.svg)
+
+| Site | 56 m | 83 m | 111 m | 223 m |
+|---|---|---|---|---|
+| Alberta | 97 % | 90 % | 88 % | 76 % |
+| Pará, Oregon, Chiquitania, Virginia, Riau | 92–95 % | 78–82 % | 74–80 % | 58–69 % |
+| Georgia, Petén, Sweden | 92–93 % | 74–77 % | 70–73 % | 43–55 % |
+| Kalimantan, Mosquitia | 88–89 % | 68–70 % | 62–64 % | 35–43 % |
+| Congo basin | 76 % | 41 % | 31 % | 4 % |
+
+- **At most sites a ~90 m cell sees three-quarters of the loss.** At
+  nine sites cells at least half lost hold 70–90 % of the year's loss
+  area, and in Kalimantan and Mosquitia 62–70 %. The rest lies in cells
+  that are mostly still forest.
+- **In the Congo basin it sees a third.** Only 31–41 % of the 2020 loss
+  lies in cells at least half lost at ~90 m. Every recall figure for the
+  Congo basin in this paper is a share of that third; the other two
+  thirds are in small plots that fill less than half a cell.
+- **Halving the cell nearly doubles it there.** At 56 m the Congo
+  basin's share rises to 76 % and every other site's to 88–97 %. The
+  gain from finer cells is largest exactly where the watch does worst.
+- **The ceiling falls fast with coarser cells.** At 223 m, close to the
+  250 m of MODIS-based alerts, the Congo basin's share is 4 % and
+  Mosquitia's 35 %.
+
+Cells are square in degrees, like the radar grid, so at Alberta and
+Sweden they are about half as wide east to west as the sizes given.
+
+**What it means.** Part of what looked like a weak detector in
+smallholder forest is a coarse cell: at ~90 m, most of the Congo basin's
+clearing never fills a cell. A recall on cleared cells should always be
+read beside this share, and a NISAR product posted at 20 m, finer than
+the finest cell this map allows, should put more of the loss in cells it
+can score than the 56 m column shows [PREDICTION, untested]. Whether the
+radar signal in a small, fully cleared 20 m cell is as clear as in a
+large clearing is the open question NISAR data can answer. The result is
+`results/public-coherence/cell-size.json`, written by
+`understory-cell-size`.
+
+### 4.27 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.26 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -1721,6 +1777,7 @@ step measured on the twelve sites [REAL]:
 | Minimum patch size | Keep only alerts in groups of 4–8 touching cells, and lower the threshold to hold the false-alarm rate | 2–14 points more clearing found at seven sites, where a 4-cell minimum removes a quarter or more of stable-forest false alarms | 1–11 points fewer where clearings are smallholder plots or false alarms come in groups; no help with old clearings | 4.24 |
 | Sorting alerts with no map | Drop cells already open in December–February | As good as a twelve-value model trained on eleven other forests at ten of twelve sites | Cannot sort the Congo basin's re-cleared fallow; a forest mask does better where a past-loss map exists | 4.22, 4.25 |
 | What not to expect | Thin roads and partial loss at ~90 m | Nothing a smarter detector recovers | Needs finer cells, such as NISAR's 20 m posting | 4.4, 4.9 |
+| How much of the loss is in reach | Measure the share of a region's loss that fills at least half a cell, from a loss map alone | 70–90 % at nine sites at ~90 m, 88–97 % at 56 m | The Congo basin: 31–41 % at ~90 m, so its recall covers a third of its loss | 4.26 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 
@@ -1882,6 +1939,13 @@ managed-forest harvests to within about three years from one year of
 C-band data. The same test on a NISAR year, where L-band sees more of the
 young stems, is a direct measure of what the longer wavelength adds for
 forestry [PREDICTION, untested].
+
+**Report recall beside the share of loss in reach.** Section 4.26 shows
+that at ~90 m the cells a detector is scored on hold 70–90 % of the loss
+at most sites but a third in the Congo basin. A recall without that share
+overstates how much of a region's clearing a product sees. The share
+needs only a loss map, so it can be published for any NISAR product's
+posting before the first comparison.
 
 **Test the minimum mapping unit per region.** Section 4.24 shows that a
 3–6 ha minimum, standard for optical alerts, adds up to 14 points of

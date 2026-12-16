@@ -443,6 +443,11 @@ earlier seasons.
     "drop cells open in Dec–Feb", it keeps a share of new loss within 4
     points of the rule at ten sites. Trained on the west half of the same
     tile it is 5–32 points better at eight (`alert-sorting.json`).
+41. **At ~90 m the Congo basin's clearing mostly does not fill a cell.**
+    Grouping Hansen's ~30 m 2020 loss into square cells, the share of
+    loss area in cells at least half lost is 70–90 % at nine sites at
+    83–111 m (62–70 % in Kalimantan and Mosquitia), but 31–41 % in the Congo basin. At 56 m it is 88–97 %, and
+    76 % in the Congo basin (`cell-size.json`).
 
 ## What this means for the detector
 

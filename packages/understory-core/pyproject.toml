@@ -46,6 +46,7 @@ understory-clearing-persistence = "understory_core.clearing_persistence:main"
 understory-alert-anatomy = "understory_core.alert_anatomy:main"
 understory-patch-filter = "understory_core.patch_filter:main"
 understory-alert-sorting = "understory_core.alert_sorting:main"
+understory-cell-size = "understory_core.cell_size:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

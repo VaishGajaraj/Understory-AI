@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **How much loss a cell can see.** `understory-cell-size` groups
+  Hansen's ~30 m 2020 loss into cells of 56–223 m and reports the share
+  of loss area in cells at least half lost. At ~90 m it is 70–90 % at nine
+  sites and 31–41 % in the Congo basin; at 56 m, 88–97 % and 76 %. New
+  figure `real-cell-size`; whitepaper section 4.26 and finding 27; the
+  recipe moves to section 4.27.
 - **Sorting alerts with the radar alone.** `understory-alert-sorting`
   fits "has 2020 loss" on twelve seasonal scores among each site's
   alerts, within the tile and from the other eleven sites, and compares
