@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.9 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
+**Version 0.1.10 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
 
 ## 1. Question
 
@@ -103,7 +103,11 @@ v1 report records the prior set's version and the environmental term it used.
   temporal baselines. With 12-day pairs only, tau and the ceiling are not
   separable: the prior tau is kept and the ceiling fitted, and if the prior
   tau would need a ceiling above 1, tau is raised to the smallest value
-  consistent with the data. The fit record says which happened.
+  consistent with the data. A class with half or more of its pixels at the
+  estimator floor on the shortest pairs (gate 4's failure line) keeps the
+  prior tau too: a slope through medians at the floor measures noise, and on
+  the public C-band data it gave forest decay times of 534 and 5,000 days.
+  The fit record says which happened.
 - **Environmental term.** Per pixel, the variance over the shortest pairs
   minus the estimator's exact variance at that pixel's level; the class value
   is the square root of the mean excess, with the top 5% of pixels dropped.
@@ -278,6 +282,11 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.10** (2026-12): the prior fit (§3c) keeps the prior decay time for
+  a class with half or more of its pixels at the estimator floor on the
+  shortest pairs, gate 4's failure line, since a slope through medians there
+  measures noise.
 
 - **0.1.9** (2026-12): per-polygon evidence (§4d). Reports now carry this
   version; 0.1.5 to 0.1.8 were documented without the code constant moving,

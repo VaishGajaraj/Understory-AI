@@ -4,11 +4,11 @@ source: Sentinel-1 seasonal median VV coherence 2019-2020 (Kellndorfer et al. 20
   Hansen stable forest; C-band, not L-band
 classes:
   tree-cover:
-    tau_days: 5000.0
-    ceiling: 0.0096
+    tau_days: 18.0
+    ceiling: 0.0547
   shrubland:
-    tau_days: 27.29
-    ceiling: 0.1372
+    tau_days: 30.0
+    ceiling: 0.1245
   grassland:
     tau_days: 28.34
     ceiling: 0.1265
@@ -47,10 +47,11 @@ fits:
   - 24.0
   - 36.0
   - 48.0
-  tau_fitted: true
-  tau_note: fitted across temporal baselines 12, 24, 36, 48 days
+  tau_fitted: false
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
-  rmse_log: 0.0059
+  rmse_log: 0.7956
   environmental_sigma: 0.0
   fraction_near_floor_shortest: 0.8995
   pairs:
@@ -189,10 +190,11 @@ fits:
   - 24.0
   - 36.0
   - 48.0
-  tau_fitted: true
-  tau_note: fitted across temporal baselines 12, 24, 36, 48 days
+  tau_fitted: false
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
-  rmse_log: 0.0337
+  rmse_log: 0.0557
   environmental_sigma: 0.0
   fraction_near_floor_shortest: 0.5119
   pairs:
@@ -1042,8 +1044,8 @@ fits:
   - 36.0
   - 48.0
   tau_fitted: false
-  tau_note: 'only the 12-day pairs rise above the estimator floor: tau and ceiling
-    not separable; prior tau kept, ceiling fitted'
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
   rmse_log: 0.0
   environmental_sigma: 0.0
@@ -1185,8 +1187,8 @@ fits:
   - 36.0
   - 48.0
   tau_fitted: false
-  tau_note: 'only the 12-day pairs rise above the estimator floor: tau and ceiling
-    not separable; prior tau kept, ceiling fitted'
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
   rmse_log: 0.0
   environmental_sigma: 0.0

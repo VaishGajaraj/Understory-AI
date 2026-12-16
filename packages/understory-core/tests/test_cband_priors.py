@@ -44,3 +44,18 @@ def test_note_says_when_only_the_shortest_pairs_clear_the_floor():
     )
     note = priors.fits[0].tau_note
     assert "rise above the estimator floor" in note and "not separable" in note
+
+
+def test_a_slope_at_the_floor_is_not_reported_as_a_decay_time():
+    rng = np.random.default_rng(6)
+    days = [12.0, 24.0, 36.0, 48.0]
+    # Forest a hair above the floor, drifting down by less than the noise.
+    stack = np.stack(
+        [np.abs(rng.normal(0.0, 0.035, (60, 60))) + 0.03 - 0.002 * i for i in range(4)]
+    )
+    priors = cp.fit(stack, days, {"tree-cover": np.ones((60, 60), bool)}, "test")
+    summary = cp.forest_summary(priors)
+    assert summary["gate 4"] == "FAIL"
+    assert summary["tau fitted"] is False
+    assert summary["tau (days)"] == 18.0
+    assert "measures noise" in summary["note"]

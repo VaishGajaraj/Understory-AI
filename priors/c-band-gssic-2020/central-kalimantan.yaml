@@ -13,8 +13,8 @@ classes:
     tau_days: 34.96
     ceiling: 0.2009
   cropland:
-    tau_days: 18.41
-    ceiling: 0.0922
+    tau_days: 12.0
+    ceiling: 0.224
   built-up:
     tau_days: 200.43
     ceiling: 0.4035
@@ -22,11 +22,11 @@ classes:
     tau_days: 45.06
     ceiling: 0.3094
   water:
-    tau_days: 111.9
-    ceiling: 0.0539
+    tau_days: 9.41
+    ceiling: 1.0
   herbaceous-wetland:
-    tau_days: 25.34
-    ceiling: 0.0419
+    tau_days: 10.0
+    ceiling: 0.333
   mangroves:
     tau_days: 16.0
     ceiling: 0.68
@@ -48,8 +48,8 @@ fits:
   - 36.0
   - 48.0
   tau_fitted: false
-  tau_note: 'only the 12-day pairs rise above the estimator floor: tau and ceiling
-    not separable; prior tau kept, ceiling fitted'
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
   rmse_log: 0.0
   environmental_sigma: 0.0
@@ -474,10 +474,11 @@ fits:
   - 24.0
   - 36.0
   - 48.0
-  tau_fitted: true
-  tau_note: fitted across temporal baselines 12, 24, 36, 48 days
+  tau_fitted: false
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
-  rmse_log: 0.2124
+  rmse_log: 0.4368
   environmental_sigma: 0.0598
   fraction_near_floor_shortest: 0.6582
   pairs:
@@ -900,10 +901,12 @@ fits:
   - 24.0
   - 36.0
   - 48.0
-  tau_fitted: true
-  tau_note: fitted across temporal baselines 12, 24, 36, 48 days
+  tau_fitted: false
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted;
+    prior tau implied a ceiling above 1, so tau raised to 9.4 days at ceiling 1'
   ceiling_fitted: true
-  rmse_log: 0.0979
+  rmse_log: 1.3098
   environmental_sigma: 0.0
   fraction_near_floor_shortest: 0.7805
   pairs:
@@ -1042,10 +1045,11 @@ fits:
   - 24.0
   - 36.0
   - 48.0
-  tau_fitted: true
-  tau_note: fitted across temporal baselines 12, 24, 36, 48 days
+  tau_fitted: false
+  tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
+    a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
-  rmse_log: 0.3794
+  rmse_log: 0.9351
   environmental_sigma: 0.005
   fraction_near_floor_shortest: 0.6682
   pairs:
