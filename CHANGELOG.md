@@ -7,6 +7,9 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Figure for section 4.49.** `real-dating-lag` shows each site's
+  year-end false alarms at 0.1 %, split by what Hansen records later.
+
 - **What the dating lag does to a year's validation.**
   `understory-dating-lag` scores the 2020 watch against forest standing
   at the year's end, splits its false alarms by what Hansen records

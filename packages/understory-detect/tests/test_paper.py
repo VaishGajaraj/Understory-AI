@@ -283,6 +283,31 @@ def _benchmarks(root: Path) -> Path:
             ]
         },
     )
+    _write(
+        root / "results/public-coherence/dating-lag.json",
+        {
+            "sites": [
+                {
+                    "site": s,
+                    "rates": [
+                        {
+                            "false alarm rate": 0.001,
+                            "false alarms, times the target": 1.2,
+                            "with the lag rule, times the target": 1.0,
+                            "share of false alarms": {
+                                "cut next year, first flagged in the fall": 0.15,
+                                "cut next year, first flagged earlier": 0.05,
+                                "cut two or three years on": 0.05,
+                                "partly lost later": 0.05,
+                                "no loss through 2023": 0.7,
+                            },
+                        }
+                    ],
+                }
+                for s in paper.REAL_SITES
+            ]
+        },
+    )
     return bench
 
 

@@ -1621,6 +1621,101 @@ def real_cloud_correction(benchmarks: Path) -> Figure | None:
     return Figure("real-cloud-correction", title, caption, [path], svg.render(title), rows)
 
 
+LAG_PARTS = (
+    ("fall alerts on 2021 loss", ("cut next year, first flagged in the fall",)),
+    (
+        "other later loss",
+        ("cut next year, first flagged earlier", "cut two or three years on", "partly lost later"),
+    ),
+    ("no loss through 2023", ("no loss through 2023",)),
+)
+LAG_TICKS = (0.0, 0.5, 1.0, 1.5)
+
+
+def real_dating_lag(benchmarks: Path) -> Figure | None:
+    """Year-end false alarms at 0.1 %, split by what Hansen records on the cell later."""
+    path = benchmarks.parent / "results" / "public-coherence" / "dating-lag.json"
+    if not path.exists():
+        return None
+    rows: list[dict[str, Any]] = []
+    for site in _load(path)["sites"]:
+        rate = next((r for r in site.get("rates", []) if r["false alarm rate"] == LABEL_RATE), None)
+        if rate is None or "share of false alarms" not in rate:
+            continue
+        total = rate["false alarms, times the target"]
+        shares = rate["share of false alarms"]
+        row: dict[str, Any] = {"site": site["site"], "false alarms / target": total}
+        for name, keys in LAG_PARTS:
+            row[name] = round(total * sum(shares[k] for k in keys), 3)
+        row["with the lag rule"] = rate["with the lag rule, times the target"]
+        rows.append(row)
+    if not rows:
+        return None
+    rows.sort(key=lambda r: -r["false alarms / target"])
+    title = "Real C-band: few false alarms are clearings dated a year late"
+    row_h, top, left, plot_w = 22, 92, 170, 520
+    plot_h = row_h * len(rows)
+    height = top + plot_h + 84
+    svg = Svg(780, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    svg.legend(16, 46, [(name, SERIES[k]) for k, (name, _) in enumerate(LAG_PARTS)])
+    axes = Axes(svg, left, top, plot_w, plot_h, (LAG_TICKS[0], 1.75), (0.0, 1.0))
+    for tick in LAG_TICKS:
+        x = axes.sx(tick)
+        svg.line(x, top, x, top + plot_h, GRID)
+        svg.text(x, top + plot_h + 16, f"{tick:g}×", size=10, anchor="middle", colour=TEXT_MUTED)
+    svg.line(left, top + plot_h, left + plot_w, top + plot_h, AXIS)
+    svg.text(
+        left + plot_w / 2,
+        top + plot_h + 34,
+        "Year-end false alarms as a multiple of a 0.1 % target",
+        anchor="middle",
+        colour=TEXT_MUTED,
+    )
+    for i, row in enumerate(rows):
+        y = top + row_h * i + 5
+        svg.text(
+            left - 8,
+            y + 10,
+            SITE_SHORT_TITLES.get(str(row["site"]), str(row["site"])),
+            anchor="end",
+        )
+        start = 0.0
+        for k, (name, _) in enumerate(LAG_PARTS):
+            x0, x1 = axes.sx(start), axes.sx(start + row[name])
+            if x1 - x0 > 2:
+                svg.add(
+                    f"<rect x='{_num(x0)}' y='{_num(y)}' width='{_num(x1 - x0 - 2)}' "
+                    f"height='{_num(row_h - 10)}' fill='{SERIES[k]}'/>"
+                )
+            start += row[name]
+        svg.text(
+            axes.sx(start) + 6,
+            y + 10,
+            f"{row['false alarms / target']:.2f}×",
+            size=10,
+            colour=TEXT_MUTED,
+        )
+    x1 = axes.sx(1.0)
+    svg.line(x1, top, x1, top + plot_h, AXIS, 2)
+    svg.text(
+        16,
+        height - 12,
+        "Two-signal watch, threshold for 0.1% false alarms on forest never lost; scored against "
+        "forest standing at the end of 2020. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site, false alarms at a 0.1 % target when the 2020 watch is scored against "
+        "forest still standing at the end of 2020, as a multiple of the target, split by what "
+        "Hansen records on the cell later: cut in 2021 and first flagged in September - November, "
+        "other later loss, and no loss through 2023. Counting the first part as hits is the lag "
+        "rule."
+    )
+    return Figure("real-dating-lag", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -1638,6 +1733,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_label_timing,
     real_label_audit,
     real_cloud_correction,
+    real_dating_lag,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -1656,6 +1752,7 @@ FIGURE_NAMES = [
     "real-label-timing",
     "real-label-audit",
     "real-cloud-correction",
+    "real-dating-lag",
 ]
 
 
