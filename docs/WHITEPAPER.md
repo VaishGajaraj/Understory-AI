@@ -546,7 +546,7 @@ What the real data has taught so far is mostly not obvious:
     optical loss map dates a clearing by when it was first seen, so
     clearing done in the last months of a year can land in the next.
     At six sites up to a tenth of the watch's false alarms are such
-    clearings, nearly all flagged in September–November; beyond that a
+    clearings, most of them flagged in September–November; beyond that a
     false alarm is no forecast (section 4.48).
 
 How far it can go: section 8 gives a script that runs the first real
