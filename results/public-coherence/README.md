@@ -523,6 +523,11 @@ earlier seasons.
     stable forest are 0.16–0.85 %, and at 0.1 % its mean recall is 6 %
     against 34 % for the labelled watch, because the budget caps alerts
     and is spent on the year's clearing first (`self-set-rates.json`).
+55. **Last year's clearing sets the budget's recall, not its false
+    alarms.** The same watch with the target plus 2019's clearing share:
+    at a 1 % target mean recall rises from 33 % to 57 % and false alarms
+    on stable forest to 1.06–3.6 % at nine sites; at 0.1 % they are 2–29
+    times the target (`forecast-budget.json`).
 
 ## What this means for the detector
 
