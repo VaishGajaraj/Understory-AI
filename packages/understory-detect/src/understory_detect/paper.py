@@ -951,6 +951,125 @@ def real_two_signal(benchmarks: Path) -> Figure | None:
     return Figure("real-two-signal", title, caption, paths, svg.render(title), rows)
 
 
+PERSISTENCE_ORDER = (
+    "honduras-moskitia",
+    "congo-basin",
+    "sumatra-riau",
+    "central-kalimantan",
+    "amazon-para",
+    "bolivia-chiquitania",
+    "guatemala-peten",
+    "eastern-woodland",
+    "oregon-coast-range",
+    "alberta-boreal",
+    "sweden-boreal",
+    "georgia-pine",
+)
+
+
+def real_clearing_persistence(benchmarks: Path) -> Figure | None:
+    """Real Sentinel-1 share of each year's clearings that still looks open in 2020."""
+    path = benchmarks.parent / "results" / "public-coherence" / "clearing-persistence.json"
+    if not path.exists():
+        return None
+    sites = {s["site"]: s for s in _load(path)["sites"] if "winter" in s}
+    sites = {k: v for k, v in sites.items() if "by year [cells, open share]" in v["winter"]}
+    order = [s for s in PERSISTENCE_ORDER if s in sites] + sorted(
+        s for s in sites if s not in PERSISTENCE_ORDER
+    )
+    if not order:
+        return None
+    rows: list[dict[str, Any]] = []
+    cols, pw, ph, gap_x, gap_y = 4, 160, 96, 30, 62
+    left, top = 56, 96
+    n_rows = math.ceil(len(order) / cols)
+    width = left + cols * pw + (cols - 1) * gap_x + 20
+    height = top + n_rows * (ph + gap_y) + 30
+    title = "Real Sentinel-1 data: how long a clearing still looks open"
+    svg = Svg(width, height)
+    svg.text(16, 22, title, size=14, weight="bold")
+    for k, line in enumerate(
+        (
+            "Share of each year's clearings that looks open in Dec 2019 - Feb 2020 (line).",
+            "Hollow dots: forest cut in 2021-2023, still standing then. Dashed: stable forest.",
+        )
+    ):
+        svg.text(16, 42 + 14 * k, line, size=10, colour=TEXT_MUTED)
+    for i, name in enumerate(order):
+        winter = sites[name]["winter"]
+        r, c = divmod(i, cols)
+        axes = Axes(
+            svg,
+            left + c * (pw + gap_x),
+            top + r * (ph + gap_y),
+            pw,
+            ph,
+            (2000.5, 2023.5),
+            (0.0, 1.0),
+        )
+        svg.text(axes.left, axes.top - 10, SITE_SHORT_TITLES.get(name, name), weight="bold")
+        for tick in (0.0, 0.5, 1.0):
+            y = axes.sy(tick)
+            svg.line(axes.left, y, axes.left + pw, y, GRID)
+            if c == 0:
+                svg.text(
+                    axes.left - 6,
+                    y + 4,
+                    f"{round(tick * 100)}%",
+                    size=10,
+                    anchor="end",
+                    colour=TEXT_MUTED,
+                )
+        svg.line(axes.left, axes.top + ph, axes.left + pw, axes.top + ph, AXIS)
+        for tick in (2001, 2010, 2019):
+            svg.text(
+                axes.sx(tick),
+                axes.top + ph + 15,
+                str(tick),
+                size=10,
+                anchor="middle",
+                colour=TEXT_MUTED,
+            )
+        chance = float(winter["chance, stable forest"])
+        svg.polyline(
+            [(axes.left, axes.sy(chance)), (axes.left + pw, axes.sy(chance))], AXIS, dashed=True
+        )
+        by_year = {int(y): v for y, v in winter["by year [cells, open share]"].items()}
+        cleared = [(y, by_year[y]) for y in sorted(by_year) if y <= 2019]
+        if cleared:
+            svg.polyline([(axes.sx(y), axes.sy(v[1])) for y, v in cleared], SERIES[0])
+        for y in sorted(by_year):
+            if y >= 2021:
+                svg.dot(axes.sx(y), axes.sy(by_year[y][1]), SERIES[0], hollow=True)
+        for y in sorted(by_year):
+            if y == 2020:
+                continue
+            rows.append(
+                {
+                    "site": name,
+                    "loss_year": y,
+                    "cells": by_year[y][0],
+                    "open_share": by_year[y][1],
+                    "stable_forest_open_share": chance,
+                }
+            )
+    svg.text(
+        16,
+        height - 12,
+        "Open: 12-day VV coherence higher, or VH backscatter darker, than 99% of stable forest. "
+        "Hansen year of loss. Real data.",
+        size=10,
+        colour=TEXT_MUTED,
+    )
+    caption = (
+        "For each site and each Hansen year of loss, the share of cells cleared that year and "
+        "no other that looks open to Sentinel-1 in December 2019 - February 2020: 12-day VV "
+        "coherence higher, or VH backscatter darker, than 99% of stable forest. Hollow dots are "
+        "forest cut in 2021-2023, still standing then; the dashed line is stable forest."
+    )
+    return Figure("real-clearing-persistence", title, caption, [path], svg.render(title), rows)
+
+
 FIGURES: list[Callable[[Path], Figure | None]] = [
     detector_comparison,
     injection_detectability,
@@ -960,6 +1079,7 @@ FIGURES: list[Callable[[Path], Figure | None]] = [
     real_partial_clearing,
     real_threshold_choice,
     real_two_signal,
+    real_clearing_persistence,
 ]
 FIGURE_NAMES = [
     "detector-comparison",
@@ -970,6 +1090,7 @@ FIGURE_NAMES = [
     "real-partial-clearing",
     "real-threshold-choice",
     "real-two-signal",
+    "real-clearing-persistence",
 ]
 
 

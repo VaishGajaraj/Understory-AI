@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **How long a clearing stays visible.** `understory-clearing-persistence`
+  scores every Hansen loss year from 2001 to 2023 in the 2019–2020 radar
+  stack and reports, per site and season, the share of each year's
+  clearings that still looks open, with forest cut in 2021–2023 as the
+  control. Smallholder clearing fades within a year, frontier pasture
+  stays open for decades and managed forest closes over 10–15 years. New
+  figure `real-clearing-persistence`; whitepaper section 4.21 and finding
+  22; the recipe moves to section 4.22.
 - **Loss that opened before the year.** `understory-miss-anatomy` flags
   2020 loss that already looks open in December–February on either
   signal, checks the test against forest cut in later and earlier years,
