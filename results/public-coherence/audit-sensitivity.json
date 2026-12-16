@@ -1,0 +1,1007 @@
+{
+  "score": "two-signal watch (section 4.17), ranked against the labelled sample",
+  "labels": "16,000 cells of forest standing at the end of 2019 (section 4.42); the top 4 (1 %) or 64 (0.1 %) times the threshold's cells are checked",
+  "checkers": {
+    "sees a quarter cleared": {
+      "sees cells at least this share lost in 2020": 0.25,
+      "hidden by cloud": 0.0,
+      "drops hidden cells": false
+    },
+    "sees half cleared": {
+      "sees cells at least this share lost in 2020": 0.5,
+      "hidden by cloud": 0.0,
+      "drops hidden cells": false
+    },
+    "sees three-quarters cleared": {
+      "sees cells at least this share lost in 2020": 0.75,
+      "hidden by cloud": 0.0,
+      "drops hidden cells": false
+    },
+    "misses a quarter to cloud": {
+      "sees cells at least this share lost in 2020": 0.25,
+      "hidden by cloud": 0.25,
+      "drops hidden cells": false
+    },
+    "misses half to cloud": {
+      "sees cells at least this share lost in 2020": 0.25,
+      "hidden by cloud": 0.5,
+      "drops hidden cells": false
+    },
+    "half under cloud, dropped": {
+      "sees cells at least this share lost in 2020": 0.25,
+      "hidden by cloud": 0.5,
+      "drops hidden cells": true
+    }
+  },
+  "draws": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "share of labels with any 2020 loss": 0.0444,
+      "share of labels a quarter or more lost in 2020": 0.034,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.0096,
+            "mean recall": 0.9158
+          },
+          "unchecked": {
+            "median false alarms": 0.00304,
+            "mean recall": 0.2427
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00561,
+            "mean recall": 0.774
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00551,
+            "mean recall": 0.768
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00519,
+            "mean recall": 0.7575
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.0047,
+            "mean recall": 0.5761
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00404,
+            "mean recall": 0.3913
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01063,
+            "mean recall": 0.7862
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00111,
+            "mean recall": 0.7871
+          },
+          "unchecked": {
+            "median false alarms": 0.00024,
+            "mean recall": 0.0319
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00076,
+            "mean recall": 0.6714
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00067,
+            "mean recall": 0.6001
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00065,
+            "mean recall": 0.5035
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00047,
+            "mean recall": 0.0871
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00032,
+            "mean recall": 0.0537
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00127,
+            "mean recall": 0.696
+          }
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "share of labels with any 2020 loss": 0.0283,
+      "share of labels a quarter or more lost in 2020": 0.0214,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01014,
+            "mean recall": 0.6173
+          },
+          "unchecked": {
+            "median false alarms": 0.00473,
+            "mean recall": 0.3632
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.01022,
+            "mean recall": 0.6056
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00996,
+            "mean recall": 0.5958
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.0094,
+            "mean recall": 0.581
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00825,
+            "mean recall": 0.5259
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00657,
+            "mean recall": 0.458
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01896,
+            "mean recall": 0.7074
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.0012,
+            "mean recall": 0.1766
+          },
+          "unchecked": {
+            "median false alarms": 0.00045,
+            "mean recall": 0.0446
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00107,
+            "mean recall": 0.1625
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00105,
+            "mean recall": 0.1615
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00094,
+            "mean recall": 0.1555
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00076,
+            "mean recall": 0.1036
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00058,
+            "mean recall": 0.0667
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00235,
+            "mean recall": 0.2935
+          }
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "share of labels with any 2020 loss": 0.0261,
+      "share of labels a quarter or more lost in 2020": 0.0194,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01029,
+            "mean recall": 0.6692
+          },
+          "unchecked": {
+            "median false alarms": 0.00306,
+            "mean recall": 0.4598
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00998,
+            "mean recall": 0.6646
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00924,
+            "mean recall": 0.6585
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00852,
+            "mean recall": 0.647
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.0076,
+            "mean recall": 0.6159
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00578,
+            "mean recall": 0.562
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.0196,
+            "mean recall": 0.7495
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00118,
+            "mean recall": 0.4466
+          },
+          "unchecked": {
+            "median false alarms": 0.0003,
+            "mean recall": 0.0514
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00094,
+            "mean recall": 0.4231
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00076,
+            "mean recall": 0.382
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00059,
+            "mean recall": 0.3176
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00042,
+            "mean recall": 0.1592
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00031,
+            "mean recall": 0.0905
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00194,
+            "mean recall": 0.4763
+          }
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "share of labels with any 2020 loss": 0.0982,
+      "share of labels a quarter or more lost in 2020": 0.0786,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01004,
+            "mean recall": 0.4259
+          },
+          "unchecked": {
+            "median false alarms": 0.00159,
+            "mean recall": 0.127
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00844,
+            "mean recall": 0.4273
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00752,
+            "mean recall": 0.4197
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00601,
+            "mean recall": 0.4073
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00338,
+            "mean recall": 0.3324
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00227,
+            "mean recall": 0.2188
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01115,
+            "mean recall": 0.482
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00112,
+            "mean recall": 0.259
+          },
+          "unchecked": {
+            "median false alarms": 0.00037,
+            "mean recall": 0.0115
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00066,
+            "mean recall": 0.2054
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00056,
+            "mean recall": 0.1849
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00046,
+            "mean recall": 0.1304
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00044,
+            "mean recall": 0.0401
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00038,
+            "mean recall": 0.0191
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00154,
+            "mean recall": 0.2533
+          }
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "share of labels with any 2020 loss": 0.0304,
+      "share of labels a quarter or more lost in 2020": 0.019,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01074,
+            "mean recall": 0.5819
+          },
+          "unchecked": {
+            "median false alarms": 0.0036,
+            "mean recall": 0.411
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00781,
+            "mean recall": 0.5616
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00713,
+            "mean recall": 0.554
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00664,
+            "mean recall": 0.5436
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00639,
+            "mean recall": 0.537
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00504,
+            "mean recall": 0.4964
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01656,
+            "mean recall": 0.6135
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00115,
+            "mean recall": 0.4153
+          },
+          "unchecked": {
+            "median false alarms": 0.00018,
+            "mean recall": 0.0655
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00086,
+            "mean recall": 0.3397
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00068,
+            "mean recall": 0.3076
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00059,
+            "mean recall": 0.2834
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00043,
+            "mean recall": 0.1744
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00026,
+            "mean recall": 0.1061
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00164,
+            "mean recall": 0.4359
+          }
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "share of labels with any 2020 loss": 0.0078,
+      "share of labels a quarter or more lost in 2020": 0.0038,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01008,
+            "mean recall": 0.618
+          },
+          "unchecked": {
+            "median false alarms": 0.00852,
+            "mean recall": 0.5903
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00974,
+            "mean recall": 0.6139
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00942,
+            "mean recall": 0.6093
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00911,
+            "mean recall": 0.603
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00937,
+            "mean recall": 0.6076
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00912,
+            "mean recall": 0.6016
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01988,
+            "mean recall": 0.667
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00106,
+            "mean recall": 0.4635
+          },
+          "unchecked": {
+            "median false alarms": 0.00053,
+            "mean recall": 0.3189
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00099,
+            "mean recall": 0.4625
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00091,
+            "mean recall": 0.4443
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00075,
+            "mean recall": 0.4036
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.0008,
+            "mean recall": 0.4199
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00067,
+            "mean recall": 0.3866
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.002,
+            "mean recall": 0.5126
+          }
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "share of labels with any 2020 loss": 0.021,
+      "share of labels a quarter or more lost in 2020": 0.0155,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.0103,
+            "mean recall": 0.7974
+          },
+          "unchecked": {
+            "median false alarms": 0.00517,
+            "mean recall": 0.4649
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00921,
+            "mean recall": 0.7766
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00875,
+            "mean recall": 0.7664
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00794,
+            "mean recall": 0.7438
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00744,
+            "mean recall": 0.7086
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00638,
+            "mean recall": 0.6151
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01716,
+            "mean recall": 0.8116
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00122,
+            "mean recall": 0.6463
+          },
+          "unchecked": {
+            "median false alarms": 0.00031,
+            "mean recall": 0.0863
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00092,
+            "mean recall": 0.593
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00076,
+            "mean recall": 0.5614
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00065,
+            "mean recall": 0.5072
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00054,
+            "mean recall": 0.2178
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00041,
+            "mean recall": 0.1446
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00169,
+            "mean recall": 0.6569
+          }
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "share of labels with any 2020 loss": 0.0303,
+      "share of labels a quarter or more lost in 2020": 0.026,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01027,
+            "mean recall": 0.7558
+          },
+          "unchecked": {
+            "median false alarms": 0.00259,
+            "mean recall": 0.3478
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00887,
+            "mean recall": 0.7357
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00856,
+            "mean recall": 0.7314
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00798,
+            "mean recall": 0.7191
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00623,
+            "mean recall": 0.6375
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00446,
+            "mean recall": 0.5259
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01519,
+            "mean recall": 0.7686
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00107,
+            "mean recall": 0.5213
+          },
+          "unchecked": {
+            "median false alarms": 0.00022,
+            "mean recall": 0.0431
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.0012,
+            "mean recall": 0.5116
+          },
+          "sees half cleared": {
+            "median false alarms": 0.0011,
+            "mean recall": 0.4999
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00096,
+            "mean recall": 0.4518
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00039,
+            "mean recall": 0.1356
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00029,
+            "mean recall": 0.0813
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.002,
+            "mean recall": 0.5733
+          }
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "share of labels with any 2020 loss": 0.0458,
+      "share of labels a quarter or more lost in 2020": 0.0316,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01056,
+            "mean recall": 0.4177
+          },
+          "unchecked": {
+            "median false alarms": 0.0054,
+            "mean recall": 0.1911
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.01,
+            "mean recall": 0.3913
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00945,
+            "mean recall": 0.3754
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00871,
+            "mean recall": 0.3513
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00821,
+            "mean recall": 0.3191
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.0069,
+            "mean recall": 0.2615
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01952,
+            "mean recall": 0.4733
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00106,
+            "mean recall": 0.1082
+          },
+          "unchecked": {
+            "median false alarms": 0.00067,
+            "mean recall": 0.0205
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00115,
+            "mean recall": 0.1127
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00106,
+            "mean recall": 0.104
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00097,
+            "mean recall": 0.0881
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00085,
+            "mean recall": 0.0502
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00074,
+            "mean recall": 0.0316
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00205,
+            "mean recall": 0.1745
+          }
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "share of labels with any 2020 loss": 0.0484,
+      "share of labels a quarter or more lost in 2020": 0.038,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01,
+            "mean recall": 0.3807
+          },
+          "unchecked": {
+            "median false alarms": 0.0046,
+            "mean recall": 0.2083
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.01159,
+            "mean recall": 0.3951
+          },
+          "sees half cleared": {
+            "median false alarms": 0.01146,
+            "mean recall": 0.3933
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.01089,
+            "mean recall": 0.3831
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00877,
+            "mean recall": 0.3319
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.0067,
+            "mean recall": 0.2818
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.02115,
+            "mean recall": 0.4673
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.0011,
+            "mean recall": 0.1495
+          },
+          "unchecked": {
+            "median false alarms": 0.00023,
+            "mean recall": 0.0318
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00127,
+            "mean recall": 0.1562
+          },
+          "sees half cleared": {
+            "median false alarms": 0.0012,
+            "mean recall": 0.1501
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00104,
+            "mean recall": 0.1372
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00063,
+            "mean recall": 0.0801
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00039,
+            "mean recall": 0.0533
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00264,
+            "mean recall": 0.2069
+          }
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "share of labels with any 2020 loss": 0.0471,
+      "share of labels a quarter or more lost in 2020": 0.0283,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01043,
+            "mean recall": 0.3979
+          },
+          "unchecked": {
+            "median false alarms": 0.00531,
+            "mean recall": 0.2488
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00949,
+            "mean recall": 0.383
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00891,
+            "mean recall": 0.3723
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00838,
+            "mean recall": 0.3569
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00803,
+            "mean recall": 0.3443
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00681,
+            "mean recall": 0.3104
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01849,
+            "mean recall": 0.4826
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00122,
+            "mean recall": 0.1383
+          },
+          "unchecked": {
+            "median false alarms": 0.00048,
+            "mean recall": 0.039
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00118,
+            "mean recall": 0.137
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00113,
+            "mean recall": 0.1282
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00102,
+            "mean recall": 0.1156
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00082,
+            "mean recall": 0.0848
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00068,
+            "mean recall": 0.0604
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.00221,
+            "mean recall": 0.194
+          }
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "share of labels with any 2020 loss": 0.0731,
+      "share of labels a quarter or more lost in 2020": 0.0522,
+      "trials": [
+        {
+          "false alarm rate": 0.01,
+          "cells checked": 640,
+          "clean labels": {
+            "median false alarms": 0.01031,
+            "mean recall": 0.1989
+          },
+          "unchecked": {
+            "median false alarms": 0.00536,
+            "mean recall": 0.0979
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00842,
+            "mean recall": 0.171
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00795,
+            "mean recall": 0.1616
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.00756,
+            "mean recall": 0.1522
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00741,
+            "mean recall": 0.1407
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00649,
+            "mean recall": 0.1225
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.01557,
+            "mean recall": 0.2488
+          }
+        },
+        {
+          "false alarm rate": 0.001,
+          "cells checked": 1024,
+          "clean labels": {
+            "median false alarms": 0.00115,
+            "mean recall": 0.0369
+          },
+          "unchecked": {
+            "median false alarms": 0.00052,
+            "mean recall": 0.0142
+          },
+          "sees a quarter cleared": {
+            "median false alarms": 0.00091,
+            "mean recall": 0.0344
+          },
+          "sees half cleared": {
+            "median false alarms": 0.00084,
+            "mean recall": 0.032
+          },
+          "sees three-quarters cleared": {
+            "median false alarms": 0.0008,
+            "mean recall": 0.0298
+          },
+          "misses a quarter to cloud": {
+            "median false alarms": 0.00072,
+            "mean recall": 0.0242
+          },
+          "misses half to cloud": {
+            "median false alarms": 0.00065,
+            "mean recall": 0.0197
+          },
+          "half under cloud, dropped": {
+            "median false alarms": 0.0018,
+            "mean recall": 0.0631
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}

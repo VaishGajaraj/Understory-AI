@@ -549,6 +549,12 @@ earlier seasons.
     top 1,024 brings mean recall at 0.1 % from 6 % to 32 % (35 % with
     clean labels), false alarms 0.7–1.3 times the target; at 1 % the top
     640 give 54 % against 57 % (`label-audit.json`).
+60. **Cloud spoils the label check; a blunt eye does not.** At 0.1 %,
+    a checker who sees only three-quarter-cleared cells keeps a mean
+    recall of 26 % (32 % seeing a quarter); keeping a quarter of the
+    checked cells unseen gives 13 %, and dropping half of them unseen
+    gives 38 % with false alarms 1.3–2.6 times the target
+    (`audit-sensitivity.json`).
 
 ## What this means for the detector
 
