@@ -70,6 +70,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    no better than a plain 3 × 3 average (section 4.9). Both find cells
    5–30 % cleared on a thin line of loss about 11 % of the time against
    9 % one at a time. At ~90 m the cell, not the detector, is the limit.
+10. Watching every season instead of reading the year's end roughly
+    doubles recall where loss is seasonal or small (Mosquitia 11 % to
+    24 %, Petén 5 % to 11 %, the Congo basin 6 % to 23 %), costs 0–8
+    points where clearing is wholesale, and over twelve sites matches the
+    best single season without knowing it in advance (section 4.10).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community two
@@ -116,8 +121,10 @@ What the real data has taught so far is mostly not obvious:
    34 % of clearings found). No single signal works everywhere.
 3. **Timing is half the problem.** In Honduras and Guatemala the 2020
    clearings stand out in June–August and have faded by
-   September–November, when pasture grows back. A year-end composite
-   misses most of them; a 12-day watch would not have to.
+   September–November, when pasture grows back. A year-end value misses
+   most of them. Watching every season instead doubles what is found
+   there, at a cost of a few points where clearing is wholesale
+   (section 4.10).
 4. **Thresholds do not travel.** A model's ranking carries from one forest
    to another, its threshold does not, so every region needs local
    calibration.
@@ -510,6 +517,62 @@ whether that cancels the gain is open until 20 m data are tested. The
 result is `results/public-coherence/line-reading.json`, written by
 `understory-line-reading`.
 
+### 4.10 Watching every season instead of reading the year's end
+
+Section 4.8 found Central American clearings that show in June–August and
+fade by September–November. A detector that reads one value at the end of
+the year misses them; one that watches every season should not, but it
+pays for looking more often, because stable forest also gets more chances
+to look unusual. We measured that trade on all twelve sites. Each season's
+12-day coherence is ranked against that season's own stable forest, so a
+leaf-off winter does not read as change, and the watch takes each cell's
+highest rank over March–May, June–August and September–November. Every
+score's threshold is set on stable forest at exactly 1 % false alarms, so
+the watch carries the full cost of looking three times. Recall for all
+closed-forest cells cleared only in 2020 [REAL]:
+
+| Site | Sep–Nov value | Three-season watch | Best single season, chosen after the fact |
+|---|---|---|---|
+| Pará, Brazil | 86 % | 83 % | 86 % (Sep–Nov) |
+| Alberta, boreal | 74 % | 72 % | 74 % (Sep–Nov) |
+| Oregon Coast Range | 72 % | 67 % | 72 % (Sep–Nov) |
+| Virginia | 66 % | 65 % | 66 % (Sep–Nov) |
+| Central Kalimantan | 59 % | 59 % | 59 % (Sep–Nov) |
+| Sweden, boreal | 53 % | 45 % | 53 % (Sep–Nov) |
+| Georgia, pine | 39 % | 39 % | 39 % (Sep–Nov) |
+| Riau, Sumatra | 30 % | 57 % | 36 % (Mar–May) |
+| Chiquitania, Bolivia | 27 % | 34 % | 29 % (Jun–Aug) |
+| Mosquitia, Honduras | 11 % | 24 % | 29 % (Jun–Aug) |
+| Petén, Guatemala | 5 % | 11 % | 13 % (Jun–Aug) |
+| Congo basin, DR Congo | 6 % | 23 % | 20 % (Mar–May) |
+| **Mean of the twelve** | **44 %** | **48 %** | **48 %** |
+
+Three things follow:
+
+- **Where loss is seasonal or small, watching doubles what is found.**
+  Recall roughly doubles in Mosquitia, Petén and Riau and nearly quadruples
+  in the Congo basin, where a single value was a failure case. In the
+  Congo basin and Riau the watch beats every single season, because
+  different clearings show in different seasons.
+- **Where clearing is wholesale, watching costs a little.** At the seven
+  sites where September–November is already the best season, the watch
+  finds 0–8 points fewer clearings at the same false-alarm rate (Sweden
+  loses the most, 53 % to 45 %). That is the price of the higher threshold.
+- **On average the watch matches the best season without knowing it in
+  advance.** The best single season can only be picked after seeing the
+  labels; the watch needs no such choice and averages 48 % against 44 %
+  for the year-end value. In Mosquitia and Petén it reaches about 80 % of
+  what the best season finds.
+
+Adding December–February to the watch changes little except in Riau,
+where it lifts recall to 72 %. That is not a detection gain: the winter
+season is before 2020, and section 4.8 shows Riau's 2020 loss was already
+visible then, so the label is late. Seasonal medians are smoother than
+single 12-day pairs, so an operational watch over every NISAR pass will
+face more noise than this; the direction of the trade is the result, not
+the exact numbers. The result is `results/public-coherence/season-watch.json`,
+written by `understory-season-watch`.
+
 ## 5. Synthetic results [SYNTHETIC]
 
 These test the code, not the thesis. Each runs in CI from one `make`
@@ -559,10 +622,14 @@ Our real results speak to both, at area level:
 - In the two Central American tiles, which include reserves where this
   literature finds trafficking-linked loss, 2020 clearings are visible in
   12-day coherence mainly in June–August and fade by the end of the year
-  (section 4.8) [REAL]. An annual composite undercounts them; a detector
-  that watches each 12-day pass through the clearing season would not.
-  This is a measurement of how fast the evidence fades, which applies to
-  any rapid pasture conversion whoever is behind it.
+  (section 4.8) [REAL]. A year-end value undercounts them; ranking every
+  season against its own stable forest and taking each cell's most
+  unusual season doubles recall there, from 11 % to 24 % in Mosquitia and
+  5 % to 11 % in Petén, at the same 1 % false-alarm rate (section 4.10)
+  [REAL]. Watching every 12-day pass rather than every season is the
+  NISAR version of the same idea [PREDICTION, untested]. This is a
+  measurement of how fast the evidence fades, which applies to any rapid
+  pasture conversion whoever is behind it.
 - A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
   measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
   [REAL]. One coherence value per cell will therefore miss most cells a

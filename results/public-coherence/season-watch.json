@@ -1,0 +1,1015 @@
+{
+  "interval_days": 12,
+  "negative": "stable-forest",
+  "growing_seasons": [
+    "spring",
+    "summer",
+    "fall"
+  ],
+  "sites": [
+    {
+      "site": "amazon-para",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 23318,
+            "recall": 0.0298
+          },
+          "threshold_rank": 0.9824,
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.0274
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 23318,
+            "recall": 0.1705
+          },
+          "threshold_rank": 0.98862,
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.1756
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 23318,
+            "recall": 0.446
+          },
+          "threshold_rank": 0.99037,
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.4621
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 23318,
+            "recall": 0.8587
+          },
+          "threshold_rank": 0.99218,
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.8871
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 23318,
+            "recall": 0.8288
+          },
+          "threshold_rank": 0.99507,
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.858
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 23318,
+            "recall": 0.8273
+          },
+          "threshold_rank": 0.99507,
+          "mostly-cleared": {
+            "n": 21952,
+            "recall": 0.8567
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.8587
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.8871
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 8379,
+            "recall": 0.1444
+          },
+          "threshold_rank": 0.98931,
+          "mostly-cleared": {
+            "n": 7120,
+            "recall": 0.1477
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 9702,
+            "recall": 0.3768
+          },
+          "threshold_rank": 0.99057,
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.4043
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 9702,
+            "recall": 0.4889
+          },
+          "threshold_rank": 0.98972,
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.5411
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 9702,
+            "recall": 0.7192
+          },
+          "threshold_rank": 0.99,
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.7836
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 9702,
+            "recall": 0.6697
+          },
+          "threshold_rank": 0.99442,
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.738
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 9702,
+            "recall": 0.6579
+          },
+          "threshold_rank": 0.99525,
+          "mostly-cleared": {
+            "n": 8243,
+            "recall": 0.7251
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.7192
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.7836
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 7960,
+            "recall": 0.061
+          },
+          "threshold_rank": 0.99099,
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.0695
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 7960,
+            "recall": 0.2587
+          },
+          "threshold_rank": 0.98985,
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.2998
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 7960,
+            "recall": 0.5433
+          },
+          "threshold_rank": 0.99104,
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.6041
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 7960,
+            "recall": 0.6605
+          },
+          "threshold_rank": 0.99098,
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.7512
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 7960,
+            "recall": 0.6472
+          },
+          "threshold_rank": 0.99478,
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.7451
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 7960,
+            "recall": 0.6091
+          },
+          "threshold_rank": 0.99618,
+          "mostly-cleared": {
+            "n": 6342,
+            "recall": 0.711
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.6605
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.7512
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 13402,
+            "recall": 0.3014
+          },
+          "threshold_rank": 0.9892,
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.3261
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 13402,
+            "recall": 0.3554
+          },
+          "threshold_rank": 0.98916,
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.3852
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 13402,
+            "recall": 0.2513
+          },
+          "threshold_rank": 0.99068,
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.2648
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 13402,
+            "recall": 0.3036
+          },
+          "threshold_rank": 0.99045,
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.32
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 13402,
+            "recall": 0.5677
+          },
+          "threshold_rank": 0.99218,
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.6125
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 13402,
+            "recall": 0.7205
+          },
+          "threshold_rank": 0.99267,
+          "mostly-cleared": {
+            "n": 11980,
+            "recall": 0.7795
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "spring",
+          "recall": 0.3554
+        },
+        "mostly-cleared": {
+          "season": "spring",
+          "recall": 0.3852
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 8277,
+            "recall": 0.1056
+          },
+          "threshold_rank": 0.98868,
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.0957
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 8277,
+            "recall": 0.2216
+          },
+          "threshold_rank": 0.99093,
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.2388
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 8277,
+            "recall": 0.4899
+          },
+          "threshold_rank": 0.98844,
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.5752
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 8277,
+            "recall": 0.591
+          },
+          "threshold_rank": 0.99064,
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.6932
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 8277,
+            "recall": 0.5858
+          },
+          "threshold_rank": 0.99356,
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.6864
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 8277,
+            "recall": 0.5947
+          },
+          "threshold_rank": 0.99419,
+          "mostly-cleared": {
+            "n": 6611,
+            "recall": 0.6925
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.591
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.6932
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 2342,
+            "recall": 0.0109
+          },
+          "threshold_rank": 0.98685,
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.0124
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 2342,
+            "recall": 0.1999
+          },
+          "threshold_rank": 0.98926,
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.274
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 2342,
+            "recall": 0.1904
+          },
+          "threshold_rank": 0.97554,
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.2502
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 2342,
+            "recall": 0.0616
+          },
+          "threshold_rank": 0.97887,
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.0815
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 2342,
+            "recall": 0.2283
+          },
+          "threshold_rank": 0.99588,
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.3079
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 2342,
+            "recall": 0.2198
+          },
+          "threshold_rank": 0.99698,
+          "mostly-cleared": {
+            "n": 1283,
+            "recall": 0.3007
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "spring",
+          "recall": 0.1999
+        },
+        "mostly-cleared": {
+          "season": "spring",
+          "recall": 0.274
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 9982,
+            "recall": 0.0227
+          },
+          "threshold_rank": 0.98932,
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.0234
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 9982,
+            "recall": 0.1396
+          },
+          "threshold_rank": 0.99137,
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.1442
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 9982,
+            "recall": 0.2902
+          },
+          "threshold_rank": 0.98969,
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.3046
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 9982,
+            "recall": 0.2667
+          },
+          "threshold_rank": 0.98972,
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.2911
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 9982,
+            "recall": 0.3438
+          },
+          "threshold_rank": 0.99452,
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.368
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 9982,
+            "recall": 0.336
+          },
+          "threshold_rank": 0.99511,
+          "mostly-cleared": {
+            "n": 8676,
+            "recall": 0.3597
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "summer",
+          "recall": 0.2902
+        },
+        "mostly-cleared": {
+          "season": "summer",
+          "recall": 0.3046
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 12194,
+            "recall": 0.1929
+          },
+          "threshold_rank": 0.98942,
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.202
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 12194,
+            "recall": 0.1607
+          },
+          "threshold_rank": 0.98924,
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.1783
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 12194,
+            "recall": 0.6714
+          },
+          "threshold_rank": 0.99063,
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.7409
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 12194,
+            "recall": 0.7388
+          },
+          "threshold_rank": 0.99105,
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.8096
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 12194,
+            "recall": 0.7216
+          },
+          "threshold_rank": 0.99545,
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.7994
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 12194,
+            "recall": 0.6934
+          },
+          "threshold_rank": 0.99713,
+          "mostly-cleared": {
+            "n": 10344,
+            "recall": 0.7702
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.7388
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.8096
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 10966,
+            "recall": 0.1276
+          },
+          "threshold_rank": 0.99059,
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.153
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 10966,
+            "recall": 0.1176
+          },
+          "threshold_rank": 0.98898,
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.1516
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 10966,
+            "recall": 0.164
+          },
+          "threshold_rank": 0.99034,
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.2143
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 10966,
+            "recall": 0.5289
+          },
+          "threshold_rank": 0.98855,
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.6331
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 10966,
+            "recall": 0.4479
+          },
+          "threshold_rank": 0.99416,
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.5585
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 10966,
+            "recall": 0.4188
+          },
+          "threshold_rank": 0.99487,
+          "mostly-cleared": {
+            "n": 7642,
+            "recall": 0.5299
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.5289
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.6331
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 6635,
+            "recall": 0.0148
+          },
+          "threshold_rank": 0.99065,
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.0151
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 6635,
+            "recall": 0.1755
+          },
+          "threshold_rank": 0.99099,
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.1953
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 6635,
+            "recall": 0.269
+          },
+          "threshold_rank": 0.98894,
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.3044
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 6635,
+            "recall": 0.3933
+          },
+          "threshold_rank": 0.99,
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.4455
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 6635,
+            "recall": 0.3896
+          },
+          "threshold_rank": 0.99506,
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.4449
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 6635,
+            "recall": 0.3679
+          },
+          "threshold_rank": 0.9959,
+          "mostly-cleared": {
+            "n": 5583,
+            "recall": 0.422
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "fall",
+          "recall": 0.3933
+        },
+        "mostly-cleared": {
+          "season": "fall",
+          "recall": 0.4455
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 10770,
+            "recall": 0.0015
+          },
+          "threshold_rank": 0.99058,
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.001
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 10770,
+            "recall": 0.0324
+          },
+          "threshold_rank": 0.98988,
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.0422
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 10770,
+            "recall": 0.2937
+          },
+          "threshold_rank": 0.98965,
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.3587
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 10770,
+            "recall": 0.1129
+          },
+          "threshold_rank": 0.9903,
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.1369
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 10770,
+            "recall": 0.2394
+          },
+          "threshold_rank": 0.99567,
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.298
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 10770,
+            "recall": 0.2215
+          },
+          "threshold_rank": 0.99641,
+          "mostly-cleared": {
+            "n": 7739,
+            "recall": 0.2772
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "summer",
+          "recall": 0.2937
+        },
+        "mostly-cleared": {
+          "season": "summer",
+          "recall": 0.3587
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "target_false_alarm_rate": 0.01,
+      "scores": {
+        "winter": {
+          "all-2020": {
+            "n": 23346,
+            "recall": 0.0027
+          },
+          "threshold_rank": 0.98904,
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.0022
+          }
+        },
+        "spring": {
+          "all-2020": {
+            "n": 23346,
+            "recall": 0.0432
+          },
+          "threshold_rank": 0.99052,
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.0466
+          }
+        },
+        "summer": {
+          "all-2020": {
+            "n": 23346,
+            "recall": 0.1301
+          },
+          "threshold_rank": 0.9901,
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.1448
+          }
+        },
+        "fall": {
+          "all-2020": {
+            "n": 23346,
+            "recall": 0.0541
+          },
+          "threshold_rank": 0.99067,
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.0585
+          }
+        },
+        "watch": {
+          "all-2020": {
+            "n": 23346,
+            "recall": 0.1051
+          },
+          "threshold_rank": 0.99516,
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.1184
+          }
+        },
+        "watch-with-winter": {
+          "all-2020": {
+            "n": 23346,
+            "recall": 0.0921
+          },
+          "threshold_rank": 0.99618,
+          "mostly-cleared": {
+            "n": 18114,
+            "recall": 0.1046
+          }
+        }
+      },
+      "best_season": {
+        "all-2020": {
+          "season": "summer",
+          "recall": 0.1301
+        },
+        "mostly-cleared": {
+          "season": "summer",
+          "recall": 0.1448
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
