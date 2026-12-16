@@ -3,6 +3,7 @@ from understory_core.cloud_audit import DROPS, KEEPS, NO_CLOUD, views
 from understory_core.public_coherence import TILE_PX
 from understory_core.s2_cloud import (
     add_day,
+    clear_in_every,
     mgrs_squares,
     pick_products,
     sensing_date,
@@ -52,3 +53,11 @@ def test_views_keep_or_drop_hidden_cells():
     assert v[KEEPS].tolist() == [True, False, False, False]
     assert v[DROPS].tolist() == [True, True, False, True]
     assert TILE_PX == 1200
+
+
+def test_clear_in_every_quarter_needs_one_look_per_quarter():
+    clear = np.zeros((12, 1, 2), np.uint8)
+    clear[[0, 4, 7, 11], 0, 0] = 1
+    clear[[0, 4, 7], 0, 1] = 1
+    assert clear_in_every(clear, 3).tolist() == [[True, False]]
+    assert not clear_in_every(clear, 1).any()

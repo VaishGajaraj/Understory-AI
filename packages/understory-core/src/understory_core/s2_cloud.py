@@ -117,6 +117,26 @@ def list_scl(square: str, year: int = YEAR) -> list[str]:
     return pick_products(names)
 
 
+def square_products(square: str, year: int = YEAR) -> tuple[str, list[str]]:
+    """A square's SCL products, trying the next latitude band when the archive has none.
+
+    A 100 km square that straddles a latitude band edge is filed under only one
+    band's name in the Sentinel-2 tiling grid, not always the band of every point
+    inside it.
+    """
+    names = list_scl(square, year)
+    if names:
+        return square, names
+    band = _BANDS.index(square[2])
+    for other in (band + 1, band - 1):
+        if 0 <= other < len(_BANDS):
+            alt = f"{square[:2]}{_BANDS[other]}{square[3:]}"
+            names = list_scl(alt, year)
+            if names:
+                return alt, names
+    return square, []
+
+
 def pick_products(names: list[str]) -> list[str]:
     """One product per acquisition: the highest processing baseline, then the latest."""
     best: dict[tuple[str, str, str], tuple[str, str, str]] = {}
@@ -173,9 +193,13 @@ def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
     if path.exists():
         data = np.load(path)
         return {"clear": data["clear"], "seen": data["seen"], "products": int(data["products"])}
-    squares = site_squares(site)
-    names = sorted({n for sq in squares for n in list_scl(sq)}, key=sensing_date)
-    log.info("%s: %d squares, %d products", site.name, len(squares), len(names))
+    found = dict(square_products(sq) for sq in site_squares(site))
+    for square, products in found.items():
+        log.info("%s: square %s, %d products", site.name, square, len(products))
+        if not products:
+            raise RuntimeError(f"no 2020 Level-2A products for square {square}")
+    names = sorted({n for products in found.values() for n in products}, key=sensing_date)
+    log.info("%s: %d squares, %d products", site.name, len(found), len(names))
     clear = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
     seen = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
     day = np.zeros((TILE_PX, TILE_PX), np.uint8)
@@ -206,3 +230,9 @@ def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
 def visible_both_halves(clear: np.ndarray) -> np.ndarray:
     """Cells with a clear look in January to June and another in July to December."""
     return (clear[:6].sum(axis=0) > 0) & (clear[6:].sum(axis=0) > 0)
+
+
+def clear_in_every(clear: np.ndarray, months: int) -> np.ndarray:
+    """Cells with a clear look in every block of ``months`` months (3: each quarter)."""
+    blocks = [clear[i : i + months].sum(axis=0) > 0 for i in range(0, 12, months)]
+    return np.logical_and.reduce(blocks)

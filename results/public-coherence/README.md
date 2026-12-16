@@ -554,6 +554,7 @@ earlier seasons.
     26 %, against 32 % seeing a quarter, 34 % with clean labels and 6 %
     unchecked (`audit-sensitivity.json`).
 61. Taken out on December 16, 2026: it rested on simulated cloud.
+    Finding 80 measures real cloud.
 62. Taken out on December 16, 2026: it rested on simulated cloud.
 63. **False alarms are a weak, short warning at some sites.** Forest
     flagged at 1 % in 2020 is cleared in 2021 1.5–4.7 times as often as
@@ -660,6 +661,12 @@ earlier seasons.
     works (Pará 98 % against 79 %) and finds more clearing at 12. Where
     the grade fails the cut budget wins (Mato Grosso 66 % against 49 %),
     and in Sabah it wins by 8 points (`grade-vs-budget.json`).
+80. **Real cloud barely touches the yearly label check.** With 2020
+    Sentinel-2 scene classification over the twelve sites, at least
+    99.8 % of label cells had a clear look in each half of the year and
+    the quarter-checker's recall at 0.1 % moved by at most half a point.
+    A clear look every month came for 2–23 % of label cells in the wet
+    tropics and boreal forest (`cloud-audit.json`).
 
 ## What this means for the detector
 

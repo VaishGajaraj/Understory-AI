@@ -98,7 +98,7 @@ def site_cloud_audit(site: Site) -> dict[str, Any]:
     """Cloud over the labels, and each checker's false alarms and recall, at one site."""
     from understory_core.alert_anatomy import site_inputs
     from understory_core.edge_threshold import read_loss_before_2020
-    from understory_core.s2_cloud import site_cloud, visible_both_halves
+    from understory_core.s2_cloud import clear_in_every, site_cloud, visible_both_halves
 
     inputs = site_inputs(site)
     if "status" in inputs:
@@ -152,6 +152,12 @@ def site_cloud_audit(site: Site) -> dict[str, Any]:
         "median clear looks in 2020, label cells": int(np.median(clear_looks.ravel()[label_cells])),
         "median looks in 2020, label cells": int(np.median(seen_looks.ravel()[label_cells])),
         "share of label cells visible in both halves": round(float(seen[labels].mean()), 4),
+        "share of label cells with a clear look every quarter": round(
+            float(clear_in_every(cloud["clear"], 3).ravel()[label_cells].mean()), 4
+        ),
+        "share of label cells with a clear look every month": round(
+            float(clear_in_every(cloud["clear"], 1).ravel()[label_cells].mean()), 4
+        ),
         "share of labels a quarter or more lost in 2020": round(float(cleared_labels.mean()), 4),
         "share of those visible in both halves": round(
             float(seen[labels][cleared_labels].mean()), 4

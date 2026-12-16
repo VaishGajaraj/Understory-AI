@@ -21,11 +21,11 @@ findings: no number from them is used as evidence anywhere in this
 paper, and the scoring code refuses to give them a pass or fail verdict.
 Earlier drafts had two sections, and part of a third, built on
 simulated cloud over real radar; they were taken out on December 16,
-2026 (sections 4.45–4.47).
+2026 (sections 4.45–4.47), and section 4.65 now measures real cloud.
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.65.
+can start with the recipe in section 4.66.
 
 ## Abstract
 
@@ -293,7 +293,8 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     cells at least three-quarters cleared still gets a mean recall of
     26 % at 0.1 %, against 32 % for one who sees a quarter and 6 % with
     no check (section 4.45).
-47. Taken out: it rested on simulated cloud (section 4.46).
+47. Taken out: it rested on simulated cloud (section 4.46); section
+    4.65 measures real cloud.
 48. Taken out: it rested on simulated cloud (section 4.47).
 49. A false alarm is at best a weak, short sign of clearing to come.
     At six sites forest the watch flags at 1 % is cleared in 2021
@@ -396,6 +397,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     more clearing at 12, as predicted before the run. Where the grade
     fails, a cut budget is better (Mato Grosso 66 % real against 49 %),
     and in Borneo's oil palm it adds nothing (section 4.64).
+66. Real 2020 cloud barely touches the yearly label check. At all
+    twelve sites at least 99.8 % of label cells had a clear Sentinel-2
+    look in each half of the year, and recall at 0.1 % moved by at most
+    half a point. A clear look every month came for only 10–23 % of
+    label cells in the wet tropics and 2–5 % in the boreal sites
+    (section 4.65).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -629,8 +636,8 @@ What the real data has taught so far is mostly not obvious:
     labels the watch scores highest (section 4.44).
 28. **A blunt eye is enough for the label check.** A checker who
     misses partly cleared cells costs little of a strict rate's recall
-    (section 4.45). What cloud over the checked cells costs is not
-    measured here.
+    (section 4.45), and real 2020 cloud over the checked cells costs
+    almost nothing (section 4.65).
 29. **Score late-year alerts against next year's loss as well.** An
     optical loss map dates a clearing by when it was first seen, so
     clearing done in the last months of a year can land in the next.
@@ -699,6 +706,11 @@ What the real data has taught so far is mostly not obvious:
     both cleaner and finds more than sending fewer alerts. In
     smallholder and fire frontiers, soy and Borneo's oil palm, cut the
     budget instead (section 4.64).
+40. **Check labels once a year; cloud only slows a fast check.** With
+    both Sentinel-2 satellites, nearly every forest cell gets a clear
+    look in each half of the year, even in the wet tropics. A clear look
+    every month does not come, so do not plan on confirming single
+    alerts on a clear image within weeks (section 4.65).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -3324,10 +3336,9 @@ What this shows:
 
 **What it means.** The check's sharpness matters little: an analyst who
 marks only clearly cleared cells keeps most of the gain of the check.
-What this section cannot say is how much a check loses when cloud hides
-part of the year. An earlier version of this section hid labels under
-simulated cloud; that part was taken out on December 16, 2026, and
-section 4.46 names the real cloud masks that would let it be measured.
+An earlier version of this section hid labels under simulated cloud;
+that part was taken out on December 16, 2026. Section 4.65 measures
+what real 2020 cloud costs the check: almost nothing.
 The result is `results/public-coherence/audit-sensitivity.json`,
 written by `understory-audit-sensitivity`, which also gives the 1 %
 rate and the false alarms.
@@ -3338,14 +3349,15 @@ Taken out on December 16, 2026. This section hid a random share of the
 checked labels as if under cloud and tested a correction for it. The
 radar and labels were real but the cloud was simulated, so its numbers
 were not measurements of any real forest, and this paper now reports
-only real data. Real per-pixel cloud masks for 2020 over the twelve
-sites, such as Sentinel-2's scene classification or Landsat's quality
-band, would let it be redone on real cloud.
+only real data. Section 4.65 measures real 2020 cloud from
+Sentinel-2's scene classification instead: at most 0.5 % of the
+checked labels were hidden at any site, so there is no overshoot to
+correct.
 
 ### 4.47 Does the correction hold when cloud comes in patches?
 
 Taken out on December 16, 2026, for the same reason as section 4.46:
-the cloud patches were simulated.
+the cloud patches were simulated. Real cloud is in section 4.65.
 
 ### 4.48 Are the watch's false alarms early warnings?
 
@@ -4443,9 +4455,91 @@ exception. The result is
 `results/public-coherence/grade-vs-budget.json`, written by
 `understory-grade-vs-budget`.
 
-### 4.65 Putting it together: a recipe, and what each choice costs
+### 4.65 Does real cloud stop the person checking the labels?
 
-Sections 4.1–4.64 each answered one question. Together they give a recipe
+Sections 4.44 and 4.45 let the person checking the labels see every
+cell. A checker working on optical images sees a cell only when the sky
+over it was clear. An earlier version of sections 4.46 and 4.47 hid
+labels under simulated cloud and was taken out. Here the cloud is real:
+Sentinel-2's Level-2A scene classification at 60 m, from Google
+Cloud's public copy of the Sentinel-2 archive, for all 6,108 products
+over the twelve sites in 2020 [REAL]. A cell counts as clear on a day
+when the classification calls it vegetation, bare ground or water;
+cloud, cloud shadow, cirrus, snow and unclassified pixels hide it. A
+checker needs a look before a clearing and one after to call it, so a
+label cell counts as visible when it had a clear look in January to
+June and another in July to December. We reran section 4.45's
+quarter-checker twice under that cloud: once keeping the checked cells
+it cannot see, once dropping them. Before reading any mask we committed
+a prediction to the code: at least 9 sites would have 90 % or more of
+their label cells visible, the rest among the cloudiest forests;
+keeping hidden cells would cost under 3 points of recall at 0.1 % at 10
+or more sites; and dropping them would raise false alarms where over a
+tenth of the checked cells were hidden. We added the counts for every
+quarter and every month after seeing the first sites:
+
+| Site | Clear looks per label cell in 2020, median (of all looks) | Label cells with a clear look in every quarter | In every month | Recall at 0.1 %: cloud-free check / real cloud, hidden cells kept |
+|---|---|---|---|---|
+| Sweden, boreal | 40 (131) | 99 % | 2 % | 10 % / 10 % |
+| Alberta, boreal | 25 (143) | 77 % | 5 % | 51 % / 50 % |
+| Riau, Sumatra | 16 (70) | 97 % | 10 % | 21 % / 21 % |
+| Central Kalimantan | 17 (71) | 97 % | 12 % | 34 % / 34 % |
+| Pará, Brazil | 33 (72) | 98 % | 19 % | 67 % / 67 % |
+| Congo basin, DR Congo | 19 (72) | 98 % | 23 % | 46 % / 46 % |
+| Oregon Coast Range | 47 (143) | 99 % | 33 % | 17 % / 17 % |
+| Mosquitia, Honduras | 28 (69) | 100 % | 41 % | 14 % / 14 % |
+| Georgia, pine | 40 (73) | 100 % | 60 % | 16 % / 16 % |
+| Petén, Guatemala | 36 (73) | 100 % | 73 % | 3 % / 3 % |
+| Virginia | 31 (71) | 100 % | 85 % | 42 % / 42 % |
+| Chiquitania, Bolivia | 35 (70) | 100 % | 90 % | 58 % / 58 % |
+
+Sites run from the fewest label cells with a clear look every month to
+the most.
+
+What this shows:
+
+- **Cloud does not stop a yearly check.** At every site at least
+  99.8 % of label cells had a clear look in each half of 2020, even in
+  Riau, Central Kalimantan and the Congo basin, where a cell was clear
+  on a median 16–19 of about 70 acquisitions. At most 0.5 % of the
+  checked cells were hidden at any site, and recall moved by at most
+  half a point (Alberta). The first two parts of the prediction held at
+  all twelve sites. The third could not be tested: no site came near a
+  tenth of its checked cells hidden.
+- **Cloud does stop a fast check.** A clear look in every month of 2020
+  came for only 10–23 % of label cells in Riau, Central Kalimantan,
+  Pará and the Congo basin, and 2–5 % in Sweden and Alberta, against
+  60–90 % in Georgia, Petén, Virginia and the Chiquitania. In Alberta 23 %
+  of the label cells went a whole quarter without a clear look,
+  nearly always January to March, when the classification marks snow or
+  cloud over almost half of the tile.
+- **Missing images look like cloud.** A first run used the wrong
+  latitude-band letter for two of the four 100 km tiles at Georgia and
+  the Chiquitania, where a tile crosses a band edge. Their cells had no
+  images at all, and the two sites seemed only 61 % and 79 % visible.
+  Counting every look, not only clear ones, showed the gap; the reader
+  now tries the neighbouring band's name, and the table is from the
+  corrected run.
+
+**What it means.** For the label check that sets a strict rate, cloud
+is not the limit: with both Sentinel-2 satellites flying in 2020,
+nearly every forest cell at these sites, the wettest included, had a
+clear look before and after mid-year, so there is no overshoot from
+cloud-hidden labels for sections 4.46 and 4.47 to correct. Cloud limits
+speed instead. A check that needs an optical image within a month of an
+alert gets one at only a tenth to a fifth of cells in the wet tropics,
+which is the gap a 12-day radar watch fills. Two caveats. "Clear" is
+the scene classification's word, and it misses some thin cloud and
+haze. And a look in each half does not promise a look after a clearing
+made in December, though at every site 97 % or more of the tile had a
+clear look in October to December. The result is
+`results/public-coherence/cloud-audit.json`, written by
+`understory-cloud-audit`; the monthly counts are cached per site under
+`data/scratch/s2-cloud/`.
+
+### 4.66 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.65 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4496,6 +4590,7 @@ step measured on the twelve sites [REAL]:
 | Before starting a region | Forecast the share of real alerts as r q / (r q + f (1 − q)), with r and f from published tests and q from last year's loss map | Calls whether alerts will be mostly real at 19 of 23 tiles; right at all four tiles with under half a percent cut | Misses the share by 14 points on average, up to 34 in New Brunswick | 4.62 |
 | Too many false alerts | Cut the yearly budget so fewer alerts go out; watch only forest within about 180 m of earlier loss only in a smallholder mosaic | Real share up from 10 % to 53–70 % in the Congo basin and from 33 % to 76 % in Sabah | Recall falls, often by half; neither helps where clearing is rare (Cameroon and Madagascar 8 % real at best) | 4.63 |
 | Which half to check | In timber, pine and boreal tiles check the high decay-time grade; elsewhere cut the budget | High grade 6–19 points more real than a cut budget with as many alerts at 11 of 13 tiles where the grade works, and finds more at 12 | Worse where the grade fails (Mato Grosso 49 % real against 66 %, the Chiquitania 53 % against 69 %); in Sabah a cut budget is 8 points better | 4.64 |
+| Checking labels under cloud | Check the year's labels on that year's Sentinel-2 images, with one clear look before mid-year and one after | At least 99.8 % of label cells visible at all twelve sites; recall at 0.1 % within half a point of a cloud-free check | A clear look every month only for 2–23 % of label cells in the wet tropics and boreal forest; snow hides Alberta's winter | 4.65 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
@@ -4656,9 +4751,9 @@ it (section 4.43). The check need not cover every label: rank them with
 the score that will be thresholded and check the top, about 64 times
 the cells the threshold sets aside, which is about 1,000 cells for
 0.1 % (section 4.44). The same pass is a first look at the year's
-strongest alerts. How much cloud over the checked cells costs, and
-how to correct for it, has not been measured on real cloud masks here
-(section 4.46).
+strongest alerts. Real 2020 cloud does not get in the way: at every
+site at least 99.8 % of label cells had a clear Sentinel-2 look in each
+half of the year (section 4.65).
 
 **Seasonal baselines for deciduous forest.** Section 4.7 is a concrete case
 for comparing like seasons. The `public_coherence` module can produce the
@@ -4818,8 +4913,10 @@ breaks, before anyone commits to hardware.
   top 1,024 labels gets most of the way back, but the loss map itself
   stands in for the person checking; a person checking cloudy optical
   images will miss some clearings, so its recalls are an upper bound.
-  Section 4.45 covers a checker who misses partly cleared cells. What
-  cloud costs is not measured: this paper uses no real cloud masks.
+  Section 4.45 covers a checker who misses partly cleared cells, and
+  section 4.65 real 2020 cloud, as Sentinel-2's scene classification
+  marks it; thin cloud and haze that the classification misses are
+  not counted.
 - **Two maps, no images.** Section 4.51 finds that many false alarms
   sit where Hansen and WorldCover disagree, but we did not check those
   cells on images, so we cannot say which map is right there. The
@@ -4889,6 +4986,9 @@ make paper              # figures and Croissant metadata from the reports
   https://conap.gob.gt/wp-content/uploads/2021/09/12.-Monitoreo-de-incendios-Reserva-de-Biosfera-Maya-temporada-2020.pdf
 - Engert, J. E., et al. (2024). Ghost roads and the destruction of
   Asia-Pacific tropical forests. *Nature* 629, 370–375.
+- European Space Agency. Copernicus Sentinel-2 Level-2A data, 2020,
+  scene classification by Sen2Cor; read from Google Cloud's public
+  data set gcp-public-data-sentinel-2.
 - Hansen, M. C. et al. High-resolution global maps of 21st-century forest
   cover change. *Science* 342, 850–853 (2013). Data v1.11.
 - Kellndorfer, J., Cartus, O., Lavalle, M. et al. Global seasonal
