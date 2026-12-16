@@ -73,6 +73,46 @@ P = R = 0.33; v1 loses none and scores 1.0/1.0; both score 1.0/1.0 on the
 control. Synthetic, therefore scaffolding: it shows the statistic does what
 it says, not how it performs on NISAR.
 
+## 3c. Re-fitting the priors from a stack
+
+The tau values behind §3b are literature starting points. `understory-priors
+fit` replaces them with values measured on a stack and writes a versioned
+prior set (`priors/`) that a v1-physics config names with `priors:`. Every
+v1 report records the prior set's version and the environmental term it used.
+
+- **De-biasing.** Sample coherence over L looks reads high: a fully
+  decorrelated cell reads about 0.886/√L. Each class's per-pair median is
+  mapped back to true coherence by inverting the estimator's exact expected
+  value (Touzi et al. 1999), then divided by the pair's geometric factor.
+- **Fit.** Per class, log(level) against temporal baseline by weighted least
+  squares gives tau and the ceiling. This needs pairs of at least two
+  temporal baselines. With 12-day pairs only, tau and the ceiling are not
+  separable: the prior tau is kept and the ceiling fitted, and if the prior
+  tau would need a ceiling above 1, tau is raised to the smallest value
+  consistent with the data. The fit record says which happened.
+- **Environmental term.** Per pixel, the variance over the shortest pairs
+  minus the estimator's exact variance at that pixel's level; the class value
+  is the square root of the mean excess, with the top 5% of pixels dropped.
+- **Gate 4.** The fraction of forest pixels indistinguishable from fully
+  decorrelated ground (below the 95th percentile of the zero-coherence
+  estimator, closed form since |γ̂|² ~ Beta(1, L−1)) on the shortest pairs:
+  PASS at 25% or less, FAIL at 50% or more, MARGINAL between. These
+  thresholds are fixed here before any real stack is fitted.
+
+**Synthetic gate** (`make priors-bench`): a forest with tau = 40 days (the
+prior says 18) observed with 12- to 48-day pairs and three clearings that
+start on long pairs. The fit must recover tau within 10%, and v1-physics must
+find more clearings with the fitted priors than with the built-in ones. It
+does: tau 39.4 days, recall 0.33 with the built-in priors and 0.67 with the
+fitted ones. The clearing missed by both starts on a 48-day pair, where
+forest and clearing both sit near the estimator floor, and two-pass
+persistence then needs two more passes.
+
+**For the first real stack.** Standard NISAR GUNW pairs are mostly 12-day
+nearest neighbours, so tau is identifiable only where acquisitions were
+missed or skip pairs exist. Processing a few 24- and 36-day pairs over the
+first AOI is the cheapest way to measure tau rather than assume it.
+
 ## 4. Scoring
 
 - **Event-level matching**: greedy one-to-one, detections in descending score order, matched to confirmed labels by centroid distance ≤ 500 m within a temporal window of ± 36 days around the label's date window. Spatial IoU is reported (`mean_match_iou`) but not required in v0.
@@ -194,6 +234,10 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.8** (2026-12): priors re-fit from a stack (§3c): de-biased per-class
+  decay fit, environmental term, gate-4 verdict as code, versioned prior sets
+  recorded in every v1 report; synthetic gate.
 
 - **0.1.7** (2026-12): injection characterization (§4c): implanted clearings
   with backscatter-weighted sub-pixel fill and two recovery models, minimum

@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- `understory-priors fit`: re-fits per-class tau, ceiling and the
+  environmental term from a coherence stack, with the estimator bias removed,
+  and writes a versioned prior set with a gate-4 verdict (METHODOLOGY §3c).
+  `v1-physics` loads one with `priors:` and records its version in every
+  report. `make priors-bench` is a CI gate.
+- `priors/v0-literature-priors.yaml`: the built-in priors as a file.
 - `understory-inject`: plants clearings of known size, shape, sub-pixel fill
   and recovery into any stack and reports detection probability, minimum
   detectable area and a threshold sweep with background false alarms

@@ -14,6 +14,7 @@ import warnings
 import xarray as xr
 from pydantic import BaseModel, Field
 from understory_core.decorrelation import DEFAULT_CLASS
+from understory_core.priors import PriorSet, builtin_priors, load_priors
 from understory_core.stack import CoherenceStack
 
 from understory_detect.baseline import BaselineConfig, anomaly_candidates, anomaly_deficit
@@ -30,6 +31,8 @@ from understory_detect.physics import pair_factors_from_attrs, physics_residual,
 from understory_detect.reference import ReferenceReplayConfig, ReferenceReplayDetector
 
 logger = logging.getLogger(__name__)
+
+DEFAULT_ENVIRONMENTAL_SIGMA = 0.03
 
 
 class V0Config(BaseModel):
@@ -77,7 +80,11 @@ class V1Config(BaseModel):
     # understory_core.decorrelation.CLASS_PRIORS). One class per stack until
     # per-pixel land cover travels with stacks.
     land_cover_class: str = DEFAULT_CLASS
-    environmental_sigma: float = Field(default=0.03, gt=0.0)
+    # A prior set re-fit from a real stack (understory-priors fit). Unset =
+    # the built-in literature priors. Its version is recorded in every report.
+    priors: str | None = None
+    # Unset = the prior set's measured value, else 0.03.
+    environmental_sigma: float | None = Field(default=None, gt=0.0)
     # Only for stacks that cannot carry a measurement. A real stack's
     # looks_effective attribute always wins, and a stack with neither is an
     # error: substituting nominal looks would overstate every z-score.
@@ -97,13 +104,27 @@ class V1PhysicsDetector:
 
     def __init__(self, config: V1Config | None = None):
         self.config = config or V1Config()
+        self.priors: PriorSet = (
+            load_priors(self.config.priors) if self.config.priors else builtin_priors()
+        )
         self.diagnostics: DetectionDiagnostics | None = None
+
+    @property
+    def environmental_sigma(self) -> float:
+        if self.config.environmental_sigma is not None:
+            return self.config.environmental_sigma
+        if self.priors.environmental_sigma:
+            return self.priors.environmental_sigma
+        return DEFAULT_ENVIRONMENTAL_SIGMA
 
     def detect(self, stack: CoherenceStack) -> list[Detection]:
         cfg = self.config
         coherence = stack.coherence.load()
         factors = pair_factors_from_attrs(
-            stack.dataset.attrs, coherence.sizes["time"], cfg.land_cover_class
+            stack.dataset.attrs,
+            coherence.sizes["time"],
+            cfg.land_cover_class,
+            tau_days=self.priors.prior(cfg.land_cover_class).tau_days,
         )
         looks = resolve_looks(stack.dataset.attrs, cfg.looks_effective)
         with warnings.catch_warnings():
@@ -113,11 +134,17 @@ class V1PhysicsDetector:
                 factors,
                 cfg.baseline,
                 looks_effective=looks,
-                environmental_sigma=cfg.environmental_sigma,
+                environmental_sigma=self.environmental_sigma,
             )
         candidates = (z > cfg.baseline.anomaly_sigma).fillna(False)
-        detections, self.diagnostics = filter_and_extract(
+        detections, diagnostics = filter_and_extract(
             stack, candidates, z, cfg.filters, name=self.name
+        )
+        self.diagnostics = diagnostics.model_copy(
+            update={
+                "priors_version": self.priors.version,
+                "environmental_sigma": self.environmental_sigma,
+            }
         )
         return detections
 
@@ -133,6 +160,9 @@ class DetectionDiagnostics(BaseModel):
     n_passes: int
     suppressed_passes: list[str]
     candidate_fraction_by_pass: list[float]
+    # v1-physics only: the prior set and environmental term the statistic used.
+    priors_version: str | None = None
+    environmental_sigma: float | None = None
 
     model_config = {"frozen": True}
 

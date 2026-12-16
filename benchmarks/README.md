@@ -6,6 +6,7 @@ Each directory is one benchmark: an AOI, a date window, a detector, and a label 
 - [`synthetic-geometry/`](synthetic-geometry) — stack with hostile pair geometry; v1-physics must hold where v0 loses passes (`make geometry-bench`).
 - [`synthetic-reference/`](synthetic-reference) — OPERA DIST-ALERT-S1 archive with known answers, replayed as a detector (`make reference-bench`).
 - [`synthetic-injection/`](synthetic-injection) — quiet stack with implanted clearings: minimum detectable area and threshold sweep (`make injection-bench`). Point `stack_store` at a real stack to characterize it.
+- [`synthetic-priors/`](synthetic-priors) — a forest that decorrelates more slowly than the prior says; the fit must recover tau and the fitted priors must help v1 (`make priors-bench`).
 - [`amazon-para/`](amazon-para) — Brazilian Amazon with externally documented degradation events (Imazon SAD, IBAMA records). The external ground truth nobody can accuse the project of curating. Labels scaffolded empty until transcription.
 - [`eastern-woodland/`](eastern-woodland) — instrumented ground-truth sites with controlled disturbances of known date/size/type. Produces the minimum-detectable-event-size curve. Placeholder AOI until a site partner is confirmed.
 - [`amazon-mining/`](amazon-mining) — second config for the same coherence pipeline, focused on artisanal/illegal mining. Config-only until labels exist; does not dilute the Pará logging benchmark.

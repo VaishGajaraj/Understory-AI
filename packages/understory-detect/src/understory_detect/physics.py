@@ -47,7 +47,7 @@ USABLE_GEOMETRY_SOURCES = frozenset({"computed-from-orbit-ephemeris", "synthetic
 
 
 def pair_factors_from_attrs(
-    attrs: dict[str, Any], n_pairs: int, land_cover_class: str
+    attrs: dict[str, Any], n_pairs: int, land_cover_class: str, *, tau_days: float | None = None
 ) -> np.ndarray:
     """Per-pair decorrelation factors from a stack's ``pair_geometry`` attribute."""
     raw = attrs.get("pair_geometry")
@@ -70,6 +70,7 @@ def pair_factors_from_attrs(
                 b_perp_m=float(record["b_perp_mid_m"]),
                 temporal_baseline_days=float(record["temporal_baseline_days"]),
                 land_cover_class=land_cover_class,
+                tau_days=tau_days,
             )
         )
     return np.asarray(factors, dtype=float)

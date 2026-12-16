@@ -152,3 +152,51 @@ def test_registry_builds_v1_with_validated_config():
     assert detector.config.environmental_sigma == 0.05
     with pytest.raises(ValueError):
         build_detector("v1-physics", {"environmental_sigma": 0.0})
+
+
+def test_scene_tau_override_changes_long_pairs_only():
+    slow = STRESS.model_copy(update={"tau_days": 40.0})
+    factors_prior, factors_slow = STRESS.pair_factors(), slow.pair_factors()
+    assert factors_slow[0] == pytest.approx(factors_prior[0])
+    assert factors_slow[6] > factors_prior[6]
+
+
+def test_v1_uses_a_prior_file_and_records_it(tmp_path):
+    from understory_core.priors import ClassPrior, builtin_priors, save_priors
+
+    priors = builtin_priors().model_copy(
+        update={
+            "version": "test-slow-forest",
+            "classes": {"tree-cover": ClassPrior(tau_days=40.0, ceiling=0.8)},
+            "environmental_sigma": 0.02,
+        }
+    )
+    save_priors(priors, tmp_path / "priors.yaml")
+    detector = build_detector("v1-physics", {"priors": str(tmp_path / "priors.yaml")})
+    assert isinstance(detector, V1PhysicsDetector)
+    assert detector.environmental_sigma == 0.02
+    detector.detect(stack_of(STRESS))
+    assert detector.diagnostics is not None
+    assert detector.diagnostics.priors_version == "test-slow-forest"
+    assert detector.diagnostics.environmental_sigma == 0.02
+    explicit = build_detector(
+        "v1-physics", {"priors": str(tmp_path / "priors.yaml"), "environmental_sigma": 0.05}
+    )
+    assert isinstance(explicit, V1PhysicsDetector) and explicit.environmental_sigma == 0.05
+
+
+def test_v1_without_priors_uses_the_builtin_set():
+    detector = build_detector("v1-physics")
+    assert isinstance(detector, V1PhysicsDetector)
+    detector.detect(stack_of(STRESS))
+    assert detector.diagnostics is not None
+    assert detector.diagnostics.priors_version == "v0-literature-priors"
+    assert detector.diagnostics.environmental_sigma == 0.03
+
+
+def test_benchmark_configs_resolve_prior_paths_relative_to_the_config(tmp_path):
+    from understory_detect.cli import resolve_config_paths
+
+    resolved = resolve_config_paths({"priors": "data/p.yaml", "land_cover_class": "x"}, tmp_path)
+    assert resolved["priors"] == str(tmp_path / "data" / "p.yaml")
+    assert resolved["land_cover_class"] == "x"
