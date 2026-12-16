@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.4 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
+**Version 0.1.9 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
 
 ## 1. Question
 
@@ -211,6 +211,28 @@ implant trials, about 30 s): what it shows at the reference settings
 These are properties of the detectors' design, and the gate fails if they
 change.
 
+## 4d. Per-polygon evidence
+
+`understory-evidence` extracts, for any polygons (labels, detections, plots
+handed over by a partner), the record behind a claim about them: per pair,
+coherence inside the polygon (median, IQR), the median of a ring of forest
+around it (default 3 px wide, 1 px out, other polygons excluded), their
+contrast, the v1-physics prediction and residual, the share of inside pixels
+above the detection threshold, and the pair's temporal and perpendicular
+baseline and granule. An onset is reported where at least half the inside
+pixels exceed the threshold for two consecutive pairs: the detection rule
+applied to the polygon as a whole. JSON for review, long-format CSV for
+figures; the polygon file's SHA-256, the prior set and the noise term are
+recorded. Evidence describes; it never says a clearing happened.
+
+What it already shows on the geometry-stress scene: on the 24-day pair a
+clearing starts on, the clearing's contrast with its ring is 0.20 while its
+median z is 1.8. On a long pair the temporal prediction is uncertain enough to
+hide a drop that the spatial comparison shows plainly. A ring-referenced
+statistic for long pairs is the next detector change worth testing. A
+labelled road drawn as a bounding box shows 7% anomalous pixels: evidence is
+only as sharp as the polygon it is given.
+
 ## 5. Success and kill criteria (stated before building)
 
 - Precision ≥ 70% against external ground truth at operationally useful recall.
@@ -234,6 +256,10 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.9** (2026-12): per-polygon evidence (§4d). Reports now carry this
+  version; 0.1.5 to 0.1.8 were documented without the code constant moving,
+  so reports produced under them say 0.1.4.
 
 - **0.1.8** (2026-12): priors re-fit from a stack (§3c): de-biased per-class
   decay fit, environmental term, gate-4 verdict as code, versioned prior sets

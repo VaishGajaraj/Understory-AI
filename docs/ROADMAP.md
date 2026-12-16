@@ -39,6 +39,7 @@ Primary AOI: `benchmarks/sierra-madre-t99` (Golden Triangle pine-oak, track 99 �
 - Mining as a second **benchmark config** (same pipeline; class `mining` already in the label schema) — only once labels exist.
 - Weather-conditioned baseline if the unconditioned v0 fails on real tropics.
 - OPERA watch: if NASA ships an official NISAR disturbance product, build on it rather than compete ([`DATA_ACCESS.md`](DATA_ACCESS.md)).
+- One-pass step-change mode and a ring-referenced statistic for long pairs in v1-physics: injection (METHODOLOGY §4c) shows two-pass persistence misses clean cuts that recover after one pair, and evidence extraction (§4d) shows ring contrast catching clearings on long pairs that the residual misses.
 - Ionosphere / split-spectrum corrections — v1 item; document failures honestly until then.
 
 ## Explicitly out of scope for this repo
