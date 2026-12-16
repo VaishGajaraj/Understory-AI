@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Who can use section 4.36.** The whitepaper gains lesson 22 (report a
+  design choice by its paired gain and range), section 6's advice on
+  coherence and backscatter now cites the twelve-site ranges, the
+  limitations note which choices have ranges, and the summary lists
+  eight things the NISAR community can use.
+
 - **Ranges on the watch's design choices.** `understory-finding-ranges`
   puts 9 km block-bootstrap ranges on the paired recall gain behind four
   choices at all twelve sites. Adding coherence to a backscatter watch
