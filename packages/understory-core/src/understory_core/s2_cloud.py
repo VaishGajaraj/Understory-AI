@@ -208,7 +208,13 @@ def site_days(
         log.info("%s: square %s, %d products", site.name, square, len(products))
         if not products:
             raise RuntimeError(f"no {year} Level-2A products for square {square}")
-    names = sorted({n for products in found.values() for n in products}, key=sensing_date)
+    # Sort by date, then by name: where two squares overlap on one day and both
+    # read clear, the later product wins, so the order must not depend on how a
+    # set happens to iterate (it changes from run to run).
+    names = sorted(
+        {n for products in found.values() for n in products},
+        key=lambda n: (sensing_date(n), n),
+    )
     if months is not None:
         names = [n for n in names if int(sensing_date(n)[4:6]) in months]
     log.info("%s: %d squares, %d products", site.name, len(found), len(names))

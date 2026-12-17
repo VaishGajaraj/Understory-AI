@@ -60,7 +60,7 @@
         },
         "false alarms": {
           "cells with a clear look": 1793,
-          "share ever not vegetated": 0.4261,
+          "share ever not vegetated": 0.4255,
           "share not vegetated in at least half the looks": 0.0039
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.606
@@ -70,7 +70,7 @@
           "July to December 2020": {
             "Jul": 0.022,
             "Aug": 0.505,
-            "Sep": 0.786,
+            "Sep": 0.785,
             "Oct": 0.738,
             "Nov": 0.555,
             "Dec": 0.307
@@ -145,10 +145,10 @@
         },
         "false alarms": {
           "cells with a clear look": 1814,
-          "share ever not vegetated": 0.4791,
-          "share not vegetated in at least half the looks": 0.0882
+          "share ever not vegetated": 0.4785,
+          "share not vegetated in at least half the looks": 0.0877
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.887
+        "AUC, not-vegetated share, clearing above false alarm": 0.888
       },
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
@@ -158,7 +158,7 @@
         },
         "false alarms": {
           "cells with a clear look": 1818,
-          "share ever not vegetated": 0.5671,
+          "share ever not vegetated": 0.5666,
           "share not vegetated in at least half the looks": 0.0369
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.934
@@ -243,7 +243,7 @@
         },
         "false alarms": {
           "cells with a clear look": 1017,
-          "share ever not vegetated": 0.9204,
+          "share ever not vegetated": 0.9213,
           "share not vegetated in at least half the looks": 0.1426
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.857
@@ -252,12 +252,12 @@
         "alerts on 2020 clearing": {
           "cells with a clear look": 3662,
           "share ever not vegetated": 0.9995,
-          "share not vegetated in at least half the looks": 0.9342
+          "share not vegetated in at least half the looks": 0.9345
         },
         "false alarms": {
           "cells with a clear look": 1017,
           "share ever not vegetated": 0.9381,
-          "share not vegetated in at least half the looks": 0.4002
+          "share not vegetated in at least half the looks": 0.4012
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.896
       },
@@ -293,7 +293,7 @@
             "Jan": 0.777,
             "Feb": 0.747,
             "Mar": 0.714,
-            "Apr": 0.195,
+            "Apr": 0.196,
             "May": 0.01,
             "Jun": 0.014
           }
@@ -336,15 +336,15 @@
       "visible alerts, after the alert in 2020": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 1194,
-          "share ever not vegetated": 0.8074,
-          "share not vegetated in at least half the looks": 0.3317
+          "share ever not vegetated": 0.8082,
+          "share not vegetated in at least half the looks": 0.3325
         },
         "false alarms": {
           "cells with a clear look": 193,
           "share ever not vegetated": 0.3679,
           "share not vegetated in at least half the looks": 0.0363
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.796
+        "AUC, not-vegetated share, clearing above false alarm": 0.797
       },
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
@@ -405,7 +405,7 @@
         "hidden alerts": {
           "alerts": 893,
           "share with a land look by end of March": 0.9205,
-          "share with a land look by end of June": 0.9675
+          "share with a land look by end of June": 0.9664
         },
         "hidden alerts on 2020 clearing": {
           "alerts": 529,
@@ -415,7 +415,7 @@
         "hidden false alarms": {
           "alerts": 91,
           "share with a land look by end of March": 0.7473,
-          "share with a land look by end of June": 0.8791
+          "share with a land look by end of June": 0.8681
         }
       },
       "hidden alerts, January to June 2021": {
@@ -425,11 +425,11 @@
           "share not vegetated in at least half the looks": 0.9025
         },
         "false alarms": {
-          "cells with a clear look": 80,
-          "share ever not vegetated": 0.7125,
-          "share not vegetated in at least half the looks": 0.475
+          "cells with a clear look": 79,
+          "share ever not vegetated": 0.7215,
+          "share not vegetated in at least half the looks": 0.481
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.706
+        "AUC, not-vegetated share, clearing above false alarm": 0.702
       },
       "visible alerts, after the alert in 2020": {
         "alerts on 2020 clearing": {
@@ -448,7 +448,7 @@
         "alerts on 2020 clearing": {
           "cells with a clear look": 3204,
           "share ever not vegetated": 0.9192,
-          "share not vegetated in at least half the looks": 0.735
+          "share not vegetated in at least half the looks": 0.7353
         },
         "false alarms": {
           "cells with a clear look": 1224,
@@ -473,14 +473,14 @@
             "Mar": 0.585,
             "Apr": 0.651,
             "May": 0.623,
-            "Jun": 0.53
+            "Jun": 0.529
           }
         },
         "stable forest": {
           "July to December 2020": {
             "Jul": 0.085,
             "Aug": 0.057,
-            "Sep": 0.063,
+            "Sep": 0.062,
             "Oct": 0.054,
             "Nov": 0.066,
             "Dec": 0.018
@@ -528,20 +528,20 @@
       "visible alerts, after the alert in 2020": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 1096,
-          "share ever not vegetated": 0.5411,
+          "share ever not vegetated": 0.542,
           "share not vegetated in at least half the looks": 0.0055
         },
         "false alarms": {
           "cells with a clear look": 9710,
-          "share ever not vegetated": 0.2005,
+          "share ever not vegetated": 0.2004,
           "share not vegetated in at least half the looks": 0.0051
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.664
+        "AUC, not-vegetated share, clearing above false alarm": 0.665
       },
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 1096,
-          "share ever not vegetated": 0.2765,
+          "share ever not vegetated": 0.2746,
           "share not vegetated in at least half the looks": 0.0
         },
         "false alarms": {
@@ -549,7 +549,7 @@
           "share ever not vegetated": 0.1394,
           "share not vegetated in at least half the looks": 0.0
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.567
+        "AUC, not-vegetated share, clearing above false alarm": 0.566
       },
       "monthly not-vegetated share of land looks": {
         "2020 clearing": {
@@ -639,7 +639,7 @@
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 4958,
-          "share ever not vegetated": 0.8487,
+          "share ever not vegetated": 0.8491,
           "share not vegetated in at least half the looks": 0.1918
         },
         "false alarms": {
@@ -663,7 +663,7 @@
             "Jan": 0.435,
             "Feb": 0.238,
             "Mar": 0.248,
-            "Apr": 0.131,
+            "Apr": 0.132,
             "May": 0.19,
             "Jun": 0.178
           }
@@ -678,7 +678,7 @@
             "Dec": 0.017
           },
           "January to June 2021": {
-            "Jan": 0.037,
+            "Jan": 0.038,
             "Feb": 0.016,
             "Mar": 0.068,
             "Apr": 0.017,
@@ -725,11 +725,11 @@
         "alerts on 2020 clearing": {
           "cells with a clear look": 2769,
           "share ever not vegetated": 0.9531,
-          "share not vegetated in at least half the looks": 0.7201
+          "share not vegetated in at least half the looks": 0.7194
         },
         "false alarms": {
           "cells with a clear look": 765,
-          "share ever not vegetated": 0.8967,
+          "share ever not vegetated": 0.898,
           "share not vegetated in at least half the looks": 0.2248
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.822
@@ -755,7 +755,7 @@
             "Sep": 0.558,
             "Oct": 0.789,
             "Nov": 0.633,
-            "Dec": 0.686
+            "Dec": 0.684
           },
           "January to June 2021": {
             "Jan": 0.663,
@@ -770,17 +770,17 @@
           "July to December 2020": {
             "Jul": 0.012,
             "Aug": 0.01,
-            "Sep": 0.035,
+            "Sep": 0.034,
             "Oct": 0.214,
-            "Nov": 0.797,
-            "Dec": 0.779
+            "Nov": 0.798,
+            "Dec": 0.778
           },
           "January to June 2021": {
             "Jan": 0.809,
-            "Feb": 0.715,
+            "Feb": 0.716,
             "Mar": 0.482,
             "Apr": 0.426,
-            "May": 0.071,
+            "May": 0.07,
             "Jun": 0.008
           }
         }
@@ -828,9 +828,9 @@
         "false alarms": {
           "cells with a clear look": 1598,
           "share ever not vegetated": 0.9618,
-          "share not vegetated in at least half the looks": 0.0501
+          "share not vegetated in at least half the looks": 0.0507
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.863
+        "AUC, not-vegetated share, clearing above false alarm": 0.864
       },
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
@@ -936,7 +936,7 @@
       "monthly not-vegetated share of land looks": {
         "2020 clearing": {
           "July to December 2020": {
-            "Jul": 0.294,
+            "Jul": 0.293,
             "Aug": 0.263,
             "Sep": 0.282,
             "Oct": 0.357,
@@ -945,16 +945,16 @@
           },
           "January to June 2021": {
             "Jan": 0.72,
-            "Feb": 0.782,
-            "Mar": 0.73,
-            "Apr": 0.588,
+            "Feb": 0.781,
+            "Mar": 0.729,
+            "Apr": 0.587,
             "May": 0.465,
             "Jun": 0.384
           }
         },
         "stable forest": {
           "July to December 2020": {
-            "Jul": 0.027,
+            "Jul": 0.026,
             "Aug": 0.031,
             "Sep": 0.029,
             "Oct": 0.031,
@@ -1008,7 +1008,7 @@
       "visible alerts, after the alert in 2020": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 2279,
-          "share ever not vegetated": 0.5042,
+          "share ever not vegetated": 0.5037,
           "share not vegetated in at least half the looks": 0.0584
         },
         "false alarms": {
@@ -1016,12 +1016,12 @@
           "share ever not vegetated": 0.3484,
           "share not vegetated in at least half the looks": 0.0264
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.623
+        "AUC, not-vegetated share, clearing above false alarm": 0.622
       },
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 2280,
-          "share ever not vegetated": 0.468,
+          "share ever not vegetated": 0.4689,
           "share not vegetated in at least half the looks": 0.0022
         },
         "false alarms": {
@@ -1045,7 +1045,7 @@
             "Jan": 0.034,
             "Feb": 0.033,
             "Mar": 0.024,
-            "Apr": 0.05,
+            "Apr": 0.051,
             "May": 0.062,
             "Jun": 0.083
           }
@@ -1111,7 +1111,7 @@
         },
         "false alarms": {
           "cells with a clear look": 2469,
-          "share ever not vegetated": 0.5067,
+          "share ever not vegetated": 0.5063,
           "share not vegetated in at least half the looks": 0.0705
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.622
@@ -1119,7 +1119,7 @@
       "visible alerts, January to June 2021": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 1952,
-          "share ever not vegetated": 0.8996,
+          "share ever not vegetated": 0.9001,
           "share not vegetated in at least half the looks": 0.0512
         },
         "false alarms": {

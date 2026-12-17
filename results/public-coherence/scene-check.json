@@ -43,10 +43,10 @@
         },
         "false alarms": {
           "cells with a clear look": 1814,
-          "share ever not vegetated": 0.4791,
-          "share not vegetated in at least half the looks": 0.0882
+          "share ever not vegetated": 0.4785,
+          "share not vegetated in at least half the looks": 0.0877
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.887
+        "AUC, not-vegetated share, clearing above false alarm": 0.888
       },
       "any month of 2020": {
         "stable forest with no alert": {
@@ -72,7 +72,7 @@
         },
         "false alarms": {
           "cells with a clear look": 1017,
-          "share ever not vegetated": 0.9204,
+          "share ever not vegetated": 0.9213,
           "share not vegetated in at least half the looks": 0.1426
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.857
@@ -96,20 +96,20 @@
       "after the alert": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 1194,
-          "share ever not vegetated": 0.8074,
-          "share not vegetated in at least half the looks": 0.3317
+          "share ever not vegetated": 0.8082,
+          "share not vegetated in at least half the looks": 0.3325
         },
         "false alarms": {
           "cells with a clear look": 193,
           "share ever not vegetated": 0.3679,
           "share not vegetated in at least half the looks": 0.0363
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.796
+        "AUC, not-vegetated share, clearing above false alarm": 0.797
       },
       "any month of 2020": {
         "stable forest with no alert": {
           "cells with a clear look": 138057,
-          "share ever not vegetated": 0.482,
+          "share ever not vegetated": 0.4821,
           "share not vegetated in at least half the looks": 0.0005
         },
         "2020 clearing the watch missed": {
@@ -138,7 +138,7 @@
       "any month of 2020": {
         "stable forest with no alert": {
           "cells with a clear look": 555839,
-          "share ever not vegetated": 0.5616,
+          "share ever not vegetated": 0.5615,
           "share not vegetated in at least half the looks": 0.0009
         },
         "2020 clearing the watch missed": {
@@ -154,25 +154,25 @@
       "after the alert": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 1096,
-          "share ever not vegetated": 0.5411,
+          "share ever not vegetated": 0.542,
           "share not vegetated in at least half the looks": 0.0055
         },
         "false alarms": {
           "cells with a clear look": 9710,
-          "share ever not vegetated": 0.2005,
+          "share ever not vegetated": 0.2004,
           "share not vegetated in at least half the looks": 0.0051
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.664
+        "AUC, not-vegetated share, clearing above false alarm": 0.665
       },
       "any month of 2020": {
         "stable forest with no alert": {
           "cells with a clear look": 1157311,
-          "share ever not vegetated": 0.4716,
+          "share ever not vegetated": 0.4717,
           "share not vegetated in at least half the looks": 0.0
         },
         "2020 clearing the watch missed": {
           "cells with a clear look": 831,
-          "share ever not vegetated": 0.6799,
+          "share ever not vegetated": 0.6787,
           "share not vegetated in at least half the looks": 0.0
         }
       }
@@ -202,7 +202,7 @@
         "2020 clearing the watch missed": {
           "cells with a clear look": 4521,
           "share ever not vegetated": 0.9987,
-          "share not vegetated in at least half the looks": 0.0597
+          "share not vegetated in at least half the looks": 0.0595
         }
       }
     },
@@ -213,11 +213,11 @@
         "alerts on 2020 clearing": {
           "cells with a clear look": 2769,
           "share ever not vegetated": 0.9531,
-          "share not vegetated in at least half the looks": 0.7201
+          "share not vegetated in at least half the looks": 0.7194
         },
         "false alarms": {
           "cells with a clear look": 765,
-          "share ever not vegetated": 0.8967,
+          "share ever not vegetated": 0.898,
           "share not vegetated in at least half the looks": 0.2248
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.822
@@ -231,7 +231,7 @@
         "2020 clearing the watch missed": {
           "cells with a clear look": 7423,
           "share ever not vegetated": 0.9683,
-          "share not vegetated in at least half the looks": 0.501
+          "share not vegetated in at least half the looks": 0.5007
         }
       }
     },
@@ -247,20 +247,20 @@
         "false alarms": {
           "cells with a clear look": 1598,
           "share ever not vegetated": 0.9618,
-          "share not vegetated in at least half the looks": 0.0501
+          "share not vegetated in at least half the looks": 0.0507
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.863
+        "AUC, not-vegetated share, clearing above false alarm": 0.864
       },
       "any month of 2020": {
         "stable forest with no alert": {
           "cells with a clear look": 380214,
-          "share ever not vegetated": 0.9443,
+          "share ever not vegetated": 0.9442,
           "share not vegetated in at least half the looks": 0.0004
         },
         "2020 clearing the watch missed": {
           "cells with a clear look": 8354,
           "share ever not vegetated": 0.9774,
-          "share not vegetated in at least half the looks": 0.1275
+          "share not vegetated in at least half the looks": 0.1274
         }
       }
     },
@@ -283,7 +283,7 @@
       "any month of 2020": {
         "stable forest with no alert": {
           "cells with a clear look": 154514,
-          "share ever not vegetated": 0.6231,
+          "share ever not vegetated": 0.623,
           "share not vegetated in at least half the looks": 0.0009
         },
         "2020 clearing the watch missed": {
@@ -299,7 +299,7 @@
       "after the alert": {
         "alerts on 2020 clearing": {
           "cells with a clear look": 2279,
-          "share ever not vegetated": 0.5042,
+          "share ever not vegetated": 0.5037,
           "share not vegetated in at least half the looks": 0.0584
         },
         "false alarms": {
@@ -307,7 +307,7 @@
           "share ever not vegetated": 0.3484,
           "share not vegetated in at least half the looks": 0.0264
         },
-        "AUC, not-vegetated share, clearing above false alarm": 0.623
+        "AUC, not-vegetated share, clearing above false alarm": 0.622
       },
       "any month of 2020": {
         "stable forest with no alert": {
@@ -317,7 +317,7 @@
         },
         "2020 clearing the watch missed": {
           "cells with a clear look": 7375,
-          "share ever not vegetated": 0.874,
+          "share ever not vegetated": 0.8739,
           "share not vegetated in at least half the looks": 0.0148
         }
       }
@@ -333,7 +333,7 @@
         },
         "false alarms": {
           "cells with a clear look": 2469,
-          "share ever not vegetated": 0.5067,
+          "share ever not vegetated": 0.5063,
           "share not vegetated in at least half the looks": 0.0705
         },
         "AUC, not-vegetated share, clearing above false alarm": 0.622

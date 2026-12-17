@@ -1,4 +1,6 @@
 import numpy as np
+import pytest
+from understory_core import s2_cloud
 from understory_core.cloud_audit import DROPS, KEEPS, NO_CLOUD, views
 from understory_core.public_coherence import TILE_PX
 from understory_core.s2_cloud import (
@@ -7,6 +9,7 @@ from understory_core.s2_cloud import (
     mgrs_squares,
     pick_products,
     sensing_date,
+    site_days,
     visible_both_halves,
 )
 
@@ -61,3 +64,23 @@ def test_clear_in_every_quarter_needs_one_look_per_quarter():
     clear[[0, 4, 7], 0, 1] = 1
     assert clear_in_every(clear, 3).tolist() == [[True, False]]
     assert not clear_in_every(clear, 1).any()
+
+
+@pytest.mark.parametrize("flip", [False, True])
+def test_site_days_merges_overlapping_squares_in_a_fixed_order(monkeypatch, flip):
+    """Two squares read clear but differ on one day: the result must not depend on set order."""
+    from understory_core.public_coherence import SITES
+
+    a = A.format(b="0500", m="20230425T192053")
+    b = a.replace("T10TDQ", "T10TDR").replace("/DQ/", "/DR/")
+    squares = {"10TDQ": [a], "10TDR": [b]}
+    order = ["10TDR", "10TDQ"] if flip else ["10TDQ", "10TDR"]
+    monkeypatch.setattr(s2_cloud, "site_squares", lambda site: order)
+    monkeypatch.setattr(s2_cloud, "square_products", lambda sq, year: (sq, squares[sq]))
+    reads = {a: 4, b: 5}  # vegetation in one square, bare ground in the other
+    monkeypatch.setattr(
+        s2_cloud, "read_scl", lambda name, site: np.full((TILE_PX, TILE_PX), reads[name], np.uint8)
+    )
+    days = list(site_days(SITES["oregon-coast-range"]))
+    assert len(days) == 1
+    assert int(days[0][1][0, 0]) == reads[max(a, b)]

@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Validation pass.** Reran five studies and two core sites from the
+  public sources (identical results), checked every reference against
+  its source and corrected four sentences that overstated them (Engert
+  et al. 2024, Sesnie et al. 2017, McSweeney et al. 2014, and the
+  wavelength-squared step from Zebker and Villasenor 1992). Fixed
+  `s2_cloud.site_days`, which merged overlapping Sentinel-2 squares in
+  an order that changed between runs; rebuilt the scene caches and reran
+  `scene-check`, `combined-grade`, `grade-choice`, `next-year-look` and
+  `season-window` (0.002–0.16 % of cells changed; four reported numbers
+  moved by a point or 0.01, and no finding changed).
 - **Season window.** `understory-season-window` picks the months to
   trust the Sentinel-2 scene class from 2020 looks without labels and
   tests them, and all of 2021, on every 2020 watch alert, against a

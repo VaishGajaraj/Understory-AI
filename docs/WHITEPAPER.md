@@ -23,6 +23,18 @@ Earlier drafts had two sections, and part of a third, built on
 simulated cloud over real radar; they were taken out on December 16,
 2026 (sections 4.45–4.47), and section 4.65 now measures real cloud.
 
+On December 17, 2026 we checked what is here. Five studies and two core
+sites, rerun from the public sources, reproduced their committed results
+exactly. Every cited paper and data set exists; four sentences said more
+than their source, and now match it. Reading one site's 2020 Sentinel-2
+scenes again from scratch turned up a bug: where two Sentinel-2 squares
+overlap on one day and both read clear, the class kept depended on an
+order that changed between runs. It touched 0.002–0.16 % of cells. We
+fixed the order, rebuilt every scene from Google's public archive, and
+reran the five studies that use them; no finding or prediction outcome
+changed, and four numbers in sections 4.70–4.72 moved by a point or
+0.01.
+
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
 can start with the recipe in section 4.73.
@@ -491,7 +503,7 @@ The people who need the answer are:
 - **companies and auditors checking deforestation-free supply chains**, who
   need evidence that holds up for cloudy regions;
 - **researchers and journalists studying illicit land use**, such as
-  forest cleared to launder money or claim land, where published work
+  forest cleared to launder drug money, where published work
   already shows a measurable share of loss (section 6);
 - **forestry regulators and certification bodies**, who check harvest
   and replanting records and need to know what one year of free radar
@@ -1303,8 +1315,8 @@ new clearing happens.
 
 So the forest that produces false alarms and the forest that gets cleared
 next are largely the same forest: the edge of the existing clearing. That
-fits published work showing forest loss rising steeply where roads first
-appear (Engert et al. 2024), and it means some of the "false
+fits published work finding that road building almost always came
+before local forest loss (Engert et al. 2024), and it means some of the "false
 alarms" at edges may be disturbance Hansen does not record, though these
 data cannot show that. For a monitoring programme the practical reading is
 the reverse of the obvious one: edges are where to look harder, not where
@@ -4904,8 +4916,8 @@ from the data alone: rank visible alerts by the scene class, or by its
 mean with the radar grade. The wrong pick costs up to 0.15 in area
 under the curve (the Chiquitania). The cheapest way to choose is to
 check a handful of alerts by hand, on the images a monitor already
-has, and keep the grade that sorts them better. We simulated that check
-on the real alerts [REAL]: at each site we drew 500 random sets of 25,
+has, and keep the grade that sorts them better. We tested that check
+by resampling the real alerts [REAL]: at each site we drew 500 random sets of 25,
 50, 100 or 200 labelled alerts from those section 4.69 scored, kept the
 combined grade only if it sorted the draw better, and compared the
 pick with the grade that is better over all the site's alerts. Only
@@ -4923,12 +4935,12 @@ site.
 | Georgia, pine | combined (0.07) | 81 % / 98 % / 100 % | 0.013 / 0.001 |
 | Mosquitia, Honduras | scene class (0.05) | 72 % / 88 % / 93 % | 0.013 / 0.006 |
 | Pará, Brazil | combined (0.04) | 79 % / 97 % / 99 % | 0.009 / 0.001 |
-| Oregon Coast Range | combined (0.03) | 67 % / 86 % / 95 % | 0.011 / 0.004 |
+| Oregon Coast Range | combined (0.03) | 67 % / 86 % / 94 % | 0.010 / 0.004 |
 | Congo basin, DR Congo | scene class (0.03) | 64 % / 68 % / 75 % | 0.012 / 0.010 |
 | Virginia | scene class (0.02) | 64 % / 74 % / 85 % | 0.008 / 0.006 |
 | Petén, Guatemala | scene class (0.02) | 65 % / 72 % / 77 % | 0.007 / 0.005 |
 | Sweden, boreal | combined (0.02) | 58 % / 68 % / 78 % | 0.007 / 0.005 |
-| Alberta, boreal | combined (0.01) | 52 % / 55 % / 61 % | 0.004 / 0.004 |
+| Alberta, boreal | combined (0.01) | 51 % / 55 % / 61 % | 0.004 / 0.004 |
 | Central Kalimantan | combined (0.01) | 52 % / 56 % / 58 % | 0.003 / 0.003 |
 
 The gap is the difference in area under the curve between the two
@@ -4990,7 +5002,7 @@ elsewhere.
 |---|---|---|---|---|---|---|
 | Oregon Coast Range | 509 | 96 % | 75 % / 0 % | 0.95 | 72 % → 77 % | 9 % → 4 % |
 | Sweden, boreal | 1,593 | 76 % | 83 % / 14 % | 0.91 | 66 % → 82 % | 5 % → 18 % |
-| Central Kalimantan | 893 | 92 % | 90 % / 48 % | 0.71 | 90 % → 74 % | 14 % → 10 % |
+| Central Kalimantan | 893 | 92 % | 90 % / 48 % | 0.70 | 90 % → 74 % | 14 % → 10 % |
 | Alberta, boreal | 1,576 | 20 % | 94 % / (2 alerts) | — | 72 % → 85 % | 22 % → 19 % |
 | Pará, Brazil | 1,367 | 98 % | 0.07 % / (12 alerts) | — | 72 % → 2 % | 4 % → 0 % |
 | Riau, Sumatra | 472 | 97 % | 3 % / (29 alerts) | — | 33 % → 7 % | 4 % → 1 % |
@@ -5097,7 +5109,7 @@ on kept months would be no more than 0.02 below that on all months.
 The first area under the curve is section 4.71's, from the 2020 looks
 after each visible alert. On the hidden alerts, where there were 30 of
 each kind, the kept months scored 0.96 against 0.96 in Oregon, 0.91
-against 0.89 in Sweden, 0.72 against 0.66 in Central Kalimantan, 0.53
+against 0.89 in Sweden, 0.71 against 0.66 in Central Kalimantan, 0.53
 against 0.66 in Petén and 0.40 against 0.37 in Mosquitia.
 
 What this shows:
@@ -5252,15 +5264,18 @@ product's accuracy report should give woodland its own line.
 **Forest loss nobody reports: trafficking, storms and hidden roads.**
 Published work shows why cloud-proof, frequent observation matters beyond
 legal clearing. In Honduras, Guatemala and Nicaragua, cocaine trafficking
-may account for 15–30 % of annual national forest loss over 2000–2014, and
+may account for 15–30 % of annual national forest loss over the decade
+before the study, and
 30–60 % of that loss fell inside protected areas (Sesnie et al. 2017).
 Regression across 50 sub-national units links trafficking measures to
 forest loss beyond what conventional drivers explain (Tellman et al.
-2020); the mechanism is clearing for pasture to launder money and claim
-land (McSweeney et al. 2014). Separately, volunteers tracing roads on
+2020); the mechanism described is clearing for clandestine roads and
+landing strips, and turning drug money into cattle pasture to launder it
+(McSweeney et al. 2014). Separately, volunteers tracing roads on
 imagery across Borneo, Sumatra and New Guinea mapped 1.37 million km of
-roads, 3–7 times more than the main global road maps hold, and found
-forest loss rises steeply as roads first appear (Engert et al. 2024).
+roads, 3.0 to 6.6 times more than the leading road data sets hold, and
+found that road building almost always came before local forest loss
+(Engert et al. 2024).
 
 Our real results speak to both, at area level:
 
@@ -5311,8 +5326,10 @@ clearing to a cause is work for field research and accountable
 institutions, and the tool is not built to make that call.
 
 **A testable L-band prediction [PREDICTION].** If forest decorrelation
-over time comes mainly from scatterers moving at random, the decay time
-grows with the square of the wavelength (Zebker and Villasenor 1992). Then
+over time comes mainly from scatterers moving at random, coherence falls
+with the spread of that motion measured in wavelengths (Zebker and
+Villasenor 1992). If, as we assume, the spread grows steadily with time,
+the decay time grows with the square of the wavelength. Then
 τ at L-band (23.8 cm) would be about (23.8 / 5.55)² ≈ 18 times τ at C-band.
 The C-band medians in section 4.2 would become roughly 24–39 days in Pará
 and 50–100 days in Oregon and Virginia, and 12-day L-band forest coherence
