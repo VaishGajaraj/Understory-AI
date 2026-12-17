@@ -1,0 +1,876 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "threshold": "largest not-vegetated share of land looks on forest the watch never alerted on for a month to be kept (1.0 keeps every month with 200 looks)",
+  "rules": {
+    "majority": "at least half of at least two second-half looks not vegetated",
+    "strict": "every one of at least two second-half looks not vegetated"
+  },
+  "sites": [
+    {
+      "site": "amazon-para",
+      "Hansen precision": 0.7768,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 3,
+          "optical precision": 0.194,
+          "gap, points": 58.3,
+          "alerts on optical clearing": 1656
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 3,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 14
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 7,
+          "optical precision": 0.511,
+          "gap, points": 26.6,
+          "alerts on optical clearing": 4392
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 7,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 28
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 11,
+          "optical precision": 0.5805,
+          "gap, points": 19.6,
+          "alerts on optical clearing": 5014
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 11,
+          "optical precision": 0.0093,
+          "gap, points": 76.8,
+          "alerts on optical clearing": 34
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.5819,
+          "gap, points": 19.5,
+          "alerts on optical clearing": 5044
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.0106,
+          "gap, points": 76.6,
+          "alerts on optical clearing": 39
+        }
+      ]
+    },
+    {
+      "site": "oregon-coast-range",
+      "Hansen precision": 0.647,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 6,
+          "optical precision": 0.1742,
+          "gap, points": 47.3,
+          "alerts on optical clearing": 751
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 6,
+          "optical precision": 0.0782,
+          "gap, points": 56.9,
+          "alerts on optical clearing": 302
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 6,
+          "optical precision": 0.1742,
+          "gap, points": 47.3,
+          "alerts on optical clearing": 751
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 6,
+          "optical precision": 0.0782,
+          "gap, points": 56.9,
+          "alerts on optical clearing": 302
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 9,
+          "optical precision": 0.2683,
+          "gap, points": 37.9,
+          "alerts on optical clearing": 1325
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 9,
+          "optical precision": 0.1412,
+          "gap, points": 50.6,
+          "alerts on optical clearing": 594
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.2918,
+          "gap, points": 35.5,
+          "alerts on optical clearing": 1443
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.1429,
+          "gap, points": 50.4,
+          "alerts on optical clearing": 584
+        }
+      ]
+    },
+    {
+      "site": "eastern-woodland",
+      "Hansen precision": 0.7816,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 3,
+          "optical precision": 0.2049,
+          "gap, points": 57.7,
+          "alerts on optical clearing": 613
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 3,
+          "optical precision": 0.0457,
+          "gap, points": 73.6,
+          "alerts on optical clearing": 114
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 4,
+          "optical precision": 0.1899,
+          "gap, points": 59.2,
+          "alerts on optical clearing": 568
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 4,
+          "optical precision": 0.0419,
+          "gap, points": 74.0,
+          "alerts on optical clearing": 106
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 5,
+          "optical precision": 0.2123,
+          "gap, points": 56.9,
+          "alerts on optical clearing": 637
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 5,
+          "optical precision": 0.0518,
+          "gap, points": 73.0,
+          "alerts on optical clearing": 129
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.5513,
+          "gap, points": 23.0,
+          "alerts on optical clearing": 1047
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.1522,
+          "gap, points": 62.9,
+          "alerts on optical clearing": 153
+        }
+      ]
+    },
+    {
+      "site": "sumatra-riau",
+      "Hansen precision": 0.8736,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 0,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 0,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 9,
+          "optical precision": 0.4673,
+          "gap, points": 40.6,
+          "alerts on optical clearing": 694
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 9,
+          "optical precision": 0.1674,
+          "gap, points": 70.6,
+          "alerts on optical clearing": 159
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.459,
+          "gap, points": 41.5,
+          "alerts on optical clearing": 677
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.0963,
+          "gap, points": 77.7,
+          "alerts on optical clearing": 85
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.459,
+          "gap, points": 41.5,
+          "alerts on optical clearing": 677
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.0963,
+          "gap, points": 77.7,
+          "alerts on optical clearing": 85
+        }
+      ]
+    },
+    {
+      "site": "central-kalimantan",
+      "Hansen precision": 0.7347,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 1,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 1,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 5,
+          "optical precision": 0.253,
+          "gap, points": 48.2,
+          "alerts on optical clearing": 490
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 5,
+          "optical precision": 0.2303,
+          "gap, points": 50.4,
+          "alerts on optical clearing": 433
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.5247,
+          "gap, points": 21.0,
+          "alerts on optical clearing": 2263
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.381,
+          "gap, points": 35.4,
+          "alerts on optical clearing": 1262
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.5247,
+          "gap, points": 21.0,
+          "alerts on optical clearing": 2263
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.381,
+          "gap, points": 35.4,
+          "alerts on optical clearing": 1262
+        }
+      ]
+    },
+    {
+      "site": "congo-basin",
+      "Hansen precision": 0.1,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 6,
+          "optical precision": 0.017,
+          "gap, points": 8.3,
+          "alerts on optical clearing": 197
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 6,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 8,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 9
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 8,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 11,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 3
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 11,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 6
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        }
+      ]
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "Hansen precision": 0.5966,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 4,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 4,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 9,
+          "optical precision": 0.4476,
+          "gap, points": 14.9,
+          "alerts on optical clearing": 4058
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 9,
+          "optical precision": 0.129,
+          "gap, points": 46.8,
+          "alerts on optical clearing": 742
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 9,
+          "optical precision": 0.4476,
+          "gap, points": 14.9,
+          "alerts on optical clearing": 4058
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 9,
+          "optical precision": 0.129,
+          "gap, points": 46.8,
+          "alerts on optical clearing": 742
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.7438,
+          "gap, points": -14.7,
+          "alerts on optical clearing": 6744
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.2411,
+          "gap, points": 35.6,
+          "alerts on optical clearing": 738
+        }
+      ]
+    },
+    {
+      "site": "alberta-boreal",
+      "Hansen precision": 0.8469,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 2,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 2,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 4,
+          "optical precision": 0.0243,
+          "gap, points": 82.3,
+          "alerts on optical clearing": 37
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 4,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 4
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 4,
+          "optical precision": 0.0243,
+          "gap, points": 82.3,
+          "alerts on optical clearing": 37
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 4,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 4
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.0822,
+          "gap, points": 76.5,
+          "alerts on optical clearing": 82
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 5
+        }
+      ]
+    },
+    {
+      "site": "sweden-boreal",
+      "Hansen precision": 0.5186,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 5,
+          "optical precision": 0.0388,
+          "gap, points": 48.0,
+          "alerts on optical clearing": 132
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 5,
+          "optical precision": 0.0136,
+          "gap, points": 50.5,
+          "alerts on optical clearing": 45
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 8,
+          "optical precision": 0.0713,
+          "gap, points": 44.7,
+          "alerts on optical clearing": 256
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 8,
+          "optical precision": 0.026,
+          "gap, points": 49.3,
+          "alerts on optical clearing": 89
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 8,
+          "optical precision": 0.0713,
+          "gap, points": 44.7,
+          "alerts on optical clearing": 256
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 8,
+          "optical precision": 0.026,
+          "gap, points": 49.3,
+          "alerts on optical clearing": 89
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 11,
+          "optical precision": 0.0802,
+          "gap, points": 43.8,
+          "alerts on optical clearing": 284
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 11,
+          "optical precision": 0.0266,
+          "gap, points": 49.2,
+          "alerts on optical clearing": 89
+        }
+      ]
+    },
+    {
+      "site": "georgia-pine",
+      "Hansen precision": 0.675,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 2,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 2,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 9,
+          "optical precision": 0.3254,
+          "gap, points": 35.0,
+          "alerts on optical clearing": 480
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 9,
+          "optical precision": 0.1187,
+          "gap, points": 55.6,
+          "alerts on optical clearing": 134
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 10,
+          "optical precision": 0.4068,
+          "gap, points": 26.8,
+          "alerts on optical clearing": 600
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 10,
+          "optical precision": 0.1328,
+          "gap, points": 54.2,
+          "alerts on optical clearing": 134
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.4104,
+          "gap, points": 26.5,
+          "alerts on optical clearing": 634
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.1365,
+          "gap, points": 53.8,
+          "alerts on optical clearing": 144
+        }
+      ]
+    },
+    {
+      "site": "honduras-moskitia",
+      "Hansen precision": 0.5308,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 1,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 1,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 11,
+          "optical precision": 0.049,
+          "gap, points": 48.2,
+          "alerts on optical clearing": 232
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 11,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 14
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 11,
+          "optical precision": 0.049,
+          "gap, points": 48.2,
+          "alerts on optical clearing": 232
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 11,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 14
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.0454,
+          "gap, points": 48.5,
+          "alerts on optical clearing": 202
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 11
+        }
+      ]
+    },
+    {
+      "site": "guatemala-peten",
+      "Hansen precision": 0.434,
+      "settings": [
+        {
+          "threshold": 0.02,
+          "rule": "majority",
+          "months": 0,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.02,
+          "rule": "strict",
+          "months": 0,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 0
+        },
+        {
+          "threshold": 0.05,
+          "rule": "majority",
+          "months": 6,
+          "optical precision": 0.0268,
+          "gap, points": 40.7,
+          "alerts on optical clearing": 144
+        },
+        {
+          "threshold": 0.05,
+          "rule": "strict",
+          "months": 6,
+          "optical precision": null,
+          "gap, points": null,
+          "alerts on optical clearing": 20
+        },
+        {
+          "threshold": 0.1,
+          "rule": "majority",
+          "months": 11,
+          "optical precision": 0.0558,
+          "gap, points": 37.8,
+          "alerts on optical clearing": 296
+        },
+        {
+          "threshold": 0.1,
+          "rule": "strict",
+          "months": 11,
+          "optical precision": 0.0184,
+          "gap, points": 41.6,
+          "alerts on optical clearing": 94
+        },
+        {
+          "threshold": 1.0,
+          "rule": "majority",
+          "months": 12,
+          "optical precision": 0.0573,
+          "gap, points": 37.7,
+          "alerts on optical clearing": 263
+        },
+        {
+          "threshold": 1.0,
+          "rule": "strict",
+          "months": 12,
+          "optical precision": 0.0211,
+          "gap, points": 41.3,
+          "alerts on optical clearing": 93
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

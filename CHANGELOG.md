@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Optical label sensitivity.** `understory-optical-label-sensitivity`
+  reruns section 4.73's scoring with the month threshold at 2 %, 5 %,
+  10 % and every month, under a majority and a strict clearing rule,
+  against a prediction committed first (whitepaper section 4.75,
+  finding 76). The gap held in 64 of 66 cases. The recipe is now
+  section 4.76.
 - **Disputed clearing.** `understory-disputed-clearing` checks the
   Sentinel-2 scene-class clearings that Hansen never records against the
   radar watch and the 2021 looks, against a prediction committed first

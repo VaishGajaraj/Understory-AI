@@ -37,7 +37,7 @@ changed, and four numbers in sections 4.70–4.72 moved by a point or
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.75.
+can start with the recipe in section 4.76.
 
 ## Abstract
 
@@ -465,6 +465,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     forest and they read green a year later: the scene class is wrong.
     In Pará, Oregon, the Chiquitania and the Mosquitia the radar alerts
     on 24–51 % of them and many still read bare in 2021 (section 4.74).
+76. Finding 74 does not depend on how the scene labels were made. With
+    the month threshold at 2 %, 5 %, 10 % or every month, and under a
+    majority or a strict rule, scene-label precision fell 14.9–82.3
+    points below Hansen's in 64 of 66 site and setting pairs; the two
+    exceptions are a site where Hansen precision is 10 % and leaf-off
+    months that the scene class reads as bare (section 4.75).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -5332,9 +5338,62 @@ basin and Central Kalimantan are rough. The result is
 `results/public-coherence/disputed-clearing.json`, written by
 `understory-disputed-clearing`.
 
-### 4.75 Putting it together: a recipe, and what each choice costs
+### 4.75 Does section 4.73's result depend on how the scene labels were made?
 
-Sections 4.1–4.74 each answered one question. Together they give a recipe
+Two choices went into section 4.73's scene labels: which months to read
+(those where at most 5 % of land looks on forest the watch never alerted
+on read not vegetated) and how many bare looks make a clearing (at least
+half of the second half's). Either could have made the scene labels look
+worse than they are. We reran the scoring on the same real data with the
+month threshold at 2 %, 5 % and 10 % and with every month kept, each
+under the majority rule and under a strict rule that needs every
+second-half look to read bare, eight settings in all [REAL]. Before the
+run we committed a prediction: under every setting, at every site where
+at least 30 alerts carry a scene label of each kind, the scene-label
+precision would be more than 10 points below the Hansen precision.
+
+| Month threshold | Rule | Sites that can be scored | Gap between Hansen and scene-label precision, points: lowest · median · highest |
+|---|---|---|---|
+| 2 % | majority | 5 | 8.3 · 48.0 · 58.3 |
+| 2 % | strict | 3 | 50.5 · 56.9 · 73.6 |
+| 5 % (section 4.73) | majority | 11 | 14.9 · 44.7 · 82.3 |
+| 5 % | strict | 7 | 46.8 · 55.6 · 74.0 |
+| 10 % | majority | 11 | 14.9 · 37.9 · 82.3 |
+| 10 % | strict | 9 | 35.4 · 50.6 · 77.7 |
+| every month | majority | 11 | −14.7 · 35.5 · 76.5 |
+| every month | strict | 9 | 35.4 · 50.4 · 77.7 |
+
+What this shows:
+
+- **The gap is not an artifact of the choices.** In 64 of the 66 site
+  and setting pairs that can be scored, scene-label precision is 14.9
+  to 82.3 points below Hansen's. A looser month threshold narrows the
+  median gap (from 48 points at 2 % to 36 with every month kept) and
+  the strict rule widens it, because it removes clearing labels and
+  leaves the stable side as it was.
+- **The two exceptions are not good news for the scene labels.** At the
+  2 % threshold the Congo basin's gap is 8.3 points, but there the
+  watch's Hansen precision is only 10 %. With every month kept, the
+  Chiquitania's scene-label precision is 74 % against Hansen's 60 %,
+  because the leaf-off months label more alerts as clearing (6,744
+  against 4,058); section 4.72 found 19–79 % of the forest the watch
+  never alerted on reads bare in those months, so those labels cannot
+  be trusted.
+- **A stricter threshold leaves most sites unscored.** At 2 %, seven of
+  the twelve sites keep no quiet month in one half of the year and get
+  no labels at all.
+- **Prediction.** Failed in 2 of 66 cases, the two above; it held in
+  every case at the other ten sites.
+
+**What it means.** Section 4.73's conclusion stands under every
+labelling choice we tried: scene labels from one year's looks cannot
+measure a watch's false alarms. The result is
+`results/public-coherence/optical-label-sensitivity.json`, written by
+`understory-optical-label-sensitivity`.
+
+### 4.76 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.75 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
