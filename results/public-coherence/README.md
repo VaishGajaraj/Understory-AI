@@ -703,6 +703,11 @@ earlier seasons.
     0.88–0.94 in five northern forests but 0.77 in Pará and 0.73 in the
     Chiquitania; months picked without labels gained most in the
     Chiquitania and lost up to 0.13 elsewhere (`season-window.json`).
+88. **Scene labels confirm clearings but cannot score false alarms.**
+    Scored on Sentinel-2 scene labels from 2020 alone, the watch's
+    precision fell 15–82 points below its Hansen precision, because
+    19–99.6 % of Hansen clearing reads as standing forest in most looks;
+    recall was higher at 9 of 12 sites (`optical-labels.json`).
 
 ## What this means for the detector
 

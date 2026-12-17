@@ -116,6 +116,15 @@ def site_optical_labels(site: Site) -> dict[str, Any]:
             "Hansen 2020 clearing with an optical clearing label": round(
                 float((clearing & cleared).sum() / max(int(cleared.sum()), 1)), 4
             ),
+            "Hansen 2020 clearing with an optical stable label": round(
+                float((steady & cleared).sum() / max(int(cleared.sum()), 1)), 4
+            ),
+            "alerts on optical stable forest that Hansen calls 2020 clearing": round(
+                float((alerts & steady & cleared).sum() / max(int((alerts & steady).sum()), 1)), 4
+            ),
+            "alerts on optical stable forest that Hansen calls stable forest": round(
+                float((alerts & steady & stable).sum() / max(int((alerts & steady).sum()), 1)), 4
+            ),
         },
     }
 

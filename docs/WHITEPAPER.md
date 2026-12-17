@@ -37,7 +37,7 @@ changed, and four numbers in sections 4.70–4.72 moved by a point or
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.73.
+can start with the recipe in section 4.74.
 
 ## Abstract
 
@@ -454,6 +454,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     Pará and from 0.92 to 0.73 in the Chiquitania. A month filter
     picked without labels gained most in the Chiquitania (0.09) and
     lost up to 0.13 elsewhere (section 4.72).
+74. Sentinel-2's scene class cannot stand in for a loss map when
+    scoring a watch. A cell it labels cleared is Hansen clearing 72–96 %
+    of the time at seven sites, but 19–99.6 % of Hansen's clearing reads
+    as standing forest, so precision scored on scene labels came out
+    15–82 points below precision scored on Hansen (section 4.73).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -793,6 +798,10 @@ What the real data has taught so far is mostly not obvious:
     does not. Leave the months alone in the north, and send tropical
     alerts hidden through the dry season on the radar grade alone
     (section 4.72).
+48. **Do not score false alarms on the scene class.** A bare look
+    confirms a clearing; a green one does not rule one out. Use the
+    scene class to confirm alerts and to measure recall, and check a
+    sample by eye to measure false alarms (section 4.73).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -5152,9 +5161,93 @@ result is `results/public-coherence/season-window.json`, written by
 `understory-season-window`; the July to December 2021 counts are cached
 per site under `data/scratch/s2-scene-2021-late/`.
 
-### 4.73 Putting it together: a recipe, and what each choice costs
+### 4.73 Can Sentinel-2's scene class stand in for a loss map when scoring the watch?
 
-Sections 4.1–4.72 each answered one question. Together they give a recipe
+Every score in this paper uses Hansen's loss map as the truth. That map
+comes out once a year, months after the year ends, so a group starting a
+watch in a new place, or wanting this year's score before the next
+release, has only the free optical images. Sections 4.68–4.72 showed
+that the scene class confirms alerts. Here we asked whether it can also
+be the label: whether a watch scored on Sentinel-2's scene class alone
+gets the precision and recall it gets against Hansen. From 2020's looks
+only, in the months each site's rule of section 4.72 picked without
+labels, we called a forest cell an optical clearing when most of its
+January to June looks read vegetation and at least half of at least two
+July to December looks read not vegetated (section 4.68's majority
+rule), and optically stable when most looks in both halves read
+vegetation [REAL]. We then scored the 1 % watch of section 4.19 on these
+labels and, as everywhere else, on Hansen's. Before the run we
+committed a prediction: (a) wherever at least 30 alerts carry an optical
+label of each kind, the optical precision would be within 10 points of
+the Hansen precision; (b) at the Congo basin, the Mosquitia and Petén,
+fewer than 30 alerts would carry an optical clearing label; (c) wherever
+both could be computed, the optical recall would be above the Hansen
+recall, because the clearings the scene class sees are the plain ones.
+
+| Site | Precision, scene labels / Hansen | Recall, scene labels / Hansen | Hansen 2020 clearing that the scene class reads as standing forest |
+|---|---|---|---|
+| Oregon Coast Range | 17 % / 65 % | 48 % / 38 % | 62 % |
+| Alberta, boreal | 2 % / 85 % | 47 % / 37 % | 19 % |
+| Sweden, boreal | 7 % / 52 % | 46 % / 20 % | 74 % |
+| Georgia, pine | 33 % / 68 % | 32 % / 22 % | 59 % |
+| Virginia | 19 % / 78 % | 80 % / 49 % | 54 % |
+| Central Kalimantan | 25 % / 73 % | 8 % / 48 % | 30 % |
+| Chiquitania, Bolivia | 45 % / 60 % | 48 % / 52 % | 32 % |
+| Pará, Brazil | 51 % / 78 % | 37 % / 28 % | 49 % |
+| Riau, Sumatra | 47 % / 87 % | 28 % / 12 % | 62 % |
+| Congo basin, DR Congo | too few (9 alerts) / 10 % | 1 % / 57 % | 99.6 % |
+| Petén, Guatemala | 3 % / 43 % | 11 % / 9 % | 97 % |
+| Mosquitia, Honduras | 5 % / 53 % | 54 % / 25 % | 88 % |
+
+What this shows:
+
+- **Where the scene class sees a clearing, it is nearly always one.** In
+  Pará, Oregon, Virginia, Sweden and Georgia, 89–96 % of the cells it
+  labels optical clearing are Hansen 2020 clearing, and 72–73 % in the
+  Chiquitania and Alberta. A bare look in the second half of the year,
+  after green looks in the first, is a reliable sign.
+- **Where it sees no clearing, that is not evidence of standing
+  forest.** Of Hansen's 2020 clearing, 19–74 % reads optically stable
+  at the nine sites outside the wet tropics, and 88–99.6 % in the
+  Mosquitia, Petén and the Congo basin. Thinning, partial cuts, fires
+  that leave green understory and regrowth within the year keep a cell
+  green in most looks. So 15–55 % of the alerts that land on
+  "optically stable" forest are Hansen clearing (Riau 55 %, Virginia
+  45 %, Pará 43 %, Alberta 41 %), and the scene labels count every one
+  of them as a false alarm. That is why precision falls.
+- **A clearing made before the first clear look gets no label at all.**
+  In Alberta, where the only month picked in the first half is June,
+  only 79 cells carry an optical clearing label against 11,766 Hansen
+  clearing cells, and 81 % of Hansen's clearing carries no optical label
+  at all. A cell cleared before June already reads bare in its first
+  quiet look, so it is never "green before"; we did not check how much
+  of the 81 % that explains.
+- **In three wet tropical forests the scene labels disagree with
+  Hansen both ways.** In Central Kalimantan, the Congo basin and Petén,
+  64–97 % of the optical clearing cells are forest Hansen calls stable.
+  We did not find out which map is wrong there; either could be.
+- **Prediction.** (a) failed at every site where it could be tested:
+  optical precision was 15–82 points below Hansen's. (b) held only in
+  the Congo basin (9 alerts); the Mosquitia had 232 and Petén 144.
+  (c) held at 9 of 12 sites and failed in Central Kalimantan, the Congo
+  basin and the Chiquitania.
+
+**What it means.** The scene class can confirm an alert, but it cannot
+replace a loss map for scoring a watch. Scored on scene labels alone, a
+watch's recall comes out about right or higher, because the clearings
+it sees are the plain ones, but its precision comes out far too low,
+because much real clearing looks like standing forest from above in
+most looks. A precision measured this way is a lower bound, not an
+estimate. To score a new region before the next loss map, check a
+sample of alerts by eye on this year's images (sections 4.44 and 4.65) rather
+than trusting the scene class to say which alerts were false. The
+result is `results/public-coherence/optical-labels.json`, written by
+`understory-optical-labels` from the 2020 scene cache under
+`data/scratch/s2-scene/`.
+
+### 4.74 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.73 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -5211,6 +5304,7 @@ step measured on the twelve sites [REAL]:
 | Confirming visible alerts without an analyst | Confirm an alert when Sentinel-2 classes its cell not vegetated in at least half the clear looks after it, never on one look | 66–90 % of alerts on clearing confirmed against 4–14 % of false alarms at six sites; works in the Chiquitania where the radar grade fails | One not-vegetated look comes for half or more of untouched forest; useless in the Congo basin, Mosquitia and Petén | 4.68 |
 | Confirming hidden alerts late | Check them on the next spring's Sentinel-2 looks with the same majority rule; in the seasonal tropics only the same dry season works | 97–100 % have a land look by the end of June; 75–94 % of those on clearing confirmed against 0–14 % of false alarms in Oregon, Sweden and Alberta | In Pará's wet season 1 of 1,341 hidden clearings read bare; winter looks read bare on up to 78–95 % of untouched forest in Virginia, Alberta and Sweden | 4.71 |
 | How long to keep checking | In the north use every clear look of the following year, with no month filter; in the seasonal tropics confirm within the clearing's own dry season | 0.88–0.94 a year on in Oregon, Alberta, Sweden, Georgia and Virginia | Pará falls to 0.77 and the Chiquitania to 0.73; a label-free month filter costs up to 0.13 elsewhere | 4.72 |
+| Scoring a region with no loss map yet | Score recall on Sentinel-2 scene labels if needed, but check a sample of alerts by eye for false alarms | Scene clearing labels are Hansen clearing 89–96 % of the time in Pará, Oregon, Virginia, Sweden and Georgia | Precision from scene labels is a lower bound: 15–82 points under Hansen's, because much clearing reads green |
 | Ranking visible alerts | Rank by the mean of the radar decay-time rank and the scene not-vegetated rank where both work; otherwise by the scene class alone | 0.87–0.95 in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone | Averaging in a weak radar grade costs up to 0.15 (the Chiquitania); check about 25 alerts by hand to choose, which keeps the mean loss under 0.02 | 4.69, 4.70 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
