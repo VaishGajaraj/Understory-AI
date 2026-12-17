@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Hidden alerts.** `understory-hidden-alerts` compares the 2020 watch
+  alerts that got no clear Sentinel-2 look before the year ended with
+  the rest, overall and within the fall, and scores the decay-time
+  grade on them, against a prediction committed first (whitepaper
+  section 4.67, finding 68, lesson 42). The recipe is now section 4.68.
 - **Optical wait.** `understory-optical-wait` finds, for every 2020
   watch alert at the twelve sites, whether a clear Sentinel-2 look came
   in the month after its season, against a prediction committed first
