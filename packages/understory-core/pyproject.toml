@@ -92,6 +92,7 @@ understory-grade-choice = "understory_core.grade_choice:main"
 understory-next-year-look = "understory_core.next_year_look:main"
 understory-season-window = "understory_core.season_window:main"
 understory-optical-labels = "understory_core.optical_labels:main"
+understory-disputed-clearing = "understory_core.disputed_clearing:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

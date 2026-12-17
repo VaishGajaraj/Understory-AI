@@ -1,0 +1,311 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "optical labels": "as in optical-labels.json (section 4.73), from 2020 looks",
+  "groups": {
+    "agreed clearing": "optical clearing that Hansen records as 2020 loss",
+    "disputed": "optical clearing on forest Hansen records no loss on, 2001-2023",
+    "agreed stable": "optically stable forest Hansen records no loss on"
+  },
+  "2021 looks": "all land looks (vegetation or not vegetated) from January to December 2021",
+  "min cells": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "agreed clearing": {
+        "cells": 11291,
+        "alerts": 4288,
+        "alert rate": 0.37977,
+        "2021 looks not vegetated": 0.1085,
+        "WorldCover 2020 tree cover": 0.9856
+      },
+      "disputed": {
+        "cells": 191,
+        "alerts": 61,
+        "alert rate": 0.31937,
+        "2021 looks not vegetated": 0.3124,
+        "WorldCover 2020 tree cover": 0.5812
+      },
+      "agreed stable": {
+        "cells": 745963,
+        "alerts": 1734,
+        "alert rate": 0.00232,
+        "2021 looks not vegetated": 0.0253,
+        "WorldCover 2020 tree cover": 0.9994
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "agreed clearing": {
+        "cells": 1382,
+        "alerts": 691,
+        "alert rate": 0.5,
+        "2021 looks not vegetated": 0.8249,
+        "WorldCover 2020 tree cover": 0.9906
+      },
+      "disputed": {
+        "cells": 96,
+        "alerts": 39,
+        "alert rate": 0.40625,
+        "2021 looks not vegetated": 0.602,
+        "WorldCover 2020 tree cover": 0.4583
+      },
+      "agreed stable": {
+        "cells": 518064,
+        "alerts": 1848,
+        "alert rate": 0.00357,
+        "2021 looks not vegetated": 0.0523,
+        "WorldCover 2020 tree cover": 0.9995
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "agreed clearing": {
+        "cells": 645,
+        "alerts": 544,
+        "alert rate": 0.84341,
+        "2021 looks not vegetated": 0.5841,
+        "WorldCover 2020 tree cover": 0.8558
+      },
+      "disputed": {
+        "cells": 17
+      },
+      "agreed stable": {
+        "cells": 440161,
+        "alerts": 1002,
+        "alert rate": 0.00228,
+        "2021 looks not vegetated": 0.2377,
+        "WorldCover 2020 tree cover": 0.9992
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "agreed clearing": {
+        "cells": 1665,
+        "alerts": 591,
+        "alert rate": 0.35495,
+        "2021 looks not vegetated": 0.1202,
+        "WorldCover 2020 tree cover": 0.8901
+      },
+      "disputed": {
+        "cells": 387,
+        "alerts": 2,
+        "alert rate": 0.00517,
+        "2021 looks not vegetated": 0.0335,
+        "WorldCover 2020 tree cover": 0.9974
+      },
+      "agreed stable": {
+        "cells": 137428,
+        "alerts": 211,
+        "alert rate": 0.00154,
+        "2021 looks not vegetated": 0.0284,
+        "WorldCover 2020 tree cover": 0.999
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "agreed clearing": {
+        "cells": 560,
+        "alerts": 368,
+        "alert rate": 0.65714,
+        "2021 looks not vegetated": 0.8219,
+        "WorldCover 2020 tree cover": 0.7786
+      },
+      "disputed": {
+        "cells": 4702,
+        "alerts": 17,
+        "alert rate": 0.00362,
+        "2021 looks not vegetated": 0.0587,
+        "WorldCover 2020 tree cover": 0.9947
+      },
+      "agreed stable": {
+        "cells": 439662,
+        "alerts": 803,
+        "alert rate": 0.00183,
+        "2021 looks not vegetated": 0.0512,
+        "WorldCover 2020 tree cover": 0.9973
+      }
+    },
+    {
+      "site": "congo-basin",
+      "agreed clearing": {
+        "cells": 3
+      },
+      "disputed": {
+        "cells": 990,
+        "alerts": 8,
+        "alert rate": 0.00808,
+        "2021 looks not vegetated": 0.0239,
+        "WorldCover 2020 tree cover": 1.0
+      },
+      "agreed stable": {
+        "cells": 1166058,
+        "alerts": 9856,
+        "alert rate": 0.00845,
+        "2021 looks not vegetated": 0.0217,
+        "WorldCover 2020 tree cover": 1.0
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "agreed clearing": {
+        "cells": 6103,
+        "alerts": 3694,
+        "alert rate": 0.60528,
+        "2021 looks not vegetated": 0.5237,
+        "WorldCover 2020 tree cover": 0.2374
+      },
+      "disputed": {
+        "cells": 514,
+        "alerts": 125,
+        "alert rate": 0.24319,
+        "2021 looks not vegetated": 0.329,
+        "WorldCover 2020 tree cover": 0.3385
+      },
+      "agreed stable": {
+        "cells": 807788,
+        "alerts": 3221,
+        "alert rate": 0.00399,
+        "2021 looks not vegetated": 0.1741,
+        "WorldCover 2020 tree cover": 0.9925
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "agreed clearing": {
+        "cells": 58,
+        "alerts": 30,
+        "alert rate": 0.51724,
+        "2021 looks not vegetated": 0.773,
+        "WorldCover 2020 tree cover": 0.8276
+      },
+      "disputed": {
+        "cells": 9
+      },
+      "agreed stable": {
+        "cells": 333773,
+        "alerts": 688,
+        "alert rate": 0.00206,
+        "2021 looks not vegetated": 0.2187,
+        "WorldCover 2020 tree cover": 0.9992
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "agreed clearing": {
+        "cells": 505,
+        "alerts": 246,
+        "alert rate": 0.48713,
+        "2021 looks not vegetated": 0.69,
+        "WorldCover 2020 tree cover": 1.0
+      },
+      "disputed": {
+        "cells": 25
+      },
+      "agreed stable": {
+        "cells": 380862,
+        "alerts": 1878,
+        "alert rate": 0.00493,
+        "2021 looks not vegetated": 0.0663,
+        "WorldCover 2020 tree cover": 0.9975
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "agreed clearing": {
+        "cells": 1352,
+        "alerts": 462,
+        "alert rate": 0.34172,
+        "2021 looks not vegetated": 0.6727,
+        "WorldCover 2020 tree cover": 0.9342
+      },
+      "disputed": {
+        "cells": 61,
+        "alerts": 5,
+        "alert rate": 0.08197,
+        "2021 looks not vegetated": 0.5281,
+        "WorldCover 2020 tree cover": 0.9508
+      },
+      "agreed stable": {
+        "cells": 154933,
+        "alerts": 604,
+        "alert rate": 0.0039,
+        "2021 looks not vegetated": 0.0402,
+        "WorldCover 2020 tree cover": 0.9992
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "agreed clearing": {
+        "cells": 283,
+        "alerts": 162,
+        "alert rate": 0.57244,
+        "2021 looks not vegetated": 0.0886,
+        "WorldCover 2020 tree cover": 0.8198
+      },
+      "disputed": {
+        "cells": 83,
+        "alerts": 42,
+        "alert rate": 0.50602,
+        "2021 looks not vegetated": 0.3304,
+        "WorldCover 2020 tree cover": 0.2892
+      },
+      "agreed stable": {
+        "cells": 449892,
+        "alerts": 1946,
+        "alert rate": 0.00433,
+        "2021 looks not vegetated": 0.0285,
+        "WorldCover 2020 tree cover": 0.9491
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "agreed clearing": {
+        "cells": 277,
+        "alerts": 91,
+        "alert rate": 0.32852,
+        "2021 looks not vegetated": 0.1082,
+        "WorldCover 2020 tree cover": 0.7292
+      },
+      "disputed": {
+        "cells": 854,
+        "alerts": 33,
+        "alert rate": 0.03864,
+        "2021 looks not vegetated": 0.0516,
+        "WorldCover 2020 tree cover": 0.9087
+      },
+      "agreed stable": {
+        "cells": 501498,
+        "alerts": 2363,
+        "alert rate": 0.00471,
+        "2021 looks not vegetated": 0.0399,
+        "WorldCover 2020 tree cover": 0.9741
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}
