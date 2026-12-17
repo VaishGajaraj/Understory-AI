@@ -228,6 +228,14 @@ def site_days(
         yield int(current[4:6]) - 1, day
 
 
+def _save(path: Path, **arrays: Any) -> None:
+    """Write a cache file whole or not at all, so a run cut short leaves no broken file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial.npz")
+    np.savez_compressed(partial, **arrays)
+    partial.replace(path)
+
+
 def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
     """Monthly clear and seen counts per cell for a site, cached as ``<site>.npz``."""
     path = cache / f"{site.name}.npz"
@@ -239,8 +247,7 @@ def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
     counter: dict[str, int] = {}
     for month, day in site_days(site, counter):
         add_day(day, month, clear, seen)
-    cache.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path, clear=clear, seen=seen, products=counter["used"])
+    _save(path, clear=clear, seen=seen, products=counter["used"])
     return {"clear": clear, "seen": seen, "products": counter["used"]}
 
 
@@ -265,8 +272,7 @@ def site_scene(site: Site, cache: Path = SCENE_CACHE) -> dict[str, Any]:
     counter: dict[str, int] = {}
     for month, day in site_days(site, counter):
         add_scene(day, month, vegetated, bare)
-    cache.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path, vegetated=vegetated, bare=bare, products=counter["used"])
+    _save(path, vegetated=vegetated, bare=bare, products=counter["used"])
     return {"vegetated": vegetated, "bare": bare, "products": counter["used"]}
 
 

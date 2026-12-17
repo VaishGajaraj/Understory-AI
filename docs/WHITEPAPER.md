@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.68.
+can start with the recipe in section 4.69.
 
 ## Abstract
 
@@ -415,6 +415,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     79 % and 86 % for the alerts an analyst could check. On hidden
     alerts the decay-time grade scored 0.88–0.95 where it works
     (section 4.67).
+69. Sentinel-2's free scene classification can confirm an alert, but
+    only by a majority of looks. One "not vegetated" look in 2020 came
+    for 47–97 % of untouched forest cells, so it means nothing; a
+    majority of looks after the alert came for 66–90 % of alerts on
+    clearing and 4–22 % of false alarms at seven sites. It fails in
+    the Congo basin, Mosquitia and Petén (section 4.68).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -731,6 +737,11 @@ What the real data has taught so far is mostly not obvious:
     and Central Kalimantan they are more often real than the alerts a
     clear image can check; send them as radar-only alerts, ranked by
     decay time where that grade works (section 4.67).
+43. **Never confirm on one optical look.** A single "not vegetated"
+    pixel class is as common on untouched forest as on clearings; ask
+    for it in at least half the clear looks after the alert. That rule
+    works even in the Chiquitania, where the radar's own grade fails
+    (section 4.68).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4701,9 +4712,93 @@ looks were counted only after the alert's season and only to 31
 December 2020. The result is `results/public-coherence/hidden-alerts.json`,
 written by `understory-hidden-alerts`.
 
-### 4.68 Putting it together: a recipe, and what each choice costs
+### 4.68 Can Sentinel-2's own scene classification confirm an alert?
 
-Sections 4.1–4.67 each answered one question. Together they give a recipe
+Sections 4.66 and 4.67 asked when an analyst gets a clear image after an
+alert. A clear image is not yet a verdict: someone has to look at it.
+Every Sentinel-2 Level-2A product carries a verdict of sorts for free:
+the scene classification (SCL) that ESA's Sen2Cor processor writes for
+each 60 m pixel. Class 5, "not vegetated", is bare soil, rock or built
+ground; class 4 is vegetation. If cleared forest shows as class 5 in the
+clear looks after an alert, the layer could confirm alerts with no
+analyst. For every alert of section 4.19's watch at the twelve sites we
+counted the class 5 and class 4 looks in the months of 2020 after the
+alert's season ended, from 6,108 Sentinel-2 products [REAL]. Before the
+run we committed a prediction: (a) at every site, alerts on clearing
+would be classed not vegetated after the alert more often than false
+alarms; (b) at the four wet-tropical sites at least a third of alerts
+on clearing would never be classed not vegetated, as cleared ground
+there greens over fast or stays under slash; (c) under 5 % of stable
+forest cells with no alert would be classed not vegetated in any clear
+look of 2020.
+
+| Site | Stable forest with no alert ever classed not vegetated in 2020 | Not vegetated in at least half the looks after the alert: alerts on clearing / false alarms | Area under the curve, share of not-vegetated looks | Radar decay-time grade (section 4.59), for comparison |
+|---|---|---|---|---|
+| Chiquitania, Bolivia | 97 % | 87 % / 29 % | 0.92 | 0.42 |
+| Pará, Brazil | 50 % | 72 % / 4 % | 0.90 | 0.93 |
+| Central Kalimantan | 56 % | 90 % / 14 % | 0.89 | 0.77 |
+| Oregon Coast Range | 67 % | 72 % / 9 % | 0.89 | 0.85 |
+| Virginia | 96 % | 78 % / 14 % | 0.86 | 0.70 |
+| Sweden, boreal | 94 % | 66 % / 5 % | 0.86 | 0.76 |
+| Georgia, pine | 62 % | 66 % / 7 % | 0.86 | 0.84 |
+| Alberta, boreal | 97 % | 72 % / 22 % | 0.82 | 0.74 |
+| Riau, Sumatra | 48 % | 33 % / 4 % | 0.80 | 0.83 |
+| Congo basin, DR Congo | 47 % | 1 % / 1 % | 0.66 | 0.51 |
+| Mosquitia, Honduras | 57 % | 6 % / 3 % | 0.62 | 0.48 |
+| Petén, Guatemala | 81 % | 6 % / 7 % | 0.62 | 0.55 |
+
+Only alerts with at least one clear look after their season count; at
+every site that was at least 193 alerts of each kind. The area under
+the curve is the chance that an alert on clearing has a larger share of
+not-vegetated looks than a false alarm.
+
+What this shows:
+
+- **One look means nothing.** Prediction (c) failed at all twelve
+  sites: 47–97 % of stable forest cells with no alert were classed not
+  vegetated at least once in 2020. Over a year of looks, cloud shadow,
+  haze, snow melt and leaf-off seasons put a stray class 5 almost
+  everywhere. Only 0.00–2.6 % of those cells were classed not vegetated
+  in at least half their looks.
+- **A majority of looks confirms well at nine sites.** Prediction (a)
+  held at all twelve, but the useful rule is the stricter one: not
+  vegetated in at least half the looks after the alert. It held for
+  66–90 % of alerts on clearing and 4–14 % of false alarms in Pará,
+  Kalimantan, Oregon, Virginia, Sweden and Georgia, with an area under
+  the curve of 0.86–0.90. In Riau it is strict but rarely met (33 %
+  against 4 %); the Chiquitania and Alberta let through more false
+  alarms (29 % and 22 %).
+- **Cleared ground does not stay bare in the wet tropics, but mostly
+  it does show bare.** Prediction (b) held only in the Congo basin,
+  where 46 % of alerts on clearing were never classed not vegetated.
+  In Pará, Riau and Kalimantan only 5–19 % never were.
+- **It fails where the radar fails, with one exception.** The Congo
+  basin, Mosquitia and Petén score 0.62–0.66, close to the radar
+  grade's coin toss there: small, fast-regrowing smallholder clearings
+  read as vegetation at 60 m. The exception is the Chiquitania, where
+  the radar grade fails (0.42) and the scene class scores 0.92. Dry
+  forest cleared for pasture stays bare; there the optical layer is the
+  better grader.
+
+**What it means.** A monitor can confirm many visible alerts without an
+analyst: send an alert on as confirmed when Sentinel-2 classes its cell
+not vegetated in at least half the clear looks since the alert, and
+never on a single look. The radar's decay grade and the scene class
+are close in most forests, so the scene class adds most where the
+radar grade fails (the Chiquitania) and nothing where both fail (the
+Congo basin, Mosquitia, Petén). The hidden alerts of section 4.67 get
+no help from it, so they still rely on the radar grade. Two limits. The
+Hansen labels come from Landsat and also see loss of green cover, so
+agreement between them and an optical class is not fully independent
+evidence. And the layer is 60 m, resampled by nearest neighbour to
+cells of about 90 m. The result is
+`results/public-coherence/scene-check.json`, written by
+`understory-scene-check`; the monthly counts are cached per site under
+`data/scratch/s2-scene/`.
+
+### 4.69 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.68 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4757,6 +4852,7 @@ step measured on the twelve sites [REAL]:
 | Checking labels under cloud | Check the year's labels on that year's Sentinel-2 images, with one clear look before mid-year and one after | At least 99.8 % of label cells visible at all twelve sites; recall at 0.1 % within half a point of a cloud-free check | A clear look every month only for 2–23 % of label cells in the wet tropics and boreal forest; snow hides Alberta's winter | 4.65 |
 | Confirming alerts on optical images | Look for a clear Sentinel-2 image in the month after each alert | 83–100 % of spring and summer alerts have one at eleven of twelve sites | Fall alerts wait on December: 2 % have a clear look in Sweden, 10 % in Alberta, 27 % in Riau | 4.66 |
 | Alerts with no clear image | Send them as radar-only alerts, ranked by decay time where that grade works | 92–100 % real in Pará, Alberta and Riau; the grade scores 0.88–0.95 on them in Oregon, Riau, Central Kalimantan and Sweden | In Mosquitia and Petén only a third to a half are real and the grade cannot rank them | 4.67 |
+| Confirming visible alerts without an analyst | Confirm an alert when Sentinel-2 classes its cell not vegetated in at least half the clear looks after it, never on one look | 66–90 % of alerts on clearing confirmed against 4–14 % of false alarms at six sites; works in the Chiquitania where the radar grade fails | One not-vegetated look comes for half or more of untouched forest; useless in the Congo basin, Mosquitia and Petén | 4.68 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

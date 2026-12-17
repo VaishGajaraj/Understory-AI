@@ -1,0 +1,381 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "scene": "Sentinel-2 SCL class 5 (not vegetated) and 4 (vegetation) looks per cell, 60 m resampled to the coherence grid; after the alert means the months of 2020 after its season ends",
+  "min cells for an AUC": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "products": 434,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 4948,
+          "share ever not vegetated": 0.8994,
+          "share not vegetated in at least half the looks": 0.7239
+        },
+        "false alarms": {
+          "cells with a clear look": 1794,
+          "share ever not vegetated": 0.4654,
+          "share not vegetated in at least half the looks": 0.0407
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.901
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 744505,
+          "share ever not vegetated": 0.5009,
+          "share not vegetated in at least half the looks": 0.0001
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 16334,
+          "share ever not vegetated": 0.9488,
+          "share not vegetated in at least half the looks": 0.0173
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "products": 294,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 3251,
+          "share ever not vegetated": 0.9406,
+          "share not vegetated in at least half the looks": 0.7198
+        },
+        "false alarms": {
+          "cells with a clear look": 1814,
+          "share ever not vegetated": 0.4791,
+          "share not vegetated in at least half the looks": 0.0882
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.887
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 519476,
+          "share ever not vegetated": 0.6746,
+          "share not vegetated in at least half the looks": 0.0004
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 5690,
+          "share ever not vegetated": 0.9102,
+          "share not vegetated in at least half the looks": 0.1497
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "products": 791,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 3662,
+          "share ever not vegetated": 0.997,
+          "share not vegetated in at least half the looks": 0.781
+        },
+        "false alarms": {
+          "cells with a clear look": 1017,
+          "share ever not vegetated": 0.9204,
+          "share not vegetated in at least half the looks": 0.1426
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.857
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 442740,
+          "share ever not vegetated": 0.9592,
+          "share not vegetated in at least half the looks": 0.0257
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 3791,
+          "share ever not vegetated": 0.9884,
+          "share not vegetated in at least half the looks": 0.1807
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "products": 511,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 1194,
+          "share ever not vegetated": 0.8074,
+          "share not vegetated in at least half the looks": 0.3317
+        },
+        "false alarms": {
+          "cells with a clear look": 193,
+          "share ever not vegetated": 0.3679,
+          "share not vegetated in at least half the looks": 0.0363
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.796
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 138057,
+          "share ever not vegetated": 0.482,
+          "share not vegetated in at least half the looks": 0.0005
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 11205,
+          "share ever not vegetated": 0.9131,
+          "share not vegetated in at least half the looks": 0.0416
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "products": 510,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 3224,
+          "share ever not vegetated": 0.9467,
+          "share not vegetated in at least half the looks": 0.9038
+        },
+        "false alarms": {
+          "cells with a clear look": 1259,
+          "share ever not vegetated": 0.4829,
+          "share not vegetated in at least half the looks": 0.139
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.89
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 555839,
+          "share ever not vegetated": 0.5616,
+          "share not vegetated in at least half the looks": 0.0009
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 3996,
+          "share ever not vegetated": 0.7645,
+          "share not vegetated in at least half the looks": 0.0806
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "products": 507,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 1096,
+          "share ever not vegetated": 0.5411,
+          "share not vegetated in at least half the looks": 0.0055
+        },
+        "false alarms": {
+          "cells with a clear look": 9710,
+          "share ever not vegetated": 0.2005,
+          "share not vegetated in at least half the looks": 0.0051
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.664
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 1157311,
+          "share ever not vegetated": 0.4716,
+          "share not vegetated in at least half the looks": 0.0
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 831,
+          "share ever not vegetated": 0.6799,
+          "share not vegetated in at least half the looks": 0.0
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "products": 434,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 4958,
+          "share ever not vegetated": 0.9946,
+          "share not vegetated in at least half the looks": 0.8655
+        },
+        "false alarms": {
+          "cells with a clear look": 3349,
+          "share ever not vegetated": 0.6172,
+          "share not vegetated in at least half the looks": 0.2881
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.917
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 804964,
+          "share ever not vegetated": 0.9667,
+          "share not vegetated in at least half the looks": 0.0
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 4521,
+          "share ever not vegetated": 0.9987,
+          "share not vegetated in at least half the looks": 0.0597
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "products": 727,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 2769,
+          "share ever not vegetated": 0.9531,
+          "share not vegetated in at least half the looks": 0.7201
+        },
+        "false alarms": {
+          "cells with a clear look": 765,
+          "share ever not vegetated": 0.8967,
+          "share not vegetated in at least half the looks": 0.2248
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.822
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 436991,
+          "share ever not vegetated": 0.9682,
+          "share not vegetated in at least half the looks": 0.002
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 7423,
+          "share ever not vegetated": 0.9683,
+          "share not vegetated in at least half the looks": 0.501
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "products": 470,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 1282,
+          "share ever not vegetated": 0.986,
+          "share not vegetated in at least half the looks": 0.6607
+        },
+        "false alarms": {
+          "cells with a clear look": 1598,
+          "share ever not vegetated": 0.9618,
+          "share not vegetated in at least half the looks": 0.0501
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.863
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 380214,
+          "share ever not vegetated": 0.9443,
+          "share not vegetated in at least half the looks": 0.0004
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 8354,
+          "share ever not vegetated": 0.9774,
+          "share not vegetated in at least half the looks": 0.1275
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "products": 568,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 1302,
+          "share ever not vegetated": 0.9101,
+          "share not vegetated in at least half the looks": 0.6559
+        },
+        "false alarms": {
+          "cells with a clear look": 625,
+          "share ever not vegetated": 0.6416,
+          "share not vegetated in at least half the looks": 0.072
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.856
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 154514,
+          "share ever not vegetated": 0.6231,
+          "share not vegetated in at least half the looks": 0.0009
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 4607,
+          "share ever not vegetated": 0.9203,
+          "share not vegetated in at least half the looks": 0.0853
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "products": 426,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 2279,
+          "share ever not vegetated": 0.5042,
+          "share not vegetated in at least half the looks": 0.0584
+        },
+        "false alarms": {
+          "cells with a clear look": 1966,
+          "share ever not vegetated": 0.3484,
+          "share not vegetated in at least half the looks": 0.0264
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.623
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 448189,
+          "share ever not vegetated": 0.5743,
+          "share not vegetated in at least half the looks": 0.0002
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 7375,
+          "share ever not vegetated": 0.874,
+          "share not vegetated in at least half the looks": 0.0148
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "products": 436,
+      "after the alert": {
+        "alerts on 2020 clearing": {
+          "cells with a clear look": 1952,
+          "share ever not vegetated": 0.686,
+          "share not vegetated in at least half the looks": 0.0615
+        },
+        "false alarms": {
+          "cells with a clear look": 2469,
+          "share ever not vegetated": 0.5067,
+          "share not vegetated in at least half the looks": 0.0705
+        },
+        "AUC, not-vegetated share, clearing above false alarm": 0.622
+      },
+      "any month of 2020": {
+        "stable forest with no alert": {
+          "cells with a clear look": 500293,
+          "share ever not vegetated": 0.8107,
+          "share not vegetated in at least half the looks": 0.0001
+        },
+        "2020 clearing the watch missed": {
+          "cells with a clear look": 19520,
+          "share ever not vegetated": 0.9916,
+          "share not vegetated in at least half the looks": 0.0033
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "scene": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}
