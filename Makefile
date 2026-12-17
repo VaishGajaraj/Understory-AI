@@ -166,6 +166,7 @@ public-coherence:
 	uv run understory-optical-labels --dir results/public-coherence
 	uv run understory-disputed-clearing --dir results/public-coherence
 	uv run understory-optical-label-sensitivity --dir results/public-coherence
+	uv run understory-false-alarm-looks --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
