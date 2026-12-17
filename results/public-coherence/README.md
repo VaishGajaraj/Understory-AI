@@ -713,6 +713,10 @@ earlier seasons.
     them at 1 to 3.4 times its standing-forest rate and they read green
     in 2021; in Pará, Oregon, the Chiquitania and the Mosquitia it alerts
     on 24–51 % of them (`disputed-clearing.json`).
+90. **Section 4.73's gap holds under other labelling choices.** Across
+    four month thresholds and two clearing rules, scene-label precision
+    was 14.9–82.3 points below Hansen's in 64 of 66 site and setting
+    pairs (`optical-label-sensitivity.json`).
 
 ## What this means for the detector
 
