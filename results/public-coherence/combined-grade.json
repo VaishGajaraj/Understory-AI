@@ -16,7 +16,7 @@
       "alerts on 2020 clearing": 3251,
       "false alarms": 1814,
       "AUC, radar decay time": 0.838,
-      "AUC, scene not-vegetated share": 0.887,
+      "AUC, scene not-vegetated share": 0.888,
       "AUC, combined": 0.919
     },
     {
@@ -32,7 +32,7 @@
       "alerts on 2020 clearing": 1194,
       "false alarms": 193,
       "AUC, radar decay time": 0.814,
-      "AUC, scene not-vegetated share": 0.796,
+      "AUC, scene not-vegetated share": 0.797,
       "AUC, combined": 0.874
     },
     {
@@ -48,7 +48,7 @@
       "alerts on 2020 clearing": 1096,
       "false alarms": 9710,
       "AUC, radar decay time": 0.508,
-      "AUC, scene not-vegetated share": 0.664,
+      "AUC, scene not-vegetated share": 0.665,
       "AUC, combined": 0.632
     },
     {
@@ -72,7 +72,7 @@
       "alerts on 2020 clearing": 1282,
       "false alarms": 1598,
       "AUC, radar decay time": 0.687,
-      "AUC, scene not-vegetated share": 0.863,
+      "AUC, scene not-vegetated share": 0.864,
       "AUC, combined": 0.881
     },
     {
@@ -88,8 +88,8 @@
       "alerts on 2020 clearing": 2279,
       "false alarms": 1966,
       "AUC, radar decay time": 0.478,
-      "AUC, scene not-vegetated share": 0.623,
-      "AUC, combined": 0.575
+      "AUC, scene not-vegetated share": 0.622,
+      "AUC, combined": 0.574
     },
     {
       "site": "guatemala-peten",
