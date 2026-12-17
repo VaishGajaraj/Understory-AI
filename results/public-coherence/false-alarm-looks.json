@@ -1,0 +1,439 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "false alarm": "an alert on forest Hansen records no loss on, 2001-2023",
+  "read open in 2020": "at least 2 land looks in the site's quiet months of 2020 (as in section 4.73), at least half of them not vegetated",
+  "2021 looks": "all land looks (vegetation or not vegetated) from January to December 2021",
+  "min cells": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "quiet months": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "false alarms": 1808,
+      "false alarms reading open in 2020": 0.0155,
+      "false alarms, WorldCover tree cover": {
+        "cells": 1721,
+        "read open in 2020": 0.0052,
+        "2021 looks not vegetated": 0.0414
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 87,
+        "read open in 2020": 0.2184,
+        "2021 looks not vegetated": 0.2548
+      },
+      "found clearings": {
+        "cells": 6291,
+        "read open in 2020": 0.1307,
+        "2021 looks not vegetated": 0.1165
+      },
+      "standing forest, no alert": {
+        "cells": 744592,
+        "read open in 2020": 0.0001,
+        "2021 looks not vegetated": 0.0253
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "quiet months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "false alarms": 1943,
+      "false alarms reading open in 2020": 0.0257,
+      "false alarms, WorldCover tree cover": {
+        "cells": 1830,
+        "read open in 2020": 0.0044,
+        "2021 looks not vegetated": 0.0899
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 113,
+        "read open in 2020": 0.3717,
+        "2021 looks not vegetated": 0.4602
+      },
+      "found clearings": {
+        "cells": 3561,
+        "read open in 2020": 0.4591,
+        "2021 looks not vegetated": 0.7182
+      },
+      "standing forest, no alert": {
+        "cells": 519477,
+        "read open in 2020": 0.0001,
+        "2021 looks not vegetated": 0.0524
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "quiet months": [
+        6,
+        7,
+        8,
+        10
+      ],
+      "false alarms": 1024,
+      "false alarms reading open in 2020": 0.002,
+      "false alarms, WorldCover tree cover": {
+        "cells": 1014,
+        "read open in 2020": 0.001,
+        "2021 looks not vegetated": 0.2663
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 10
+      },
+      "found clearings": {
+        "cells": 3664,
+        "read open in 2020": 0.4612,
+        "2021 looks not vegetated": 0.5231
+      },
+      "standing forest, no alert": {
+        "cells": 442752,
+        "read open in 2020": 0.0002,
+        "2021 looks not vegetated": 0.2378
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "quiet months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10,
+        11,
+        12
+      ],
+      "false alarms": 223,
+      "false alarms reading open in 2020": 0.0269,
+      "false alarms, WorldCover tree cover": {
+        "cells": 214,
+        "read open in 2020": 0.014,
+        "2021 looks not vegetated": 0.0445
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 9
+      },
+      "found clearings": {
+        "cells": 1541,
+        "read open in 2020": 0.2511,
+        "2021 looks not vegetated": 0.1304
+      },
+      "standing forest, no alert": {
+        "cells": 138072,
+        "read open in 2020": 0.0002,
+        "2021 looks not vegetated": 0.0284
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "quiet months": [
+        2,
+        3,
+        4,
+        5,
+        12
+      ],
+      "false alarms": 1355,
+      "false alarms reading open in 2020": 0.0605,
+      "false alarms, WorldCover tree cover": {
+        "cells": 978,
+        "read open in 2020": 0.0123,
+        "2021 looks not vegetated": 0.0853
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 377,
+        "read open in 2020": 0.1857,
+        "2021 looks not vegetated": 0.245
+      },
+      "found clearings": {
+        "cells": 3753,
+        "read open in 2020": 0.4135,
+        "2021 looks not vegetated": 0.8034
+      },
+      "standing forest, no alert": {
+        "cells": 555859,
+        "read open in 2020": 0.001,
+        "2021 looks not vegetated": 0.0515
+      }
+    },
+    {
+      "site": "congo-basin",
+      "quiet months": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        10,
+        11,
+        12
+      ],
+      "false alarms": 9866,
+      "false alarms reading open in 2020": 0.0,
+      "false alarms, WorldCover tree cover": {
+        "cells": 9865,
+        "read open in 2020": 0.0,
+        "2021 looks not vegetated": 0.0213
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 1
+      },
+      "found clearings": {
+        "cells": 1096,
+        "read open in 2020": 0.0,
+        "2021 looks not vegetated": 0.0415
+      },
+      "standing forest, no alert": {
+        "cells": 1157311,
+        "read open in 2020": 0.0,
+        "2021 looks not vegetated": 0.0217
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "quiet months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12
+      ],
+      "false alarms": 3353,
+      "false alarms reading open in 2020": 0.0009,
+      "false alarms, WorldCover tree cover": {
+        "cells": 1560,
+        "read open in 2020": 0.0,
+        "2021 looks not vegetated": 0.2124
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 1793,
+        "read open in 2020": 0.0017,
+        "2021 looks not vegetated": 0.3546
+      },
+      "found clearings": {
+        "cells": 4959,
+        "read open in 2020": 0.1192,
+        "2021 looks not vegetated": 0.492
+      },
+      "standing forest, no alert": {
+        "cells": 804964,
+        "read open in 2020": 0.0,
+        "2021 looks not vegetated": 0.1737
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "quiet months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "false alarms": 785,
+      "false alarms reading open in 2020": 0.0127,
+      "false alarms, WorldCover tree cover": {
+        "cells": 750,
+        "read open in 2020": 0.0027,
+        "2021 looks not vegetated": 0.2499
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 35,
+        "read open in 2020": 0.2286,
+        "2021 looks not vegetated": 0.5796
+      },
+      "found clearings": {
+        "cells": 4343,
+        "read open in 2020": 0.5671,
+        "2021 looks not vegetated": 0.7067
+      },
+      "standing forest, no alert": {
+        "cells": 436996,
+        "read open in 2020": 0.0,
+        "2021 looks not vegetated": 0.2021
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "quiet months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "false alarms": 1994,
+      "false alarms reading open in 2020": 0.0186,
+      "false alarms, WorldCover tree cover": {
+        "cells": 1881,
+        "read open in 2020": 0.0021,
+        "2021 looks not vegetated": 0.1712
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 113,
+        "read open in 2020": 0.292,
+        "2021 looks not vegetated": 0.3518
+      },
+      "found clearings": {
+        "cells": 2148,
+        "read open in 2020": 0.5126,
+        "2021 looks not vegetated": 0.5651
+      },
+      "standing forest, no alert": {
+        "cells": 380280,
+        "read open in 2020": 0.0002,
+        "2021 looks not vegetated": 0.0664
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "quiet months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "false alarms": 627,
+      "false alarms reading open in 2020": 0.0191,
+      "false alarms, WorldCover tree cover": {
+        "cells": 597,
+        "read open in 2020": 0.0101,
+        "2021 looks not vegetated": 0.1472
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 30,
+        "read open in 2020": 0.2,
+        "2021 looks not vegetated": 0.2013
+      },
+      "found clearings": {
+        "cells": 1302,
+        "read open in 2020": 0.4209,
+        "2021 looks not vegetated": 0.5888
+      },
+      "standing forest, no alert": {
+        "cells": 154514,
+        "read open in 2020": 0.0007,
+        "2021 looks not vegetated": 0.0402
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "quiet months": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "false alarms": 2156,
+      "false alarms reading open in 2020": 0.0292,
+      "false alarms, WorldCover tree cover": {
+        "cells": 1094,
+        "read open in 2020": 0.0027,
+        "2021 looks not vegetated": 0.0521
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 1062,
+        "read open in 2020": 0.0565,
+        "2021 looks not vegetated": 0.1273
+      },
+      "found clearings": {
+        "cells": 2439,
+        "read open in 2020": 0.0816,
+        "2021 looks not vegetated": 0.0577
+      },
+      "standing forest, no alert": {
+        "cells": 448200,
+        "read open in 2020": 0.0002,
+        "2021 looks not vegetated": 0.0284
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "quiet months": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        11
+      ],
+      "false alarms": 2649,
+      "false alarms reading open in 2020": 0.0106,
+      "false alarms, WorldCover tree cover": {
+        "cells": 731,
+        "read open in 2020": 0.0014,
+        "2021 looks not vegetated": 0.0567
+      },
+      "false alarms, WorldCover not tree cover": {
+        "cells": 1918,
+        "read open in 2020": 0.0141,
+        "2021 looks not vegetated": 0.1205
+      },
+      "found clearings": {
+        "cells": 2031,
+        "read open in 2020": 0.035,
+        "2021 looks not vegetated": 0.1284
+      },
+      "standing forest, no alert": {
+        "cells": 500294,
+        "read open in 2020": 0.0001,
+        "2021 looks not vegetated": 0.0396
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

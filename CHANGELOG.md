@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **False-alarm looks.** `understory-false-alarm-looks` checks the
+  watch's false alarms in Sentinel-2's 2020 and 2021 scene class, split
+  by WorldCover class, against a prediction committed first (whitepaper
+  section 4.76, finding 77). All three parts held, (a) at 11 of 12
+  sites. The "two maps, no images" limitation is rewritten. The recipe
+  is now section 4.77.
 - **Second validation pass.** Reran the three newest studies from the
   public sources (identical results), recomputed about 135 numbers in
   the whitepaper from their results files and corrected the 15 that

@@ -37,7 +37,7 @@ changed, and four numbers in sections 4.70–4.72 moved by a point or
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.76.
+can start with the recipe in section 4.77.
 
 ## Abstract
 
@@ -476,6 +476,13 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     points below Hansen's in 64 of 66 site and setting pairs; the two
     exceptions are a site where Hansen precision is 10 % and leaf-off
     months that the scene class reads as bare (section 4.75).
+77. Sentinel-2's images agree with the loss map about the watch's false
+    alarms. At eleven sites 0.1–6 % of them read open in 2020, and
+    0–1.4 % of those on WorldCover tree cover, while the watch's real
+    clearings read open 25–57 % of the time where the scene class sees
+    clearing well. The exception is false alarms off WorldCover tree
+    cover, 19–37 % of which read open at six sites, but they are 4–28 %
+    of those sites' false alarms (section 4.76).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -5397,9 +5404,92 @@ measure a watch's false alarms. The result is
 `results/public-coherence/optical-label-sensitivity.json`, written by
 `understory-optical-label-sensitivity`.
 
-### 4.76 Putting it together: a recipe, and what each choice costs
+### 4.76 Do Sentinel-2 images explain the watch's false alarms?
 
-Sections 4.1–4.75 each answered one question. Together they give a recipe
+Sections 4.50 and 4.51 found that the 1 % watch's false alarms crowd into
+a few square kilometres and often sit where ESA WorldCover 2020 maps
+something other than tree cover, and section 7 lists as a limitation
+that we never looked at those cells in images. Here we look, with the
+Sentinel-2 scene class already read for sections 4.66 to 4.75 [REAL].
+A false alarm is an alert of section 4.19's watch on forest Hansen
+records no loss on from 2001 to 2023. We say a cell reads open in 2020
+when it has at least two land looks in the site's quiet months (the
+months of section 4.73 in which at most 5 % of the forest the watch did
+not alert on reads not vegetated) and at least half of them read not
+vegetated. We split each site's false alarms by whether WorldCover maps
+them as tree cover, and compare them with the clearings the watch found
+and with standing forest it did not alert on. Before the run we
+committed a prediction: (a) at 8 or more of the 12 sites, false alarms
+would read open in 2020 at least three times as often as standing
+forest without an alert; (b) at no more than 3 sites would more than
+half of the false alarms read open; (c) at every site with at least 30
+false alarms in each WorldCover group, those WorldCover does not map as
+tree cover would read open more often than those it does.
+
+| Site | False alarms | Read open in 2020: all false alarms | On WorldCover tree cover | False alarms off tree cover (share) | Of those, read open | Found clearings read open | Standing forest, no alert, read open | 2021 looks not vegetated: false alarms on tree cover / standing forest |
+|---|---|---|---|---|---|---|---|---|
+| Pará, Brazil | 1,808 | 1.6 % | 0.5 % | 87 (5 %) | 22 % | 13 % | 0.01 % | 4 % / 3 % |
+| Oregon Coast Range | 1,943 | 2.6 % | 0.4 % | 113 (6 %) | 37 % | 46 % | 0.01 % | 9 % / 5 % |
+| Virginia | 1,024 | 0.2 % | 0.1 % | 10 (1 %) | too few | 46 % | 0.02 % | 27 % / 24 % |
+| Riau, Sumatra | 223 | 2.7 % | 1.4 % | 9 (4 %) | too few | 25 % | 0.02 % | 4 % / 3 % |
+| Central Kalimantan | 1,355 | 6.0 % | 1.2 % | 377 (28 %) | 19 % | 41 % | 0.10 % | 9 % / 5 % |
+| Congo basin, DR Congo | 9,866 | 0 % | 0 % | 1 (0 %) | too few | 0 % | 0 % | 2 % / 2 % |
+| Chiquitania, Bolivia | 3,353 | 0.1 % | 0 % | 1,793 (53 %) | 0.2 % | 12 % | under 0.01 % | 21 % / 17 % |
+| Alberta, boreal | 785 | 1.3 % | 0.3 % | 35 (4 %) | 23 % | 57 % | under 0.01 % | 25 % / 20 % |
+| Sweden, boreal | 1,994 | 1.9 % | 0.2 % | 113 (6 %) | 29 % | 51 % | 0.02 % | 17 % / 7 % |
+| Georgia, pine | 627 | 1.9 % | 1.0 % | 30 (5 %) | 20 % | 42 % | 0.07 % | 15 % / 4 % |
+| Mosquitia, Honduras | 2,156 | 2.9 % | 0.3 % | 1,062 (49 %) | 5.7 % | 8 % | 0.02 % | 5 % / 3 % |
+| Petén, Guatemala | 2,649 | 1.1 % | 0.1 % | 1,918 (72 %) | 1.4 % | 4 % | 0.01 % | 6 % / 4 % |
+
+What this shows:
+
+- **To the images, almost every false alarm is closed canopy.** At the
+  eleven sites where anything reads open, 0.1–6 % of false alarms read
+  open in 2020, and 0–1.4 % of those on WorldCover tree cover. Where the
+  scene class sees clearings well (the watch's found clearings read
+  open 25–57 % of the time in Oregon, Virginia, Riau, Central
+  Kalimantan, Alberta, Sweden and Georgia), false alarms read open
+  0.2–6 % of the time. The false-alarm rates in this paper are not
+  inflated by open land that Hansen's loss map misses.
+- **The false alarms off tree cover are the exception, and a small one
+  at most sites.** At the six sites with at least 30 of them where
+  found clearings read open at least 13 % of the time (Pará, Oregon,
+  Central Kalimantan, Alberta, Sweden, Georgia), 19–37 % of them read
+  open, close to the 13–57 % of real clearings. There the images agree
+  with WorldCover: these cells were open land inside Hansen's forest.
+  But they are only 4–28 % of those sites' false alarms.
+- **Where most false alarms sit off tree cover, the images cannot
+  settle it.** In the Chiquitania, the Mosquitia and Petén, 49–72 % of
+  false alarms are on land WorldCover does not map as tree cover, but
+  in quiet months even the watch's real clearings read open only 4–12 %
+  of the time, so a closed-looking false alarm there says little. In
+  the Congo basin no cell reads open at all, clearings included.
+- **A year later the false alarms look a little less green than
+  standing forest.** Their 2021 looks read not vegetated 1.0–3.7 times
+  as often as standing forest's, most in Georgia (15 % against 4 %) and
+  Sweden (17 % against 7 %). Hansen records no loss on these cells
+  through 2023, so this is not later clearing; thinning or damage below
+  Hansen's threshold is one candidate, which we have not checked.
+- **Prediction.** (a) held at 11 of 12 sites; the Congo basin, where no
+  cell reads open, failed. (b) held: no site comes near half, the most
+  is 6 %. (c) held at all 9 sites that have 30 false alarms in each
+  group.
+
+**What it means.** For most of the twelve forests, the watch's false
+alarms are what they are called: Sentinel-2 sees standing canopy where
+the radar alerted. That rules out one excuse, that the radar sees
+clearing the loss map missed, and points the work back at the radar:
+section 4.50's hotspots and section 4.53's winter mask are where false
+alarms can be cut. Only where WorldCover and Hansen disagree, and the
+scene class can see clearing at all, do the images back the radar.
+The scene class reads the canopy top at 60 m, so selective logging
+or damage below the canopy would not show. The result is
+`results/public-coherence/false-alarm-looks.json`, written by
+`understory-false-alarm-looks`.
+
+### 4.77 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.76 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -5790,9 +5880,13 @@ breaks, before anyone commits to hardware.
   section 4.65 real 2020 cloud, as Sentinel-2's scene classification
   marks it; thin cloud and haze that the classification misses are
   not counted.
-- **Two maps, no images.** Section 4.51 finds that many false alarms
-  sit where Hansen and WorldCover disagree, but we did not check those
-  cells on images, so we cannot say which map is right there. The
+- **Two maps, coarse images.** Section 4.51 finds that many false alarms
+  sit where Hansen and WorldCover disagree. Section 4.76 checks them in
+  Sentinel-2's 60 m scene class: where it can see clearing, those cells
+  read open about as often as real clearings, but in the Chiquitania,
+  the Mosquitia, Petén and the Congo basin the scene class rarely reads
+  even real clearings as open, so it cannot say which map is right
+  there, and nothing below the canopy shows at all. The
   winter radar of section 4.53 agrees with WorldCover on many of them,
   which is a third opinion, not a check. The
   causes of the hotspots in section 4.50 are not measured, and whether
