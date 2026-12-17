@@ -698,6 +698,11 @@ earlier seasons.
     Sweden and Alberta most looks on 75–94 % of those on clearing read
     not vegetated, against 0–14 % of false alarms, but in Pará's wet
     season one in 1,341 did (`next-year-look.json`).
+87. **The optical check stays open a year in the north, not in the
+    tropics.** On every clear look of 2021 the majority rule scored
+    0.88–0.94 in five northern forests but 0.77 in Pará and 0.73 in the
+    Chiquitania; months picked without labels gained most in the
+    Chiquitania and lost up to 0.13 elsewhere (`season-window.json`).
 
 ## What this means for the detector
 
