@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Season window.** `understory-season-window` picks the months to
+  trust the Sentinel-2 scene class from 2020 looks without labels and
+  tests them, and all of 2021, on every 2020 watch alert, against a
+  prediction committed first (whitepaper section 4.72, finding 73,
+  lesson 47). The recipe is now section 4.73.
 - **Next-year look.** `understory-next-year-look` reads Sentinel-2's
   scene classes for January to June 2021 and judges the 2020 watch
   alerts that had no clear 2020 look, against a prediction committed
