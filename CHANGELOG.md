@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Next-year look.** `understory-next-year-look` reads Sentinel-2's
+  scene classes for January to June 2021 and judges the 2020 watch
+  alerts that had no clear 2020 look, against a prediction committed
+  first (whitepaper section 4.71, finding 72, lesson 46). `s2_cloud`'s
+  `site_days` and `site_scene` take a year and a set of months. The
+  recipe is now section 4.72.
 - **Grade choice.** `understory-grade-choice` draws 25 to 200 real
   labelled alerts at each site and keeps the combined grade only if it
   sorts the draw better than the scene class, against a prediction

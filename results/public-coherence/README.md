@@ -693,6 +693,11 @@ earlier seasons.
     grade sorts 25 hand-checked alerts better lost at most 0.016 in
     area under the curve on average, against 0.15 for always combining
     (`grade-choice.json`).
+86. **Hidden alerts get a clear look the next spring.** 97–100 % of the
+    alerts with no clear 2020 look had one by June 2021; in Oregon,
+    Sweden and Alberta most looks on 75–94 % of those on clearing read
+    not vegetated, against 0–14 % of false alarms, but in Pará's wet
+    season one in 1,341 did (`next-year-look.json`).
 
 ## What this means for the detector
 

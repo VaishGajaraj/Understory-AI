@@ -191,19 +191,26 @@ def add_day(day: np.ndarray, month: int, clear: np.ndarray, seen: np.ndarray) ->
 
 
 def site_days(
-    site: Site, counter: dict[str, int] | None = None
+    site: Site,
+    counter: dict[str, int] | None = None,
+    *,
+    year: int = YEAR,
+    months: tuple[int, ...] | None = None,
 ) -> Iterator[tuple[int, np.ndarray]]:
-    """Each 2020 acquisition day's SCL over a site (all squares merged), with its month (0-11).
+    """Each acquisition day's SCL over a site (all squares merged), with its month (0-11).
 
+    ``months`` (1-12) keeps only acquisitions in those months of ``year``.
     ``counter["used"]`` counts the products that opened; a product that will
     not open is skipped and logged.
     """
-    found = dict(square_products(sq) for sq in site_squares(site))
+    found = dict(square_products(sq, year) for sq in site_squares(site))
     for square, products in found.items():
         log.info("%s: square %s, %d products", site.name, square, len(products))
         if not products:
-            raise RuntimeError(f"no 2020 Level-2A products for square {square}")
+            raise RuntimeError(f"no {year} Level-2A products for square {square}")
     names = sorted({n for products in found.values() for n in products}, key=sensing_date)
+    if months is not None:
+        names = [n for n in names if int(sensing_date(n)[4:6]) in months]
     log.info("%s: %d squares, %d products", site.name, len(found), len(names))
     counter = counter if counter is not None else {}
     counter["used"] = 0
@@ -257,8 +264,18 @@ def add_scene(day: np.ndarray, month: int, vegetated: np.ndarray, bare: np.ndarr
     bare[month] += (day == NOT_VEGETATED).astype(np.uint8)
 
 
-def site_scene(site: Site, cache: Path = SCENE_CACHE) -> dict[str, Any]:
-    """Monthly counts of vegetation and not-vegetated looks per cell, cached as ``<site>.npz``."""
+def site_scene(
+    site: Site,
+    cache: Path = SCENE_CACHE,
+    *,
+    year: int = YEAR,
+    months: tuple[int, ...] | None = None,
+) -> dict[str, Any]:
+    """Monthly counts of vegetation and not-vegetated looks per cell, cached as ``<site>.npz``.
+
+    Months left out by ``months`` stay at zero; use a separate ``cache`` for
+    another year or set of months.
+    """
     path = cache / f"{site.name}.npz"
     if path.exists():
         data = np.load(path)
@@ -270,7 +287,7 @@ def site_scene(site: Site, cache: Path = SCENE_CACHE) -> dict[str, Any]:
     vegetated = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
     bare = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
     counter: dict[str, int] = {}
-    for month, day in site_days(site, counter):
+    for month, day in site_days(site, counter, year=year, months=months):
         add_scene(day, month, vegetated, bare)
     _save(path, vegetated=vegetated, bare=bare, products=counter["used"])
     return {"vegetated": vegetated, "bare": bare, "products": counter["used"]}
