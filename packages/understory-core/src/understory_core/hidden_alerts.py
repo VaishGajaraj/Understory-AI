@@ -10,7 +10,7 @@ module asks two questions about them:
 1. Is that a season effect? Fall alerts are the ones the sky hides, and
    fall alerts may simply be likelier clearings. Comparing hidden and
    visible alerts within the fall season alone takes the season out.
-2. Can the radar data's own decay grade (section 4.62, a longer fitted
+2. Can the radar data's own decay grade (section 4.59, a longer fitted
    decay time ``tau`` means a likelier clearing) sort the hidden
    alerts, so an analyst without an optical look still has a ranking?
 
@@ -141,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
                 "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
                 "hidden": "no Sentinel-2 look with SCL 4, 5 or 6 in any month of 2020 after the "
                 "alert's season ends (sections 4.65 and 4.66)",
-                "grade": "fitted decay time tau in the alert's season (section 4.62)",
+                "grade": "fitted decay time tau in the alert's season (section 4.59)",
                 "min cells for an AUC": MIN_CELLS,
                 "sites": rows,
                 "sources": {**SOURCES, "cloud": SOURCE},

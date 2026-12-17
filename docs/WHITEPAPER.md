@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.67.
+can start with the recipe in section 4.68.
 
 ## Abstract
 
@@ -409,6 +409,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     alerts raised at the end of November had one in December at only
     2 % in Sweden, 10 % in Alberta, 27 % in Riau and 53 % in Pará
     (section 4.66).
+68. The alerts the sky hides are often the best ones. Alerts with no
+    clear Sentinel-2 look before the year ended were on 2020 clearing
+    at 99 % in Pará, 100 % in Alberta and 92 % in Riau, against 73 %,
+    79 % and 86 % for the alerts an analyst could check. On hidden
+    alerts the decay-time grade scored 0.88–0.95 where it works
+    (section 4.67).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -721,6 +727,10 @@ What the real data has taught so far is mostly not obvious:
     November wait longest for a clear image, in the boreal north most
     of all; that is where a radar-only check matters most
     (section 4.66).
+42. **Do not park the alerts the sky hides.** In Pará, Alberta, Riau
+    and Central Kalimantan they are more often real than the alerts a
+    clear image can check; send them as radar-only alerts, ranked by
+    decay time where that grade works (section 4.67).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4614,9 +4624,86 @@ chance here is December. The result is
 `results/public-coherence/optical-wait.json`, written by
 `understory-optical-wait`.
 
-### 4.67 Putting it together: a recipe, and what each choice costs
+### 4.67 Are the alerts the sky hides worth checking another way?
 
-Sections 4.1–4.66 each answered one question. Together they give a recipe
+Section 4.66 found that some alerts get no clear Sentinel-2 look before
+the year ends, most of them fall alerts in the boreal forest and the
+wet tropics. Its counts also hinted that those hidden alerts are more
+often real than the rest. If so, an analyst who waits for a clear image
+before acting would set aside the watch's best alerts. We split every
+alert at the twelve sites into hidden (no clear Sentinel-2 look over
+its cell in any month of 2020 after its season ended) and visible, and
+asked two things [REAL]. First, is the difference just the season, as
+the hidden alerts are mostly fall alerts? Comparing hidden and visible
+alerts within the fall alone takes the season out. Second, can section
+4.59's decay-time grade, which needs no image, rank the hidden alerts?
+Before the run we committed a prediction: (a) within fall alerts,
+hidden and visible alerts would be on 2020 clearing at shares within
+10 points of each other at every site with at least 30 of each; (b) on
+hidden alerts, the decay-time grade's area under the curve would be
+within 0.1 of its value over all alerts at every site with at least
+30 hidden alerts of each kind.
+
+| Site | Hidden alerts (share of all alerts) | On 2020 clearing: hidden / visible alerts | Fall alerts only: hidden / visible | Decay-time grade, area under the curve: hidden / all alerts |
+|---|---|---|---|---|
+| Pará, Brazil | 1,355 (17 %) | 99 % / 73 % | 99 % / 100 % | too few false alarms / 0.93 |
+| Alberta, boreal | 1,465 (29 %) | 100 % / 79 % | 100 % / 90 % | too few false alarms / 0.74 |
+| Riau, Sumatra | 377 (21 %) | 92 % / 86 % | 92 % / 89 % | 0.91 / 0.83 |
+| Central Kalimantan | 620 (12 %) | 85 % / 72 % | 85 % / 90 % | 0.88 / 0.77 |
+| Oregon Coast Range | 433 (8 %) | 71 % / 64 % | 71 % / 70 % | 0.95 / 0.85 |
+| Sweden, boreal | 1,238 (30 %) | 68 % / 45 % | 68 % / too few | 0.94 / 0.76 |
+| Mosquitia, Honduras | 342 (7 %) | 46 % / 54 % | 46 % / 35 % | 0.48 / 0.48 |
+| Petén, Guatemala | 226 (5 %) | 34 % / 44 % | 35 % / 20 % | 0.53 / 0.55 |
+| Congo basin, DR Congo | 156 (1 %) | 0 % / 10 % | 0 % / 1 % | no clearings / 0.51 |
+
+Virginia (8 hidden alerts), the Chiquitania (5) and Georgia (none)
+are left out. "Too few" means fewer than 30: Pará had 14 hidden false
+alarms, Alberta 2, and Sweden 22 visible fall alerts.
+
+What this shows:
+
+- **Where the sky hides alerts most, the hidden ones are the most
+  real.** Hidden alerts were more often on 2020 clearing than visible
+  ones at six of nine sites, by 6 to 26 points: Pará 99 % against
+  73 %, Alberta 100 % against 79 %, Sweden 68 % against 45 %. In
+  Mosquitia, Petén and the Congo basin they were less often real.
+- **Mostly the season, but not only.** Prediction (a) held at five of
+  eight sites: within the fall, hidden and visible alerts were within
+  5 points in Pará, Oregon, Riau, Central Kalimantan and the Congo
+  basin. Fall alerts are simply the watch's most reliable at many
+  sites: in Pará 100 % of fall alerts were real against 46 % of spring
+  ones, and fall was the best season at six of twelve sites. The
+  prediction failed in Alberta (100 % against 90 %, just over 10
+  points), Mosquitia (46 % against 35 %) and Petén (35 % against
+  20 %). At all three the hidden fall alerts were the more real ones,
+  so in Central America, where fall alerts are the weakest, the cloudy
+  cells pick out the better ones.
+- **The decay-time grade ranks hidden alerts at least as well as the
+  rest.** Prediction (b) held at three of six sites (Riau, Mosquitia,
+  Petén). It failed at the other three in the good direction: on
+  hidden alerts the grade scored 0.95 in Oregon, 0.94 in Sweden and
+  0.88 in Central Kalimantan, against 0.85, 0.76 and 0.77 over all
+  alerts. Where the grade fails over all alerts (Mosquitia and Petén,
+  near a coin toss), it fails on the hidden ones too.
+
+**What it means.** An alert service that holds alerts until a clear
+image confirms them would set aside its most reliable alerts in Pará,
+Alberta, Riau and Central Kalimantan, the very places where section
+4.66 found the longest wait. A better rule is to send hidden alerts as
+radar-only alerts, marked as such, and to rank them by decay time where
+section 4.59's grade works; in Pará and Alberta there is little to rank,
+as 99–100 % of hidden alerts were real. In Mosquitia and Petén neither
+an image nor the grade helps, and only a third to a half of hidden
+alerts are real. Two limits. The labels come from Landsat (Hansen et
+al.), which saw these clearings on some clear look, before the alert or
+in 2021, so a hidden alert's label is not itself hidden. And Sentinel-2
+looks were counted only after the alert's season and only to 31
+December 2020. The result is `results/public-coherence/hidden-alerts.json`,
+written by `understory-hidden-alerts`.
+
+### 4.68 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.67 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4669,6 +4756,7 @@ step measured on the twelve sites [REAL]:
 | Which half to check | In timber, pine and boreal tiles check the high decay-time grade; elsewhere cut the budget | High grade 6–19 points more real than a cut budget with as many alerts at 11 of 13 tiles where the grade works, and finds more at 12 | Worse where the grade fails (Mato Grosso 49 % real against 66 %, the Chiquitania 53 % against 69 %); in Sabah a cut budget is 8 points better | 4.64 |
 | Checking labels under cloud | Check the year's labels on that year's Sentinel-2 images, with one clear look before mid-year and one after | At least 99.8 % of label cells visible at all twelve sites; recall at 0.1 % within half a point of a cloud-free check | A clear look every month only for 2–23 % of label cells in the wet tropics and boreal forest; snow hides Alberta's winter | 4.65 |
 | Confirming alerts on optical images | Look for a clear Sentinel-2 image in the month after each alert | 83–100 % of spring and summer alerts have one at eleven of twelve sites | Fall alerts wait on December: 2 % have a clear look in Sweden, 10 % in Alberta, 27 % in Riau | 4.66 |
+| Alerts with no clear image | Send them as radar-only alerts, ranked by decay time where that grade works | 92–100 % real in Pará, Alberta and Riau; the grade scores 0.88–0.95 on them in Oregon, Riau, Central Kalimantan and Sweden | In Mosquitia and Petén only a third to a half are real and the grade cannot rank them | 4.67 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

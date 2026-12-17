@@ -1,0 +1,634 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "hidden": "no Sentinel-2 look with SCL 4, 5 or 6 in any month of 2020 after the alert's season ends (sections 4.65 and 4.66)",
+  "grade": "fitted decay time tau in the alert's season (section 4.59)",
+  "min cells for an AUC": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "all alerts": {
+        "alerts on 2020 clearing": 6291,
+        "false alarms": 1808,
+        "share on 2020 clearing": 0.7768,
+        "tau AUC, clearing above false alarm": 0.926
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 1341,
+        "false alarms": 14,
+        "share on 2020 clearing": 0.9897,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 4950,
+        "false alarms": 1794,
+        "share on 2020 clearing": 0.734,
+        "tau AUC, clearing above false alarm": 0.912
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 1341,
+        "false alarms": 11,
+        "share on 2020 clearing": 0.9919,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 1530,
+        "false alarms": 1,
+        "share on 2020 clearing": 0.9993,
+        "tau AUC, clearing above false alarm": null
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 1153,
+          "false alarms": 1364,
+          "share on 2020 clearing": 0.4581
+        },
+        "summer": {
+          "alerts on 2020 clearing": 2267,
+          "false alarms": 432,
+          "share on 2020 clearing": 0.8399
+        },
+        "fall": {
+          "alerts on 2020 clearing": 2871,
+          "false alarms": 12,
+          "share on 2020 clearing": 0.9958
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "all alerts": {
+        "alerts on 2020 clearing": 3561,
+        "false alarms": 1943,
+        "share on 2020 clearing": 0.647,
+        "tau AUC, clearing above false alarm": 0.847
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 309,
+        "false alarms": 124,
+        "share on 2020 clearing": 0.7136,
+        "tau AUC, clearing above false alarm": 0.948
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 3252,
+        "false alarms": 1819,
+        "share on 2020 clearing": 0.6413,
+        "tau AUC, clearing above false alarm": 0.838
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 309,
+        "false alarms": 124,
+        "share on 2020 clearing": 0.7136,
+        "tau AUC, clearing above false alarm": 0.948
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 918,
+        "false alarms": 390,
+        "share on 2020 clearing": 0.7018,
+        "tau AUC, clearing above false alarm": 0.867
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 898,
+          "false alarms": 951,
+          "share on 2020 clearing": 0.4857
+        },
+        "summer": {
+          "alerts on 2020 clearing": 1436,
+          "false alarms": 478,
+          "share on 2020 clearing": 0.7503
+        },
+        "fall": {
+          "alerts on 2020 clearing": 1227,
+          "false alarms": 514,
+          "share on 2020 clearing": 0.7048
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "all alerts": {
+        "alerts on 2020 clearing": 3664,
+        "false alarms": 1024,
+        "share on 2020 clearing": 0.7816,
+        "tau AUC, clearing above false alarm": 0.702
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 2,
+        "false alarms": 6,
+        "share on 2020 clearing": 0.25,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 3662,
+        "false alarms": 1018,
+        "share on 2020 clearing": 0.7825,
+        "tau AUC, clearing above false alarm": 0.704
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 2,
+        "false alarms": 6,
+        "share on 2020 clearing": 0.25,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 1340,
+        "false alarms": 133,
+        "share on 2020 clearing": 0.9097,
+        "tau AUC, clearing above false alarm": 0.713
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 1121,
+          "false alarms": 503,
+          "share on 2020 clearing": 0.6903
+        },
+        "summer": {
+          "alerts on 2020 clearing": 1201,
+          "false alarms": 382,
+          "share on 2020 clearing": 0.7587
+        },
+        "fall": {
+          "alerts on 2020 clearing": 1342,
+          "false alarms": 139,
+          "share on 2020 clearing": 0.9061
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "all alerts": {
+        "alerts on 2020 clearing": 1541,
+        "false alarms": 223,
+        "share on 2020 clearing": 0.8736,
+        "tau AUC, clearing above false alarm": 0.831
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 347,
+        "false alarms": 30,
+        "share on 2020 clearing": 0.9204,
+        "tau AUC, clearing above false alarm": 0.914
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 1194,
+        "false alarms": 193,
+        "share on 2020 clearing": 0.8609,
+        "tau AUC, clearing above false alarm": 0.814
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 342,
+        "false alarms": 30,
+        "share on 2020 clearing": 0.9194,
+        "tau AUC, clearing above false alarm": 0.913
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 126,
+        "false alarms": 15,
+        "share on 2020 clearing": 0.8936,
+        "tau AUC, clearing above false alarm": null
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 461,
+          "false alarms": 161,
+          "share on 2020 clearing": 0.7412
+        },
+        "summer": {
+          "alerts on 2020 clearing": 612,
+          "false alarms": 17,
+          "share on 2020 clearing": 0.973
+        },
+        "fall": {
+          "alerts on 2020 clearing": 468,
+          "false alarms": 45,
+          "share on 2020 clearing": 0.9123
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "all alerts": {
+        "alerts on 2020 clearing": 3753,
+        "false alarms": 1355,
+        "share on 2020 clearing": 0.7347,
+        "tau AUC, clearing above false alarm": 0.767
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 529,
+        "false alarms": 91,
+        "share on 2020 clearing": 0.8532,
+        "tau AUC, clearing above false alarm": 0.876
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 3224,
+        "false alarms": 1264,
+        "share on 2020 clearing": 0.7184,
+        "tau AUC, clearing above false alarm": 0.75
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 515,
+        "false alarms": 88,
+        "share on 2020 clearing": 0.8541,
+        "tau AUC, clearing above false alarm": 0.887
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 815,
+        "false alarms": 90,
+        "share on 2020 clearing": 0.9006,
+        "tau AUC, clearing above false alarm": 0.802
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 863,
+          "false alarms": 908,
+          "share on 2020 clearing": 0.4873
+        },
+        "summer": {
+          "alerts on 2020 clearing": 1560,
+          "false alarms": 269,
+          "share on 2020 clearing": 0.8529
+        },
+        "fall": {
+          "alerts on 2020 clearing": 1330,
+          "false alarms": 178,
+          "share on 2020 clearing": 0.882
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "all alerts": {
+        "alerts on 2020 clearing": 1096,
+        "false alarms": 9866,
+        "share on 2020 clearing": 0.1,
+        "tau AUC, clearing above false alarm": 0.51
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 0,
+        "false alarms": 156,
+        "share on 2020 clearing": 0.0,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 1096,
+        "false alarms": 9710,
+        "share on 2020 clearing": 0.1014,
+        "tau AUC, clearing above false alarm": 0.508
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 0,
+        "false alarms": 156,
+        "share on 2020 clearing": 0.0,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 26,
+        "false alarms": 3604,
+        "share on 2020 clearing": 0.0072,
+        "tau AUC, clearing above false alarm": null
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 875,
+          "false alarms": 2608,
+          "share on 2020 clearing": 0.2512
+        },
+        "summer": {
+          "alerts on 2020 clearing": 195,
+          "false alarms": 3498,
+          "share on 2020 clearing": 0.0528
+        },
+        "fall": {
+          "alerts on 2020 clearing": 26,
+          "false alarms": 3760,
+          "share on 2020 clearing": 0.0069
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "all alerts": {
+        "alerts on 2020 clearing": 4959,
+        "false alarms": 3353,
+        "share on 2020 clearing": 0.5966,
+        "tau AUC, clearing above false alarm": 0.416
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 1,
+        "false alarms": 4,
+        "share on 2020 clearing": 0.2,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 4958,
+        "false alarms": 3349,
+        "share on 2020 clearing": 0.5968,
+        "tau AUC, clearing above false alarm": 0.417
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 1,
+        "false alarms": 4,
+        "share on 2020 clearing": 0.2,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 1577,
+        "false alarms": 1311,
+        "share on 2020 clearing": 0.5461,
+        "tau AUC, clearing above false alarm": 0.051
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 1077,
+          "false alarms": 1577,
+          "share on 2020 clearing": 0.4058
+        },
+        "summer": {
+          "alerts on 2020 clearing": 2304,
+          "false alarms": 461,
+          "share on 2020 clearing": 0.8333
+        },
+        "fall": {
+          "alerts on 2020 clearing": 1578,
+          "false alarms": 1315,
+          "share on 2020 clearing": 0.5455
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "all alerts": {
+        "alerts on 2020 clearing": 4343,
+        "false alarms": 785,
+        "share on 2020 clearing": 0.8469,
+        "tau AUC, clearing above false alarm": 0.74
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 1463,
+        "false alarms": 2,
+        "share on 2020 clearing": 0.9986,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 2880,
+        "false alarms": 783,
+        "share on 2020 clearing": 0.7862,
+        "tau AUC, clearing above false alarm": 0.667
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 1462,
+        "false alarms": 2,
+        "share on 2020 clearing": 0.9986,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 171,
+        "false alarms": 20,
+        "share on 2020 clearing": 0.8953,
+        "tau AUC, clearing above false alarm": null
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 1416,
+          "false alarms": 352,
+          "share on 2020 clearing": 0.8009
+        },
+        "summer": {
+          "alerts on 2020 clearing": 1294,
+          "false alarms": 411,
+          "share on 2020 clearing": 0.7589
+        },
+        "fall": {
+          "alerts on 2020 clearing": 1633,
+          "false alarms": 22,
+          "share on 2020 clearing": 0.9867
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "all alerts": {
+        "alerts on 2020 clearing": 2148,
+        "false alarms": 1994,
+        "share on 2020 clearing": 0.5186,
+        "tau AUC, clearing above false alarm": 0.762
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 847,
+        "false alarms": 391,
+        "share on 2020 clearing": 0.6842,
+        "tau AUC, clearing above false alarm": 0.944
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 1301,
+        "false alarms": 1603,
+        "share on 2020 clearing": 0.448,
+        "tau AUC, clearing above false alarm": 0.69
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 847,
+        "false alarms": 391,
+        "share on 2020 clearing": 0.6842,
+        "tau AUC, clearing above false alarm": 0.944
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 19,
+        "false alarms": 3,
+        "share on 2020 clearing": 0.8636,
+        "tau AUC, clearing above false alarm": null
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 781,
+          "false alarms": 650,
+          "share on 2020 clearing": 0.5458
+        },
+        "summer": {
+          "alerts on 2020 clearing": 501,
+          "false alarms": 950,
+          "share on 2020 clearing": 0.3453
+        },
+        "fall": {
+          "alerts on 2020 clearing": 866,
+          "false alarms": 394,
+          "share on 2020 clearing": 0.6873
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "all alerts": {
+        "alerts on 2020 clearing": 1302,
+        "false alarms": 627,
+        "share on 2020 clearing": 0.675,
+        "tau AUC, clearing above false alarm": 0.843
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 0,
+        "false alarms": 0,
+        "share on 2020 clearing": null,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 1302,
+        "false alarms": 627,
+        "share on 2020 clearing": 0.675,
+        "tau AUC, clearing above false alarm": 0.843
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 0,
+        "false alarms": 0,
+        "share on 2020 clearing": null,
+        "tau AUC, clearing above false alarm": null
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 581,
+        "false alarms": 63,
+        "share on 2020 clearing": 0.9022,
+        "tau AUC, clearing above false alarm": 0.341
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 312,
+          "false alarms": 329,
+          "share on 2020 clearing": 0.4867
+        },
+        "summer": {
+          "alerts on 2020 clearing": 409,
+          "false alarms": 235,
+          "share on 2020 clearing": 0.6351
+        },
+        "fall": {
+          "alerts on 2020 clearing": 581,
+          "false alarms": 63,
+          "share on 2020 clearing": 0.9022
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "all alerts": {
+        "alerts on 2020 clearing": 2439,
+        "false alarms": 2156,
+        "share on 2020 clearing": 0.5308,
+        "tau AUC, clearing above false alarm": 0.482
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 159,
+        "false alarms": 183,
+        "share on 2020 clearing": 0.4649,
+        "tau AUC, clearing above false alarm": 0.476
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 2280,
+        "false alarms": 1973,
+        "share on 2020 clearing": 0.5361,
+        "tau AUC, clearing above false alarm": 0.479
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 159,
+        "false alarms": 183,
+        "share on 2020 clearing": 0.4649,
+        "tau AUC, clearing above false alarm": 0.476
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 365,
+        "false alarms": 675,
+        "share on 2020 clearing": 0.351,
+        "tau AUC, clearing above false alarm": 0.357
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 629,
+          "false alarms": 969,
+          "share on 2020 clearing": 0.3936
+        },
+        "summer": {
+          "alerts on 2020 clearing": 1286,
+          "false alarms": 329,
+          "share on 2020 clearing": 0.7963
+        },
+        "fall": {
+          "alerts on 2020 clearing": 524,
+          "false alarms": 858,
+          "share on 2020 clearing": 0.3792
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "all alerts": {
+        "alerts on 2020 clearing": 2031,
+        "false alarms": 2649,
+        "share on 2020 clearing": 0.434,
+        "tau AUC, clearing above false alarm": 0.55
+      },
+      "hidden alerts": {
+        "alerts on 2020 clearing": 77,
+        "false alarms": 149,
+        "share on 2020 clearing": 0.3407,
+        "tau AUC, clearing above false alarm": 0.531
+      },
+      "visible alerts": {
+        "alerts on 2020 clearing": 1954,
+        "false alarms": 2500,
+        "share on 2020 clearing": 0.4387,
+        "tau AUC, clearing above false alarm": 0.543
+      },
+      "hidden fall alerts": {
+        "alerts on 2020 clearing": 71,
+        "false alarms": 129,
+        "share on 2020 clearing": 0.355,
+        "tau AUC, clearing above false alarm": 0.538
+      },
+      "visible fall alerts": {
+        "alerts on 2020 clearing": 253,
+        "false alarms": 1029,
+        "share on 2020 clearing": 0.1973,
+        "tau AUC, clearing above false alarm": 0.487
+      },
+      "by season": {
+        "spring": {
+          "alerts on 2020 clearing": 661,
+          "false alarms": 887,
+          "share on 2020 clearing": 0.427
+        },
+        "summer": {
+          "alerts on 2020 clearing": 1046,
+          "false alarms": 604,
+          "share on 2020 clearing": 0.6339
+        },
+        "fall": {
+          "alerts on 2020 clearing": 324,
+          "false alarms": 1158,
+          "share on 2020 clearing": 0.2186
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

@@ -672,6 +672,12 @@ earlier seasons.
     summer alerts at eleven of twelve sites, but after only 2 % of fall
     alerts in Sweden, 10 % in Alberta and 27 % in Riau
     (`optical-wait.json`).
+82. **The alerts the sky hides are often the best ones.** Alerts with
+    no clear Sentinel-2 look before the end of 2020 were on 2020
+    clearing at 99 % in Pará, 100 % in Alberta and 92 % in Riau,
+    against 73 %, 79 % and 86 % for the visible ones; the decay-time
+    grade scored 0.88–0.95 on them in Oregon, Riau, Central Kalimantan
+    and Sweden (`hidden-alerts.json`).
 
 ## What this means for the detector
 
