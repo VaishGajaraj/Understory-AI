@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.69.
+can start with the recipe in section 4.70.
 
 ## Abstract
 
@@ -421,6 +421,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     majority of looks after the alert came for 66–90 % of alerts on
     clearing and 4–22 % of false alarms at seven sites. It fails in
     the Congo basin, Mosquitia and Petén (section 4.68).
+70. Radar and optical grade alerts best together where both work. The
+    mean of an alert's rank on the radar decay time and on the
+    Sentinel-2 not-vegetated share scored 0.87–0.95 in Pará, Oregon,
+    Riau and Georgia, 0.03–0.07 above the better one alone; where the
+    radar grade is weak the scene class alone is better (section 4.69).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -742,6 +747,10 @@ What the real data has taught so far is mostly not obvious:
     for it in at least half the clear looks after the alert. That rule
     works even in the Chiquitania, where the radar's own grade fails
     (section 4.68).
+44. **Add the radar grade only where it works.** Averaging two graders
+    helps when both are good and hurts when one is near a coin toss
+    (the Chiquitania loses 0.15). Check the radar grade on a few
+    labelled alerts first (section 4.69).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4796,9 +4805,71 @@ cells of about 90 m. The result is
 `understory-scene-check`; the monthly counts are cached per site under
 `data/scratch/s2-scene/`.
 
-### 4.69 Putting it together: a recipe, and what each choice costs
+### 4.69 Does the radar grade plus the scene class beat either alone?
 
-Sections 4.1–4.68 each answered one question. Together they give a recipe
+Two label-free graders of the watch's alerts are now measured at the
+same sites: the radar's decay time τ in the alert's season (section
+4.59) and the share of Sentinel-2's clear looks after the alert that
+are classed not vegetated (section 4.68). They fail in different
+places. We scored both, and a combined grade, on the same alerts: those
+with a τ value and at least one clear look after their season [REAL].
+The combined grade is the mean of an alert's rank (0 to 1) on the two
+graders among its own site's alerts, so it needs no labels and no
+fitted weights. Before the run we committed a prediction: (a) the
+combined grade would score at least as well as the better single
+grader, less 0.02, at every site; (b) it would beat the better single
+grader by at least 0.02 wherever both score 0.75 or more.
+
+| Site | Radar decay time | Scene not-vegetated share | Combined | Combined minus the better one |
+|---|---|---|---|---|
+| Georgia, pine | 0.84 | 0.86 | 0.92 | +0.07 |
+| Riau, Sumatra | 0.81 | 0.80 | 0.87 | +0.06 |
+| Pará, Brazil | 0.91 | 0.90 | 0.95 | +0.03 |
+| Oregon Coast Range | 0.84 | 0.89 | 0.92 | +0.03 |
+| Sweden, boreal | 0.69 | 0.86 | 0.88 | +0.02 |
+| Alberta, boreal | 0.66 | 0.82 | 0.83 | +0.01 |
+| Central Kalimantan | 0.75 | 0.89 | 0.90 | +0.01 |
+| Petén, Guatemala | 0.54 | 0.62 | 0.60 | −0.02 |
+| Virginia | 0.70 | 0.86 | 0.83 | −0.02 |
+| Congo basin, DR Congo | 0.51 | 0.66 | 0.63 | −0.03 |
+| Mosquitia, Honduras | 0.48 | 0.62 | 0.58 | −0.05 |
+| Chiquitania, Bolivia | 0.42 | 0.92 | 0.77 | −0.15 |
+
+Each column is the area under the curve for telling alerts on 2020
+clearing from false alarms. The radar column differs a little from
+section 4.59's table because only alerts with a clear look after their
+season count here.
+
+What this shows:
+
+- **Two good graders make a better one.** Prediction (b) held at all
+  four sites where both score 0.75 or more: the combined grade gained
+  0.03–0.07 in Pará, Oregon, Riau and Georgia, reaching 0.87–0.95.
+  The two graders see different things (how fast the surface
+  decorrelates, and whether the ground looks bare), so their errors
+  partly cancel.
+- **A weak grader drags a strong one down.** Prediction (a) held at
+  eight of twelve sites. It failed in Virginia (−0.023, just past the
+  0.02 allowed), the Congo basin, Mosquitia and, most of all, the
+  Chiquitania, where averaging in a radar grade that points the wrong
+  way cost 0.15. In Sweden, Alberta and Kalimantan, where the radar
+  grade is middling (0.66–0.75), the combination still did no worse
+  than the scene class.
+- **The scene class is the safer single grader.** It scored at least
+  as well as the radar grade at ten of twelve sites (not Pará and
+  Riau, where the two are within 0.02).
+
+**What it means.** For an alert with a clear look after it, grade by
+the scene class, and add the radar grade where a few labelled alerts
+show it working; we have not yet measured how few are enough for this
+choice (section 4.55 did so for the mask, at about 200). For an alert with no clear look (section 4.67), the radar
+grade is all there is. The result is
+`results/public-coherence/combined-grade.json`, written by
+`understory-combined-grade`.
+
+### 4.70 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.69 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4853,6 +4924,7 @@ step measured on the twelve sites [REAL]:
 | Confirming alerts on optical images | Look for a clear Sentinel-2 image in the month after each alert | 83–100 % of spring and summer alerts have one at eleven of twelve sites | Fall alerts wait on December: 2 % have a clear look in Sweden, 10 % in Alberta, 27 % in Riau | 4.66 |
 | Alerts with no clear image | Send them as radar-only alerts, ranked by decay time where that grade works | 92–100 % real in Pará, Alberta and Riau; the grade scores 0.88–0.95 on them in Oregon, Riau, Central Kalimantan and Sweden | In Mosquitia and Petén only a third to a half are real and the grade cannot rank them | 4.67 |
 | Confirming visible alerts without an analyst | Confirm an alert when Sentinel-2 classes its cell not vegetated in at least half the clear looks after it, never on one look | 66–90 % of alerts on clearing confirmed against 4–14 % of false alarms at six sites; works in the Chiquitania where the radar grade fails | One not-vegetated look comes for half or more of untouched forest; useless in the Congo basin, Mosquitia and Petén | 4.68 |
+| Ranking visible alerts | Rank by the mean of the radar decay-time rank and the scene not-vegetated rank where both work; otherwise by the scene class alone | 0.87–0.95 in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone | Averaging in a weak radar grade costs up to 0.15 (the Chiquitania); needs a few labelled alerts to choose | 4.69 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)

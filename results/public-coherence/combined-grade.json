@@ -1,0 +1,129 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "graders": "radar: fitted decay time tau in the alert's season (section 4.59); scene: share of Sentinel-2 clear land looks after the alert's season classed not vegetated (section 4.68); combined: mean of each alert's rank on the two among the site's scored alerts",
+  "scored alerts": "alerts with a tau value and at least one clear land look after",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "alerts on 2020 clearing": 4948,
+      "false alarms": 1794,
+      "AUC, radar decay time": 0.912,
+      "AUC, scene not-vegetated share": 0.901,
+      "AUC, combined": 0.945
+    },
+    {
+      "site": "oregon-coast-range",
+      "alerts on 2020 clearing": 3251,
+      "false alarms": 1814,
+      "AUC, radar decay time": 0.838,
+      "AUC, scene not-vegetated share": 0.887,
+      "AUC, combined": 0.919
+    },
+    {
+      "site": "eastern-woodland",
+      "alerts on 2020 clearing": 3662,
+      "false alarms": 1017,
+      "AUC, radar decay time": 0.704,
+      "AUC, scene not-vegetated share": 0.857,
+      "AUC, combined": 0.834
+    },
+    {
+      "site": "sumatra-riau",
+      "alerts on 2020 clearing": 1194,
+      "false alarms": 193,
+      "AUC, radar decay time": 0.814,
+      "AUC, scene not-vegetated share": 0.796,
+      "AUC, combined": 0.874
+    },
+    {
+      "site": "central-kalimantan",
+      "alerts on 2020 clearing": 3224,
+      "false alarms": 1259,
+      "AUC, radar decay time": 0.749,
+      "AUC, scene not-vegetated share": 0.89,
+      "AUC, combined": 0.895
+    },
+    {
+      "site": "congo-basin",
+      "alerts on 2020 clearing": 1096,
+      "false alarms": 9710,
+      "AUC, radar decay time": 0.508,
+      "AUC, scene not-vegetated share": 0.664,
+      "AUC, combined": 0.632
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "alerts on 2020 clearing": 4958,
+      "false alarms": 3349,
+      "AUC, radar decay time": 0.417,
+      "AUC, scene not-vegetated share": 0.917,
+      "AUC, combined": 0.766
+    },
+    {
+      "site": "alberta-boreal",
+      "alerts on 2020 clearing": 2769,
+      "false alarms": 765,
+      "AUC, radar decay time": 0.656,
+      "AUC, scene not-vegetated share": 0.822,
+      "AUC, combined": 0.831
+    },
+    {
+      "site": "sweden-boreal",
+      "alerts on 2020 clearing": 1282,
+      "false alarms": 1598,
+      "AUC, radar decay time": 0.687,
+      "AUC, scene not-vegetated share": 0.863,
+      "AUC, combined": 0.881
+    },
+    {
+      "site": "georgia-pine",
+      "alerts on 2020 clearing": 1302,
+      "false alarms": 625,
+      "AUC, radar decay time": 0.843,
+      "AUC, scene not-vegetated share": 0.856,
+      "AUC, combined": 0.922
+    },
+    {
+      "site": "honduras-moskitia",
+      "alerts on 2020 clearing": 2279,
+      "false alarms": 1966,
+      "AUC, radar decay time": 0.478,
+      "AUC, scene not-vegetated share": 0.623,
+      "AUC, combined": 0.575
+    },
+    {
+      "site": "guatemala-peten",
+      "alerts on 2020 clearing": 1952,
+      "false alarms": 2469,
+      "AUC, radar decay time": 0.539,
+      "AUC, scene not-vegetated share": 0.622,
+      "AUC, combined": 0.603
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "scene": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}
