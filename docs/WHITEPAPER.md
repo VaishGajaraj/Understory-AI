@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.71.
+can start with the recipe in section 4.72.
 
 ## Abstract
 
@@ -430,6 +430,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     whichever grade sorts 25 hand-checked alerts better lost at most
     0.016 in area under the curve on average at any site, against 0.15
     for always combining and 0.08 for never combining (section 4.70).
+72. The alerts the sky hides get their clear look the next spring, and
+    in the north it confirms them: 75–94 % of hidden alerts on clearing
+    in Oregon, Sweden and Alberta read not vegetated in most early-2021
+    looks, against 0–14 % of false alarms. In the seasonal tropics the
+    wet season greens cleared ground, so in Pará one in 1,341 did
+    (section 4.71).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -759,6 +765,11 @@ What the real data has taught so far is mostly not obvious:
     better, 25 checked alerts find it nearly every time; when they are
     close, picking wrong costs little. Rare clearing, as in the Congo
     basin, needs more checks (section 4.70).
+46. **Read the scene class in its season.** A late look confirms a
+    hidden alert in temperate and boreal forest once the snow is gone;
+    in winter untouched forest reads bare, and in the wet season of the
+    seasonal tropics cleared ground reads green. Wait for late spring in
+    the north and for the dry season in the tropics (section 4.71).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4941,9 +4952,101 @@ but the mean loss there stayed under 0.01. The result is
 `results/public-coherence/grade-choice.json`, written by
 `understory-grade-choice`.
 
-### 4.71 Putting it together: a recipe, and what each choice costs
+### 4.71 Do the alerts the sky hid get a clear look the next spring, and does it confirm them?
 
-Sections 4.1–4.70 each answered one question. Together they give a recipe
+Section 4.67 found that the alerts with no clear Sentinel-2 look before
+the end of 2020 are often the likeliest clearings, and section 4.68
+that a majority of not-vegetated scene classes after an alert confirms
+it. A hidden alert has no such look in 2020 by definition, so it waits.
+We read the same public archive for January to June 2021, 3,065
+Sentinel-2 products at the twelve sites [REAL], and asked how soon each
+hidden alert's cell gets a clear land look (class 4, vegetation, or 5,
+not vegetated; snow, water, cloud and shadow do not count) and whether
+the majority rule still works on those later looks. For comparison we
+judged the alerts that did have a clear 2020 look on their 2021 looks
+too. Before the run we committed a prediction: (a) under snow, Alberta
+and Sweden would give fewer than half of the hidden alerts a land look
+in January to March, and every other site with at least 30 hidden
+alerts would give at least half; (b) on the hidden alerts' 2021 looks,
+the majority rule would mark at least 20 points more alerts on clearing
+than false alarms at every site with 30 of each; (c) for the visible
+alerts on clearing, the majority share in early 2021 would be at least
+10 points below the 2020 share in Pará, Riau and Central Kalimantan,
+where cleared ground greens over fast, and within 10 points of it
+elsewhere.
+
+| Site | Hidden alerts | With a land look by end of March 2021 | Hidden alerts, not vegetated in at least half the 2021 looks: on clearing / false alarms | Area under the curve | Visible alerts on clearing, same rule: after the alert in 2020 → January to June 2021 | Visible false alarms, same rule |
+|---|---|---|---|---|---|---|
+| Oregon Coast Range | 509 | 96 % | 75 % / 0 % | 0.95 | 72 % → 77 % | 9 % → 4 % |
+| Sweden, boreal | 1,593 | 76 % | 83 % / 14 % | 0.91 | 66 % → 82 % | 5 % → 18 % |
+| Central Kalimantan | 893 | 92 % | 90 % / 48 % | 0.71 | 90 % → 74 % | 14 % → 10 % |
+| Alberta, boreal | 1,576 | 20 % | 94 % / (2 alerts) | — | 72 % → 85 % | 22 % → 19 % |
+| Pará, Brazil | 1,367 | 98 % | 0.07 % / (12 alerts) | — | 72 % → 2 % | 4 % → 0 % |
+| Riau, Sumatra | 472 | 97 % | 3 % / (29 alerts) | — | 33 % → 7 % | 4 % → 1 % |
+| Petén, Guatemala | 313 | 81 % | 42 % / 25 % | 0.59 | 6 % → 5 % | 7 % → 6 % |
+| Mosquitia, Honduras | 456 | 99 % | 3 % / 8 % | 0.46 | 6 % → 0 % | 3 % → 2 % |
+| Congo basin, DR Congo | 159 | 100 % | (no alerts on clearing) / 0 % | — | 1 % → 0 % | 1 % → 0 % |
+| Virginia | 16 | 100 % | — | — | 78 % → 93 % | 14 % → 40 % |
+| Chiquitania, Bolivia | 5 | 100 % | — | — | 87 % → 19 % | 29 % → 1 % |
+| Georgia, pine | 0 | — | — | — | 66 % → 76 % | 7 % → 4 % |
+
+Shares count only alerts with at least one land look in the window; an
+area under the curve needs 30 alerts of each kind with one.
+
+What this shows:
+
+- **Hidden alerts do not stay hidden.** At seven of the nine sites with
+  at least 30 hidden alerts, 81–100 % had a land look by the end of
+  March 2021, and at all nine 97–100 % had one by the end of June.
+  Alberta waits on snow (20 % by March), as predicted; Sweden does not
+  (76 %), so prediction (a) held at eight of nine sites.
+- **In the north the late look confirms them.** In Oregon, Sweden and
+  Alberta 75–94 % of hidden alerts on clearing were not vegetated in
+  most of their 2021 looks, against 0–14 % of false alarms, with an
+  area under the curve of 0.91–0.95: as good as or better than the
+  2020 check on visible alerts there. In Central Kalimantan the gap is
+  smaller (90 % against 48 %). Prediction (b) held at three of the five
+  sites with enough of each kind; it failed in Mosquitia and Petén,
+  where the scene class does not work in 2020 either (section 4.68).
+- **In the seasonal tropics the wet season hides clearing in plain
+  sight.** In Pará 1,341 hidden alerts on 2020 clearing had a land look
+  in early 2021, and one of them was mostly classed not vegetated. The
+  same rule that confirmed 72 % of Pará's visible clearings after the
+  alert confirmed 2 % of them in January to June 2021, and the
+  Chiquitania fell from 87 % to 19 %. The month-by-month shares in the
+  result file show why: on Pará's 2020 clearings 51–79 % of land looks
+  were not vegetated from August to November 2020 and 1–20 % from
+  January to June 2021. Cleared ground that has turned to pasture or
+  regrowth most likely reads as vegetation once the rains come. Prediction (c) held in Pará,
+  Riau and Kalimantan, as predicted, but missed the Chiquitania, which
+  has the same dry season.
+- **Winter makes untouched forest look bare.** Prediction (c) also
+  failed in the other direction: in Virginia, Alberta, Sweden and
+  Georgia more visible clearings read not vegetated in early 2021 than
+  in 2020, and in winter so did untouched forest. In January to March 2021
+  71–78 % of land looks on Virginia's stable forest were classed not
+  vegetated, 48–81 % in Alberta and 95 % in Sweden's January; in May
+  and June every site was at about 7 % or below. Virginia's false alarms
+  rose from 14 % to 40 % under the pooled rule. Prediction (c) held at
+  seven of twelve sites.
+
+**What it means.** An alert that the sky hid is not lost: in most
+forests the next few months give it a clear look. Whether that look can
+confirm it depends on the season more than on the alert. In temperate
+and boreal forest a look in late spring confirms hidden alerts about as
+well as a look the same autumn; in the seasonal tropics the confirming
+look has to come from the next dry season, and a wet-season look will
+call nearly every clearing forest. The monthly shares suggest reading
+only May and June in the north, where untouched forest stays at about
+7 % or below; we have not rerun the rule on those months alone [PREDICTION,
+untested]. The same caution about Landsat-based labels as in section
+4.68 applies. The result is `results/public-coherence/next-year-look.json`,
+written by `understory-next-year-look`; the January to June 2021 counts
+are cached per site under `data/scratch/s2-scene-2021/`.
+
+### 4.72 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.71 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4998,6 +5101,7 @@ step measured on the twelve sites [REAL]:
 | Confirming alerts on optical images | Look for a clear Sentinel-2 image in the month after each alert | 83–100 % of spring and summer alerts have one at eleven of twelve sites | Fall alerts wait on December: 2 % have a clear look in Sweden, 10 % in Alberta, 27 % in Riau | 4.66 |
 | Alerts with no clear image | Send them as radar-only alerts, ranked by decay time where that grade works | 92–100 % real in Pará, Alberta and Riau; the grade scores 0.88–0.95 on them in Oregon, Riau, Central Kalimantan and Sweden | In Mosquitia and Petén only a third to a half are real and the grade cannot rank them | 4.67 |
 | Confirming visible alerts without an analyst | Confirm an alert when Sentinel-2 classes its cell not vegetated in at least half the clear looks after it, never on one look | 66–90 % of alerts on clearing confirmed against 4–14 % of false alarms at six sites; works in the Chiquitania where the radar grade fails | One not-vegetated look comes for half or more of untouched forest; useless in the Congo basin, Mosquitia and Petén | 4.68 |
+| Confirming hidden alerts late | Check them on the next spring's Sentinel-2 looks with the same majority rule; in the seasonal tropics wait for the dry season | 97–100 % have a land look by the end of June; 75–94 % of those on clearing confirmed against 0–14 % of false alarms in Oregon, Sweden and Alberta | In Pará's wet season 1 of 1,341 hidden clearings read bare; winter looks read bare on up to 78–95 % of untouched forest in Virginia, Alberta and Sweden | 4.71 |
 | Ranking visible alerts | Rank by the mean of the radar decay-time rank and the scene not-vegetated rank where both work; otherwise by the scene class alone | 0.87–0.95 in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone | Averaging in a weak radar grade costs up to 0.15 (the Chiquitania); check about 25 alerts by hand to choose, which keeps the mean loss under 0.02 | 4.69, 4.70 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 

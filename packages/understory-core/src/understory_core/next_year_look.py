@@ -46,6 +46,8 @@ NEXT_YEAR = 2021
 MONTHS = (1, 2, 3, 4, 5, 6)  # January to June 2021
 NEXT_CACHE = Path("data/scratch/s2-scene-2021")
 MIN_CELLS = 30  # fewest cells of each kind for a share or an AUC to be compared
+MIN_LOOKS = 200  # fewest land looks in a month for a monthly share to be reported
+MONTH_NAMES = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def first_land_month(bare: np.ndarray, vegetated: np.ndarray) -> np.ndarray:
@@ -65,6 +67,18 @@ def wait_shares(month: np.ndarray, cells: np.ndarray) -> dict[str, Any]:
         "share with a land look by end of March": round(float(((m >= 0) & (m <= 2)).mean()), 4),
         "share with a land look by end of June": round(float((m >= 0).mean()), 4),
     }
+
+
+def monthly_bare_share(
+    bare: np.ndarray, vegetated: np.ndarray, cells: np.ndarray, months: range
+) -> dict[str, float | None]:
+    """Per month, the share of ``cells``' land looks classed not vegetated (None if too few)."""
+    out: dict[str, float | None] = {}
+    for m in months:
+        b = int(bare[m][cells].astype(np.int64).sum())
+        v = int(vegetated[m][cells].astype(np.int64).sum())
+        out[MONTH_NAMES[m]] = round(b / (b + v), 3) if b + v >= MIN_LOOKS else None
+    return out
 
 
 def compare(
@@ -120,6 +134,17 @@ def site_next_year_look(site: Site) -> dict[str, Any]:
         "hidden alerts, January to June 2021": compare(bare21, veg21, hidden, stable, cleared),
         "visible alerts, after the alert in 2020": compare(bare20, veg20, visible, stable, cleared),
         "visible alerts, January to June 2021": compare(bare21, veg21, visible, stable, cleared),
+        "monthly not-vegetated share of land looks": {
+            kind: {
+                "July to December 2020": monthly_bare_share(
+                    now["bare"], now["vegetated"], cells, range(6, 12)
+                ),
+                "January to June 2021": monthly_bare_share(
+                    later["bare"], later["vegetated"], cells, range(6)
+                ),
+            }
+            for kind, cells in (("2020 clearing", cleared), ("stable forest", stable))
+        },
     }
 
 
@@ -160,6 +185,7 @@ def main(argv: list[str] | None = None) -> int:
                 "land look": "Sentinel-2 L2A scene class 4 (vegetation) or 5 (not vegetated)",
                 "next-year window": "products sensed January to June 2021",
                 "min cells for an AUC": MIN_CELLS,
+                "min land looks for a monthly share": MIN_LOOKS,
                 "sites": rows,
                 "sources": {**SOURCES, "cloud": SOURCE},
             },

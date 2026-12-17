@@ -1,5 +1,10 @@
 import numpy as np
-from understory_core.next_year_look import first_land_month, wait_shares
+from understory_core.next_year_look import (
+    MIN_LOOKS,
+    first_land_month,
+    monthly_bare_share,
+    wait_shares,
+)
 
 
 def test_first_land_month_takes_the_earliest_vegetation_or_bare_look():
@@ -41,3 +46,13 @@ def test_site_days_keeps_only_the_asked_months(monkeypatch):
     days = list(s2_cloud.site_days(SITES["amazon-para"], year=2021, months=(1,)))
     assert seen["year"] == 2021
     assert [m for m, _ in days] == [0]
+
+
+def test_monthly_bare_share_needs_enough_looks():
+    bare = np.zeros((12, 2), np.uint8)
+    veg = np.zeros((12, 2), np.uint8)
+    bare[0] = MIN_LOOKS // 4
+    veg[0] = MIN_LOOKS // 4
+    bare[1] = 1
+    out = monthly_bare_share(bare, veg, np.ones(2, bool), range(2))
+    assert out == {"Jan": 0.5, "Feb": None}
