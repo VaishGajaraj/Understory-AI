@@ -64,8 +64,8 @@ def scores(
     return out
 
 
-def site_combined_grade(site: Site) -> dict[str, Any]:
-    """The radar grade, the scene grade and their combination, on the same alerts at one site."""
+def site_graded_alerts(site: Site) -> dict[str, Any]:
+    """One site's scored alerts: the three grades, the cells scored and the labels."""
     from understory_core.confirm_watch import first_flag_season
     from understory_core.decay_grade import RULE, alert_season_values
     from understory_core.public_coherence import read_gssic
@@ -85,12 +85,27 @@ def site_combined_grade(site: Site) -> dict[str, Any]:
     looks = bare + looks_after(first, scene["vegetated"])
     share = np.where(looks > 0, bare / np.maximum(looks, 1), np.nan)
     cells = (first >= 0) & np.isfinite(tau) & (looks > 0)
-    graders = {
-        "radar decay time": tau,
-        "scene not-vegetated share": share,
-        "combined": combine(tau, share, cells),
+    return {
+        "graders": {
+            "radar decay time": tau,
+            "scene not-vegetated share": share,
+            "combined": combine(tau, share, cells),
+        },
+        "cells": cells,
+        "stable": stable,
+        "cleared": cleared,
     }
-    return {"site": site.name, **scores(graders, cells, stable, cleared)}
+
+
+def site_combined_grade(site: Site) -> dict[str, Any]:
+    """The radar grade, the scene grade and their combination, on the same alerts at one site."""
+    data = site_graded_alerts(site)
+    if "status" in data:
+        return data
+    return {
+        "site": site.name,
+        **scores(data["graders"], data["cells"], data["stable"], data["cleared"]),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
