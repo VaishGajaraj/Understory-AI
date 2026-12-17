@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Optical labels.** `understory-optical-labels` labels forest cells
+  cleared or stable from 2020's Sentinel-2 scene classes alone and
+  scores the watch on them against its Hansen scores, with a prediction
+  committed first (whitepaper section 4.73, finding 74, lesson 48). The
+  prediction failed: scene-label precision was 15–82 points below
+  Hansen's. The recipe is now section 4.74.
 - **Validation pass.** Reran five studies and two core sites from the
   public sources (identical results), checked every reference against
   its source and corrected four sentences that overstated them (Engert

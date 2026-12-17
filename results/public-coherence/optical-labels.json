@@ -1,0 +1,457 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "quiet month": "at most 0.05 of land looks on forest the watch never alerted on classed not vegetated, from at least 200 looks",
+  "optical clearing": "most land looks in quiet months of January to June 2020 vegetation (at least 1) and at least half in quiet months of July to December 2020 not vegetated (at least 2)",
+  "optical stable": "most land looks vegetation in both halves of 2020",
+  "min alerts for a precision": 30,
+  "sites": [
+    {
+      "site": "amazon-para",
+      "quiet months": [
+        "Feb",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct"
+      ],
+      "forest cells with an optical label": 881826,
+      "optical": {
+        "alerts on clearing": 4392,
+        "alerts on stable forest": 4203,
+        "clearing cells": 11717,
+        "precision": 0.511,
+        "recall": 0.3748
+      },
+      "Hansen": {
+        "alerts on clearing": 6291,
+        "alerts on stable forest": 1808,
+        "clearing cells": 22625,
+        "precision": 0.7768,
+        "recall": 0.2781
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.9636,
+        "optical clearing that Hansen calls stable forest": 0.0163,
+        "Hansen 2020 clearing with an optical clearing label": 0.499,
+        "Hansen 2020 clearing with an optical stable label": 0.4922,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.4318,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4126
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "quiet months": [
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "forest cells with an optical label": 590627,
+      "optical": {
+        "alerts on clearing": 751,
+        "alerts on stable forest": 3560,
+        "clearing cells": 1555,
+        "precision": 0.1742,
+        "recall": 0.483
+      },
+      "Hansen": {
+        "alerts on clearing": 3561,
+        "alerts on stable forest": 1943,
+        "clearing cells": 9251,
+        "precision": 0.647,
+        "recall": 0.3849
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.8887,
+        "optical clearing that Hansen calls stable forest": 0.0617,
+        "Hansen 2020 clearing with an optical clearing label": 0.1494,
+        "Hansen 2020 clearing with an optical stable label": 0.6222,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3711,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.5191
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "quiet months": [
+        "Jun",
+        "Jul",
+        "Aug",
+        "Oct"
+      ],
+      "forest cells with an optical label": 500795,
+      "optical": {
+        "alerts on clearing": 568,
+        "alerts on stable forest": 2423,
+        "clearing cells": 708,
+        "precision": 0.1899,
+        "recall": 0.8023
+      },
+      "Hansen": {
+        "alerts on clearing": 3664,
+        "alerts on stable forest": 1024,
+        "clearing cells": 7455,
+        "precision": 0.7816,
+        "recall": 0.4915
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.911,
+        "optical clearing that Hansen calls stable forest": 0.024,
+        "Hansen 2020 clearing with an optical clearing label": 0.0865,
+        "Hansen 2020 clearing with an optical stable label": 0.5394,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.4511,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4135
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "quiet months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Aug",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "forest cells with an optical label": 200586,
+      "optical": {
+        "alerts on clearing": 694,
+        "alerts on stable forest": 791,
+        "clearing cells": 2436,
+        "precision": 0.4673,
+        "recall": 0.2849
+      },
+      "Hansen": {
+        "alerts on clearing": 1541,
+        "alerts on stable forest": 223,
+        "clearing cells": 12746,
+        "precision": 0.8736,
+        "recall": 0.1209
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.6835,
+        "optical clearing that Hansen calls stable forest": 0.1589,
+        "Hansen 2020 clearing with an optical clearing label": 0.1306,
+        "Hansen 2020 clearing with an optical stable label": 0.6218,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.5537,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.2668
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "quiet months": [
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Dec"
+      ],
+      "forest cells with an optical label": 514474,
+      "optical": {
+        "alerts on clearing": 490,
+        "alerts on stable forest": 1447,
+        "clearing cells": 6440,
+        "precision": 0.253,
+        "recall": 0.0761
+      },
+      "Hansen": {
+        "alerts on clearing": 3753,
+        "alerts on stable forest": 1355,
+        "clearing cells": 7749,
+        "precision": 0.7347,
+        "recall": 0.4843
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.087,
+        "optical clearing that Hansen calls stable forest": 0.7301,
+        "Hansen 2020 clearing with an optical clearing label": 0.0723,
+        "Hansen 2020 clearing with an optical stable label": 0.3022,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.1465,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.5549
+      }
+    },
+    {
+      "site": "congo-basin",
+      "quiet months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "Jun",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "forest cells with an optical label": 1205246,
+      "optical": {
+        "alerts on clearing": 9,
+        "alerts on stable forest": 11971,
+        "clearing cells": 1022,
+        "precision": null,
+        "recall": 0.0088
+      },
+      "Hansen": {
+        "alerts on clearing": 1096,
+        "alerts on stable forest": 9866,
+        "clearing cells": 1927,
+        "precision": 0.1,
+        "recall": 0.5688
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.0029,
+        "optical clearing that Hansen calls stable forest": 0.9687,
+        "Hansen 2020 clearing with an optical clearing label": 0.0016,
+        "Hansen 2020 clearing with an optical stable label": 0.9958,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.0911,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.8233
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "quiet months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Nov",
+        "Dec"
+      ],
+      "forest cells with an optical label": 943635,
+      "optical": {
+        "alerts on clearing": 4058,
+        "alerts on stable forest": 5009,
+        "clearing cells": 8451,
+        "precision": 0.4476,
+        "recall": 0.4802
+      },
+      "Hansen": {
+        "alerts on clearing": 4959,
+        "alerts on stable forest": 3353,
+        "clearing cells": 9480,
+        "precision": 0.5966,
+        "recall": 0.5231
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.7222,
+        "optical clearing that Hansen calls stable forest": 0.0608,
+        "Hansen 2020 clearing with an optical clearing label": 0.6438,
+        "Hansen 2020 clearing with an optical stable label": 0.3235,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.1923,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.643
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "quiet months": [
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "forest cells with an optical label": 384456,
+      "optical": {
+        "alerts on clearing": 37,
+        "alerts on stable forest": 1487,
+        "clearing cells": 79,
+        "precision": 0.0243,
+        "recall": 0.4684
+      },
+      "Hansen": {
+        "alerts on clearing": 4343,
+        "alerts on stable forest": 785,
+        "clearing cells": 11766,
+        "precision": 0.8469,
+        "recall": 0.3691
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.7342,
+        "optical clearing that Hansen calls stable forest": 0.1139,
+        "Hansen 2020 clearing with an optical clearing label": 0.0049,
+        "Hansen 2020 clearing with an optical stable label": 0.185,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.4149,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4627
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "quiet months": [
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "forest cells with an optical label": 483010,
+      "optical": {
+        "alerts on clearing": 256,
+        "alerts on stable forest": 3334,
+        "clearing cells": 560,
+        "precision": 0.0713,
+        "recall": 0.4571
+      },
+      "Hansen": {
+        "alerts on clearing": 2148,
+        "alerts on stable forest": 1994,
+        "clearing cells": 10502,
+        "precision": 0.5186,
+        "recall": 0.2045
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.9018,
+        "optical clearing that Hansen calls stable forest": 0.0446,
+        "Hansen 2020 clearing with an optical clearing label": 0.0481,
+        "Hansen 2020 clearing with an optical stable label": 0.7375,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.2346,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.5633
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "quiet months": [
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "forest cells with an optical label": 203630,
+      "optical": {
+        "alerts on clearing": 480,
+        "alerts on stable forest": 995,
+        "clearing cells": 1502,
+        "precision": 0.3254,
+        "recall": 0.3196
+      },
+      "Hansen": {
+        "alerts on clearing": 1302,
+        "alerts on stable forest": 627,
+        "clearing cells": 5911,
+        "precision": 0.675,
+        "recall": 0.2203
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.9001,
+        "optical clearing that Hansen calls stable forest": 0.0406,
+        "Hansen 2020 clearing with an optical clearing label": 0.2287,
+        "Hansen 2020 clearing with an optical stable label": 0.5906,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.2945,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.607
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "quiet months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "forest cells with an optical label": 543119,
+      "optical": {
+        "alerts on clearing": 232,
+        "alerts on stable forest": 4506,
+        "clearing cells": 427,
+        "precision": 0.049,
+        "recall": 0.5433
+      },
+      "Hansen": {
+        "alerts on clearing": 2439,
+        "alerts on stable forest": 2156,
+        "clearing cells": 9814,
+        "precision": 0.5308,
+        "recall": 0.2485
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.6628,
+        "optical clearing that Hansen calls stable forest": 0.1944,
+        "Hansen 2020 clearing with an optical clearing label": 0.0288,
+        "Hansen 2020 clearing with an optical stable label": 0.8832,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3992,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4319
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "quiet months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Jun",
+        "Sep",
+        "Nov"
+      ],
+      "forest cells with an optical label": 598475,
+      "optical": {
+        "alerts on clearing": 144,
+        "alerts on stable forest": 5235,
+        "clearing cells": 1343,
+        "precision": 0.0268,
+        "recall": 0.1072
+      },
+      "Hansen": {
+        "alerts on clearing": 2031,
+        "alerts on stable forest": 2649,
+        "clearing cells": 21551,
+        "precision": 0.434,
+        "recall": 0.0942
+      },
+      "agreement": {
+        "optical clearing that Hansen calls 2020 clearing": 0.2063,
+        "optical clearing that Hansen calls stable forest": 0.6359,
+        "Hansen 2020 clearing with an optical clearing label": 0.0129,
+        "Hansen 2020 clearing with an optical stable label": 0.9722,
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3284,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4514
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

@@ -163,6 +163,7 @@ public-coherence:
 	uv run understory-grade-choice --dir results/public-coherence
 	uv run understory-next-year-look --dir results/public-coherence
 	uv run understory-season-window --dir results/public-coherence
+	uv run understory-optical-labels --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all
