@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Optical wait.** `understory-optical-wait` finds, for every 2020
+  watch alert at the twelve sites, whether a clear Sentinel-2 look came
+  in the month after its season, against a prediction committed first
+  (whitepaper section 4.66, finding 67, lesson 41). The wait is longest
+  for fall alerts and in the boreal sites. The recipe is now section
+  4.67.
 - **Real cloud.** `understory-cloud-audit` reads Sentinel-2 Level-2A
   scene classification for 2020 (`s2_cloud`, from Google Cloud's public
   Sentinel-2 archive) and reruns the section 4.45 label check under real

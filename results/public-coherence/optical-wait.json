@@ -1,0 +1,392 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19); an alert is raised when its season ends (May, August or November 2020)",
+  "clear": "a Sentinel-2 look with SCL 4, 5 or 6 in a calendar month (section 4.65)",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "alerts on 2020 clearing": {
+        "alerts": 6291,
+        "share clear in the first month after the season": 0.7867,
+        "share with no clear look by 31 December": 0.2132
+      },
+      "false alarms": {
+        "alerts": 1808,
+        "share clear in the first month after the season": 0.9923,
+        "share with no clear look by 31 December": 0.0077
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 1153,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 2267,
+          "share clear in the first month after the season": 0.9996,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 2871,
+          "share clear in the first month after the season": 0.5329,
+          "share with no clear look by 31 December": 0.4671
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "alerts on 2020 clearing": {
+        "alerts": 3561,
+        "share clear in the first month after the season": 0.8927,
+        "share with no clear look by 31 December": 0.0868
+      },
+      "false alarms": {
+        "alerts": 1943,
+        "share clear in the first month after the season": 0.825,
+        "share with no clear look by 31 December": 0.0638
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 898,
+          "share clear in the first month after the season": 0.9187,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1436,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1227,
+          "share clear in the first month after the season": 0.7482,
+          "share with no clear look by 31 December": 0.2518
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "alerts on 2020 clearing": {
+        "alerts": 3664,
+        "share clear in the first month after the season": 0.9995,
+        "share with no clear look by 31 December": 0.0005
+      },
+      "false alarms": {
+        "alerts": 1024,
+        "share clear in the first month after the season": 0.9932,
+        "share with no clear look by 31 December": 0.0059
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 1121,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1201,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1342,
+          "share clear in the first month after the season": 0.9985,
+          "share with no clear look by 31 December": 0.0015
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "alerts on 2020 clearing": {
+        "alerts": 1541,
+        "share clear in the first month after the season": 0.6697,
+        "share with no clear look by 31 December": 0.2252
+      },
+      "false alarms": {
+        "alerts": 223,
+        "share clear in the first month after the season": 0.713,
+        "share with no clear look by 31 December": 0.1345
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 461,
+          "share clear in the first month after the season": 0.8308,
+          "share with no clear look by 31 December": 0.0022
+        },
+        "summer": {
+          "alerts": 612,
+          "share clear in the first month after the season": 0.8546,
+          "share with no clear look by 31 December": 0.0065
+        },
+        "fall": {
+          "alerts": 468,
+          "share clear in the first month after the season": 0.2692,
+          "share with no clear look by 31 December": 0.7308
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "alerts on 2020 clearing": {
+        "alerts": 3753,
+        "share clear in the first month after the season": 0.8433,
+        "share with no clear look by 31 December": 0.141
+      },
+      "false alarms": {
+        "alerts": 1355,
+        "share clear in the first month after the season": 0.8878,
+        "share with no clear look by 31 December": 0.0672
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 863,
+          "share clear in the first month after the season": 0.9641,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1560,
+          "share clear in the first month after the season": 0.9731,
+          "share with no clear look by 31 December": 0.009
+        },
+        "fall": {
+          "alerts": 1330,
+          "share clear in the first month after the season": 0.6128,
+          "share with no clear look by 31 December": 0.3872
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "alerts on 2020 clearing": {
+        "alerts": 1096,
+        "share clear in the first month after the season": 0.927,
+        "share with no clear look by 31 December": 0.0
+      },
+      "false alarms": {
+        "alerts": 9866,
+        "share clear in the first month after the season": 0.8906,
+        "share with no clear look by 31 December": 0.0158
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 875,
+          "share clear in the first month after the season": 0.92,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 195,
+          "share clear in the first month after the season": 0.9487,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 26,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "alerts on 2020 clearing": {
+        "alerts": 4959,
+        "share clear in the first month after the season": 0.9998,
+        "share with no clear look by 31 December": 0.0002
+      },
+      "false alarms": {
+        "alerts": 3353,
+        "share clear in the first month after the season": 0.9976,
+        "share with no clear look by 31 December": 0.0012
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 1077,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 2304,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1578,
+          "share clear in the first month after the season": 0.9994,
+          "share with no clear look by 31 December": 0.0006
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "alerts on 2020 clearing": {
+        "alerts": 4343,
+        "share clear in the first month after the season": 0.4923,
+        "share with no clear look by 31 December": 0.3369
+      },
+      "false alarms": {
+        "alerts": 785,
+        "share clear in the first month after the season": 0.9312,
+        "share with no clear look by 31 December": 0.0025
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 1416,
+          "share clear in the first month after the season": 0.4767,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1294,
+          "share clear in the first month after the season": 0.9985,
+          "share with no clear look by 31 December": 0.0008
+        },
+        "fall": {
+          "alerts": 1633,
+          "share clear in the first month after the season": 0.1047,
+          "share with no clear look by 31 December": 0.8953
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "alerts on 2020 clearing": {
+        "alerts": 2148,
+        "share clear in the first month after the season": 0.6057,
+        "share with no clear look by 31 December": 0.3943
+      },
+      "false alarms": {
+        "alerts": 1994,
+        "share clear in the first month after the season": 0.8039,
+        "share with no clear look by 31 December": 0.1961
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 781,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 501,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 866,
+          "share clear in the first month after the season": 0.0219,
+          "share with no clear look by 31 December": 0.9781
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "alerts on 2020 clearing": {
+        "alerts": 1302,
+        "share clear in the first month after the season": 0.9977,
+        "share with no clear look by 31 December": 0.0
+      },
+      "false alarms": {
+        "alerts": 627,
+        "share clear in the first month after the season": 0.9872,
+        "share with no clear look by 31 December": 0.0
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 312,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 409,
+          "share clear in the first month after the season": 0.9927,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 581,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "alerts on 2020 clearing": {
+        "alerts": 2439,
+        "share clear in the first month after the season": 0.8918,
+        "share with no clear look by 31 December": 0.0652
+      },
+      "false alarms": {
+        "alerts": 2156,
+        "share clear in the first month after the season": 0.8956,
+        "share with no clear look by 31 December": 0.0849
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 629,
+          "share clear in the first month after the season": 0.849,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1286,
+          "share clear in the first month after the season": 0.9922,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 524,
+          "share clear in the first month after the season": 0.6966,
+          "share with no clear look by 31 December": 0.3034
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "alerts on 2020 clearing": {
+        "alerts": 2031,
+        "share clear in the first month after the season": 0.9473,
+        "share with no clear look by 31 December": 0.0379
+      },
+      "false alarms": {
+        "alerts": 2649,
+        "share clear in the first month after the season": 0.8951,
+        "share with no clear look by 31 December": 0.0562
+      },
+      "alerts on 2020 clearing, by season": {
+        "spring": {
+          "alerts": 661,
+          "share clear in the first month after the season": 0.9864,
+          "share with no clear look by 31 December": 0.0015
+        },
+        "summer": {
+          "alerts": 1046,
+          "share clear in the first month after the season": 0.9742,
+          "share with no clear look by 31 December": 0.0048
+        },
+        "fall": {
+          "alerts": 324,
+          "share clear in the first month after the season": 0.7809,
+          "share with no clear look by 31 December": 0.2191
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

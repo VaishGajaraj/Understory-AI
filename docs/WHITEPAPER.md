@@ -25,7 +25,7 @@ simulated cloud over real radar; they were taken out on December 16,
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.66.
+can start with the recipe in section 4.67.
 
 ## Abstract
 
@@ -403,6 +403,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     half a point. A clear look every month came for only 10–23 % of
     label cells in the wet tropics and 2–5 % in the boreal sites
     (section 4.65).
+67. Waiting for a clear image to confirm an alert is a year-end
+    problem. Spring and summer alerts had a clear Sentinel-2 look in
+    the next month at 83–100 % of alerts at eleven of twelve sites;
+    alerts raised at the end of November had one in December at only
+    2 % in Sweden, 10 % in Alberta, 27 % in Riau and 53 % in Pará
+    (section 4.66).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -711,6 +717,10 @@ What the real data has taught so far is mostly not obvious:
     look in each half of the year, even in the wet tropics. A clear look
     every month does not come, so do not plan on confirming single
     alerts on a clear image within weeks (section 4.65).
+41. **Expect an optical backlog at year end.** Alerts raised in late
+    November wait longest for a clear image, in the boreal north most
+    of all; that is where a radar-only check matters most
+    (section 4.66).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -4537,9 +4547,76 @@ clear look in October to December. The result is
 `understory-cloud-audit`; the monthly counts are cached per site under
 `data/scratch/s2-cloud/`.
 
-### 4.66 Putting it together: a recipe, and what each choice costs
+### 4.66 How long does an analyst wait for a clear image after an alert?
 
-Sections 4.1–4.65 each answered one question. Together they give a recipe
+Section 4.65 found that a clear Sentinel-2 look every month is rare in
+the wet tropics and the boreal forest. An analyst who confirms a watch
+alert on an optical image cares about something narrower: how soon
+after the alert the sky clears over that cell. Section 4.19's watch
+raises an alert when a season's coherence is in, at the end of May,
+August or November 2020. For every alert at the twelve sites we found
+whether the same cell had a clear Sentinel-2 look in the calendar month
+after its season, using section 4.65's monthly counts [REAL]. Before the
+run we committed a prediction: at least a fifth of the alerts on 2020
+clearing would have no clear look in that month at the four
+wet-tropical sites (Riau, Central Kalimantan, the Congo basin and Pará),
+and under a tenth at Virginia, Georgia, Petén and the Chiquitania.
+
+| Site | Alerts on 2020 clearing | Clear look in the month after the alert: spring alerts (June) | Summer alerts (September) | Fall alerts (December) | All alerts |
+|---|---|---|---|---|---|
+| Alberta, boreal | 4,343 | 48 % | 100 % | 10 % | 49 % |
+| Sweden, boreal | 2,148 | 100 % | 100 % | 2 % | 61 % |
+| Riau, Sumatra | 1,541 | 83 % | 85 % | 27 % | 67 % |
+| Pará, Brazil | 6,291 | 100 % | 100 % | 53 % | 79 % |
+| Central Kalimantan | 3,753 | 96 % | 97 % | 61 % | 84 % |
+| Mosquitia, Honduras | 2,439 | 85 % | 99 % | 70 % | 89 % |
+| Oregon Coast Range | 3,561 | 92 % | 100 % | 75 % | 89 % |
+| Congo basin, DR Congo | 1,096 | 92 % | 95 % | 100 % | 93 % |
+| Petén, Guatemala | 2,031 | 99 % | 97 % | 78 % | 95 % |
+| Georgia, pine | 1,302 | 100 % | 99 % | 100 % | 100 % |
+| Virginia | 3,664 | 100 % | 100 % | 100 % | 100 % |
+| Chiquitania, Bolivia | 4,959 | 100 % | 100 % | 100 % | 100 % |
+
+Sites run from the fewest alerts with a clear look in the month after to
+the most. Only 26 of the Congo basin's alerts came in the fall.
+
+What this shows:
+
+- **The prediction held for the dry and temperate sites and half the
+  wet ones.** Virginia, Georgia, Petén and the Chiquitania had a clear
+  look for 95–100 % of alerts. In Riau a third of alerts and in Pará a
+  fifth had none in the month after, as predicted, but Central
+  Kalimantan (16 %) and the Congo basin (7 %) did better than the
+  prediction said.
+- **The wait is a year-end problem, not a tropical one.** For spring
+  and summer alerts the sky cleared in the next month over 83–100 % of
+  alerts at every site but one. Fall alerts, raised at the end of
+  November, wait on December: a clear look came for 2 % of them in
+  Sweden, 10 % in Alberta, 27 % in Riau and 53 % in Pará. The boreal
+  sites, not the rainforests, wait longest overall: about half of
+  Alberta's alerts and two-fifths of Sweden's had no clear look in the
+  month after.
+- **Alberta also waits in June.** Only 48 % of its spring alerts had a
+  clear look in June, against 100 % after summer.
+- **False alarms mostly wait as long.** The share of false alarms with
+  a clear look in the month after was within 7 points of the share of
+  real alerts at nine sites. In Pará, Sweden and Alberta false alarms
+  cleared sooner, by 21, 20 and 44 points.
+
+**What it means.** An alert service that confirms alerts on optical
+images should expect a backlog in the last weeks of the year, and in
+the boreal north most of all, not only in the rainforest. Those are the
+alerts for which a radar-only check, such as section 4.58's later
+season, carries the most weight. Two limits: months are calendar
+months, so "the month after" means a clear look within about 30 days of
+the season's end; and no 2021 masks were read, so a fall alert's only
+chance here is December. The result is
+`results/public-coherence/optical-wait.json`, written by
+`understory-optical-wait`.
+
+### 4.67 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.66 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -4591,6 +4668,7 @@ step measured on the twelve sites [REAL]:
 | Too many false alerts | Cut the yearly budget so fewer alerts go out; watch only forest within about 180 m of earlier loss only in a smallholder mosaic | Real share up from 10 % to 53–70 % in the Congo basin and from 33 % to 76 % in Sabah | Recall falls, often by half; neither helps where clearing is rare (Cameroon and Madagascar 8 % real at best) | 4.63 |
 | Which half to check | In timber, pine and boreal tiles check the high decay-time grade; elsewhere cut the budget | High grade 6–19 points more real than a cut budget with as many alerts at 11 of 13 tiles where the grade works, and finds more at 12 | Worse where the grade fails (Mato Grosso 49 % real against 66 %, the Chiquitania 53 % against 69 %); in Sabah a cut budget is 8 points better | 4.64 |
 | Checking labels under cloud | Check the year's labels on that year's Sentinel-2 images, with one clear look before mid-year and one after | At least 99.8 % of label cells visible at all twelve sites; recall at 0.1 % within half a point of a cloud-free check | A clear look every month only for 2–23 % of label cells in the wet tropics and boreal forest; snow hides Alberta's winter | 4.65 |
+| Confirming alerts on optical images | Look for a clear Sentinel-2 image in the month after each alert | 83–100 % of spring and summer alerts have one at eleven of twelve sites | Fall alerts wait on December: 2 % have a clear look in Sweden, 10 % in Alberta, 27 % in Riau | 4.66 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
