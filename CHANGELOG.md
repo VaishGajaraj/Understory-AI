@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Disputed clearing.** `understory-disputed-clearing` checks the
+  Sentinel-2 scene-class clearings that Hansen never records against the
+  radar watch and the 2021 looks, against a prediction committed first
+  (whitepaper section 4.74, finding 75, lesson 49). The prediction held
+  in part: (a) 2 of 3, (b) 2 of 2 testable, (c) 5 of 6. The recipe is
+  now section 4.75.
 - **Optical labels.** `understory-optical-labels` labels forest cells
   cleared or stable from 2020's Sentinel-2 scene classes alone and
   scores the watch on them against its Hansen scores, with a prediction

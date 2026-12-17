@@ -708,6 +708,11 @@ earlier seasons.
     precision fell 15–82 points below its Hansen precision, because
     19–99.6 % of Hansen clearing reads as standing forest in most looks;
     recall was higher at 9 of 12 sites (`optical-labels.json`).
+89. **Scene-class clearings Hansen never records need a second source.**
+    In Central Kalimantan, the Congo basin and Riau the radar alerts on
+    them at 1 to 3.4 times its standing-forest rate and they read green
+    in 2021; in Pará, Oregon, the Chiquitania and the Mosquitia it alerts
+    on 24–51 % of them (`disputed-clearing.json`).
 
 ## What this means for the detector
 

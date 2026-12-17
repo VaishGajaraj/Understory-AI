@@ -24,7 +24,8 @@ def test_group_shares_counts_alerts_looks_and_cover():
     cover[0] = 30
     out = group_shares(mask, alerts, bare, veg, cover)
     assert out["cells"] == n
-    assert out["alert rate"] == round((n // 3) / n, 4)
+    assert out["alerts"] == n // 3
+    assert out["alert rate"] == round((n // 3) / n, 5)
     assert out["2021 looks not vegetated"] == 0.25
     assert out["WorldCover 2020 tree cover"] == round((n - 1) / n, 4)
 

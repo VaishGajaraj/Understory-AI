@@ -37,7 +37,7 @@ changed, and four numbers in sections 4.70–4.72 moved by a point or
 
 Nothing in this paper has been measured on NISAR data yet. Section 8 says
 why and what it would take. Readers who want the practical upshot first
-can start with the recipe in section 4.74.
+can start with the recipe in section 4.75.
 
 ## Abstract
 
@@ -459,6 +459,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     of the time at seven sites, but 19–99.6 % of Hansen's clearing reads
     as standing forest, so precision scored on scene labels came out
     15–82 points below precision scored on Hansen (section 4.73).
+75. Where the scene class alone sees a 2020 clearing, a second source
+    says which is right. In Central Kalimantan, the Congo basin and Riau
+    the radar alerts on those cells about as often as on standing
+    forest and they read green a year later: the scene class is wrong.
+    In Pará, Oregon, the Chiquitania and the Mosquitia the radar alerts
+    on 24–51 % of them and many still read bare in 2021 (section 4.74).
 
 These findings changed the software: the main detector now looks for a
 rise in coherence as well as a fall. They also give the NISAR community ten
@@ -802,6 +808,9 @@ What the real data has taught so far is mostly not obvious:
     confirms a clearing; a green one does not rule one out. Use the
     scene class to confirm alerts and to measure recall, and check a
     sample by eye to measure false alarms (section 4.73).
+49. **Count a scene-class clearing only with a second source.** Keep
+    it where the radar alerts on the cell or a later clear look still
+    reads bare; drop it where neither does (section 4.74).
 
 How far it can go: section 8 gives a script that runs the first real
 NISAR comparison on anyone's computer with a free NASA login, and section
@@ -5225,7 +5234,7 @@ What this shows:
 - **In three wet tropical forests the scene labels disagree with
   Hansen both ways.** In Central Kalimantan, the Congo basin and Petén,
   64–97 % of the optical clearing cells are forest Hansen calls stable.
-  We did not find out which map is wrong there; either could be.
+  Section 4.74 checks which map is wrong there.
 - **Prediction.** (a) failed at every site where it could be tested:
   optical precision was 15–82 points below Hansen's. (b) held only in
   the Congo basin (9 alerts); the Mosquitia had 232 and Petén 144.
@@ -5245,9 +5254,87 @@ result is `results/public-coherence/optical-labels.json`, written by
 `understory-optical-labels` from the 2020 scene cache under
 `data/scratch/s2-scene/`.
 
-### 4.74 Putting it together: a recipe, and what each choice costs
+### 4.74 Where the scene class sees a clearing Hansen never records, which is right?
 
-Sections 4.1–4.73 each answered one question. Together they give a recipe
+Section 4.73 found that in Central Kalimantan, the Congo basin and Petén
+most cells Sentinel-2's scene class labels as 2020 clearing are forest
+on which Hansen records no loss at all from 2001 to 2023. We asked two
+other public sources which map to believe. For every site we split the
+forest into cells both call cleared in 2020 ("agreed clearing"), cells
+only the scene class calls cleared ("disputed"), and cells both call
+standing ("agreed stable"), and measured in each group how often the 1 %
+watch of section 4.19 alerts, what share of the group's 2021 land looks
+Sentinel-2 classes not vegetated, and what share ESA WorldCover 2020
+maps as tree cover [REAL]. If the radar alerts on disputed cells about
+as often as on agreed clearing, and they still read bare a year later,
+the scene class saw real change; if both look like standing forest, it
+did not. Before the run we committed a prediction: (a) at Central
+Kalimantan, the Congo basin and Petén the watch would alert on disputed
+cells at no more than twice its rate on agreed stable forest; (b) at
+those three sites the disputed cells' 2021 not-vegetated share would be
+nearer to agreed stable forest's than to agreed clearing's; (c) at
+every other site with at least 30 disputed cells, the watch would alert
+on them at more than five times its rate on agreed stable forest.
+
+| Site | Disputed cells | Watch alert rate: agreed clearing / disputed / agreed stable | 2021 looks not vegetated: agreed clearing / disputed / agreed stable | Disputed cells WorldCover 2020 maps as tree cover |
+|---|---|---|---|---|
+| Central Kalimantan | 4,702 | 66 % / 0.36 % / 0.18 % | 82 % / 6 % / 5 % | 99 % |
+| Congo basin, DR Congo | 990 | too few (3 cells) / 0.81 % / 0.85 % | too few / 2 % / 2 % | 100 % |
+| Riau, Sumatra | 387 | 36 % / 0.52 % / 0.15 % | 12 % / 3 % / 3 % | 100 % |
+| Petén, Guatemala | 854 | 33 % / 3.9 % / 0.47 % | 11 % / 5 % / 4 % | 91 % |
+| Pará, Brazil | 191 | 38 % / 32 % / 0.23 % | 11 % / 31 % / 3 % | 58 % |
+| Oregon Coast Range | 96 | 50 % / 41 % / 0.36 % | 82 % / 60 % / 5 % | 46 % |
+| Chiquitania, Bolivia | 514 | 61 % / 24 % / 0.40 % | 52 % / 33 % / 17 % | 34 % |
+| Mosquitia, Honduras | 83 | 57 % / 51 % / 0.43 % | 9 % / 33 % / 3 % | 29 % |
+| Georgia, pine | 61 | 34 % / 8.2 % / 0.39 % | 67 % / 53 % / 4 % | 95 % |
+
+Virginia, Alberta and Sweden have fewer than 30 disputed cells (17, 9
+and 25) and are left out.
+
+What this shows:
+
+- **In Central Kalimantan, the Congo basin and Riau the scene class is
+  wrong.** The radar alerts on its disputed clearings at 1 to 3.4 times its
+  rate on standing forest, against 230–360 times for clearings both
+  maps agree on in Central Kalimantan and Riau; 2–6 % of their 2021 looks read bare, as on standing
+  forest; and WorldCover maps 99–100 % of them as tree cover. These are
+  bare readings that do not last, on forest nothing else says changed.
+  In Central Kalimantan they are 4,702 cells, eight times the 560 cells
+  of agreed clearing, which is why section 4.73's scene labels did so
+  badly there.
+- **Elsewhere it mostly sees real change that Hansen does not count as
+  loss.** In Pará, Oregon, the Chiquitania and the Mosquitia the radar
+  alerts on disputed cells at 24–51 %, close to its 38–61 % on agreed
+  clearing and 61–138 times its rate on standing forest, and 31–60 % of
+  their 2021 looks read bare. But WorldCover maps only 29–58 % of them
+  as tree cover in 2020, so many may be land that was already open,
+  cropped or regrowing rather than forest that was cut. These groups are
+  small: 83 to 514 cells.
+- **Petén sits between.** The radar alerts on its disputed cells at
+  eight times its standing-forest rate, but they read green a year
+  later, as Petén's agreed clearing mostly does too (11 % bare).
+  Section 4.20's fires are one candidate; we have no fire map to check.
+- **Prediction.** (a) held in Central Kalimantan (1.98 times) and the
+  Congo basin (0.96 times) and failed in Petén (8.2 times). (b) held in
+  Central Kalimantan and Petén; the Congo basin has only 3 cells of
+  agreed clearing, so it could not be tested. (c) held at 5 of 6 sites
+  (21–138 times) and failed in Riau (3.4 times).
+
+**What it means.** A clearing from the scene class alone is worth
+counting only where a second source backs it: the radar alerts on the
+cell, or a later clear look still reads bare. Where neither does, treat it as a false
+reading of the image, not a clearing Hansen missed. This makes section
+4.73's advice sharper: the scene class confirms alerts the radar raised,
+but should not be used to raise or score clearings the radar does not
+see. The alert counts behind the small rates are small (2 to 125 alerts
+on disputed cells at the nine sites), so the ratios at Riau, the Congo
+basin and Central Kalimantan are rough. The result is
+`results/public-coherence/disputed-clearing.json`, written by
+`understory-disputed-clearing`.
+
+### 4.75 Putting it together: a recipe, and what each choice costs
+
+Sections 4.1–4.74 each answered one question. Together they give a recipe
 for a C-band coherence monitor of closed forest, with the price of each
 step measured on the twelve sites [REAL]:
 
@@ -5305,6 +5392,7 @@ step measured on the twelve sites [REAL]:
 | Confirming hidden alerts late | Check them on the next spring's Sentinel-2 looks with the same majority rule; in the seasonal tropics only the same dry season works | 97–100 % have a land look by the end of June; 75–94 % of those on clearing confirmed against 0–14 % of false alarms in Oregon, Sweden and Alberta | In Pará's wet season 1 of 1,341 hidden clearings read bare; winter looks read bare on up to 78–95 % of untouched forest in Virginia, Alberta and Sweden | 4.71 |
 | How long to keep checking | In the north use every clear look of the following year, with no month filter; in the seasonal tropics confirm within the clearing's own dry season | 0.88–0.94 a year on in Oregon, Alberta, Sweden, Georgia and Virginia | Pará falls to 0.77 and the Chiquitania to 0.73; a label-free month filter costs up to 0.13 elsewhere | 4.72 |
 | Scoring a region with no loss map yet | Score recall on Sentinel-2 scene labels if needed, but check a sample of alerts by eye for false alarms | Scene clearing labels are Hansen clearing 89–96 % of the time in Pará, Oregon, Virginia, Sweden and Georgia | Precision from scene labels is a lower bound: 15–82 points under Hansen's, because much clearing reads green |
+| Trusting a scene-class clearing | Count it only where the radar also alerts or a later clear look still reads bare | Separates false bare readings (Central Kalimantan, Riau, the Congo basin: radar alert rate 1 to 3.4 times standing forest's) from real change (Pará, Oregon, the Chiquitania, the Mosquitia: 61–138 times) | Waits a year where the radar watch is not running |
 | Ranking visible alerts | Rank by the mean of the radar decay-time rank and the scene not-vegetated rank where both work; otherwise by the scene class alone | 0.87–0.95 in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone | Averaging in a weak radar grade costs up to 0.15 (the Chiquitania); check about 25 alerts by hand to choose, which keeps the mean loss under 0.02 | 4.69, 4.70 |
 | Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 

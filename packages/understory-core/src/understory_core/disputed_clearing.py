@@ -75,7 +75,8 @@ def group_shares(
     looks = bare + int(vegetated_later[mask].sum())
     return {
         "cells": n,
-        "alert rate": round(float(alerts[mask].mean()), 4),
+        "alerts": int(alerts[mask].sum()),
+        "alert rate": round(float(alerts[mask].mean()), 5),
         "2021 looks not vegetated": round(bare / looks, 4) if looks else None,
         "WorldCover 2020 tree cover": round(float((worldcover[mask] == TREE_COVER).mean()), 4),
     }
