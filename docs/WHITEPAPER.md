@@ -71,8 +71,8 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
 5. Coherence and backscatter see different things. In tropical Pará the
    drop in VH backscatter separates clearings as well as coherence does; in
    Oregon's conifer forest it does not, and coherence finds about twice as
-   many clearings at the same false-alarm rate. A model using both is never
-   worse than either alone.
+   many clearings at the same false-alarm rate. A model using both is never more
+   than half a point worse than the better one.
 6. A model fitted in one forest ranks clearings well in another (AUC
    0.92–0.97 for coherence), but its threshold does not carry: the false
    alarms it gives at a new site range from 0.01 % to 90 %. Thresholds
@@ -95,12 +95,15 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     points where clearing is wholesale, and over twelve sites matches the
     best single season without knowing it in advance (section 4.10).
 11. A local threshold needs about a thousand stable-forest cells drawn at
-    random across the region, edges included. A block of intact forest,
-    even 200 km², sets it too low and gives three to eleven times the
-    intended false alarms at most sites, because false alarms come from
-    stable forest next to past clearing (section 4.11).
+    random across the region, edges included. A block of intact forest
+    of 7–14 km² sets it too low and gives three to eleven times the
+    intended false alarms at nine of twelve sites, and even a 200 km²
+    block gives 1.8 to 11 times at seven of the nine sites large enough
+    to test it, because false alarms come from stable forest next to past
+    clearing (section 4.11).
 12. Making the threshold stricter next to old clearings finds 1–7 points
-    fewer new clearings at seven sites and no more at the rest, because
+    fewer new clearings at seven sites and changes it by under 1.5
+    points at the rest, because
     a third to nine-tenths of 2020 clearings lie within about 180 m of
     earlier loss. The forest that causes false alarms is largely the
     forest that is cleared next (section 4.12).
@@ -128,12 +131,12 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     as in Riau and Petén, the gain is small (section 4.16).
 17. Watching the drop in VH backscatter beside VV coherence, every
     season and with nothing fitted, lifts mean recall at 1 % false alarms
-    from 48 % to 57 %. At the Congo basin site, which coherence all but
+    from 48 % to 56 %. At the Congo basin site, which coherence all but
     misses, the VH watch finds 59 % of 2020 clearings while flagging
     forest cleared in later years 1.2 % of the time. The combined watch
     gives up 10–11 points in managed conifer (section 4.17).
 18. Run end to end on held-out halves, the second signal keeps its gain:
-    mean recall rises from 52 % to 60 % with a threshold borrowed from
+    mean recall rises from 51 % to 60 % with a threshold borrowed from
     the other half, and from 28 % to 34 % with one set on the watched
     forest itself, which still keeps false alarms at 0.2–1.1 % at all
     twelve sites. It does not stop borrowed thresholds from overshooting
@@ -191,9 +194,9 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
 26. One year of radar cannot sort a site's alerts better than a simple
     rule. Trained on eleven other forests, a fit on twelve seasonal
     values tells alerts on 2020 loss from alerts on old open land with an
-    AUC of 0.69–0.93, but at the same recall keeps no larger a share of
-    new loss than dropping cells already open in winter, at ten of twelve
-    sites. In the Congo basin neither can tell land cleared again from
+    AUC of 0.69–0.93 (0.56 in the Congo basin), but at the same recall
+    keeps a share of new loss within 4 points of what dropping cells
+    already open in winter keeps, at ten of twelve sites. In the Congo basin neither can tell land cleared again from
     fallow from older fields (section 4.25).
 27. The cell size caps what any ~90 m detector can see. At nine sites the
     cells at least half lost in 2020 hold 70–90 % of the year's loss
@@ -238,7 +241,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
 34. The fitted decay time is a useful third signal where clearing is
     wholesale. Adding each season's τ to the watch gains 1–25 points at
     six sites, by most in Riau (43 % to 68 %), and costs 1–3 points at
-    four others; mean recall rises from 56 % to 59 %. Most
+    five others; mean recall rises from 56 % to 59 %. Most
     of the gain comes from τ fitted to 12–48-day pairs alone
     (section 4.33).
 35. Half a tile of labels cannot choose which signals to watch. The two
@@ -259,8 +262,9 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     better one chosen after the fact (section 4.36).
 38. At 1 % false alarms about half of the watch's alerts fall off
     clearing (median 54 % on it). At 0.1 % seven sites keep 59–87 % of
-    their recall and 86 % of alerts are on clearing, while managed
-    conifer and Central American forest keep 17–32 %. Where clearing is
+    their recall, while managed conifer and Central American forest keep
+    17–40 %, and over all twelve sites the median share of alerts on
+    clearing rises to 86 %. Where clearing is
     rare in a large forest, as in the Congo basin (11 % of alerts on
     clearing at 1 %), a stricter rate is what makes alerts worth acting
     on (section 4.37).
@@ -276,8 +280,8 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     for the labelled watch. Matching the labelled watch at 1 % takes a
     budget of about 1.1–3.7 % (section 4.39).
 41. Adding last year's clearing share to a no-label watch's budget
-    brings the clearing back (mean recall 57 % at a 1 % target, as with
-    labels) but not the false-alarm promise: false alarms on stable
+    brings the clearing back (mean recall 57 % at a 1 % target, close to
+    the 56 % with labels) but not the false-alarm promise: false alarms on stable
     forest rise to 1.06–3.6 % at nine sites, and at a 0.1 % target to
     2–29 times the target. A strict rate needs labelled stable forest
     (section 4.40).
@@ -333,7 +337,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     land and Hansen as unbroken forest. Setting the threshold only on
     forest both maps agree on takes Petén's recall at 1 % from 20 % to
     33 % and the Mosquitia's from 40 % to 49 %, and moves the other
-    eight sites by 2 points or less (section 4.51).
+    eight sites by 2.5 points or less (section 4.51).
 53. Masking a no-label watch with a land-cover map made in the watched
     year hides that year's clearings. WorldCover 2020 drops 29–61 % of
     the 2020 clearings in Riau, Central Kalimantan, the Chiquitania and
@@ -351,7 +355,8 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     close the dropped cells sit to the watch's own flags is highest both
     where the mask helps most (the Chiquitania, 10.8 times the kept
     forest) and where it hurts most (Alberta, 9.2), with a rank
-    correlation of −0.06 against the labelled answer. The cutting
+    correlation of −0.06 against how rich the dropped cells are in 2020
+    clearings. The cutting
     calendar or a few labels have to decide (section 4.54).
 56. About 200 labelled clearings decide the mask. With 200 random 2020
     clearings, the choice the full labels make is made in at least 90 %
@@ -440,7 +445,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     radar grade is weak the scene class alone is better (section 4.69).
 71. Twenty-five checked alerts are enough to choose a grader. Keeping
     whichever grade sorts 25 hand-checked alerts better lost at most
-    0.016 in area under the curve on average at any site, against 0.15
+    0.015 in area under the curve on average at any site, against 0.15
     for always combining and 0.08 for never combining (section 4.70).
 72. The alerts the sky hides get their clear look the next spring, and
     in the north it confirms them: 75–94 % of hidden alerts on clearing
@@ -575,7 +580,7 @@ What the real data has taught so far is mostly not obvious:
    VH backscatter every season finds 59 % of its 2020 clearings with
    nothing fitted, while flagging forest cleared in later years about as
    rarely as stable forest. Watching both signals lifts mean recall over
-   twelve forests from 48 % to 57 % (section 4.17).
+   twelve forests from 48 % to 56 % (section 4.17).
 8. **The hardest forest may not have been cleared at all.** In Petén,
    where the watch does worst, most of the 2020 loss sits in large patches
    that are still mapped as forest at the end of the year and that barely
@@ -1280,8 +1285,9 @@ A thousand or so stable cells drawn at random across the region set the
 threshold within a factor of two of the target almost every time, at
 every site. A block of intact forest does not, however large: at nine of
 the twelve sites a 7–14 km² block gives a median of 3–11 % false alarms,
-three to eleven times the target, and growing the block to 200 km² barely
-helps. Even 64 small blocks spread over the tile overshoot at most sites.
+three to eleven times the target, and growing the block to 200 km² still
+leaves 1.8 to 11 times the target at seven of the nine sites large
+enough to test it. Even 64 small blocks spread over the tile overshoot at most sites.
 The cause is where blocks can go. Blocks that are mostly stable forest lie
 away from past clearing, and stable forest next to past clearing is where
 false alarms come from. With one threshold for the whole tile, stable
@@ -1339,8 +1345,8 @@ new clearing happens.
 
 So the forest that produces false alarms and the forest that gets cleared
 next are largely the same forest: the edge of the existing clearing. That
-fits published work finding that road building almost always came
-before local forest loss (Engert et al. 2024), and it means some of the "false
+fits published work finding that road building came before or alongside
+most local forest loss (Engert et al. 2024), and it means some of the "false
 alarms" at edges may be disturbance Hansen does not record, though these
 data cannot show that. For a monitoring programme the practical reading is
 the reverse of the obvious one: edges are where to look harder, not where
@@ -1616,7 +1622,7 @@ the share it flags of forest cleared only in 2021–2023 [REAL]:
 | Georgia, pine | 39 % | 39 % | 18 % | 40 % | 39 % | 0.2 % |
 | Mosquitia, Honduras | 11 % | 24 % | 39 % | 26 % | 40 % | 0.5 % |
 | Petén, Guatemala | 5 % | 11 % | 26 % | 10 % | 20 % | 0.8 % |
-| **Mean of the twelve** | **44 %** | **48 %** | **47 %** | **51 %** | **57 %** | |
+| **Mean of the twelve** | **44 %** | **48 %** | **47 %** | **51 %** | **56 %** | |
 
 Recall is for all closed-forest cells cleared only in 2020, at 1 % false
 alarms on stable forest.
@@ -1630,7 +1636,7 @@ alarms on stable forest.
   the signal belongs to the 2020 clearing and not to the places where
   farming rotates. Lesson 7 is revised accordingly.
 - **Watching both signals is the best rule with nothing chosen per
-  site.** Its mean recall is 57 %, against 48 % for the coherence watch
+  site.** Its mean recall is 56 %, against 48 % for the coherence watch
   and 51 % for both signals read at the year's end. Picking the better of
   the two single-signal watches at each site after the fact gives 58 %,
   so the combined watch gets nearly all of what knowing the forest in
@@ -1698,13 +1704,13 @@ mean recall of the two directions [REAL]:
 | Georgia, pine | 2.1 % / 43 % | 2.8 % / 44 % | 0.5 % / 24 % | 0.6 % / 24 % |
 | Mosquitia, Honduras | 10.2 % / 30 % | 8.3 % / 44 % | 0.9 % / 20 % | 0.8 % / 27 % |
 | Petén, Guatemala | 12.6 % / 19 % | 10.9 % / 34 % | 0.8 % / 6 % | 0.7 % / 9 % |
-| **Mean recall** | **52 %** | **60 %** | **28 %** | **34 %** |
+| **Mean recall** | **51 %** | **60 %** | **28 %** | **34 %** |
 
 Each cell is false alarms (worse direction) / recall (mean of the two
 directions), against a 1 % target.
 
 - **The second signal's gain survives the held-out test.** With a
-  borrowed threshold, mean recall rises from 52 % to 60 %; with a
+  borrowed threshold, mean recall rises from 51 % to 60 %; with a
   self-set one, from 28 % to 34 %. The Congo basin keeps nearly all of
   it either way (24 % to 65 %, and 22 % to 61 % with no labels), and
   Chiquitania goes from 34 % to 52 % with no labels.
@@ -1775,7 +1781,7 @@ smaller set of cells where VH backscatter is also valid.
 
 With no labels for 2020, this is now the best rule we have measured: it
 keeps its false-alarm promise at all twelve sites and finds a third of
-the year's clearings on average, against 57 % for the two-signal watch
+the year's clearings on average, against 56 % for the two-signal watch
 calibrated on labelled stable forest (section 4.17). The result is
 `results/public-coherence/two-signal-sequential.json`, written by
 `understory-two-signal-sequential`.
@@ -1886,7 +1892,7 @@ from mid-April to mid-May (CONAP 2021). The tile's 2020 loss cells cover
 about 19,000 ha. Hansen does not record why tree cover went, so this is
 a likely explanation, not a measured one. GLAD's map of forest loss due
 to fire (Tyukavina et al. 2022), which labels the same Hansen loss pixels
-by cause, is the direct test, and a burned-area product over the tile is
+by cause (published for 2001–2019, so a later update is needed for 2020), is the direct test, and a burned-area product over the tile is
 another; GLAD's server was not reachable from here (section 8), and no
 other burned-area source was tried.
 
@@ -2921,7 +2927,7 @@ What this shows:
 - **At 1 %, about half the alerts are false.** The share on 2020
   clearing is 46–81 % at every site but the Congo basin (median 54 %
   over all twelve) even with all other land left out. At 0.1 % the median rises to 86 % and mean recall falls
-  from 57 % to 34 %; at 0.03 %, 93 % and 24 %.
+  from 56 % to 34 %; at 0.03 %, 93 % and 24 %.
 - **Forests split into those that hold and those that fall off a
   cliff.** Seven sites keep 59–87 % of their 1 % recall at 0.1 % (Pará,
   Chiquitania, the Congo basin, Alberta, Central Kalimantan, Virginia
@@ -4792,8 +4798,8 @@ written by `understory-hidden-alerts`.
 Sections 4.66 and 4.67 asked when an analyst gets a clear image after an
 alert. A clear image is not yet a verdict: someone has to look at it.
 Every Sentinel-2 Level-2A product carries a verdict of sorts for free:
-the scene classification (SCL) that ESA's Sen2Cor processor writes for
-each 60 m pixel. Class 5, "not vegetated", is bare soil, rock or built
+the scene classification (SCL) that ESA's Sen2Cor processor writes at
+20 m; we read its 60 m copy. Class 5, "not vegetated", is bare soil, rock or built
 ground; class 4 is vegetation. If cleared forest shows as class 5 in the
 clear looks after an alert, the layer could confirm alerts with no
 analyst. For every alert of section 4.19's watch at the twelve sites we
@@ -4955,7 +4961,7 @@ site.
 | Site | Better grade (gap) | Kept the better grade: 25 / 100 / 200 checked | Mean loss with 25 / 100 checked |
 |---|---|---|---|
 | Chiquitania, Bolivia | scene class (0.15) | 98 % / 100 % / 100 % | 0.003 / 0.000 |
-| Riau, Sumatra | combined (0.08) | 80 % / 97 % / 99 % | 0.016 / 0.003 |
+| Riau, Sumatra | combined (0.08) | 80 % / 97 % / 99 % | 0.015 / 0.003 |
 | Georgia, pine | combined (0.07) | 81 % / 98 % / 100 % | 0.013 / 0.001 |
 | Mosquitia, Honduras | scene class (0.05) | 72 % / 88 % / 93 % | 0.013 / 0.006 |
 | Pará, Brazil | combined (0.04) | 79 % / 97 % / 99 % | 0.009 / 0.001 |
@@ -4977,7 +4983,7 @@ What this shows:
   where combining would cost 0.15, 25 checked alerts kept the scene
   class in 98 % of draws.
 - **Twenty-five checks cap the damage.** With 25 checked alerts the
-  mean loss was at most 0.016 at any site, against up to 0.15 for
+  mean loss was at most 0.015 at any site, against up to 0.15 for
   always combining and up to 0.08 (Riau) for never combining. With
   100 it was at most 0.010.
 - **Hard choices are cheap ones.** In Alberta and Kalimantan the pick
@@ -5223,10 +5229,10 @@ What this shows:
   after green looks in the first, is a reliable sign.
 - **Where it sees no clearing, that is not evidence of standing
   forest.** Of Hansen's 2020 clearing, 19–74 % reads optically stable
-  at the nine sites outside the wet tropics, and 88–99.6 % in the
+  at the other nine sites, and 88–99.6 % in the
   Mosquitia, Petén and the Congo basin. Thinning, partial cuts, fires
   that leave green understory and regrowth within the year keep a cell
-  green in most looks. So 15–55 % of the alerts that land on
+  green in most looks. So 9–55 % of the alerts that land on
   "optically stable" forest are Hansen clearing (Riau 55 %, Virginia
   45 %, Pará 43 %, Alberta 41 %), and the scene labels count every one
   of them as a false alarm. That is why precision falls.
@@ -5367,8 +5373,8 @@ What this shows:
 
 - **The gap is not an artifact of the choices.** In 64 of the 66 site
   and setting pairs that can be scored, scene-label precision is 14.9
-  to 82.3 points below Hansen's. A looser month threshold narrows the
-  median gap (from 48 points at 2 % to 36 with every month kept) and
+  to 82.3 points below Hansen's. Under the majority rule a looser month
+  threshold narrows the median gap (from 48 points at 2 % to 36 with every month kept) and
   the strict rule widens it, because it removes clearing labels and
   leaves the stable side as it was.
 - **The two exceptions are not good news for the scene labels.** At the
@@ -5511,11 +5517,11 @@ before the study, and
 Regression across 50 sub-national units links trafficking measures to
 forest loss beyond what conventional drivers explain (Tellman et al.
 2020); the mechanism described is clearing for clandestine roads and
-landing strips, and turning drug money into cattle pasture to launder it
-(McSweeney et al. 2014). Separately, volunteers tracing roads on
+landing strips, and turning drug money into farmland and pasture to launder it
+(McSweeney et al. 2014; Tellman et al. 2020). Separately, volunteers tracing roads on
 imagery across Borneo, Sumatra and New Guinea mapped 1.37 million km of
 roads, 3.0 to 6.6 times more than the leading road data sets hold, and
-found that road building almost always came before local forest loss
+found that road building came before or alongside most local forest loss
 (Engert et al. 2024).
 
 Our real results speak to both, at area level:
@@ -5590,7 +5596,7 @@ this, and the gain benchmark guards it in CI.
 **Use coherence and backscatter together.** Section 4.5 shows that
 neither signal is enough everywhere: backscatter carries the tropical
 site, coherence carries the conifer site, and the combination is never
-worse. Section 4.36 measures it across twelve sites with honest ranges:
+more than half a point behind the better one there. Section 4.36 measures it across twelve sites with honest ranges:
 adding 12-day coherence to a VH-drop watch finds 2–28 points more at
 eight sites, and the better single signal is decided by the forest.
 NISAR delivers both from the same passes, so a disturbance product that
@@ -5769,7 +5775,7 @@ breaks, before anyone commits to hardware.
   plantation harvest are mixed in the 2020 class, and the explanations
   offered in sections 4.8 and 4.20 are likely, not measured. GLAD's map
   of forest loss due to fire (Tyukavina et al. 2022) would separate
-  fire from clearing, but its server was not reachable from here.
+  fire from clearing once it is updated past 2019, but its server was not reachable from here.
 - **Labels known after the fact.** Most recalls in section 4 set the
   threshold on forest that Hansen records as standing through 2023,
   which a monitor watching 2020 could not know. Section 4.42 shows that
@@ -5872,7 +5878,7 @@ make paper              # figures and Croissant metadata from the reports
   Research Letters* 12, 054015.
 - Tellman, B., et al. (2020). Illicit drivers of land use change:
   narcotrafficking and forest loss in Central America. *Global
-  Environmental Change*, 102092.
+  Environmental Change*, 63, 102092.
 - Tyukavina, A., et al. (2022). Global trends of forest loss due to fire
   from 2001 to 2019. *Frontiers in Remote Sensing* 3, 825190.
 - Zanaga, D. et al. ESA WorldCover 10 m 2020 v100 (2021).

@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Second validation pass.** Reran the three newest studies from the
+  public sources (identical results), recomputed about 135 numbers in
+  the whitepaper from their results files and corrected the 15 that
+  were wrong or overstated, checked all 14 references and corrected five sentences that
+  said more than their source, and updated the README's summary of what
+  is measured. Every check and change is listed in `docs/VALIDATION.md`.
 - **Optical label sensitivity.** `understory-optical-label-sensitivity`
   reruns section 4.73's scoring with the month threshold at 2 %, 5 %,
   10 % and every month, under a majority and a strict clearing rule,
