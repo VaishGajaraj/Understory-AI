@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Grade choice.** `understory-grade-choice` draws 25 to 200 real
+  labelled alerts at each site and keeps the combined grade only if it
+  sorts the draw better than the scene class, against a prediction
+  committed first (whitepaper section 4.70, finding 71, lesson 45).
+  `combined_grade.site_graded_alerts` now returns the scored alerts.
+  The recipe is now section 4.71.
 - **Combined grade.** `understory-combined-grade` scores the radar
   decay-time grade, the Sentinel-2 scene grade and their mean rank on
   the same alerts, against a prediction committed first (whitepaper

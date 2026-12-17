@@ -88,6 +88,7 @@ understory-optical-wait = "understory_core.optical_wait:main"
 understory-hidden-alerts = "understory_core.hidden_alerts:main"
 understory-scene-check = "understory_core.scene_check:main"
 understory-combined-grade = "understory_core.combined_grade:main"
+understory-grade-choice = "understory_core.grade_choice:main"
 understory-harvest-age = "understory_core.harvest_age:main"
 understory-lband = "understory_core.lband_check:main"
 

@@ -689,6 +689,10 @@ earlier seasons.
     in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone,
     but cost 0.15 in the Chiquitania where the radar grade fails
     (`combined-grade.json`).
+85. **Twenty-five checked alerts choose the grader.** Keeping whichever
+    grade sorts 25 hand-checked alerts better lost at most 0.016 in
+    area under the curve on average, against 0.15 for always combining
+    (`grade-choice.json`).
 
 ## What this means for the detector
 
