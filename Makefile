@@ -158,6 +158,7 @@ public-coherence:
 	uv run understory-cloud-audit --dir results/public-coherence
 	uv run understory-optical-wait --dir results/public-coherence
 	uv run understory-hidden-alerts --dir results/public-coherence
+	uv run understory-scene-check --dir results/public-coherence
 
 paper:
 	uv run understory-paper figures --benchmarks benchmarks --out paper/figures --require-all

@@ -24,6 +24,7 @@ import re
 import ssl
 import urllib.parse
 import urllib.request
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +40,8 @@ OBJECT_URL = f"https://storage.googleapis.com/{BUCKET}/"
 YEAR = 2020
 CLEAR = (4, 5, 6)  # vegetation, not vegetated, water
 CACHE = Path("data/scratch/s2-cloud")
+SCENE_CACHE = Path("data/scratch/s2-scene")
+VEGETATION, NOT_VEGETATED = 4, 5
 SOURCE = {
     "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
     "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; "
@@ -187,12 +190,14 @@ def add_day(day: np.ndarray, month: int, clear: np.ndarray, seen: np.ndarray) ->
     seen[month] += (day > 0).astype(np.uint8)
 
 
-def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
-    """Monthly clear and seen counts per cell for a site, cached as ``<site>.npz``."""
-    path = cache / f"{site.name}.npz"
-    if path.exists():
-        data = np.load(path)
-        return {"clear": data["clear"], "seen": data["seen"], "products": int(data["products"])}
+def site_days(
+    site: Site, counter: dict[str, int] | None = None
+) -> Iterator[tuple[int, np.ndarray]]:
+    """Each 2020 acquisition day's SCL over a site (all squares merged), with its month (0-11).
+
+    ``counter["used"]`` counts the products that opened; a product that will
+    not open is skipped and logged.
+    """
     found = dict(square_products(sq) for sq in site_squares(site))
     for square, products in found.items():
         log.info("%s: square %s, %d products", site.name, square, len(products))
@@ -200,31 +205,75 @@ def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
             raise RuntimeError(f"no 2020 Level-2A products for square {square}")
     names = sorted({n for products in found.values() for n in products}, key=sensing_date)
     log.info("%s: %d squares, %d products", site.name, len(found), len(names))
-    clear = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
-    seen = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    counter = counter if counter is not None else {}
+    counter["used"] = 0
     day = np.zeros((TILE_PX, TILE_PX), np.uint8)
     current = ""
-    used = 0
     for name in names:
         date = sensing_date(name)
         if date != current:
             if current:
-                add_day(day, int(current[4:6]) - 1, clear, seen)
+                yield int(current[4:6]) - 1, day
             current, day = date, np.zeros((TILE_PX, TILE_PX), np.uint8)
         try:
             scl = read_scl(name, site)
         except Exception as error:  # a product that will not open is skipped, and counted
             log.warning("skipped %s: %s", name, error)
             continue
-        used += 1
+        counter["used"] += 1
         # Keep a clear reading over a cloudy one where two squares overlap on one day.
         better = (scl > 0) & ((day == 0) | np.isin(scl, CLEAR))
         day[better] = scl[better]
     if current:
-        add_day(day, int(current[4:6]) - 1, clear, seen)
-    cache.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path, clear=clear, seen=seen, products=used)
-    return {"clear": clear, "seen": seen, "products": used}
+        yield int(current[4:6]) - 1, day
+
+
+def _save(path: Path, **arrays: Any) -> None:
+    """Write a cache file whole or not at all, so a run cut short leaves no broken file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial.npz")
+    np.savez_compressed(partial, **arrays)
+    partial.replace(path)
+
+
+def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
+    """Monthly clear and seen counts per cell for a site, cached as ``<site>.npz``."""
+    path = cache / f"{site.name}.npz"
+    if path.exists():
+        data = np.load(path)
+        return {"clear": data["clear"], "seen": data["seen"], "products": int(data["products"])}
+    clear = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    seen = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    counter: dict[str, int] = {}
+    for month, day in site_days(site, counter):
+        add_day(day, month, clear, seen)
+    _save(path, clear=clear, seen=seen, products=counter["used"])
+    return {"clear": clear, "seen": seen, "products": counter["used"]}
+
+
+def add_scene(day: np.ndarray, month: int, vegetated: np.ndarray, bare: np.ndarray) -> None:
+    """Add one day's SCL to the monthly counts of vegetation (4) and not-vegetated (5) looks."""
+    vegetated[month] += (day == VEGETATION).astype(np.uint8)
+    bare[month] += (day == NOT_VEGETATED).astype(np.uint8)
+
+
+def site_scene(site: Site, cache: Path = SCENE_CACHE) -> dict[str, Any]:
+    """Monthly counts of vegetation and not-vegetated looks per cell, cached as ``<site>.npz``."""
+    path = cache / f"{site.name}.npz"
+    if path.exists():
+        data = np.load(path)
+        return {
+            "vegetated": data["vegetated"],
+            "bare": data["bare"],
+            "products": int(data["products"]),
+        }
+    vegetated = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    bare = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
+    counter: dict[str, int] = {}
+    for month, day in site_days(site, counter):
+        add_scene(day, month, vegetated, bare)
+    _save(path, vegetated=vegetated, bare=bare, products=counter["used"])
+    return {"vegetated": vegetated, "bare": bare, "products": counter["used"]}
 
 
 def visible_both_halves(clear: np.ndarray) -> np.ndarray:

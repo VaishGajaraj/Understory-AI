@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Scene check.** `understory-scene-check` counts Sentinel-2's
+  vegetation and not-vegetated scene classes in the clear looks after
+  each 2020 watch alert and scores them as a confirmation, against a
+  prediction committed first (whitepaper section 4.68, finding 69,
+  lesson 43). `s2_cloud` gains `site_days` and `site_scene`, and its
+  caches are now written whole or not at all. The recipe is now
+  section 4.69.
 - **Hidden alerts.** `understory-hidden-alerts` compares the 2020 watch
   alerts that got no clear Sentinel-2 look before the year ended with
   the rest, overall and within the fall, and scores the decay-time

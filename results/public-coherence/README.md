@@ -678,6 +678,12 @@ earlier seasons.
     against 73 %, 79 % and 86 % for the visible ones; the decay-time
     grade scored 0.88–0.95 on them in Oregon, Riau, Central Kalimantan
     and Sweden (`hidden-alerts.json`).
+83. **Sentinel-2's scene class confirms alerts by a majority of
+    looks, never by one.** 47–97 % of untouched forest got one "not
+    vegetated" look in 2020; a majority of not-vegetated looks after
+    the alert came for 66–90 % of alerts on clearing and 4–14 % of
+    false alarms at six sites, and scored 0.92 in the Chiquitania
+    where the radar grade fails (`scene-check.json`).
 
 ## What this means for the detector
 
