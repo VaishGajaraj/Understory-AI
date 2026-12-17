@@ -667,6 +667,11 @@ earlier seasons.
     the quarter-checker's recall at 0.1 % moved by at most half a point.
     A clear look every month came for 2–23 % of label cells in the wet
     tropics and boreal forest (`cloud-audit.json`).
+81. **The optical wait after an alert is a year-end problem.** A clear
+    Sentinel-2 look came in the month after 83–100 % of spring and
+    summer alerts at eleven of twelve sites, but after only 2 % of fall
+    alerts in Sweden, 10 % in Alberta and 27 % in Riau
+    (`optical-wait.json`).
 
 ## What this means for the detector
 
