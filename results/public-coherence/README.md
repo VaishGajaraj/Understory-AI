@@ -684,6 +684,11 @@ earlier seasons.
     the alert came for 66–90 % of alerts on clearing and 4–14 % of
     false alarms at six sites, and scored 0.92 in the Chiquitania
     where the radar grade fails (`scene-check.json`).
+84. **Radar and optical grade best together where both work.** The
+    mean rank on decay time and not-vegetated share scored 0.87–0.95
+    in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone,
+    but cost 0.15 in the Chiquitania where the radar grade fails
+    (`combined-grade.json`).
 
 ## What this means for the detector
 

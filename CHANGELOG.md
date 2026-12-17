@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Combined grade.** `understory-combined-grade` scores the radar
+  decay-time grade, the Sentinel-2 scene grade and their mean rank on
+  the same alerts, against a prediction committed first (whitepaper
+  section 4.69, finding 70, lesson 44). The recipe is now section 4.70.
 - **Scene check.** `understory-scene-check` counts Sentinel-2's
   vegetation and not-vegetated scene classes in the clear looks after
   each 2020 watch alert and scores them as a confirmation, against a
