@@ -717,6 +717,12 @@ earlier seasons.
     four month thresholds and two clearing rules, scene-label precision
     was 14.9–82.3 points below Hansen's in 64 of 66 site and setting
     pairs (`optical-label-sensitivity.json`).
+91. **To Sentinel-2, the watch's false alarms are closed canopy.** At
+    eleven sites 0.1–6 % of them read open in 2020's scene class, while
+    real clearings read open 25–57 % of the time where the scene class
+    sees clearing well. False alarms off WorldCover tree cover are the
+    exception (19–37 % open at six sites) but are 4–28 % of the false
+    alarms there (`false-alarm-looks.json`).
 
 ## What this means for the detector
 
