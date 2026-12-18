@@ -16,7 +16,7 @@ Nobody knows the answer on real NISAR data yet. We intend to publish it, favorab
 
 The working paper, [docs/WHITEPAPER.md](docs/WHITEPAPER.md), explains the code, the results so far (every result from real, public data; generated scenes are used only to test the code), and what they are useful for in the NISAR community.
 
-For one buyer, [docs/PILOT_EUDR.md](docs/PILOT_EUDR.md) turns those results into a pilot report: what a cut-off-year radar check adds for EU operators screening plots under the EU Deforestation Regulation, which applies from 30 December 2026, and where it does not help.
+For one buyer, [docs/PILOT_EUDR.md](docs/PILOT_EUDR.md) turns those results into a pilot report: what a cut-off-year radar check adds for EU operators screening plots under the EU Deforestation Regulation, which applies from 30 December 2026, and where it does not help. `understory-screen-plots` runs that check on a buyer's own plot file and writes one sheet per plot.
 
 ## Repository layout
 
