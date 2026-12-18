@@ -40,7 +40,7 @@ Prediction, committed before the run:
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -69,8 +69,8 @@ def patches(cleared: np.ndarray) -> tuple[np.ndarray, int]:
     """Label eight-way connected patches of cleared cells; 0 is background."""
     from scipy import ndimage
 
-    labels, n = ndimage.label(cleared, structure=np.ones((3, 3), bool))
-    return np.asarray(labels), int(n)
+    result = cast(tuple[np.ndarray, int], ndimage.label(cleared, structure=np.ones((3, 3), bool)))
+    return np.asarray(result[0]), int(result[1])
 
 
 def patch_table(
