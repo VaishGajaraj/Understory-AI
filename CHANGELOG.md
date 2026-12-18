@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **EUDR pilot report.** `docs/PILOT_EUDR.md` turns the existing real
+  results into a pilot-style report for one buyer: EU operators and
+  traders screening plots under the EU Deforestation Regulation, whose
+  cut-off year (2020) is the year the public Sentinel-1 coherence data
+  covers. `understory-pilot-report` writes its table and
+  `results/public-coherence/pilot-eudr.json` from five result files and
+  runs no new analysis; a test fails if the report drifts from the data.
 - **False-alarm looks.** `understory-false-alarm-looks` checks the
   watch's false alarms in Sentinel-2's 2020 and 2021 scene class, split
   by WorldCover class, against a prediction committed first (whitepaper
