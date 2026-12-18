@@ -190,6 +190,59 @@ def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {"(a)": a, "(b)": b, "(c)": c}
 
 
+TABLE_START = "<!-- patch-table:start -->"
+TABLE_END = "<!-- patch-table:end -->"
+PLACES = {
+    "guatemala-peten": "Petén, Guatemala",
+    "honduras-moskitia": "Mosquitia, Honduras",
+    "amazon-para": "Pará, Brazil",
+    "bolivia-chiquitania": "Chiquitania, Bolivia",
+    "sumatra-riau": "Riau, Indonesia",
+    "central-kalimantan": "Central Kalimantan, Indonesia",
+    "congo-basin": "Congo basin, DRC",
+    "oregon-coast-range": "Oregon, USA",
+    "eastern-woodland": "Virginia, USA",
+    "georgia-pine": "Georgia, USA",
+    "alberta-boreal": "Alberta, Canada",
+    "sweden-boreal": "Boreal Sweden",
+}
+
+
+def render_table(rows: list[dict[str, Any]]) -> str:
+    """The doc's results table, Central American sites first, from the result rows."""
+    from understory_core.pilot_report import _pct
+
+    big = size_name(LARGE, None)
+    lines = [
+        "| Site | 2020 patches | 20+ cell patches | Their share of 2020 clearing "
+        "| Found: 1 cell | Found: 5-19 cells | Found: 20+ cells "
+        "| Found 20+ first seen in spring / summer / fall |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    ok = {r["site"]: r for r in rows if "status" not in r}
+    for name in [n for n in PLACES if n in ok]:
+        r = ok[name]
+        s = r["by size"]
+        split = r[f"{LARGE}+ cell patches, first season flagged"]
+        seasons = (
+            " / ".join(_pct(split[x]) for x in SEASONS) if split["found patches"] >= 10 else "–"
+        )
+        lines.append(
+            f"| {PLACES[name]} | {r['patches']:,} | {s[big]['patches']} "
+            f"| {_pct(s[big]['share of cleared cells'])} "
+            f"| {_pct(s[size_name(1, 1)].get('share found'))} "
+            f"| {_pct(s[size_name(5, 19)].get('share found'))} "
+            f"| {_pct(s[big].get('share found'))} | {seasons} |"
+        )
+    return "\n".join(lines)
+
+
+def replace_table(doc: str, table: str) -> str:
+    """Put ``table`` between the doc's table markers."""
+    start, end = doc.index(TABLE_START) + len(TABLE_START), doc.index(TABLE_END)
+    return doc[:start] + "\n" + table + "\n" + doc[end:]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Which 2020 clearing patches the radar watch sees, by size, remoteness and season."""
     import argparse
@@ -200,7 +253,17 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(prog="understory-clearing-patches", description=main.__doc__)
     parser.add_argument("--dir", type=Path, default=Path("results/public-coherence"))
+    parser.add_argument("--doc", type=Path, default=Path("docs/CLEARING_PATCHES.md"))
+    parser.add_argument(
+        "--table-only", action="store_true", help="rewrite the doc table from the last run"
+    )
     args = parser.parse_args(argv)
+    out = args.dir / "clearing-patches.json"
+    if args.table_only:
+        rows = json.loads(out.read_text())["sites"]
+        args.doc.write_text(replace_table(args.doc.read_text(), render_table(rows)))
+        print(f"wrote {args.doc}")
+        return 0
     order = [s["site"] for s in json.loads((args.dir / "summary.json").read_text())["sites"]]
     rows = []
     for name in order:
@@ -208,7 +271,6 @@ def main(argv: list[str] | None = None) -> int:
         rows.append(result)
         print(f"{name:20s} {json.dumps(result)}", flush=True)
     ok = [r for r in rows if "status" not in r]
-    out = args.dir / "clearing-patches.json"
     out.write_text(
         json.dumps(
             {
@@ -235,4 +297,7 @@ def main(argv: list[str] | None = None) -> int:
         + "\n"
     )
     print(f"wrote {out}")
+    if args.doc.exists():
+        args.doc.write_text(replace_table(args.doc.read_text(), render_table(rows)))
+        print(f"wrote {args.doc}")
     return 0

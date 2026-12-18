@@ -92,3 +92,18 @@ def test_check_prediction_scores_each_part():
     ]
     assert out["(b)"] == [{"site": "guatemala-peten", "held": True}]
     assert out["(c)"] == [{"site": "guatemala-peten", "held": True}]
+
+
+def test_committed_doc_table_matches_committed_results():
+    import json
+    from pathlib import Path
+
+    from understory_core.clearing_patches import TABLE_END, TABLE_START, render_table
+
+    root = Path(__file__).resolve().parents[3]
+    rows = json.loads((root / "results/public-coherence/clearing-patches.json").read_text())[
+        "sites"
+    ]
+    doc = (root / "docs/CLEARING_PATCHES.md").read_text()
+    inside = doc[doc.index(TABLE_START) + len(TABLE_START) : doc.index(TABLE_END)].strip()
+    assert inside == render_table(rows)
