@@ -1,0 +1,235 @@
+{
+  "buyer": "EU operators and traders screening plots under the EUDR",
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "2021 columns": "two-signal watch at a 1 % rate, set on stable forest (sections 4.17 and 4.48)",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "place": "Pará",
+      "country": "Brazil",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.2781,
+      "stable forest flagged": 0.0024,
+      "alerts that are 2020 clearing": 0.7768,
+      "found clearing with no clear image by 31 December 2020": 0.2132,
+      "found fall clearing with no clear image by 31 December 2020": 0.4671,
+      "false alarms that read open in 2020 images": 0.0155,
+      "forest loss dated 2021 flagged in 2020": 0.0232,
+      "forest loss dated 2021 flagged in 2020: cells": 483,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.588
+    },
+    {
+      "site": "sumatra-riau",
+      "place": "Riau, Sumatra",
+      "country": "Indonesia",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.1209,
+      "stable forest flagged": 0.0016,
+      "alerts that are 2020 clearing": 0.8736,
+      "found clearing with no clear image by 31 December 2020": 0.2252,
+      "found fall clearing with no clear image by 31 December 2020": 0.7308,
+      "false alarms that read open in 2020 images": 0.0269,
+      "forest loss dated 2021 flagged in 2020": 0.0227,
+      "forest loss dated 2021 flagged in 2020: cells": 187,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.7754
+    },
+    {
+      "site": "central-kalimantan",
+      "place": "Central Kalimantan",
+      "country": "Indonesia",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.4843,
+      "stable forest flagged": 0.0024,
+      "alerts that are 2020 clearing": 0.7347,
+      "found clearing with no clear image by 31 December 2020": 0.141,
+      "found fall clearing with no clear image by 31 December 2020": 0.3872,
+      "false alarms that read open in 2020 images": 0.0605,
+      "forest loss dated 2021 flagged in 2020": 0.0475,
+      "forest loss dated 2021 flagged in 2020: cells": 220,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.6818
+    },
+    {
+      "site": "congo-basin",
+      "place": "Congo basin",
+      "country": "DR Congo",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.5688,
+      "stable forest flagged": 0.0085,
+      "alerts that are 2020 clearing": 0.1,
+      "found clearing with no clear image by 31 December 2020": 0.0,
+      "found fall clearing with no clear image by 31 December 2020": 0.0,
+      "false alarms that read open in 2020 images": 0.0,
+      "forest loss dated 2021 flagged in 2020": 0.0195,
+      "forest loss dated 2021 flagged in 2020: cells": 38,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": null
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "place": "Chiquitania",
+      "country": "Bolivia",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.5231,
+      "stable forest flagged": 0.0041,
+      "alerts that are 2020 clearing": 0.5966,
+      "found clearing with no clear image by 31 December 2020": 0.0002,
+      "found fall clearing with no clear image by 31 December 2020": 0.0006,
+      "false alarms that read open in 2020 images": 0.0009,
+      "forest loss dated 2021 flagged in 2020": 0.0104,
+      "forest loss dated 2021 flagged in 2020: cells": 252,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.2579
+    },
+    {
+      "site": "honduras-moskitia",
+      "place": "Mosquitia",
+      "country": "Honduras",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.2485,
+      "stable forest flagged": 0.0048,
+      "alerts that are 2020 clearing": 0.5308,
+      "found clearing with no clear image by 31 December 2020": 0.0652,
+      "found fall clearing with no clear image by 31 December 2020": 0.3034,
+      "false alarms that read open in 2020 images": 0.0292,
+      "forest loss dated 2021 flagged in 2020": 0.0025,
+      "forest loss dated 2021 flagged in 2020: cells": 21,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": null
+    },
+    {
+      "site": "guatemala-peten",
+      "place": "Petén",
+      "country": "Guatemala",
+      "EU risk class": "standard",
+      "2020 clearing found": 0.0942,
+      "stable forest flagged": 0.0053,
+      "alerts that are 2020 clearing": 0.434,
+      "found clearing with no clear image by 31 December 2020": 0.0379,
+      "found fall clearing with no clear image by 31 December 2020": 0.2191,
+      "false alarms that read open in 2020 images": 0.0106,
+      "forest loss dated 2021 flagged in 2020": 0.0042,
+      "forest loss dated 2021 flagged in 2020: cells": 19,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": null
+    },
+    {
+      "site": "oregon-coast-range",
+      "place": "Oregon Coast Range",
+      "country": "United States",
+      "EU risk class": "low",
+      "2020 clearing found": 0.3849,
+      "stable forest flagged": 0.0037,
+      "alerts that are 2020 clearing": 0.647,
+      "found clearing with no clear image by 31 December 2020": 0.0868,
+      "found fall clearing with no clear image by 31 December 2020": 0.2518,
+      "false alarms that read open in 2020 images": 0.0257,
+      "forest loss dated 2021 flagged in 2020": 0.0108,
+      "forest loss dated 2021 flagged in 2020: cells": 109,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.5505
+    },
+    {
+      "site": "eastern-woodland",
+      "place": "Virginia",
+      "country": "United States",
+      "EU risk class": "low",
+      "2020 clearing found": 0.4915,
+      "stable forest flagged": 0.0023,
+      "alerts that are 2020 clearing": 0.7816,
+      "found clearing with no clear image by 31 December 2020": 0.0005,
+      "found fall clearing with no clear image by 31 December 2020": 0.0015,
+      "false alarms that read open in 2020 images": 0.002,
+      "forest loss dated 2021 flagged in 2020": 0.0089,
+      "forest loss dated 2021 flagged in 2020: cells": 62,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.7258
+    },
+    {
+      "site": "alberta-boreal",
+      "place": "Alberta",
+      "country": "Canada",
+      "EU risk class": "low",
+      "2020 clearing found": 0.3691,
+      "stable forest flagged": 0.0018,
+      "alerts that are 2020 clearing": 0.8469,
+      "found clearing with no clear image by 31 December 2020": 0.3369,
+      "found fall clearing with no clear image by 31 December 2020": 0.8953,
+      "false alarms that read open in 2020 images": 0.0127,
+      "forest loss dated 2021 flagged in 2020": 0.052,
+      "forest loss dated 2021 flagged in 2020: cells": 500,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.748
+    },
+    {
+      "site": "sweden-boreal",
+      "place": "Boreal Sweden",
+      "country": "Sweden",
+      "EU risk class": "low",
+      "2020 clearing found": 0.2045,
+      "stable forest flagged": 0.0052,
+      "alerts that are 2020 clearing": 0.5186,
+      "found clearing with no clear image by 31 December 2020": 0.3943,
+      "found fall clearing with no clear image by 31 December 2020": 0.9781,
+      "false alarms that read open in 2020 images": 0.0186,
+      "forest loss dated 2021 flagged in 2020": 0.0228,
+      "forest loss dated 2021 flagged in 2020: cells": 271,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.8672
+    },
+    {
+      "site": "georgia-pine",
+      "place": "Georgia pine",
+      "country": "United States",
+      "EU risk class": "low",
+      "2020 clearing found": 0.2203,
+      "stable forest flagged": 0.004,
+      "alerts that are 2020 clearing": 0.675,
+      "found clearing with no clear image by 31 December 2020": 0.0,
+      "found fall clearing with no clear image by 31 December 2020": 0.0,
+      "false alarms that read open in 2020 images": 0.0191,
+      "forest loss dated 2021 flagged in 2020": 0.0005,
+      "forest loss dated 2021 flagged in 2020: cells": 3,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": null
+    }
+  ],
+  "result files": [
+    "confirm-watch.json",
+    "hidden-alerts.json",
+    "optical-wait.json",
+    "later-clearing.json",
+    "false-alarm-looks.json"
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    },
+    "eudr": {
+      "name": "Regulation (EU) 2023/1115 on deforestation-free products",
+      "note": "cut-off date 31 December 2020; plot geolocation, a point under 4 ha and a polygon above",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj"
+    },
+    "eudr_amendment": {
+      "name": "Regulation (EU) 2025/2650 amending Regulation (EU) 2023/1115",
+      "note": "applies from 30 December 2026 (large and medium operators) and 30 June 2027 (micro and small)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj"
+    },
+    "country_risk": {
+      "name": "Commission Implementing Regulation (EU) 2025/1093",
+      "note": "country risk classes: low, standard, high",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj"
+    }
+  }
+}
