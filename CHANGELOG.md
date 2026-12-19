@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Load-test harness: review fixes.** A timed-out run no longer counts
+  finished items twice (which could hide every timed-out item and read as
+  a pass); a worker the OS kills is recorded as a failure for its item
+  instead of losing the run; the timeout bounds the run from its start and
+  stops running workers; timed-out items keep their frame group, so the
+  capacity figure divides by every item offered. The alert-latency
+  objective now replays measured service times at the real arrival times,
+  so a backlog offered all at once is charged its queue wait. Throughput
+  scales only by workers that had work; scenario settings a shape does not
+  use are refused, and `--n-aoi 0` or `--workers 0` is an error.
 - **Label importers: review fixes.** DETER and OPERA polygons that only
   touch the area of interest are dropped instead of becoming line-shaped
   labels; a clipped DETER polygon's area is the part inside the area (so

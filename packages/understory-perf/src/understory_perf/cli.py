@@ -24,7 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from understory_perf import slo, workload
 from understory_perf.runner import RunConfig, RunResult, capacity_aoi_count, run
@@ -37,12 +37,16 @@ class ScenarioConfig(BaseModel):
 
     name: str
     shape: str  # steady-cycle | cycle-burst | reprocess-backlog | aoi-backfill
-    n_aoi: int
-    stack_depth: int = 24
+    n_aoi: int = Field(gt=0)
+    # steady-cycle and cycle-burst only.
+    stack_depth: int = Field(default=24, gt=0)
+    # reprocess-backlog and aoi-backfill only.
+    history_years: float | None = Field(default=None, gt=0)
+    deadline_days: float | None = Field(default=None, gt=0)
     posting: str = "coarse"  # coarse = 80 m GUNW, fine = 20 m GUNW
     aoi_side_km: float = 100.0
-    workers: int | None = None
-    max_working_bytes: int | None = None
+    workers: int | None = Field(default=None, gt=0)
+    max_working_bytes: int | None = Field(default=None, gt=0)
     # Model-time compression. 1.0 replays a real 12-day cycle; the default
     # replays the same arrival pattern ~10000x faster so the test is cheap.
     compression: float = 1e-4
@@ -79,18 +83,54 @@ def _git_revision() -> str:
         return "unknown"
 
 
-def run_scenario(config: ScenarioConfig) -> dict:
+CYCLE_SHAPES = ("steady-cycle", "cycle-burst")
+BACKLOG_FIELDS = ("history_years", "deadline_days")
+
+
+def shape_kwargs(config: ScenarioConfig) -> dict:
+    """The builder arguments for the scenario's shape; a field the shape ignores is an error.
+
+    A setting silently dropped would leave a report describing a run that was
+    not the one asked for.
+    """
     kwargs: dict = {"compression": config.compression}
-    if config.shape in ("steady-cycle", "cycle-burst"):
+    given = config.model_fields_set
+    if config.shape in CYCLE_SHAPES:
+        wrong = [f for f in BACKLOG_FIELDS if f in given]
         kwargs["stack_depth"] = config.stack_depth
-    load = workload.build(config.shape, config.n_aoi, **kwargs)
+    else:
+        wrong = ["stack_depth"] if "stack_depth" in given else []
+        for name in BACKLOG_FIELDS:
+            value = getattr(config, name)
+            if value is not None:
+                kwargs[name] = value
+    if wrong:
+        raise ValueError(
+            f"{config.shape} does not use {', '.join(wrong)}; remove it from the scenario"
+        )
+    return kwargs
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError(f"must be a positive whole number, got {value}")
+    return value
+
+
+def run_scenario(config: ScenarioConfig) -> dict:
+    load = workload.build(config.shape, config.n_aoi, **shape_kwargs(config))
 
     defaults = RunConfig()
     run_config = RunConfig(
         posting=config.posting,
         aoi_side_km=config.aoi_side_km,
-        workers=config.workers or defaults.workers,
-        max_working_bytes=config.max_working_bytes or defaults.max_working_bytes,
+        workers=defaults.workers if config.workers is None else config.workers,
+        max_working_bytes=(
+            defaults.max_working_bytes
+            if config.max_working_bytes is None
+            else config.max_working_bytes
+        ),
     )
     result = run(load, run_config)
     verdict = slo.evaluate(result, scenario=config.name)
@@ -170,8 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Re-evaluate a stored report against the current SLOs instead of running",
     )
     parser.add_argument("--out", type=Path, help="Where to write the report JSON")
-    parser.add_argument("--n-aoi", type=int, help="Override the AOI count")
-    parser.add_argument("--workers", type=int, help="Override the worker count")
+    parser.add_argument("--n-aoi", type=_positive_int, help="Override the AOI count")
+    parser.add_argument("--workers", type=_positive_int, help="Override the worker count")
     parser.add_argument("--posting", choices=("coarse", "fine"), help="Override GUNW posting")
     args = parser.parse_args(argv)
 
@@ -189,9 +229,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("a scenario YAML is required (see packages/understory-perf/scenarios/)")
 
     config = ScenarioConfig.model_validate(yaml.safe_load(args.scenario.read_text()))
-    if args.n_aoi:
+    if args.n_aoi is not None:
         config = config.model_copy(update={"n_aoi": args.n_aoi})
-    if args.workers:
+    if args.workers is not None:
         config = config.model_copy(update={"workers": args.workers})
     if args.posting:
         config = config.model_copy(update={"posting": args.posting})
