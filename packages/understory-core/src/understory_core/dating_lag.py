@@ -46,17 +46,28 @@ CLASSES = (
     "cut next year, first flagged in the fall",
     "cut next year, first flagged earlier",
     "cut two or three years on",
+    "cut by 2023, split across years",
     "partly lost later",
     "no loss through 2023",
 )
 
 
 def classify(
-    first: np.ndarray, cut_next: np.ndarray, cut_later: np.ndarray, any_later: np.ndarray
+    first: np.ndarray,
+    cut_next: np.ndarray,
+    cut_later: np.ndarray,
+    any_later: np.ndarray,
+    cut_split: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Index into ``CLASSES`` for every cell, by what Hansen records after the alert year."""
+    """Index into ``CLASSES`` for every cell, by what Hansen records after the alert year.
+
+    ``cut_split`` marks cells cut by 2023 only when 2021 and 2022-2023 are
+    added together (each period alone is under the cut fraction).
+    """
     out = np.full(first.shape, CLASSES.index("no loss through 2023"), dtype=np.int8)
     out[any_later] = CLASSES.index("partly lost later")
+    if cut_split is not None:
+        out[cut_split] = CLASSES.index("cut by 2023, split across years")
     out[cut_later] = CLASSES.index("cut two or three years on")
     out[cut_next] = CLASSES.index("cut next year, first flagged earlier")
     out[cut_next & (first == FALL)] = CLASSES.index("cut next year, first flagged in the fall")
@@ -95,8 +106,10 @@ def lag_score(
                 name: round(float((picked == i).mean()), 4) for i, name in enumerate(CLASSES)
             },
             "false alarms, times the target": round(year_end / rate, 3),
+            # Under the lag rule the lagged alarms are hits, so their cells
+            # leave the negatives as well as the false alarms.
             "with the lag rule, times the target": round(
-                (n_alarms - lagged) / n_standing / rate, 3
+                (n_alarms - lagged) / (n_standing - lagged) / rate, 3
             ),
             "hits added per 100": round(100 * lagged / hits, 2) if hits else None,
         }
@@ -125,6 +138,7 @@ def site_dating_lag(site: Site) -> dict[str, Any]:
         )
     cut_next = nxt >= MIN_LOSS_FRACTION
     cut_later = (later >= MIN_LOSS_FRACTION) & ~cut_next
+    cut_split = ((nxt + later) >= MIN_LOSS_FRACTION) & ~cut_next & ~cut_later
     any_later = (nxt + later) > PRIOR_LOSS_SHARE
     grow = {s: inputs["coherence"][s] for s in GROWING}
     vh = {s: inputs["vh"][s] for s in (BASELINE, *GROWING)}
@@ -133,7 +147,9 @@ def site_dating_lag(site: Site) -> dict[str, Any]:
     for rate in RATES:
         threshold, found = recall_at_rate(score[cleared], score[stable], rate)
         flagged = score > threshold
-        classes = classify(first_alert_season(ranks, threshold), cut_next, cut_later, any_later)
+        classes = classify(
+            first_alert_season(ranks, threshold), cut_next, cut_later, any_later, cut_split
+        )
         out["rates"].append(
             {
                 "false alarm rate": rate,

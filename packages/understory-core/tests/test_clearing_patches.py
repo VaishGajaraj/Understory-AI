@@ -91,13 +91,21 @@ def test_check_prediction_scores_each_part():
         return {
             "site": site,
             "by size": {
-                "1 cell": {"patches": 50, "share found": single_found},
-                "20+ cells": {"patches": 12, "share found": big_found},
+                "1 cell": {
+                    "patches": 50,
+                    "patches the watch covers": 50,
+                    "share found": single_found,
+                },
+                "20+ cells": {
+                    "patches": 12,
+                    "patches the watch covers": 12,
+                    "share found": big_found,
+                },
             },
             "20+ cell patches by distance to 2001-2019 loss": {
-                "up to 2 cells": {"patches": 6, "share found": near},
-                "over 2 to 10 cells": {"patches": 0},
-                "over 10 cells": {"patches": 6, "share found": far},
+                "up to 2 cells": {"patches": 6, "patches the watch covers": 6, "share found": near},
+                "over 2 to 10 cells": {"patches": 0, "patches the watch covers": 0},
+                "over 10 cells": {"patches": 6, "patches the watch covers": 6, "share found": far},
             },
             "20+ cell patches, first season flagged": {
                 "found patches": 12,
@@ -132,3 +140,33 @@ def test_committed_doc_table_matches_committed_results():
     doc = (root / "docs/CLEARING_PATCHES.md").read_text()
     inside = doc[doc.index(TABLE_START) + len(TABLE_START) : doc.index(TABLE_END)].strip()
     assert inside == render_table(rows)
+
+
+def test_check_prediction_skips_groups_the_watch_does_not_cover():
+    """Patches the watch never covers have no "share found"; they are not testable."""
+    row = {
+        "site": "guatemala-peten",
+        "by size": {
+            "1 cell": {"patches": 50, "patches the watch covers": 50, "share found": 0.2},
+            "20+ cells": {"patches": 12, "patches the watch covers": 0},
+        },
+        "20+ cell patches by distance to 2001-2019 loss": {
+            "up to 2 cells": {"patches": 6, "patches the watch covers": 6, "share found": 0.5},
+            "over 2 to 10 cells": {"patches": 0, "patches the watch covers": 0},
+            "over 10 cells": {"patches": 6, "patches the watch covers": 0},
+        },
+        "20+ cell patches, first season flagged": {"found patches": 0},
+    }
+    out = check_prediction([row])
+    assert out["(a)"] == []
+    assert out["(b)"][0]["held"] is None
+
+
+def test_a_patch_is_not_its_own_earlier_loss():
+    from understory_core.clearing_patches import earlier_loss_outside
+
+    prior = np.array([[0.0, 0.07, 0.0], [0.0, 0.0, 0.0], [0.5, np.nan, 0.0]])
+    labels = np.array([[1, 1, 0], [1, 1, 0], [0, 0, 0]])
+    out = earlier_loss_outside(prior, labels)
+    assert out[0, 1] == 0.0, "the patch's own 7 % sliver is not earlier loss"
+    assert out[2, 0] == 0.5 and out[2, 1] == 1.0, "outside the patch, missing counts as lost"

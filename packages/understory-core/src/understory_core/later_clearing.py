@@ -46,8 +46,10 @@ GROWING = ("spring", "summer", "fall")
 
 
 def band_name(lo: int, hi: int | None) -> str:
-    """A distance band's name in cells."""
-    return f"over {lo} cells" if hi is None else f"{lo + 1}-{hi} cells"
+    """A distance band's name in cells (Euclidean, so a band can hold 2.24 or 2.83)."""
+    if hi is None:
+        return f"over {lo} cells"
+    return f"up to {hi} cells" if lo == 0 else f"over {lo} to {hi} cells"
 
 
 def read_loss_share(site: Site, lo: int, hi: int) -> np.ndarray:
@@ -182,7 +184,8 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
             & (np.nan_to_num(prior, nan=1.0) <= PRIOR_LOSS_SHARE)
         )
         cut = {name: np.nan_to_num(v, nan=0.0) >= MIN_LOSS_FRACTION for name, v in later.items()}
-    bands = band_masks(distance_to_loss(prior))
+    # Missing prior-loss values count as lost here too, as in the standing mask.
+    bands = band_masks(distance_to_loss(np.nan_to_num(prior, nan=1.0)))
     grow = {s: inputs["coherence"][s] for s in GROWING}
     vh = {s: inputs["vh"][s] for s in (BASELINE, *GROWING)}
     ranks = signal_ranks(grow, vh, stable)

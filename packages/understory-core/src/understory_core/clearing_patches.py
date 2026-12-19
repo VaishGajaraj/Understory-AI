@@ -68,6 +68,18 @@ def distance_name(lo: int, hi: int | None) -> str:
     return f"up to {hi} cells" if lo == 0 else f"over {lo} to {hi} cells"
 
 
+def earlier_loss_outside(prior: np.ndarray, labels: np.ndarray) -> np.ndarray:
+    """2001-2019 loss shares for measuring a patch's distance to earlier clearing.
+
+    Missing values count as lost, as the watch's forest mask treats them.
+    Cells inside a 2020 patch count as no earlier loss: a 2020 clearing cell
+    may carry up to 10 % loss from other years, and counting that sliver
+    would put the patch at distance 0 from itself.
+    """
+    out = np.nan_to_num(prior, nan=1.0)
+    return np.where(labels > 0, 0.0, out)
+
+
 def patches(cleared: np.ndarray) -> tuple[np.ndarray, int]:
     """Label eight-way connected patches of cleared cells; 0 is background."""
     from scipy import ndimage
@@ -197,8 +209,7 @@ def site_clearing_patches(site: Site) -> dict[str, Any]:
     # Whole 2020 clearings, before the watch's forest mask cuts them where they
     # cross earlier loss or radar no-data; detection is measured on watched cells.
     labels, n = patches(data["cleared-any"])
-    # Missing prior-loss values count as lost, as the watch's forest mask treats them.
-    distance = distance_to_loss(np.nan_to_num(data["prior"], nan=1.0))
+    distance = distance_to_loss(earlier_loss_outside(data["prior"], labels))
     table = patch_table(labels, n, first, data["cleared"], distance)
     return {"site": site.name, **summarize(table)}
 
@@ -209,20 +220,19 @@ def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
     a = []
     for r in rows:
         big, single = r["by size"][large_name], r["by size"][size_name(1, 1)]
-        if big["patches"] >= 10 and single["patches"] and single.get("share found") is not None:
-            a.append(
-                {
-                    "site": r["site"],
-                    "held": big["share found"] >= 2 * single["share found"],
-                }
-            )
+        big_found, single_found = big.get("share found"), single.get("share found")
+        # Gate on patches the watch covers: "share found" exists only for those.
+        enough = big.get("patches the watch covers", 0) >= 10
+        if enough and single_found is not None and big_found is not None:
+            a.append({"site": r["site"], "held": big_found >= 2 * single_found})
     b, c = [], []
     for r in rows:
         if r["site"] not in ("guatemala-peten", "honduras-moskitia"):
             continue
         dist = r[f"{LARGE}+ cell patches by distance to 2001-2019 loss"]
         near, far = dist[distance_name(0, 2)], dist[distance_name(10, None)]
-        if near["patches"] >= MIN_PATCHES and far["patches"] >= MIN_PATCHES:
+        covered = (near.get("patches the watch covers", 0), far.get("patches the watch covers", 0))
+        if min(covered) >= MIN_PATCHES:
             b.append({"site": r["site"], "held": far["share found"] >= near["share found"]})
         else:
             b.append({"site": r["site"], "held": None, "note": "too few patches to test"})

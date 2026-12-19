@@ -31,7 +31,7 @@ def test_lift_finds_a_real_warning():
     later = np.where(flagged, rng.random((100, 100)) < 0.3, rng.random((100, 100)) < 0.03)
     out = lc.lift(flagged, later, standing, bands)
     assert out["lift matched on distance"] > 5
-    assert out["by distance"]["3-10 cells"]["flagged cells"] == int(flagged.sum())
+    assert out["by distance"]["over 2 to 10 cells"]["flagged cells"] == int(flagged.sum())
 
 
 def test_band_masks_cover_every_cell_off_the_old_loss_once():

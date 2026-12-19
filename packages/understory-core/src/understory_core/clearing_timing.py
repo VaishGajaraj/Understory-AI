@@ -137,7 +137,7 @@ def period_shares(months: np.ndarray) -> dict[str, Any]:
 
 def site_clearing_timing(site: Site) -> dict[str, Any]:
     """First-bare timing of found and missed large patches at one site."""
-    from understory_core.clearing_patches import LARGE, patch_table, patches
+    from understory_core.clearing_patches import LARGE, earlier_loss_outside, patch_table, patches
     from understory_core.confirm_watch import first_flag_season
     from understory_core.later_clearing import distance_to_loss
     from understory_core.s2_cloud import site_scene
@@ -149,7 +149,7 @@ def site_clearing_timing(site: Site) -> dict[str, Any]:
     forest = data["forest"]
     flag = np.where(forest, first_flag_season(data["signals"], forest), -1)
     labels, n = patches(data["cleared-any"])
-    distance = distance_to_loss(np.nan_to_num(data["prior"], nan=1.0))
+    distance = distance_to_loss(earlier_loss_outside(data["prior"], labels))
     table = patch_table(labels, n, flag, data["cleared"], distance)
     scene = site_scene(site)
     veg, bare = scene["vegetated"], scene["bare"]

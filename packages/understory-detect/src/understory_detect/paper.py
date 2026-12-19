@@ -1548,7 +1548,12 @@ LAG_PARTS = (
     ("fall alerts on 2021 loss", ("cut next year, first flagged in the fall",)),
     (
         "other later loss",
-        ("cut next year, first flagged earlier", "cut two or three years on", "partly lost later"),
+        (
+            "cut next year, first flagged earlier",
+            "cut two or three years on",
+            "cut by 2023, split across years",
+            "partly lost later",
+        ),
     ),
     ("no loss through 2023", ("no loss through 2023",)),
 )

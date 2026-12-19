@@ -7,6 +7,17 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Study methods: review fixes, rerun on the public data.** The
+  clearing-patch study measures a patch's distance to earlier loss
+  outside the patch itself (large patches within 2 cells: 1,104 → 1,097
+  of 1,141; one now lies over 10 cells away), and its prediction checks
+  no longer crash when the watch covers none of a group. The
+  later-clearing bands are named for what they hold, with values
+  unchanged. The dating-lag rule removes the alerts it counts as hits from
+  the negatives too, and cells cut only across 2021 and 2022-2023 get
+  their own class; one whitepaper cell moves (Pará at 1 % with the rule,
+  1.26× → 1.27×). Logged in `docs/VALIDATION.md`.
+
 - **Viewer: review fixes.** The plot sheet says when the screener repaired
   a plot's outline, and highlights 2020 loss when that loss is what made a
   no-radar plot a check (as the printable report does). Picking a plot or
