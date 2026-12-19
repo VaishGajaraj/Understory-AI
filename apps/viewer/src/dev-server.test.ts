@@ -16,7 +16,7 @@ describe('resolveInRepo', () => {
     ).not.toBeNull()
   })
 
-  test('serves the plot screener's CSV and printable report by name, and no other CSV or HTML', () => {
+  test("serves the plot screener's CSV and printable report by name, and no other CSV or HTML", () => {
     expect(resolveInRepo('/data/scratch/screen/plots.csv')).not.toBeNull()
     expect(resolveInRepo('/data/scratch/screen/plots.html')).not.toBeNull()
     expect(resolveInRepo('/data/scratch/screen/other.csv')).toBeNull()

@@ -98,8 +98,8 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
           <div class="spacer"></div>
           <div class="header-meta">${screenSummary(screen)}</div>
           <nav class="screen-links" aria-label="Screener outputs">
-            <a href="${outputs.report}" target="_blank" rel="noopener">Printable report</a>
-            <a href="${outputs.csv}" download>Download CSV</a>
+            <a href="${outputs.report}" target="_blank" rel="noopener" hidden data-output>Printable report</a>
+            <a href="${outputs.csv}" download hidden data-output>Download CSV</a>
           </nav>
         </header>
         <div class="load-note">
@@ -145,9 +145,13 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   }
 
   function select(id: string | null): void {
+    // render() replaces the list, so a focused row would drop focus to the page.
+    const hadFocus = queueEl?.contains(document.activeElement) ?? false
     selectedId = id
     render()
-    queueEl?.querySelector('.queue-row.is-selected')?.scrollIntoView({ block: 'nearest' })
+    const row = queueEl?.querySelector<HTMLElement>('.queue-row.is-selected')
+    row?.scrollIntoView({ block: 'nearest' })
+    if (hadFocus) row?.focus({ preventScroll: true })
   }
 
   /** Keep the current list's selection valid after the filter or search changes. */
@@ -162,9 +166,22 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     render()
   })
 
-  root.addEventListener('keydown', (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return
-    const typing = event.target instanceof HTMLInputElement
+  // On the document, so the keys work whatever has focus, except the map (whose
+  // own arrow keys pan it) and fields other than the search box.
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const target = event.target
+    if (target instanceof Node && mapEl?.contains(target)) return
+    const search = target instanceof HTMLElement && target.matches('[data-plot-search]')
+    if (
+      !search &&
+      (target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target instanceof HTMLInputElement)
+    ) {
+      return
+    }
+    const typing = search
     const delta =
       event.key === 'ArrowDown' || (!typing && event.key === 'j')
         ? 1
@@ -191,7 +208,20 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   })
 
   render()
-  map = createScreenMap(mapEl, screen.plots, selectedId, select)
+  showOutputsThatExist(root)
+  const linked = new URLSearchParams(window.location.search).get('plot') === selectedId
+  map = createScreenMap(mapEl, screen.plots, selectedId, select, linked)
+}
+
+/** Show a link to the CSV or printable report only once the server has it. */
+function showOutputsThatExist(root: HTMLElement): void {
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-output]')) {
+    fetch(link.href, { method: 'HEAD' })
+      .then((response) => {
+        if (response.ok) link.hidden = false
+      })
+      .catch(() => {})
+  }
 }
 
 /** Put the selected plot in the address bar, so the page can be shared open on it. */

@@ -75,9 +75,13 @@ if (import.meta.main) {
         if (await file.exists()) {
           // Last-Modified is the only run timestamp available: the report
           // itself records none (see README).
-          return new Response(file, {
-            headers: { 'last-modified': new Date(file.lastModified).toUTCString() },
-          })
+          const headers: Record<string, string> = {
+            'last-modified': new Date(file.lastModified).toUTCString(),
+          }
+          // A report file is shown, never run: no script from it executes on
+          // the viewer's origin, whoever wrote it.
+          if (target.pathname.endsWith('.html')) headers['content-security-policy'] = 'sandbox'
+          return new Response(file, { headers })
         }
       }
       return new Response(`not served: ${pathname}\n`, { status: 404 })

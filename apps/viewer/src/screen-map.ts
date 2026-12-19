@@ -52,14 +52,18 @@ export function createScreenMap(
   plots: ScreenedPlot[],
   initialId: string | null,
   onSelect: (id: string) => void,
+  /** Open on the initial plot rather than on every plot, as a shared link does. */
+  openOnInitial = false,
 ): ScreenMap {
   let selectedId: string | null = initialId
-  const bounds = screenBounds(plots)
+  const initial = openOnInitial ? plots.find((p) => p.id === initialId) : undefined
+  const bounds = initial ? screenBounds([initial]) : screenBounds(plots)
+  const padding = initial ? 80 : 36
   const map = new MapLibreMap({
     container,
     style: baseStyle(),
     bounds,
-    fitBoundsOptions: { padding: 36 },
+    fitBoundsOptions: { padding, maxZoom: 15 },
     attributionControl: { compact: true },
   })
   map.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-right')
@@ -68,7 +72,7 @@ export function createScreenMap(
   new ResizeObserver(() => {
     map.resize()
     if (!fitted && container.clientHeight > 0 && container.clientWidth > 0) {
-      map.fitBounds(bounds, { padding: 36, animate: false })
+      map.fitBounds(bounds, { padding, maxZoom: 15, animate: false })
       fitted = true
     }
   }).observe(container)

@@ -12,8 +12,8 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   the arrow keys (or `j`/`k`), keeps the selected plot in the address
   (`&plot=<id>`) so a link opens on it, says "3 of 12 plots" when a filter
   or search narrows the list, and links the screener's printable report and
-  CSV. The dev server now serves files named `plots.csv` and `plots.html`
-  only. A repeated line in the page's load-error hint is gone.
+  CSV when they exist. The dev server now serves files named `plots.csv`
+  and `plots.html` only, the report under a sandbox policy. A repeated line in the page's load-error hint is gone.
 - **What the land looked like after a missed clearing (`understory-patch-cover`).**
   For each large 2020 clearing (20+ cells), ESA WorldCover 2021's tree-cover
   share, Hansen's 2020 loss share and 2000 tree cover, for patches the watch
