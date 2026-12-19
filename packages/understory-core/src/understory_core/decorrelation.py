@@ -174,15 +174,20 @@ def predict_coherence(
     temporal_baseline_days: float,
     land_cover_class: str = DEFAULT_CLASS,
     critical_baseline_m: float = CRITICAL_BASELINE_M,
+    tau_days: float | None = None,
+    ceiling: float | None = None,
 ) -> PredictedCoherence:
     """Predicted coherence band for one pair over one land-cover class.
 
     Unknown classes fall back to the forest prior rather than raising: an
     unmodelled class should widen nothing silently, and the returned record
-    names the class actually used.
+    names the class actually used. ``tau_days`` and ``ceiling`` override the
+    built-in prior, for a detector running on a re-fit prior set.
     """
     resolved = resolve_class(land_cover_class)
-    tau, ceiling = CLASS_PRIORS[resolved]
+    builtin_tau, builtin_ceiling = CLASS_PRIORS[resolved]
+    tau = builtin_tau if tau_days is None else tau_days
+    ceiling = builtin_ceiling if ceiling is None else ceiling
     geometric = geometric_coherence(b_perp_m, critical_baseline_m)
     temporal = temporal_coherence(temporal_baseline_days, tau)
     gamma = geometric * temporal * ceiling

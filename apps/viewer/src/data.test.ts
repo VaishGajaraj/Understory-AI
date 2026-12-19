@@ -768,3 +768,10 @@ describe('report verdict wording', () => {
     expect(String(renderReport(loadedFrom(raw)))).toContain('1 kill condition met')
   })
 })
+
+describe('lead sample size', () => {
+  test('reads n_lead_samples, and an older report without it reads as null', () => {
+    expect(parseReport({ ...toyReport(), n_lead_samples: 1 }, 'r.json').nLeadSamples).toBe(1)
+    expect(parseReport(toyReport(), 'r.json').nLeadSamples).toBeNull()
+  })
+})

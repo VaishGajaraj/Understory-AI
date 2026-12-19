@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.10 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
+**Version 0.1.11 (draft)** — this document is versioned alongside the code because, for a benchmark project, the method is the citable artifact. Reviewers must be able to point at a frozen version; results reports record the methodology version they were produced under.
 
 ## 1. Question
 
@@ -282,6 +282,17 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 - **Latency floor**: the 12-day revisit is a hard floor on detection latency; the project never promises faster than the physics allows.
 
 ## Changelog
+
+- **0.1.11** (2026-12): scoring medians (detection latency, lead over
+  optical) average the two middle values for an even count; until now the
+  upper one was taken. A benchmark scores only the labels its area and dates
+  could contain: a label counts when it lies within the matching distance
+  (500 m) of the area and its date window, widened by the matching window,
+  overlaps the benchmark's dates. The report records how many labels were
+  left out and the median lead's sample size. Kill criteria (§5) wording:
+  precision shows recall but does not gate on it, since no recall figure was
+  stated; a real run with confirmed events and no detections fails
+  precision; one find passes the size criterion.
 
 - **0.1.10** (2026-12): the prior fit (§3c) keeps the prior decay time for
   a class with half or more of its pixels at the estimator floor on the

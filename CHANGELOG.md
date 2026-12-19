@@ -7,6 +7,18 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Benchmark scoring: review fixes.** Median latency and lead now average
+  the two middle values for an even count (the code took the upper one,
+  which could turn a 21-day lead FAIL into a PASS). A run scores only the
+  labels its area and dates could contain, and records how many it left
+  out (`run.labels_in_scope`); the report pins its input files
+  (`run.input_sha256`). Kill criteria: no detections against confirmed
+  events still fails precision, and says recall is 0 %; precision shows recall and says it is not
+  gated; the lead shows the matched sample it is a median of
+  (`n_lead_samples`, also on the viewer's Report tab); the size criterion
+  says one find passes it. The report's predicted coherence uses the
+  detector's own priors and names their version. Config mistakes exit 2
+  with a message instead of a traceback. Methodology version 0.1.11.
 - **Load-test harness: review fixes.** A timed-out run no longer counts
   finished items twice (which could hide every timed-out item and read as
   a pass); a worker the OS kills is recorded as a failure for its item

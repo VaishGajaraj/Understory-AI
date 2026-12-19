@@ -76,13 +76,29 @@ def _precision(report: BenchmarkReport) -> Criterion:
             observed="no confirmed events in label set",
             status="INSUFFICIENT_DATA",
         )
+    if report.n_detections == 0:
+        # 0 of 0 has no precision, but a run that finds none of its confirmed
+        # events has not shown the method works, so it must not read as alive.
+        return Criterion(
+            name="precision",
+            threshold=f">= {PRECISION_MIN:.0%}",
+            observed=f"no detections against {report.n_events} confirmed events (recall 0%)",
+            status="FAIL",
+            note="precision is undefined with no detections; check the stack is not empty",
+        )
     status: Status = "PASS" if report.event_precision >= PRECISION_MIN else "FAIL"
     return Criterion(
         name="precision",
         threshold=f">= {PRECISION_MIN:.0%}",
-        observed=f"{report.event_precision:.0%} ({report.true_positives}/{report.n_detections})",
+        observed=(
+            f"{report.event_precision:.0%} ({report.true_positives}/{report.n_detections}) "
+            f"at recall {report.event_recall:.0%} "
+            f"({report.true_positives}/{report.n_events})"
+        ),
         status=status,
-        note=f"recall {report.event_recall:.0%}",
+        # METHODOLOGY.md section 5 asks for precision "at operationally useful
+        # recall" but states no recall figure, so recall is shown, not gated.
+        note="recall is reported beside precision but not gated: no recall floor was stated",
     )
 
 
@@ -106,8 +122,14 @@ def _min_size(report: BenchmarkReport) -> Criterion:
     return Criterion(
         name="min-detectable-size",
         threshold=f"events <= {MIN_DETECTABLE_HA:g} ha detectable",
-        observed=", ".join(f"{k} ha: {v:.0%}" for k, v in sorted(small_bins.items())),
+        observed=", ".join(f"{k} ha: {v:.0%}" for k, v in sorted(small_bins.items())) + " recall",
         status="PASS" if detected else "FAIL",
+        # The criterion as stated asks whether such events can be detected at
+        # all; one detection passes it. The recall above is the number to read.
+        note=(
+            "detectable means at least one found; no recall floor was stated. Bins are "
+            "half-open, so a 2.0 ha event counts in 2-5 ha"
+        ),
     )
 
 
@@ -131,8 +153,14 @@ def _lead(report: BenchmarkReport) -> Criterion:
         name="lead-over-optical",
         threshold=f">= {LEAD_OVER_OPTICAL_MIN_DAYS:g} days median",
         observed=f"{report.median_lead_over_optical_days:g} days "
-        f"(n={report.n_events_with_optical_record})",
+        f"(median of {report.n_lead_samples} matched; "
+        f"{report.n_events_with_optical_record} confirmed events carry an optical date)",
         status=status,
+        note=(
+            "the median is over matched events only; missed events have no lead"
+            if report.n_lead_samples < report.n_events_with_optical_record
+            else ""
+        ),
     )
 
 
