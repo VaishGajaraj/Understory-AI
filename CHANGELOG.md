@@ -9,16 +9,17 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 - **Thresholds: exact in-sample rate, rerun on the public data.** Every
   study that sets its threshold through the shared calibration helpers
-  now sets it at a value of the stable-forest sample
-  (inverted-CDF quantile), so the sample's own false-alarm rate is exactly
-  the target; linear interpolation overshot on small samples. The local
-  calibration study no longer lets spread patches overlap and leaves out
-  designs that fit fewer than 20 times. Every such study was rerun, along with the 30 studies that reach the helpers through the
-  season watch; cells in 4.11, 4.38, 4.40, 4.41, 4.44, 4.45, 4.48, 4.50,
-  4.51, 4.55–4.57, 4.60, 4.61, 4.63, 4.65, 4.66, 4.70, 4.71 and 4.76 are corrected
-  where a published cell moved (for example, split-sample recall with
-  1,000 labels at 0.1 %: 13 % → 11 %), and section 4.45's sentence on
-  where a weaker checker loses most now matches its table. Logged in
+  now sets it at a value of the stable-forest sample (inverted-CDF
+  quantile), so the sample's own false-alarm rate is exactly the target;
+  linear interpolation overshot on small samples. The local calibration
+  study no longer lets spread patches overlap and leaves out designs that
+  fit fewer than 20 times. Every such study was rerun, along with the 30
+  that reach the helpers through the season watch. Cells that moved are
+  corrected in sections 4.11, 4.38, 4.40, 4.41, 4.44, 4.45, 4.48, 4.49,
+  4.50, 4.51, 4.55–4.57, 4.60, 4.61, 4.63–4.67, 4.70, 4.71, 4.74, 4.76
+  and 4.77 and in the EU pilot report (for example, split-sample recall
+  with 1,000 labels at 0.1 %: 13 % → 11 %), and section 4.45's sentence
+  on where a weaker checker loses most now matches its table. Logged in
   `docs/VALIDATION.md`.
 
 - **Study methods: review fixes, rerun on the public data.** The

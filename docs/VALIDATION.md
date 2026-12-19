@@ -95,10 +95,15 @@ move onto the shared rule, and are rerun, in the next pass.
   New-sites watch (section 4.61) and edge watch (section 4.63): eastern
   Madagascar's recall 8 % → 7 % (7.5 % → 7.45 %), also in the text; the
   Congo basin's recall with as few alerts as the zone, 29 % → 28 %.
-  Later clearing (section 4.48): Alberta's distance-matched ratio at
-  0.1 %, 9.9× → 9.8× (and in the text), flagged-forest ranges 1,786–12,066
-  → 1,785–12,064 and 177–1,256 → 177–1,253 (also in the dating-lag
-  section's text). The checked-alerts study (section 4.70)
+  Later clearing (section 4.48), from the first rerun above but caught
+  only in the second pass over the text: Alberta's distance-matched ratio
+  at 0.1 %, 9.9× → 9.8× (and in the text), flagged-forest ranges
+  1,786–12,066 → 1,785–12,064 and 177–1,256 → 177–1,253 (also in section
+  4.49's text). Hidden alerts (section 4.67): Riau's hidden alerts 377 →
+  376. Grade versus budget (section 4.64): Georgia's cut-budget recall
+  12.52 % → 12.5 %, which prints as 12 %, not 13 %; Côte d'Ivoire's
+  alerts 12, 6 and 5 → 10, 5 and 5, so its two matched runs now send the
+  same number and it leaves the list of tiles where they differ. The checked-alerts study (section 4.70)
   resamples the alerts, so one alert more or fewer redraws its samples:
   Oregon, Central Kalimantan, the Congo basin, Georgia, the Mosquitia and
   Petén move by up to 5 points, the largest loss with 100 checks is
@@ -109,13 +114,18 @@ move onto the shared rule, and are rerun, in the next pass.
   values at the 4th decimal), line reading (1), sequential calibration,
   held-out, two-signal held-out, standing labels, distant labels,
   self-set rates, season watch, signal choice, operating points, alert
-  anatomy, miss anatomy, clean-up choice, later clearing and dating lag
-  (section 4.49's generated table is still in sync), matched calibration,
-  two-signal sequential, confirm watch, edge watch, grade versus budget,
-  agreed-forest watch, radar forest mask, mask warning, hidden alerts,
-  scene check, combined grade, optical labels, disputed clearing,
+  anatomy, miss anatomy, clean-up choice, dating lag's generated table
+  (section 4.49, still in sync), matched calibration, two-signal
+  sequential, confirm watch, agreed-forest watch, radar forest mask, mask
+  warning, scene check, combined grade, optical labels, disputed clearing,
   optical-label sensitivity, season window, clearing patches, clearing
   timing, radar contrast and patch cover.
+- **Older cells corrected on the way.** Two cells were off before the
+  rerun and are fixed: Riau's alert rate on agreed clearing in section
+  4.74, 36 % → 35 % (the file gave 35.5 % before and 35.4 % now), and the
+  bound in section 4.63's note, "within 8 points" → "within 9 points"
+  (Finland's gap is 8.2), along with the earlier 57 % → 56 % in section
+  4.44 and the woodland mean in finding 57.
 - **Flag maps and ties.** Studies that map flags use `score > threshold`,
   which leaves out cells tied at the threshold, while recall counts a
   share of them. Measured on the real scores, the gap is at most 4 % of

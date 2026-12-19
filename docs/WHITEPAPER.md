@@ -367,7 +367,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
 57. Open woodland needs its own watch. At nine sites 6–27 % of 2020
     clearing is in woodland with 30–70 % canopy, which a forest-only
     watch never sees. Watched on its own budget it is found about half as
-    well as forest (mean recall 17 % against 31 %); pooled with forest,
+    well as forest (mean recall 16 % against 31 %); pooled with forest,
     woodland false alarms reach 18 % and forest recall falls at every
     site (section 4.56).
 58. Terrain moves the false alarms, not the recall. Level ground holds
@@ -4460,7 +4460,7 @@ the tiles where anything changed:
 
 Tiles marked * are new tiles from sections 4.60 and 4.61. At the other
 fourteen tiles with alerts, the zone and the tighter whole-forest budget
-are within 8 points of each other on the real share; Côte d'Ivoire gave
+are within 9 points of each other on the real share; Côte d'Ivoire gave
 no alerts in any run.
 
 What this shows:
@@ -4509,13 +4509,12 @@ tiles where the grade worked (high grade at least 15 points more real
 than the low grade), the high grade would beat the cut budget's real
 share by at least 5 points at most of them, and where it did not work,
 it would not [REAL]. The two runs send the same number of alerts to
-within 1 % at every tile but the Paraguayan Chaco (151 against 157)
-and Côte d'Ivoire:
+within 1 % at every tile but the Paraguayan Chaco (151 against 157):
 
 | Site | High grade minus low grade, real share (4.59–4.61) | High grade: found / real | Cut budget, as many alerts: found / real | Real share, grade minus cut |
 |---|---|---|---|---|
 | Oregon Coast Range | +48 | 27 % / 88 % | 22 % / 73 % | +15 |
-| Georgia, pine | +45 | 15 % / 89 % | 13 % / 76 % | +13 |
+| Georgia, pine | +45 | 15 % / 89 % | 12 % / 76 % | +13 |
 | Pará, Brazil | +43 | 19 % / 98 % | 14 % / 79 % | +19 |
 | Sweden, boreal | +40 | 14 % / 71 % | 11 % / 54 % | +17 |
 | Sabah, Malaysia* | +38 | 57 % / 52 % | 63 % / 60 % | -8 |
@@ -4540,8 +4539,8 @@ and Côte d'Ivoire:
 | Chiquitania, Bolivia | -13 | 24 % / 53 % | 31 % / 69 % | -15 |
 
 Tiles marked * are new tiles from sections 4.60 and 4.61. Côte
-d'Ivoire sent 12 alerts at the full budget, 6 and 5 in the other two
-runs, and none was on 2020 clearing.
+d'Ivoire sent 10 alerts at the full budget and 5 in each of the other
+two runs, and none was on 2020 clearing.
 
 What this shows:
 
@@ -4754,7 +4753,7 @@ within 0.1 of its value over all alerts at every site with at least
 |---|---|---|---|---|
 | Pará, Brazil | 1,355 (17 %) | 99 % / 73 % | 99 % / 100 % | too few false alarms / 0.93 |
 | Alberta, boreal | 1,465 (29 %) | 100 % / 79 % | 100 % / 90 % | too few false alarms / 0.74 |
-| Riau, Sumatra | 377 (21 %) | 92 % / 86 % | 92 % / 89 % | 0.91 / 0.83 |
+| Riau, Sumatra | 376 (21 %) | 92 % / 86 % | 92 % / 89 % | 0.91 / 0.83 |
 | Central Kalimantan | 620 (12 %) | 85 % / 72 % | 85 % / 90 % | 0.88 / 0.77 |
 | Oregon Coast Range | 433 (8 %) | 71 % / 64 % | 71 % / 70 % | 0.95 / 0.85 |
 | Sweden, boreal | 1,238 (30 %) | 68 % / 45 % | 68 % / too few | 0.94 / 0.76 |
@@ -5306,7 +5305,7 @@ on them at more than five times its rate on agreed stable forest.
 |---|---|---|---|---|
 | Central Kalimantan | 4,702 | 66 % / 0.36 % / 0.18 % | 82 % / 6 % / 5 % | 99 % |
 | Congo basin, DR Congo | 990 | too few (3 cells) / 0.81 % / 0.85 % | too few / 2 % / 2 % | 100 % |
-| Riau, Sumatra | 387 | 36 % / 0.52 % / 0.15 % | 12 % / 3 % / 3 % | 100 % |
+| Riau, Sumatra | 387 | 35 % / 0.52 % / 0.15 % | 12 % / 3 % / 3 % | 100 % |
 | Petén, Guatemala | 854 | 33 % / 3.9 % / 0.47 % | 11 % / 5 % / 4 % | 91 % |
 | Pará, Brazil | 191 | 38 % / 32 % / 0.23 % | 11 % / 31 % / 3 % | 58 % |
 | Oregon Coast Range | 96 | 50 % / 41 % / 0.36 % | 82 % / 60 % / 5 % | 46 % |
