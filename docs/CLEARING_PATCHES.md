@@ -194,6 +194,66 @@ candidates are the radar signal itself (how far coherence and VH
 backscatter move on a Petén clearing that greens up, compared with one at
 Mosquitia) and the forest and land use on each tile.
 
+## Does the radar signal separate Petén from Mosquitia?
+
+The watch flags a cell when its 12-day coherence or its VH backscatter
+drop from the December–February baseline ranks above almost all of the
+site's forest. The table ranks clearing cells among stable forest (no
+Hansen loss in 2001–2023) in each season: 0.5 is no different from stable
+forest, 1 is above all of it. The first two columns give each group's
+best season for cells of large clearings (20+ cells) and lone cleared
+cells; the third counts the six season-and-signal pairs in which the
+large-clearing cells rank below the lone cells; the fourth takes each
+large patch's best-season coherence rank and gives the median for found
+and for missed patches (groups under 10 patches shown as "–"). These are
+ranks against stable forest, not the exact ranks of the cleaned watch.
+
+<!-- contrast-table:start -->
+| Site | Coherence rank, large / lone | VH-drop rank, large / lone | Seasons x signals with large below lone | Large patches, coherence rank: found / missed | Stable forest spring VH drop, dB (IQR) |
+|---|---|---|---|---|---|
+| Petén, Guatemala | 0.78 / 0.81 | 0.78 / 0.88 | 6 of 6 | 0.96 / 0.81 | -0.67 (0.45) |
+| Mosquitia, Honduras | 0.93 / 0.77 | 0.80 / 0.75 | 0 of 6 | 0.95 / – | 0.05 (0.43) |
+| Pará, Brazil | 0.99 / 0.81 | 0.99 / 0.91 | 1 of 6 | 0.99 / 0.96 | -0.17 (0.28) |
+| Chiquitania, Bolivia | 0.94 / 0.83 | 0.98 / 0.94 | 0 of 6 | 0.98 / 0.84 | -0.06 (0.39) |
+| Riau, Indonesia | 0.82 / 0.84 | 0.38 / 0.57 | 5 of 6 | 0.99 / 0.97 | -0.07 (0.30) |
+| Central Kalimantan, Indonesia | 0.96 / 0.80 | 0.82 / 0.54 | 2 of 6 | 0.99 / – | -0.04 (0.41) |
+| Congo basin, DRC | – / 0.67 | – / 0.91 | 0 of 6 | – / – | -0.05 (0.37) |
+| Oregon, USA | 0.98 / 0.89 | 0.83 / 0.78 | 1 of 6 | 0.99 / – | 0.10 (0.62) |
+| Virginia, USA | 0.97 / 0.86 | 0.86 / 0.61 | 1 of 6 | 0.99 / – | 0.01 (0.50) |
+| Georgia, USA | 0.88 / 0.79 | 0.67 / 0.58 | 3 of 6 | 0.98 / 0.78 | 0.47 (0.92) |
+| Alberta, Canada | 0.98 / 0.94 | 0.86 / 0.74 | 1 of 6 | 0.99 / – | -2.17 (0.54) |
+| Boreal Sweden | 0.98 / 0.90 | 0.85 / 0.75 | 1 of 6 | 0.99 / 0.96 | -0.03 (0.31) |
+<!-- contrast-table:end -->
+
+**At Petén, large clearings stand out less than lone cleared cells in
+every season and both signals (6 of 6).** Riau comes close (5 of 6). At
+the other tiles the reversal is the exception (0 to 3 of 6). In their best
+season Petén's large-clearing cells rank 0.78 in coherence, against 0.93 at
+Mosquitia, while Petén's lone cells rank 0.81.
+
+**Missed Petén patches are changed, but not enough.** The median missed
+large patch at Petén ranks 0.81 in coherence in its best season, against
+0.96 for found ones. A rank of 0.81 is well above stable forest but far
+from the top 1 % that the watch's budget flags. Missed patches rank lower
+than found ones at every tile where both groups are large enough, so this
+is how the watch misses everywhere; what sets Petén apart is how many of
+its large clearings fall in that middle range.
+
+**Petén's forest does not lose backscatter in spring.** The committed
+prediction that Petén's forest would show a larger spring VH drop than
+Mosquitia's failed: Petén's stable forest backscatter rose by a median
+0.67 dB from winter to spring, while Mosquitia's barely moved. Of the other
+two predictions, large clearings ranking lower at Petén than at Mosquitia
+held for both signals, and Petén's best-season rank staying below 0.75
+failed (0.78 in both). A code review before merge moved the reference
+from all forest to stable forest; the committed prediction said forest.
+
+These ranks are averages over cells, and they describe what the radar
+saw, not why. Together with the scene-class result that Petén's
+clearings rarely stay bare, they fit clearings that are cut and green up
+again within the year, but the data here cannot say whether that is
+regrowth, crops or something else.
+
 ## What this means for patch-based studies
 
 - Patch size from radar is usable for large clearings at nine of the
@@ -233,10 +293,12 @@ Mosquitia) and the forest and land use on each tile.
 ```
 uv run understory-clearing-patches --dir results/public-coherence
 uv run understory-clearing-timing --dir results/public-coherence
+uv run understory-radar-contrast --dir results/public-coherence
 ```
 
 The runs rewrite `results/public-coherence/clearing-patches.json`,
-`clearing-timing.json` and the two tables above. `--table-only` rewrites the table from the last run.
+`clearing-timing.json`, `radar-contrast.json` and the three tables above;
+each takes `--table-only` to rewrite its table from the last run.
 
 ## Sources
 

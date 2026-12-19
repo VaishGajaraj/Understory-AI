@@ -1,0 +1,975 @@
+{
+  "rank": "mean rank among the site's stable forest cells (no Hansen loss 2001-2023) in each season, 0-1, ties at the middle; 0.5 is no different from stable forest; not the exact ranks of the section 4.19 cleaned watch",
+  "best-season rank per patch": "mean rank of a large patch's watched cells, highest over the three seasons; found means any watched cell flagged by the section 4.19 cleaned watch",
+  "large clearings": "watched cells of 2020 clearings of 20+ cells (clearing-patches.json)",
+  "lone cells": "watched cells of single-cell 2020 clearings",
+  "units": "coherence 0-1; VH drop in dB from the December-February baseline",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "large-clearing cells": 20070,
+      "lone cleared cells": 499,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.6717,
+            "lone cells, mean rank": 0.6083,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.01
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.465,
+            "lone cells, mean rank": 0.5059,
+            "stable forest": {
+              "median": -0.1738,
+              "iqr": 0.2835
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.8666,
+            "lone cells, mean rank": 0.7162,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.01
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8889,
+            "lone cells, mean rank": 0.7631,
+            "stable forest": {
+              "median": 0.2038,
+              "iqr": 0.3325
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9851,
+            "lone cells, mean rank": 0.8138,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.9861,
+            "lone cells, mean rank": 0.9093,
+            "stable forest": {
+              "median": 0.1524,
+              "iqr": 0.3144
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 1,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9942,
+          "missed": 0.9582,
+          "found patches": 68,
+          "missed patches": 19
+        },
+        "vh-drop": {
+          "found": 0.9955,
+          "missed": 0.9436,
+          "found patches": 68,
+          "missed patches": 19
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "large-clearing cells": 6645,
+      "lone cleared cells": 220,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.8148,
+            "lone cells, mean rank": 0.7605,
+            "stable forest": {
+              "median": 0.06,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.6268,
+            "lone cells, mean rank": 0.6216,
+            "stable forest": {
+              "median": 0.0981,
+              "iqr": 0.6158
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.8936,
+            "lone cells, mean rank": 0.7447,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8349,
+            "lone cells, mean rank": 0.7212,
+            "stable forest": {
+              "median": -0.088,
+              "iqr": 1.1838
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9779,
+            "lone cells, mean rank": 0.885,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.7559,
+            "lone cells, mean rank": 0.7792,
+            "stable forest": {
+              "median": -0.0684,
+              "iqr": 0.6096
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 1,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9934,
+          "missed": null,
+          "found patches": 162,
+          "missed patches": 9
+        },
+        "vh-drop": {
+          "found": 0.9076,
+          "missed": null,
+          "found patches": 162,
+          "missed patches": 9
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "large-clearing cells": 4395,
+      "lone cleared cells": 298,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.6826,
+            "lone cells, mean rank": 0.758,
+            "stable forest": {
+              "median": 0.06,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.6258,
+            "lone cells, mean rank": 0.5392,
+            "stable forest": {
+              "median": 0.0113,
+              "iqr": 0.5036
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.8675,
+            "lone cells, mean rank": 0.781,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.6904,
+            "lone cells, mean rank": 0.4778,
+            "stable forest": {
+              "median": 0.4732,
+              "iqr": 0.6487
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9725,
+            "lone cells, mean rank": 0.8633,
+            "stable forest": {
+              "median": 0.1,
+              "iqr": 0.04
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8552,
+            "lone cells, mean rank": 0.606,
+            "stable forest": {
+              "median": 0.3847,
+              "iqr": 0.5173
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 1,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9934,
+          "missed": null,
+          "found patches": 112,
+          "missed patches": 2
+        },
+        "vh-drop": {
+          "found": 0.9274,
+          "missed": null,
+          "found patches": 112,
+          "missed patches": 2
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "large-clearing cells": 10098,
+      "lone cleared cells": 519,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.8223,
+            "lone cells, mean rank": 0.7407,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.3813,
+            "lone cells, mean rank": 0.4731,
+            "stable forest": {
+              "median": -0.0727,
+              "iqr": 0.3047
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.7748,
+            "lone cells, mean rank": 0.8005,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.3102,
+            "lone cells, mean rank": 0.5682,
+            "stable forest": {
+              "median": -0.0864,
+              "iqr": 0.3237
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.737,
+            "lone cells, mean rank": 0.8359,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.2596,
+            "lone cells, mean rank": 0.5668,
+            "stable forest": {
+              "median": -0.0821,
+              "iqr": 0.3351
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 5,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.988,
+          "missed": 0.9706,
+          "found patches": 33,
+          "missed patches": 23
+        },
+        "vh-drop": {
+          "found": 0.8908,
+          "missed": 0.5807,
+          "found patches": 33,
+          "missed patches": 23
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "large-clearing cells": 4560,
+      "lone cleared cells": 704,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.6376,
+            "lone cells, mean rank": 0.6826,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.361,
+            "lone cells, mean rank": 0.4701,
+            "stable forest": {
+              "median": -0.0445,
+              "iqr": 0.4087
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.8789,
+            "lone cells, mean rank": 0.6891,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.7633,
+            "lone cells, mean rank": 0.5184,
+            "stable forest": {
+              "median": -0.0816,
+              "iqr": 0.4448
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9634,
+            "lone cells, mean rank": 0.7976,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8226,
+            "lone cells, mean rank": 0.5422,
+            "stable forest": {
+              "median": 0.0245,
+              "iqr": 0.3703
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 2,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.99,
+          "missed": null,
+          "found patches": 31,
+          "missed patches": 8
+        },
+        "vh-drop": {
+          "found": 0.8608,
+          "missed": null,
+          "found patches": 31,
+          "missed patches": 8
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "large-clearing cells": 22,
+      "lone cleared cells": 779,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": null,
+            "lone cells, mean rank": 0.6661,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": null,
+            "lone cells, mean rank": 0.9054,
+            "stable forest": {
+              "median": -0.0488,
+              "iqr": 0.3739
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": null,
+            "lone cells, mean rank": 0.664,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": null,
+            "lone cells, mean rank": 0.7833,
+            "stable forest": {
+              "median": -0.2184,
+              "iqr": 0.379
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": null,
+            "lone cells, mean rank": 0.5753,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": null,
+            "lone cells, mean rank": 0.6096,
+            "stable forest": {
+              "median": -0.1921,
+              "iqr": 0.386
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 0,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": null,
+          "missed": null,
+          "found patches": 1,
+          "missed patches": 0
+        },
+        "vh-drop": {
+          "found": null,
+          "missed": null,
+          "found patches": 1,
+          "missed patches": 0
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "large-clearing cells": 6576,
+      "lone cleared cells": 406,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.6893,
+            "lone cells, mean rank": 0.5978,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.6939,
+            "lone cells, mean rank": 0.5431,
+            "stable forest": {
+              "median": -0.0575,
+              "iqr": 0.3913
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.7819,
+            "lone cells, mean rank": 0.7232,
+            "stable forest": {
+              "median": 0.07,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8511,
+            "lone cells, mean rank": 0.7796,
+            "stable forest": {
+              "median": -0.1686,
+              "iqr": 0.4841
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9371,
+            "lone cells, mean rank": 0.8256,
+            "stable forest": {
+              "median": 0.06,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.9786,
+            "lone cells, mean rank": 0.9444,
+            "stable forest": {
+              "median": -0.6687,
+              "iqr": 0.5567
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 0,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.983,
+          "missed": 0.8392,
+          "found patches": 98,
+          "missed patches": 15
+        },
+        "vh-drop": {
+          "found": 0.9997,
+          "missed": 0.9267,
+          "found patches": 98,
+          "missed patches": 15
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "large-clearing cells": 10500,
+      "lone cleared cells": 77,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.6885,
+            "lone cells, mean rank": 0.7328,
+            "stable forest": {
+              "median": 0.08,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8184,
+            "lone cells, mean rank": 0.5573,
+            "stable forest": {
+              "median": -2.1747,
+              "iqr": 0.5369
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.9608,
+            "lone cells, mean rank": 0.8092,
+            "stable forest": {
+              "median": 0.07,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.587,
+            "lone cells, mean rank": 0.4252,
+            "stable forest": {
+              "median": -2.9767,
+              "iqr": 1.0872
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9811,
+            "lone cells, mean rank": 0.9367,
+            "stable forest": {
+              "median": 0.1,
+              "iqr": 0.04
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8647,
+            "lone cells, mean rank": 0.7382,
+            "stable forest": {
+              "median": -1.2185,
+              "iqr": 0.4461
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 1,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9933,
+          "missed": null,
+          "found patches": 135,
+          "missed patches": 9
+        },
+        "vh-drop": {
+          "found": 0.9545,
+          "missed": null,
+          "found patches": 135,
+          "missed patches": 9
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "large-clearing cells": 3669,
+      "lone cleared cells": 572,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.8264,
+            "lone cells, mean rank": 0.7341,
+            "stable forest": {
+              "median": 0.08,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8305,
+            "lone cells, mean rank": 0.7012,
+            "stable forest": {
+              "median": -0.0306,
+              "iqr": 0.3127
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.8808,
+            "lone cells, mean rank": 0.7312,
+            "stable forest": {
+              "median": 0.1,
+              "iqr": 0.04
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8467,
+            "lone cells, mean rank": 0.7453,
+            "stable forest": {
+              "median": -0.9835,
+              "iqr": 0.4605
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.9752,
+            "lone cells, mean rank": 0.9037,
+            "stable forest": {
+              "median": 0.11,
+              "iqr": 0.04
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.459,
+            "lone cells, mean rank": 0.4935,
+            "stable forest": {
+              "median": -0.7466,
+              "iqr": 0.3804
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 1,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9921,
+          "missed": 0.9632,
+          "found patches": 84,
+          "missed patches": 28
+        },
+        "vh-drop": {
+          "found": 0.9411,
+          "missed": 0.8713,
+          "found patches": 84,
+          "missed patches": 28
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "large-clearing cells": 2504,
+      "lone cleared cells": 375,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.7323,
+            "lone cells, mean rank": 0.7616,
+            "stable forest": {
+              "median": 0.06,
+              "iqr": 0.04
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.4368,
+            "lone cells, mean rank": 0.5223,
+            "stable forest": {
+              "median": 0.4701,
+              "iqr": 0.9164
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.8173,
+            "lone cells, mean rank": 0.7732,
+            "stable forest": {
+              "median": 0.06,
+              "iqr": 0.04
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.5102,
+            "lone cells, mean rank": 0.5292,
+            "stable forest": {
+              "median": 0.2853,
+              "iqr": 1.0381
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.8821,
+            "lone cells, mean rank": 0.7906,
+            "stable forest": {
+              "median": 0.11,
+              "iqr": 0.08
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.6671,
+            "lone cells, mean rank": 0.5847,
+            "stable forest": {
+              "median": 0.3873,
+              "iqr": 0.7323
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 3,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9847,
+          "missed": 0.7844,
+          "found patches": 60,
+          "missed patches": 16
+        },
+        "vh-drop": {
+          "found": 0.8082,
+          "missed": 0.4248,
+          "found patches": 60,
+          "missed patches": 16
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "large-clearing cells": 3391,
+      "lone cleared cells": 983,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.8049,
+            "lone cells, mean rank": 0.6663,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.7929,
+            "lone cells, mean rank": 0.7074,
+            "stable forest": {
+              "median": 0.0468,
+              "iqr": 0.4263
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.9324,
+            "lone cells, mean rank": 0.7696,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.8044,
+            "lone cells, mean rank": 0.7525,
+            "stable forest": {
+              "median": -0.1271,
+              "iqr": 0.4452
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.7805,
+            "lone cells, mean rank": 0.6962,
+            "stable forest": {
+              "median": 0.05,
+              "iqr": 0.03
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.6365,
+            "lone cells, mean rank": 0.6329,
+            "stable forest": {
+              "median": -0.1489,
+              "iqr": 0.4421
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 0,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9544,
+          "missed": null,
+          "found patches": 85,
+          "missed patches": 5
+        },
+        "vh-drop": {
+          "found": 0.8811,
+          "missed": null,
+          "found patches": 85,
+          "missed patches": 5
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "large-clearing cells": 14316,
+      "lone cleared cells": 1092,
+      "seasons": {
+        "spring": {
+          "coherence": {
+            "large clearings, mean rank": 0.7037,
+            "lone cells, mean rank": 0.8086,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.7659,
+            "lone cells, mean rank": 0.8673,
+            "stable forest": {
+              "median": -0.6701,
+              "iqr": 0.4478
+            }
+          }
+        },
+        "summer": {
+          "coherence": {
+            "large clearings, mean rank": 0.7792,
+            "lone cells, mean rank": 0.7829,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.7812,
+            "lone cells, mean rank": 0.8814,
+            "stable forest": {
+              "median": -0.4955,
+              "iqr": 0.3766
+            }
+          }
+        },
+        "fall": {
+          "coherence": {
+            "large clearings, mean rank": 0.5826,
+            "lone cells, mean rank": 0.6675,
+            "stable forest": {
+              "median": 0.04,
+              "iqr": 0.02
+            }
+          },
+          "vh-drop": {
+            "large clearings, mean rank": 0.4625,
+            "lone cells, mean rank": 0.6063,
+            "stable forest": {
+              "median": -0.4357,
+              "iqr": 0.3655
+            }
+          }
+        }
+      },
+      "seasons with large below lone": 6,
+      "large patches, median best-season rank": {
+        "coherence": {
+          "found": 0.9646,
+          "missed": 0.8115,
+          "found patches": 68,
+          "missed patches": 70
+        },
+        "vh-drop": {
+          "found": 0.988,
+          "missed": 0.9147,
+          "found patches": 68,
+          "missed patches": 70
+        }
+      }
+    }
+  ],
+  "prediction": {
+    "(a)": [
+      {
+        "signal": "coherence",
+        "held": true,
+        "Pet\u00e9n": 0.7792,
+        "Mosquitia": 0.9324
+      },
+      {
+        "signal": "vh-drop",
+        "held": true,
+        "Pet\u00e9n": 0.7812,
+        "Mosquitia": 0.8044
+      }
+    ],
+    "(b)": {
+      "held": false,
+      "Pet\u00e9n": -0.6701,
+      "Mosquitia": 0.0468,
+      "note": "scored on stable forest after review (the committed wording said forest)"
+    },
+    "(c)": [
+      {
+        "signal": "coherence",
+        "held": false,
+        "Pet\u00e9n": 0.7792
+      },
+      {
+        "signal": "vh-drop",
+        "held": false,
+        "Pet\u00e9n": 0.7812
+      }
+    ]
+  },
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
