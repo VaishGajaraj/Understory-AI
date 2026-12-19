@@ -146,15 +146,13 @@ describe('moving through a list', () => {
 })
 
 describe('nextMark', () => {
-  test('a press equal to the inherited label status adds no mark', () => {
-    expect(nextMark(undefined, 'confirmed', 'confirmed')).toBeNull()
+  test('the same press takes an own mark off', () => {
+    expect(nextMark('rejected', 'rejected')).toBeNull()
   })
-  test('the same press takes an own mark off, and the inherited one undoes an override', () => {
-    expect(nextMark('rejected', 'rejected', 'candidate')).toBeNull()
-    expect(nextMark('rejected', 'confirmed', 'confirmed')).toBeNull()
+  test('a press that agrees with the label is still kept, so it survives another label set', () => {
+    expect(nextMark(undefined, 'confirmed')).toBe('confirmed')
   })
   test('any other press sets the mark', () => {
-    expect(nextMark(undefined, 'rejected', 'confirmed')).toBe('rejected')
-    expect(nextMark('confirmed', 'rejected', 'candidate')).toBe('rejected')
+    expect(nextMark('confirmed', 'rejected')).toBe('rejected')
   })
 })

@@ -12,11 +12,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   no-radar plot a check (as the printable report does). Picking a plot or
   a detection on the map widens the list's filter or search so the pick is
   in the list. Clearing a search that matched nothing returns to the plot
-  that was open, and a selection made before the map had a size is kept.
-  Pressing the status a detection already takes from its label no longer
-  adds a redundant mark, and a stale "old marks return on reload" warning
-  is cleared once a save succeeds. The score and road-shape cut-offs are
-  named display constants.
+  that was open (an arrow key on the empty list no longer clears it), and
+  a selection made before the map had a size is kept. A stale "old marks
+  return on reload" warning is cleared once a save succeeds. The score and
+  road-shape cut-offs are named display constants.
 
 - **Study inputs: network failures are no longer read as missing data.**
   A coherence layer read returns "absent" only when the archive answers

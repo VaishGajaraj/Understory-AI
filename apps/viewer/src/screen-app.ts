@@ -182,31 +182,32 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
 
   /**
    * Keep the current list's selection valid after the filter or search changes.
-   * An empty list keeps the selection, so clearing a search that matched
-   * nothing returns to the plot that was open.
+   * A search that matches nothing keeps the selection (``keepWhenEmpty``), so
+   * clearing it returns to the plot that was open; a filter does not.
    */
-  function keepSelectionInQueue(): void {
+  function keepSelectionInQueue(keepWhenEmpty = false): void {
     const queue = plotQueue(screen.plots, filter, query)
-    if (queue.length && !queue.some((p) => p.id === selectedId)) selectedId = queue[0]?.id ?? null
+    if (keepWhenEmpty && queue.length === 0) return
+    if (!queue.some((p) => p.id === selectedId)) selectedId = queue[0]?.id ?? null
   }
 
   const searchEl = root.querySelector<HTMLInputElement>('[data-plot-search]')
 
   /** A plot picked on the map is shown in the list too: widen the filter or search if needed. */
   function selectFromMap(id: string): void {
-    if (!plotQueue(screen.plots, filter, query).some((p) => p.id === id)) {
-      filter = 'all'
-      if (!plotQueue(screen.plots, filter, query).some((p) => p.id === id)) {
-        query = ''
-        if (searchEl) searchEl.value = ''
-      }
+    const shown = () => plotQueue(screen.plots, filter, query).some((p) => p.id === id)
+    // The search first, the filter only if that is not enough.
+    if (!shown()) {
+      query = ''
+      if (searchEl) searchEl.value = ''
     }
+    if (!shown()) filter = 'all'
     select(id)
   }
 
   searchEl?.addEventListener('input', (event) => {
     query = (event.target as HTMLInputElement).value
-    keepSelectionInQueue()
+    keepSelectionInQueue(true)
     render()
   })
 
@@ -222,8 +223,9 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     if (!onPage && !inList) return
     const delta = keyDelta(event.key, target instanceof HTMLInputElement)
     if (delta === 0) return
-    event.preventDefault()
     const ids = plotQueue(screen.plots, filter, query).map((p) => p.id)
+    if (ids.length === 0) return // nothing to step to; keep the open plot
+    event.preventDefault()
     select(stepId(ids, selectedId, delta))
   })
 

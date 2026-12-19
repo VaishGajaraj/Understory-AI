@@ -147,6 +147,8 @@ export function createScreenMap(
       if (changed && plot) {
         map.fitBounds(screenBounds([plot]), { padding: 80, maxZoom: 15 })
         movedTo = plot.id
+      } else if (!plot) {
+        movedTo = null
       }
     },
     resize() {

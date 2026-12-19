@@ -21,7 +21,6 @@ import {
   detectionWindow,
   filterCounts,
   queueFor,
-  statusFromMatch,
 } from './triage'
 import { browserStorage, loadMarks, marksKey, nextMark, saveMarks, withMark } from './triage-store'
 
@@ -149,10 +148,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     const at = before.indexOf(id)
     // Start from what storage holds now, so another tab's marks are not overwritten.
     const stored = (marksKept ? loadMarks(storage, marks, ids) : null) ?? state.overrides
-    // A mark equal to the status the row already inherits from its label would
-    // add nothing; pressing it takes any mark off instead, as for its own mark.
-    const inherited = statusFromMatch(rows.find((row) => row.detection.id === id)?.match ?? null)
-    state.overrides = withMark(stored, id, nextMark(stored[id], status, inherited))
+    state.overrides = withMark(stored, id, nextMark(stored[id], status))
     marksKept = saveMarks(storage, marks, state.overrides)
     if (marksKept) clearFailed = false
     rows = rowsFor(state.overrides)
