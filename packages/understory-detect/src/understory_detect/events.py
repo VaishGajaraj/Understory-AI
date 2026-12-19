@@ -29,11 +29,16 @@ def extract_events(
     *,
     id_prefix: str,
     crs: str = "EPSG:4326",
+    valid: np.ndarray | None = None,
 ) -> list[dict]:
     """Return one event dict per spatially connected group of surviving pixels.
 
     ``surviving``: boolean (time, y, x) after all filters.
     ``deficit``: anomaly depth in sigmas (time, y, x), NaN where unscored.
+
+    ``valid``: optional (y, x) mask. Pixels outside it (water, non-forest)
+    that gap bridging joined into a component keep it connected, but do not
+    count toward its area.
 
     Events are plain dicts here; the detector wraps them into ``Detection``
     models (keeps this module free of the interface dependency direction).
@@ -76,7 +81,9 @@ def extract_events(
                 "last_seen": _to_datetime(times[hit_indices[-1]]),
                 "score": float(np.clip(mean_deficit / SCORE_SATURATION_SIGMA, 0.0, 1.0)),
                 "persistence_passes": int(len(hit_indices)),
-                "area_ha": float(member.sum() * pixel_area_ha),
+                "area_ha": float(
+                    (member & valid if valid is not None else member).sum() * pixel_area_ha
+                ),
                 "linearity": linearity_score(member),
             }
         )

@@ -192,7 +192,11 @@ def physics_parts(
             dims=coherence.dims,
             coords=coherence.coords,
             name="physics_residual",
-            attrs={**coherence.attrs, "n_tiles": len(tiles)},
+            attrs={
+                **coherence.attrs,
+                "n_tiles": len(tiles),
+                "skipped_passes": [str(t)[:10] for t in coherence["time"].values[unscorable]],
+            },
         )
     }
     if kept is not None:

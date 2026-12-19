@@ -170,6 +170,8 @@ def test_cli_writes_json_and_csv_with_the_polygon_file_hash(tmp_path):
     with table.open() as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2 * SCENE.n_steps and rows[0]["polygon_id"] == "clearing"
+    # An unobserved plot must be told apart from a plot with no change.
+    assert rows[0]["outside_stack"] == "False" and int(rows[0]["n_pixels"]) > 0
 
 
 @pytest.mark.parametrize("ring_px", [1, 4])

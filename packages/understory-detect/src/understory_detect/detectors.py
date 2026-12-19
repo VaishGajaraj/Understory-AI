@@ -12,6 +12,7 @@ import logging
 import warnings
 from typing import Literal
 
+import numpy as np
 import xarray as xr
 from pydantic import BaseModel, Field
 from understory_core.decorrelation import DEFAULT_CLASS
@@ -155,6 +156,14 @@ class V1PhysicsDetector:
     def detect(self, stack: CoherenceStack) -> list[Detection]:
         cfg = self.config
         z = self.residual(stack)["z"]
+        skipped = list(z.attrs.get("skipped_passes", []))
+        if skipped:
+            # A pass that could not be scored is no observation, not a clean
+            # one: take it out of the series so persistence steps over it
+            # rather than restarting its count there.
+            keep = [str(t)[:10] not in skipped for t in z["time"].values]
+            z = z.isel(time=np.flatnonzero(keep))
+            stack = CoherenceStack(stack.dataset.isel(time=np.flatnonzero(keep)), stack.aoi)
         depth = signed_depth(z, cfg.direction)
         candidates = (depth > cfg.baseline.anomaly_sigma).fillna(False)
         detections, diagnostics = filter_and_extract(
@@ -165,6 +174,7 @@ class V1PhysicsDetector:
                 "priors_version": self.priors.version,
                 "environmental_sigma": self.environmental_sigma,
                 "direction": cfg.direction,
+                "skipped_passes": skipped,
             }
         )
         return detections
@@ -201,6 +211,9 @@ class DetectionDiagnostics(BaseModel):
     priors_version: str | None = None
     environmental_sigma: float | None = None
     direction: str | None = None
+    # v1-physics only: passes at or past the critical baseline, left out of
+    # the series because their decorrelation budget is zero.
+    skipped_passes: list[str] = []
 
     model_config = {"frozen": True}
 
@@ -224,11 +237,17 @@ def filter_and_extract(
     if valid is not None:
         candidates = candidates.where(valid, other=False)
     scored = depth.notnull()
-    n_scored = scored_per_pass(candidates, valid, scored)
+    n_scored = scored_per_pass(
+        candidates, valid, scored, min_scored_share=filters.guard_min_scored_share
+    )
     fractions = (candidates.sum(("y", "x")) / n_scored.where(n_scored > 0)).fillna(0.0).values
 
     candidates, suppressed = scene_guard(
-        candidates, filters.max_scene_fraction, valid=valid, scored=scored
+        candidates,
+        filters.max_scene_fraction,
+        valid=valid,
+        scored=scored,
+        min_scored_share=filters.guard_min_scored_share,
     )
     if suppressed:
         logger.warning(
@@ -240,10 +259,9 @@ def filter_and_extract(
 
     persistent = persistence_filter(candidates, filters.min_persistence_pairs)
     bridged = bridge_gaps(persistent, filters.bridge_pixels)
-    if valid is not None:
-        # Closing can fill masked pixels (water, non-forest) lying between two
-        # candidates; they must never count toward an event's size or area.
-        bridged = bridged.where(valid, other=False)
+    # Closing can fill masked pixels (a river, a non-forest strip) between two
+    # pieces of one road. They stay for connectivity, so the road is one event,
+    # but extract_events leaves them out of its area.
     clustered = cluster_filter(bridged, filters.min_cluster_pixels)
 
     events = extract_events(
@@ -251,6 +269,7 @@ def filter_and_extract(
         depth,
         id_prefix=f"{name}-{stack.aoi.name}",
         crs=stack.crs,
+        valid=np.asarray(valid.values, bool) if valid is not None else None,
     )
     detections = [
         Detection(

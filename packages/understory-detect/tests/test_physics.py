@@ -240,3 +240,25 @@ def test_a_zero_environmental_sigma_in_the_prior_file_is_refused():
 def test_the_tile_budget_must_be_positive():
     with pytest.raises(ValueError):
         BaselineConfig(max_working_bytes=-1)
+
+
+def test_a_skipped_pass_is_reported_and_stepped_over(monkeypatch):
+    """Persistence must not restart at a pass that could not be scored."""
+    import understory_detect.detectors as detectors_module
+    from understory_detect.detectors import V1PhysicsDetector
+
+    real = detectors_module.pair_factors_from_attrs
+
+    def zero_one(*args, **kwargs):
+        factors = real(*args, **kwargs)
+        factors[8] = 0.0
+        return factors
+
+    monkeypatch.setattr(detectors_module, "pair_factors_from_attrs", zero_one)
+    detector = V1PhysicsDetector()
+    detections = detector.detect(stack_of(STRESS))
+    assert detector.diagnostics is not None
+    skipped = detector.diagnostics.skipped_passes
+    assert len(skipped) == 1
+    assert detector.diagnostics.n_passes == STRESS.n_steps - 1
+    assert detections, "the clearing still confirms across the skipped pass"

@@ -66,6 +66,8 @@ class PairEvidence(BaseModel):
     ring_median: float | None
     contrast: float | None
     predicted_median: float | None
+    # Loss-signed whatever the detector's direction: positive = less coherent
+    # than predicted. fraction_anomalous follows the detector's direction.
     z_median: float | None
     fraction_anomalous: float | None
 
@@ -91,6 +93,9 @@ class EvidenceReport(BaseModel):
     priors_version: str
     environmental_sigma: float
     rule: str
+    # Passes at or past the critical baseline: no prediction, so no evidence;
+    # the onset rule steps over them rather than restarting its count.
+    skipped_passes: list[str] = []
     polygons: list[PolygonEvidence]
 
 
@@ -207,6 +212,7 @@ def extract_evidence(
     # The same per-pixel rule detection uses: depth in the detector's
     # direction, so a gain detector's evidence counts gains.
     depth = signed_depth(parts["z"], config.detector.direction).values
+    skipped = list(parts["z"].attrs.get("skipped_passes", []))
     xs, ys = stack.coherence["x"].values, stack.coherence["y"].values
     valid = np.asarray(stack.valid.values, bool) if stack.valid is not None else None
     if valid is not None and valid.ndim == 3:
@@ -270,9 +276,13 @@ def extract_evidence(
                     ),
                 )
             )
-        start = onset(
-            [p.fraction_anomalous for p in series], config.min_anomalous_fraction, config.min_pairs
+        scorable = [t for t, d in enumerate(dates) if d.isoformat() not in skipped]
+        found = onset(
+            [series[t].fraction_anomalous for t in scorable],
+            config.min_anomalous_fraction,
+            config.min_pairs,
         )
+        start = scorable[found] if found is not None else None
         out.append(
             PolygonEvidence(
                 id=_feature_id(feature, index),
@@ -303,6 +313,7 @@ def extract_evidence(
         config=config.model_dump(mode="json"),
         priors_version=detector.priors.version,
         environmental_sigma=detector.environmental_sigma,
+        skipped_passes=skipped,
         rule=(
             f"onset = first of {config.min_pairs} consecutive pairs with at least "
             f"{config.min_anomalous_fraction:.0%} of inside pixels above {sigma:g} sigma "
@@ -337,6 +348,8 @@ def read_features(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 CSV_COLUMNS = [
     "polygon_id",
+    "outside_stack",
+    "n_pixels",
     "pair",
     "date",
     "temporal_baseline_days",
@@ -357,7 +370,14 @@ def to_rows(report: EvidenceReport) -> list[dict[str, Any]]:
     rows = []
     for polygon in report.polygons:
         for pair in polygon.series:
-            rows.append({"polygon_id": polygon.id, **pair.model_dump(mode="json")})
+            rows.append(
+                {
+                    "polygon_id": polygon.id,
+                    "outside_stack": polygon.outside_stack,
+                    "n_pixels": polygon.n_pixels,
+                    **pair.model_dump(mode="json"),
+                }
+            )
     return rows
 
 
@@ -377,6 +397,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--looks", type=float, help="only for stacks without measured looks")
     parser.add_argument("--class", dest="land_cover_class", default="tree-cover")
     parser.add_argument("--ring-px", type=int, default=3)
+    parser.add_argument(
+        "--direction",
+        choices=("loss", "gain", "both"),
+        default="loss",
+        help="which change counts as anomalous (default: loss of coherence)",
+    )
     args = parser.parse_args(argv)
 
     stack = CoherenceStack.open(args.stack, AreaOfInterest.from_yaml(args.aoi))
@@ -387,6 +413,7 @@ def main(argv: list[str] | None = None) -> int:
             priors=str(args.priors) if args.priors else None,
             looks_effective=args.looks,
             land_cover_class=args.land_cover_class,
+            direction=args.direction,
         ),
     )
     report = extract_evidence(stack, features, config).model_copy(
@@ -400,9 +427,11 @@ def main(argv: list[str] | None = None) -> int:
             writer.writeheader()
             writer.writerows(to_rows(report))
     with_onset = sum(p.onset_pair is not None for p in report.polygons)
+    outside = sum(p.outside_stack for p in report.polygons)
     print(
         f"{len(report.polygons)} polygons over {report.stack['pairs']} pairs; "
-        f"{with_onset} with an onset under {report.priors_version}; wrote {args.out}"
+        f"{with_onset} with an onset under {report.priors_version}; "
+        f"{outside} outside the stack (not observed); wrote {args.out}"
     )
     return 0
 

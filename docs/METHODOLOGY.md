@@ -285,12 +285,16 @@ Known v0 synthetic bounds (`scripts/size_sweep.py`, now swept by width and sub-p
 
 - **0.1.12** (2026-12): the scene guard divides each pass's anomalous
   pixels by the pixels that pass actually scored, not by every pixel in the
-  area, so a weather pass over part of the area is not diluted. Gap
-  bridging no longer adds masked (non-forest, water) pixels to an event. A
-  pair at or past the critical baseline is skipped, with a warning, rather
-  than stopping the whole stack. Per-plot evidence counts anomalies in the
-  detector's own direction, reports a plot off the stack as outside it
-  rather than reading the nearest edge pixel, and keeps an id of 0. The
+  area, so a weather pass over part of the area is not diluted; a pass that
+  scored under half the valid area (`guard_min_scored_share`) keeps the
+  whole-area denominator, so one clearing at a swath edge is not read as
+  weather. Masked pixels that gap bridging joins into an event keep it
+  connected but no longer count toward its area. A pair at or past the
+  critical baseline is left out of the series and reported
+  (`skipped_passes`), and persistence and evidence onset step over it,
+  rather than the whole stack stopping. Per-plot evidence counts anomalies
+  in the detector's own direction, reports a plot off the stack as outside
+  it rather than reading the nearest edge pixel, and keeps an id of 0. The
   synthetic benchmarks give the same results as under 0.1.11.
 - **0.1.11** (2026-12): scoring medians (detection latency, lead over
   optical) average the two middle values for an even count; until now the
