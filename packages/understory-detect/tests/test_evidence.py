@@ -170,6 +170,8 @@ def test_cli_writes_json_and_csv_with_the_polygon_file_hash(tmp_path):
     with table.open() as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2 * SCENE.n_steps and rows[0]["polygon_id"] == "clearing"
+    # An unobserved plot must be told apart from a plot with no change.
+    assert rows[0]["outside_stack"] == "False" and int(rows[0]["n_pixels"]) > 0
 
 
 @pytest.mark.parametrize("ring_px", [1, 4])
@@ -191,3 +193,50 @@ def test_methodology_version_matches_the_document():
     latest = re.search(r"^## Changelog\n\n- \*\*(\S+)\*\*", text, re.M)
     assert header and latest
     assert header.group(1) == latest.group(1) == METHODOLOGY_VERSION
+
+
+def test_a_plot_off_the_stack_gets_no_series_from_the_edge_pixel():
+    xs, ys = np.arange(10.0), np.arange(10.0)[::-1]
+    mask, sub = inside_mask(box(40.0, 40.0, 40.3, 40.3), xs, ys)
+    assert not mask.any() and not sub
+    # Just past the outer centre but within half a pixel is still on the grid.
+    mask, sub = inside_mask(box(9.2, 4.1, 9.4, 4.3), xs, ys)
+    assert sub and mask.sum() == 1
+
+    lon, lat = SCENE.lon_max + 1.0, SCENE.lat_max + 1.0
+    far = {
+        "type": "Feature",
+        "properties": {"id": 0},
+        "geometry": mapping(box(lon, lat, lon + 0.004, lat + 0.004)),
+    }
+    report = extract_evidence(scene_stack(), [far, control_feature()], EvidenceConfig())
+    off, control = report.polygons
+    assert off.id == "0", "an id of 0 is kept, not replaced by a position"
+    assert off.outside_stack and off.n_pixels == 0 and off.onset_pair is None
+    assert all(p.inside_median is None for p in off.series)
+    assert not control.outside_stack and control.n_pixels > 0
+
+
+def test_evidence_counts_the_direction_the_detector_looks_for():
+    from understory_detect.detectors import V1Config
+
+    features = truth_features(SCENE)
+    loss = extract_evidence(scene_stack(), features, EvidenceConfig())
+    gain = extract_evidence(
+        scene_stack(), features, EvidenceConfig(detector=V1Config(direction="gain"))
+    )
+    clearing_loss = next(p for p in loss.polygons if p.id == "clearing")
+    clearing_gain = next(p for p in gain.polygons if p.id == "clearing")
+    assert clearing_loss.onset_pair is not None
+    # The clearing loses coherence: a gain detector sees no gain there.
+    assert clearing_gain.onset_pair is None
+    assert "gain direction" in gain.rule
+
+
+def test_a_bare_polygon_file_is_one_plot(tmp_path):
+    from understory_detect.evidence import read_features
+
+    path = tmp_path / "plot.geojson"
+    path.write_text(json.dumps(mapping(box(0, 0, 1, 1))))
+    polygons, source = read_features(path)
+    assert len(polygons) == 1 and source["polygons"] == 1

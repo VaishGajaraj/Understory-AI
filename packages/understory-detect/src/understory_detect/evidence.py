@@ -44,7 +44,7 @@ from shapely.ops import transform
 from understory_core.aoi import AreaOfInterest
 from understory_core.stack import CoherenceStack
 
-from understory_detect.detectors import V1Config, V1PhysicsDetector
+from understory_detect.detectors import V1Config, V1PhysicsDetector, signed_depth
 
 
 class EvidenceConfig(BaseModel):
@@ -66,6 +66,8 @@ class PairEvidence(BaseModel):
     ring_median: float | None
     contrast: float | None
     predicted_median: float | None
+    # Loss-signed whatever the detector's direction: positive = less coherent
+    # than predicted. fraction_anomalous follows the detector's direction.
     z_median: float | None
     fraction_anomalous: float | None
 
@@ -76,6 +78,9 @@ class PolygonEvidence(BaseModel):
     n_pixels: int
     ring_pixels: int
     sub_pixel: bool
+    # True when the polygon lies off the stack: its series is empty, not read
+    # from the nearest edge pixel of a place the stack never observed.
+    outside_stack: bool = False
     onset_pair: int | None
     onset_date: date | None
     series: list[PairEvidence]
@@ -88,6 +93,9 @@ class EvidenceReport(BaseModel):
     priors_version: str
     environmental_sigma: float
     rule: str
+    # Passes at or past the critical baseline: no prediction, so no evidence;
+    # the onset rule steps over them rather than restarting its count.
+    skipped_passes: list[str] = []
     polygons: list[PolygonEvidence]
 
 
@@ -99,16 +107,51 @@ def to_stack_crs(geometry: BaseGeometry, stack: CoherenceStack) -> BaseGeometry:
     return transform(Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform, geometry)
 
 
+def _half_step(axis: np.ndarray) -> float:
+    return float(np.abs(np.diff(axis)).min()) / 2 if axis.size > 1 else 0.0
+
+
+def _covers(axis: np.ndarray, value: float) -> bool:
+    """Whether ``value`` falls on the grid: within half a pixel of the outer centres."""
+    half = _half_step(axis)
+    return bool(axis.min() - half <= value <= axis.max() + half)
+
+
 def inside_mask(geometry: BaseGeometry, xs: np.ndarray, ys: np.ndarray) -> tuple[np.ndarray, bool]:
-    """Pixels whose centres fall inside; the centroid's pixel if none do."""
+    """Pixels whose centres fall inside; the centroid's pixel if none do.
+
+    A polygon that holds no pixel centre and whose centroid is off the grid
+    gets an empty mask: it lies outside what the stack observed, and the
+    nearest edge pixel says nothing about it.
+    """
     grid_x, grid_y = np.meshgrid(xs, ys)
     mask = shapely.contains_xy(geometry, grid_x, grid_y)
     if mask.any():
         return mask, False
     centroid = geometry.centroid
     mask = np.zeros_like(mask)
+    if not (_covers(xs, centroid.x) and _covers(ys, centroid.y)):
+        return mask, False
     mask[int(np.abs(ys - centroid.y).argmin()), int(np.abs(xs - centroid.x).argmin())] = True
     return mask, True
+
+
+def _window(
+    geometry: BaseGeometry, xs: np.ndarray, ys: np.ndarray, pad_px: int
+) -> tuple[slice, slice] | None:
+    """The (y, x) index window around a polygon, padded by ``pad_px`` pixels.
+
+    Per-polygon work stays inside this window, so a file of many plots costs
+    plots x window, not plots x the whole grid. None when it misses the grid.
+    """
+    minx, miny, maxx, maxy = geometry.bounds
+    pad_x = (pad_px + 1) * 2 * _half_step(xs)
+    pad_y = (pad_px + 1) * 2 * _half_step(ys)
+    ix = np.flatnonzero((xs >= minx - pad_x) & (xs <= maxx + pad_x))
+    iy = np.flatnonzero((ys >= miny - pad_y) & (ys <= maxy + pad_y))
+    if not ix.size or not iy.size:
+        return None
+    return slice(int(iy.min()), int(iy.max()) + 1), slice(int(ix.min()), int(ix.max()) + 1)
 
 
 def ring_mask(inside: np.ndarray, exclude: np.ndarray, ring_px: int, gap_px: int) -> np.ndarray:
@@ -150,8 +193,12 @@ def _pair_records(stack: CoherenceStack) -> list[dict[str, Any]]:
 
 
 def _feature_id(feature: dict[str, Any], index: int) -> str:
+    """The plot's own id (0 is an id too), else the feature's, else a position."""
     props = feature.get("properties") or {}
-    return str(props.get("id") or feature.get("id") or f"polygon-{index:04d}")
+    for candidate in (props.get("id"), feature.get("id")):
+        if candidate is not None and str(candidate) != "":
+            return str(candidate)
+    return f"polygon-{index:04d}"
 
 
 def extract_evidence(
@@ -162,6 +209,10 @@ def extract_evidence(
     parts = detector.residual(stack, keep_predicted=True)
     coherence = stack.coherence.load().values
     z, predicted = parts["z"].values, parts["predicted"].values
+    # The same per-pixel rule detection uses: depth in the detector's
+    # direction, so a gain detector's evidence counts gains.
+    depth = signed_depth(parts["z"], config.detector.direction).values
+    skipped = list(parts["z"].attrs.get("skipped_passes", []))
     xs, ys = stack.coherence["x"].values, stack.coherence["y"].values
     valid = np.asarray(stack.valid.values, bool) if stack.valid is not None else None
     if valid is not None and valid.ndim == 3:
@@ -169,23 +220,38 @@ def extract_evidence(
     dates = [np.datetime64(t, "D").astype(date) for t in stack.coherence["time"].values]
     pairs = _pair_records(stack)
     sigma = config.detector.baseline.anomaly_sigma
+    pad = config.gap_px + config.ring_px + 1
 
     geometries = [to_stack_crs(shape(f["geometry"]), stack) for f in features]
-    masks = [inside_mask(g, xs, ys) for g in geometries]
-    every_polygon = np.any([m for m, _ in masks], axis=0) if masks else np.zeros(xs.shape, bool)
+    located: list[tuple[tuple[slice, slice] | None, np.ndarray, bool]] = []
+    every_polygon = np.zeros((ys.size, xs.size), dtype=bool)
+    for geometry in geometries:
+        window = _window(geometry, xs, ys, pad)
+        if window is None:
+            located.append((None, np.zeros((0, 0), bool), False))
+            continue
+        local, sub_pixel = inside_mask(geometry, xs[window[1]], ys[window[0]])
+        every_polygon[window] |= local
+        located.append((window, local, sub_pixel))
 
     out = []
-    for index, (feature, (inside, sub_pixel)) in enumerate(zip(features, masks, strict=True)):
+    for index, (feature, (window, local, sub_pixel)) in enumerate(
+        zip(features, located, strict=True)
+    ):
+        outside = window is None or not local.any()
+        if window is None:
+            window = (slice(0, 0), slice(0, 0))
+        inside = local & valid[window] if valid is not None else local
+        ring = ring_mask(inside, every_polygon[window], config.ring_px, config.gap_px)
         if valid is not None:
-            inside = inside & valid
-        ring = ring_mask(inside, every_polygon, config.ring_px, config.gap_px)
-        if valid is not None:
-            ring &= valid
+            ring &= valid[window]
         series = []
         for t in range(coherence.shape[0]):
-            inside_values, ring_values = coherence[t][inside], coherence[t][ring]
-            inside_z = z[t][inside]
-            scored = inside_z[np.isfinite(inside_z)]
+            values = coherence[t][window]
+            inside_values, ring_values = values[inside], values[ring]
+            inside_z = z[t][window][inside]
+            inside_depth = depth[t][window][inside]
+            scored = inside_depth[np.isfinite(inside_depth)]
             inside_median, ring_median = _median(inside_values), _median(ring_values)
             record = pairs[t]
             series.append(
@@ -203,16 +269,20 @@ def extract_evidence(
                         if inside_median is not None and ring_median is not None
                         else None
                     ),
-                    predicted_median=_median(predicted[t][inside]),
+                    predicted_median=_median(predicted[t][window][inside]),
                     z_median=_median(inside_z),
                     fraction_anomalous=(
                         round(float((scored > sigma).mean()), 4) if scored.size else None
                     ),
                 )
             )
-        start = onset(
-            [p.fraction_anomalous for p in series], config.min_anomalous_fraction, config.min_pairs
+        scorable = [t for t, d in enumerate(dates) if d.isoformat() not in skipped]
+        found = onset(
+            [series[t].fraction_anomalous for t in scorable],
+            config.min_anomalous_fraction,
+            config.min_pairs,
         )
+        start = scorable[found] if found is not None else None
         out.append(
             PolygonEvidence(
                 id=_feature_id(feature, index),
@@ -220,6 +290,7 @@ def extract_evidence(
                 n_pixels=int(inside.sum()),
                 ring_pixels=int(ring.sum()),
                 sub_pixel=sub_pixel,
+                outside_stack=outside,
                 onset_pair=start,
                 onset_date=dates[start] if start is not None else None,
                 series=series,
@@ -242,9 +313,11 @@ def extract_evidence(
         config=config.model_dump(mode="json"),
         priors_version=detector.priors.version,
         environmental_sigma=detector.environmental_sigma,
+        skipped_passes=skipped,
         rule=(
             f"onset = first of {config.min_pairs} consecutive pairs with at least "
-            f"{config.min_anomalous_fraction:.0%} of inside pixels above z = {sigma:g}"
+            f"{config.min_anomalous_fraction:.0%} of inside pixels above {sigma:g} sigma "
+            f"({config.detector.direction} direction)"
         ),
         polygons=out,
     )
@@ -254,7 +327,13 @@ def read_features(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Polygon features from a GeoJSON file, with the file's provenance."""
     raw = path.read_bytes()
     data = json.loads(raw)
-    features = data["features"] if data.get("type") == "FeatureCollection" else [data]
+    if data.get("type") == "FeatureCollection":
+        features = data["features"]
+    elif data.get("type") in ("Polygon", "MultiPolygon"):
+        # A bare geometry is one plot, not an empty file.
+        features = [{"type": "Feature", "properties": {}, "geometry": data}]
+    else:
+        features = [data]
     polygons = [
         f for f in features if (f.get("geometry") or {}).get("type") in ("Polygon", "MultiPolygon")
     ]
@@ -269,6 +348,8 @@ def read_features(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 CSV_COLUMNS = [
     "polygon_id",
+    "outside_stack",
+    "n_pixels",
     "pair",
     "date",
     "temporal_baseline_days",
@@ -289,7 +370,14 @@ def to_rows(report: EvidenceReport) -> list[dict[str, Any]]:
     rows = []
     for polygon in report.polygons:
         for pair in polygon.series:
-            rows.append({"polygon_id": polygon.id, **pair.model_dump(mode="json")})
+            rows.append(
+                {
+                    "polygon_id": polygon.id,
+                    "outside_stack": polygon.outside_stack,
+                    "n_pixels": polygon.n_pixels,
+                    **pair.model_dump(mode="json"),
+                }
+            )
     return rows
 
 
@@ -309,6 +397,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--looks", type=float, help="only for stacks without measured looks")
     parser.add_argument("--class", dest="land_cover_class", default="tree-cover")
     parser.add_argument("--ring-px", type=int, default=3)
+    parser.add_argument(
+        "--direction",
+        choices=("loss", "gain", "both"),
+        default="loss",
+        help="which change counts as anomalous (default: loss of coherence)",
+    )
     args = parser.parse_args(argv)
 
     stack = CoherenceStack.open(args.stack, AreaOfInterest.from_yaml(args.aoi))
@@ -319,6 +413,7 @@ def main(argv: list[str] | None = None) -> int:
             priors=str(args.priors) if args.priors else None,
             looks_effective=args.looks,
             land_cover_class=args.land_cover_class,
+            direction=args.direction,
         ),
     )
     report = extract_evidence(stack, features, config).model_copy(
@@ -332,9 +427,11 @@ def main(argv: list[str] | None = None) -> int:
             writer.writeheader()
             writer.writerows(to_rows(report))
     with_onset = sum(p.onset_pair is not None for p in report.polygons)
+    outside = sum(p.outside_stack for p in report.polygons)
     print(
         f"{len(report.polygons)} polygons over {report.stack['pairs']} pairs; "
-        f"{with_onset} with an onset under {report.priors_version}; wrote {args.out}"
+        f"{with_onset} with an onset under {report.priors_version}; "
+        f"{outside} outside the stack (not observed); wrote {args.out}"
     )
     return 0
 

@@ -36,6 +36,11 @@ class FilterConfig(BaseModel):
     # in a single pass, that pass is weather/ionosphere, not thirty
     # simultaneous logging events — suppress it wholesale. 1.0 disables.
     max_scene_fraction: float = Field(default=0.10, gt=0.0, le=1.0)
+    # The guard's fraction is over the pixels a pass scored. A pass that
+    # scored less than this share of the valid area (a swath edge, a mostly
+    # empty pass) falls back to the whole valid area as denominator, so a few
+    # dozen scored pixels holding one real clearing cannot read as weather.
+    guard_min_scored_share: float = Field(default=0.5, ge=0.0, le=1.0)
     # Morphological closing radius (pixels) applied before clustering. Speckle
     # punches single-pixel holes in thin features, so one road can survive
     # clustering as two "events" — one match and one false positive. 0
@@ -43,10 +48,38 @@ class FilterConfig(BaseModel):
     bridge_pixels: int = Field(default=0, ge=0)
 
 
+def scored_per_pass(
+    candidates: xr.DataArray,
+    valid: xr.DataArray | None = None,
+    scored: xr.DataArray | None = None,
+    *,
+    min_scored_share: float = 0.5,
+) -> xr.DataArray:
+    """How many pixels each pass actually scored: the scene guard's denominator.
+
+    ``scored`` is a (time, y, x) mask of pixels with a finite statistic in that
+    pass. Without it every (valid) pixel counts, which dilutes a pass that
+    covers only part of the area. A pass that scored less than
+    ``min_scored_share`` of the valid area uses the valid area instead: with
+    so few pixels a local clearing can fill the fraction on its own.
+    """
+    base = valid if valid is not None else xr.ones_like(candidates.isel(time=0), dtype=bool)
+    n_valid = int(base.sum())
+    whole = xr.full_like(candidates["time"], n_valid, dtype=int)
+    if scored is None:
+        return whole
+    mask = scored.where(valid, other=False) if valid is not None else scored
+    per_pass = mask.sum(("y", "x"))
+    return per_pass.where(per_pass >= min_scored_share * n_valid, whole)
+
+
 def scene_guard(
     candidates: xr.DataArray,
     max_fraction: float,
     valid: xr.DataArray | None = None,
+    scored: xr.DataArray | None = None,
+    *,
+    min_scored_share: float = 0.5,
 ) -> tuple[xr.DataArray, list[str]]:
     """Suppress passes where the anomaly is scene-wide.
 
@@ -57,18 +90,18 @@ def scene_guard(
     the fourth filter, and the cheapest possible weather join (it needs no
     weather data at all).
 
+    The fraction is over the pixels that pass scored (``scored``, when given),
+    so a weather pass over part of the area is not diluted by pixels it never
+    covered.
+
     Returns (guarded candidates, ISO dates of suppressed passes). A genuine
     disturbance persisting into clean later passes still confirms there.
     """
-    if valid is not None:
-        denominator = int(valid.sum())
-        counts = candidates.where(valid, other=False).sum(("y", "x"))
-    else:
-        denominator = int(candidates.sizes["y"] * candidates.sizes["x"])
-        counts = candidates.sum(("y", "x"))
-    if denominator == 0:
-        return candidates, []
-    fraction = counts / denominator
+    masked = candidates.where(valid, other=False) if valid is not None else candidates
+    counts = masked.sum(("y", "x"))
+    denominator = scored_per_pass(candidates, valid, scored, min_scored_share=min_scored_share)
+    # A pass that scored nothing has nothing to suppress.
+    fraction = (counts / denominator.where(denominator > 0)).fillna(0.0)
     keep = fraction <= max_fraction
     suppressed = [
         str(t)[:10] for t, k in zip(candidates["time"].values, keep.values, strict=True) if not k

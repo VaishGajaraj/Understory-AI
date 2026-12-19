@@ -7,6 +7,21 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Detection and plot evidence: review fixes (method 0.1.12).** The
+  scene guard's fraction now counts only the pixels a pass scored (with a
+  whole-area fallback for thinly scored passes). Masked pixels bridged
+  into an event no longer count toward its area. A pair at or past the
+  critical baseline is skipped and reported instead of aborting the stack,
+  and persistence steps over it; non-finite or missing baselines are
+  named. Plot evidence follows the detector's direction (new `--direction`
+  flag), marks plots off the stack as `outside_stack` with an empty series
+  (also in the CSV and the summary line), works
+  in a window around each plot (a file of thousands of plots no longer
+  builds a plots x grid array), keeps an id of 0, and reads a bare Polygon
+  file as one plot. A prior file with environmental_sigma 0 is refused, and
+  a non-positive tile budget is rejected at config load. Synthetic
+  benchmark results are unchanged.
+
 - **Core review fixes: stack builder, data search, priors fit.** A build
   whose final geometry screen finds a defect now marks the store poisoned,
   so opening or resuming it fails with "delete it and rebuild" instead of a

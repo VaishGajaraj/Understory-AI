@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import numpy as np
 import xarray as xr
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from understory_core.tiling import DEFAULT_TILE_BUDGET_BYTES, tiles_for_budget
 
 # MAD -> standard deviation under normality.
@@ -31,7 +31,7 @@ class BaselineConfig(BaseModel):
     # threshold — it trades peak RSS against per-tile overhead, and is the knob
     # that decides how large an AOI a given machine can process. See
     # docs/PERFORMANCE.md for the measured curve.
-    max_working_bytes: int = DEFAULT_TILE_BUDGET_BYTES
+    max_working_bytes: int = Field(default=DEFAULT_TILE_BUDGET_BYTES, gt=0)
 
 
 def _baseline_slab(slab: xr.DataArray, config: BaselineConfig) -> xr.Dataset:

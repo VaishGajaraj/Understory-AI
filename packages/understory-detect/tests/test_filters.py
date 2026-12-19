@@ -93,3 +93,54 @@ def test_bridge_gaps_radius_zero_is_identity_and_never_removes_pixels():
     assert np.array_equal(bridged & values, values)
     # An isolated blob is closed, not dilated: no growth beyond its extent.
     assert bridged[0].sum() == values[0].sum()
+
+
+def test_scene_guard_counts_only_the_pixels_a_pass_scored():
+    """A weather pass over most of the area is judged on the pixels it scored."""
+    from understory_detect.filters import scene_guard
+
+    values = np.zeros((1, 10, 10))
+    values[0, :2, :] = 1
+    values[0, 2, :5] = 1  # 25 anomalous pixels
+    scored = np.zeros((1, 10, 10), dtype=bool)
+    scored[0, :6, :] = True  # the pass scored 60 of 100 pixels
+    _, missed = scene_guard(mask_from(values), max_fraction=0.3)
+    assert missed == [], "25 of 100 reads as local"
+    guarded, suppressed = scene_guard(
+        mask_from(values), max_fraction=0.3, scored=mask_from(scored.astype(float))
+    )
+    assert len(suppressed) == 1 and not guarded.values.any(), "25 of 60 scored is weather"
+
+
+def test_a_thinly_scored_pass_falls_back_to_the_whole_area():
+    """15 anomalous of 20 scored pixels is one clearing at a swath edge, not rain."""
+    from understory_detect.filters import scene_guard
+
+    values = np.zeros((1, 10, 10))
+    values[0, 0, :5] = 1
+    values[0, 1, :10] = 1  # 15 anomalous
+    scored = np.zeros((1, 10, 10), dtype=bool)
+    scored[0, :2, :] = True  # 20 scored, under half the area
+    guarded, suppressed = scene_guard(
+        mask_from(values), max_fraction=0.3, scored=mask_from(scored.astype(float))
+    )
+    assert suppressed == [] and guarded.values.sum() == 15
+
+
+def test_a_masked_strip_keeps_a_bridged_road_whole_but_out_of_its_area():
+    from understory_detect.events import extract_events
+    from understory_detect.filters import bridge_gaps, cluster_filter
+
+    values = np.zeros((1, 9, 21), dtype=bool)
+    values[0, 4, 0:10] = True
+    values[0, 4, 11:21] = True  # a one-pixel river column at x=10
+    valid = np.ones((9, 21), dtype=bool)
+    valid[:, 10] = False
+    candidates = mask_from(values).where(xr.DataArray(valid, dims=("y", "x")), other=False)
+    bridged = bridge_gaps(candidates, 1)
+    clustered = cluster_filter(bridged, 15)  # each half alone (10 px) would be dropped
+    depth = xr.full_like(clustered, 5.0, dtype=float)
+    events = extract_events(clustered, depth, id_prefix="t", valid=valid)
+    unmasked = extract_events(clustered, depth, id_prefix="t")
+    assert len(events) == 1
+    assert events[0]["area_ha"] < unmasked[0]["area_ha"]
