@@ -16,9 +16,10 @@ def test_mean_rank_is_half_for_the_same_distribution_and_needs_enough_cells():
     assert mean_rank(ref, np.full(MIN_CELLS - 1, 2000.0)) is None
 
 
-def test_spread_ignores_nan():
+def test_spread_ignores_nan_and_handles_empty():
     out = spread(np.array([1.0, 2.0, 3.0, 4.0, 5.0, np.nan]))
     assert out == {"median": 3.0, "iqr": 2.0}
+    assert spread(np.array([np.nan])) == {"median": None, "iqr": None}
 
 
 def _row(site, coh, drop, forest_drop):
@@ -27,17 +28,22 @@ def _row(site, coh, drop, forest_drop):
             "coherence": {
                 "large clearings, mean rank": c,
                 "lone cells, mean rank": 0.6,
-                "forest": {"median": 0.3, "iqr": 0.1},
+                "stable forest": {"median": 0.3, "iqr": 0.1},
             },
             "vh-drop": {
                 "large clearings, mean rank": d,
                 "lone cells, mean rank": 0.6,
-                "forest": {"median": forest_drop, "iqr": 1.0},
+                "stable forest": {"median": forest_drop, "iqr": 1.0},
             },
         }
 
     return {
         "site": site,
+        "seasons with large below lone": 2,
+        "large patches, median best-season rank": {
+            "coherence": {"found": 0.9, "missed": 0.6},
+            "vh-drop": {"found": 0.8, "missed": 0.5},
+        },
         "seasons": {
             "spring": season(coh, drop),
             "summer": season(coh - 0.1, drop - 0.1),
@@ -55,7 +61,10 @@ def test_best_and_prediction_and_table():
     assert out["(b)"]["held"] is True
     assert [x["held"] for x in out["(c)"]] == [True, True]
     table = render_table([peten, mosq])
-    assert "| Petén, Guatemala | 0.70 / 0.60 | 0.60 / 0.60 | 1.50 (1.00) | 0.30 (0.10) |" in table
+    assert (
+        "| Petén, Guatemala | 0.70 / 0.60 | 0.60 / 0.60 | 2 of 6 | 0.90 / 0.60 | 1.50 (1.00) |"
+        in table
+    )
 
 
 def test_committed_doc_table_matches_committed_results():

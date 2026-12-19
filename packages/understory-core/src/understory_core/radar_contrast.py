@@ -12,10 +12,13 @@ timing does not explain the gap.
 This module asks whether the radar signal itself separates the two. For
 each site and season it gives, for the watched cells of large clearings
 (20+ cells) and of lone cleared cells, their mean rank among the site's
-forest for each signal (0.5 means no different from forest, 1 means above
-all of it), and, for the forest itself, the median and spread of the raw
-signal: coherence (0-1) and VH drop (dB). If the forest itself changes a
-lot in a season, clearings have less room to stand out.
+stable forest (no Hansen loss in 2001-2023) for each signal (0.5 means no
+different from stable forest, 1 means above all of it), and, for stable
+forest itself, the median and spread of the raw signal: coherence (0-1)
+and VH drop (dB). It also gives, per large patch, the mean rank of its
+watched cells in its best season, so found and missed patches can be
+compared patch by patch. These ranks are against stable forest in each
+season, not the exact ranks the section 4.19 cleaned watch used.
 
 Per site and per group only: no coordinates, no patch list.
 
@@ -40,6 +43,8 @@ from understory_core.public_coherence import Site
 SIGNALS = ("coherence", "vh-drop")
 SEASONS = ("spring", "summer", "fall")
 MIN_CELLS = 50
+MIN_PATCHES = 10
+PREDICTED_CEILING = 0.75  # prediction (c): Petén's best-season rank stays below this
 
 
 def mean_rank(reference: np.ndarray, values: np.ndarray) -> float | None:
@@ -52,8 +57,10 @@ def mean_rank(reference: np.ndarray, values: np.ndarray) -> float | None:
 
 
 def spread(values: np.ndarray) -> dict[str, float]:
-    """Median and interquartile range of finite values."""
+    """Median and interquartile range of finite values; None for both if there are none."""
     finite = values[np.isfinite(values)]
+    if finite.size == 0:
+        return {"median": None, "iqr": None}  # type: ignore[dict-item]
     q1, med, q3 = np.percentile(finite, [25, 50, 75])
     return {"median": round(float(med), 4), "iqr": round(float(q3 - q1), 4)}
 
@@ -61,12 +68,14 @@ def spread(values: np.ndarray) -> dict[str, float]:
 def site_radar_contrast(site: Site) -> dict[str, Any]:
     """Radar contrast of large and lone 2020 clearings against forest at one site."""
     from understory_core.clearing_patches import LARGE, patches
+    from understory_core.confirm_watch import first_flag_season
+    from understory_core.two_signal_held_out import _rank
     from understory_core.two_signal_sequential import site_signals
 
     data = site_signals(site)
     if "status" in data:
         return data
-    forest, watched = data["forest"], data["cleared"]
+    forest, stable, watched = data["forest"], data["stable"], data["cleared"]
     labels, n = patches(data["cleared-any"])
     size = np.bincount(labels.ravel(), minlength=n + 1)
     size[0] = 0
@@ -79,18 +88,56 @@ def site_radar_contrast(site: Site) -> dict[str, Any]:
         "lone cleared cells": int(lone.sum()),
         "seasons": {},
     }
+    flag = np.where(forest, first_flag_season(data["signals"], forest), -1)
+    in_large = labels * large
+    found = np.zeros(n + 1, bool)
+    found[np.unique(in_large[large & (flag >= 0)])] = True
+    patch_cells = np.bincount(in_large.ravel(), minlength=n + 1).astype(float)
+    best_patch = {name: np.zeros(n + 1) for name in SIGNALS}
     for season in SEASONS:
         row: dict[str, Any] = {}
         for name in SIGNALS:
             layer = data["signals"][name][season]
-            ref = layer[forest]
+            ref = layer[stable]
             row[name] = {
                 "large clearings, mean rank": mean_rank(ref, layer[large]),
                 "lone cells, mean rank": mean_rank(ref, layer[lone]),
-                "forest": spread(ref),
+                "stable forest": spread(ref),
             }
+            ranks = np.zeros(layer.shape)
+            ranks[large] = _rank(ref, layer[large])
+            sums = np.bincount(in_large.ravel(), weights=ranks.ravel(), minlength=n + 1)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                best_patch[name] = np.fmax(best_patch[name], sums / patch_cells)
         out["seasons"][season] = row
+    out["seasons with large below lone"] = sum(
+        1
+        for s in SEASONS
+        for name in SIGNALS
+        if None
+        not in (
+            out["seasons"][s][name]["large clearings, mean rank"],
+            out["seasons"][s][name]["lone cells, mean rank"],
+        )
+        and out["seasons"][s][name]["large clearings, mean rank"]
+        < out["seasons"][s][name]["lone cells, mean rank"]
+    )
+    has = patch_cells > 0
+    has[0] = False
+    out["large patches, median best-season rank"] = {
+        name: {
+            "found": _median(best_patch[name][has & found]),
+            "missed": _median(best_patch[name][has & ~found]),
+            "found patches": int((has & found).sum()),
+            "missed patches": int((has & ~found).sum()),
+        }
+        for name in SIGNALS
+    }
     return out
+
+
+def _median(values: np.ndarray) -> float | None:
+    return round(float(np.median(values)), 4) if values.size >= MIN_PATCHES else None
 
 
 def best(row: dict[str, Any], signal: str, key: str = "large clearings, mean rank") -> float | None:
@@ -117,15 +164,21 @@ def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 "Mosquitia": m,
             }
         )
-    p_drop = peten["seasons"]["spring"]["vh-drop"]["forest"]["median"]
-    m_drop = mosq["seasons"]["spring"]["vh-drop"]["forest"]["median"]
+    p_drop = peten["seasons"]["spring"]["vh-drop"]["stable forest"]["median"]
+    m_drop = mosq["seasons"]["spring"]["vh-drop"]["stable forest"]["median"]
     c = []
     for signal in SIGNALS:
         p = best(peten, signal)
-        c.append({"signal": signal, "held": None if p is None else p < 0.75, "Petén": p})
+        held = None if p is None else p < PREDICTED_CEILING
+        c.append({"signal": signal, "held": held, "Petén": p})
     return {
         "(a)": a,
-        "(b)": {"held": p_drop > m_drop, "Petén": p_drop, "Mosquitia": m_drop},
+        "(b)": {
+            "held": None if p_drop is None or m_drop is None else p_drop > m_drop,
+            "Petén": p_drop,
+            "Mosquitia": m_drop,
+            "note": "scored on stable forest after review (the committed wording said forest)",
+        },
         "(c)": c,
     }
 
@@ -143,21 +196,23 @@ def render_table(rows: list[dict[str, Any]]) -> str:
 
     lines = [
         "| Site | Coherence rank, large / lone | VH-drop rank, large / lone "
-        "| Forest spring VH drop, dB (IQR) | Forest spring coherence (IQR) |",
-        "|---|---|---|---|---|",
+        "| Seasons x signals with large below lone | Large patches, coherence rank: "
+        "found / missed | Stable forest spring VH drop, dB (IQR) |",
+        "|---|---|---|---|---|---|",
     ]
     ok = {r["site"]: r for r in rows if "status" not in r}
     for name in [n for n in PLACES if n in ok]:
         r = ok[name]
-        spring = r["seasons"]["spring"]
-        drop, coh = spring["vh-drop"]["forest"], spring["coherence"]["forest"]
+        drop = r["seasons"]["spring"]["vh-drop"]["stable forest"]
         lone = "lone cells, mean rank"
+        per_patch = r["large patches, median best-season rank"]["coherence"]
         lines.append(
             f"| {PLACES[name]} "
             f"| {num(best(r, 'coherence'))} / {num(best(r, 'coherence', lone))} "
             f"| {num(best(r, 'vh-drop'))} / {num(best(r, 'vh-drop', lone))} "
-            f"| {num(drop['median'])} ({num(drop['iqr'])}) "
-            f"| {num(coh['median'])} ({num(coh['iqr'])}) |"
+            f"| {r['seasons with large below lone']} of 6 "
+            f"| {num(per_patch['found'])} / {num(per_patch['missed'])} "
+            f"| {num(drop['median'])} ({num(drop['iqr'])}) |"
         )
     return "\n".join(lines)
 
@@ -198,8 +253,12 @@ def main(argv: list[str] | None = None) -> int:
     out.write_text(
         json.dumps(
             {
-                "rank": "mean rank among the site's watched forest cells, 0-1, ties at the "
-                "middle; 0.5 is no different from forest (section 4.19 ranks)",
+                "rank": "mean rank among the site's stable forest cells (no Hansen loss "
+                "2001-2023) in each season, 0-1, ties at the middle; 0.5 is no different from "
+                "stable forest; not the exact ranks of the section 4.19 cleaned watch",
+                "best-season rank per patch": "mean rank of a large patch's watched cells, "
+                "highest over the three seasons; found means any watched cell flagged by the "
+                "section 4.19 cleaned watch",
                 "large clearings": "watched cells of 2020 clearings of 20+ cells "
                 "(clearing-patches.json)",
                 "lone cells": "watched cells of single-cell 2020 clearings",
