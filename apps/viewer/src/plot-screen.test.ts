@@ -7,14 +7,16 @@ import {
   nextStep,
   parseScreen,
   plotQueue,
+  queueCount,
   renderPlotSheet,
   renderScreenQueue,
   safeUrl,
   stepFor,
+  stepSelection,
   toneCounts,
   toneOf,
 } from './plot-screen'
-import { screenSummary } from './screen-app'
+import { initialPlot, screenSummary, siblingOutputs } from './screen-app'
 import { plotFeatures, screenBounds } from './screen-map'
 
 // Shape-only test objects in the screener's output format (no real plots).
@@ -144,6 +146,58 @@ describe('queue and tones', () => {
     expect(renderPlotSheet(null, []).value).toContain('Select a plot')
     const evil = parseScreen(collection([feature('<b>x</b>', 'change seen in 2020')]), 'x')
     expect(renderPlotSheet(evil.plots[0] ?? null, []).value).not.toContain('<b>x</b>')
+  })
+})
+
+describe('finding and moving between plots', () => {
+  const screen = parseScreen(
+    collection([
+      feature('farm-10', 'no change seen in 2020'),
+      feature('Farm-2', 'loss after 2020, change seen in 2020: check'),
+      feature('plot-1', 'change seen in 2020, no clear 2020 image: radar only'),
+    ]),
+    'x',
+  )
+
+  test('a search narrows the list by id, in any case, within the status filter', () => {
+    expect(plotQueue(screen.plots, 'all', 'FARM').map((p) => p.id)).toEqual(['Farm-2', 'farm-10'])
+    expect(plotQueue(screen.plots, 'clear', 'farm').map((p) => p.id)).toEqual(['farm-10'])
+    expect(plotQueue(screen.plots, 'all', '  ').map((p) => p.id)).toHaveLength(3)
+    expect(plotQueue(screen.plots, 'all', 'nope')).toEqual([])
+  })
+
+  test('the count says when the list is narrowed', () => {
+    expect(queueCount(3, 3)).toBe('3 plots')
+    expect(queueCount(1, 3)).toBe('1 of 3 plots')
+    expect(queueCount(1, 1)).toBe('1 plot')
+    const html = renderScreenQueue(screen.plots, 'all', null, 'zzz').value
+    expect(html).toContain('0 of 3 plots')
+    expect(html).toContain('No plot id contains &quot;zzz&quot; here.')
+    expect(renderScreenQueue(screen.plots, 'all', 'plot-1').value).toContain('aria-current="true"')
+  })
+
+  test('arrow keys move one plot and stop at the ends', () => {
+    const queue = plotQueue(screen.plots, 'all')
+    expect(queue.map((p) => p.id)).toEqual(['Farm-2', 'plot-1', 'farm-10'])
+    expect(stepSelection(queue, 'Farm-2', 1)).toBe('plot-1')
+    expect(stepSelection(queue, 'Farm-2', -1)).toBe('Farm-2')
+    expect(stepSelection(queue, 'farm-10', 1)).toBe('farm-10')
+    expect(stepSelection(queue, null, 1)).toBe('Farm-2')
+    expect(stepSelection(queue, 'gone', -1)).toBe('Farm-2')
+    expect(stepSelection([], 'Farm-2', 1)).toBeNull()
+  })
+
+  test('a link with ?plot= opens on that plot, and an unknown one is ignored', () => {
+    expect(initialPlot(screen, '?screen=/s/plots.geojson&plot=farm-10')).toBe('farm-10')
+    expect(initialPlot(screen, '?plot=missing')).toBe('Farm-2')
+    expect(initialPlot(screen, '')).toBe('Farm-2')
+  })
+
+  test('the CSV and printable report sit beside the plot file', () => {
+    expect(siblingOutputs('/data/scratch/screen/plots.geojson?v=2')).toEqual({
+      csv: '/data/scratch/screen/plots.csv',
+      report: '/data/scratch/screen/plots.html',
+    })
   })
 })
 

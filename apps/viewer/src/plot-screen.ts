@@ -182,11 +182,16 @@ export function toneCounts(plots: ScreenedPlot[]): Record<ToneFilter, number> {
   return out
 }
 
-/** Plots to list: the chosen tone, most urgent status first, then by id. */
-export function plotQueue(plots: ScreenedPlot[], filter: ToneFilter): ScreenedPlot[] {
+/**
+ * Plots to list: the chosen tone, whose id contains `query` (any case), most
+ * urgent status first, then by id.
+ */
+export function plotQueue(plots: ScreenedPlot[], filter: ToneFilter, query = ''): ScreenedPlot[] {
   const rank = (s: ScreenStatus) => STATUS_ORDER.indexOf(s)
+  const needle = query.trim().toLocaleLowerCase('en')
   return plots
     .filter((p) => filter === 'all' || toneOf(p.status) === filter)
+    .filter((p) => !needle || p.id.toLocaleLowerCase('en').includes(needle))
     .sort(
       (a, b) =>
         rank(a.status) - rank(b.status) || a.id.localeCompare(b.id, 'en', { numeric: true }),
@@ -212,17 +217,40 @@ function yesNo(value: boolean | null): string {
   return value === null ? '–' : value ? 'yes' : 'no'
 }
 
+/**
+ * The id one step from `selectedId` in `queue` (+1 down, -1 up), stopping at
+ * the ends. With nothing selected, or a selection the queue no longer holds,
+ * it starts from the top.
+ */
+export function stepSelection(
+  queue: ScreenedPlot[],
+  selectedId: string | null,
+  delta: 1 | -1,
+): string | null {
+  if (queue.length === 0) return null
+  const at = queue.findIndex((p) => p.id === selectedId)
+  if (at < 0) return queue[0]?.id ?? null
+  return queue[Math.min(queue.length - 1, Math.max(0, at + delta))]?.id ?? null
+}
+
+/** "12 plots", or "3 of 12 plots" when a status filter or a search narrows the list. */
+export function queueCount(shown: number, total: number): string {
+  const noun = total === 1 ? 'plot' : 'plots'
+  return shown === total ? `${total} ${noun}` : `${shown} of ${total} ${noun}`
+}
+
 export function renderScreenQueue(
   plots: ScreenedPlot[],
   filter: ToneFilter,
   selectedId: string | null,
+  query = '',
 ): Raw {
   const counts = toneCounts(plots)
   const tones: ToneFilter[] = ['all', 'check', 'radar', 'change', 'clear', 'mapOnly', 'none']
-  const queue = plotQueue(plots, filter)
+  const queue = plotQueue(plots, filter, query)
   return html`
     <div class="queue-head">
-      <div class="queue-head-row"><span class="queue-count">${plots.length} ${plots.length === 1 ? 'plot' : 'plots'}</span></div>
+      <div class="queue-head-row"><span class="queue-count">${queueCount(queue.length, plots.length)}</span></div>
       <div class="tone-filters">
         ${tones.map(
           (tone) => html`
@@ -242,13 +270,18 @@ export function renderScreenQueue(
     <div class="queue-list screen-list">
       ${
         queue.length === 0
-          ? html`<div class="queue-empty">No plots with this status.</div>`
+          ? html`<div class="queue-empty">${
+              query.trim()
+                ? `No plot id contains "${query.trim()}" here.`
+                : 'No plots with this status.'
+            }</div>`
           : queue.map(
               (plot) => html`
                 <button
                   type="button"
                   class="queue-row${plot.id === selectedId ? ' is-selected' : ''}"
                   data-plot="${plot.id}"
+                  aria-current="${plot.id === selectedId ? 'true' : 'false'}"
                 >
                   <div class="row-top">
                     <span class="tone-dot" style="background:${TONE_COLOR[toneOf(plot.status)]}"></span>

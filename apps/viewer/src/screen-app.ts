@@ -3,7 +3,7 @@
  * plot list with status filters, the map, and the selected plot's sheet.
  */
 
-import { DataError, sameOriginPath } from './data'
+import { DataError, sameOriginPath, siblingPath } from './data'
 import { type Raw, html, setHtml } from './dom'
 import {
   type PlotScreen,
@@ -12,6 +12,7 @@ import {
   plotQueue,
   renderPlotSheet,
   renderScreenQueue,
+  stepSelection,
   toneCounts,
 } from './plot-screen'
 import { type ScreenMap, createScreenMap } from './screen-map'
@@ -46,7 +47,7 @@ function screenFatal(error: unknown, source: string): Raw {
         The viewer only renders files the screener wrote. Produce one with
         <code>uv run understory-screen-plots plots.geojson --out data/scratch/screen</code>
         and open <code>?screen=/data/scratch/screen/plots.geojson</code>. Tried:
-        <code>${source}</code>. Tried: <code>${source}</code>.
+        <code>${source}</code>.
       </div>
     </div>
   `
@@ -62,9 +63,29 @@ export function screenSummary(screen: PlotScreen): string {
   return parts.join(' · ')
 }
 
+/**
+ * The plot named by `?plot=` when the file has it, else the first in the list,
+ * so a link to one plot opens on that plot.
+ */
+export function initialPlot(screen: PlotScreen, search: string): string | null {
+  const wanted = new URLSearchParams(search).get('plot')
+  if (wanted && screen.plots.some((p) => p.id === wanted)) return wanted
+  return plotQueue(screen.plots, 'all')[0]?.id ?? null
+}
+
+/** The screener's other outputs, written beside plots.geojson. */
+export function siblingOutputs(source: string): { csv: string; report: string } {
+  const path = source.split('?')[0] ?? source
+  return { csv: siblingPath(path, 'plots.csv'), report: siblingPath(path, 'plots.html') }
+}
+
 function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): void {
   let filter: ToneFilter = 'all'
-  let selectedId: string | null = plotQueue(screen.plots, 'all')[0]?.id ?? null
+  let query = ''
+  let selectedId: string | null = initialPlot(screen, window.location.search)
+  // Read before the first render writes the selection into the address.
+  const linked = new URLSearchParams(window.location.search).get('plot') === selectedId
+  const outputs = siblingOutputs(source)
 
   setHtml(
     root,
@@ -78,6 +99,10 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
           </div>
           <div class="spacer"></div>
           <div class="header-meta">${screenSummary(screen)}</div>
+          <nav class="screen-links" aria-label="Screener outputs">
+            <a href="${outputs.report}" target="_blank" rel="noopener" hidden data-output>Printable report</a>
+            <a href="${outputs.csv}" download hidden data-output>Download CSV</a>
+          </nav>
         </header>
         <div class="load-note">
           <span class="load-note-key">reading</span>
@@ -87,7 +112,14 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
           </span>
         </div>
         <div class="alerts">
-          <aside class="queue" data-queue></aside>
+          <aside class="queue">
+            <label class="screen-search">
+              <span class="visually-hidden">Find a plot by id</span>
+              <input type="search" placeholder="Find a plot id" autocomplete="off" data-plot-search />
+            </label>
+            <div class="screen-queue" data-queue></div>
+            <div class="screen-keys">↑ ↓ move between plots</div>
+          </aside>
           <main class="map-pane"><div class="map-canvas" data-map></div></main>
           <aside class="inspector" data-inspector></aside>
         </div>
@@ -107,11 +139,81 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   let map: ScreenMap | null = null
   function render(): void {
     if (!queueEl || !inspectorEl) return
-    setHtml(queueEl, renderScreenQueue(screen.plots, filter, selectedId))
+    setHtml(queueEl, renderScreenQueue(screen.plots, filter, selectedId, query))
     const plot = screen.plots.find((p) => p.id === selectedId) ?? null
     setHtml(inspectorEl, renderPlotSheet(plot, screen.sources))
-    map?.update(selectedId)
+    settle()
   }
+
+  // Moving the map and rewriting the address wait until the selection rests,
+  // so holding an arrow key does not queue a fly-to and a history write per plot.
+  let settling: ReturnType<typeof setTimeout> | undefined
+  function settle(): void {
+    clearTimeout(settling)
+    settling = setTimeout(() => {
+      map?.update(selectedId)
+      rememberPlot(selectedId)
+    }, 150)
+  }
+
+  /**
+   * Re-render, then put focus back where it was: render() replaces the list,
+   * so a focused row or filter button would otherwise drop focus to the page.
+   */
+  function renderKeepingFocus(focusSelectedRow: boolean): void {
+    const active = document.activeElement
+    const inQueue = queueEl?.contains(active) ?? false
+    const tone = inQueue ? active?.getAttribute('data-tone') : null
+    render()
+    const row = queueEl?.querySelector<HTMLElement>('.queue-row.is-selected')
+    row?.scrollIntoView({ block: 'nearest' })
+    if (!inQueue) return
+    const again = tone
+      ? queueEl?.querySelector<HTMLElement>(`[data-tone="${tone}"]`)
+      : focusSelectedRow
+        ? row
+        : null
+    again?.focus({ preventScroll: true })
+  }
+
+  function select(id: string | null): void {
+    selectedId = id
+    renderKeepingFocus(true)
+  }
+
+  /** Keep the current list's selection valid after the filter or search changes. */
+  function keepSelectionInQueue(): void {
+    const queue = plotQueue(screen.plots, filter, query)
+    if (!queue.some((p) => p.id === selectedId)) selectedId = queue[0]?.id ?? null
+  }
+
+  root.querySelector<HTMLInputElement>('[data-plot-search]')?.addEventListener('input', (event) => {
+    query = (event.target as HTMLInputElement).value
+    keepSelectionInQueue()
+    render()
+  })
+
+  // On the document, so the keys work when nothing has focus as well as from the
+  // plot list and search box; elsewhere (the map, the plot sheet, the page) the
+  // arrow keys keep their usual job of panning or scrolling.
+  const listPane = queueEl.closest('.queue')
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const target = event.target
+    const onPage = target === document.body || target === document.documentElement
+    const inList = target instanceof Node && (listPane?.contains(target) ?? false)
+    if (!onPage && !inList) return
+    const typing = target instanceof HTMLInputElement
+    const delta =
+      event.key === 'ArrowDown' || (!typing && event.key === 'j')
+        ? 1
+        : event.key === 'ArrowUp' || (!typing && event.key === 'k')
+          ? -1
+          : 0
+    if (delta === 0) return
+    event.preventDefault()
+    select(stepSelection(plotQueue(screen.plots, filter, query), selectedId, delta))
+  })
 
   root.addEventListener('click', (event) => {
     const target = event.target
@@ -119,21 +221,37 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     const tone = target.closest('[data-tone]')?.getAttribute('data-tone')
     if (tone) {
       filter = tone as ToneFilter
-      const queue = plotQueue(screen.plots, filter)
-      if (!queue.some((p) => p.id === selectedId)) selectedId = queue[0]?.id ?? null
-      render()
+      keepSelectionInQueue()
+      renderKeepingFocus(false)
       return
     }
     const id = target.closest('[data-plot]')?.getAttribute('data-plot')
-    if (id) {
-      selectedId = id
-      render()
-    }
+    if (id) select(id)
   })
 
   render()
-  map = createScreenMap(mapEl, screen.plots, selectedId, (id) => {
-    selectedId = id
-    render()
-  })
+  showOutputsThatExist(root)
+  map = createScreenMap(mapEl, screen.plots, selectedId, select, linked)
+}
+
+/** Show a link to the CSV or printable report only once the server has it. */
+function showOutputsThatExist(root: HTMLElement): void {
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-output]')) {
+    const wanted = link.hasAttribute('download') ? 'text/csv' : 'text/html'
+    fetch(link.href, { method: 'HEAD' })
+      .then((response) => {
+        // A host that answers every path with the app shell is not the file.
+        const type = response.headers.get('content-type') ?? ''
+        if (response.ok && type.startsWith(wanted)) link.hidden = false
+      })
+      .catch(() => {})
+  }
+}
+
+/** Put the selected plot in the address bar, so the page can be shared open on it. */
+function rememberPlot(id: string | null): void {
+  const url = new URL(window.location.href)
+  if (id === null) url.searchParams.delete('plot')
+  else url.searchParams.set('plot', id)
+  if (url.href !== window.location.href) window.history.replaceState(null, '', url)
 }
