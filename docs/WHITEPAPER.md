@@ -5636,6 +5636,19 @@ Our real results speak to both, at area level:
   protected-areas agency recorded large fires that spring (section 4.20)
   [REAL]. Counting that loss as conversion would overstate clearing, and
   a fire map, not a sharper clearing detector, is what separates the two.
+  A patch-by-patch follow-up, `docs/CLEARING_PATCHES.md`, points the
+  same way [REAL]. Patches of 20 or more cleared cells (about 16 ha) hold
+  33–89 % of 2020 clearing at eleven tiles, and the section 4.19 watch
+  finds 75 % or more of them at nine; at Petén it finds 49 %, against
+  94 % at Mosquitia. Petén's missed large patches are not late-year
+  clearings, stand out from forest less than its found ones (median
+  best-season coherence rank 0.81 against 0.96 among stable forest), and
+  are a median 99 % tree cover in WorldCover 2021 against 58 % for found
+  ones, though Hansen marks both about 90 % lost. That fits standing
+  burned or slashed forest better than cleared pasture. WorldCover shares
+  a Sentinel-1 input with the watch and its tree class starts at 10 %
+  cover, so it is no independent check, and a fire map is still the test.
+  None of these patch measures says who cleared a place or why.
 - A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
   measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
   [REAL]. One coherence value per cell will therefore miss most cells a
