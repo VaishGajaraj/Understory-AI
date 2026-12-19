@@ -1,0 +1,140 @@
+import json
+
+import numpy as np
+import pytest
+from shapely.geometry import Point, box
+from understory_core.plot_screener import (
+    CHANGE,
+    CHECK,
+    NO_CHANGE,
+    NO_FOREST,
+    OUTSIDE,
+    RADAR_ONLY,
+    Plot,
+    classify,
+    footprint,
+    loss_hectares,
+    plot_area_ha,
+    plot_cells,
+    read_plots,
+    render_sheets,
+    screen_cells,
+    sheet,
+    site_for,
+    write_csv,
+)
+from understory_core.public_coherence import SITES
+
+PARA = SITES["amazon-para"]  # tile -8..-7 N, -56..-55 E
+NO_LOSS = {"2001-2019": 0.0, "2020": 0.0, "2021": 0.0, "2022-2023": 0.0}
+
+
+def _write(tmp_path, features):
+    path = tmp_path / "plots.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    return path
+
+
+def test_read_plots_takes_ids_and_rejects_lines(tmp_path):
+    feats = [
+        {"type": "Feature", "properties": {"plot_id": "A"}, "geometry": mapping_point(-55.5, -7.5)},
+        {"type": "Feature", "properties": {}, "geometry": mapping_point(-55.4, -7.4)},
+    ]
+    plots = read_plots(_write(tmp_path, feats))
+    assert [p.plot_id for p in plots] == ["A", "2"]
+    line = {"type": "LineString", "coordinates": [[0, 0], [1, 1]]}
+    with pytest.raises(ValueError, match="geometry"):
+        read_plots(_write(tmp_path, [{"type": "Feature", "properties": {}, "geometry": line}]))
+    dup = [feats[0], feats[0]]
+    with pytest.raises(ValueError, match="unique"):
+        read_plots(_write(tmp_path, dup))
+
+
+def mapping_point(lon, lat):
+    return {"type": "Point", "coordinates": [lon, lat]}
+
+
+def test_area_is_geodesic():
+    # 0.01 degree square at the equator: ~1,106 m (latitude) x 1,113 m (longitude) = ~123.1 ha
+    assert plot_area_ha(box(0, 0, 0.01, 0.01)) == pytest.approx(123.1, abs=0.2)
+    assert plot_area_ha(Point(0, 0)) is None
+
+
+def test_site_for_needs_the_whole_plot_inside():
+    assert site_for(Point(-55.5, -7.5), {"p": PARA}) is PARA
+    assert site_for(box(-55.01, -7.5, -54.99, -7.4), {"p": PARA}) is None
+
+
+def test_point_footprint_is_its_radar_cell():
+    cell = footprint(Point(-55.5001, -7.5001), PARA)
+    step = 1 / 1200
+    assert cell.bounds[2] - cell.bounds[0] == pytest.approx(step)
+    assert cell.contains(Point(-55.5001, -7.5001))
+    mask = plot_cells(cell, PARA, (1200, 1200))
+    assert mask.sum() == 1
+
+
+def test_loss_hectares_by_band():
+    years = np.array([[0, 5, 20], [21, 22, 23]])
+    inside = np.array([[True, True, True], [True, True, False]])
+    out = loss_hectares(years, inside, 0.1)
+    assert out == {"2001-2019": 0.1, "2020": 0.1, "2021": 0.1, "2022-2023": 0.1}
+
+
+def test_classify_follows_the_pilot_statuses():
+    loss21 = {**NO_LOSS, "2021": 0.5}
+    assert classify(-1, False, loss21) == NO_CHANGE
+    assert classify(2, True, loss21) == CHECK
+    assert classify(0, False, NO_LOSS) == RADAR_ONLY
+    assert classify(1, True, NO_LOSS) == CHANGE
+
+
+def test_screen_cells_takes_the_earliest_season_on_watched_forest():
+    cells = np.array([True, True, True, False])
+    forest = np.array([True, True, False, True])
+    first = np.array([2, 1, 0, 0])  # cell 2 is not forest, cell 3 not in plot
+    wait = np.array([-1, 2, 1, 1])
+    facts = screen_cells(cells, forest, first, wait)
+    assert facts["season"] == 1
+    assert facts["flagged cells"] == 2
+    assert facts["watched forest cells"] == 2
+    assert facts["clear look"] is True
+
+
+def test_sheet_statuses_for_outside_and_no_forest():
+    plot = Plot("x", Point(0, 0))
+    assert sheet(plot, None, None, None)["status"] == OUTSIDE
+    facts = {
+        "radar cells": 1,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "season": -1,
+        "clear look": False,
+    }
+    row = sheet(plot, PARA, facts, NO_LOSS)
+    assert row["status"] == NO_FOREST
+    assert row["Hansen loss after 2020"] is False
+
+
+def test_outputs_carry_every_plot_and_the_sources(tmp_path):
+    facts = {
+        "radar cells": 3,
+        "watched forest cells": 3,
+        "flagged cells": 1,
+        "season": 2,
+        "clear look": False,
+    }
+    rows = [
+        sheet(Plot("a", box(-55.5, -7.5, -55.49, -7.49)), PARA, facts, NO_LOSS),
+        sheet(Plot("b", Point(10, 10)), None, None, None),
+    ]
+    md = render_sheets(
+        rows, {"forest_loss": {"name": "Hansen", "url": "https://example.org/hansen"}}
+    )
+    assert "## Plot a" in md and "## Plot b" in md
+    assert RADAR_ONLY in md and OUTSIDE in md
+    assert "https://example.org/hansen" in md
+    write_csv(rows, tmp_path / "plots.csv")
+    lines = (tmp_path / "plots.csv").read_text().splitlines()
+    assert len(lines) == 3
+    assert "Hansen loss 2021 ha" in lines[0]

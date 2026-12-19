@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Plot screener.** `understory-screen-plots` reads a buyer's GeoJSON plot file and writes one
+  sheet per plot: Hansen loss by year band at 30 m, the first 2020 radar
+  alert season, whether Sentinel-2 had a clear look by 31 December 2020, and
+  one of the pilot report's four statuses. Plots outside the study tiles or
+  without watched forest are listed as such. Checked end to end on real
+  cells at the Pará tile; no screen output is committed until a real plot
+  file is run. Documented in `docs/PILOT_EUDR.md`.
+
 - **EUDR pilot report.** `docs/PILOT_EUDR.md` turns the existing real
   results into a pilot-style report for one buyer: EU operators and
   traders screening plots under the EU Deforestation Regulation, whose

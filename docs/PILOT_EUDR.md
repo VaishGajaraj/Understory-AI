@@ -144,10 +144,46 @@ evidence that a free annual map and a cloudy image archive do not.
   decisions on a sample. Section 4.70 found that about 25 checked alerts
   were enough to choose between two graders, so a first sample can be
   small.
-- **What is built and what is not:** the readers for the radar, loss,
-  land-cover and Sentinel-2 data, the watch and every number above are
-  in `understory-core`. A screener that reads a buyer's plot file and
-  writes the per-plot sheets is the next piece to build.
+- **What is built:** the readers for the radar, loss, land-cover and
+  Sentinel-2 data, the watch, every number above, and the plot screener
+  below are in `understory-core`. What is missing is a buyer's real plot
+  file to run it on.
+
+## Screening a plot file
+
+`understory-screen-plots` reads a GeoJSON FeatureCollection of points or
+polygons and writes `plots.md` (a summary table and one sheet per plot),
+`plots.csv` and `plots.json` into the folder given with `--out`:
+
+```
+uv run understory-screen-plots plots.geojson --out screen/
+```
+
+Each sheet gives the plot's area, the Hansen loss inside it in four bands
+(2001-2019, 2020, 2021, 2022-2023) read at the map's own 30 m pixels, the
+radar cells it touches and how many are watched forest, the first 2020
+season the watch flagged any of them, whether Sentinel-2 had a clear look
+over a flagged cell before 31 December 2020, and the status. A point
+stands for the ~90 m radar cell that holds it, because the plot's outline
+is not known. A plot outside the twelve study tiles is listed as outside
+the screened tiles rather than dropped. The watch covers only cells with
+at least 70 % tree cover in 2000 and no more than 5 % of the cell lost in
+2001-2019, so a plot with none of those says "no watched forest in the
+plot" instead of reading as unchanged.
+
+The status is a second opinion for a reviewer. It does not replace the
+loss map: a plot with Hansen loss after 2020 and no 2020 radar change
+reads "no change seen in 2020", and its sheet still shows the later loss
+in its own column.
+
+The screener was checked end to end on real data at the Pará tile: four
+radar cells taken from the study's own cell classes, two that Hansen marks
+as 2020 clearing and the watch flagged, and two on stable forest the watch
+left alone. The first two came back "change seen in 2020" with 0.46 and
+0.69 ha of 2020 loss and a clear Sentinel-2 look after the alert; the
+other two came back "no change seen in 2020" with no loss. That check is a
+test of the code, not a pilot result, and no screen output is committed
+until a buyer's real plots are run.
 
 ## Limits
 

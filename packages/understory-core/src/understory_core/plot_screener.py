@@ -1,0 +1,345 @@
+"""Screen a buyer's plot file: one sheet per plot for an EUDR due-diligence check.
+
+``docs/PILOT_EUDR.md`` describes a pilot for an EU operator or trader that
+must show its plots were not cleared after 31 December 2020. This module is
+the piece that report named as missing: it reads the buyer's plot file
+(GeoJSON points or polygons, as the EUDR geolocation rules ask for) and
+writes, for each plot,
+
+- the area of each Hansen loss year inside the plot, read at the map's own
+  30 m resolution;
+- whether the cleaned 2020 radar watch (section 4.19) flagged any of the
+  plot's watched forest, and in which season;
+- whether Sentinel-2 had a clear look over a flagged cell between the end of
+  that season and 31 December 2020 (``optical_wait``);
+- one of four plain statuses, as named in the pilot report.
+
+A point stands for the ~90 m radar cell that holds it, because the EUDR
+allows a single point for a plot under 4 ha and the plot's true outline is
+not known. Only plots inside the twelve study tiles can be screened, because
+the 2020 Sentinel-2 cloud counts exist only there; any other plot is listed
+as outside the screened tiles, not dropped.
+
+Nothing here makes up plots or values: every number comes from the public
+GSSIC coherence, Hansen Global Forest Change and Sentinel-2 L2A products the
+other studies read.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from shapely.geometry import Point, box, mapping, shape
+from shapely.geometry.base import BaseGeometry
+
+from understory_core.public_coherence import Site
+
+NO_CHANGE = "no change seen in 2020"
+CHANGE = "change seen in 2020"
+CHECK = "loss dated 2021, change seen in 2020: check"
+RADAR_ONLY = "change seen in 2020, no clear 2020 image: radar only"
+NO_FOREST = "no watched forest in the plot"
+OUTSIDE = "outside the screened tiles"
+STATUSES = (NO_CHANGE, CHANGE, CHECK, RADAR_ONLY, NO_FOREST, OUTSIDE)
+
+SEASONS = ("spring", "summer", "fall")
+LOSS_BANDS = {"2001-2019": (1, 19), "2020": (20, 20), "2021": (21, 21), "2022-2023": (22, 23)}
+HANSEN_PIXEL_DEG = 0.00025  # 1 arcsecond Hansen grid
+GEOMETRY_TYPES = ("Point", "Polygon", "MultiPolygon")
+
+
+@dataclass(frozen=True)
+class Plot:
+    """One plot from the buyer's file."""
+
+    plot_id: str
+    geometry: BaseGeometry
+
+
+def read_plots(path: Path) -> list[Plot]:
+    """Plots from a GeoJSON FeatureCollection; ids from ``id``/``plot_id`` or the feature order."""
+    data = json.loads(Path(path).read_text())
+    if data.get("type") != "FeatureCollection":
+        raise ValueError("the plot file must be a GeoJSON FeatureCollection")
+    plots = []
+    for i, feature in enumerate(data.get("features", []), start=1):
+        geometry = feature.get("geometry") or {}
+        if geometry.get("type") not in GEOMETRY_TYPES:
+            raise ValueError(f"feature {i}: geometry must be one of {', '.join(GEOMETRY_TYPES)}")
+        props = feature.get("properties") or {}
+        plot_id = props.get("id", props.get("plot_id", feature.get("id", i)))
+        plots.append(Plot(str(plot_id), shape(geometry)))
+    ids = [p.plot_id for p in plots]
+    if len(set(ids)) != len(ids):
+        raise ValueError("plot ids must be unique")
+    return plots
+
+
+def plot_area_ha(geometry: BaseGeometry) -> float | None:
+    """Geodesic area of a polygon in hectares; None for a point."""
+    if isinstance(geometry, Point):
+        return None
+    from pyproj import Geod
+
+    area, _ = Geod(ellps="WGS84").geometry_area_perimeter(geometry)
+    return round(abs(area) / 1e4, 2)
+
+
+def site_for(geometry: BaseGeometry, sites: dict[str, Site]) -> Site | None:
+    """The study tile that holds the whole plot, if any."""
+    for site in sites.values():
+        if box(*site.bounds).contains(geometry):
+            return site
+    return None
+
+
+def footprint(geometry: BaseGeometry, site: Site) -> BaseGeometry:
+    """The area screened: the polygon itself, or the radar cell that holds a point."""
+    if not isinstance(geometry, Point):
+        return geometry
+    step = site.transform.a
+    col = int((geometry.x - site.lon_left) / step)
+    row = int((site.lat_top - geometry.y) / step)
+    west = site.lon_left + col * step
+    north = site.lat_top - row * step
+    return box(west, north - step, west + step, north)
+
+
+def plot_cells(area: BaseGeometry, site: Site, shape_px: tuple[int, int]) -> np.ndarray:
+    """Radar cells the screened area touches."""
+    from rasterio.features import geometry_mask
+
+    return geometry_mask(
+        [mapping(area)], out_shape=shape_px, transform=site.transform, all_touched=True, invert=True
+    )
+
+
+def pixel_hectares(latitude: float) -> float:
+    """Area of one Hansen pixel at a latitude, in hectares."""
+    from understory_core.geodesy import degree_size_meters
+
+    dy, dx = degree_size_meters(latitude)
+    return HANSEN_PIXEL_DEG * dy * HANSEN_PIXEL_DEG * dx / 1e4
+
+
+def loss_hectares(years: np.ndarray, inside: np.ndarray, pixel_ha: float) -> dict[str, float]:
+    """Hectares of Hansen loss in each band of years among the pixels ``inside`` the plot."""
+    out = {}
+    values = years[inside]
+    for name, (lo, hi) in LOSS_BANDS.items():
+        out[name] = round(float(((values >= lo) & (values <= hi)).sum()) * pixel_ha, 2)
+    return out
+
+
+def read_loss_years(area: BaseGeometry, site: Site) -> dict[str, float]:
+    """Hansen loss hectares by band inside the screened area, read at 30 m."""
+    import rasterio
+    from rasterio.features import geometry_mask
+    from rasterio.windows import from_bounds
+
+    from understory_core.public_coherence import HANSEN_BASE, _vsicurl, hansen_tile
+
+    west, _, _, north = site.bounds
+    tile = hansen_tile(north - 1e-6, west + 1e-6)
+    url = f"{HANSEN_BASE}/Hansen_GFC-2023-v1.11_lossyear_{tile}.tif"
+    with rasterio.open(_vsicurl(url)) as src:
+        window = from_bounds(*area.bounds, transform=src.transform).round_offsets()
+        window = window.round_lengths()
+        years = src.read(1, window=window, boundless=True, fill_value=0)
+        transform = src.window_transform(window)
+    inside = geometry_mask([mapping(area)], out_shape=years.shape, transform=transform, invert=True)
+    if not inside.any():  # a sliver that holds no pixel centre
+        inside = geometry_mask(
+            [mapping(area)],
+            out_shape=years.shape,
+            transform=transform,
+            invert=True,
+            all_touched=True,
+        )
+    return loss_hectares(years, inside, pixel_hectares(area.centroid.y))
+
+
+def classify(season: int, clear_look: bool, loss: dict[str, float]) -> str:
+    """The plot's status from its first 2020 alert season (-1 if none) and what followed."""
+    if season < 0:
+        return NO_CHANGE
+    if loss.get("2021", 0.0) > 0:
+        return CHECK
+    if not clear_look:
+        return RADAR_ONLY
+    return CHANGE
+
+
+def screen_cells(
+    cells: np.ndarray, forest: np.ndarray, first: np.ndarray, wait: np.ndarray
+) -> dict[str, Any]:
+    """Radar and Sentinel-2 facts for one plot's cells.
+
+    ``first`` is the season (0-2) each cell was first flagged in, -1 if never,
+    and ``wait`` the months to the first clear look after it, -1 if none
+    by 31 December (``optical_wait.months_to_clear``).
+    """
+    watched = cells & forest
+    flagged = watched & (first >= 0)
+    season = int(first[flagged].min()) if flagged.any() else -1
+    return {
+        "radar cells": int(cells.sum()),
+        "watched forest cells": int(watched.sum()),
+        "flagged cells": int(flagged.sum()),
+        "season": season,
+        "clear look": bool((wait[flagged] >= 1).any()),
+    }
+
+
+def sheet(plot: Plot, site: Site | None, facts: dict[str, Any] | None, loss: dict | None) -> dict:
+    """One plot's row: what was read and its status."""
+    row: dict[str, Any] = {
+        "plot": plot.plot_id,
+        "geometry": plot.geometry.geom_type,
+        "area ha": plot_area_ha(plot.geometry),
+        "site": site.name if site else None,
+    }
+    if site is None or facts is None or loss is None:
+        return {**row, "status": OUTSIDE}
+    season = facts["season"]
+    row.update(
+        {
+            "radar cells": facts["radar cells"],
+            "watched forest cells": facts["watched forest cells"],
+            "flagged cells": facts["flagged cells"],
+            "first 2020 alert": SEASONS[season] if season >= 0 else None,
+            "clear Sentinel-2 look by 31 December 2020": (
+                facts["clear look"] if season >= 0 else None
+            ),
+            "Hansen loss ha": loss,
+            "Hansen loss after 2020": loss["2021"] + loss["2022-2023"] > 0,
+        }
+    )
+    if facts["watched forest cells"] == 0:
+        row["status"] = NO_FOREST
+    else:
+        row["status"] = classify(season, facts["clear look"], loss)
+    return row
+
+
+def screen(plots: list[Plot], sites: dict[str, Site]) -> list[dict]:
+    """Sheets for every plot, reading each study tile once."""
+    from understory_core.confirm_watch import first_flag_season
+    from understory_core.optical_wait import months_to_clear
+    from understory_core.s2_cloud import site_cloud
+    from understory_core.two_signal_sequential import site_signals
+
+    placed = [(plot, site_for(plot.geometry, sites)) for plot in plots]
+    by_site: dict[str, list[Plot]] = {}
+    for plot, site in placed:
+        if site is not None:
+            by_site.setdefault(site.name, []).append(plot)
+    rows: dict[str, dict] = {}
+    for name, members in by_site.items():
+        site = sites[name]
+        data = site_signals(site)
+        if "status" in data:
+            raise RuntimeError(f"{name}: {data['status']}")
+        forest = data["forest"]
+        first = np.where(forest, first_flag_season(data["signals"], forest), -1)
+        wait = months_to_clear(first, site_cloud(site)["clear"])
+        for plot in members:
+            area = footprint(plot.geometry, site)
+            facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
+            rows[plot.plot_id] = sheet(plot, site, facts, read_loss_years(area, site))
+    return [rows.get(p.plot_id) or sheet(p, None, None, None) for p, _ in placed]
+
+
+def _cell(value: Any) -> str:
+    if value is None:
+        return "–"
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    return str(value)
+
+
+def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
+    """The per-plot sheets as Markdown: a summary table, then one section per plot."""
+    lines = [
+        "# Plot screen",
+        "",
+        "Each plot was checked against the 2020 radar watch, the Hansen loss year map and "
+        "Sentinel-2 cloud-free looks. Statuses are a second opinion for a reviewer, not a "
+        "compliance decision.",
+        "",
+        "| Plot | Status | Hansen loss after 2020 |",
+        "|---|---|---|",
+    ]
+    for r in rows:
+        lines.append(f"| {r['plot']} | {r['status']} | {_cell(r.get('Hansen loss after 2020'))} |")
+    for r in rows:
+        lines += ["", f"## Plot {r['plot']}", ""]
+        for key, value in r.items():
+            if key == "plot":
+                continue
+            if key == "Hansen loss ha":
+                value = ", ".join(f"{band}: {ha} ha" for band, ha in value.items())
+            lines.append(f"- **{key}:** {_cell(value)}")
+    lines += ["", "## Sources", ""]
+    for source in sources.values():
+        parts = [source.get("name", ""), source.get("citation", ""), source.get("url", "")]
+        lines.append("- " + "; ".join(part for part in parts if part))
+    return "\n".join(lines) + "\n"
+
+
+def write_csv(rows: list[dict], path: Path) -> None:
+    """One row per plot, with the loss bands as their own columns."""
+    columns = [
+        "plot",
+        "status",
+        "site",
+        "geometry",
+        "area ha",
+        "radar cells",
+        "watched forest cells",
+        "flagged cells",
+        "first 2020 alert",
+        "clear Sentinel-2 look by 31 December 2020",
+        *(f"Hansen loss {band} ha" for band in LOSS_BANDS),
+    ]
+    with Path(path).open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=columns)
+        writer.writeheader()
+        for r in rows:
+            flat = {k: _cell(r.get(k)) for k in columns}
+            for band in LOSS_BANDS:
+                loss = r.get("Hansen loss ha")
+                flat[f"Hansen loss {band} ha"] = _cell(loss[band] if loss else None)
+            writer.writerow(flat)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Screen a plot file and write per-plot sheets (Markdown, CSV and JSON)."""
+    import argparse
+
+    from understory_core.pilot_report import SITE_INFO
+    from understory_core.public_coherence import SITES, SOURCES
+    from understory_core.s2_cloud import SOURCE
+
+    parser = argparse.ArgumentParser(prog="understory-screen-plots", description=main.__doc__)
+    parser.add_argument("plots", type=Path, help="GeoJSON FeatureCollection of points or polygons")
+    parser.add_argument("--out", type=Path, required=True, help="folder for the sheets")
+    args = parser.parse_args(argv)
+    study = {name: SITES[name] for name in SITE_INFO}
+    rows = screen(read_plots(args.plots), study)
+    sources = {**SOURCES, "cloud": SOURCE}
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "plots.json").write_text(
+        json.dumps({"plots": rows, "sources": sources}, indent=2) + "\n"
+    )
+    write_csv(rows, args.out / "plots.csv")
+    (args.out / "plots.md").write_text(render_sheets(rows, sources))
+    counts = {s: sum(r["status"] == s for r in rows) for s in STATUSES}
+    print(json.dumps({k: v for k, v in counts.items() if v}, indent=2))
+    print(f"wrote {args.out}/plots.md, plots.csv, plots.json")
+    return 0
