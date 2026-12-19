@@ -152,7 +152,8 @@ evidence that a free annual map and a cloudy image archive do not.
 ## Screening a plot file
 
 `understory-screen-plots` reads a GeoJSON FeatureCollection of points or
-polygons and writes `plots.md` (a summary table and one sheet per plot),
+polygons and writes `plots.html` (a one-page report to open or print, plots
+listed most urgent first with what to do next), `plots.md` (a summary table and one sheet per plot),
 `plots.csv` and `plots.json` into the folder given with `--out`:
 
 ```

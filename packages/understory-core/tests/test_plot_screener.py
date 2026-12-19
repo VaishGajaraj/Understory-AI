@@ -11,19 +11,25 @@ from understory_core.plot_screener import (
     NO_FOREST,
     OUTSIDE,
     RADAR_ONLY,
+    STATUSES,
+    UNWATCHED_LOSS_STEP,
     Plot,
     cap_to_area,
     classify,
     covering_window,
     footprint,
+    group_of,
     loss_hectares,
+    natural_key,
     plot_area_ha,
     plot_cells,
     read_plots,
+    render_html,
     render_sheets,
     screen_cells,
     sheet,
     site_for,
+    step_for,
     to_geojson,
     write_csv,
 )
@@ -231,3 +237,70 @@ def test_no_forest_plot_with_later_loss_is_a_check():
     }
     row = sheet(Plot("x", Point(0, 0)), PARA, facts, {**NO_LOSS, "2021": 3.0})
     assert row["status"] == LOSS_NO_RADAR
+
+
+def test_every_status_has_a_group():
+    for status in STATUSES:
+        group_of(status)
+
+
+def test_html_report_orders_by_urgency_escapes_and_loads_nothing():
+    facts_flagged = {
+        "radar cells": 3,
+        "watched forest cells": 3,
+        "flagged cells": 1,
+        "season": 1,
+        "clear look": True,
+    }
+    rows = [
+        sheet(
+            Plot("calm", box(-55.5, -7.5, -55.49, -7.49)),
+            PARA,
+            {**facts_flagged, "season": -1, "flagged cells": 0},
+            NO_LOSS,
+        ),
+        sheet(
+            Plot("<b>late</b>", Point(-55.4, -7.4)), PARA, facts_flagged, {**NO_LOSS, "2021": 0.4}
+        ),
+        sheet(Plot("away", Point(10, 10)), None, None, None),
+    ]
+    page = render_html(rows, {"x": {"name": "Hansen", "url": "https://example.org/<x>"}})
+    assert page.startswith("<!DOCTYPE html>")
+    for loader in ("<script", "src=", "href=", "url(", "@import", "<link"):
+        assert loader not in page
+    assert "<b>late</b>" not in page and "&lt;b&gt;late&lt;/b&gt;" in page
+    assert page.index("&lt;b&gt;late") < page.index(">calm<") < page.index(">away<")
+    assert "Check first" in page and "Not screened" in page
+    assert 'class="num after">0.4<' in page
+    assert "https://example.org/&lt;x&gt;" in page
+
+
+def test_report_marks_2020_loss_for_a_no_radar_check_and_sorts_ids_naturally():
+    unwatched = {
+        "radar cells": 2,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "season": -1,
+        "clear look": False,
+    }
+    row = sheet(Plot("feature-10", Point(-55.4, -7.4)), PARA, unwatched, {**NO_LOSS, "2020": 1.2})
+    assert row["status"] == LOSS_NO_RADAR
+    assert step_for(row) == UNWATCHED_LOSS_STEP
+    page = render_html([row], {})
+    assert 'class="num after">1.2<' in page
+    assert sorted(["feature-10", "feature-2"], key=natural_key) == ["feature-2", "feature-10"]
+
+
+def test_report_words_match_the_viewer():
+    from pathlib import Path
+
+    from understory_core.plot_screener import GROUPS
+
+    viewer = (Path(__file__).resolve().parents[3] / "apps/viewer/src/plot-screen.ts").read_text()
+    flat = " ".join(viewer.split())
+    for name, _, statuses, step in GROUPS:
+        assert f"'{name}'" in flat
+        assert step in flat
+        for status in statuses:
+            assert f"'{status}'" in flat
+    assert UNWATCHED_LOSS_STEP in flat
