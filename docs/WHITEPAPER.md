@@ -150,8 +150,9 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     that WorldCover maps as grassland, cropland or shrubland in 2020 are
     found 69–99 % of the time at nine of the ten sites with enough of
     them to measure. In Petén the biggest patches, nearly half the year's
-    loss, are found 10 % of the time, the only site where big patches are
-    harder to find than small ones, and the radar barely changes over
+    loss, are found 10 % of the time, the only site where 100-cell patches
+    are harder to find than small ones (Riau shows a milder version for
+    patches of 20 cells or more; section 6), and the radar barely changes over
     them. That fits large fires that kill or damage forest without
     removing it, which official records place in this tile in 2020,
     better than clearing for pasture. A land-cover label cannot settle
@@ -5636,18 +5637,28 @@ Our real results speak to both, at area level:
   protected-areas agency recorded large fires that spring (section 4.20)
   [REAL]. Counting that loss as conversion would overstate clearing, and
   a fire map, not a sharper clearing detector, is what separates the two.
-  A patch-by-patch follow-up, `docs/CLEARING_PATCHES.md`, points the
-  same way [REAL]. Patches of 20 or more cleared cells (about 16 ha) hold
-  33–89 % of 2020 clearing at eleven tiles, and the section 4.19 watch
-  finds 75 % or more of them at nine; at Petén it finds 49 %, against
-  94 % at Mosquitia. Petén's missed large patches are not late-year
-  clearings, stand out from forest less than its found ones (median
-  best-season coherence rank 0.81 against 0.96 among stable forest), and
-  are a median 99 % tree cover in WorldCover 2021 against 58 % for found
-  ones, though Hansen marks both about 90 % lost. That fits standing
-  burned or slashed forest better than cleared pasture. WorldCover shares
-  a Sentinel-1 input with the watch and its tree class starts at 10 %
-  cover, so it is no independent check, and a fire map is still the test.
+  A patch-by-patch follow-up, `docs/CLEARING_PATCHES.md`, measures the
+  same gap with the section 4.19 watch [REAL]. Patches of 20 or more
+  cleared cells (about 16 ha) hold 33–89 % of 2020 clearing at eleven
+  tiles. The watch flags at least one cell of 75 % or more of them at
+  nine tiles, but of 49 % at Petén, against 94 % at Mosquitia; a cell in
+  a large Petén patch is flagged 7.1 % of the time, slightly less than a
+  lone cleared cell (9.3 %). Riau shows the same reversal. Few of
+  Petén's missed patches can be dated by Sentinel-2 at all, because 93 %
+  never stay bare, and none of those that can be dated opened in
+  January–February, so winter timing does not explain them. What sets Petén apart
+  in the radar is how many of its large clearings change only partway:
+  in every season and both signals its large-patch cells rank below its
+  lone cells (Riau 5 of 6 season-and-signal pairs, other tiles 0–3). A year later, a
+  median 99 % of the watched cells in Petén's missed large patches are
+  mapped as tree cover in WorldCover 2021, against 58 % in found ones,
+  though Hansen marks both about 90 % lost; missed patches are mapped as
+  tree cover at least as often as found ones at every tile with enough
+  of both, so this sorts finds from misses rather than singling out Petén.
+  Woody regrowth and standing burned or slashed forest both fit, and the
+  data cannot tell them apart. WorldCover's tree class starts at 10 %
+  cover and is built partly from Sentinel-1 imagery, so it is no
+  independent check; a fire map is still the test.
   None of these patch measures says who cleared a place or why.
 - A road 10–15 m wide covers roughly 11–16 % of a 93 m cell. Section 4.4
   measures recall for cells 5–15 % and 15–30 % cleared at 3–16 % at C-band
