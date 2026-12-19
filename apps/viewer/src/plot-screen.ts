@@ -217,22 +217,6 @@ function yesNo(value: boolean | null): string {
   return value === null ? '–' : value ? 'yes' : 'no'
 }
 
-/**
- * The id one step from `selectedId` in `queue` (+1 down, -1 up), stopping at
- * the ends. With nothing selected, or a selection the queue no longer holds,
- * it starts from the top.
- */
-export function stepSelection(
-  queue: ScreenedPlot[],
-  selectedId: string | null,
-  delta: 1 | -1,
-): string | null {
-  if (queue.length === 0) return null
-  const at = queue.findIndex((p) => p.id === selectedId)
-  if (at < 0) return queue[0]?.id ?? null
-  return queue[Math.min(queue.length - 1, Math.max(0, at + delta))]?.id ?? null
-}
-
 /** "12 plots", or "3 of 12 plots" when a status filter or a search narrows the list. */
 export function queueCount(shown: number, total: number): string {
   const noun = total === 1 ? 'plot' : 'plots'

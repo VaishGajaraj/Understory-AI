@@ -1325,3 +1325,26 @@ button.legend-item {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Alerts queue: key hint and the kept-marks control. */
+.queue-keys {
+  padding: 8px 16px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--dimmer);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green-light);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.marks-lost {
+  color: var(--amber);
+}

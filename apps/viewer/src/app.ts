@@ -6,7 +6,7 @@
 
 import { renderInspector, renderLegend, renderMapCaption, renderQueue } from './alerts-view'
 import { DataError, type LoadedBenchmark, loadBenchmark, sourcesFromQuery } from './data'
-import { type Raw, html, setHtml } from './dom'
+import { type Raw, html, keyDelta, setHtml, stepId } from './dom'
 import { downloadAlerts } from './export'
 import { type DetectionMap, createDetectionMap } from './map'
 import { renderReport } from './report-view'
@@ -22,6 +22,7 @@ import {
   filterCounts,
   queueFor,
 } from './triage'
+import { browserStorage, loadMarks, marksKey, saveMarks, withMark } from './triage-store'
 
 type View = 'alerts' | 'report'
 
@@ -69,13 +70,21 @@ function fatal(error: unknown): Raw {
 
 function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
   const { report } = loaded
+  const storage = browserStorage()
+  const marks = marksKey(loaded.resolved.report, report, loaded.reportLastModified)
+  const ids = new Set(report.detections.map((d) => d.id))
+  // Whether the browser will keep marks for this run: no storage, or no way to
+  // tell this run from a later one at the same path, means it will not.
+  let marksKept = storage !== null && marks !== null
+  // True when a clear could not remove the kept marks, so a reload would restore them.
+  let clearFailed = false
   const state: State = {
     view: 'alerts',
     selectedId: null,
     filter: 'all',
     sort: 'score',
     labelsVisible: true,
-    overrides: {},
+    overrides: loadMarks(storage, marks, ids) ?? {},
   }
 
   setHtml(root, shell(loaded))
@@ -106,6 +115,9 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
         filter: state.filter,
         sort: state.sort,
         selectedId: state.selectedId,
+        marks: Object.keys(state.overrides).length,
+        marksKept,
+        clearFailed,
       }),
     )
     const selected = rows.find((row) => row.detection.id === state.selectedId) ?? null
@@ -128,6 +140,92 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     })
   }
 
+  /** Mark the selected detection, or take the mark off if it already has it. */
+  function toggleMark(status: TriageStatus): void {
+    const id = state.selectedId
+    if (!id) return
+    const before = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    const at = before.indexOf(id)
+    // Start from what storage holds now, so another tab's marks are not overwritten.
+    const stored = (marksKept ? loadMarks(storage, marks, ids) : null) ?? state.overrides
+    state.overrides = withMark(stored, id, stored[id] === status ? null : status)
+    marksKept = saveMarks(storage, marks, state.overrides)
+    rows = rowsFor(state.overrides)
+    // A mark can move the row out of a filtered list; keep the place in the list.
+    const after = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    if (at >= 0 && !after.includes(id)) {
+      state.selectedId = after[Math.min(at, after.length - 1)] ?? null
+    }
+    renderKeepingFocus()
+  }
+
+  // Another tab marking the same run updates this one.
+  // Skipped while this tab's own saves fail: its unsaved marks would be lost.
+  window.addEventListener('storage', (event) => {
+    if (marks === null || event.key !== marks || !marksKept) return
+    const stored = loadMarks(storage, marks, ids)
+    if (stored === null) return
+    state.overrides = stored
+    rows = rowsFor(state.overrides)
+    keepSelectionInQueue()
+    renderKeepingFocus()
+  })
+
+  /** A filter change keeps the selection only if the new list still shows it. */
+  function keepSelectionInQueue(): void {
+    const queue = queueFor(rows, state.filter, state.sort)
+    if (!queue.some((row) => row.detection.id === state.selectedId)) {
+      state.selectedId = queue[0]?.detection.id ?? null
+    }
+  }
+
+  /**
+   * render() replaces the list, so a focused row or filter chip would drop focus
+   * to the page; put it back on the same chip, or on the selected row.
+   */
+  function renderKeepingFocus(): void {
+    const active = document.activeElement
+    const inQueue = queueEl.contains(active)
+    const chip = inQueue ? active?.getAttribute('data-filter') : null
+    render()
+    const row = queueEl.querySelector<HTMLElement>('.queue-row.is-selected')
+    row?.scrollIntoView({ block: 'nearest' })
+    if (!inQueue) return
+    const again = chip ? queueEl.querySelector<HTMLElement>(`[data-filter="${chip}"]`) : row
+    again?.focus({ preventScroll: true })
+  }
+
+  // c and x mark the selected alert from anywhere on the alerts view but a text
+  // field; the Report tab ignores the keys.
+  document.addEventListener('keydown', (event) => {
+    if (state.view !== 'alerts') return
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const target = event.target
+    const typing =
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement ||
+      target instanceof HTMLSelectElement ||
+      (target instanceof HTMLElement && target.isContentEditable)
+    if (typing) return
+    const key = event.key.toLowerCase()
+    if (key === 'c' || key === 'x') {
+      event.preventDefault()
+      // A held key would flip the mark on and off with each repeat.
+      if (!event.repeat) toggleMark(key === 'c' ? 'confirmed' : 'rejected')
+      return
+    }
+    // Arrows move through the queue only from the queue or the bare page; the
+    // map pans with them and the inspector scrolls.
+    const onPage = target === document.body || target === document.documentElement
+    if (!onPage && !(target instanceof Node && queueEl.contains(target))) return
+    const delta = keyDelta(event.key, false)
+    if (delta === 0) return
+    event.preventDefault()
+    const queueIds = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    state.selectedId = stepId(queueIds, state.selectedId, delta)
+    renderKeepingFocus()
+  })
+
   root.addEventListener('click', (event) => {
     const target = event.target
     if (!(target instanceof Element)) return
@@ -144,14 +242,27 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     const selectId = target.closest('[data-select]')?.getAttribute('data-select')
     if (selectId) {
       state.selectedId = selectId
-      render()
+      renderKeepingFocus()
       return
     }
 
     const filter = target.closest('[data-filter]')?.getAttribute('data-filter')
     if (filter) {
       state.filter = filter as QueueFilter
-      render()
+      keepSelectionInQueue()
+      renderKeepingFocus()
+      return
+    }
+
+    if (target.closest('[data-clear-marks]')) {
+      const n = Object.keys(state.overrides).length
+      if (!window.confirm(`Remove all ${n} ${n === 1 ? 'mark' : 'marks'} for this run?`)) return
+      state.overrides = {}
+      marksKept = saveMarks(storage, marks, state.overrides)
+      clearFailed = !marksKept && storage !== null && marks !== null
+      rows = rowsFor(state.overrides)
+      keepSelectionInQueue()
+      renderKeepingFocus()
       return
     }
 
@@ -168,15 +279,8 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     }
 
     const triage = target.closest('[data-triage]')?.getAttribute('data-triage')
-    if (triage && state.selectedId) {
-      const status = triage as TriageStatus
-      const current = state.overrides[state.selectedId]
-      if (current === status) {
-        delete state.overrides[state.selectedId]
-      } else {
-        state.overrides[state.selectedId] = status
-      }
-      render()
+    if (triage) {
+      toggleMark(triage as TriageStatus)
       return
     }
 
@@ -193,7 +297,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
       aoi: loaded.aoi,
       onSelect: (id) => {
         state.selectedId = id
-        render()
+        renderKeepingFocus()
       },
     },
     {

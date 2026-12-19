@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { DataError } from './data'
 import { sameOriginPath } from './data'
+import { stepId } from './dom'
 import {
   STATUS_ORDER,
   nextStep,
@@ -12,7 +13,6 @@ import {
   renderScreenQueue,
   safeUrl,
   stepFor,
-  stepSelection,
   toneCounts,
   toneOf,
 } from './plot-screen'
@@ -177,14 +177,14 @@ describe('finding and moving between plots', () => {
   })
 
   test('arrow keys move one plot and stop at the ends', () => {
-    const queue = plotQueue(screen.plots, 'all')
-    expect(queue.map((p) => p.id)).toEqual(['Farm-2', 'plot-1', 'farm-10'])
-    expect(stepSelection(queue, 'Farm-2', 1)).toBe('plot-1')
-    expect(stepSelection(queue, 'Farm-2', -1)).toBe('Farm-2')
-    expect(stepSelection(queue, 'farm-10', 1)).toBe('farm-10')
-    expect(stepSelection(queue, null, 1)).toBe('Farm-2')
-    expect(stepSelection(queue, 'gone', -1)).toBe('Farm-2')
-    expect(stepSelection([], 'Farm-2', 1)).toBeNull()
+    const queue = plotQueue(screen.plots, 'all').map((p) => p.id)
+    expect(queue).toEqual(['Farm-2', 'plot-1', 'farm-10'])
+    expect(stepId(queue, 'Farm-2', 1)).toBe('plot-1')
+    expect(stepId(queue, 'Farm-2', -1)).toBe('Farm-2')
+    expect(stepId(queue, 'farm-10', 1)).toBe('farm-10')
+    expect(stepId(queue, null, 1)).toBe('Farm-2')
+    expect(stepId(queue, 'gone', -1)).toBe('Farm-2')
+    expect(stepId([], 'Farm-2', 1)).toBeNull()
   })
 
   test('a link with ?plot= opens on that plot, and an unknown one is ignored', () => {

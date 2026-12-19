@@ -65,3 +65,22 @@ export function percent(value: number): string {
 export function signedDays(days: number): string {
   return days < 0 ? `−${Math.abs(days)}` : `+${days}`
 }
+
+/**
+ * The id one step from `selectedId` in `ids` (+1 down, -1 up), stopping at the
+ * ends. With nothing selected, or a selection the list no longer holds, it
+ * starts from the top.
+ */
+export function stepId(ids: string[], selectedId: string | null, delta: 1 | -1): string | null {
+  if (ids.length === 0) return null
+  const at = selectedId === null ? -1 : ids.indexOf(selectedId)
+  if (at < 0) return ids[0] ?? null
+  return ids[Math.min(ids.length - 1, Math.max(0, at + delta))] ?? null
+}
+
+/** Which way a key moves through a list: arrows always, j and k unless typing. */
+export function keyDelta(key: string, typing: boolean): 1 | -1 | 0 {
+  if (key === 'ArrowDown' || (!typing && key === 'j')) return 1
+  if (key === 'ArrowUp' || (!typing && key === 'k')) return -1
+  return 0
+}

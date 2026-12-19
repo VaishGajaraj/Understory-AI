@@ -34,11 +34,11 @@ export interface TriageRow {
   detection: Detection
   match: LabelMatch | null
   status: TriageStatus
-  /** True when the status came from a click in this session, not from the labels. */
+  /** True when the status came from an analyst's mark (kept per report), not from the labels. */
   overridden: boolean
 }
 
-/** Local, session-only triage decisions keyed by detection id. */
+/** An analyst's triage marks keyed by detection id, kept per report in this browser. */
 export type TriageOverrides = Record<string, TriageStatus>
 
 export function buildRows(

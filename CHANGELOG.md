@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Alerts page: kept marks and keys.** Confirm and reject marks on the
+  viewer's alerts page are now kept in the browser for that report, detector
+  and run, so a reload keeps them; a "clear" link removes them after asking,
+  only ids the loaded report still has are read back, two tabs on one run
+  do not overwrite each other, and the queue says when the browser could
+  not keep them. The arrow keys (or `j`/`k`) move
+  through the queue and `c`/`x` confirm or reject; the map keeps its arrow
+  keys. A filter change keeps the selection only if the list still shows it.
 - **Plot review page: search, keys and shareable links.** The viewer's
   plot-screen page has a search box for plot ids, moves between plots with
   the arrow keys (or `j`/`k`), keeps the selected plot in the address

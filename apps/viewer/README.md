@@ -81,9 +81,13 @@ plot outlines, so keep it out of the repository.
   reproduces the report's true positives; leftover detections are then offered the non-confirmed
   labels, which is how an alert lands on a verified false alarm.
 - **Status**: a detection inherits the status of the label it matched (confirmed / rejected),
-  otherwise it is a candidate. Confirm/Reject in the inspector overrides this locally for the
-  session — promoting a decision into the label library is a reviewed pull request against
-  `packages/understory-labels`, never a click here.
+  otherwise it is a candidate. Confirm/Reject in the inspector (or `c` / `x`) overrides this
+  locally; the marks are kept in this browser's local storage for that report, detector and run
+  only (a report with no run time is told apart by its file date; with neither, marks are not
+  kept, and the queue says so), and the queue's "clear" link removes them after asking. Promoting a decision into the label library is
+  a reviewed pull request against `packages/understory-labels`, never a click here. The arrow
+  keys (or `j` / `k`) move through the queue from the page or the queue; the map keeps them for
+  panning.
 - **Centroid Δ, latency, lead over optical** are derived from the matched label using the same
   arithmetic as the Python side (`_distance_m`, date-only differences).
 - **Cross-checks** that the three files describe one run. Report and alerts must carry the same
@@ -123,6 +127,7 @@ dev-server.ts       bundles the app, serves the repo read-only
 src/types.ts        mirrors of the Python contracts (report, verdict, labels, alerts)
 src/data.ts         fetch + parse + validate; the only place snake_case is mapped
 src/triage.ts       pure matching / status / queue logic — no DOM, unit-tested
+src/triage-store.ts triage marks kept per report in local storage
 src/map.ts          MapLibre layers, ported from the prototype
 src/alerts-view.ts  triage queue, map furniture, inspector
 src/report-view.ts  the benchmark report

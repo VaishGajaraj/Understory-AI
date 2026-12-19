@@ -24,6 +24,12 @@ export interface QueueViewModel {
   filter: QueueFilter
   sort: QueueSort
   selectedId: string | null
+  /** How many triage marks the analyst has made for the report. */
+  marks?: number
+  /** Whether the browser kept the last change; false shows that marks will not survive a reload. */
+  marksKept?: boolean
+  /** A clear that storage refused: the old marks come back on reload. */
+  clearFailed?: boolean
 }
 
 export function renderQueue(model: QueueViewModel): Raw {
@@ -56,6 +62,17 @@ export function renderQueue(model: QueueViewModel): Raw {
       A score is meant as a confirm rate: of alerts at ~0.8, ~80% should confirm. The Report tab
       shows how far this run is from that.
     </div>
+    <div class="queue-keys">
+      ↑ ↓ move · c confirm · x reject${
+        model.marks
+          ? html` · ${model.marks} ${model.marks === 1 ? 'mark' : 'marks'}
+              ${model.marksKept === false ? html`<span class="marks-lost">not saved: they end with this page</span>` : 'kept in this browser'}
+              <button class="link-btn" data-clear-marks type="button">clear</button>`
+          : model.clearFailed
+            ? html` · <span class="marks-lost">the browser kept the old marks; they return on reload</span>`
+            : ''
+      }
+    </div>
   `
 }
 
@@ -70,6 +87,7 @@ function queueRow(selectedId: string | null) {
       <button
         class="queue-row ${d.id === selectedId ? 'is-selected' : ''}"
         data-select="${d.id}"
+        aria-current="${d.id === selectedId ? 'true' : 'false'}"
         type="button"
       >
         <span class="row-top">
@@ -180,8 +198,8 @@ export function renderInspector(row: TriageRow | null, tolerances: MatchingToler
       </div>
       <div class="triage-note">
         Rejections feed the label library as verified natural decorrelation — exactly what the
-        detector must learn not to fire on. Decisions here are local to this browser session;
-        promoting one into the library is a reviewed pull request against
+        detector must learn not to fire on. Decisions here are kept in this browser for this
+        report only; promoting one into the library is a reviewed pull request against
         packages/understory-labels.
       </div>
     </div>
