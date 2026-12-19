@@ -1,57 +1,62 @@
 {
   "large patch": "20+ eight-way connected 2020 clearing cells with watched forest (clearing-patches.json)",
-  "first bare": "first 2020 month whose Sentinel-2 looks are mostly not vegetated (SCL 5 at least as often as SCL 4), median over the patch's cells; never if under 25% of its cells ever look bare",
+  "first bare": "first 2020 month whose Sentinel-2 looks are mostly not vegetated (SCL 5 at least as often as SCL 4) and that stays so (at least half of later months with a look also mostly bare); median over the patch's watched cells, rounded; never if under 25% of them ever look bare; no clear winter look if most of them had no clear look in January-February",
   "radar baseline": "December 2019 to February 2020",
   "sites": [
     {
       "site": "amazon-para",
       "large patches": {
         "patches": 87,
-        "January-February": 0.023,
-        "March-May": 0.1494,
-        "June-August": 0.4138,
-        "September-November": 0.3908,
-        "December": 0.0,
-        "never seen bare": 0.023
+        "January-February": 0.0115,
+        "March-May": 0.0,
+        "June-August": 0.4253,
+        "September-November": 0.4483,
+        "December": 0.023,
+        "never seen bare": 0.092,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 68,
-        "January-February": 0.0294,
-        "March-May": 0.1029,
-        "June-August": 0.5147,
-        "September-November": 0.3382,
-        "December": 0.0,
-        "never seen bare": 0.0147
+        "January-February": 0.0147,
+        "March-May": 0.0,
+        "June-August": 0.5294,
+        "September-November": 0.3824,
+        "December": 0.0147,
+        "never seen bare": 0.0588,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 19,
         "January-February": 0.0,
-        "March-May": 0.3158,
+        "March-May": 0.0,
         "June-August": 0.0526,
-        "September-November": 0.5789,
-        "December": 0.0,
-        "never seen bare": 0.0526
+        "September-November": 0.6842,
+        "December": 0.0526,
+        "never seen bare": 0.2105,
+        "no clear winter look": 0.0
       }
     },
     {
       "site": "oregon-coast-range",
       "large patches": {
         "patches": 171,
-        "January-February": 0.2632,
-        "March-May": 0.3626,
-        "June-August": 0.2105,
-        "September-November": 0.1637,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "January-February": 0.0819,
+        "March-May": 0.2281,
+        "June-August": 0.2047,
+        "September-November": 0.4386,
+        "December": 0.0117,
+        "never seen bare": 0.0292,
+        "no clear winter look": 0.0058
       },
       "found": {
         "patches": 162,
-        "January-February": 0.2716,
-        "March-May": 0.3765,
+        "January-February": 0.0864,
+        "March-May": 0.2346,
         "June-August": 0.2099,
-        "September-November": 0.142,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "September-November": 0.4259,
+        "December": 0.0123,
+        "never seen bare": 0.0247,
+        "no clear winter look": 0.0062
       },
       "missed": {
         "patches": 9
@@ -61,21 +66,23 @@
       "site": "eastern-woodland",
       "large patches": {
         "patches": 114,
-        "January-February": 0.6316,
-        "March-May": 0.1579,
-        "June-August": 0.0965,
-        "September-November": 0.114,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "January-February": 0.4825,
+        "March-May": 0.1053,
+        "June-August": 0.1404,
+        "September-November": 0.2456,
+        "December": 0.0263,
+        "never seen bare": 0.0,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 112,
-        "January-February": 0.6339,
-        "March-May": 0.1607,
-        "June-August": 0.0982,
-        "September-November": 0.1071,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "January-February": 0.4911,
+        "March-May": 0.1071,
+        "June-August": 0.1429,
+        "September-November": 0.2321,
+        "December": 0.0268,
+        "never seen bare": 0.0,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 2
@@ -85,51 +92,56 @@
       "site": "sumatra-riau",
       "large patches": {
         "patches": 56,
-        "January-February": 0.2143,
-        "March-May": 0.2679,
-        "June-August": 0.1964,
-        "September-November": 0.3036,
-        "December": 0.0,
-        "never seen bare": 0.0179
+        "January-February": 0.0357,
+        "March-May": 0.1429,
+        "June-August": 0.1786,
+        "September-November": 0.2679,
+        "December": 0.0179,
+        "never seen bare": 0.3036,
+        "no clear winter look": 0.0536
       },
       "found": {
         "patches": 33,
-        "January-February": 0.1818,
-        "March-May": 0.4242,
+        "January-February": 0.0606,
+        "March-May": 0.2121,
         "June-August": 0.2727,
-        "September-November": 0.1212,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "September-November": 0.1515,
+        "December": 0.0303,
+        "never seen bare": 0.2121,
+        "no clear winter look": 0.0606
       },
       "missed": {
         "patches": 23,
-        "January-February": 0.2609,
+        "January-February": 0.0,
         "March-May": 0.0435,
-        "June-August": 0.087,
-        "September-November": 0.5652,
+        "June-August": 0.0435,
+        "September-November": 0.4348,
         "December": 0.0,
-        "never seen bare": 0.0435
+        "never seen bare": 0.4348,
+        "no clear winter look": 0.0435
       }
     },
     {
       "site": "central-kalimantan",
       "large patches": {
         "patches": 39,
-        "January-February": 0.2051,
-        "March-May": 0.2051,
-        "June-August": 0.4615,
-        "September-November": 0.1282,
+        "January-February": 0.1538,
+        "March-May": 0.1538,
+        "June-August": 0.2821,
+        "September-November": 0.1026,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.3077,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 31,
-        "January-February": 0.2258,
-        "March-May": 0.2581,
-        "June-August": 0.3871,
+        "January-February": 0.1935,
+        "March-May": 0.1935,
+        "June-August": 0.3548,
         "September-November": 0.129,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.129,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 8
@@ -151,51 +163,56 @@
       "site": "bolivia-chiquitania",
       "large patches": {
         "patches": 113,
-        "January-February": 0.0354,
-        "March-May": 0.0531,
-        "June-August": 0.5929,
-        "September-November": 0.3186,
+        "January-February": 0.0177,
+        "March-May": 0.0442,
+        "June-August": 0.6195,
+        "September-November": 0.2655,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.0531,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 98,
         "January-February": 0.0204,
-        "March-May": 0.0612,
-        "June-August": 0.6735,
-        "September-November": 0.2449,
+        "March-May": 0.051,
+        "June-August": 0.6837,
+        "September-November": 0.1837,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.0612,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 15,
-        "January-February": 0.1333,
+        "January-February": 0.0,
         "March-May": 0.0,
-        "June-August": 0.0667,
+        "June-August": 0.2,
         "September-November": 0.8,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.0,
+        "no clear winter look": 0.0
       }
     },
     {
       "site": "alberta-boreal",
       "large patches": {
         "patches": 144,
-        "January-February": 0.3125,
-        "March-May": 0.6875,
+        "January-February": 0.2292,
+        "March-May": 0.0556,
         "June-August": 0.0,
-        "September-November": 0.0,
+        "September-November": 0.0625,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.0069,
+        "no clear winter look": 0.6458
       },
       "found": {
         "patches": 135,
-        "January-February": 0.3259,
-        "March-May": 0.6741,
+        "January-February": 0.237,
+        "March-May": 0.0593,
         "June-August": 0.0,
-        "September-November": 0.0,
+        "September-November": 0.0667,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.0074,
+        "no clear winter look": 0.6296
       },
       "missed": {
         "patches": 9
@@ -205,81 +222,89 @@
       "site": "sweden-boreal",
       "large patches": {
         "patches": 112,
-        "January-February": 0.7589,
-        "March-May": 0.1071,
-        "June-August": 0.0268,
-        "September-November": 0.0982,
+        "January-February": 0.1429,
+        "March-May": 0.1964,
+        "June-August": 0.1071,
+        "September-November": 0.5357,
         "December": 0.0,
-        "never seen bare": 0.0089
+        "never seen bare": 0.0179,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 84,
-        "January-February": 0.7976,
-        "March-May": 0.119,
-        "June-August": 0.0357,
-        "September-November": 0.0476,
+        "January-February": 0.1905,
+        "March-May": 0.25,
+        "June-August": 0.131,
+        "September-November": 0.4286,
         "December": 0.0,
-        "never seen bare": 0.0
+        "never seen bare": 0.0,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 28,
-        "January-February": 0.6429,
-        "March-May": 0.0714,
-        "June-August": 0.0,
-        "September-November": 0.25,
+        "January-February": 0.0,
+        "March-May": 0.0357,
+        "June-August": 0.0357,
+        "September-November": 0.8571,
         "December": 0.0,
-        "never seen bare": 0.0357
+        "never seen bare": 0.0714,
+        "no clear winter look": 0.0
       }
     },
     {
       "site": "georgia-pine",
       "large patches": {
         "patches": 76,
-        "January-February": 0.1053,
-        "March-May": 0.25,
-        "June-August": 0.2763,
+        "January-February": 0.0789,
+        "March-May": 0.1316,
+        "June-August": 0.2368,
         "September-November": 0.3158,
-        "December": 0.0263,
-        "never seen bare": 0.0263
+        "December": 0.1053,
+        "never seen bare": 0.1316,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 60,
-        "January-February": 0.1333,
-        "March-May": 0.3,
-        "June-August": 0.3333,
+        "January-February": 0.0833,
+        "March-May": 0.1667,
+        "June-August": 0.2833,
         "September-November": 0.2333,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "December": 0.1,
+        "never seen bare": 0.1333,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 16,
-        "January-February": 0.0,
-        "March-May": 0.0625,
+        "January-February": 0.0625,
+        "March-May": 0.0,
         "June-August": 0.0625,
         "September-November": 0.625,
         "December": 0.125,
-        "never seen bare": 0.125
+        "never seen bare": 0.125,
+        "no clear winter look": 0.0
       }
     },
     {
       "site": "honduras-moskitia",
       "large patches": {
         "patches": 90,
-        "January-February": 0.0111,
-        "March-May": 0.9444,
-        "June-August": 0.0444,
+        "January-February": 0.0222,
+        "March-May": 0.2333,
+        "June-August": 0.0333,
         "September-November": 0.0,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "December": 0.0222,
+        "never seen bare": 0.6889,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 85,
-        "January-February": 0.0118,
-        "March-May": 0.9412,
-        "June-August": 0.0471,
+        "January-February": 0.0235,
+        "March-May": 0.2471,
+        "June-August": 0.0353,
         "September-November": 0.0,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "December": 0.0118,
+        "never seen bare": 0.6824,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 5
@@ -289,30 +314,33 @@
       "site": "guatemala-peten",
       "large patches": {
         "patches": 138,
-        "January-February": 0.0,
-        "March-May": 0.9565,
-        "June-August": 0.029,
-        "September-November": 0.0072,
-        "December": 0.0,
-        "never seen bare": 0.0072
+        "January-February": 0.0072,
+        "March-May": 0.029,
+        "June-August": 0.0145,
+        "September-November": 0.0217,
+        "December": 0.0507,
+        "never seen bare": 0.8768,
+        "no clear winter look": 0.0
       },
       "found": {
         "patches": 68,
-        "January-February": 0.0,
-        "March-May": 0.9559,
-        "June-August": 0.0441,
-        "September-November": 0.0,
-        "December": 0.0,
-        "never seen bare": 0.0
+        "January-February": 0.0147,
+        "March-May": 0.0588,
+        "June-August": 0.0294,
+        "September-November": 0.0147,
+        "December": 0.0588,
+        "never seen bare": 0.8235,
+        "no clear winter look": 0.0
       },
       "missed": {
         "patches": 70,
         "January-February": 0.0,
-        "March-May": 0.9571,
-        "June-August": 0.0143,
-        "September-November": 0.0143,
-        "December": 0.0,
-        "never seen bare": 0.0143
+        "March-May": 0.0,
+        "June-August": 0.0,
+        "September-November": 0.0286,
+        "December": 0.0429,
+        "never seen bare": 0.9286,
+        "no clear winter look": 0.0
       }
     }
   ],
@@ -322,53 +350,63 @@
         "site": "guatemala-peten",
         "held": false,
         "missed": 0.0,
-        "found": 0.0
+        "found": 0.0147
       },
       {
         "site": "sumatra-riau",
         "held": false,
-        "missed": 0.2609,
-        "found": 0.1818
+        "missed": 0.0,
+        "found": 0.0606
       }
     ],
     "(b)": [
       {
         "site": "amazon-para",
-        "held": false
+        "held": false,
+        "tropical": true
       },
       {
         "site": "oregon-coast-range",
-        "held": false
+        "held": false,
+        "tropical": false
       },
       {
         "site": "eastern-woodland",
-        "held": false
+        "held": false,
+        "tropical": false
       },
       {
         "site": "central-kalimantan",
-        "held": false
+        "held": false,
+        "tropical": true
       },
       {
         "site": "bolivia-chiquitania",
-        "held": false
+        "held": false,
+        "tropical": true
       },
       {
         "site": "alberta-boreal",
-        "held": false
+        "held": false,
+        "tropical": false
       },
       {
         "site": "sweden-boreal",
-        "held": false
+        "held": false,
+        "tropical": false
       },
       {
         "site": "georgia-pine",
-        "held": false
+        "held": false,
+        "tropical": false
       },
       {
         "site": "honduras-moskitia",
-        "held": false
+        "held": false,
+        "tropical": true
       }
-    ]
+    ],
+    "(b) note (added after review)": "January-February bare looks at the temperate and boreal tiles can be leaf-off or low winter light, so only the tropical rows of (b) can be read"
   },
   "sources": {
     "coherence": {

@@ -133,54 +133,66 @@ The watch compares each 2020 growing season with the winter before it
 (December 2019 to February 2020). If a clearing were made in that winter,
 the baseline would already hold it and the watch would have no change
 left to see. To test this, the Sentinel-2 scene class gives, for each
-large patch, the first 2020 month in which its cells look mostly bare
-(more not-vegetated than vegetated looks; the median month over the
-patch's cells, or never if under a quarter of its cells ever look bare).
+watched cell of a large patch, the first 2020 month in which it looks
+mostly bare (not-vegetated looks at least as often as vegetated ones) and
+stays so (at least half of its later months with a look are also mostly
+bare, so one stray look cannot date a clearing). A patch's month is the
+median over its watched cells. A patch whose cells mostly had no clear
+look in January–February is set apart, because a winter clearing there
+could not have been seen.
 
 <!-- timing-table:start -->
-| Site | Large patches found / missed | Jan-Feb: found / missed | Mar-May: found / missed | Sep-Nov: found / missed | Never bare: found / missed |
+| Site | Large patches found / missed | Jan-Feb: found / missed | Sep-Nov: found / missed | Never stays bare: found / missed | No clear winter look: found / missed |
 |---|---|---|---|---|---|
-| Petén, Guatemala | 68 / 70 | 0 % / 0 % | 96 % / 96 % | 0 % / 1.4 % | 0 % / 1.4 % |
-| Mosquitia, Honduras | 85 / 5 | 1.2 % / – | 94 % / – | 0 % / – | 0 % / – |
-| Pará, Brazil | 68 / 19 | 2.9 % / 0 % | 10 % / 32 % | 34 % / 58 % | 1.5 % / 5.3 % |
-| Chiquitania, Bolivia | 98 / 15 | 2.0 % / 13 % | 6.1 % / 0 % | 24 % / 80 % | 0 % / 0 % |
-| Riau, Indonesia | 33 / 23 | 18 % / 26 % | 42 % / 4.3 % | 12 % / 57 % | 0 % / 4.3 % |
-| Central Kalimantan, Indonesia | 31 / 8 | 23 % / – | 26 % / – | 13 % / – | 0 % / – |
+| Petén, Guatemala | 68 / 70 | 1.5 % / 0 % | 1.5 % / 2.9 % | 82 % / 93 % | 0 % / 0 % |
+| Mosquitia, Honduras | 85 / 5 | 2.4 % / – | 0 % / – | 68 % / – | 0 % / – |
+| Pará, Brazil | 68 / 19 | 1.5 % / 0 % | 38 % / 68 % | 5.9 % / 21 % | 0 % / 0 % |
+| Chiquitania, Bolivia | 98 / 15 | 2.0 % / 0 % | 18 % / 80 % | 6.1 % / 0 % | 0 % / 0 % |
+| Riau, Indonesia | 33 / 23 | 6.1 % / 0 % | 15 % / 43 % | 21 % / 43 % | 6.1 % / 4.3 % |
+| Central Kalimantan, Indonesia | 31 / 8 | 19 % / – | 13 % / – | 13 % / – | 0 % / – |
 | Congo basin, DRC | 1 / 0 | – / – | – / – | – / – | – / – |
-| Oregon, USA | 162 / 9 | 27 % / – | 38 % / – | 14 % / – | 0 % / – |
-| Virginia, USA | 112 / 2 | 63 % / – | 16 % / – | 11 % / – | 0 % / – |
-| Georgia, USA | 60 / 16 | 13 % / 0 % | 30 % / 6.2 % | 23 % / 62 % | 0 % / 12 % |
-| Alberta, Canada | 135 / 9 | 33 % / – | 67 % / – | 0 % / – | 0 % / – |
-| Boreal Sweden | 84 / 28 | 80 % / 64 % | 12 % / 7.1 % | 4.8 % / 25 % | 0 % / 3.6 % |
+| Oregon, USA | 162 / 9 | 8.6 % / – | 43 % / – | 2.5 % / – | 0.6 % / – |
+| Virginia, USA | 112 / 2 | 49 % / – | 23 % / – | 0 % / – | 0 % / – |
+| Georgia, USA | 60 / 16 | 8.3 % / 6.2 % | 23 % / 62 % | 13 % / 12 % | 0 % / 0 % |
+| Alberta, Canada | 135 / 9 | 24 % / – | 6.7 % / – | 0.7 % / – | 63 % / – |
+| Boreal Sweden | 84 / 28 | 19 % / 0 % | 43 % / 86 % | 0 % / 7.1 % | 0 % / 0 % |
 <!-- timing-table:end -->
 
-Groups of fewer than 10 patches are shown as "–".
-At the boreal and temperate tiles a "bare" look in January–February can be
-leaf-off or low winter light rather than clearing, so read that column
-for the tropical tiles.
+Groups of fewer than 10 patches are shown as "–". At the boreal and
+temperate tiles a "bare" look in January–February can be leaf-off or low
+winter light rather than clearing, so read that column for the tropical
+tiles.
 
-**Timing does not explain Petén.** Petén's large clearings almost all
-first look bare in March–May (96 % of found and 96 % of missed patches),
-and none in January–February. Found and missed patches have the same
-timing, so a winter clearing hidden in the baseline is not the reason.
-Mosquitia has the same March–May timing and finds 94 %. Both committed
-predictions failed: missed patches at Petén and Riau were not first bare
-in January–February 1.5 times as often as found ones (0 % against 0 % at
-Petén; 26 % against 18 % at Riau), and Petén's share of winter-bare
-patches (0 %) is not higher than at any of the nine strong tiles.
+**Timing does not explain Petén.** Hardly any large Petén clearing turns
+bare in January–February (1.5 % of found and 0 % of missed patches), and
+clouds are not hiding winter clearing: every large patch had clear winter
+looks. Both committed predictions failed: missed patches at Petén and
+Riau were not first bare in January–February more often than found ones,
+and Petén's winter share is not higher than at the tropical strong tiles.
 
-**What the run does show is late clearing.** At four tiles where enough
-large patches are missed to compare, missed patches first look bare in
-September–November far more often than found ones: Pará (58 % against
-34 %), Chiquitania (80 % against 24 %), Riau (57 % against 12 %) and
-Georgia (62 % against 23 %). A clearing that opens in October or November
-has only the end of the last radar season to show up in, which fits a
-miss. This is a pattern in the run, not a tested prediction.
+**Central American clearings do not stay bare.** At Petén 82 % of found
+and 93 % of missed large patches never stay mostly bare in 2020, and at
+Mosquitia 68 % of found ones. The ground is bare for a short spell and
+then looks green again, which fits burning and quick regrowth into
+pasture or crops. In Pará and the Chiquitania most large clearings stay
+bare (6 % and 6 % of found patches never do). This is a difference in what
+the clearings look like, not in when they happen, and it holds at both
+Central American tiles, so on its own it does not explain why Mosquitia is
+found and Petén is not.
 
-So Petén's gap is still open. With timing ruled out, the next candidates
-are the radar signal itself at Petén (how far coherence and VH backscatter
-move on a cleared cell there compared with Mosquitia) and what is left
-standing after clearing, such as burned stems.
+**Missed patches elsewhere are late clearings.** At the five other tiles
+with at least 10 missed large patches, missed patches first look bare in
+September–November far more often than found ones: Pará (68 % against
+38 %), Chiquitania (80 % against 18 %), Riau (43 % against 15 %), Georgia
+(62 % against 23 %) and Boreal Sweden (86 % against 43 %). A clearing that
+opens in October or November has only the end of the last radar season to
+show up in, which fits a miss. Petén does not show this (3 % against 1.5 %).
+This is a pattern in the run, not a tested prediction.
+
+So Petén's gap is still open. With winter timing ruled out, the next
+candidates are the radar signal itself (how far coherence and VH
+backscatter move on a Petén clearing that greens up, compared with one at
+Mosquitia) and the forest and land use on each tile.
 
 ## What this means for patch-based studies
 
