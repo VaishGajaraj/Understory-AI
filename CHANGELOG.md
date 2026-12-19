@@ -7,6 +7,19 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Plot-screen review in the viewer.** `understory-screen-plots` now also
+  writes `plots.geojson` (each plot's outline with its sheet), and the
+  viewer opens it with `?screen=`: plots on the map coloured by what a
+  reviewer should do next, a list with the plots to check first at the top
+  and a filter per group, and each plot's sheet with its next step in plain
+  words and its Hansen loss by year band. Missing fields are named errors.
+  A review of this change also tightened the screener: a flagged plot with
+  Hansen loss in any year after 2020 (not only 2021) now reads "loss after
+  2020, change seen in 2020: check", and a plot with no watched forest but
+  loss in 2020 or later reads as a check instead of "no watched forest".
+  The viewer only opens screen files from its own server and only links
+  http(s) sources.
+
 - **Code review fixes (pilot report and shared watch code).** The pilot
   report now leaves out any share drawn from fewer than 50 alerts, not
   just the 2021 column: the Congo basin's fall "no clear image" share came

@@ -138,7 +138,7 @@ evidence that a free annual map and a cloudy image archive do not.
   whether the 2020 radar watch flagged it, and in which season; whether
   Sentinel-2 had a clear look between that season and 31 December 2020;
   and one of four plain statuses: no change seen in 2020, change seen in
-  2020, loss dated 2021 with change seen in 2020 (check), or no clear
+  2020, loss after 2020 with change seen in 2020 (check), or no clear
   2020 image (radar only). Each sheet lists its sources.
 - **How to judge it:** compare the statuses with the buyer's own reviewed
   decisions on a sample. Section 4.70 found that about 25 checked alerts
@@ -156,8 +156,14 @@ polygons and writes `plots.md` (a summary table and one sheet per plot),
 `plots.csv` and `plots.json` into the folder given with `--out`:
 
 ```
-uv run understory-screen-plots plots.geojson --out screen/
+uv run understory-screen-plots plots.geojson --out data/scratch/screen
 ```
+
+`plots.geojson` in the same folder holds each plot's outline with its sheet;
+open it in the viewer (`apps/viewer`,
+`?screen=/data/scratch/screen/plots.geojson`) to review the plots on a map,
+most urgent first. `data/scratch/` is ignored by git, which keeps a buyer's
+plot outlines out of the repository.
 
 Each sheet gives the plot's area, the Hansen loss inside it in four bands
 (2001-2019, 2020, 2021, 2022-2023) read at the map's own 30 m pixels, the

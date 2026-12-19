@@ -24,6 +24,7 @@ from understory_core.plot_screener import (
     screen_cells,
     sheet,
     site_for,
+    to_geojson,
     write_csv,
 )
 from understory_core.public_coherence import SITES
@@ -90,6 +91,7 @@ def test_classify_follows_the_pilot_statuses():
     assert classify(-1, False, loss21) == LOSS_NO_RADAR
     assert classify(-1, False, {**NO_LOSS, "2020": 0.3}) == LOSS_NO_RADAR
     assert classify(-1, False, {**NO_LOSS, "2001-2019": 2.0}) == NO_CHANGE
+    assert classify(0, True, {**NO_LOSS, "2022-2023": 1.2}) == CHECK
     assert classify(2, True, loss21) == CHECK
     assert classify(0, False, NO_LOSS) == RADAR_ONLY
     assert classify(1, True, NO_LOSS) == CHANGE
@@ -196,3 +198,36 @@ def test_loss_is_capped_at_the_plot_area():
     assert cap_to_area(loss, 0.02)["2021"] == 0.02
     assert cap_to_area(loss, None) == loss
     assert cap_to_area(loss, 1.0) == loss
+
+
+def test_geojson_carries_each_plot_outline_and_flat_sheet():
+    plots = [Plot("a", box(-55.5, -7.5, -55.49, -7.49)), Plot("b", Point(10, 10))]
+    facts = {
+        "radar cells": 3,
+        "watched forest cells": 3,
+        "flagged cells": 0,
+        "season": -1,
+        "clear look": False,
+    }
+    rows = [sheet(plots[0], PARA, facts, NO_LOSS), sheet(plots[1], None, None, None)]
+    out = to_geojson(plots, rows, {})
+    assert [f["id"] for f in out["features"]] == ["a", "b"]
+    a, b = (f["properties"] for f in out["features"])
+    assert a["status"] == NO_CHANGE and a["Hansen loss 2021 ha"] == 0.0
+    assert "Hansen loss ha" not in a
+    assert b["status"] == OUTSIDE and b["Hansen loss 2020 ha"] is None
+    assert out["features"][1]["geometry"]["type"] == "Point"
+    assert OUTSIDE in out["properties"]["statuses"]
+    json.dumps(out)
+
+
+def test_no_forest_plot_with_later_loss_is_a_check():
+    facts = {
+        "radar cells": 2,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "season": -1,
+        "clear look": False,
+    }
+    row = sheet(Plot("x", Point(0, 0)), PARA, facts, {**NO_LOSS, "2021": 3.0})
+    assert row["status"] == LOSS_NO_RADAR

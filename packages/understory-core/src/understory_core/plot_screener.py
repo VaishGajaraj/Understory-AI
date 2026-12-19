@@ -41,7 +41,7 @@ from understory_core.public_coherence import Site
 
 NO_CHANGE = "no change seen in 2020"
 CHANGE = "change seen in 2020"
-CHECK = "loss dated 2021, change seen in 2020: check"
+CHECK = "loss after 2020, change seen in 2020: check"
 RADAR_ONLY = "change seen in 2020, no clear 2020 image: radar only"
 NO_FOREST = "no watched forest in the plot"
 LOSS_NO_RADAR = "Hansen loss in 2020 or later, no radar change: check"
@@ -205,7 +205,7 @@ def classify(season: int, clear_look: bool, loss: dict[str, float]) -> str:
         if loss.get("2020", 0.0) + loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
             return LOSS_NO_RADAR
         return NO_CHANGE
-    if loss.get("2021", 0.0) > 0:
+    if loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
         return CHECK
     if not clear_look:
         return RADAR_ONLY
@@ -258,7 +258,9 @@ def sheet(plot: Plot, site: Site | None, facts: dict[str, Any] | None, loss: dic
         }
     )
     if facts["watched forest cells"] == 0:
-        row["status"] = NO_FOREST
+        # No radar here, so the loss map alone decides whether it needs a look.
+        later = loss["2020"] + loss["2021"] + loss["2022-2023"]
+        row["status"] = LOSS_NO_RADAR if later > 0 else NO_FOREST
     else:
         row["status"] = classify(season, facts["clear look"], loss)
     return row
@@ -343,6 +345,38 @@ def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def flat_row(row: dict[str, Any]) -> dict[str, Any]:
+    """A sheet with its loss bands as their own keys (the GeoJSON properties)."""
+    out = {k: v for k, v in row.items() if k != "Hansen loss ha"}
+    loss = row.get("Hansen loss ha")
+    for band in LOSS_BANDS:
+        out[f"Hansen loss {band} ha"] = loss[band] if loss else None
+    return out
+
+
+def to_geojson(plots: list[Plot], rows: list[dict], sources: dict[str, Any]) -> dict[str, Any]:
+    """The screen as a FeatureCollection: each plot's own outline with its sheet.
+
+    This is the file the viewer's plot-screen view reads, so a reviewer sees
+    the buyer's plots on a map coloured by status. It carries the buyer's own
+    geometry and belongs to the buyer: do not commit a screen of real plots.
+    """
+    by_id = {r["plot"]: r for r in rows}
+    return {
+        "type": "FeatureCollection",
+        "properties": {"statuses": list(STATUSES), "sources": sources},
+        "features": [
+            {
+                "type": "Feature",
+                "id": plot.plot_id,
+                "geometry": mapping(plot.geometry),
+                "properties": flat_row(by_id[plot.plot_id]),
+            }
+            for plot in plots
+        ],
+    }
+
+
 def write_csv(rows: list[dict], path: Path) -> None:
     """One row per plot, with the loss bands as their own columns."""
     columns = [
@@ -382,15 +416,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True, help="folder for the sheets")
     args = parser.parse_args(argv)
     study = {name: SITES[name] for name in SITE_INFO}
-    rows = screen(read_plots(args.plots), study)
+    plots = read_plots(args.plots)
+    rows = screen(plots, study)
     sources = {**SOURCES, "cloud": SOURCE}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "plots.json").write_text(
         json.dumps({"plots": rows, "sources": sources}, indent=2) + "\n"
     )
     write_csv(rows, args.out / "plots.csv")
+    (args.out / "plots.geojson").write_text(
+        json.dumps(to_geojson(plots, rows, sources), indent=2) + "\n"
+    )
     (args.out / "plots.md").write_text(render_sheets(rows, sources))
     counts = {s: sum(r["status"] == s for r in rows) for s in STATUSES}
     print(json.dumps({k: v for k, v in counts.items() if v}, indent=2))
-    print(f"wrote {args.out}/plots.md, plots.csv, plots.json")
+    print(f"wrote {args.out}/plots.md, plots.csv, plots.json, plots.geojson")
     return 0
