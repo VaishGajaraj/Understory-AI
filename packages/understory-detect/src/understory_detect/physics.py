@@ -20,8 +20,10 @@ lost or delayed. The v1 statistic removes the pair's cost first:
    (``understory_core.decorrelation.null_sigma``).
 
 The rolling ceiling is the same tiled, memory-bounded robust baseline v0 uses,
-so tiling stays exact per pixel and peak memory still follows
-``BaselineConfig.max_working_bytes``.
+so tiling stays exact per pixel. Tiles are sized with the baseline's measured
+memory factor, which does not count the prediction, history count and sigma
+arrays this path adds per tile, so peak memory here can run above
+``BaselineConfig.max_working_bytes``; budget headroom for v1 runs.
 
 Known limitation, stated where the code is: the sample-coherence estimator is
 biased upward at low coherence, so dividing a biased value by ``f_t`` slightly
@@ -32,6 +34,7 @@ bias deliberately so the detector is tested against it rather than around it.
 from __future__ import annotations
 
 import json
+import logging
 from typing import Any
 
 import numpy as np
@@ -44,6 +47,8 @@ from understory_detect.baseline import BaselineConfig, _baseline_slab, _tiles
 # records are refused rather than defaulted: a pair whose geometry is unknown
 # is exactly the pair whose budget cannot be predicted.
 USABLE_GEOMETRY_SOURCES = frozenset({"computed-from-orbit-ephemeris", "synthetic-geometry"})
+
+logger = logging.getLogger(__name__)
 
 
 def pair_factors_from_attrs(
@@ -65,10 +70,22 @@ def pair_factors_from_attrs(
                 f"(source: {record.get('source', 'missing')}); the physics-normalized detector "
                 "cannot predict its decorrelation budget. Use v0-filters for this stack."
             )
+        missing = [k for k in ("b_perp_mid_m", "temporal_baseline_days") if record.get(k) is None]
+        if missing:
+            raise ValueError(
+                f"pair {record.get('granule_id', '?')} geometry lacks {', '.join(missing)}; "
+                "rebuild the stack so every pair carries its baseline"
+            )
+        b_perp, days = float(record["b_perp_mid_m"]), float(record["temporal_baseline_days"])
+        if not (np.isfinite(b_perp) and np.isfinite(days)):
+            raise ValueError(
+                f"pair {record.get('granule_id', '?')} has a non-finite baseline "
+                f"(B_perp {b_perp}, {days} days); its decorrelation budget is undefined"
+            )
         factors.append(
             pair_decorrelation_factor(
-                b_perp_m=float(record["b_perp_mid_m"]),
-                temporal_baseline_days=float(record["temporal_baseline_days"]),
+                b_perp_m=b_perp,
+                temporal_baseline_days=days,
                 land_cover_class=land_cover_class,
                 tau_days=tau_days,
             )
@@ -130,13 +147,24 @@ def physics_parts(
         raise ValueError(
             f"expected {coherence.sizes['time']} pair factors, got shape {factors.shape}"
         )
-    if np.any(factors <= 0):
-        raise ValueError("a pair's predicted decorrelation factor is zero; it cannot be scored")
+    if not np.all(np.isfinite(factors)):
+        raise ValueError("a pair's decorrelation factor is not finite; check its geometry")
+    unscorable = factors <= 0
+    if unscorable.any():
+        # At or past the critical baseline the pair predicts no coherence at
+        # all: it cannot be scored, but the other passes can. It drops out of
+        # the history too (NaN), rather than aborting the whole stack.
+        logger.warning(
+            "%d pair(s) at or past the critical baseline cannot be scored and are skipped: %s",
+            int(unscorable.sum()),
+            [str(t)[:10] for t in coherence["time"].values[unscorable]],
+        )
+    usable = np.where(unscorable, np.nan, factors)
 
     tiles = _tiles(coherence, config)
     z = np.empty(coherence.shape, dtype=coherence.dtype)
     kept = np.empty(coherence.shape, dtype=coherence.dtype) if keep_predicted else None
-    f = xr.DataArray(factors, dims=("time",), coords={"time": coherence["time"]})
+    f = xr.DataArray(usable, dims=("time",), coords={"time": coherence["time"]})
     for tile in tiles:
         window = coherence.isel(y=slice(tile.y0, tile.y1), x=slice(tile.x0, tile.x1))
         normalized = window / f

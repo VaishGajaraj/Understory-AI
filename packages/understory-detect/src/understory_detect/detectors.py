@@ -26,6 +26,7 @@ from understory_detect.filters import (
     cluster_filter,
     persistence_filter,
     scene_guard,
+    scored_per_pass,
 )
 from understory_detect.interface import Detection
 from understory_detect.physics import pair_factors_from_attrs, physics_parts, resolve_looks
@@ -120,7 +121,12 @@ class V1PhysicsDetector:
     def environmental_sigma(self) -> float:
         if self.config.environmental_sigma is not None:
             return self.config.environmental_sigma
-        if self.priors.environmental_sigma:
+        if self.priors.environmental_sigma is not None:
+            if self.priors.environmental_sigma <= 0:
+                raise ValueError(
+                    f"prior set {self.priors.version} has environmental_sigma "
+                    f"{self.priors.environmental_sigma}; it must be positive"
+                )
             return self.priors.environmental_sigma
         return DEFAULT_ENVIRONMENTAL_SIGMA
 
@@ -217,12 +223,13 @@ def filter_and_extract(
     valid = stack.valid.load() if stack.valid is not None else None
     if valid is not None:
         candidates = candidates.where(valid, other=False)
-    n_scored = (
-        int(valid.sum()) if valid is not None else candidates.sizes["y"] * candidates.sizes["x"]
-    )
-    fractions = (candidates.sum(("y", "x")) / max(n_scored, 1)).values
+    scored = depth.notnull()
+    n_scored = scored_per_pass(candidates, valid, scored)
+    fractions = (candidates.sum(("y", "x")) / n_scored.where(n_scored > 0)).fillna(0.0).values
 
-    candidates, suppressed = scene_guard(candidates, filters.max_scene_fraction, valid=valid)
+    candidates, suppressed = scene_guard(
+        candidates, filters.max_scene_fraction, valid=valid, scored=scored
+    )
     if suppressed:
         logger.warning(
             "%s: scene guard suppressed %d pass(es) as environmental: %s",
@@ -233,6 +240,10 @@ def filter_and_extract(
 
     persistent = persistence_filter(candidates, filters.min_persistence_pairs)
     bridged = bridge_gaps(persistent, filters.bridge_pixels)
+    if valid is not None:
+        # Closing can fill masked pixels (water, non-forest) lying between two
+        # candidates; they must never count toward an event's size or area.
+        bridged = bridged.where(valid, other=False)
     clustered = cluster_filter(bridged, filters.min_cluster_pixels)
 
     events = extract_events(

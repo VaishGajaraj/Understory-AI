@@ -35,7 +35,7 @@ from understory_detect.detectors import build_detector
 from understory_detect.report import render_markdown
 from understory_detect.scoring import MatchingTolerances, score
 
-METHODOLOGY_VERSION = "0.1.11"
+METHODOLOGY_VERSION = "0.1.12"
 # 2 adds the radiometric and geometric provenance block: without looks,
 # baseline, and DEM identity a coherence number cannot be interpreted, so the
 # report carries them rather than referring to a stack that may move.

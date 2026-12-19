@@ -197,3 +197,46 @@ def test_benchmark_configs_resolve_prior_paths_relative_to_the_config(tmp_path):
     resolved = resolve_config_paths({"priors": "data/p.yaml", "land_cover_class": "x"}, tmp_path)
     assert resolved["priors"] == str(tmp_path / "data" / "p.yaml")
     assert resolved["land_cover_class"] == "x"
+
+
+def test_a_pair_past_the_critical_baseline_is_skipped_not_fatal():
+    stack = stack_of(STRESS)
+    attrs = stack.dataset.attrs
+    factors = pair_factors_from_attrs(attrs, stack.coherence.sizes["time"], "tree-cover")
+    factors[3] = 0.0
+    z = physics_residual(
+        stack.coherence.load(),
+        factors,
+        BaselineConfig(),
+        looks_effective=resolve_looks(attrs, None),
+        environmental_sigma=0.03,
+    )
+    assert np.isnan(z.values[3]).all()
+    assert np.isfinite(z.values[-1]).any()
+
+
+def test_a_non_finite_or_missing_baseline_is_named():
+    import json
+
+    stack = stack_of(STRESS)
+    records = json.loads(stack.dataset.attrs["pair_geometry"])
+    records[2]["b_perp_mid_m"] = float("nan")
+    with pytest.raises(ValueError, match="non-finite baseline"):
+        pair_factors_from_attrs({"pair_geometry": json.dumps(records)}, len(records), "tree-cover")
+    del records[2]["b_perp_mid_m"]
+    with pytest.raises(ValueError, match="lacks b_perp_mid_m"):
+        pair_factors_from_attrs({"pair_geometry": json.dumps(records)}, len(records), "tree-cover")
+
+
+def test_a_zero_environmental_sigma_in_the_prior_file_is_refused():
+    from understory_detect.detectors import V1PhysicsDetector
+
+    detector = V1PhysicsDetector()
+    detector.priors = detector.priors.model_copy(update={"environmental_sigma": 0.0})
+    with pytest.raises(ValueError, match="must be positive"):
+        _ = detector.environmental_sigma
+
+
+def test_the_tile_budget_must_be_positive():
+    with pytest.raises(ValueError):
+        BaselineConfig(max_working_bytes=-1)

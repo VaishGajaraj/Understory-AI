@@ -93,3 +93,19 @@ def test_bridge_gaps_radius_zero_is_identity_and_never_removes_pixels():
     assert np.array_equal(bridged & values, values)
     # An isolated blob is closed, not dilated: no growth beyond its extent.
     assert bridged[0].sum() == values[0].sum()
+
+
+def test_scene_guard_counts_only_the_pixels_a_pass_scored():
+    """A weather pass over a fifth of the area is still scene-wide there."""
+    from understory_detect.filters import scene_guard
+
+    values = np.zeros((1, 10, 10))
+    values[0, :2, :] = 1  # every scored pixel anomalous
+    scored = np.zeros((1, 10, 10), dtype=bool)
+    scored[0, :2, :] = True  # the pass covered only these 20 pixels
+    unguarded, missed = scene_guard(mask_from(values), max_fraction=0.3)
+    assert missed == [], "diluted by 80 pixels the pass never scored"
+    guarded, suppressed = scene_guard(
+        mask_from(values), max_fraction=0.3, scored=mask_from(scored.astype(float))
+    )
+    assert len(suppressed) == 1 and not guarded.values.any()
