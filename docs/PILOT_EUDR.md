@@ -58,7 +58,7 @@ scene classification. Standard-risk sites come first.
 | Pará, Brazil | standard | 28 % | 0.2 % | 78 % | 21 % | 47 % | 2.3 % (59 %) |
 | Riau, Sumatra, Indonesia | standard | 12 % | 0.2 % | 87 % | 23 % | 73 % | 2.3 % (78 %) |
 | Central Kalimantan, Indonesia | standard | 48 % | 0.2 % | 73 % | 14 % | 39 % | 4.8 % (68 %) |
-| Congo basin, DR Congo | standard | 57 % | 0.9 % | 10 % | 0 % | 0 % | 1.9 % (–) |
+| Congo basin, DR Congo | standard | 57 % | 0.9 % | 10 % | 0 % | – | 1.9 % (–) |
 | Chiquitania, Bolivia | standard | 52 % | 0.4 % | 60 % | <0.1 % | <0.1 % | 1.0 % (26 %) |
 | Mosquitia, Honduras | standard | 25 % | 0.5 % | 53 % | 6.5 % | 30 % | 0.2 % (–) |
 | Petén, Guatemala | standard | 9.4 % | 0.5 % | 43 % | 3.8 % | 22 % | 0.4 % (–) |

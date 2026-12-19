@@ -18,7 +18,7 @@ RESULTS = ROOT / "results" / "public-coherence"
 DOC = ROOT / "docs" / "PILOT_EUDR.md"
 
 
-def _results(cells: int) -> dict:
+def _results(cells: int, alerts: int = MIN_CELLS) -> dict:
     site = "amazon-para"
     return {
         "confirm-watch": {
@@ -37,9 +37,12 @@ def _results(cells: int) -> dict:
             "sites": [
                 {
                     "site": site,
-                    "alerts on 2020 clearing": {"share with no clear look by 31 December": 0.2},
+                    "alerts on 2020 clearing": {
+                        "alerts": 1000,
+                        "share with no clear look by 31 December": 0.2,
+                    },
                     "alerts on 2020 clearing, by season": {
-                        "fall": {"share with no clear look by 31 December": 0.5}
+                        "fall": {"alerts": alerts, "share with no clear look by 31 December": 0.5}
                     },
                 }
             ]
@@ -50,11 +53,17 @@ def _results(cells: int) -> dict:
                     "site": site,
                     "rates": [
                         {
+                            "false alarm rate": 0.001,
+                            "cut 2021, flagged in 2020": 0.5,
+                            "first alert season": {"forest cut 2021": {"cells": 0}},
+                        },
+                        {
+                            "false alarm rate": 0.01,
                             "cut 2021, flagged in 2020": 0.02,
                             "first alert season": {
                                 "forest cut 2021": {"cells": cells, "fall": 0.6}
                             },
-                        }
+                        },
                     ],
                 }
             ]
@@ -106,3 +115,31 @@ def test_report_matches_the_committed_results():
     assert [r["EU risk class"] for r in data["sites"]][:7] == ["standard"] * 7
     doc = DOC.read_text()
     assert replace_table(doc, render_table(data["sites"])) == doc
+
+
+def test_2021_columns_use_the_one_percent_rate_whatever_the_order():
+    row = site_evidence("amazon-para", _results(MIN_CELLS))
+    assert row["forest loss dated 2021 flagged in 2020"] == 0.02
+
+
+def test_wait_share_from_too_few_alerts_is_not_reported():
+    row = site_evidence("amazon-para", _results(MIN_CELLS, alerts=MIN_CELLS - 1))
+    assert row["found fall clearing with no clear image by 31 December 2020"] is None
+    assert row["found clearing with no clear image by 31 December 2020"] == 0.2
+
+
+def test_no_alerts_or_unreadable_site_gives_blanks_not_errors():
+    results = _results(MIN_CELLS)
+    results["optical-wait"]["sites"][0]["alerts on 2020 clearing, by season"]["fall"] = {
+        "alerts": 0
+    }
+    results["confirm-watch"]["sites"][0] = {"site": "amazon-para", "status": "no-vh-fall"}
+    row = site_evidence("amazon-para", results)
+    assert row["found fall clearing with no clear image by 31 December 2020"] is None
+    assert row["2020 clearing found"] is None
+    render_table([row])
+
+
+def test_percent_rounds_before_choosing_the_format():
+    assert _pct(0.0996) == "10 %"
+    assert _pct(0.0994) == "9.9 %"

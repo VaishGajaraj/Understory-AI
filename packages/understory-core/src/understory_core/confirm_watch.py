@@ -102,7 +102,7 @@ def site_confirm_watch(site: Site) -> dict[str, Any]:
     pending = first == last
     by_season = {
         s: {
-            "share of alerts": round(float((first == i).sum() / flagged.sum()), 4),
+            "share of alerts": round(float((first == i).sum() / max(1, flagged.sum())), 4),
             "share of alerts on 2020 clearing": round(
                 float((first == i)[cleared].sum() / max(1, (first == i)[stable | cleared].sum())),
                 4,
@@ -152,8 +152,16 @@ def main(argv: list[str] | None = None) -> int:
     summary = json.loads((args.dir / "summary.json").read_text())
     out = args.dir / "confirm-watch.json"
     kept = {}
-    if args.sites and out.exists():
-        kept = {s["site"]: s for s in json.loads(out.read_text())["sites"]}
+    if args.sites:
+        known = [r["site"] for r in summary["sites"]]
+        unknown = sorted(set(args.sites) - set(known))
+        if unknown:
+            parser.error(f"unknown sites: {', '.join(unknown)}")
+        if out.exists():
+            kept = {s["site"]: s for s in json.loads(out.read_text())["sites"]}
+        missing = [n for n in known if n not in args.sites and n not in kept]
+        if missing:
+            parser.error(f"--sites would drop {', '.join(missing)}; run every site first")
     rows = []
     for row in summary["sites"]:
         if args.sites and row["site"] not in args.sites:
