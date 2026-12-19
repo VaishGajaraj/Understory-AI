@@ -283,8 +283,10 @@ def site_scene(
     another year or set of months.
     """
     path = cache / f"{site.name}.npz"
+    wanted = np.array(months if months is not None else range(1, 13), dtype=np.int16)
     if path.exists():
         data = np.load(path)
+        check_cache(path, data, year, wanted)
         return {
             "vegetated": data["vegetated"],
             "bare": data["bare"],
@@ -295,8 +297,44 @@ def site_scene(
     counter: dict[str, int] = {}
     for month, day in site_days(site, counter, year=year, months=months):
         add_scene(day, month, vegetated, bare)
-    _save(path, vegetated=vegetated, bare=bare, products=counter["used"])
+    _save(
+        path,
+        vegetated=vegetated,
+        bare=bare,
+        products=counter["used"],
+        year=np.int16(year),
+        months=wanted,
+    )
     return {"vegetated": vegetated, "bare": bare, "products": counter["used"]}
+
+
+def check_cache(path: Path, data: Any, year: int, months: np.ndarray) -> None:
+    """Refuse a cache built for another year or month set.
+
+    Caches written before the year and months were stored carry neither and
+    are trusted as before; every new cache records both.
+    """
+    if "year" in data and int(data["year"]) != year:
+        raise ValueError(f"{path} holds {int(data['year'])}, not {year}; use another cache")
+    if "months" in data and not np.array_equal(data["months"], months):
+        held = data["months"].tolist()
+        raise ValueError(f"{path} holds months {held}, not {months.tolist()}; use another cache")
+
+
+# The two 2021 caches that later-year checks share: January-June and July-December.
+SCENE_2021 = (
+    (Path("data/scratch/s2-scene-2021"), (1, 2, 3, 4, 5, 6)),
+    (Path("data/scratch/s2-scene-2021-late"), (7, 8, 9, 10, 11, 12)),
+)
+
+
+def site_scene_2021(site: Site) -> dict[str, np.ndarray]:
+    """2021 vegetated and not-vegetated look counts per cell, summed over the year."""
+    halves = [site_scene(site, cache, year=2021, months=months) for cache, months in SCENE_2021]
+    return {
+        "bare": np.sum([h["bare"].sum(axis=0, dtype=np.int32) for h in halves], axis=0),
+        "vegetated": np.sum([h["vegetated"].sum(axis=0, dtype=np.int32) for h in halves], axis=0),
+    }
 
 
 def visible_both_halves(clear: np.ndarray) -> np.ndarray:

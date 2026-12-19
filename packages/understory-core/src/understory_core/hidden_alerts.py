@@ -44,7 +44,7 @@ def share_on_clearing(cells: np.ndarray, stable: np.ndarray, cleared: np.ndarray
     return {
         "alerts on 2020 clearing": on,
         "false alarms": off,
-        "share on 2020 clearing": round(on / (on + off), 4) if on + off else None,
+        "share on 2020 clearing": round(on / (on + off), 4) if on + off >= MIN_CELLS else None,
     }
 
 
@@ -69,7 +69,9 @@ def split(
     alerts = first >= 0
     hidden = alerts & (wait < 0)
     visible = alerts & (wait >= 0)
-    fall = first == 2
+    from understory_core.two_signal_watch import GROWING
+
+    fall = first == GROWING.index("fall")
     out: dict[str, Any] = {}
     for name, cells in (
         ("all alerts", alerts),

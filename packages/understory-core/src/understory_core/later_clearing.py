@@ -82,6 +82,11 @@ def band_masks(distance: np.ndarray) -> dict[str, np.ndarray]:
     return out
 
 
+def _share(values: np.ndarray, digits: int) -> float | None:
+    """Mean of a boolean selection, or None when it is empty (never NaN in the JSON)."""
+    return round(float(values.mean()), digits) if values.size else None
+
+
 def lift(
     flagged: np.ndarray, later: np.ndarray, standing: np.ndarray, bands: dict[str, np.ndarray]
 ) -> dict[str, Any]:
@@ -101,6 +106,9 @@ def lift(
     rate_flag = cut_flag / n_flag
     rate_rest = float((rest & later).sum()) / n_rest
     expected = 0.0
+    # The matched lift compares like with like: only bands with both flagged and
+    # unflagged cells count, in the observed cuts as well as in the expected ones.
+    cut_matched = 0
     per_band: dict[str, Any] = {}
     for name, band in bands.items():
         f, r = flag & band, rest & band
@@ -109,6 +117,7 @@ def lift(
         rf = float((f & later).sum()) / nf if nf else float("nan")
         if nf and nr:
             expected += nf * rr
+            cut_matched += int((f & later).sum())
         per_band[name] = {
             "flagged cells": nf,
             "cut later, flagged": round(rf, 5) if nf else None,
@@ -119,7 +128,7 @@ def lift(
             "cut later, flagged": round(rate_flag, 5),
             "cut later, unflagged": round(rate_rest, 5),
             "lift": round(rate_flag / rate_rest, 3) if rate_rest > 0 else None,
-            "lift matched on distance": round(cut_flag / expected, 3) if expected > 0 else None,
+            "lift matched on distance": round(cut_matched / expected, 3) if expected > 0 else None,
             "by distance": per_band,
         }
     )
@@ -181,7 +190,7 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
         "site": site.name,
         "standing forest cells": int(standing.sum()),
         **{
-            f"cut {name}, share of standing forest": round(float(c[standing].mean()), 5)
+            f"cut {name}, share of standing forest": _share(c[standing], 5)
             for name, c in cut.items()
         },
         "rates": [],
@@ -195,9 +204,9 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
             {
                 "false alarm rate": rate,
                 "2020 clearings found": round(found, 4),
-                "standing forest flagged": round(float(flagged[standing].mean()), 5),
+                "standing forest flagged": _share(flagged[standing], 5),
                 **{
-                    f"cut {name}, flagged in 2020": round(float(flagged[standing & c].mean()), 4)
+                    f"cut {name}, flagged in 2020": _share(flagged[standing & c], 4)
                     for name, c in cut.items()
                 },
                 **{f"cut {name}": lift(flagged, c, standing, bands) for name, c in cut.items()},
