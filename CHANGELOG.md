@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Printable plot-screen report.** `understory-screen-plots` now also
+  writes `plots.html`: one self-contained page (no scripts, fonts or
+  remote files) with counts by what a reviewer does next, then every plot
+  most urgent first, with its status, the next step in plain words, the
+  radar and Sentinel-2 facts and Hansen loss by year band (loss after 2020
+  in red). It prints cleanly and uses the same groups and words as the
+  viewer's plot-screen page.
+
 - **Radar contrast of large and lone clearings.** `understory-radar-contrast`
   ranks 2020 clearing cells' coherence and VH drop among stable forest,
   season by season, and each large patch's best-season rank. At Petén,

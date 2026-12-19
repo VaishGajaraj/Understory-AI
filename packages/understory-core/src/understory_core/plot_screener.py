@@ -345,6 +345,156 @@ def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# What a reviewer does next, most urgent first. The viewer (apps/viewer,
+# plot-screen.ts) uses the same groups and words; keep the two in step.
+GROUPS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
+    (
+        "Check first",
+        "#b3473a",
+        (CHECK, LOSS_NO_RADAR),
+        "Review this plot before accepting it: the loss map and the radar disagree, or both "
+        "point to clearing after the cut-off.",
+    ),
+    (
+        "Radar only",
+        "#b7791f",
+        (RADAR_ONLY,),
+        "Radar saw change in 2020 and no clear optical image confirms it. Ask the supplier "
+        "for evidence or wait for an image.",
+    ),
+    (
+        "Change seen",
+        "#8a7a1c",
+        (CHANGE,),
+        "Radar saw change in 2020 and a clear image exists. Check the 2020 image before deciding.",
+    ),
+    (
+        "No change",
+        "#2f7d4f",
+        (NO_CHANGE,),
+        "No change seen in 2020 and no Hansen loss in 2020 or later.",
+    ),
+    (
+        "Loss map only",
+        "#3f6f95",
+        (NO_FOREST,),
+        "The radar does not watch this ground (under 70 % canopy in 2000, or cleared before "
+        "2020). The loss map shows no loss in 2020 or later; rely on it and your usual checks.",
+    ),
+    (
+        "Not screened",
+        "#6b7280",
+        (UNREADABLE, OUTSIDE),
+        "This plot was not screened. Use your usual checks.",
+    ),
+)
+
+
+def group_of(status: str) -> int:
+    """Index in ``GROUPS`` of the group a status belongs to."""
+    for i, (_, _, statuses, _) in enumerate(GROUPS):
+        if status in statuses:
+            return i
+    raise ValueError(f"unknown status: {status}")
+
+
+def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
+    """One self-contained page a reviewer can open or print: summary, then plots by urgency.
+
+    No scripts, fonts or images are loaded, so the page opens offline and
+    holds nothing but what the screen read. Every value is escaped.
+    """
+    from html import escape
+
+    def e(value: Any) -> str:
+        return escape(_cell(value))
+
+    ordered = sorted(rows, key=lambda r: (group_of(r["status"]), str(r["plot"])))
+    counts = [sum(group_of(r["status"]) == i for r in rows) for i in range(len(GROUPS))]
+    cards = "".join(
+        f'<div class="card" style="border-color:{color}"><div class="n">{n}</div>'
+        f'<div class="label" style="color:{color}">{escape(name)}</div></div>'
+        for (name, color, _, _), n in zip(GROUPS, counts, strict=True)
+        if n
+    )
+    body_rows = []
+    for r in ordered:
+        name, color, _, step = GROUPS[group_of(r["status"])]
+        loss = r.get("Hansen loss ha")
+        loss_cells = ""
+        for band in LOSS_BANDS:
+            late = band in ("2021", "2022-2023") and bool(loss and loss[band])
+            css = "num after" if late else "num"
+            loss_cells += f'<td class="{css}">{e(loss[band] if loss else None)}</td>'
+        body_rows.append(
+            f'<tr><td class="id">{e(r["plot"])}</td>'
+            f'<td><span class="pill" style="border-color:{color};color:{color}">{escape(name)}'
+            f'</span><div class="status">{e(r["status"])}</div>'
+            f'<div class="step">{escape(step)}</div>'
+            + (f'<div class="reason">Reason: {e(r["reason"])}</div>' if r.get("reason") else "")
+            + f"</td><td>{e(r.get('site'))}</td><td>{e(r.get('first 2020 alert'))}</td>"
+            f"<td>{e(r.get('clear Sentinel-2 look by 31 December 2020'))}</td>{loss_cells}</tr>"
+        )
+    source_items = "".join(
+        "<li>"
+        + escape("; ".join(x for x in (s.get("name", ""), s.get("citation", "")) if x))
+        + (f" &middot; {escape(s['url'])}" if s.get("url") else "")
+        + "</li>"
+        for s in sources.values()
+    )
+    band_heads = "".join(f'<th class="num">Hansen loss {escape(b)} (ha)</th>' for b in LOSS_BANDS)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot screen</title>
+<style>
+  body {{ font: 14px/1.45 system-ui, sans-serif; color: #1f2933; margin: 32px; max-width: 1200px; }}
+  h1 {{ font-size: 22px; margin: 0 0 4px; }}
+  .lede {{ color: #52606d; margin: 0 0 20px; max-width: 760px; }}
+  .cards {{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }}
+  .card {{ border: 1px solid; border-left-width: 5px; border-radius: 6px; padding: 10px 16px;
+    min-width: 120px; }}
+  .card .n {{ font-size: 24px; font-weight: 600; }}
+  .card .label {{ font-weight: 600; }}
+  table {{ border-collapse: collapse; width: 100%; }}
+  th, td {{ text-align: left; vertical-align: top; padding: 8px 10px;
+    border-bottom: 1px solid #e4e7eb; }}
+  th {{ font-size: 12px; color: #52606d; font-weight: 600; }}
+  .num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+  .after {{ color: #b3473a; font-weight: 600; }}
+  .id {{ font-weight: 600; white-space: nowrap; }}
+  .pill {{ display: inline-block; border: 1px solid; border-radius: 999px; padding: 1px 8px;
+    font-size: 12px; font-weight: 600; }}
+  .status {{ color: #52606d; font-size: 12px; margin-top: 4px; }}
+  .step {{ margin-top: 4px; }}
+  .reason {{ color: #b7791f; font-size: 12px; }}
+  footer {{ margin-top: 28px; color: #52606d; font-size: 12px; }}
+  @media print {{ body {{ margin: 12mm; }} tr {{ break-inside: avoid; }} }}
+</style>
+</head>
+<body>
+<h1>Plot screen</h1>
+<p class="lede">{len(rows)} {"plot" if len(rows) == 1 else "plots"}, checked against the 2020
+Sentinel-1 radar watch, the Hansen loss year map and cloud-free Sentinel-2 images. Plots are
+listed most urgent first. Statuses are a second opinion for a reviewer, not a compliance
+decision. EUDR cut-off: 31 December 2020.</p>
+<div class="cards">{cards}</div>
+<table>
+<thead><tr><th>Plot</th><th>What to do</th><th>Site</th><th>First 2020 radar alert</th>
+<th>Clear image by 31 Dec 2020</th>{band_heads}</tr></thead>
+<tbody>
+{"".join(body_rows)}
+</tbody>
+</table>
+<footer><p>Loss after 2020 is shown in red. A point plot is screened as the ~90 m radar
+cell that holds it.</p><p>Sources:</p><ul>{source_items}</ul></footer>
+</body>
+</html>
+"""
+
+
 def flat_row(row: dict[str, Any]) -> dict[str, Any]:
     """A sheet with its loss bands as their own keys (the GeoJSON properties)."""
     out = {k: v for k, v in row.items() if k != "Hansen loss ha"}
@@ -428,7 +578,8 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(to_geojson(plots, rows, sources), indent=2) + "\n"
     )
     (args.out / "plots.md").write_text(render_sheets(rows, sources))
+    (args.out / "plots.html").write_text(render_html(rows, sources))
     counts = {s: sum(r["status"] == s for r in rows) for s in STATUSES}
     print(json.dumps({k: v for k, v in counts.items() if v}, indent=2))
-    print(f"wrote {args.out}/plots.md, plots.csv, plots.json, plots.geojson")
+    print(f"wrote {args.out}/plots.html, plots.md, plots.csv, plots.json, plots.geojson")
     return 0

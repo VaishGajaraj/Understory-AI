@@ -11,15 +11,18 @@ from understory_core.plot_screener import (
     NO_FOREST,
     OUTSIDE,
     RADAR_ONLY,
+    STATUSES,
     Plot,
     cap_to_area,
     classify,
     covering_window,
     footprint,
+    group_of,
     loss_hectares,
     plot_area_ha,
     plot_cells,
     read_plots,
+    render_html,
     render_sheets,
     screen_cells,
     sheet,
@@ -231,3 +234,38 @@ def test_no_forest_plot_with_later_loss_is_a_check():
     }
     row = sheet(Plot("x", Point(0, 0)), PARA, facts, {**NO_LOSS, "2021": 3.0})
     assert row["status"] == LOSS_NO_RADAR
+
+
+def test_every_status_has_a_group():
+    for status in STATUSES:
+        group_of(status)
+
+
+def test_html_report_orders_by_urgency_escapes_and_loads_nothing():
+    facts_flagged = {
+        "radar cells": 3,
+        "watched forest cells": 3,
+        "flagged cells": 1,
+        "season": 1,
+        "clear look": True,
+    }
+    rows = [
+        sheet(
+            Plot("calm", box(-55.5, -7.5, -55.49, -7.49)),
+            PARA,
+            {**facts_flagged, "season": -1, "flagged cells": 0},
+            NO_LOSS,
+        ),
+        sheet(
+            Plot("<b>late</b>", Point(-55.4, -7.4)), PARA, facts_flagged, {**NO_LOSS, "2021": 0.4}
+        ),
+        sheet(Plot("away", Point(10, 10)), None, None, None),
+    ]
+    page = render_html(rows, {"x": {"name": "Hansen", "url": "https://example.org/<x>"}})
+    assert page.startswith("<!DOCTYPE html>")
+    assert "<script" not in page and "http://" not in page.split("Sources")[0]
+    assert "<b>late</b>" not in page and "&lt;b&gt;late&lt;/b&gt;" in page
+    assert page.index("&lt;b&gt;late") < page.index(">calm<") < page.index(">away<")
+    assert "Check first" in page and "Not screened" in page
+    assert 'class="num after">0.4<' in page
+    assert "https://example.org/&lt;x&gt;" in page
