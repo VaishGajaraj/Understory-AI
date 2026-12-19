@@ -83,6 +83,8 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   let filter: ToneFilter = 'all'
   let query = ''
   let selectedId: string | null = initialPlot(screen, window.location.search)
+  // Read before the first render writes the selection into the address.
+  const linked = new URLSearchParams(window.location.search).get('plot') === selectedId
   const outputs = siblingOutputs(source)
 
   setHtml(
@@ -140,18 +142,43 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     setHtml(queueEl, renderScreenQueue(screen.plots, filter, selectedId, query))
     const plot = screen.plots.find((p) => p.id === selectedId) ?? null
     setHtml(inspectorEl, renderPlotSheet(plot, screen.sources))
-    map?.update(selectedId)
-    rememberPlot(selectedId)
+    settle()
   }
 
-  function select(id: string | null): void {
-    // render() replaces the list, so a focused row would drop focus to the page.
-    const hadFocus = queueEl?.contains(document.activeElement) ?? false
-    selectedId = id
+  // Moving the map and rewriting the address wait until the selection rests,
+  // so holding an arrow key does not queue a fly-to and a history write per plot.
+  let settling: ReturnType<typeof setTimeout> | undefined
+  function settle(): void {
+    clearTimeout(settling)
+    settling = setTimeout(() => {
+      map?.update(selectedId)
+      rememberPlot(selectedId)
+    }, 150)
+  }
+
+  /**
+   * Re-render, then put focus back where it was: render() replaces the list,
+   * so a focused row or filter button would otherwise drop focus to the page.
+   */
+  function renderKeepingFocus(focusSelectedRow: boolean): void {
+    const active = document.activeElement
+    const inQueue = queueEl?.contains(active) ?? false
+    const tone = inQueue ? active?.getAttribute('data-tone') : null
     render()
     const row = queueEl?.querySelector<HTMLElement>('.queue-row.is-selected')
     row?.scrollIntoView({ block: 'nearest' })
-    if (hadFocus) row?.focus({ preventScroll: true })
+    if (!inQueue) return
+    const again = tone
+      ? queueEl?.querySelector<HTMLElement>(`[data-tone="${tone}"]`)
+      : focusSelectedRow
+        ? row
+        : null
+    again?.focus({ preventScroll: true })
+  }
+
+  function select(id: string | null): void {
+    selectedId = id
+    renderKeepingFocus(true)
   }
 
   /** Keep the current list's selection valid after the filter or search changes. */
@@ -166,22 +193,17 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     render()
   })
 
-  // On the document, so the keys work whatever has focus, except the map (whose
-  // own arrow keys pan it) and fields other than the search box.
+  // On the document, so the keys work when nothing has focus as well as from the
+  // plot list and search box; elsewhere (the map, the plot sheet, the page) the
+  // arrow keys keep their usual job of panning or scrolling.
+  const listPane = queueEl.closest('.queue')
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     const target = event.target
-    if (target instanceof Node && mapEl?.contains(target)) return
-    const search = target instanceof HTMLElement && target.matches('[data-plot-search]')
-    if (
-      !search &&
-      (target instanceof HTMLTextAreaElement ||
-        target instanceof HTMLSelectElement ||
-        target instanceof HTMLInputElement)
-    ) {
-      return
-    }
-    const typing = search
+    const onPage = target === document.body || target === document.documentElement
+    const inList = target instanceof Node && (listPane?.contains(target) ?? false)
+    if (!onPage && !inList) return
+    const typing = target instanceof HTMLInputElement
     const delta =
       event.key === 'ArrowDown' || (!typing && event.key === 'j')
         ? 1
@@ -200,7 +222,7 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     if (tone) {
       filter = tone as ToneFilter
       keepSelectionInQueue()
-      render()
+      renderKeepingFocus(false)
       return
     }
     const id = target.closest('[data-plot]')?.getAttribute('data-plot')
@@ -209,16 +231,18 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
 
   render()
   showOutputsThatExist(root)
-  const linked = new URLSearchParams(window.location.search).get('plot') === selectedId
   map = createScreenMap(mapEl, screen.plots, selectedId, select, linked)
 }
 
 /** Show a link to the CSV or printable report only once the server has it. */
 function showOutputsThatExist(root: HTMLElement): void {
   for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-output]')) {
+    const wanted = link.hasAttribute('download') ? 'text/csv' : 'text/html'
     fetch(link.href, { method: 'HEAD' })
       .then((response) => {
-        if (response.ok) link.hidden = false
+        // A host that answers every path with the app shell is not the file.
+        const type = response.headers.get('content-type') ?? ''
+        if (response.ok && type.startsWith(wanted)) link.hidden = false
       })
       .catch(() => {})
   }
