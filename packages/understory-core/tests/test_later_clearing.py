@@ -83,3 +83,26 @@ def test_matched_lift_counts_only_bands_with_both_groups():
     out = lift(flagged, later, standing, {"near": near, "far": far})
     # near band: flagged 2 cut 2 of 2, unflagged 1 of 4 -> expected 0.5, observed 2
     assert out["lift matched on distance"] == 4.0
+
+
+def test_first_alert_season_agrees_with_the_map_on_tied_cells():
+    """A season tied at the cut-off passes exactly where the map's tie draw flags the cell."""
+    import numpy as np
+    from understory_core.later_clearing import first_alert_season
+    from understory_core.thresholds import flag, tie_draw
+
+    rng = np.random.default_rng(5)
+    shape = (40, 50)
+    ranks = {}
+    for s in ("spring", "summer", "fall"):
+        for sig in ("coherence", "vh-drop"):
+            r = np.round(rng.random(shape), 2)
+            r[rng.random(shape) < 0.05] = np.nan
+            ranks[f"{sig} {s}"] = r
+    score = np.nanmax(np.stack(list(ranks.values())), axis=0)
+    threshold, share = 0.97, 0.4
+    draw = tie_draw(score.shape, share)
+    flagged = flag(score, threshold, share, draw)
+    first = first_alert_season(ranks, threshold, draw)
+    assert ((score == threshold) & draw).any()
+    assert ((first >= 0) == flagged).all()
