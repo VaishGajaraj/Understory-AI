@@ -76,13 +76,15 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
   // Whether the browser will keep marks for this run: no storage, or no way to
   // tell this run from a later one at the same path, means it will not.
   let marksKept = storage !== null && marks !== null
+  // True when a clear could not remove the kept marks, so a reload would restore them.
+  let clearFailed = false
   const state: State = {
     view: 'alerts',
     selectedId: null,
     filter: 'all',
     sort: 'score',
     labelsVisible: true,
-    overrides: loadMarks(storage, marks, ids),
+    overrides: loadMarks(storage, marks, ids) ?? {},
   }
 
   setHtml(root, shell(loaded))
@@ -115,6 +117,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
         selectedId: state.selectedId,
         marks: Object.keys(state.overrides).length,
         marksKept,
+        clearFailed,
       }),
     )
     const selected = rows.find((row) => row.detection.id === state.selectedId) ?? null
@@ -144,7 +147,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     const before = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
     const at = before.indexOf(id)
     // Start from what storage holds now, so another tab's marks are not overwritten.
-    const stored = marksKept ? loadMarks(storage, marks, ids) : state.overrides
+    const stored = (marksKept ? loadMarks(storage, marks, ids) : null) ?? state.overrides
     state.overrides = withMark(stored, id, stored[id] === status ? null : status)
     marksKept = saveMarks(storage, marks, state.overrides)
     rows = rowsFor(state.overrides)
@@ -157,10 +160,15 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
   }
 
   // Another tab marking the same run updates this one.
+  // Skipped while this tab's own saves fail: its unsaved marks would be lost.
   window.addEventListener('storage', (event) => {
-    if (marks === null || event.key !== marks) return
-    state.overrides = loadMarks(storage, marks, ids)
-    render()
+    if (marks === null || event.key !== marks || !marksKept) return
+    const stored = loadMarks(storage, marks, ids)
+    if (stored === null) return
+    state.overrides = stored
+    rows = rowsFor(state.overrides)
+    keepSelectionInQueue()
+    renderKeepingFocus()
   })
 
   /** A filter change keeps the selection only if the new list still shows it. */
@@ -250,8 +258,11 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
       const n = Object.keys(state.overrides).length
       if (!window.confirm(`Remove all ${n} ${n === 1 ? 'mark' : 'marks'} for this run?`)) return
       state.overrides = {}
-      marksKept = saveMarks(storage, marks, state.overrides) || marks === null
-      render()
+      marksKept = saveMarks(storage, marks, state.overrides)
+      clearFailed = !marksKept && storage !== null && marks !== null
+      rows = rowsFor(state.overrides)
+      keepSelectionInQueue()
+      renderKeepingFocus()
       return
     }
 
@@ -286,7 +297,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
       aoi: loaded.aoi,
       onSelect: (id) => {
         state.selectedId = id
-        render()
+        renderKeepingFocus()
       },
     },
     {

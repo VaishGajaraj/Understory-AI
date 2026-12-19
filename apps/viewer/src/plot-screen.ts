@@ -10,7 +10,7 @@
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 
 import { DataError } from './data'
-import { type Raw, html, stepId } from './dom'
+import { type Raw, html } from './dom'
 
 export const LOSS_BANDS = ['2001-2019', '2020', '2021', '2022-2023'] as const
 export type LossBand = (typeof LOSS_BANDS)[number]
@@ -215,23 +215,6 @@ function ha(value: number | null): string {
 
 function yesNo(value: boolean | null): string {
   return value === null ? '–' : value ? 'yes' : 'no'
-}
-
-/**
- * The id one step from `selectedId` in `queue` (+1 down, -1 up), stopping at
- * the ends. With nothing selected, or a selection the queue no longer holds,
- * it starts from the top.
- */
-export function stepSelection(
-  queue: ScreenedPlot[],
-  selectedId: string | null,
-  delta: 1 | -1,
-): string | null {
-  return stepId(
-    queue.map((p) => p.id),
-    selectedId,
-    delta,
-  )
 }
 
 /** "12 plots", or "3 of 12 plots" when a status filter or a search narrows the list. */

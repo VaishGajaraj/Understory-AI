@@ -8,6 +8,10 @@ function memory(): MarkStorage & { data: Map<string, string> } {
   const data = new Map<string, string>()
   return {
     data,
+    get length() {
+      return data.size
+    },
+    key: (i) => [...data.keys()][i] ?? null,
     getItem: (k) => data.get(k) ?? null,
     setItem: (k, v) => {
       data.set(k, v)
@@ -77,6 +81,8 @@ describe('kept triage marks', () => {
 
   test('blocked storage or bad JSON reads as no marks, never an error', () => {
     const blocked: MarkStorage = {
+      length: 0,
+      key: () => null,
       getItem: () => {
         throw new Error('denied')
       },
@@ -85,14 +91,30 @@ describe('kept triage marks', () => {
       },
       removeItem: () => {},
     }
-    expect(loadMarks(blocked, key, ids)).toEqual({})
+    expect(loadMarks(blocked, key, ids)).toBeNull()
     expect(saveMarks(blocked, key, { a: 'confirmed' })).toBe(false)
     expect(loadMarks(null, key, ids)).toEqual({})
     const store = memory()
+    expect(loadMarks(store, key, ids)).toEqual({})
     store.setItem(key, '{not json')
-    expect(loadMarks(store, key, ids)).toEqual({})
+    expect(loadMarks(store, key, ids)).toBeNull()
     store.setItem(key, '["a"]')
-    expect(loadMarks(store, key, ids)).toEqual({})
+    expect(loadMarks(store, key, ids)).toBeNull()
+  })
+
+  test('saving drops earlier runs of the same report and nothing else', () => {
+    const store = memory()
+    const path = '/benchmarks/toy/reports/toy.json'
+    const older = marksKey(path, { ...report, generatedAt: '2026-12-01T00:00:00Z' }, null)
+    const otherReport = marksKey('/r/other.json', report, null)
+    const otherDetector = marksKey(path, { ...report, detectorVersion: '0.2.0' }, null)
+    for (const k of [older, otherReport, otherDetector]) if (k) store.setItem(k, '{"a":"rejected"}')
+    store.setItem('unrelated', 'x')
+    saveMarks(store, key, { a: 'confirmed' })
+    expect(older && store.data.has(older)).toBe(false)
+    expect([...store.data.keys()].sort()).toEqual(
+      [key, otherReport, otherDetector, 'unrelated'].sort() as string[],
+    )
   })
 })
 

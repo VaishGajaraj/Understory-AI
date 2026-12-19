@@ -14,6 +14,8 @@ import type { BenchmarkReport } from './types'
 
 /** The part of Web Storage used here, so tests can pass a plain object. */
 export interface MarkStorage {
+  readonly length: number
+  key(index: number): string | null
   getItem(key: string): string | null
   setItem(key: string, value: string): void
   removeItem(key: string): void
@@ -49,30 +51,31 @@ export function withMark(
 }
 
 /**
- * The saved marks for ids the report still has. Anything unreadable (storage
- * blocked, bad JSON, an unknown status) reads as no mark rather than an error:
- * the marks are a convenience, never data the page depends on.
+ * The saved marks for ids the report still has: {} when nothing is stored,
+ * null when the entry could not be read (storage blocked, bad JSON). A caller
+ * about to save must not treat null as "no marks", or one bad read would
+ * overwrite every mark. An unknown status or id is dropped.
  */
 export function loadMarks(
   storage: MarkStorage | null,
   key: string | null,
   ids: ReadonlySet<string>,
-): TriageOverrides {
+): TriageOverrides | null {
   if (!storage || key === null) return {}
   let raw: string | null
   try {
     raw = storage.getItem(key)
   } catch {
-    return {}
+    return null
   }
   if (!raw) return {}
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
   } catch {
-    return {}
+    return null
   }
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null
   const out: TriageOverrides = {}
   for (const [id, status] of Object.entries(parsed)) {
     if (ids.has(id) && (TRIAGE_STATUSES as unknown[]).includes(status)) {
@@ -92,9 +95,28 @@ export function saveMarks(
   try {
     if (Object.keys(marks).length === 0) storage.removeItem(key)
     else storage.setItem(key, JSON.stringify(marks))
-    return true
   } catch {
     return false
+  }
+  dropEarlierRuns(storage, key)
+  return true
+}
+
+/**
+ * Remove kept marks of other runs of the same report and detector, so daily
+ * runs viewed over months do not fill the browser's storage. Best effort.
+ */
+function dropEarlierRuns(storage: MarkStorage, key: string): void {
+  const sameReport = key.slice(0, key.lastIndexOf('|') + 1)
+  try {
+    const stale: string[] = []
+    for (let i = 0; i < storage.length; i += 1) {
+      const other = storage.key(i)
+      if (other && other !== key && other.startsWith(sameReport)) stale.push(other)
+    }
+    for (const other of stale) storage.removeItem(other)
+  } catch {
+    // Keeping a stale entry is harmless; failing the save over it is not.
   }
 }
 

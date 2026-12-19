@@ -28,6 +28,8 @@ export interface QueueViewModel {
   marks?: number
   /** Whether the browser kept the last change; false shows that marks will not survive a reload. */
   marksKept?: boolean
+  /** A clear that storage refused: the old marks come back on reload. */
+  clearFailed?: boolean
 }
 
 export function renderQueue(model: QueueViewModel): Raw {
@@ -66,7 +68,9 @@ export function renderQueue(model: QueueViewModel): Raw {
           ? html` · ${model.marks} ${model.marks === 1 ? 'mark' : 'marks'}
               ${model.marksKept === false ? html`<span class="marks-lost">not saved: they end with this page</span>` : 'kept in this browser'}
               <button class="link-btn" data-clear-marks type="button">clear</button>`
-          : ''
+          : model.clearFailed
+            ? html` · <span class="marks-lost">the browser kept the old marks; they return on reload</span>`
+            : ''
       }
     </div>
   `

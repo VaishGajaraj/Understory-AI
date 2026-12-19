@@ -4,7 +4,7 @@
  */
 
 import { DataError, sameOriginPath, siblingPath } from './data'
-import { type Raw, html, keyDelta, setHtml } from './dom'
+import { type Raw, html, keyDelta, setHtml, stepId } from './dom'
 import {
   type PlotScreen,
   type ToneFilter,
@@ -12,7 +12,6 @@ import {
   plotQueue,
   renderPlotSheet,
   renderScreenQueue,
-  stepSelection,
   toneCounts,
 } from './plot-screen'
 import { type ScreenMap, createScreenMap } from './screen-map'
@@ -206,7 +205,8 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     const delta = keyDelta(event.key, target instanceof HTMLInputElement)
     if (delta === 0) return
     event.preventDefault()
-    select(stepSelection(plotQueue(screen.plots, filter, query), selectedId, delta))
+    const ids = plotQueue(screen.plots, filter, query).map((p) => p.id)
+    select(stepId(ids, selectedId, delta))
   })
 
   root.addEventListener('click', (event) => {
