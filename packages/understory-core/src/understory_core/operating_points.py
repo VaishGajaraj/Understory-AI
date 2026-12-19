@@ -58,6 +58,7 @@ def operating_points(
         _, recall = recall_at_rate(pos, neg, rate)
         draws = paired_draws({"watch": score}, positive, negative, rate=rate, **kwargs)
         found = recall * pos.size
+        # Exact in-sample: the threshold is a sample value and ties are shared.
         false = rate * neg.size
         rows.append(
             {

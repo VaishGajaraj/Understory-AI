@@ -165,7 +165,7 @@
           "one_threshold_false_alarm": 0.02578,
           "one_threshold_recall": null,
           "band_threshold": 0.25,
-          "band_recall": 0.0
+          "band_recall": null
         }
       ]
     },
@@ -550,7 +550,7 @@
           "one_threshold_false_alarm": 0.0,
           "one_threshold_recall": null,
           "band_threshold": 0.22,
-          "band_recall": 0.0
+          "band_recall": null
         }
       ]
     },

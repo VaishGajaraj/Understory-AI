@@ -1278,16 +1278,17 @@ forest known to be standing. Someone has to mark that forest, so the
 practical question is how much, and where. At each site, in its best
 season, we set the 1 % threshold from a reference sample of stable forest
 and measured the false-alarm rate it actually gives over all of the
-site's stable forest. Each design was drawn 200 times [REAL]:
+site's stable forest. Each design was drawn up to 200 times, and a design that
+fit fewer than 20 times is left out [REAL]:
 
 | Reference forest | Stable cells | Draws within 0.5–2 % false alarms, range over sites | Median false alarms, range over sites |
 |---|---|---|---|
-| Cells scattered at random over the tile | 60–100 | 42–65 % | about 1 % |
-| Cells scattered at random over the tile | 230–400 | 76–90 % | about 1 % |
+| Cells scattered at random over the tile | 60–100 | 41–65 % | 0.7–1.3 % |
+| Cells scattered at random over the tile | 230–400 | 71–90 % | about 1 % |
 | Cells scattered at random over the tile | 850–1,600 | 96–100 % | about 1 % |
 | One square block, 7–14 km², at least half stable forest | 850–1,600 | 6–90 % | 1.1–10.7 % |
 | One square block, 130–220 km² (nine sites with room) | 13,000–25,000 | 3–97 % | 0.7–10.9 % |
-| 64 small blocks of 10 × 10 cells spread over the tile | about 6,000 | 3–100 % | 1.0–3.5 % |
+| 64 small blocks of 10 × 10 cells spread over the tile (eleven sites with room) | 4,100–6,200 | 2–100 % | 0.95–3.4 % |
 
 A thousand or so stable cells drawn at random across the region set the
 threshold within a factor of two of the target almost every time, at
@@ -1295,7 +1296,8 @@ every site. A block of intact forest does not, however large: at nine of
 the twelve sites a 7–14 km² block gives a median of 3–11 % false alarms,
 three to eleven times the target, and growing the block to 200 km² still
 leaves 1.8 to 11 times the target at seven of the nine sites large
-enough to test it. Even 64 small blocks spread over the tile overshoot at most sites.
+enough to test it. Even 64 small blocks spread over the tile leave the median above twice the
+target at five of the eleven sites with room for them.
 The cause is where blocks can go. Blocks that are mostly stable forest lie
 away from past clearing, and stable forest next to past clearing is where
 false alarms come from. With one threshold for the whole tile, stable

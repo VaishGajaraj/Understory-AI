@@ -66,6 +66,8 @@ def sequential_flags(
     seed: int = 0,
 ) -> dict[str, np.ndarray]:
     """Flags for the year-end, self-watch and cleaned-watch detectors over ``forest`` cells."""
+    if not forest.any():
+        raise ValueError("no forest cell to set a threshold on")
     rng = np.random.default_rng(seed)
     per_season = rate / len(SEASONS)
     year_end = _flag(layers["fall"], layers["fall"][forest], rate, rng) & forest
@@ -112,7 +114,7 @@ def site_sequential(site: Site, *, pol: str = "vv") -> dict[str, Any]:
     return {
         "site": site.name,
         "forest_cells": int(forest.sum()),
-        "forest_cleared_2020_share": round(float(np.mean(cleared[forest])), 4),
+        "forest_cleared_2020_share": share(cleared[forest]),
         **score(flags, stable, cleared),
     }
 

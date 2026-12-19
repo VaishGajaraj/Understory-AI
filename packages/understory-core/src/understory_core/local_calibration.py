@@ -40,6 +40,9 @@ from understory_core.public_coherence import (
 TARGET_FALSE_ALARM_RATE = 0.01
 PATCH_SIDES = (5, 10, 20, 40, 80, 160)  # cells
 PLACEMENTS = 200
+# A design that fits fewer times than this gives no stable percentiles: Georgia's
+# pine has room for 64 non-overlapping stable patches once in 200 tries.
+MIN_PLACEMENTS = 20
 SPREAD_PATCHES = (4, 16, 64)  # number of 10 x 10-cell patches spread across the tile
 SPREAD_SIDE = 10
 DISTANCE_BANDS = ((0, 2), (2, 5), (5, 10), (10, 20), (20, None))  # cells to the nearest loss
@@ -48,8 +51,18 @@ TOLERANCE = (0.005, 0.02)  # realised false alarms within a factor of two of 1 %
 
 
 def calibrate(reference: np.ndarray, rate: float = TARGET_FALSE_ALARM_RATE) -> tuple[float, float]:
-    """Threshold and tie share from a stable-forest sample: flag above, and that share of ties."""
-    threshold = float(np.quantile(reference, 1 - rate))
+    """Threshold and tie share from a stable-forest sample: flag above, and that share of ties.
+
+    The threshold is a value of the sample (the inverted-CDF quantile), so the
+    tie share makes the in-sample rate exact. Linear interpolation would put
+    the threshold between two values when the quantile falls between them,
+    leave no ties to share, and flag more than ``rate`` of a small sample (4 %
+    of 25 cells at 1 %). On large coherence samples, stored in 0.01 steps, the
+    quantile falls inside a run of ties and both give the same threshold.
+    """
+    if reference.size == 0:
+        raise ValueError("cannot set a threshold on an empty reference sample")
+    threshold = float(np.quantile(reference, 1 - rate, method="inverted_cdf"))
     above = float((reference > threshold).mean())
     tied = float((reference == threshold).mean())
     share = 0.0 if tied == 0 else min(1.0, max(0.0, (rate - above) / tied))
@@ -101,6 +114,8 @@ def patch_trials(
         sizes.append(reference.size)
     if not patch_fa:
         return {"status": "no-stable-patch"}
+    if len(patch_fa) < MIN_PLACEMENTS:
+        return {"side_cells": side, "placements": len(patch_fa), "status": "too-few-placements"}
     n = int(np.median(sizes))
     scatter_fa = []
     for _ in range(placements):
@@ -118,7 +133,7 @@ def patch_trials(
                 round(float(v), 4) for v in np.quantile(pfa, [0.1, 0.5, 0.9])
             ],
             "share_within_tolerance": round(float(((pfa >= lo) & (pfa <= hi)).mean()), 3),
-            "recall_p10_p50_p90": [round(float(v), 4) for v in np.quantile(prc, [0.1, 0.5, 0.9])],
+            "recall_p10_p50_p90": [rounded(float(v), 4) for v in np.quantile(prc, [0.1, 0.5, 0.9])],
         },
         "scattered": {
             "false_alarm_p10_p50_p90": [
@@ -145,13 +160,17 @@ def spread_trials(
     fa, sizes = [], []
     for _ in range(placements):
         parts, tries = [], 0
+        used = np.zeros((h, w), bool)  # windows may not overlap: no cell counts twice
         while len(parts) < patches and tries < patches * 20:
             tries += 1
             y = int(rng.integers(0, h - side + 1))
             x = int(rng.integers(0, w - side + 1))
             window = stable_ok[y : y + side, x : x + side]
+            if used[y : y + side, x : x + side].any():
+                continue
             if window.mean() >= MIN_STABLE_SHARE:
                 parts.append(layer[y : y + side, x : x + side][window])
+                used[y : y + side, x : x + side] = True
         if len(parts) < patches:
             continue
         reference = np.concatenate(parts)
@@ -160,6 +179,13 @@ def spread_trials(
         sizes.append(reference.size)
     if not fa:
         return {"patches": patches, "status": "no-stable-patch"}
+    if len(fa) < MIN_PLACEMENTS:
+        return {
+            "patches": patches,
+            "side_cells": side,
+            "placements": len(fa),
+            "status": "too-few-placements",
+        }
     arr = np.array(fa)
     lo, hi = TOLERANCE
     return {
@@ -179,8 +205,16 @@ def false_alarms_by_distance(
     from scipy import ndimage
 
     ok = stable & np.isfinite(layer)
+    if not ok.any():
+        return []
     threshold, share = calibrate(layer[ok])
-    distance = np.asarray(ndimage.distance_transform_edt(~any_loss), dtype=np.float64)
+    # With no loss cell in the tile the transform measures to a point off its
+    # corner; every cell is then beyond every band edge.
+    distance = (
+        np.asarray(ndimage.distance_transform_edt(~any_loss), dtype=np.float64)
+        if any_loss.any()
+        else np.full(any_loss.shape, np.inf)
+    )
     rows = []
     for lo, hi in DISTANCE_BANDS:
         band = ok & (distance > lo) & ((distance <= hi) if hi is not None else True)
