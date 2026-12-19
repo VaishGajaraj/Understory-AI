@@ -9,9 +9,11 @@ import {
   parseAoi,
   parseLabels,
   parseReport,
+  sameOriginPath,
   siblingPath,
   sourcesFromQuery,
 } from './data'
+import { runWhen } from './report-view'
 
 /**
  * Shaped after a real `make toy-bench` run (benchmarks/toy/reports/toy.json):
@@ -369,7 +371,9 @@ describe('parseLabels', () => {
     const raw = toyLabels() as { features: Record<string, unknown>[] }
     const first = raw.features[0]
     if (first) first.geometry = { type: 'Polygon' }
-    expect(() => parseLabels(raw, 'toy-fixtures.geojson')).toThrow(/has no coordinates/)
+    expect(() => parseLabels(raw, 'toy-fixtures.geojson')).toThrow(
+      /coordinates must be a non-empty array/,
+    )
   })
 
   test('a schema version the viewer does not mirror is refused, not mapped', () => {
@@ -526,5 +530,181 @@ describe('loadBenchmark', () => {
         fetcherFor(mismatched),
       ),
     ).rejects.toThrow(/describe different runs/)
+  })
+})
+
+describe('report run block', () => {
+  const run = { report_schema_version: '2', generated_at: '2026-12-16T01:13:38.921669+00:00' }
+
+  test('reads the run time and schema version the pipeline writes', () => {
+    const report = parseReport({ ...toyReport(), run }, 'toy.json')
+    expect(report.generatedAt).toBe(run.generated_at)
+    expect(report.reportSchemaVersion).toBe('2')
+  })
+
+  test('a report from before the run block existed reads as not recorded', () => {
+    const report = parseReport(toyReport(), 'toy.json')
+    expect(report.generatedAt).toBeNull()
+    expect(report.reportSchemaVersion).toBeNull()
+  })
+
+  test('a schema version this viewer does not read is refused', () => {
+    expect(() =>
+      parseReport({ ...toyReport(), run: { ...run, report_schema_version: '3' } }, 'toy.json'),
+    ).toThrow(/report_schema_version is "3"/)
+  })
+
+  test('a malformed run time is refused', () => {
+    expect(() =>
+      parseReport({ ...toyReport(), run: { ...run, generated_at: 'yesterday' } }, 'toy.json'),
+    ).toThrow(/not an ISO timestamp/)
+  })
+
+  test('the page names the run time first, then the file date, then says unknown', () => {
+    const base = {
+      reportLastModified: 'Tue, 21 Jul 2026 01:12:00 GMT',
+    } as unknown as Parameters<typeof runWhen>[0]
+    const withRun = { ...base, report: parseReport({ ...toyReport(), run }, 'toy.json') }
+    expect(runWhen(withRun)).toBe('run 2026-12-16 01:13:38 UTC')
+    const noRun = { ...base, report: parseReport(toyReport(), 'toy.json') }
+    expect(runWhen(noRun)).toBe('report file dated Tue, 21 Jul 2026 01:12:00 GMT')
+    expect(runWhen({ ...noRun, reportLastModified: null })).toBe('run time not recorded')
+  })
+})
+
+describe('geometry, dates and ids are checked before anything draws', () => {
+  function withDetection(patch: Record<string, unknown>): Record<string, unknown> {
+    const raw = toyReport()
+    const [first] = raw.detections as Record<string, unknown>[]
+    raw.detections = [{ ...first, ...patch }]
+    return raw
+  }
+
+  test('an empty polygon is refused instead of drawing at NaN', () => {
+    expect(() =>
+      parseReport(withDetection({ geometry: { type: 'Polygon', coordinates: [] } }), 'r.json'),
+    ).toThrow(/detections\[0\]\.geometry\.coordinates must be a non-empty array/)
+  })
+
+  test('a mis-nested polygon is refused with the bad position path', () => {
+    const geometry = { type: 'Polygon', coordinates: [[-54.99, -7.01]] }
+    expect(() => parseReport(withDetection({ geometry }), 'r.json')).toThrow(
+      /coordinates\[0\]\[0\] must be a position/,
+    )
+  })
+
+  test('an unknown geometry type is refused', () => {
+    const geometry = { type: 'Circle', coordinates: [0, 0] }
+    expect(() => parseReport(withDetection({ geometry }), 'r.json')).toThrow(
+      /"Circle", not a GeoJSON geometry type/,
+    )
+  })
+
+  test('a geometry collection is checked part by part', () => {
+    const good = parseReport(
+      withDetection({ geometry: { type: 'GeometryCollection', geometries: [TOY_GEOMETRY] } }),
+      'r.json',
+    )
+    expect(good.detections).toHaveLength(1)
+    expect(() =>
+      parseReport(
+        withDetection({ geometry: { type: 'GeometryCollection', geometries: [] } }),
+        'r.json',
+      ),
+    ).toThrow(/geometries must be a non-empty array/)
+    expect(() =>
+      parseReport(
+        withDetection({
+          geometry: {
+            type: 'GeometryCollection',
+            geometries: [{ type: 'Point', coordinates: [] }],
+          },
+        }),
+        'r.json',
+      ),
+    ).toThrow(/geometries\[0\]\.coordinates must be a position/)
+  })
+
+  test('a malformed date is a data error, not a blank page later', () => {
+    expect(() => parseReport(withDetection({ first_seen: '23/02/2026' }), 'r.json')).toThrow(
+      /detections\[0\]\.first_seen is "23\/02\/2026", not an ISO date/,
+    )
+    expect(() => parseReport(withDetection({ last_seen: '2026-02-31x' }), 'r.json')).toThrow(
+      DataError,
+    )
+    const labels = toyLabels() as { features: { properties: Record<string, unknown> }[] }
+    const first = labels.features[0]
+    if (first) first.properties.optical_alert_date = 'March'
+    expect(() => parseLabels(labels, 'l.geojson')).toThrow(/optical_alert_date is "March"/)
+  })
+
+  test('a duplicate id is refused in the report, the alerts and the labels', () => {
+    const report = toyReport()
+    const [d] = report.detections as unknown[]
+    report.detections = [d, d]
+    expect(() => parseReport(report, 'r.json')).toThrow(
+      /"v0-filters-toy-001" appears more than once/,
+    )
+
+    const alerts = toyAlerts() as { features: unknown[] }
+    alerts.features = [alerts.features[0], alerts.features[0]]
+    expect(() => parseAlerts(alerts, 'a.geojson')).toThrow(/appears more than once/)
+
+    const labels = toyLabels() as { features: unknown[] }
+    labels.features = [labels.features[0], labels.features[0]]
+    expect(() => parseLabels(labels, 'l.geojson')).toThrow(/"toy-road-001" appears more than once/)
+  })
+
+  test('an area bin the harness never writes is refused, not drawn as n/a', () => {
+    expect(() =>
+      parseReport({ ...toyReport(), recall_by_area_ha: { '20-50': 1.0 } }, 'r.json'),
+    ).toThrow(/bin "20-50"/)
+  })
+
+  test('the scaffold verdict on synthetic data is read', () => {
+    const raw = toyReport()
+    const kill = raw.kill_criteria as { criteria: Record<string, unknown>[] }
+    const [first] = kill.criteria
+    if (first) {
+      first.status = 'SYNTHETIC'
+      first.scaffold_status = 'PASS'
+    }
+    const report = parseReport(raw, 'r.json')
+    expect(report.killCriteria.criteria[0]?.scaffoldStatus).toBe('PASS')
+    expect(report.killCriteria.criteria[1]?.scaffoldStatus).toBeNull()
+    if (first) first.scaffold_status = 'MAYBE'
+    expect(() => parseReport(raw, 'r.json')).toThrow(/scaffold_status is "MAYBE"/)
+  })
+})
+
+describe('sources stay on this server', () => {
+  const origin = 'http://localhost:5173'
+
+  test('an empty parameter falls back to the default', () => {
+    expect(sourcesFromQuery('?report=&labels=%20&alerts=', origin)).toEqual({
+      report: DEFAULT_SOURCES.report,
+      labels: DEFAULT_SOURCES.labels,
+      alerts: undefined,
+      aoi: undefined,
+    })
+  })
+
+  test('a path on this server is kept', () => {
+    expect(sourcesFromQuery('?report=/r/amazon.json&aoi=aoi.json', origin)).toMatchObject({
+      report: '/r/amazon.json',
+      aoi: '/aoi.json',
+    })
+  })
+
+  test('another server is refused for every source', () => {
+    for (const key of ['report', 'labels', 'alerts', 'aoi']) {
+      expect(() => sourcesFromQuery(`?${key}=https://elsewhere.example/x.json`, origin)).toThrow(
+        new RegExp(`\\?${key}= must be a path on this server`),
+      )
+      expect(() => sourcesFromQuery(`?${key}=//elsewhere.example/x.json`, origin)).toThrow(
+        DataError,
+      )
+    }
+    expect(sameOriginPath('/a.json', origin)).toBe('/a.json')
   })
 })

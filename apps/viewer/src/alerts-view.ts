@@ -53,7 +53,8 @@ export function renderQueue(model: QueueViewModel): Raw {
     </div>
     <div class="queue-list">${model.queue.length ? model.queue.map(queueRow(model.selectedId)) : emptyQueue()}</div>
     <div class="queue-note">
-      Scores are calibrated: of alerts at ~0.8, ~80% should confirm. Overconfidence is a defect.
+      A score is meant as a confirm rate: of alerts at ~0.8, ~80% should confirm. The Report tab
+      shows how far this run is from that.
     </div>
   `
 }

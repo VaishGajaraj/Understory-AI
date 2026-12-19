@@ -112,6 +112,8 @@ export interface KillCriterion {
   observed: string
   status: KillCriterionStatus
   note: string
+  /** On synthetic data: the verdict the scaffolding would have given. */
+  scaffoldStatus: KillCriterionStatus | null
 }
 
 /**
@@ -178,6 +180,10 @@ export interface PredictedCoherenceBand {
 
 /** A machine-generated benchmark report (never hand-assembled). */
 export interface BenchmarkReport {
+  /** run.generated_at: when the run wrote the report. Null for older reports. */
+  generatedAt: string | null
+  /** run.report_schema_version. Null for reports written before it existed. */
+  reportSchemaVersion: string | null
   benchmark: string
   detector: string
   detectorVersion: string
