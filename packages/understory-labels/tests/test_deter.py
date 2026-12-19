@@ -261,3 +261,58 @@ def test_refuses_to_vendor_cc_by_sa_data_into_the_cc_by_collection(tmp_path, cap
     assert code == 2
     assert not forbidden.exists()
     assert "CC-BY-SA" in capsys.readouterr().err
+
+
+def test_a_polygon_that_only_touches_the_aoi_edge_is_dropped():
+    aoi = box(-55.5, -7.1, -55.49, -7.09)
+    touching = deter_feature(bounds=(-55.49, -7.1, -55.48, -7.09))
+    kept, tally = convert_collection([touching], aoi_name="a", biome="b", release="r", clip=aoi)
+    assert kept == []
+    assert tally["dropped_outside_aoi"] == 1
+
+
+def test_a_clipped_polygon_reports_the_area_inside_the_aoi():
+    # A 0.02 x 0.01 degree box near 7 S is about 245 ha; half of it is inside.
+    feature = deter_feature(bounds=(-55.5, -7.1, -55.48, -7.09), area_km=2.45)
+    aoi = box(-55.5, -7.1, -55.49, -7.09)
+    kept, _ = convert_collection(
+        [feature], aoi_name="a", biome="b", release="r", clip=aoi, min_area_ha=0
+    )
+    area = kept[0]["properties"]["area_ha"]
+    assert 118 < area < 126  # about half of 245 ha, not DETER's whole 245
+    sliver = deter_feature(bounds=(-55.49001, -7.1, -55.48, -7.09), area_km=1.2)
+    kept, tally = convert_collection([sliver], aoi_name="a", biome="b", release="r", clip=aoi)
+    assert kept == [] and tally["dropped_too_small"] == 1
+
+
+def test_a_missing_area_is_measured_from_the_polygon():
+    feature = deter_feature()
+    del feature["properties"]["AREAMUNKM"]
+    area = convert_feature(feature, aoi_name="a", biome="b", release="r", index=0)["properties"]
+    assert 115 < area["area_ha"] < 130  # 0.01 degree square near 7 S, about 122 ha
+
+
+def test_the_conservation_unit_area_is_not_taken_as_the_polygon_area():
+    feature = deter_feature()
+    del feature["properties"]["AREAMUNKM"]
+    feature["properties"]["AREAUCKM"] = 0.001
+    area = convert_feature(feature, aoi_name="a", biome="b", release="r", index=0)["properties"]
+    assert area["area_ha"] > 10
+
+
+def test_decomposed_accents_fold_like_precomposed_ones():
+    import unicodedata
+
+    raw = unicodedata.normalize("NFD", "DEGRADAÇÃO")
+    feature = convert_feature(
+        deter_feature(classname=raw), aoi_name="a", biome="b", release="r", index=0
+    )
+    assert feature["properties"]["event_class"] == "selective-logging"
+
+
+def test_a_datetime_view_date_becomes_a_date():
+    from datetime import datetime
+
+    from understory_labels.deter import _parse_view_date
+
+    assert _parse_view_date(datetime(2026, 3, 1, 10)) == date(2026, 3, 1)

@@ -26,6 +26,8 @@ detectors: that would grade radar against radar.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from datetime import date, timedelta
 from typing import Any
 
@@ -59,7 +61,7 @@ def convert_alert(
         "type": "Feature",
         "geometry": alert["geometry"],
         "properties": {
-            "id": f"{aoi_name}-opera-hls-{index:05d}",
+            "id": alert_id(aoi_name, alert),
             "schema_version": SCHEMA_VERSION,
             "date_window": {
                 "start": (first - timedelta(days=lookback_days)).isoformat(),
@@ -72,7 +74,8 @@ def convert_alert(
                 f"NASA OPERA DIST-ALERT-HLS v1, MGRS tile {tile}, granule {granule}, "
                 f"status {stage}/{alert['confidence']} confidence"
             ),
-            "area_ha": alert["area_ha"],
+            # The schema needs a positive area; a sliver clipped to nothing has none.
+            **({"area_ha": alert["area_ha"]} if (alert.get("area_ha") or 0) > 0 else {}),
             "optical_alert_date": first.isoformat(),
             "notes": (
                 "Imported from OPERA DIST-ALERT-HLS (optical; bounds recall from below). "
@@ -84,6 +87,30 @@ def convert_alert(
     }
 
 
+def alert_id(aoi_name: str, alert: dict[str, Any]) -> str:
+    """An id that names the alert, not its place in the list.
+
+    Built from the tile, the first date and a hash of the outline (rounded to
+    about 1 m), so a re-import after a new granule keeps every earlier alert's
+    id, and a note or rejection keyed on it still points at the same polygon.
+    """
+    rounded = json.dumps(_round_coords(alert["geometry"]), sort_keys=True)
+    digest = hashlib.sha1(rounded.encode()).hexdigest()[:8]
+    first = str(alert["first_date"]).replace("-", "")
+    tile = str(alert["tile"]).lower().replace("+", "-")
+    return f"{aoi_name}-opera-hls-{tile}-{first}-{digest}"
+
+
+def _round_coords(value: Any) -> Any:
+    if isinstance(value, float):
+        return round(value, 5)
+    if isinstance(value, list | tuple):
+        return [_round_coords(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _round_coords(v) for k, v in value.items()}
+    return value
+
+
 def convert_alerts(
     alerts: list[dict[str, Any]],
     *,
@@ -93,10 +120,15 @@ def convert_alerts(
 ) -> dict:
     """Alert polygons -> a schema-valid FeatureCollection, ordered by date."""
     ordered = sorted(alerts, key=lambda a: (str(a["first_date"]), str(a["tile"])))
-    return {
-        "type": "FeatureCollection",
-        "features": [
-            convert_alert(a, aoi_name=aoi_name, biome=biome, index=i, lookback_days=lookback_days)
-            for i, a in enumerate(ordered)
-        ],
-    }
+    features = [
+        convert_alert(a, aoi_name=aoi_name, biome=biome, index=i, lookback_days=lookback_days)
+        for i, a in enumerate(ordered)
+    ]
+    # Two identical outlines on one tile and date would share an id; number the repeats.
+    seen: dict[str, int] = {}
+    for feature in features:
+        base = feature["properties"]["id"]
+        seen[base] = seen.get(base, 0) + 1
+        if seen[base] > 1:
+            feature["properties"]["id"] = f"{base}-{seen[base]}"
+    return {"type": "FeatureCollection", "features": features}

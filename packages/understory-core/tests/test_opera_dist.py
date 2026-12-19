@@ -178,3 +178,28 @@ def test_catalog_keeps_the_newest_complete_entry_per_tile():
         "S1",
     )
     assert [(n.tile, n.acquired.month) for n, _ in picked] == [("21MXN", 6), ("21MYN", 6)]
+
+
+def test_a_few_confirmed_pixels_do_not_make_a_mostly_first_alert_confirmed():
+    from understory_core.opera_dist import _dominant_status
+
+    # 200 first-detection low-confidence pixels (1) and 3 confirmed high (6).
+    codes = np.array([1] * 200 + [6] * 3)
+    assert _dominant_status(codes) == ("first", "low")
+    # Half or more at confirmed or beyond: confirmed; high needs half high too.
+    assert _dominant_status(np.array([3] * 5 + [1] * 5)) == ("confirmed", "low")
+    assert _dominant_status(np.array([2] * 3 + [6] * 3 + [1] * 2)) == ("provisional", "low")
+    assert _dominant_status(np.array([5] * 3 + [6] * 3 + [1] * 2)) == ("provisional", "high")
+    assert _dominant_status(np.array([8, 8, 7, 1])) == ("finished", "high")
+
+
+def test_a_clip_that_only_touches_the_aoi_leaves_no_alert():
+    from understory_core.opera_dist import _polygon_part
+
+    aoi = box(0, 0, 1, 1)
+    assert _polygon_part(box(1, 0, 2, 1).intersection(aoi)) is None
+    assert _polygon_part(box(0.5, 0, 2, 1).intersection(aoi)) is not None
+    mixed = box(0, 0, 1, 1).union(box(1, 1, 2, 2)).intersection(box(0, 0, 1.0, 1.0))
+    part = _polygon_part(mixed)
+    assert part is not None
+    assert part.area == pytest.approx(1.0)

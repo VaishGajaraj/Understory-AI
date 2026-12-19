@@ -101,10 +101,7 @@ def test_tiled_and_untiled_residuals_are_bit_identical():
 
 def test_v1_finds_the_clearing_on_the_stressed_pass_and_v0_loses_the_pass():
     stack = stack_of(STRESS)
-    labels = [
-        DisturbanceEvent.model_validate({**f["properties"], "geometry": f["geometry"]})
-        for f in truth_features(STRESS)
-    ]
+    labels = [DisturbanceEvent.from_feature(f) for f in truth_features(STRESS)]
     results = {}
     for name in ("v0-filters", "v1-physics"):
         detector = build_detector(name, {"filters": {"bridge_pixels": 1}})

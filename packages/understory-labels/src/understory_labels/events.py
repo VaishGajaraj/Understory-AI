@@ -55,7 +55,9 @@ class DisturbanceEvent(BaseModel):
     notes: str | None = None
     location_precision: Literal["exact", "coarsened"] = "exact"
 
-    model_config = {"frozen": True}
+    # Unknown fields are an error, as the schema's additionalProperties: false
+    # says: a misspelled field would otherwise be dropped without a word.
+    model_config = {"frozen": True, "extra": "forbid"}
 
     @classmethod
     def from_feature(cls, feature: dict) -> DisturbanceEvent:

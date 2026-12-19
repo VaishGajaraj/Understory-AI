@@ -60,5 +60,39 @@ def test_collection_is_date_ordered_with_stable_ids():
     collection = convert_alerts([later, alert()], aoi_name="aoi", biome="b")
     ids = [f["properties"]["id"] for f in collection["features"]]
     dates = [f["properties"]["optical_alert_date"] for f in collection["features"]]
-    assert ids == ["aoi-opera-hls-00000", "aoi-opera-hls-00001"]
+    assert ids[0] == "aoi-opera-hls-47qpc-20260714-" + ids[0].rsplit("-", 1)[1]
+    assert ids[1].startswith("aoi-opera-hls-47qpc-20260901-")
     assert dates == sorted(dates)
+
+
+def test_ids_name_the_alert_so_a_new_earlier_alert_renumbers_nothing():
+    later = alert(first_date="2026-09-01", last_date="2026-09-01")
+    before = convert_alerts([later], aoi_name="aoi", biome="b")
+    earlier = alert(
+        first_date="2026-06-01",
+        last_date="2026-06-02",
+        geometry={
+            "type": "Polygon",
+            "coordinates": [[[98, 20], [98.01, 20], [98.01, 20.01], [98, 20.01], [98, 20]]],
+        },
+    )
+    after = convert_alerts([later, earlier], aoi_name="aoi", biome="b")
+    old_id = before["features"][0]["properties"]["id"]
+    assert old_id in [f["properties"]["id"] for f in after["features"]]
+
+
+def test_identical_outlines_get_numbered_ids(tmp_path):
+    collection = convert_alerts([alert(), alert()], aoi_name="aoi", biome="b")
+    ids = [f["properties"]["id"] for f in collection["features"]]
+    assert ids[1] == f"{ids[0]}-2"
+    path = tmp_path / "x.geojson"
+    path.write_text(json.dumps(collection))
+    assert validate_file(path) == []
+
+
+def test_a_sliver_with_no_area_keeps_no_area_and_still_validates(tmp_path):
+    feature = convert_alert(alert(area_ha=0.0), aoi_name="a", biome="b", index=0)
+    assert "area_ha" not in feature["properties"]
+    path = tmp_path / "x.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]}))
+    assert validate_file(path) == []

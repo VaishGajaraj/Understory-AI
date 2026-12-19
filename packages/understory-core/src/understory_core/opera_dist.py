@@ -272,8 +272,9 @@ def alert_polygons(
             if clip_to is not None:
                 if not geometry.intersects(clip_to):
                     continue
-                clipped = geometry.intersection(clip_to)
-                if clipped.is_empty:
+                # Only area is an alert: an edge touch clips to a line or point.
+                clipped = _polygon_part(geometry.intersection(clip_to))
+                if clipped is None:
                     continue
                 # Area and pixel count describe what lies inside the AOI.
                 kept = clipped.area / geometry.area
@@ -304,12 +305,41 @@ def _stage_order(stage: Stage) -> tuple[int, bool]:
 
 
 def _dominant_status(codes: np.ndarray) -> tuple[Stage, Confidence]:
-    """The most advanced stage present, and high confidence if any pixel is."""
-    present = [STATUS_CODES[int(c)] for c in np.unique(codes) if int(c) in STATUS_CODES]
-    stages: list[Stage] = [s for s, _ in present]
-    stage = max(stages, key=_stage_order)
-    confidence: Confidence = "high" if any(c == "high" for _, c in present) else "low"
+    """The stage and confidence that at least half the polygon's pixels reach.
+
+    The most advanced stage such that half or more of the pixels are at it or
+    beyond, so a few confirmed pixels cannot make a mostly first-detection
+    polygon confirmed; high confidence likewise needs half the pixels.
+    """
+    known = [STATUS_CODES[int(c)] for c in codes.ravel() if int(c) in STATUS_CODES]
+    if not known:
+        raise ValueError("alert polygon has no known status codes")
+    half = len(known) / 2
+    stage: Stage = known[0][0]
+    stages: list[Stage] = sorted({s for s, _ in known}, key=_stage_order, reverse=True)
+    for candidate in stages:
+        at_or_beyond = sum(1 for s, _ in known if _stage_order(s) >= _stage_order(candidate))
+        if at_or_beyond >= half:
+            stage = candidate
+            break
+    high = sum(1 for _, c in known if c == "high")
+    confidence: Confidence = "high" if high >= half else "low"
     return stage, confidence
+
+
+def _polygon_part(geometry: BaseGeometry) -> BaseGeometry | None:
+    """The polygonal part of a clip result, or None when nothing with area is left."""
+    if geometry.is_empty:
+        return None
+    if geometry.geom_type in ("Polygon", "MultiPolygon"):
+        return geometry if geometry.area > 0 else None
+    if geometry.geom_type == "GeometryCollection":
+        parts = [
+            g for g in getattr(geometry, "geoms", []) if g.geom_type in ("Polygon", "MultiPolygon")
+        ]
+        merged = unary_union(parts) if parts else None
+        return merged if merged is not None and merged.area > 0 else None
+    return None
 
 
 def merge_across_tiles(polygons: list[AlertPolygon], date_gap_days: int) -> list[AlertPolygon]:
