@@ -31,6 +31,13 @@ const HOST = process.env.HOST ?? '127.0.0.1'
  */
 const SERVABLE_EXTENSIONS = ['.json', '.geojson']
 
+/**
+ * The plot screener's two other outputs, linked from the plot-screen page.
+ * Named in full, not by extension, so no other CSV or HTML in the repository
+ * is served.
+ */
+const SERVABLE_NAMES = ['plots.csv', 'plots.html']
+
 function resolveInRepo(pathname: string): URL | null {
   let target: URL
   try {
@@ -44,7 +51,11 @@ function resolveInRepo(pathname: string): URL | null {
   // No dot-segments anywhere in the path: blocks .git/, .env, .netrc and the
   // rest of the dotfiles, including as intermediate directories.
   if (relative.split('/').some((segment) => segment.startsWith('.'))) return null
-  if (!SERVABLE_EXTENSIONS.some((extension) => relative.endsWith(extension))) return null
+  const name = relative.split('/').pop() ?? ''
+  const servable =
+    SERVABLE_EXTENSIONS.some((extension) => relative.endsWith(extension)) ||
+    SERVABLE_NAMES.includes(name)
+  if (!servable) return null
   return target
 }
 
@@ -74,7 +85,9 @@ if (import.meta.main) {
   })
 
   console.log(`understory viewer → ${server.url}`)
-  console.log(`serving ${SERVABLE_EXTENSIONS.join(' / ')} from ${REPO_ROOT.pathname}`)
+  console.log(
+    `serving ${[...SERVABLE_EXTENSIONS, ...SERVABLE_NAMES].join(' / ')} from ${REPO_ROOT.pathname}`,
+  )
 }
 
 export { resolveInRepo }

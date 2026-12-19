@@ -62,6 +62,12 @@ selected plot's sheet: its status, the next step in plain words, the radar and
 Sentinel-2 facts, and its Hansen loss by year band with loss after 2020 in red.
 A missing field in the file is an error naming the plot and the field.
 
+To work through a long list, type part of a plot id in the search box, and use
+the up and down arrow keys (or `j` and `k`) to move between plots. The address
+bar keeps `&plot=<id>`, so a link opens on the same plot. The header links to
+the screener's printable report (`plots.html`) and CSV (`plots.csv`) beside the
+file; the dev server serves those two names and no other CSV or HTML.
+
 `data/scratch/` is ignored by git on purpose: a screen holds the buyer's own
 plot outlines, so keep it out of the repository.
 

@@ -16,6 +16,14 @@ describe('resolveInRepo', () => {
     ).not.toBeNull()
   })
 
+  test('serves the plot screener's CSV and printable report by name, and no other CSV or HTML', () => {
+    expect(resolveInRepo('/data/scratch/screen/plots.csv')).not.toBeNull()
+    expect(resolveInRepo('/data/scratch/screen/plots.html')).not.toBeNull()
+    expect(resolveInRepo('/data/scratch/screen/other.csv')).toBeNull()
+    expect(resolveInRepo('/apps/viewer/index.html')).toBeNull()
+    expect(resolveInRepo('/data/.cache/plots.html')).toBeNull()
+  })
+
   test('refuses dotfiles and dot-directories anywhere in the path', () => {
     expect(resolveInRepo('/.env')).toBeNull()
     expect(resolveInRepo('/.netrc')).toBeNull()
