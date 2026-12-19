@@ -39,3 +39,13 @@ def test_group_shares_and_small_groups():
     small = np.zeros(n, bool)
     small[:4] = True
     assert group_shares(small, open_2020, np.zeros(n), np.zeros(n)) == {"cells": 4}
+
+
+def test_no_quiet_month_reads_as_unknown_not_zero():
+    import numpy as np
+    from understory_core.false_alarm_looks import group_shares
+
+    mask = np.ones(100, bool)
+    later = np.zeros(100)
+    out = group_shares(mask, None, later, later)
+    assert out["read open in 2020"] is None

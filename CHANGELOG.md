@@ -7,6 +7,21 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Code review fixes (later-year checks and shared caches).** A review of
+  `later_clearing`, `hidden_alerts`, `false_alarm_looks` and `s2_cloud`
+  found latent bugs, now fixed. The two 2021 Sentinel-2 caches are read
+  through one helper with their months (January-June, July-December); on a
+  fresh checkout `false-alarm-looks` and `disputed-clearing` would have
+  filled both with the whole year and counted 2021 twice. New caches record
+  their year and months and refuse a mismatched request. A site with no
+  quiet month now reads "unknown" rather than 0 % open; WorldCover no-data
+  cells stay out of both WorldCover groups; the distance-matched lift
+  counts observed and expected cuts over the same bands; empty groups give
+  null instead of NaN; hidden-alert shares need 30 alerts, like the AUC.
+  Reruns on real data: `later-clearing`, `false-alarm-looks` and
+  `disputed-clearing` are unchanged; `hidden-alerts` drops five shares
+  that came from 5 to 22 alerts, none of which the whitepaper cites.
+
 - **Printable plot-screen report.** `understory-screen-plots` now also
   writes `plots.html`: one self-contained page (no scripts, fonts or
   remote files) with counts by what a reviewer does next, then every plot

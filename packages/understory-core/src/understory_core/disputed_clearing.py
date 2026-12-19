@@ -42,7 +42,6 @@ from understory_core.public_coherence import Site
 
 MIN_CELLS = 30  # fewest cells in a group for its shares to be reported
 TREE_COVER = 10  # ESA WorldCover class code for tree cover
-LATER_CACHES = (Path("data/scratch/s2-scene-2021"), Path("data/scratch/s2-scene-2021-late"))
 GROUPS = ("agreed clearing", "disputed", "agreed stable")
 
 
@@ -87,7 +86,7 @@ def site_disputed_clearing(site: Site) -> dict[str, Any]:
     from understory_core.confirm_watch import first_flag_season
     from understory_core.optical_labels import optical_labels, quiet_months
     from understory_core.public_coherence import read_worldcover
-    from understory_core.s2_cloud import site_scene
+    from understory_core.s2_cloud import site_scene, site_scene_2021
     from understory_core.two_signal_sequential import site_signals
 
     data = site_signals(site)
@@ -98,9 +97,8 @@ def site_disputed_clearing(site: Site) -> dict[str, Any]:
     scene = site_scene(site)
     months = quiet_months(scene["bare"], scene["vegetated"], forest & ~alerts)
     clearing, steady = optical_labels(scene["bare"], scene["vegetated"], months, forest)
-    later = [site_scene(site, cache, year=2021) for cache in LATER_CACHES]
-    bare_later = np.sum([s["bare"].sum(axis=0, dtype=np.int32) for s in later], axis=0)
-    vegetated_later = np.sum([s["vegetated"].sum(axis=0, dtype=np.int32) for s in later], axis=0)
+    later = site_scene_2021(site)
+    bare_later, vegetated_later = later["bare"], later["vegetated"]
     cover = read_worldcover(site, 2020)
     masks = groups(clearing, steady, cleared, stable)
     return {

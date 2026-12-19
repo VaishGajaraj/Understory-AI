@@ -44,7 +44,6 @@ from understory_core.public_coherence import Site
 MIN_CELLS = 30  # fewest cells in a group for its shares to be reported
 MIN_LOOKS = 2  # fewest quiet-month land looks for a cell to read open
 TREE_COVER = 10  # ESA WorldCover class code for tree cover
-LATER_CACHES = (Path("data/scratch/s2-scene-2021"), Path("data/scratch/s2-scene-2021-late"))
 GROUPS = (
     "false alarms, WorldCover tree cover",
     "false alarms, WorldCover not tree cover",
@@ -76,7 +75,10 @@ def groups(
 
 
 def group_shares(
-    mask: np.ndarray, open_2020: np.ndarray, bare_later: np.ndarray, vegetated_later: np.ndarray
+    mask: np.ndarray,
+    open_2020: np.ndarray | None,
+    bare_later: np.ndarray,
+    vegetated_later: np.ndarray,
 ) -> dict[str, Any]:
     """Size, 2020 open share and 2021 not-vegetated share of land looks in one group."""
     n = int(mask.sum())
@@ -86,7 +88,10 @@ def group_shares(
     looks = bare + int(vegetated_later[mask].sum())
     return {
         "cells": n,
-        "read open in 2020": round(float(open_2020[mask].mean()), 4),
+        # None when the site had no quiet month: no 2020 look could read open.
+        "read open in 2020": (
+            round(float(open_2020[mask].mean()), 4) if open_2020 is not None else None
+        ),
         "2021 looks not vegetated": round(bare / looks, 4) if looks else None,
     }
 
@@ -96,7 +101,7 @@ def site_false_alarm_looks(site: Site) -> dict[str, Any]:
     from understory_core.confirm_watch import first_flag_season
     from understory_core.optical_labels import quiet_months
     from understory_core.public_coherence import read_worldcover
-    from understory_core.s2_cloud import site_scene
+    from understory_core.s2_cloud import site_scene, site_scene_2021
     from understory_core.two_signal_sequential import site_signals
 
     data = site_signals(site)
@@ -106,19 +111,22 @@ def site_false_alarm_looks(site: Site) -> dict[str, Any]:
     alerts = np.where(forest, first_flag_season(data["signals"], forest), -1) >= 0
     scene = site_scene(site)
     months = quiet_months(scene["bare"], scene["vegetated"], forest & ~alerts)
-    open_2020 = reads_open(scene["bare"], scene["vegetated"], months)
-    later = [site_scene(site, cache, year=2021) for cache in LATER_CACHES]
-    bare_later = np.sum([s["bare"].sum(axis=0, dtype=np.int32) for s in later], axis=0)
-    vegetated_later = np.sum([s["vegetated"].sum(axis=0, dtype=np.int32) for s in later], axis=0)
-    tree = read_worldcover(site, 2020) == TREE_COVER
-    masks = groups(alerts, cleared, stable, tree)
+    open_2020 = reads_open(scene["bare"], scene["vegetated"], months) if months else None
+    later = site_scene_2021(site)
+    bare_later, vegetated_later = later["bare"], later["vegetated"]
+    cover = read_worldcover(site, 2020)
+    tree = cover == TREE_COVER
+    # Class 0 is no data in WorldCover: keep those cells out of both WorldCover groups.
+    masks = groups(alerts & (cover > 0), cleared, stable, tree)
+    masks["found clearings"] = alerts & cleared
+    masks["standing forest, no alert"] = stable & ~alerts
     false_alarms = alerts & stable
     return {
         "site": site.name,
         "quiet months": [m + 1 for m in months],
         "false alarms": int(false_alarms.sum()),
         "false alarms reading open in 2020": round(float(open_2020[false_alarms].mean()), 4)
-        if false_alarms.any()
+        if false_alarms.any() and open_2020 is not None
         else None,
         **{
             name: group_shares(mask, open_2020, bare_later, vegetated_later)

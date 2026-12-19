@@ -70,3 +70,16 @@ def test_season_shares_ignore_cells_never_flagged():
     first = np.array([0, 0, 2, -1])
     out = lc.season_shares(first, np.ones(4, bool))
     assert out == {"cells": 3, "spring": 0.6667, "summer": 0.0, "fall": 0.3333}
+
+
+def test_matched_lift_counts_only_bands_with_both_groups():
+    from understory_core.later_clearing import lift
+
+    standing = np.ones(8, bool)
+    flagged = np.array([True, True, True, True, False, False, False, False])
+    later = np.array([True, True, False, False, True, False, False, False])
+    near = np.array([True, True, False, False, True, True, True, True])
+    far = ~near  # only flagged cells here, both cut later would inflate the lift
+    out = lift(flagged, later, standing, {"near": near, "far": far})
+    # near band: flagged 2 cut 2 of 2, unflagged 1 of 4 -> expected 0.5, observed 2
+    assert out["lift matched on distance"] == 4.0

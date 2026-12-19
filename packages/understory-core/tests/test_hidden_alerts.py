@@ -7,7 +7,15 @@ def test_share_on_clearing_counts_only_labelled_alerts():
     stable = np.array([True, False, False, True])
     cleared = np.array([False, True, False, False])
     s = share_on_clearing(cells, stable, cleared)
-    assert s == {"alerts on 2020 clearing": 1, "false alarms": 1, "share on 2020 clearing": 0.5}
+    # two labelled alerts are too few for a share to be reported
+    assert s == {"alerts on 2020 clearing": 1, "false alarms": 1, "share on 2020 clearing": None}
+    n = MIN_CELLS
+    big = share_on_clearing(
+        np.ones(2 * n, bool),
+        np.r_[np.ones(n, bool), np.zeros(n, bool)],
+        np.r_[np.zeros(n, bool), np.ones(n, bool)],
+    )
+    assert big["share on 2020 clearing"] == 0.5
 
 
 def test_graded_auc_needs_enough_of_each_kind():
@@ -31,4 +39,4 @@ def test_split_separates_hidden_from_visible_and_fall():
     assert s["hidden alerts"]["alerts on 2020 clearing"] == 2
     assert s["visible alerts"]["false alarms"] == 1
     assert s["hidden fall alerts"]["alerts on 2020 clearing"] == 1
-    assert s["all alerts"]["share on 2020 clearing"] == round(2 / 3, 4)
+    assert s["all alerts"]["share on 2020 clearing"] is None  # three alerts: too few

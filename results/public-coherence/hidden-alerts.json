@@ -115,7 +115,7 @@
       "hidden alerts": {
         "alerts on 2020 clearing": 2,
         "false alarms": 6,
-        "share on 2020 clearing": 0.25,
+        "share on 2020 clearing": null,
         "tau AUC, clearing above false alarm": null
       },
       "visible alerts": {
@@ -127,7 +127,7 @@
       "hidden fall alerts": {
         "alerts on 2020 clearing": 2,
         "false alarms": 6,
-        "share on 2020 clearing": 0.25,
+        "share on 2020 clearing": null,
         "tau AUC, clearing above false alarm": null
       },
       "visible fall alerts": {
@@ -315,7 +315,7 @@
       "hidden alerts": {
         "alerts on 2020 clearing": 1,
         "false alarms": 4,
-        "share on 2020 clearing": 0.2,
+        "share on 2020 clearing": null,
         "tau AUC, clearing above false alarm": null
       },
       "visible alerts": {
@@ -327,7 +327,7 @@
       "hidden fall alerts": {
         "alerts on 2020 clearing": 1,
         "false alarms": 4,
-        "share on 2020 clearing": 0.2,
+        "share on 2020 clearing": null,
         "tau AUC, clearing above false alarm": null
       },
       "visible fall alerts": {
@@ -433,7 +433,7 @@
       "visible fall alerts": {
         "alerts on 2020 clearing": 19,
         "false alarms": 3,
-        "share on 2020 clearing": 0.8636,
+        "share on 2020 clearing": null,
         "tau AUC, clearing above false alarm": null
       },
       "by season": {
