@@ -254,6 +254,72 @@ clearings rarely stay bare, they fit clearings that are cut and green up
 again within the year, but the data here cannot say whether that is
 regrowth, crops or something else.
 
+## What did the land look like a year later?
+
+The radar result above says what the watch saw, not what was on the
+ground. ESA WorldCover 2021, a separate 10 m land-cover map made from
+Sentinel-1 and Sentinel-2, gives one public answer for the year after the
+clearing. For each large patch the table takes its watched cells and gives
+the share that WorldCover 2021 maps as tree cover (majority class in each
+90 m cell), the mean share of each cell's 30 m pixels that Hansen marks
+lost in 2020, and the mean Hansen 2000 tree cover. Each pair is the median
+over found and over missed patches (groups under 10 patches shown as "–").
+The last column gives the cell share for all large-patch cells and for
+lone cleared cells.
+
+<!-- cover-table:start -->
+| Site | Large patches found / missed | Tree cover in 2021: found / missed | 2020 loss share: found / missed | 2000 tree cover, %: found / missed | Tree cover in 2021: all large-patch cells / lone cells |
+|---|---|---|---|---|---|
+| Petén, Guatemala | 68 / 70 | 58 % / 99 % | 90 % / 89 % | 94 / 95 | 83 % / 70 % |
+| Mosquitia, Honduras | 85 / 5 | 72 % / – | 91 % / – | 98 / – | 71 % / 75 % |
+| Pará, Brazil | 68 / 19 | 97 % / 100 % | 98 % / 97 % | 100 / 100 | 92 % / 97 % |
+| Chiquitania, Bolivia | 98 / 15 | 38 % / 80 % | 96 % / 96 % | 85 / 86 | 48 % / 76 % |
+| Riau, Indonesia | 33 / 23 | 88 % / 94 % | 98 % / 94 % | 89 / 91 | 86 % / 92 % |
+| Central Kalimantan, Indonesia | 31 / 8 | 72 % / – | 94 % / – | 95 / – | 63 % / 86 % |
+| Congo basin, DRC | 1 / 0 | – / – | – / – | – / – | – / 97 % |
+| Oregon, USA | 162 / 9 | 81 % / – | 94 % / – | 96 / – | 75 % / 89 % |
+| Virginia, USA | 112 / 2 | 57 % / – | 92 % / – | 96 / – | 55 % / 83 % |
+| Georgia, USA | 60 / 16 | 84 % / 98 % | 95 % / 95 % | 91 / 92 | 79 % / 87 % |
+| Alberta, Canada | 135 / 9 | 35 % / – | 92 % / – | 82 / – | 36 % / 65 % |
+| Boreal Sweden | 84 / 28 | 100 % / 100 % | 91 % / 86 % | 86 / 85 | 99 % / 99 % |
+<!-- cover-table:end -->
+
+**Petén's missed large clearings were mapped as tree cover a year
+later.** The median missed large patch at Petén has 99 % of its watched
+cells in WorldCover 2021's tree-cover class, against 58 % for found
+patches. Hansen marks about nine in ten of their 30 m pixels lost in 2020
+in both groups (89 % and 90 %), and both started as closed forest (95 %
+and 94 % tree cover in 2000). So the two groups were cleared about as
+completely, by Hansen's account, and differ in what they looked like
+afterwards.
+
+**The same split appears wherever there are enough missed patches.** At
+the six tiles with at least 10 found and 10 missed large patches, missed
+patches are mapped as tree cover in 2021 at least as often as found ones:
+Petén (99 % against 58 %), Chiquitania (80 % against 38 %), Georgia (98 %
+against 84 %), Riau (94 % against 88 %), Pará (100 % against 97 %) and
+Boreal Sweden (100 % in both). What sets Petén apart is the share of its
+large clearings in that state: 83 % of its large-patch cells are tree
+cover in 2021, against 71 % at Mosquitia.
+
+**Prediction.** All three committed predictions held: missed Petén
+patches are tree cover in 2021 more often than found ones; their 2020
+loss share is lower; and Petén's large-patch cells are tree cover in 2021
+more often than Mosquitia's. The second held by about one percentage
+point (89 % against 90 %), which is too small to read as a difference, so
+partial clearing within a cell does not explain the misses.
+
+**What this does and does not say.** WorldCover's tree-cover class
+covers any area dominated by trees with at least 10 % cover, so it does
+not mean the canopy closed again. Two readings fit: the cleared ground
+greened up with woody regrowth, or the clearing left enough standing
+trees and slash to look like tree cover to both the radar and the
+land-cover map, while Hansen's 30 m change detection still recorded it as
+loss. The data here cannot tell those apart. Either way, the watch and an
+independent land-cover map agree on these patches and Hansen does not, so
+a buyer checking a plot in such a place would be checking against a
+disputed record, not a missed clear-cut.
+
 ## What this means for patch-based studies
 
 - Patch size from radar is usable for large clearings at nine of the
@@ -294,10 +360,12 @@ regrowth, crops or something else.
 uv run understory-clearing-patches --dir results/public-coherence
 uv run understory-clearing-timing --dir results/public-coherence
 uv run understory-radar-contrast --dir results/public-coherence
+uv run understory-patch-cover --dir results/public-coherence
 ```
 
 The runs rewrite `results/public-coherence/clearing-patches.json`,
-`clearing-timing.json`, `radar-contrast.json` and the three tables above;
+`clearing-timing.json`, `radar-contrast.json`, `patch-cover.json` and the
+four tables above;
 each takes `--table-only` to rewrite its table from the last run.
 
 ## Sources
@@ -309,6 +377,8 @@ each takes `--table-only` to rewrite its table from the last run.
   21st-century forest cover change. *Science* 342, 850–853. Global Forest
   Change 2000–2023 v1.11.
   https://doi.org/10.1126/science.1244693
+- Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200.
+  https://doi.org/10.5281/zenodo.7254221
 - Sesnie, S. E., et al. (2017). A spatio-temporal analysis of forest loss
   related to cocaine trafficking in Central America. *Environmental
   Research Letters* 12, 054015. https://doi.org/10.1088/1748-9326/aa6fff

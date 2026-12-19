@@ -71,3 +71,16 @@ def test_prediction_and_table():
     assert (
         "| Mosquitia, Honduras | 30 / 25 | 30 % / – | 90 % / – | 90 / 85 | 40 % / 50 % |" in table
     )
+
+
+def test_committed_doc_table_matches_committed_results():
+    import json
+    from pathlib import Path
+
+    from understory_core.patch_cover import TABLE_END, TABLE_START
+
+    root = Path(__file__).resolve().parents[3]
+    rows = json.loads((root / "results/public-coherence/patch-cover.json").read_text())["sites"]
+    doc = (root / "docs/CLEARING_PATCHES.md").read_text()
+    inside = doc[doc.index(TABLE_START) + len(TABLE_START) : doc.index(TABLE_END)].strip()
+    assert inside == render_table(rows)

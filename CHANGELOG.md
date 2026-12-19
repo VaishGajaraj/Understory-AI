@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **What the land looked like after a missed clearing (`understory-patch-cover`).**
+  For each large 2020 clearing (20+ cells), ESA WorldCover 2021's tree-cover
+  share, Hansen's 2020 loss share and 2000 tree cover, for patches the watch
+  found and missed, at all twelve tiles (`results/public-coherence/patch-cover.json`,
+  new section in `docs/CLEARING_PATCHES.md`). Petén's missed large patches
+  are a median 99 % tree cover in 2021 against 58 % for found ones, though
+  Hansen marks both about 90 % lost; missed patches are tree cover at least
+  as often as found ones at all six tiles with enough of both. All three
+  pre-registered predictions held, one by a margin too small to read.
+  `site_signals` now also returns the 2020 loss share and 2000 tree cover.
 - **Viewer review fixes (alerts and report screens).** The Report tab now
   shows when the run happened, from the report's own `run.generated_at`
   (converted to UTC), with the file date only as a fallback, and refuses a
