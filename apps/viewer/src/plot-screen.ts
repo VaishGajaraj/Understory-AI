@@ -292,7 +292,7 @@ export function nextStep(status: ScreenStatus): string {
     case 'clear':
       return 'No change seen in 2020 and no Hansen loss in 2020 or later.'
     case 'mapOnly':
-      return 'The radar does not watch this ground (under 70 % canopy in 2000, or cleared before 2020). The loss map shows no loss in 2020 or later; rely on it and your usual checks.'
+      return 'The radar does not watch this ground (under 70 % canopy in 2000, cleared before 2020, or no radar data here). The loss map shows no loss in 2020 or later; rely on it and your usual checks.'
     default:
       return 'This plot was not screened. Use your usual checks.'
   }

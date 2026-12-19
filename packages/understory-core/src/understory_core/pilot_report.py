@@ -25,7 +25,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-# Fewer cells than this and a share is not reported.
+# Fewer cells than this and a share is not reported. Report presentation
+# constants, not detection tunables: they change which committed numbers a
+# buyer sees, never a result, and the --check sync test pins the output.
 MIN_CELLS = 50
 
 TABLE_START = "<!-- pilot-table:start -->"
@@ -176,6 +178,9 @@ def _pct(value: float | None) -> str:
         return "<0.1 %"
     if round(value * 100, 1) < 10:
         return f"{value * 100:.1f} %"
+    # Mirror the low end: a share just short of all must not print as 100 %.
+    if 0.995 <= value < 1:
+        return ">99 %"
     return f"{value * 100:.0f} %"
 
 

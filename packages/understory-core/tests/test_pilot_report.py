@@ -143,3 +143,9 @@ def test_no_alerts_or_unreadable_site_gives_blanks_not_errors():
 def test_percent_rounds_before_choosing_the_format():
     assert _pct(0.0996) == "10 %"
     assert _pct(0.0994) == "9.9 %"
+
+
+def test_a_share_just_short_of_all_does_not_print_as_100():
+    assert _pct(0.9996) == ">99 %"
+    assert _pct(1.0) == "100 %"
+    assert _pct(0.99) == "99 %"
