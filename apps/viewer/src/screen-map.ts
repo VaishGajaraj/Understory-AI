@@ -69,10 +69,15 @@ export function createScreenMap(
   map.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-right')
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right')
   let fitted = false
+  // Set once update() has moved the map to a selection, so the first real
+  // size fits that plot rather than undoing the move with the opening view.
+  let movedTo: string | null = null
   new ResizeObserver(() => {
     map.resize()
     if (!fitted && container.clientHeight > 0 && container.clientWidth > 0) {
-      map.fitBounds(bounds, { padding, maxZoom: 15, animate: false })
+      const moved = movedTo === null ? undefined : plots.find((p) => p.id === movedTo)
+      if (moved) map.fitBounds(screenBounds([moved]), { padding: 80, maxZoom: 15, animate: false })
+      else map.fitBounds(bounds, { padding, maxZoom: 15, animate: false })
       fitted = true
     }
   }).observe(container)
@@ -139,7 +144,12 @@ export function createScreenMap(
       source?.setData(plotFeatures(plots, selectedId))
       // Move the map only when the selection moves, so a filter click keeps the view.
       const plot = plots.find((p) => p.id === id)
-      if (changed && plot) map.fitBounds(screenBounds([plot]), { padding: 80, maxZoom: 15 })
+      if (changed && plot) {
+        map.fitBounds(screenBounds([plot]), { padding: 80, maxZoom: 15 })
+        movedTo = plot.id
+      } else if (!plot) {
+        movedTo = null
+      }
     },
     resize() {
       map.resize()

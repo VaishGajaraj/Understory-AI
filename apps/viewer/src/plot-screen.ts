@@ -84,6 +84,8 @@ export interface ScreenedPlot {
   loss: Record<LossBand, number> | null
   lossAfter2020: boolean | null
   reason: string | null
+  /** The supplier's outline crossed itself and the screener split it into valid parts. */
+  outlineRepaired: boolean
 }
 
 export interface PlotScreen {
@@ -104,6 +106,7 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 const isNumOrNull = (v: unknown): v is number | null => v === null || isNum(v)
 const isStr = (v: unknown): v is string => typeof v === 'string'
 const isStrOrNull = (v: unknown): v is string | null => v === null || isStr(v)
+const isBool = (v: unknown): v is boolean => typeof v === 'boolean'
 const isBoolOrNull = (v: unknown): v is boolean | null => v === null || typeof v === 'boolean'
 const isStatus = (v: unknown): v is ScreenStatus =>
   typeof v === 'string' && (STATUS_ORDER as readonly string[]).includes(v)
@@ -151,6 +154,8 @@ export function parseScreen(json: unknown, source: string): PlotScreen {
       loss,
       lossAfter2020: get(props, 'Hansen loss after 2020', id, isBoolOrNull),
       reason: screenedField(props, 'reason', id, isStrOrNull),
+      // Written only for a repaired plot; absent means the outline is as declared.
+      outlineRepaired: screenedField(props, 'outline repaired', id, isBool) === true,
     }
   })
   const ids = new Set<string>()
@@ -309,6 +314,16 @@ export function stepFor(plot: ScreenedPlot): string {
   return nextStep(plot.status)
 }
 
+/**
+ * Whether a loss band is one the reviewer is sent to check: loss after 2020
+ * always, and 2020 itself when it is what made a no-radar plot a check (as
+ * the screener's own report marks it).
+ */
+export function flagsBand(plot: ScreenedPlot, band: LossBand): boolean {
+  if (band === '2021' || band === '2022-2023') return true
+  return band === '2020' && plot.status === 'Hansen loss in 2020 or later, no radar change: check'
+}
+
 export function renderPlotSheet(plot: ScreenedPlot | null, sources: PlotScreen['sources']): Raw {
   if (!plot) return html`<div class="inspector-empty">Select a plot to see its sheet.</div>`
   const tone = toneOf(plot.status)
@@ -335,6 +350,11 @@ export function renderPlotSheet(plot: ScreenedPlot | null, sources: PlotScreen['
       </div>
       <p class="sheet-next">${stepFor(plot)}</p>
       ${plot.reason ? html`<p class="sheet-reason">Reason: ${plot.reason}</p>` : ''}
+      ${
+        plot.outlineRepaired
+          ? html`<p class="sheet-reason">Outline repaired: the supplier's ring crossed itself and was split into valid parts before screening. Check the declared outline.</p>`
+          : ''
+      }
     </div>
     <dl class="sheet-facts">
       ${rows.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}
@@ -351,9 +371,8 @@ export function renderPlotSheet(plot: ScreenedPlot | null, sources: PlotScreen['
                   plot.areaHa ?? 0,
                   0.01,
                 )
-                const after = band === '2021' || band === '2022-2023'
                 return html`
-                  <div class="loss-row${after && value > 0 ? ' is-after' : ''}">
+                  <div class="loss-row${value > 0 && flagsBand(plot, band) ? ' is-after' : ''}">
                     <span class="loss-band">${band}</span>
                     <span class="loss-bar"><span style="width:${((value / max) * 100).toFixed(1)}%"></span></span>
                     <span class="loss-value">${ha(value)}</span>

@@ -1,7 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
 import { keyDelta, stepId } from './dom'
-import { type MarkStorage, loadMarks, marksKey, saveMarks, withMark } from './triage-store'
+import {
+  type MarkStorage,
+  loadMarks,
+  marksKey,
+  nextMark,
+  saveMarks,
+  withMark,
+} from './triage-store'
 import type { BenchmarkReport } from './types'
 
 function memory(): MarkStorage & { data: Map<string, string> } {
@@ -135,5 +142,17 @@ describe('moving through a list', () => {
     expect(keyDelta('k', false)).toBe(-1)
     expect(keyDelta('j', true)).toBe(0)
     expect(keyDelta('x', false)).toBe(0)
+  })
+})
+
+describe('nextMark', () => {
+  test('the same press takes an own mark off', () => {
+    expect(nextMark('rejected', 'rejected')).toBeNull()
+  })
+  test('a press that agrees with the label is still kept, so it survives another label set', () => {
+    expect(nextMark(undefined, 'confirmed')).toBe('confirmed')
+  })
+  test('any other press sets the mark', () => {
+    expect(nextMark('confirmed', 'rejected')).toBe('rejected')
   })
 })

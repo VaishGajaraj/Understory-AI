@@ -18,6 +18,13 @@ import {
 } from './triage'
 import type { CoherenceSample, MatchingTolerances } from './types'
 
+/**
+ * Display cut-offs, not detection thresholds: they only choose how a row is
+ * shaded and worded and change no detection, score or report.
+ */
+export const HIGH_SCORE = 0.7
+export const ROAD_SHAPED = 0.6
+
 export interface QueueViewModel {
   queue: TriageRow[]
   counts: FilterCounts
@@ -94,7 +101,7 @@ function queueRow(selectedId: string | null) {
           <span class="status-dot ${row.status}"></span>
           <span class="row-id">${d.id}</span>
           <span class="spacer"></span>
-          <span class="row-score ${d.score >= 0.7 ? 'is-high' : ''}">${fixed(d.score, 2)}</span>
+          <span class="row-score ${d.score >= HIGH_SCORE ? 'is-high' : ''}">${fixed(d.score, 2)}</span>
         </span>
         <span class="row-meta">
           <span>${d.areaHa === undefined ? 'area n/a' : `${fixed(d.areaHa, 1)} ha`}</span>
@@ -152,7 +159,7 @@ export function renderInspector(row: TriageRow | null, tolerances: MatchingToler
     <div class="tile-grid">
       <div class="tile">
         <div class="tile-label">Score</div>
-        <div class="tile-value ${d.score >= 0.7 ? 'is-high' : ''}">${fixed(d.score, 2)}</div>
+        <div class="tile-value ${d.score >= HIGH_SCORE ? 'is-high' : ''}">${fixed(d.score, 2)}</div>
       </div>
       <div class="tile">
         <div class="tile-label">Area</div>
@@ -173,7 +180,7 @@ export function renderInspector(row: TriageRow | null, tolerances: MatchingToler
             <div class="tile">
               <div class="tile-label">Linearity</div>
               <div class="tile-value">${fixed(d.linearity, 2)}</div>
-              <div class="tile-hint">${d.linearity >= 0.6 ? 'road / trail shaped' : 'compact patch'}</div>
+              <div class="tile-hint">${d.linearity >= ROAD_SHAPED ? 'road / trail shaped' : 'compact patch'}</div>
             </div>
           `
       }

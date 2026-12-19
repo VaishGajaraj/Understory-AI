@@ -22,7 +22,7 @@ import {
   filterCounts,
   queueFor,
 } from './triage'
-import { browserStorage, loadMarks, marksKey, saveMarks, withMark } from './triage-store'
+import { browserStorage, loadMarks, marksKey, nextMark, saveMarks, withMark } from './triage-store'
 
 type View = 'alerts' | 'report'
 
@@ -148,8 +148,9 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     const at = before.indexOf(id)
     // Start from what storage holds now, so another tab's marks are not overwritten.
     const stored = (marksKept ? loadMarks(storage, marks, ids) : null) ?? state.overrides
-    state.overrides = withMark(stored, id, stored[id] === status ? null : status)
+    state.overrides = withMark(stored, id, nextMark(stored[id], status))
     marksKept = saveMarks(storage, marks, state.overrides)
+    if (marksKept) clearFailed = false
     rows = rowsFor(state.overrides)
     // A mark can move the row out of a filtered list; keep the place in the list.
     const after = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
@@ -296,6 +297,10 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
       container: mapEl,
       aoi: loaded.aoi,
       onSelect: (id) => {
+        // A detection picked on the map is shown in the list too.
+        if (!queueFor(rows, state.filter, state.sort).some((row) => row.detection.id === id)) {
+          state.filter = 'all'
+        }
         state.selectedId = id
         renderKeepingFocus()
       },

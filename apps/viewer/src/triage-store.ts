@@ -128,3 +128,16 @@ export function browserStorage(): MarkStorage | null {
     return null
   }
 }
+
+/**
+ * The mark a press of ``status`` leaves on a detection: none when the press
+ * repeats its own mark, otherwise ``status``. A press that agrees with the
+ * label's status is still kept: marks are stored per run, not per label set,
+ * so a review must not depend on which labels happen to be loaded.
+ */
+export function nextMark(
+  current: TriageStatus | undefined,
+  status: TriageStatus,
+): TriageStatus | null {
+  return current === status ? null : status
+}

@@ -5,6 +5,8 @@ import { sameOriginPath } from './data'
 import { stepId } from './dom'
 import {
   STATUS_ORDER,
+  type ScreenedPlot,
+  flagsBand,
   nextStep,
   parseScreen,
   plotQueue,
@@ -271,5 +273,58 @@ describe('next step', () => {
     )
     expect(stepFor(screen.plots[0] as never)).toContain('does not watch this plot')
     expect(stepFor(screen.plots[1] as never)).toContain('disagree')
+  })
+})
+
+describe('review fixes', () => {
+  test('a repaired outline is read and shown on the sheet', () => {
+    const json = {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          id: 'bow',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [0, 0],
+                [1, 1],
+                [1, 0],
+                [0, 1],
+                [0, 0],
+              ],
+            ],
+          },
+          properties: {
+            plot: 'bow',
+            status: 'outside the screened tiles',
+            site: null,
+            geometry: 'MultiPolygon',
+            'area ha': 1.2,
+            'outline repaired': true,
+          },
+        },
+      ],
+    }
+    const { plots, sources } = parseScreen(json, 'test')
+    expect(plots[0]?.outlineRepaired).toBe(true)
+    expect(String(renderPlotSheet(plots[0] ?? null, sources))).toContain('Outline repaired')
+  })
+
+  test('2020 loss is flagged only when it made a no-radar plot a check', () => {
+    const base = { loss: null } as unknown as ScreenedPlot
+    const noRadar = {
+      ...base,
+      status: 'Hansen loss in 2020 or later, no radar change: check',
+    } as ScreenedPlot
+    const radarCheck = {
+      ...base,
+      status: 'loss after 2020, change seen in 2020: check',
+    } as ScreenedPlot
+    expect(flagsBand(noRadar, '2020')).toBe(true)
+    expect(flagsBand(radarCheck, '2020')).toBe(false)
+    expect(flagsBand(radarCheck, '2021')).toBe(true)
+    expect(flagsBand(noRadar, '2001-2019')).toBe(false)
   })
 })

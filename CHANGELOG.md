@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Viewer: review fixes.** The plot sheet says when the screener repaired
+  a plot's outline, and highlights 2020 loss when that loss is what made a
+  no-radar plot a check (as the printable report does). Picking a plot or
+  a detection on the map widens the list's filter or search so the pick is
+  in the list. Clearing a search that matched nothing returns to the plot
+  that was open (an arrow key on the empty list no longer clears it), and
+  a selection made before the map had a size is kept. A stale "old marks
+  return on reload" warning is cleared once a save succeeds. The score and
+  road-shape cut-offs are named display constants.
+
 - **Study inputs: network failures are no longer read as missing data.**
   A coherence layer read returns "absent" only when the archive answers
   404 to a direct request (GDAL words a timeout like a 404); remote reads
