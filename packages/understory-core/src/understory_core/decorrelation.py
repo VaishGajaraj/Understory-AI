@@ -203,6 +203,8 @@ def predict_coherence(
 
 
 # Coherence above which the estimator sigma is held, so z stays finite at 1.
+# A numerical guard on the Cramer-Rao formula, not a detection tunable: it
+# changes no z for predictions below 0.99, so it does not belong in config.
 MAX_SIGMA_COHERENCE = 0.99
 
 

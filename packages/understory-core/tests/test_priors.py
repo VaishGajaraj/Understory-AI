@@ -257,3 +257,14 @@ def test_floor_pairs_count_in_the_level_at_each_baseline():
 def test_fit_priors_refuses_looks_below_two_up_front():
     with pytest.raises(ValueError, match="at least 2"):
         floor_quantile(1.8)
+
+
+def test_a_baseline_at_the_floor_is_named_in_the_note():
+    stats = [
+        *[_pair(t, 12, 0.6) for t in range(3)],
+        *[_pair(3 + t, 24, 0.3) for t in range(3)],
+        *[_pair(6 + t, 48, v) for t, v in enumerate([0, 0, 0.1])],
+    ]
+    _, fitted, note, _ = _fit_decay(stats, ClassPrior(tau_days=30.0, ceiling=0.8))
+    assert fitted
+    assert "48-day pairs left out" in note

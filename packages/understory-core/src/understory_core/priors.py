@@ -278,6 +278,16 @@ def _fit_decay(
     kept = sorted(d for d, m in medians.items() if m > 0)
     if not kept:
         return prior, False, "every pair sits at the estimator floor; prior kept", None
+    # A baseline whose median sits at the floor has no measurable level (its
+    # log is undefined), so it cannot enter the fit; say so in the note,
+    # because those are the baselines that show the strongest decay.
+    floored = sorted(d for d, m in medians.items() if m <= 0)
+    floored_note = (
+        f"; {', '.join(f'{d:g}' for d in floored)}-day pairs left out, their median at "
+        "the estimator floor"
+        if floored
+        else ""
+    )
     dts = np.array(kept)
     level = np.array([medians[d] for d in kept])
     weight = np.array([len(by_dt[d]) for d in kept], dtype=float)
@@ -310,7 +320,7 @@ def _fit_decay(
             return (
                 ClassPrior(tau_days=round(tau, 2), ceiling=round(ceiling, 4)),
                 True,
-                note,
+                note + floored_note,
                 round(rmse, 4),
             )
         note = "no decay across temporal baselines; prior tau kept, ceiling fitted"
@@ -344,7 +354,7 @@ def _fit_decay(
     return (
         ClassPrior(tau_days=round(tau, 2), ceiling=round(ceiling, 4)),
         False,
-        note,
+        note + floored_note,
         round(rmse, 4),
     )
 

@@ -235,7 +235,7 @@ def search_gunw_pairs(
             start=start.isoformat(),
             # A bare date parses as that day's midnight, which would leave out
             # every granule acquired on the end date itself.
-            end=f"{end.isoformat()}T23:59:59Z",
+            end=f"{_as_date(end).isoformat()}T23:59:59Z",
             maxResults=max_results,
         )
         # asf_search logs a failed CMR page and returns what it has; a short
@@ -256,6 +256,11 @@ def search_gunw_pairs(
             end,
         )
     return sorted(pairs, key=lambda p: (p.frame_key, p.reference_start))
+
+
+def _as_date(value: date) -> date:
+    """A datetime is a date too; keep only its calendar day for the bound."""
+    return value.date() if isinstance(value, datetime) else value
 
 
 def _with_retry(op, attempts: int = 3, base_delay_s: float = 2.0):

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import numpy as np
 import pytest
@@ -224,9 +224,11 @@ def test_dem_mismatch_excludes_the_pair_and_records_the_reason(tmp_path, aoi):
     assert stack.coherence.sizes["time"] == 1
     assert stack.dataset.attrs["granule_ids"] == ["pair-0"]
     disqualified = json.loads(stack.dataset.attrs["disqualified_pairs"])
-    assert [d["granule_id"] for d in disqualified] == ["pair-1", "pair-2"]
+    assert [d["granule_id"] for d in disqualified] == ["pair-1"]
     assert "dem-mismatch" in disqualified[0]["reason"]
-    assert "longest unbroken run" in disqualified[1]["reason"]
+    # The good pair left out to keep the run unbroken is not called a defect.
+    excluded = json.loads(stack.dataset.attrs["excluded_pairs"])
+    assert [d["granule_id"] for d in excluded] == ["pair-2"]
 
 
 def test_kilometre_baseline_excludes_the_pair_as_a_defect(tmp_path, aoi):
@@ -306,3 +308,67 @@ def test_a_reprocessed_granule_at_the_same_midpoint_is_refused(tmp_path, aoi):
     reprocessed = [pairs[0], dataclasses.replace(pairs[1], granule_id="pair-1-v2"), pairs[2]]
     with pytest.raises(ValueError, match="other granules at the same midpoints"):
         CoherenceStack.build(aoi, reprocessed, store, cache_dir=cache)
+
+
+def test_a_partial_resume_refuses_a_reprocessed_granule_in_the_written_part(tmp_path, aoi):
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}])
+    store = tmp_path / "stack.zarr"
+    CoherenceStack.build(aoi, pairs[:2], store, cache_dir=cache)
+    reprocessed = [dataclasses.replace(pairs[0], granule_id="pair-0-v2"), *pairs[1:]]
+    with pytest.raises(ValueError, match="other granules at the same midpoints"):
+        CoherenceStack.build(aoi, reprocessed, store, cache_dir=cache)
+
+
+def test_a_marker_from_before_complete_existed_is_finished_not_trusted(tmp_path, aoi):
+    from understory_core.stack import _marker_path
+
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}])
+    store = tmp_path / "stack.zarr"
+    CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    marker = json.loads(_marker_path(store).read_text())
+    del marker["complete"], marker["poisoned"]
+    _marker_path(store).write_text(json.dumps(marker))
+
+    CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    assert json.loads(_marker_path(store).read_text())["complete"] is True
+
+
+def test_a_resume_keeps_the_run_the_store_already_started():
+    from understory_core.stack import _run_to_keep
+
+    windows = [(1, 13), (13, 25), (25, 37), (49, 61), (61, 73), (73, 85), (85, 97)]
+    pairs = [
+        GunwPair(
+            granule_id=f"p{i}",
+            track=99,
+            frame=75,
+            flight_direction="DESCENDING",
+            reference_start=datetime(2026, 1, 1) + timedelta(days=a - 1),
+            secondary_start=datetime(2026, 1, 1) + timedelta(days=b - 1),
+            url="https://example.invalid/x.h5",
+            s3_url=None,
+            calibration_tier="provisional",
+        )
+        for i, (a, b) in enumerate(windows)
+    ]
+    assert [p.granule_id for p in _run_to_keep(pairs, None)] == ["p3", "p4", "p5", "p6"]
+    marker = {"midpoints": [str(pairs[0].midpoint)]}
+    assert [p.granule_id for p in _run_to_keep(pairs, marker)] == ["p0", "p1", "p2"]
+
+
+def test_effective_looks_reads_a_water_mask_stored_as_x_then_y(tmp_path, aoi):
+    """The mask is put in the stack's own (y, x) order before indexing."""
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}], rows=60, cols=60)
+    stack = CoherenceStack.build(aoi, pairs, tmp_path / "stack.zarr", cache_dir=cache)
+    shape = stack.coherence.shape
+    values = stack.coherence.values.copy()
+    water = np.zeros(shape[1:], dtype=bool)
+    water[:20, :] = True  # not symmetric, so a transposed read would miss it
+    for t in range(shape[0]):
+        values[t][water] = simulate_zero_coherence_magnitudes(8, int(water.sum()), seed=t)
+    painted = CoherenceStack(stack.dataset.assign(coherence=(stack.coherence.dims, values)), aoi)
+    mask = xr.DataArray(
+        water, dims=("y", "x"), coords={"y": stack.coherence["y"], "x": stack.coherence["x"]}
+    )
+    flipped = painted.with_effective_looks(mask.transpose("x", "y"))
+    assert flipped.dataset.attrs["looks_effective"] == pytest.approx(8, rel=0.1)

@@ -115,7 +115,7 @@ class CoherenceStack:
 
         cache = Path(cache_dir) if cache_dir else Path("data/scratch/granules")
         ordered = sorted(dedupe_pairs(pairs), key=lambda pair: pair.midpoint)
-        was_one_chain = len(consecutive_runs(ordered)) == 1
+        runs_before = len(consecutive_runs(ordered))
         ordered, geometries, disqualifications = _screen_pair_geometry(
             ordered,
             cache,
@@ -127,28 +127,26 @@ class CoherenceStack:
             raise GeometryDefectError(
                 f"every pair is disqualified on its geometry: {disqualifications}"
             )
-        if was_one_chain and len(consecutive_runs(ordered)) > 1:
-            # A pair dropped from the middle of an unbroken run leaves a
-            # 24-day hole the rolling baseline would average across. Keep the
-            # longest surviving chain, so the stack stays a 12-day series.
-            survivors = longest_run(ordered)
+        excluded: list[dict[str, str]] = []
+        if len(consecutive_runs(ordered)) > runs_before:
+            # Screening dropped a pair from inside a run, leaving a 24-day hole
+            # the rolling baseline would average across. Keep one unbroken run:
+            # the one an existing store already started, else the longest.
+            survivors = _run_to_keep(ordered, _read_marker(Path(store)))
             logger.warning(
-                "geometry screening broke the pair chain; stacking the longest unbroken "
-                "run of %d of %d surviving pairs",
+                "geometry screening broke the pair chain; stacking one unbroken run of "
+                "%d of %d surviving pairs",
                 len(survivors),
                 len(ordered),
             )
             kept = {pair.granule_id for pair in survivors}
-            disqualifications = [
-                *disqualifications,
-                *(
-                    {
-                        "granule_id": pair.granule_id,
-                        "reason": "outside the longest unbroken run after geometry screening",
-                    }
-                    for pair in ordered
-                    if pair.granule_id not in kept
-                ),
+            excluded = [
+                {
+                    "granule_id": pair.granule_id,
+                    "reason": "outside the unbroken run kept after geometry screening",
+                }
+                for pair in ordered
+                if pair.granule_id not in kept
             ]
             ordered = survivors
         midpoints = cast("list[pd.Timestamp]", [pd.Timestamp(pair.midpoint) for pair in ordered])
@@ -168,17 +166,20 @@ class CoherenceStack:
             "frequency": frequency,
         }
         committed = _resume_point(store_path, midpoints, frame_key, tier, layer)
-        if committed == len(ordered):
-            marker = _read_marker(store_path) or {}
+        if committed > 0:
             _, stored_attrs = _grid_and_attrs_of(store_path)
-            stored_ids = list(stored_attrs.get("granule_ids") or [])
-            wanted_ids = [pair.granule_id for pair in ordered]
-            if stored_ids and stored_ids != wanted_ids:
+            stored_ids = list(stored_attrs.get("granule_ids") or [])[:committed]
+            wanted_ids = [pair.granule_id for pair in ordered[:committed]]
+            if stored_ids != wanted_ids:
                 raise ValueError(
                     f"stack store {store_path} holds other granules at the same midpoints "
                     "(a reprocessed granule?); delete it and rebuild"
                 )
-            if marker.get("complete", True):
+        if committed == len(ordered):
+            marker = _read_marker(store_path) or {}
+            # A marker written before "complete" existed cannot vouch that the
+            # final screen ran; finishing again is harmless on a done store.
+            if marker.get("complete") is True:
                 logger.info("stack already complete at %s (%d timesteps)", store_path, committed)
                 return cls.open(store_path, aoi)
             # Every timestep is in, but the run stopped before the final
@@ -218,6 +219,7 @@ class CoherenceStack:
                 "polarization": polarization.upper(),
                 "frequency": frequency,
                 "granule_ids": [pair.granule_id for pair in ordered],
+                "excluded_pairs": json.dumps(excluded),
                 **_provenance_attrs(ordered, geometries, disqualifications),
             }
         )
@@ -308,7 +310,9 @@ class CoherenceStack:
         persisted into the stack on disk so downstream products inherit it.
         """
         aligned = water_mask.astype(bool).reindex_like(self.coherence.isel(time=0), method=None)
-        mask = np.asarray(aligned.fillna(False).values, dtype=bool)
+        # Positional indexing below, so put the mask in the stack's own order.
+        frame_dims = self.coherence.isel(time=0).dims
+        mask = np.asarray(aligned.fillna(False).transpose(*frame_dims).values, dtype=bool)
         # One timestep at a time: a year of one frame does not fit in memory,
         # and only the water pixels are needed.
         pieces = []
@@ -330,6 +334,23 @@ class CoherenceStack:
         if store is not None:
             _update_stack_attrs(Path(store), dataset.attrs)
         return CoherenceStack(dataset, self.aoi)
+
+
+def _run_to_keep(pairs: list[GunwPair], marker: dict | None) -> list[GunwPair]:
+    """The unbroken run to stack after screening split the pair chain.
+
+    An existing store pins it: the run holding the first midpoint already
+    written, so a resume keeps extending what is on disk even when more
+    cached granules change which run is longest. Otherwise the longest.
+    """
+    runs = consecutive_runs(pairs)
+    written = (marker or {}).get("midpoints") or []
+    if written:
+        first = pd.Timestamp(written[0])
+        for run in runs:
+            if any(pd.Timestamp(pair.midpoint) == first for pair in run):
+                return run
+    return longest_run(pairs)
 
 
 def _finish_build(

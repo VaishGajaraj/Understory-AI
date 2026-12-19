@@ -428,3 +428,8 @@ def test_an_incomplete_search_is_retried_and_the_end_date_is_inclusive(monkeypat
     search_gunw_pairs(aoi, date(2026, 7, 3), date(2026, 8, 8))
     assert len(seen) == 2
     assert seen[0]["end"] == "2026-08-08T23:59:59Z"
+    # A datetime is a date too; only its day goes into the bound.
+    seen.clear()
+    answers[0] = _Results([], complete=True)
+    search_gunw_pairs(aoi, date(2026, 7, 3), datetime(2026, 8, 8, 6, 30))
+    assert seen[0]["end"] == "2026-08-08T23:59:59Z"
