@@ -56,3 +56,16 @@ def test_best_and_prediction_and_table():
     assert [x["held"] for x in out["(c)"]] == [True, True]
     table = render_table([peten, mosq])
     assert "| Petén, Guatemala | 0.70 / 0.60 | 0.60 / 0.60 | 1.50 (1.00) | 0.30 (0.10) |" in table
+
+
+def test_committed_doc_table_matches_committed_results():
+    import json
+    from pathlib import Path
+
+    from understory_core.radar_contrast import TABLE_END, TABLE_START
+
+    root = Path(__file__).resolve().parents[3]
+    rows = json.loads((root / "results/public-coherence/radar-contrast.json").read_text())["sites"]
+    doc = (root / "docs/CLEARING_PATCHES.md").read_text()
+    inside = doc[doc.index(TABLE_START) + len(TABLE_START) : doc.index(TABLE_END)].strip()
+    assert inside == render_table(rows)

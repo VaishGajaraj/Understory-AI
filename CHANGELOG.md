@@ -7,6 +7,15 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Radar contrast of large and lone clearings.** `understory-radar-contrast`
+  ranks each 2020 clearing cell's coherence and VH drop among the site's
+  forest. Petén's large clearings stand out less than Mosquitia's (best
+  season 0.75 against 0.92 in coherence) and less than Petén's own lone
+  cleared cells, in every season and both signals; only Riau shows a
+  similar reversal. Petén's forest does not lose backscatter in spring
+  (it rises 0.64 dB), so that committed prediction failed. Added to
+  `docs/CLEARING_PATCHES.md`.
+
 - **Is Petén's miss about timing? No.** `understory-clearing-timing` uses
   the Sentinel-2 scene class to find when each large 2020 clearing first
   turns bare and stays bare, for found and missed patches. Hardly any large

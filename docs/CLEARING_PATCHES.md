@@ -194,6 +194,58 @@ candidates are the radar signal itself (how far coherence and VH
 backscatter move on a Petén clearing that greens up, compared with one at
 Mosquitia) and the forest and land use on each tile.
 
+## Does the radar signal separate Petén from Mosquitia?
+
+The watch flags a cell when its 12-day coherence or its VH backscatter
+drop from the December–February baseline ranks above almost all of the
+site's forest. The table gives, in each cell group's best season, the
+mean rank of its watched cells among the forest (0.5 is no different
+from forest, 1 is above all of it), for cells of large clearings (20+
+cells) and of lone cleared cells, and how the forest itself moved in
+spring.
+
+<!-- contrast-table:start -->
+| Site | Coherence rank, large / lone | VH-drop rank, large / lone | Forest spring VH drop, dB (IQR) | Forest spring coherence (IQR) |
+|---|---|---|---|---|
+| Petén, Guatemala | 0.75 / 0.78 | 0.76 / 0.86 | -0.64 (0.48) | 0.04 (0.03) |
+| Mosquitia, Honduras | 0.92 / 0.75 | 0.80 / 0.74 | 0.06 (0.44) | 0.05 (0.03) |
+| Pará, Brazil | 0.97 / 0.79 | 0.97 / 0.88 | -0.18 (0.29) | 0.04 (0.01) |
+| Chiquitania, Bolivia | 0.93 / 0.81 | 0.97 / 0.93 | -0.04 (0.40) | 0.05 (0.02) |
+| Riau, Indonesia | 0.80 / 0.80 | 0.39 / 0.58 | -0.09 (0.33) | 0.04 (0.02) |
+| Central Kalimantan, Indonesia | 0.96 / 0.78 | 0.82 / 0.54 | -0.05 (0.41) | 0.04 (0.03) |
+| Congo basin, DRC | – / 0.67 | – / 0.90 | -0.05 (0.38) | 0.04 (0.02) |
+| Oregon, USA | 0.97 / 0.87 | 0.83 / 0.78 | 0.09 (0.62) | 0.06 (0.03) |
+| Virginia, USA | 0.97 / 0.85 | 0.85 / 0.60 | 0.00 (0.51) | 0.06 (0.03) |
+| Georgia, USA | 0.87 / 0.76 | 0.67 / 0.59 | 0.41 (0.89) | 0.07 (0.04) |
+| Alberta, Canada | 0.97 / 0.92 | 0.85 / 0.72 | -2.12 (0.60) | 0.08 (0.03) |
+| Boreal Sweden | 0.96 / 0.88 | 0.84 / 0.74 | -0.03 (0.32) | 0.08 (0.03) |
+<!-- contrast-table:end -->
+
+**Petén's large clearings stand out less than Mosquitia's, and less than
+its own lone cleared cells.** In their best season, Petén's large-clearing
+cells rank 0.75 in coherence and 0.76 in VH drop, against 0.92 and 0.80 at
+Mosquitia. At Petén a lone cleared cell ranks higher than a cell of a large
+clearing in every season and in both signals (best season 0.78 and 0.86).
+Only Riau shows a similar reversal (VH drop 0.39 against 0.58). At the
+other tiles with large clearings, large-clearing cells rank higher than
+lone cells, as expected. So the radar sees Petén's big clearings as less
+unlike forest than its small ones; this is the signal behind the miss, and
+it matches the scene-class result that Petén's clearings rarely stay bare.
+
+**Petén's forest does not lose backscatter in spring.** The committed
+prediction that Petén's forest would show a larger spring VH drop than
+Mosquitia's failed: Petén's forest backscatter rose by a median 0.64 dB
+from winter to spring, while Mosquitia's barely moved. Whatever happens to
+Petén's forest in the dry season, it is not a drop that crowds out the
+clearings. The other two predictions: large clearings ranking lower at
+Petén than at Mosquitia held for both signals; Petén's best-season rank
+being below 0.75 for both signals failed narrowly (0.75 and 0.76).
+
+What a large Petén clearing is made of in 2020 (burned stems, fast
+pasture regrowth, or crops) cannot be told from these data. A season-by-
+season look at the clearings' own VH and coherence values, rather than
+their rank, is the next step.
+
 ## What this means for patch-based studies
 
 - Patch size from radar is usable for large clearings at nine of the
@@ -233,10 +285,12 @@ Mosquitia) and the forest and land use on each tile.
 ```
 uv run understory-clearing-patches --dir results/public-coherence
 uv run understory-clearing-timing --dir results/public-coherence
+uv run understory-radar-contrast --dir results/public-coherence
 ```
 
 The runs rewrite `results/public-coherence/clearing-patches.json`,
-`clearing-timing.json` and the two tables above. `--table-only` rewrites the table from the last run.
+`clearing-timing.json`, `radar-contrast.json` and the three tables above;
+each takes `--table-only` to rewrite its table from the last run.
 
 ## Sources
 
