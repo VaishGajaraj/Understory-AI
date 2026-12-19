@@ -8,10 +8,11 @@ import {
   plotQueue,
   renderPlotSheet,
   renderScreenQueue,
+  safeUrl,
   toneCounts,
   toneOf,
 } from './plot-screen'
-import { screenSummary } from './screen-app'
+import { sameOriginPath, screenSummary } from './screen-app'
 import { plotFeatures, screenBounds } from './screen-map'
 
 // Shape-only test objects in the screener's output format (no real plots).
@@ -99,7 +100,7 @@ describe('queue and tones', () => {
   const screen = parseScreen(
     collection([
       feature('10', 'no change seen in 2020'),
-      feature('2', 'loss dated 2021, change seen in 2020: check'),
+      feature('2', 'loss after 2020, change seen in 2020: check'),
       feature('1', 'change seen in 2020, no clear 2020 image: radar only'),
       outside('3'),
     ]),
@@ -120,6 +121,7 @@ describe('queue and tones', () => {
       radar: 1,
       change: 0,
       clear: 1,
+      mapOnly: 0,
       none: 1,
     })
     expect(plotQueue(screen.plots, 'all').map((p) => p.id)).toEqual(['2', '1', '10', '3'])
@@ -156,5 +158,46 @@ describe('map helpers', () => {
     const [w, s, e, n] = screenBounds([screen.plots[0] as never])
     expect(e - w).toBeGreaterThan(0)
     expect(n - s).toBeGreaterThan(0)
+  })
+})
+
+describe('safety and strictness', () => {
+  test('only http(s) source links become links', () => {
+    expect(safeUrl('https://example.org/a')).toBe('https://example.org/a')
+    expect(safeUrl('javascript:alert(1)')).toBeNull()
+    expect(safeUrl(undefined)).toBeNull()
+    const screen = parseScreen(
+      {
+        ...collection([feature('a', 'change seen in 2020')]),
+        properties: { sources: { x: { name: 'Bad', url: 'javascript:alert(1)' } } },
+      },
+      'x',
+    )
+    const sheet = renderPlotSheet(screen.plots[0] ?? null, screen.sources).value
+    expect(sheet).not.toContain('javascript:')
+    expect(sheet).toContain('Bad')
+  })
+
+  test('?screen= must stay on this server', () => {
+    const origin = 'http://127.0.0.1:5173'
+    expect(sameOriginPath('/data/scratch/screen/plots.geojson', origin)).toBe(
+      '/data/scratch/screen/plots.geojson',
+    )
+    expect(sameOriginPath('https://elsewhere.example/plots.geojson', origin)).toBeNull()
+    expect(sameOriginPath('//elsewhere.example/plots.geojson', origin)).toBeNull()
+  })
+
+  test('a screened status needs its facts', () => {
+    const { 'radar cells': _r, ...props } = feature('a', 'no change seen in 2020').properties
+    const bad = { ...feature('a', 'no change seen in 2020'), properties: props }
+    expect(() => parseScreen(collection([bad]), 'x')).toThrow('missing field "radar cells"')
+    const nullLoss = feature('b', 'no change seen in 2020', { 'Hansen loss 2020 ha': null })
+    expect(() => parseScreen(collection([nullLoss]), 'x')).toThrow('Hansen loss 2020 ha')
+  })
+
+  test('no watched forest is its own group, not "not screened"', () => {
+    const screen = parseScreen(collection([feature('a', 'no watched forest in the plot')]), 'x')
+    expect(toneCounts(screen.plots).mapOnly).toBe(1)
+    expect(screenSummary(screen)).toBe('1 plot · 1 loss map only')
   })
 })

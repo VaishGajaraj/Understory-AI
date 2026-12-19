@@ -15,9 +15,9 @@ import { type Raw, html } from './dom'
 export const LOSS_BANDS = ['2001-2019', '2020', '2021', '2022-2023'] as const
 export type LossBand = (typeof LOSS_BANDS)[number]
 
-/** The screener's statuses, in its order, grouped by what a reviewer does next. */
+/** The screener's statuses in the viewer's own urgency order (not the screener's), most urgent first. */
 export const STATUS_ORDER = [
-  'loss dated 2021, change seen in 2020: check',
+  'loss after 2020, change seen in 2020: check',
   'Hansen loss in 2020 or later, no radar change: check',
   'change seen in 2020, no clear 2020 image: radar only',
   'change seen in 2020',
@@ -29,15 +29,20 @@ export const STATUS_ORDER = [
 
 export type ScreenStatus = (typeof STATUS_ORDER)[number]
 
-export type StatusTone = 'check' | 'radar' | 'change' | 'clear' | 'none'
+const UNSCREENED: readonly ScreenStatus[] = [
+  'study tile could not be read',
+  'outside the screened tiles',
+]
+
+export type StatusTone = 'check' | 'radar' | 'change' | 'clear' | 'mapOnly' | 'none'
 
 const TONE: Record<ScreenStatus, StatusTone> = {
-  'loss dated 2021, change seen in 2020: check': 'check',
+  'loss after 2020, change seen in 2020: check': 'check',
   'Hansen loss in 2020 or later, no radar change: check': 'check',
   'change seen in 2020, no clear 2020 image: radar only': 'radar',
   'change seen in 2020': 'change',
   'no change seen in 2020': 'clear',
-  'no watched forest in the plot': 'none',
+  'no watched forest in the plot': 'mapOnly',
   'study tile could not be read': 'none',
   'outside the screened tiles': 'none',
 }
@@ -47,6 +52,7 @@ export const TONE_COLOR: Record<StatusTone, string> = {
   radar: '#e8a33d',
   change: '#d9c46a',
   clear: '#57b87b',
+  mapOnly: '#7fa7c9',
   none: '#8fa396',
 }
 
@@ -55,6 +61,7 @@ export const TONE_LABEL: Record<StatusTone, string> = {
   radar: 'Radar only',
   change: 'Change seen',
   clear: 'No change',
+  mapOnly: 'Loss map only',
   none: 'Not screened',
 }
 
@@ -121,7 +128,9 @@ export function parseScreen(json: unknown, source: string): PlotScreen {
     const id = isStr(props.plot) ? props.plot : String(feature.id ?? `feature ${i + 1}`)
     if (!feature.geometry) throw new DataError(`plot ${id}: no geometry`)
     const status = field(props, 'status', id, isStatus)
-    const screened = props['Hansen loss 2020 ha'] !== null && 'Hansen loss 2020 ha' in props
+    // Every status but these two comes from a screen, so its facts are required.
+    const screened = !UNSCREENED.includes(status)
+    const get = screened ? field : screenedField
     const loss = screened
       ? (Object.fromEntries(
           LOSS_BANDS.map((band) => [band, field(props, `Hansen loss ${band} ha`, id, isNum)]),
@@ -134,18 +143,13 @@ export function parseScreen(json: unknown, source: string): PlotScreen {
       site: field(props, 'site', id, isStrOrNull),
       geometryType: field(props, 'geometry', id, isStr),
       areaHa: field(props, 'area ha', id, isNumOrNull),
-      radarCells: screenedField(props, 'radar cells', id, isNumOrNull),
-      watchedCells: screenedField(props, 'watched forest cells', id, isNumOrNull),
-      flaggedCells: screenedField(props, 'flagged cells', id, isNumOrNull),
-      firstAlert: screenedField(props, 'first 2020 alert', id, isStrOrNull),
-      clearLook: screenedField(
-        props,
-        'clear Sentinel-2 look by 31 December 2020',
-        id,
-        isBoolOrNull,
-      ),
+      radarCells: get(props, 'radar cells', id, isNumOrNull),
+      watchedCells: get(props, 'watched forest cells', id, isNumOrNull),
+      flaggedCells: get(props, 'flagged cells', id, isNumOrNull),
+      firstAlert: get(props, 'first 2020 alert', id, isStrOrNull),
+      clearLook: get(props, 'clear Sentinel-2 look by 31 December 2020', id, isBoolOrNull),
       loss,
-      lossAfter2020: screenedField(props, 'Hansen loss after 2020', id, isBoolOrNull),
+      lossAfter2020: get(props, 'Hansen loss after 2020', id, isBoolOrNull),
       reason: screenedField(props, 'reason', id, isStrOrNull),
     }
   })
@@ -171,6 +175,7 @@ export function toneCounts(plots: ScreenedPlot[]): Record<ToneFilter, number> {
     radar: 0,
     change: 0,
     clear: 0,
+    mapOnly: 0,
     none: 0,
   }
   for (const plot of plots) out[toneOf(plot.status)] += 1
@@ -188,6 +193,17 @@ export function plotQueue(plots: ScreenedPlot[], filter: ToneFilter): ScreenedPl
     )
 }
 
+/** Only http(s) links from a loaded file become links; anything else is shown as text. */
+export function safeUrl(value: string | undefined): string | null {
+  if (!value) return null
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
 function ha(value: number | null): string {
   return value === null ? '–' : `${value.toFixed(2)} ha`
 }
@@ -202,11 +218,11 @@ export function renderScreenQueue(
   selectedId: string | null,
 ): Raw {
   const counts = toneCounts(plots)
-  const tones: ToneFilter[] = ['all', 'check', 'radar', 'change', 'clear', 'none']
+  const tones: ToneFilter[] = ['all', 'check', 'radar', 'change', 'clear', 'mapOnly', 'none']
   const queue = plotQueue(plots, filter)
   return html`
     <div class="queue-head">
-      <div class="queue-head-row"><span class="queue-count">${plots.length} plots</span></div>
+      <div class="queue-head-row"><span class="queue-count">${plots.length} ${plots.length === 1 ? 'plot' : 'plots'}</span></div>
       <div class="tone-filters">
         ${tones.map(
           (tone) => html`
@@ -223,7 +239,7 @@ export function renderScreenQueue(
         )}
       </div>
     </div>
-    <div class="queue-list">
+    <div class="queue-list screen-list">
       ${
         queue.length === 0
           ? html`<div class="queue-empty">No plots with this status.</div>`
@@ -258,6 +274,8 @@ export function nextStep(status: ScreenStatus): string {
       return 'Radar saw change in 2020 and a clear image exists. Check the 2020 image before deciding.'
     case 'clear':
       return 'No change seen in 2020 and no Hansen loss in 2020 or later.'
+    case 'mapOnly':
+      return 'The radar does not watch this ground (under 70 % canopy in 2000, or cleared before 2020). The loss map shows no loss in 2020 or later; rely on it and your usual checks.'
     default:
       return 'This plot was not screened. Use your usual checks.'
   }
@@ -319,7 +337,10 @@ export function renderPlotSheet(plot: ScreenedPlot | null, sources: PlotScreen['
         : ''
     }
     <div class="sheet-sources">
-      Sources: ${sources.map((s, i) => html`${i ? ' · ' : ''}${s.url ? html`<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>` : s.name}`)}
+      Sources: ${sources.map((s, i) => {
+        const url = safeUrl(s.url)
+        return html`${i ? ' · ' : ''}${url ? html`<a href="${url}" target="_blank" rel="noopener noreferrer">${s.name}</a>` : s.name}`
+      })}
     </div>
   `
 }

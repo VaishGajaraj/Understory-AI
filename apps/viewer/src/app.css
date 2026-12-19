@@ -1162,11 +1162,9 @@ button.legend-item {
   flex: none;
 }
 
-button.queue-row {
+.screen-list button.queue-row {
   width: 100%;
   text-align: left;
-  border: 0;
-  background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;

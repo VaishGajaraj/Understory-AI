@@ -91,6 +91,7 @@ def test_classify_follows_the_pilot_statuses():
     assert classify(-1, False, loss21) == LOSS_NO_RADAR
     assert classify(-1, False, {**NO_LOSS, "2020": 0.3}) == LOSS_NO_RADAR
     assert classify(-1, False, {**NO_LOSS, "2001-2019": 2.0}) == NO_CHANGE
+    assert classify(0, True, {**NO_LOSS, "2022-2023": 1.2}) == CHECK
     assert classify(2, True, loss21) == CHECK
     assert classify(0, False, NO_LOSS) == RADAR_ONLY
     assert classify(1, True, NO_LOSS) == CHANGE
@@ -218,3 +219,15 @@ def test_geojson_carries_each_plot_outline_and_flat_sheet():
     assert out["features"][1]["geometry"]["type"] == "Point"
     assert OUTSIDE in out["properties"]["statuses"]
     json.dumps(out)
+
+
+def test_no_forest_plot_with_later_loss_is_a_check():
+    facts = {
+        "radar cells": 2,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "season": -1,
+        "clear look": False,
+    }
+    row = sheet(Plot("x", Point(0, 0)), PARA, facts, {**NO_LOSS, "2021": 3.0})
+    assert row["status"] == LOSS_NO_RADAR

@@ -50,9 +50,10 @@ export function screenBounds(plots: ScreenedPlot[]): [number, number, number, nu
 export function createScreenMap(
   container: HTMLElement,
   plots: ScreenedPlot[],
+  initialId: string | null,
   onSelect: (id: string) => void,
 ): ScreenMap {
-  let selectedId: string | null = null
+  let selectedId: string | null = initialId
   const bounds = screenBounds(plots)
   const map = new MapLibreMap({
     container,
@@ -128,11 +129,13 @@ export function createScreenMap(
 
   return {
     update(id) {
+      const changed = id !== selectedId
       selectedId = id
       const source = map.getSource('plots') as GeoJSONSource | undefined
       source?.setData(plotFeatures(plots, selectedId))
+      // Move the map only when the selection moves, so a filter click keeps the view.
       const plot = plots.find((p) => p.id === id)
-      if (plot) map.fitBounds(screenBounds([plot]), { padding: 80, maxZoom: 15 })
+      if (changed && plot) map.fitBounds(screenBounds([plot]), { padding: 80, maxZoom: 15 })
     },
     resize() {
       map.resize()

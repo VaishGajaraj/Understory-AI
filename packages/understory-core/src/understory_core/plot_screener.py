@@ -41,7 +41,7 @@ from understory_core.public_coherence import Site
 
 NO_CHANGE = "no change seen in 2020"
 CHANGE = "change seen in 2020"
-CHECK = "loss dated 2021, change seen in 2020: check"
+CHECK = "loss after 2020, change seen in 2020: check"
 RADAR_ONLY = "change seen in 2020, no clear 2020 image: radar only"
 NO_FOREST = "no watched forest in the plot"
 LOSS_NO_RADAR = "Hansen loss in 2020 or later, no radar change: check"
@@ -205,7 +205,7 @@ def classify(season: int, clear_look: bool, loss: dict[str, float]) -> str:
         if loss.get("2020", 0.0) + loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
             return LOSS_NO_RADAR
         return NO_CHANGE
-    if loss.get("2021", 0.0) > 0:
+    if loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
         return CHECK
     if not clear_look:
         return RADAR_ONLY
@@ -258,7 +258,9 @@ def sheet(plot: Plot, site: Site | None, facts: dict[str, Any] | None, loss: dic
         }
     )
     if facts["watched forest cells"] == 0:
-        row["status"] = NO_FOREST
+        # No radar here, so the loss map alone decides whether it needs a look.
+        later = loss["2020"] + loss["2021"] + loss["2022-2023"]
+        row["status"] = LOSS_NO_RADAR if later > 0 else NO_FOREST
     else:
         row["status"] = classify(season, facts["clear look"], loss)
     return row
@@ -344,7 +346,7 @@ def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
 
 
 def flat_row(row: dict[str, Any]) -> dict[str, Any]:
-    """A sheet with its loss bands as their own keys, for CSV and GeoJSON properties."""
+    """A sheet with its loss bands as their own keys (the GeoJSON properties)."""
     out = {k: v for k, v in row.items() if k != "Hansen loss ha"}
     loss = row.get("Hansen loss ha")
     for band in LOSS_BANDS:

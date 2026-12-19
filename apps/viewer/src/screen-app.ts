@@ -16,8 +16,26 @@ import {
 } from './plot-screen'
 import { type ScreenMap, createScreenMap } from './screen-map'
 
-export async function bootstrapScreen(root: HTMLElement, source: string): Promise<void> {
+/**
+ * Only a path on this server: the viewer serves the repository's own output,
+ * and a screen file from elsewhere could carry links the reviewer did not expect.
+ */
+export function sameOriginPath(source: string, origin: string): string | null {
+  try {
+    const url = new URL(source, origin)
+    return url.origin === origin ? `${url.pathname}${url.search}` : null
+  } catch {
+    return null
+  }
+}
+
+export async function bootstrapScreen(root: HTMLElement, requested: string): Promise<void> {
   let screen: PlotScreen
+  const source = sameOriginPath(requested, window.location.origin)
+  if (!source) {
+    setHtml(root, screenFatal(new DataError('?screen= must be a path on this server'), requested))
+    return
+  }
   try {
     const response = await fetch(source)
     if (!response.ok) throw new DataError(`${source}: HTTP ${response.status}`)
@@ -37,8 +55,9 @@ function screenFatal(error: unknown, source: string): Raw {
       <div class="fatal-message">${message}</div>
       <div class="fatal-hint">
         The viewer only renders files the screener wrote. Produce one with
-        <code>uv run understory-screen-plots plots.geojson --out screen/</code> and open
-        <code>?screen=/screen/plots.geojson</code>. Tried: <code>${source}</code>.
+        <code>uv run understory-screen-plots plots.geojson --out data/scratch/screen</code>
+        and open <code>?screen=/data/scratch/screen/plots.geojson</code>. Tried:
+        <code>${source}</code>. Tried: <code>${source}</code>.
       </div>
     </div>
   `
@@ -46,9 +65,10 @@ function screenFatal(error: unknown, source: string): Raw {
 
 export function screenSummary(screen: PlotScreen): string {
   const counts = toneCounts(screen.plots)
-  const parts = [`${counts.all} plots`]
+  const parts = [`${counts.all} ${counts.all === 1 ? 'plot' : 'plots'}`]
   if (counts.check) parts.push(`${counts.check} to check first`)
   if (counts.radar) parts.push(`${counts.radar} radar only`)
+  if (counts.mapOnly) parts.push(`${counts.mapOnly} loss map only`)
   if (counts.none) parts.push(`${counts.none} not screened`)
   return parts.join(' · ')
 }
@@ -123,7 +143,7 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   })
 
   render()
-  map = createScreenMap(mapEl, screen.plots, (id) => {
+  map = createScreenMap(mapEl, screen.plots, selectedId, (id) => {
     selectedId = id
     render()
   })
