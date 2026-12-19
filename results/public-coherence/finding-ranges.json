@@ -30,8 +30,8 @@
   "tally": {
     "watch every season, coherence": {
       "held": 4,
-      "reversed": 1,
-      "open": 7
+      "reversed": 3,
+      "open": 5
     },
     "backscatter instead of coherence": {
       "held": 5,
@@ -44,9 +44,9 @@
       "open": 5
     },
     "add coherence to backscatter": {
-      "held": 8,
+      "held": 9,
       "reversed": 1,
-      "open": 3
+      "open": 2
     }
   },
   "sites": [
@@ -55,40 +55,40 @@
       "n cleared": 23318,
       "n stable forest": 746400,
       "recall at 1 %": {
-        "coherence year-end": 0.8135,
-        "coherence watch": 0.8253,
+        "coherence year-end": 0.8587,
+        "coherence watch": 0.8288,
         "vh-drop watch": 0.892,
         "both watch": 0.9157
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.0118,
+          "gain": -0.0299,
           "range": [
-            -0.0477,
-            0.0235
+            -0.0441,
+            -0.0132
           ],
-          "verdict": "open"
+          "verdict": "reversed"
         },
         "backscatter instead of coherence": {
-          "gain": 0.0667,
+          "gain": 0.0632,
           "range": [
-            0.0435,
-            0.0878
+            0.039,
+            0.0844
           ],
           "verdict": "held"
         },
         "add backscatter to coherence": {
-          "gain": 0.0904,
+          "gain": 0.0869,
           "range": [
-            0.0677,
-            0.1106
+            0.0645,
+            0.1073
           ],
           "verdict": "held"
         },
         "add coherence to backscatter": {
           "gain": 0.0237,
           "range": [
-            0.0152,
+            0.0157,
             0.0336
           ],
           "verdict": "held"
@@ -100,41 +100,41 @@
       "n cleared": 9702,
       "n stable forest": 521420,
       "recall at 1 %": {
-        "coherence year-end": 0.6932,
-        "coherence watch": 0.6639,
+        "coherence year-end": 0.7192,
+        "coherence watch": 0.6697,
         "vh-drop watch": 0.3371,
-        "both watch": 0.6027
+        "both watch": 0.6179
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": -0.0293,
+          "gain": -0.0495,
           "range": [
-            -0.0523,
-            0.0068
+            -0.06,
+            -0.0293
           ],
-          "verdict": "open"
+          "verdict": "reversed"
         },
         "backscatter instead of coherence": {
-          "gain": -0.3268,
+          "gain": -0.3326,
           "range": [
-            -0.3878,
-            -0.2808
+            -0.3921,
+            -0.2844
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": -0.0612,
+          "gain": -0.0518,
           "range": [
-            -0.0954,
-            -0.0248
+            -0.0971,
+            -0.0264
           ],
           "verdict": "reversed"
         },
         "add coherence to backscatter": {
-          "gain": 0.2656,
+          "gain": 0.2808,
           "range": [
-            0.2283,
-            0.3105
+            0.2294,
+            0.3113
           ],
           "verdict": "held"
         }
@@ -145,40 +145,40 @@
       "n cleared": 7960,
       "n stable forest": 443776,
       "recall at 1 %": {
-        "coherence year-end": 0.6236,
-        "coherence watch": 0.645,
+        "coherence year-end": 0.6605,
+        "coherence watch": 0.6472,
         "vh-drop watch": 0.567,
         "both watch": 0.6692
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.0214,
+          "gain": -0.0133,
           "range": [
-            -0.0266,
-            0.039
+            -0.0356,
+            0.0206
           ],
           "verdict": "open"
         },
         "backscatter instead of coherence": {
-          "gain": -0.078,
+          "gain": -0.0802,
           "range": [
-            -0.1378,
-            -0.0127
+            -0.1468,
+            -0.0221
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": 0.0242,
+          "gain": 0.022,
           "range": [
-            -0.0196,
-            0.0713
+            -0.0232,
+            0.0665
           ],
           "verdict": "open"
         },
         "add coherence to backscatter": {
           "gain": 0.1022,
           "range": [
-            0.0765,
+            0.0766,
             0.129
           ],
           "verdict": "held"
@@ -190,41 +190,41 @@
       "n cleared": 13402,
       "n stable forest": 138295,
       "recall at 1 %": {
-        "coherence year-end": 0.2841,
-        "coherence watch": 0.5675,
+        "coherence year-end": 0.3036,
+        "coherence watch": 0.5677,
         "vh-drop watch": 0.3596,
-        "both watch": 0.4287
+        "both watch": 0.4296
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.2834,
+          "gain": 0.2641,
           "range": [
-            0.1602,
-            0.3449
+            0.1642,
+            0.3357
           ],
           "verdict": "held"
         },
         "backscatter instead of coherence": {
-          "gain": -0.2079,
+          "gain": -0.2081,
           "range": [
-            -0.2958,
-            -0.0815
+            -0.3045,
+            -0.0891
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": -0.1388,
+          "gain": -0.1381,
           "range": [
-            -0.2107,
-            -0.0387
+            -0.2194,
+            -0.045
           ],
           "verdict": "reversed"
         },
         "add coherence to backscatter": {
-          "gain": 0.0691,
+          "gain": 0.07,
           "range": [
-            0.0284,
-            0.1123
+            0.0287,
+            0.1132
           ],
           "verdict": "held"
         }
@@ -235,33 +235,33 @@
       "n cleared": 8277,
       "n stable forest": 557214,
       "recall at 1 %": {
-        "coherence year-end": 0.5681,
-        "coherence watch": 0.5826,
+        "coherence year-end": 0.591,
+        "coherence watch": 0.5858,
         "vh-drop watch": 0.4729,
         "both watch": 0.5785
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.0145,
+          "gain": -0.0052,
           "range": [
-            -0.019,
-            0.043
+            -0.0187,
+            0.0236
           ],
           "verdict": "open"
         },
         "backscatter instead of coherence": {
-          "gain": -0.1097,
+          "gain": -0.1129,
           "range": [
-            -0.1663,
-            -0.0078
+            -0.1715,
+            -0.0087
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": -0.0041,
+          "gain": -0.0073,
           "range": [
-            -0.0362,
-            0.0508
+            -0.0416,
+            0.0436
           ],
           "verdict": "open"
         },
@@ -269,7 +269,7 @@
           "gain": 0.1056,
           "range": [
             0.0458,
-            0.146
+            0.1471
           ],
           "verdict": "held"
         }
@@ -280,43 +280,43 @@
       "n cleared": 2342,
       "n stable forest": 1167177,
       "recall at 1 %": {
-        "coherence year-end": 0.0529,
-        "coherence watch": 0.2178,
+        "coherence year-end": 0.0616,
+        "coherence watch": 0.2283,
         "vh-drop watch": 0.5888,
         "both watch": 0.6149
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.1649,
+          "gain": 0.1667,
           "range": [
-            0.135,
-            0.1882
+            0.1397,
+            0.1907
           ],
           "verdict": "held"
         },
         "backscatter instead of coherence": {
-          "gain": 0.371,
+          "gain": 0.3605,
           "range": [
-            0.318,
-            0.4394
+            0.3074,
+            0.4274
           ],
           "verdict": "held"
         },
         "add backscatter to coherence": {
-          "gain": 0.3971,
+          "gain": 0.3866,
           "range": [
-            0.354,
-            0.4464
+            0.3446,
+            0.4361
           ],
           "verdict": "held"
         },
         "add coherence to backscatter": {
           "gain": 0.0261,
           "range": [
-            -0.0013,
+            0.0046,
             0.0441
           ],
-          "verdict": "open"
+          "verdict": "held"
         }
       }
     },
@@ -325,38 +325,38 @@
       "n cleared": 9982,
       "n stable forest": 808317,
       "recall at 1 %": {
-        "coherence year-end": 0.2518,
-        "coherence watch": 0.3398,
+        "coherence year-end": 0.2667,
+        "coherence watch": 0.3438,
         "vh-drop watch": 0.8067,
-        "both watch": 0.7952
+        "both watch": 0.7956
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.088,
+          "gain": 0.0771,
           "range": [
-            -0.006,
-            0.1969
+            -0.0265,
+            0.1826
           ],
           "verdict": "open"
         },
         "backscatter instead of coherence": {
-          "gain": 0.4669,
+          "gain": 0.4629,
           "range": [
-            0.3391,
-            0.5982
+            0.3314,
+            0.5931
           ],
           "verdict": "held"
         },
         "add backscatter to coherence": {
-          "gain": 0.4554,
+          "gain": 0.4518,
           "range": [
-            0.3347,
-            0.564
+            0.3329,
+            0.5618
           ],
           "verdict": "held"
         },
         "add coherence to backscatter": {
-          "gain": -0.0115,
+          "gain": -0.0111,
           "range": [
             -0.0412,
             0.0201
@@ -370,41 +370,41 @@
       "n cleared": 12194,
       "n stable forest": 437781,
       "recall at 1 %": {
-        "coherence year-end": 0.7044,
-        "coherence watch": 0.708,
+        "coherence year-end": 0.7388,
+        "coherence watch": 0.7216,
         "vh-drop watch": 0.4763,
-        "both watch": 0.7515
+        "both watch": 0.7527
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.0036,
+          "gain": -0.0172,
           "range": [
-            -0.0571,
-            0.0419
+            -0.0548,
+            0.0265
           ],
           "verdict": "open"
         },
         "backscatter instead of coherence": {
-          "gain": -0.2317,
+          "gain": -0.2453,
           "range": [
-            -0.357,
-            -0.1337
+            -0.3617,
+            -0.135
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": 0.0435,
+          "gain": 0.0311,
           "range": [
-            -0.0058,
-            0.0949
+            -0.0073,
+            0.0834
           ],
           "verdict": "open"
         },
         "add coherence to backscatter": {
-          "gain": 0.2752,
+          "gain": 0.2764,
           "range": [
-            0.2081,
-            0.3723
+            0.2106,
+            0.3726
           ],
           "verdict": "held"
         }
@@ -415,41 +415,41 @@
       "n cleared": 10966,
       "n stable forest": 382274,
       "recall at 1 %": {
-        "coherence year-end": 0.5282,
-        "coherence watch": 0.4477,
+        "coherence year-end": 0.5289,
+        "coherence watch": 0.4479,
         "vh-drop watch": 0.2976,
         "both watch": 0.4203
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": -0.0805,
+          "gain": -0.081,
           "range": [
-            -0.1183,
-            -0.0368
+            -0.12,
+            -0.0683
           ],
           "verdict": "reversed"
         },
         "backscatter instead of coherence": {
-          "gain": -0.1501,
+          "gain": -0.1503,
           "range": [
-            -0.1797,
-            -0.0892
+            -0.1841,
+            -0.0966
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": -0.0274,
+          "gain": -0.0276,
           "range": [
-            -0.0559,
-            0.0132
+            -0.058,
+            0.0107
           ],
           "verdict": "open"
         },
         "add coherence to backscatter": {
           "gain": 0.1227,
           "range": [
-            0.0887,
-            0.1449
+            0.0888,
+            0.145
           ],
           "verdict": "held"
         }
@@ -460,41 +460,41 @@
       "n cleared": 6635,
       "n stable forest": 155141,
       "recall at 1 %": {
-        "coherence year-end": 0.3827,
-        "coherence watch": 0.3887,
+        "coherence year-end": 0.3933,
+        "coherence watch": 0.3896,
         "vh-drop watch": 0.1822,
         "both watch": 0.3881
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.006,
+          "gain": -0.0037,
           "range": [
-            -0.0333,
-            0.0359
+            -0.0436,
+            0.0265
           ],
           "verdict": "open"
         },
         "backscatter instead of coherence": {
-          "gain": -0.2065,
+          "gain": -0.2074,
           "range": [
-            -0.2814,
-            -0.1048
+            -0.2869,
+            -0.1085
           ],
           "verdict": "reversed"
         },
         "add backscatter to coherence": {
-          "gain": -0.0006,
+          "gain": -0.0015,
           "range": [
-            -0.0566,
-            0.0571
+            -0.0676,
+            0.0518
           ],
           "verdict": "open"
         },
         "add coherence to backscatter": {
           "gain": 0.2059,
           "range": [
-            0.1325,
-            0.2555
+            0.1343,
+            0.2571
           ],
           "verdict": "held"
         }
@@ -505,41 +505,41 @@
       "n cleared": 10770,
       "n stable forest": 450356,
       "recall at 1 %": {
-        "coherence year-end": 0.1036,
-        "coherence watch": 0.2224,
+        "coherence year-end": 0.1129,
+        "coherence watch": 0.2394,
         "vh-drop watch": 0.3906,
         "both watch": 0.3951
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.1188,
+          "gain": 0.1265,
           "range": [
-            0.095,
-            0.1631
+            0.0927,
+            0.1567
           ],
           "verdict": "held"
         },
         "backscatter instead of coherence": {
-          "gain": 0.1682,
+          "gain": 0.1512,
           "range": [
-            0.1062,
-            0.2175
+            0.1045,
+            0.2115
           ],
           "verdict": "held"
         },
         "add backscatter to coherence": {
-          "gain": 0.1727,
+          "gain": 0.1557,
           "range": [
-            0.1292,
-            0.202
+            0.1233,
+            0.1929
           ],
           "verdict": "held"
         },
         "add coherence to backscatter": {
           "gain": 0.0045,
           "range": [
-            -0.026,
-            0.0378
+            -0.0251,
+            0.0391
           ],
           "verdict": "open"
         }
@@ -550,33 +550,33 @@
       "n cleared": 23346,
       "n stable forest": 502943,
       "recall at 1 %": {
-        "coherence year-end": 0.0435,
-        "coherence watch": 0.0938,
+        "coherence year-end": 0.0541,
+        "coherence watch": 0.1051,
         "vh-drop watch": 0.2613,
         "both watch": 0.1978
       },
       "choices": {
         "watch every season, coherence": {
-          "gain": 0.0503,
+          "gain": 0.051,
           "range": [
-            0.0287,
-            0.0843
+            0.0253,
+            0.0775
           ],
           "verdict": "held"
         },
         "backscatter instead of coherence": {
-          "gain": 0.1675,
+          "gain": 0.1562,
           "range": [
-            0.107,
-            0.232
+            0.1024,
+            0.2299
           ],
           "verdict": "held"
         },
         "add backscatter to coherence": {
-          "gain": 0.104,
+          "gain": 0.0927,
           "range": [
-            0.065,
-            0.1497
+            0.0634,
+            0.1477
           ],
           "verdict": "held"
         },
@@ -584,7 +584,7 @@
           "gain": -0.0635,
           "range": [
             -0.0874,
-            -0.0366
+            -0.0363
           ],
           "verdict": "reversed"
         }

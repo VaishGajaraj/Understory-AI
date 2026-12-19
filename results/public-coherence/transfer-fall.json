@@ -29,8 +29,8 @@
         "coherence": {
           "auc": 0.97,
           "local": {
-            "false_alarm_rate": 0.00949,
-            "recall": 0.8605
+            "false_alarm_rate": 0.01,
+            "recall": 0.8636
           },
           "carried": {
             "false_alarm_rate": 0.00054,
@@ -44,7 +44,7 @@
             "recall": 0.8024
           },
           "carried": {
-            "false_alarm_rate": 0.02106,
+            "false_alarm_rate": 0.02105,
             "recall": 0.8332
           }
         },
@@ -56,7 +56,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.0008,
-            "recall": 0.6992
+            "recall": 0.6991
           }
         }
       }
@@ -70,8 +70,8 @@
         "coherence": {
           "auc": 0.9697,
           "local": {
-            "false_alarm_rate": 0.00947,
-            "recall": 0.8604
+            "false_alarm_rate": 0.01,
+            "recall": 0.8635
           },
           "carried": {
             "false_alarm_rate": 0.00014,
@@ -112,8 +112,8 @@
         "coherence": {
           "auc": 0.9689,
           "local": {
-            "false_alarm_rate": 0.00959,
-            "recall": 0.8606
+            "false_alarm_rate": 0.01,
+            "recall": 0.863
           },
           "carried": {
             "false_alarm_rate": 0.00024,
@@ -153,12 +153,12 @@
         "coherence": {
           "auc": 0.9721,
           "local": {
-            "false_alarm_rate": 0.00993,
-            "recall": 0.7099
+            "false_alarm_rate": 0.01,
+            "recall": 0.7104
           },
           "carried": {
-            "false_alarm_rate": 0.22359,
-            "recall": 0.9681
+            "false_alarm_rate": 0.23534,
+            "recall": 0.9701
           }
         },
         "backscatter": {
@@ -194,12 +194,12 @@
         "coherence": {
           "auc": 0.9689,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.7741
+            "false_alarm_rate": 0.01,
+            "recall": 0.7747
           },
           "carried": {
-            "false_alarm_rate": 0.00127,
-            "recall": 0.4529
+            "false_alarm_rate": 0.00128,
+            "recall": 0.4531
           }
         },
         "backscatter": {
@@ -236,12 +236,12 @@
         "coherence": {
           "auc": 0.9221,
           "local": {
-            "false_alarm_rate": 0.00997,
-            "recall": 0.749
+            "false_alarm_rate": 0.01,
+            "recall": 0.7492
           },
           "carried": {
-            "false_alarm_rate": 0.00838,
-            "recall": 0.7355
+            "false_alarm_rate": 0.00839,
+            "recall": 0.7356
           }
         },
         "backscatter": {
@@ -277,11 +277,11 @@
         "coherence": {
           "auc": 0.9555,
           "local": {
-            "false_alarm_rate": 0.00991,
-            "recall": 0.6225
+            "false_alarm_rate": 0.01,
+            "recall": 0.623
           },
           "carried": {
-            "false_alarm_rate": 0.90269,
+            "false_alarm_rate": 0.90271,
             "recall": 0.9976
           }
         },
@@ -322,8 +322,8 @@
             "recall": 0.6808
           },
           "carried": {
-            "false_alarm_rate": 0.1842,
-            "recall": 0.9455
+            "false_alarm_rate": 0.18741,
+            "recall": 0.9459
           }
         },
         "backscatter": {
@@ -344,7 +344,7 @@
             "recall": 0.7465
           },
           "carried": {
-            "false_alarm_rate": 0.1208,
+            "false_alarm_rate": 0.12078,
             "recall": 0.9339
           }
         }
@@ -360,12 +360,12 @@
         "coherence": {
           "auc": 0.9629,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.7196
+            "false_alarm_rate": 0.01,
+            "recall": 0.7198
           },
           "carried": {
-            "false_alarm_rate": 0.20953,
-            "recall": 0.9482
+            "false_alarm_rate": 0.20974,
+            "recall": 0.9483
           }
         },
         "backscatter": {
@@ -383,10 +383,10 @@
           "auc": 0.9636,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.783
+            "recall": 0.7829
           },
           "carried": {
-            "false_alarm_rate": 0.2216,
+            "false_alarm_rate": 0.22159,
             "recall": 0.9509
           }
         }

@@ -5,6 +5,74 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 19, 2026, tied thresholds
+
+Scope: the studies that set their 1 % threshold outside the shared
+helpers. The base coherence study (sections 4.3–4.8), the backscatter
+fusion and transfer studies, and the block bootstrap flagged only cells
+strictly above the threshold. Coherence is stored in 0.01 steps, so many
+stable-forest cells tie at the threshold, and those cells were never
+flagged: the base study ran at 0.14–0.99 times its stated rate (Pará,
+September–November at 1 %: 0.39 %), which understated coherence's recall
+and overstated what the watches gain over it. All threshold-at-a-rate
+code now goes through one module, `understory_core.thresholds`: the
+threshold is the inverted-CDF quantile of the stable-forest sample, and
+cells tied at it are counted in the share that makes the rate exactly
+the target. A test checks that quantised scores run at the stated rate.
+Rerun from the public sources (GSSIC coherence and backscatter, Hansen
+loss year): the twelve per-site files, the cross-site summary, both
+transfer studies, the repeat-interval study, the block bootstrap and the
+finding ranges.
+
+- **Detection (section 4.3).** Recall at 1 %: Pará 81 % → 86 %, Oregon
+  69 % → 72 %, Virginia 62 % → 66 %; at 0.1 %: 62 %, 23 % → 26 %,
+  21 % → 23 %. June–August recall, 39–51 % → 45–54 %. The column
+  headers read "1 %" rather than "≤ 1 %", and the note that achieved
+  rates sat under the target is replaced by the tie rule.
+- **Partial clearing (section 4.4).** Every cell moves up 0–10 points
+  (5–15 % cleared in Pará, 12 % → 19 %); a cell under half cleared is
+  found 3 to 29 times more often than a stable-forest cell is flagged
+  (was 4 to 50, measured against the lower rates actually run).
+- **Fusion and transfer (sections 4.5, 4.6).** Pará's held-out coherence
+  recall, east half, 77 % → 79 %; the threshold carried from Pará flags
+  24 % of Oregon's stable forest (was 22 %). Other cells unchanged.
+- **Twelve forests (section 4.8, abstract findings 3 and 4).** Year-end
+  recall moves up 0–5 points (Pará 81 % → 86 %, Alberta 70 % → 74 %,
+  Congo basin 5 % → 6 %, Sweden unchanged at 53 %). Finding 3 reads
+  66–86 % (was 62–81 %), and "half to four-fifths" where clearing is
+  wholesale is now 53–86 %.
+- **Repeat interval (section 4.31, finding 32, summary item 17).** The
+  12-day column moves with section 4.8, so 6 days beats it by 7 points in
+  Pará (was 10) and 24 days by 3 in Virginia (was 5); a 24-day pair finds 4–36 points
+  less at eight sites (was 4–35 at nine), and τ's gain in Riau is 40 %
+  against 30 % (was 28 %, also in section 4.33).
+- **Block bootstrap (section 4.32, finding 33, summary item 18, the
+  design rules and section 6).** Coherence columns move with section
+  4.8; the watch's paired gain narrows in Pará (+4 to +13 → +4 to +8)
+  and Chiquitania (+41 to +65 → +37 to +63). The same six gains and two
+  losses exclude zero. Ranges from 9 km blocks are 2–17 times the naive
+  ones (was 2–16), and the naive ranges would have called Alberta's gain
+  and Central Kalimantan's loss real (was Virginia, Kalimantan and
+  Alberta).
+- **Finding ranges (section 4.36, findings 22 and 37, the design rules
+  and section 6).** This study scores with the bootstrap helper and was
+  missed by the previous entry's rerun; it now runs on the tie rule.
+  Watch recalls move by up to 2 points (Mosquitia's coherence watch
+  22 % → 24 %, Oregon's two-signal watch 60 % → 62 %). Two verdicts
+  change. Adding coherence to a backscatter watch now holds at nine
+  sites, not eight: the Congo basin's range is +0.5 to +4 (was 0 to +4).
+  Watching every season is now a clear loss in Pará (−4 to −1) and
+  Oregon (−6 to −3) as well as Sweden, and open at five sites, not
+  seven, because year-end coherence, the baseline it is compared with,
+  gained more from the tie rule than the watch did. A wrong single
+  signal costs 6–46 points (was 7–47).
+- **Still on a strict threshold.** Five map-making studies compare a
+  near-continuous watch score with a linear quantile (alert sorting,
+  loss area, clean-up choice's ring, alert growing, the patch filter).
+  Measured on their scores the rate falls short by at most 4 % of the
+  target and recall by at most 0.04 points, so they are left for a
+  later pass. The previous entry's list of eight is otherwise done.
+
 ## December 19, 2026, threshold review
 
 Scope: how the studies set a threshold from a sample of stable forest.

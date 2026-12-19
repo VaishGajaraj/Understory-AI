@@ -36,6 +36,8 @@ from understory_core.public_coherence import (
     read_gssic,
     read_hansen,
 )
+from understory_core.thresholds import calibrate as _calibrate
+from understory_core.thresholds import flagged_share
 
 TARGET_FALSE_ALARM_RATE = 0.01
 PATCH_SIDES = (5, 10, 20, 40, 80, 160)  # cells
@@ -51,34 +53,13 @@ TOLERANCE = (0.005, 0.02)  # realised false alarms within a factor of two of 1 %
 
 
 def calibrate(reference: np.ndarray, rate: float = TARGET_FALSE_ALARM_RATE) -> tuple[float, float]:
-    """Threshold and tie share from a stable-forest sample: flag above, and that share of ties.
-
-    The threshold is a value of the sample (the inverted-CDF quantile), so the
-    tie share makes the in-sample rate exact. Linear interpolation would put
-    the threshold between two values when the quantile falls between them,
-    leave no ties to share, and flag more than ``rate`` of a small sample (4 %
-    of 25 cells at 1 %). On large coherence samples, stored in 0.01 steps, the
-    quantile falls inside a run of ties and both give the same threshold.
-    """
-    if reference.size == 0:
-        raise ValueError("cannot set a threshold on an empty reference sample")
-    threshold = float(np.quantile(reference, 1 - rate, method="inverted_cdf"))
-    above = float((reference > threshold).mean())
-    tied = float((reference == threshold).mean())
-    share = 0.0 if tied == 0 else min(1.0, max(0.0, (rate - above) / tied))
-    return threshold, share
+    """Threshold and tie share at ``rate``; see ``understory_core.thresholds.calibrate``."""
+    return _calibrate(reference, rate)
 
 
 def rounded(value: float, places: int) -> float | None:
     """Rounded for a result file; None (JSON null) where the value is NaN, as over no cells."""
     return None if np.isnan(value) else round(value, places)
-
-
-def flagged_share(values: np.ndarray, threshold: float, share: float) -> float:
-    """Expected share of ``values`` flagged by a threshold with ties counted in proportion."""
-    if values.size == 0:
-        return float("nan")
-    return float((values > threshold).mean()) + share * float((values == threshold).mean())
 
 
 def patch_trials(
