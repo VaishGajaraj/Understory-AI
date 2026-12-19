@@ -159,6 +159,10 @@ polygons and writes `plots.md` (a summary table and one sheet per plot),
 uv run understory-screen-plots plots.geojson --out screen/
 ```
 
+`plots.geojson` in the same folder holds each plot's outline with its sheet;
+open it in the viewer (`apps/viewer`, `?screen=`) to review the plots on a
+map, most urgent first.
+
 Each sheet gives the plot's area, the Hansen loss inside it in four bands
 (2001-2019, 2020, 2021, 2022-2023) read at the map's own 30 m pixels, the
 radar cells it touches and how many are watched forest, the first 2020

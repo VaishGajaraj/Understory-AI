@@ -44,6 +44,27 @@ If a file is missing or a required field is absent, the app renders a failure pa
 and the field rather than a plausible-looking screen. Benchmark tooling that silently defaults a
 metric is broken tooling.
 
+## Review a plot screen
+
+The viewer also opens the output of `understory-screen-plots`, for a reviewer
+working through a buyer's plots:
+
+```sh
+uv run understory-screen-plots plots.geojson --out data/scratch/screen
+bun run --filter '@understory/viewer' dev
+# http://localhost:5173/?screen=/data/scratch/screen/plots.geojson
+```
+
+It shows the plots on the map coloured by what a reviewer should do next
+(check first, radar only, change seen, no change, not screened), a list that
+puts the plots to check first at the top with a filter per group, and the
+selected plot's sheet: its status, the next step in plain words, the radar and
+Sentinel-2 facts, and its Hansen loss by year band with loss after 2020 in red.
+A missing field in the file is an error naming the plot and the field.
+
+`data/scratch/` is ignored by git on purpose: a screen holds the buyer's own
+plot outlines, so keep it out of the repository.
+
 ## What the viewer computes itself
 
 - **Detection ↔ label matching** (`src/triage.ts`) mirrors `understory_detect.scoring.match_detections`:

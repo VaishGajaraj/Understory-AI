@@ -190,7 +190,7 @@ function setData(map: MapLibreMap, id: string, collection: FeatureCollection): v
   source?.setData(collection)
 }
 
-function baseStyle(): StyleSpecification {
+export function baseStyle(): StyleSpecification {
   return {
     version: 8,
     sources: {

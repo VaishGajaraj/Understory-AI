@@ -10,6 +10,7 @@ import { type Raw, html, setHtml } from './dom'
 import { downloadAlerts } from './export'
 import { type DetectionMap, createDetectionMap } from './map'
 import { renderReport } from './report-view'
+import { bootstrapScreen } from './screen-app'
 import {
   type QueueFilter,
   type QueueSort,
@@ -34,6 +35,11 @@ interface State {
 }
 
 export async function bootstrap(root: HTMLElement): Promise<void> {
+  const screen = new URLSearchParams(window.location.search).get('screen')
+  if (screen) {
+    await bootstrapScreen(root, screen)
+    return
+  }
   const sources = sourcesFromQuery(window.location.search)
   let loaded: LoadedBenchmark
   try {

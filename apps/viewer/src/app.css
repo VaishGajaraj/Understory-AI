@@ -1109,3 +1109,157 @@ button.legend-item {
   margin-top: 14px;
   line-height: 1.6;
 }
+
+/* Plot screen (?screen=) */
+
+.tone-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tone-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tone-filter.is-active {
+  border-color: var(--green-light);
+  color: var(--text);
+  background: rgba(111, 196, 141, 0.1);
+}
+
+.tone-filter:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tone-filter:focus-visible,
+.queue-row:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 2px;
+}
+
+.tone-n {
+  font-family: var(--mono);
+  color: var(--dim);
+}
+
+.tone-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+button.queue-row {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.status-pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.sheet-next {
+  margin: 10px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sheet-reason {
+  margin: 6px 0 0;
+  color: var(--amber);
+  font-size: 12px;
+}
+
+.sheet-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 14px 16px;
+  font-size: 12.5px;
+}
+
+.sheet-facts dt {
+  color: var(--dim);
+}
+
+.sheet-facts dd {
+  margin: 0;
+  font-family: var(--mono);
+  text-align: right;
+}
+
+.loss-bars {
+  margin: 8px 16px 14px;
+}
+
+.loss-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 64px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.loss-band {
+  font-family: var(--mono);
+  color: var(--dim);
+}
+
+.loss-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.loss-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--dim);
+}
+
+.loss-row.is-after .loss-bar > span {
+  background: var(--rejected);
+}
+
+.loss-row.is-after .loss-value {
+  color: var(--rejected);
+}
+
+.loss-value {
+  font-family: var(--mono);
+  text-align: right;
+}
+
+.sheet-sources {
+  margin: 0 16px 16px;
+  color: var(--dimmer);
+  font-size: 11px;
+  line-height: 1.5;
+}
