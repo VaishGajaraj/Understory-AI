@@ -48,10 +48,16 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
   const verdict = report.killCriteria
   const failed = verdict.criteria.filter((c) => c.status === 'FAIL').length
   const unknown = verdict.criteria.filter((c) => c.status === 'INSUFFICIENT_DATA').length
-  const notes = [
-    failed === 0 ? 'No kill condition met' : `${failed} kill condition met`,
-    unknown ? `${unknown} criterion lacks data — unknown is not dead` : null,
-  ].filter(Boolean)
+  const notes = verdict.synthetic
+    ? []
+    : [
+        failed === 0
+          ? 'No kill condition met'
+          : `${failed} kill ${failed === 1 ? 'condition' : 'conditions'} met`,
+        unknown
+          ? `${unknown} ${unknown === 1 ? 'criterion lacks' : 'criteria lack'} data — unknown is not dead`
+          : null,
+      ].filter(Boolean)
   return html`
     <div class="verdict ${verdict.alive ? '' : 'is-dead'}">
       <div class="verdict-dot"></div>
@@ -66,8 +72,7 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
           }
         </div>
         <div class="verdict-note">
-          ${notes.join(' · ')}.
-          ${
+          ${notes.length ? `${notes.join(' · ')}. ` : ''}          ${
             verdict.synthetic
               ? 'Synthetic benchmark: it cannot pass or fail a kill criterion; it only tests the scaffolding. '
               : ''
@@ -77,16 +82,23 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
       </div>
       <div class="spacer"></div>
       <div class="verdict-run">
-        ${
-          loaded.reportLastModified
-            ? `report written ${loaded.reportLastModified}`
-            : 'run timestamp not recorded in the report'
-        }<br />
+        ${runWhen(loaded)}<br />
         ${report.detector} ${report.detectorVersion} · labels ${report.labelsVersion} · methodology
         ${report.methodologyVersion}
       </div>
     </div>
   `
+}
+
+/** When the run happened: the report's own timestamp, else the file's date. */
+export function runWhen(loaded: LoadedBenchmark): string {
+  const { generatedAt } = loaded.report
+  if (generatedAt) {
+    // parseRun only lets through timestamps that name their zone, so this is exact.
+    return `run ${new Date(generatedAt).toISOString().replace('T', ' ').slice(0, 19)} UTC`
+  }
+  if (loaded.reportLastModified) return `report file dated ${loaded.reportLastModified}`
+  return 'run time not recorded'
 }
 
 function statusClass(status: KillCriterionStatus): string {
@@ -113,6 +125,11 @@ function renderCriteria(report: BenchmarkReport): Raw {
             <div class="criterion-observed">${criterion.observed}</div>
             <div class="criterion-status ${statusClass(criterion.status)}">
               ${statusLabel(criterion.status)}
+              ${
+                criterion.scaffoldStatus
+                  ? html`<div class="criterion-scaffold">scaffold would say ${statusLabel(criterion.scaffoldStatus)}</div>`
+                  : ''
+              }
             </div>
           </div>
         `,
@@ -149,7 +166,7 @@ function renderMetrics(report: BenchmarkReport): Raw {
         'Lead vs optical',
         lead === null ? 'n/a' : lead > 0 ? `+${lead}` : String(lead),
         lead === null ? null : 'd',
-        `n=${report.nEventsWithOpticalRecord} with optical dates`,
+        `matched events only · ${report.nEventsWithOpticalRecord} of ${report.nEvents} confirmed have an optical date`,
         lead !== null && lead > 0,
       )}
     </div>
@@ -295,7 +312,7 @@ function renderRuns(loaded: LoadedBenchmark): Raw {
   return html`
     <div class="rows runs">
       <div class="run-row is-head">
-        <div>REPORT WRITTEN</div>
+        <div>RUN</div>
         <div>BENCHMARK</div>
         <div>DETECTOR · LABELS</div>
         <div>PRECISION</div>
@@ -303,7 +320,7 @@ function renderRuns(loaded: LoadedBenchmark): Raw {
         <div>VERDICT</div>
       </div>
       <div class="run-row">
-        <div>${loaded.reportLastModified ?? 'not recorded'}</div>
+        <div>${runWhen(loaded)}</div>
         <div>${report.benchmark}</div>
         <div class="run-detector">
           ${report.detector} ${report.detectorVersion} · labels ${report.labelsVersion}

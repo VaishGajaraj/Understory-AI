@@ -54,13 +54,41 @@ export const DEFAULT_SOURCES: DataSources = {
   labels: '/packages/understory-labels/data/events/toy-fixtures.geojson',
 }
 
-export function sourcesFromQuery(search: string): DataSources {
+/**
+ * Read the four sources off the query string. An empty value counts as absent,
+ * so `?report=` alone falls back to the default rather than fetching the page
+ * itself. When `origin` is given, every source must resolve to a path on that
+ * origin: a link someone shares should not make the viewer fetch, and present
+ * as a benchmark, a file from a server the reader never chose.
+ */
+export function sourcesFromQuery(search: string, origin?: string): DataSources {
   const params = new URLSearchParams(search)
-  const report = params.get('report') ?? DEFAULT_SOURCES.report
-  const labels = params.get('labels') ?? DEFAULT_SOURCES.labels
-  const alerts = params.get('alerts') ?? undefined
-  const aoi = params.get('aoi') ?? undefined
-  return { report, labels, alerts, aoi }
+  const read = (key: string): string | undefined => {
+    const value = params.get(key)?.trim()
+    if (!value) return undefined
+    if (origin === undefined) return value
+    const path = sameOriginPath(value, origin)
+    if (path === null) {
+      throw new DataError(`?${key}= must be a path on this server, got "${value}"`)
+    }
+    return path
+  }
+  return {
+    report: read('report') ?? DEFAULT_SOURCES.report,
+    labels: read('labels') ?? DEFAULT_SOURCES.labels,
+    alerts: read('alerts'),
+    aoi: read('aoi'),
+  }
+}
+
+/** `source` as a path on `origin`, or null when it points anywhere else. */
+export function sameOriginPath(source: string, origin: string): string | null {
+  try {
+    const url = new URL(source, origin)
+    return url.origin === origin ? `${url.pathname}${url.search}` : null
+  } catch {
+    return null
+  }
 }
 
 export interface LoadedBenchmark {
@@ -73,9 +101,9 @@ export interface LoadedBenchmark {
   labelCheck: LabelCrossCheck
   aoi: Geometry | null
   /**
-   * The report file's Last-Modified header. The report itself records no run
-   * timestamp, so this is the closest honest answer to "when did this run?" —
-   * null when the server does not send one.
+   * The report file's Last-Modified header: when the file was written to this
+   * server, which is not always when the run happened. The run's own time is
+   * `report.generatedAt`; this is the fallback for reports that lack it.
    */
   reportLastModified: string | null
   resolved: { report: string; alerts: string; labels: string; aoi: string | null }
@@ -159,9 +187,26 @@ export function siblingPath(path: string, filename: string): string {
 
 // --- report ----------------------------------------------------------------
 
+/**
+ * The report schema versions this viewer reads (cli.REPORT_SCHEMA_VERSION).
+ * A report announcing another version may have renamed or re-meant fields, so
+ * it is refused rather than half-read. Bump this in the same change that
+ * updates ./types.ts.
+ */
+export const SUPPORTED_REPORT_SCHEMA_VERSIONS = ['2']
+
 export function parseReport(json: unknown, source: string): BenchmarkReport {
   const root = asObject(json, source, '')
+  const run = parseRun(root.run, source)
+  const detections = parseDetections(root.detections, source)
+  assertUniqueIds(
+    detections.map((d) => d.id),
+    source,
+    'detections',
+  )
   return {
+    generatedAt: run.generatedAt,
+    reportSchemaVersion: run.schemaVersion,
     benchmark: str(root, 'benchmark', source),
     detector: str(root, 'detector', source),
     detectorVersion: str(root, 'detector_version', source),
@@ -182,8 +227,38 @@ export function parseReport(json: unknown, source: string): BenchmarkReport {
     recallByAreaHa: parseRecallByArea(root.recall_by_area_ha, source),
     calibration: parseCalibration(root.calibration, source),
     killCriteria: parseKillCriteria(root.kill_criteria, source),
-    detections: parseDetections(root.detections, source),
+    detections,
   }
+}
+
+/**
+ * The `run` block cli.run_benchmark writes. Reports from before the block
+ * existed have neither field; that is shown as "not recorded", never guessed.
+ * A block that is present must carry a schema version this viewer reads.
+ */
+function parseRun(
+  json: unknown,
+  source: string,
+): { generatedAt: string | null; schemaVersion: string | null } {
+  if (json === undefined || json === null) return { generatedAt: null, schemaVersion: null }
+  const run = asObject(json, source, 'run')
+  const schemaVersion = str(run, 'report_schema_version', source, 'run')
+  if (!SUPPORTED_REPORT_SCHEMA_VERSIONS.includes(schemaVersion)) {
+    throw new DataError(
+      [
+        `${source}: run.report_schema_version is "${schemaVersion}", and this viewer reads`,
+        `${SUPPORTED_REPORT_SCHEMA_VERSIONS.join(', ')}.`,
+        'Update apps/viewer/src/types.ts to the new report schema first.',
+      ].join(' '),
+    )
+  }
+  const generatedAt = optionalStr(run.generated_at, source, 'run.generated_at') ?? null
+  if (generatedAt !== null && !ISO_TIMESTAMP.test(generatedAt)) {
+    throw new DataError(
+      `${source}: run.generated_at is "${generatedAt}", not an ISO timestamp with a time zone`,
+    )
+  }
+  return { generatedAt, schemaVersion }
 }
 
 function parseTolerances(json: unknown, source: string): MatchingTolerances {
@@ -209,17 +284,17 @@ export const AREA_BINS_HA = AREA_BIN_EDGES.map(([name]) => name)
 function parseRecallByArea(json: unknown, source: string): RecallByAreaBin[] {
   const obj = asObject(json, source, 'recall_by_area_ha')
   const bins = Object.entries(obj).map(([bin, value]) => {
-    if (typeof value !== 'number') {
+    if (!AREA_BINS_HA.includes(bin)) {
+      throw new DataError(
+        `${source}: recall_by_area_ha has bin "${bin}"; this viewer knows ${AREA_BINS_HA.join(', ')} (scoring.AREA_BINS_HA)`,
+      )
+    }
+    if (typeof value !== 'number' || Number.isNaN(value)) {
       throw new DataError(`${source}: recall_by_area_ha.${bin} must be a number`)
     }
     return { bin, recall: value }
   })
-  return bins.sort((a, b) => binOrder(a.bin) - binOrder(b.bin))
-}
-
-function binOrder(bin: string): number {
-  const known = AREA_BINS_HA.indexOf(bin)
-  return known >= 0 ? known : AREA_BINS_HA.length
+  return bins.sort((a, b) => AREA_BINS_HA.indexOf(a.bin) - AREA_BINS_HA.indexOf(b.bin))
 }
 
 function parseCalibration(json: unknown, source: string): CalibrationReport {
@@ -266,6 +341,7 @@ function parseKillCriteria(json: unknown, source: string): KillCriteriaVerdict {
       observed: str(c, 'observed', source, path),
       status: status as KillCriterionStatus,
       note: typeof c.note === 'string' ? c.note : '',
+      scaffoldStatus: parseScaffoldStatus(c.scaffold_status, status, source, path),
     }
   })
   // kill_criteria.KillCriteriaVerdict.alive is a @property, not a serialised
@@ -275,6 +351,33 @@ function parseKillCriteria(json: unknown, source: string): KillCriteriaVerdict {
     synthetic: bool(obj, 'synthetic', source, 'kill_criteria'),
     alive: criteria.every((c) => c.status !== 'FAIL'),
   }
+}
+
+const SCAFFOLD_STATUSES: KillCriterionStatus[] = ['PASS', 'FAIL', 'INSUFFICIENT_DATA']
+
+/**
+ * kill_criteria.KillCriterion.scaffold_status: on synthetic data the status is
+ * SYNTHETIC and the verdict the scaffolding would have given is kept here.
+ * kill_criteria.py sets it only then, so it is refused anywhere else.
+ */
+function parseScaffoldStatus(
+  value: unknown,
+  status: string,
+  source: string,
+  path: string,
+): KillCriterionStatus | null {
+  if (value === undefined || value === null) return null
+  if (status !== 'SYNTHETIC') {
+    throw new DataError(
+      `${source}: ${path}.scaffold_status is set on a ${status} criterion; it belongs only on SYNTHETIC ones`,
+    )
+  }
+  if (typeof value !== 'string' || !(SCAFFOLD_STATUSES as string[]).includes(value)) {
+    throw new DataError(
+      `${source}: ${path}.scaffold_status is "${String(value)}", not one of ${SCAFFOLD_STATUSES}`,
+    )
+  }
+  return value as KillCriterionStatus
 }
 
 function parseDetections(json: unknown, source: string): Detection[] {
@@ -289,8 +392,8 @@ function parseDetections(json: unknown, source: string): Detection[] {
     return {
       id: str(d, 'id', source, path),
       geometry: geometry(d.geometry, source, `${path}.geometry`),
-      firstSeen: str(d, 'first_seen', source, path),
-      lastSeen: str(d, 'last_seen', source, path),
+      firstSeen: isoDateField(d, 'first_seen', source, path),
+      lastSeen: isoDateField(d, 'last_seen', source, path),
       score: num(d, 'score', source, path),
       persistencePasses: num(d, 'persistence_passes', source, path),
       areaHa: optionalNum(d.area_ha, source, `${path}.area_ha`),
@@ -313,7 +416,7 @@ function parseCoherenceSeries(
     const at = `${path}.coherence_series[${i}]`
     const sample = asObject(raw, source, at)
     return {
-      date: str(sample, 'date', source, at),
+      date: isoDateField(sample, 'date', source, at),
       coherence: num(sample, 'coherence', source, at),
     }
   })
@@ -343,13 +446,18 @@ export function parseAlerts(
       properties: {
         id: str(p, 'id', source, props),
         score: num(p, 'score', source, props),
-        first_seen: str(p, 'first_seen', source, props),
-        last_seen: str(p, 'last_seen', source, props),
+        first_seen: isoDateField(p, 'first_seen', source, props),
+        last_seen: isoDateField(p, 'last_seen', source, props),
         persistence_passes: num(p, 'persistence_passes', source, props),
         area_ha: optionalNum(p.area_ha, source, `${props}.area_ha`) ?? null,
       },
     }
   })
+  assertUniqueIds(
+    features.map((f) => f.properties.id),
+    source,
+    'features',
+  )
   return {
     features,
     properties: {
@@ -499,7 +607,7 @@ export const SUPPORTED_LABEL_SCHEMA_VERSIONS = ['0.1.0']
 
 export function parseLabels(json: unknown, source: string): DisturbanceEvent[] {
   const collection = asFeatureCollection(json, source)
-  return collection.features.map((raw, i) => {
+  const labels = collection.features.map((raw, i) => {
     const path = `features[${i}]`
     const feature = asObject(raw, source, path)
     // Property failures are reported at features[i].properties.<key> — the path
@@ -535,19 +643,29 @@ export function parseLabels(json: unknown, source: string): DisturbanceEvent[] {
       id: str(p, 'id', source, props),
       geometry: geometry(feature.geometry, source, `${path}.geometry`),
       dateWindow: {
-        start: str(window, 'start', source, `${props}.date_window`),
-        end: str(window, 'end', source, `${props}.date_window`),
+        start: isoDateField(window, 'start', source, `${props}.date_window`),
+        end: isoDateField(window, 'end', source, `${props}.date_window`),
       },
       eventClass: eventClass as DisturbanceClass,
       status: status as ConfirmationStatus,
       biome: str(p, 'biome', source, props),
       evidenceSource: str(p, 'evidence_source', source, props),
       areaHa: optionalNum(p.area_ha, source, `${props}.area_ha`),
-      opticalAlertDate: optionalStr(p.optical_alert_date, source, `${props}.optical_alert_date`),
+      opticalAlertDate: optionalIsoDate(
+        p.optical_alert_date,
+        source,
+        `${props}.optical_alert_date`,
+      ),
       notes: optionalStr(p.notes, source, `${props}.notes`),
       locationPrecision: (precision ?? 'exact') as LocationPrecision,
     }
   })
+  assertUniqueIds(
+    labels.map((label) => label.id),
+    source,
+    'features',
+  )
+  return labels
 }
 
 // --- aoi -------------------------------------------------------------------
@@ -588,15 +706,109 @@ function asFeatureCollection(json: unknown, source: string): FeatureCollection {
   return obj as unknown as FeatureCollection
 }
 
+/** How deeply each GeoJSON geometry type nests its positions. */
+const POSITION_DEPTH: Record<string, number> = {
+  Point: 0,
+  MultiPoint: 1,
+  LineString: 1,
+  MultiLineString: 2,
+  Polygon: 2,
+  MultiPolygon: 3,
+}
+
+/**
+ * A GeoJSON geometry, checked all the way down: a mis-nested one draws nothing
+ * with no error, so it is refused here with its path. An empty geometry
+ * (`coordinates: []`, or a collection with no parts) is valid GeoJSON and the
+ * Python matcher scores it, so it is kept: triage gives it no centroid and the
+ * map leaves it off rather than drawing it at NaN.
+ */
 function geometry(json: unknown, source: string, path: string): Geometry {
   const obj = asObject(json, source, path)
   if (typeof obj.type !== 'string') {
     throw new DataError(`${source}: ${path} has no geometry type`)
   }
-  if (obj.type !== 'GeometryCollection' && !Array.isArray(obj.coordinates)) {
-    throw new DataError(`${source}: ${path} has no coordinates`)
+  if (obj.type === 'GeometryCollection') {
+    const parts = obj.geometries
+    if (!Array.isArray(parts)) {
+      throw new DataError(`${source}: ${path}.geometries must be an array`)
+    }
+    parts.forEach((part, i) => {
+      geometry(part, source, `${path}.geometries[${i}]`)
+    })
+    return obj as unknown as Geometry
+  }
+  const depth = POSITION_DEPTH[obj.type]
+  if (depth === undefined) {
+    throw new DataError(`${source}: ${path}.type is "${obj.type}", not a GeoJSON geometry type`)
+  }
+  const coordinates = obj.coordinates
+  if (!(depth > 0 && Array.isArray(coordinates) && coordinates.length === 0)) {
+    checkPositions(coordinates, depth, source, `${path}.coordinates`)
   }
   return obj as unknown as Geometry
+}
+
+function checkPositions(value: unknown, depth: number, source: string, path: string): void {
+  if (depth === 0) {
+    if (
+      !Array.isArray(value) ||
+      value.length < 2 ||
+      !value.every((n) => typeof n === 'number' && Number.isFinite(n))
+    ) {
+      throw new DataError(
+        `${source}: ${path} must be a position [lon, lat], got ${JSON.stringify(value)}`,
+      )
+    }
+    return
+  }
+  if (!Array.isArray(value) || value.length === 0) {
+    throw new DataError(`${source}: ${path} must be a non-empty array`)
+  }
+  value.forEach((child, i) => {
+    checkPositions(child, depth - 1, source, `${path}[${i}]`)
+  })
+}
+
+function assertUniqueIds(ids: string[], source: string, path: string): void {
+  const seen = new Set<string>()
+  for (const id of ids) {
+    if (seen.has(id)) {
+      throw new DataError(
+        `${source}: id "${id}" appears more than once in ${path}; each item must have its own id`,
+      )
+    }
+    seen.add(id)
+  }
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/
+
+/** An ISO datetime that names its zone, so it can be shown in UTC without guessing. */
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/
+
+/** A real calendar date (no 30 February), optionally with a time. */
+export function isIsoDate(value: string): boolean {
+  if (!ISO_DATE.test(value)) return false
+  const day = new Date(`${value.slice(0, 10)}T00:00:00Z`)
+  return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === value.slice(0, 10)
+}
+
+/** A required ISO date or datetime. A malformed one is refused here, with its path. */
+function isoDateField(obj: Json, key: string, source: string, path?: string): string {
+  const value = str(obj, key, source, path)
+  if (!isIsoDate(value)) {
+    throw new DataError(`${source}: ${at(path, key)} is "${value}", not an ISO date`)
+  }
+  return value
+}
+
+function optionalIsoDate(value: unknown, source: string, path: string): string | undefined {
+  const text = optionalStr(value, source, path)
+  if (text !== undefined && !isIsoDate(text)) {
+    throw new DataError(`${source}: ${path} is "${text}", not an ISO date`)
+  }
+  return text
 }
 
 function at(path: string | undefined, key: string): string {

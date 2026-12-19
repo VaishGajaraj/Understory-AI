@@ -3,7 +3,7 @@
  * plot list with status filters, the map, and the selected plot's sheet.
  */
 
-import { DataError } from './data'
+import { DataError, sameOriginPath } from './data'
 import { type Raw, html, setHtml } from './dom'
 import {
   type PlotScreen,
@@ -16,21 +16,10 @@ import {
 } from './plot-screen'
 import { type ScreenMap, createScreenMap } from './screen-map'
 
-/**
- * Only a path on this server: the viewer serves the repository's own output,
- * and a screen file from elsewhere could carry links the reviewer did not expect.
- */
-export function sameOriginPath(source: string, origin: string): string | null {
-  try {
-    const url = new URL(source, origin)
-    return url.origin === origin ? `${url.pathname}${url.search}` : null
-  } catch {
-    return null
-  }
-}
-
 export async function bootstrapScreen(root: HTMLElement, requested: string): Promise<void> {
   let screen: PlotScreen
+  // Only a path on this server: a screen file from elsewhere could carry links
+  // the reviewer did not expect.
   const source = sameOriginPath(requested, window.location.origin)
   if (!source) {
     setHtml(root, screenFatal(new DataError('?screen= must be a path on this server'), requested))

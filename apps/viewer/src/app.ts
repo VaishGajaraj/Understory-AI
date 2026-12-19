@@ -40,10 +40,9 @@ export async function bootstrap(root: HTMLElement): Promise<void> {
     await bootstrapScreen(root, screen)
     return
   }
-  const sources = sourcesFromQuery(window.location.search)
   let loaded: LoadedBenchmark
   try {
-    loaded = await loadBenchmark(sources)
+    loaded = await loadBenchmark(sourcesFromQuery(window.location.search, window.location.origin))
   } catch (error) {
     setHtml(root, fatal(error))
     return

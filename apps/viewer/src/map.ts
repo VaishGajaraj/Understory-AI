@@ -162,8 +162,9 @@ export function createDetectionMap(options: DetectionMapOptions, initial: MapDat
     map.setLayoutProperty('labels-line', 'visibility', data.labelsVisible ? 'visible' : 'none')
 
     const selected = data.rows.find((row) => row.detection.id === data.selectedId)
-    if (selected) {
-      marker.setLngLat(centroid(selected.detection.geometry)).addTo(map)
+    const centre = selected ? centroid(selected.detection.geometry) : null
+    if (centre?.every(Number.isFinite)) {
+      marker.setLngLat(centre).addTo(map)
     } else {
       marker.remove()
     }
@@ -220,17 +221,24 @@ export function baseStyle(): StyleSpecification {
 function detectionPoints(rows: TriageRow[]): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
-    features: rows.map((row) => ({
-      type: 'Feature',
-      geometry: { type: 'Point', coordinates: centroid(row.detection.geometry) },
-      properties: {
-        id: row.detection.id,
-        color: STATUS_COLOR[row.status],
-        // Glow radius scales with event size, as in the prototype. Detections
-        // without an area get the minimum dot rather than an invented one.
-        glowR: row.detection.areaHa ? Math.round(Math.sqrt(row.detection.areaHa) * 5) : 6,
-      },
-    })),
+    // An empty geometry has no centroid: it stays in the queue but off the map.
+    features: rows.flatMap((row) => {
+      const centre = centroid(row.detection.geometry)
+      if (!centre.every(Number.isFinite)) return []
+      return [
+        {
+          type: 'Feature' as const,
+          geometry: { type: 'Point' as const, coordinates: centre },
+          properties: {
+            id: row.detection.id,
+            color: STATUS_COLOR[row.status],
+            // Glow radius scales with event size, as in the prototype. Detections
+            // without an area get the minimum dot rather than an invented one.
+            glowR: row.detection.areaHa ? Math.round(Math.sqrt(row.detection.areaHa) * 5) : 6,
+          },
+        },
+      ]
+    }),
   }
 }
 
