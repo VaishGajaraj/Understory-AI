@@ -112,6 +112,10 @@ class AlertPolicy(BaseModel):
     # events even when adjacent: two clearings a season apart are two events.
     date_gap_days: int = Field(default=30, ge=1)
     min_area_ha: float = Field(default=0.5, ge=0)
+    # An alert polygon takes the most advanced stage (and high confidence) only
+    # when at least this share of its pixels reach it, so a few confirmed
+    # pixels cannot promote a polygon of first detections.
+    status_share: float = Field(default=0.5, gt=0, le=1)
 
 
 @dataclass(frozen=True)
@@ -251,6 +255,17 @@ def alert_polygons(
         return []
 
     to_wgs84 = Transformer.from_crs(raster.crs, "EPSG:4326", always_xy=True).transform
+    # Pixels whose centres fall inside the AOI: a clipped alert's stage is voted
+    # by what lies inside, as its area and pixel count are.
+    inside: np.ndarray | None = None
+    if clip_to is not None:
+        to_native = Transformer.from_crs("EPSG:4326", raster.crs, always_xy=True).transform
+        inside = features.geometry_mask(
+            [mapping(shapely_transform(to_native, clip_to))],
+            out_shape=mask.shape,
+            transform=raster.transform,  # type: ignore[arg-type]
+            invert=True,
+        )
     labeled = ndimage.label(mask, structure=np.ones((3, 3), dtype=bool))
     labels, n = np.asarray(labeled[0]), int(labeled[1])  # type: ignore[index]
     out: list[AlertPolygon] = []
@@ -279,10 +294,12 @@ def alert_polygons(
                 # Area and pixel count describe what lies inside the AOI.
                 kept = clipped.area / geometry.area
                 area_ha *= kept
+                if area_ha < policy.min_area_ha:
+                    continue
                 n_pixels = max(1, round(n_pixels * kept))
                 geometry = clipped
-            codes = raster.status[pixels]
-            stage, confidence = _dominant_status(codes)
+            voters = pixels & inside if inside is not None and (pixels & inside).any() else pixels
+            stage, confidence = _dominant_status(raster.status[voters], policy.status_share)
             out.append(
                 AlertPolygon(
                     product=raster.product,
@@ -304,26 +321,34 @@ def _stage_order(stage: Stage) -> tuple[int, bool]:
     return (_STAGE_RANK[stage], stage == "finished")
 
 
-def _dominant_status(codes: np.ndarray) -> tuple[Stage, Confidence]:
-    """The stage and confidence that at least half the polygon's pixels reach.
+def _dominant_status(codes: np.ndarray, share: float = 0.5) -> tuple[Stage, Confidence]:
+    """The stage and confidence that at least ``share`` of the polygon's pixels reach.
 
-    The most advanced stage such that half or more of the pixels are at it or
+    The most advanced stage such that that share of the pixels are at it or
     beyond, so a few confirmed pixels cannot make a mostly first-detection
-    polygon confirmed; high confidence likewise needs half the pixels.
+    polygon confirmed; high confidence likewise needs that share.
     """
-    known = [STATUS_CODES[int(c)] for c in codes.ravel() if int(c) in STATUS_CODES]
-    if not known:
+    counts = np.bincount(codes.ravel().astype(np.int64), minlength=max(STATUS_CODES) + 1)
+    by_code = {code: int(counts[code]) for code in STATUS_CODES if counts[code]}
+    total = sum(by_code.values())
+    if total == 0:
         raise ValueError("alert polygon has no known status codes")
-    half = len(known) / 2
-    stage: Stage = known[0][0]
-    stages: list[Stage] = sorted({s for s, _ in known}, key=_stage_order, reverse=True)
+    need = share * total
+    stages: list[Stage] = sorted(
+        {STATUS_CODES[c][0] for c in by_code}, key=_stage_order, reverse=True
+    )
+    stage: Stage = stages[-1]
     for candidate in stages:
-        at_or_beyond = sum(1 for s, _ in known if _stage_order(s) >= _stage_order(candidate))
-        if at_or_beyond >= half:
+        at_or_beyond = sum(
+            n
+            for c, n in by_code.items()
+            if _stage_order(STATUS_CODES[c][0]) >= _stage_order(candidate)
+        )
+        if at_or_beyond >= need:
             stage = candidate
             break
-    high = sum(1 for _, c in known if c == "high")
-    confidence: Confidence = "high" if high >= half else "low"
+    high = sum(n for c, n in by_code.items() if STATUS_CODES[c][1] == "high")
+    confidence: Confidence = "high" if high >= need else "low"
     return stage, confidence
 
 

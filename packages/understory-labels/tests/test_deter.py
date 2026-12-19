@@ -316,3 +316,11 @@ def test_a_datetime_view_date_becomes_a_date():
     from understory_labels.deter import _parse_view_date
 
     assert _parse_view_date(datetime(2026, 3, 1, 10)) == date(2026, 3, 1)
+
+
+def test_a_feature_with_no_shape_and_no_area_converts_without_an_area():
+    feature = deter_feature()
+    del feature["properties"]["AREAMUNKM"]
+    feature["geometry"] = None
+    record = convert_feature(feature, aoi_name="a", biome="b", release="r", index=0)
+    assert "area_ha" not in record["properties"]

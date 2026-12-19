@@ -203,3 +203,23 @@ def test_a_clip_that_only_touches_the_aoi_leaves_no_alert():
     part = _polygon_part(mixed)
     assert part is not None
     assert part.area == pytest.approx(1.0)
+
+
+def test_a_clipped_alert_is_size_checked_and_voted_on_inside_the_aoi(tmp_path):
+    status = np.zeros((20, 20), np.uint8)
+    days = np.full((20, 20), -1, np.int16)
+    # Columns 2-6 first-detection high (4), columns 7-11 confirmed high (6).
+    status[2:12, 2:7] = 4
+    status[2:12, 7:12] = 6
+    days[2:12, 2:12] = day(date(2026, 3, 1))
+    raster = read_dist_raster(*write_layers(tmp_path, status, days))
+    policy = AlertPolicy(min_confidence="high", min_stage="first")
+    whole = shape(alert_polygons(raster, policy)[0].geometry)
+    minx, miny, maxx, maxy = whole.bounds
+    west = box(minx, miny, minx + (maxx - minx) * 0.45, maxy)
+    east = box(minx + (maxx - minx) * 0.55, miny, maxx, maxy)
+    assert alert_polygons(raster, policy)[0].stage == "confirmed"  # half are confirmed
+    assert alert_polygons(raster, policy, clip_to=west)[0].stage == "first"
+    assert alert_polygons(raster, policy, clip_to=east)[0].stage == "confirmed"
+    sliver = box(minx, miny, minx + (maxx - minx) * 0.02, maxy)  # about 0.18 ha inside
+    assert alert_polygons(raster, policy, clip_to=sliver) == []

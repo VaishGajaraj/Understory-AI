@@ -110,7 +110,7 @@ def _normalize_key(value: str) -> str:
     """
     # Decompose, then drop the combining marks: this folds precomposed and
     # decomposed (NFD, common in DBF exports) accents alike.
-    decomposed = unicodedata.normalize("NFKD", value.strip().lower())
+    decomposed = unicodedata.normalize("NFD", value.strip().lower())
     folded = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
     for separator in (" ", "-", "/"):
         folded = folded.replace(separator, "_")
@@ -192,8 +192,9 @@ def convert_feature(
         except (TypeError, ValueError):
             hectares = None
     if hectares is None:
-        # No usable area field: measure the polygon itself.
-        polygon = polygon_parts(shape(feature["geometry"]))
+        # No usable area field: measure the polygon itself, when there is one.
+        raw_geometry = feature.get("geometry")
+        polygon = polygon_parts(shape(raw_geometry)) if raw_geometry else None
         hectares = round(polygon_area_ha(polygon), 4) if polygon is not None else None
     if not hectares or hectares <= 0:
         hectares = None
@@ -267,7 +268,12 @@ def convert_collection(
             properties = {
                 k: v for k, v in (feature.get("properties") or {}).items() if k not in _AREA_KEYS
             }
-            properties["areamunkm"] = polygon_area_ha(clipped) / 100.0
+            clipped_ha = polygon_area_ha(clipped)
+            # Checked here, before rounding can turn a sliver's area into nothing.
+            if clipped_ha < min_area_ha:
+                tally["dropped_too_small"] += 1
+                continue
+            properties["areamunkm"] = clipped_ha / 100.0
             feature = {**feature, "geometry": mapping(clipped), "properties": properties}
 
         record = convert_feature(

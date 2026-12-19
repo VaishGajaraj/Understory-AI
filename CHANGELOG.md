@@ -15,9 +15,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   polygon's area. Decomposed accents and datetime view dates are handled.
   An OPERA alert's stage and confidence are what at least half its pixels
   reach, so a few confirmed pixels no longer make a mostly first-detection
-  polygon confirmed; OPERA ids are built from tile, date and outline, so a
-  re-import keeps them; a zero area is left out instead of failing the
-  schema. Label records refuse unknown fields, and the validator reports
+  polygon confirmed, and a clipped alert is voted on, and size-checked, by
+  what lies inside the area; OPERA ids are built from tile, date and
+  outline, so adding other alerts no longer renumbers them (an alert that
+  grows still gets a new id); a zero area is left out instead of failing
+  the schema. Label records refuse unknown fields, and the validator reports
   unreadable files and ids repeated across files instead of crashing.
 - **Alerts page: kept marks and keys.** Confirm and reject marks on the
   viewer's alerts page are now kept in the browser for that report, detector

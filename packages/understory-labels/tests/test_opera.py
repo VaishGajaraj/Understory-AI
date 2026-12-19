@@ -36,7 +36,7 @@ def test_converted_collection_passes_the_library_validator(tmp_path):
 
 
 def test_confirmed_alert_is_a_confirmed_record_with_its_optical_date():
-    feature = convert_alert(alert(), aoi_name="sierra-madre-t99", biome="pine-oak", index=0)
+    feature = convert_alert(alert(), aoi_name="sierra-madre-t99", biome="pine-oak")
     event = DisturbanceEvent.from_feature(feature)
     assert event.status == "confirmed"
     assert str(event.optical_alert_date) == "2026-07-14"
@@ -46,13 +46,13 @@ def test_confirmed_alert_is_a_confirmed_record_with_its_optical_date():
 
 @pytest.mark.parametrize("stage", ["first", "provisional"])
 def test_unconfirmed_alerts_import_as_candidates(stage):
-    feature = convert_alert(alert(stage=stage), aoi_name="a", biome="b", index=1)
+    feature = convert_alert(alert(stage=stage), aoi_name="a", biome="b")
     assert DisturbanceEvent.from_feature(feature).status == "candidate"
 
 
 def test_radar_alerts_never_become_labels():
     with pytest.raises(ValueError, match="reference-replay"):
-        convert_alert(alert(product="S1"), aoi_name="a", biome="b", index=0)
+        convert_alert(alert(product="S1"), aoi_name="a", biome="b")
 
 
 def test_collection_is_date_ordered_with_stable_ids():
@@ -91,7 +91,7 @@ def test_identical_outlines_get_numbered_ids(tmp_path):
 
 
 def test_a_sliver_with_no_area_keeps_no_area_and_still_validates(tmp_path):
-    feature = convert_alert(alert(area_ha=0.0), aoi_name="a", biome="b", index=0)
+    feature = convert_alert(alert(area_ha=0.0), aoi_name="a", biome="b")
     assert "area_ha" not in feature["properties"]
     path = tmp_path / "x.geojson"
     path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]}))
