@@ -365,7 +365,7 @@ broadleaf forest in Virginia. We find **[REAL]**:
     strict false alarms sit on cells that WorldCover 2020 maps as open land
     and Hansen maps as unbroken forest. Setting the threshold only on forest
     that both maps agree on takes Petén's recall at 1 % from 20 % to 33 %
-    and the Mosquitia's from 40 % to 49 %, and moves the other eight sites
+    and the Mosquitia's from 40 % to 49 %, and moves the other ten sites
     by 2.5 points or less (section 4.51).
 53. Masking a no-label watch with a land-cover map made in the watched year
     hides that year's clearings. WorldCover 2020 drops 29–61 % of the 2020
@@ -3948,8 +3948,8 @@ What this shows:
 - **Setting the cut-off on forest both maps agree on raises recall
   there.** Petén goes from 20 % to 33 % at 1 % and from 3 % to 11 % at
   0.1 %; the Mosquitia from 40 % to 49 % and 12 % to 21 %; Kalimantan
-  from 40 % to 46 % at 0.1 %. At the other eight sites recall moves by 2
-  points or less.
+  from 40 % to 46 % at 0.1 %; the Chiquitania from 80 % to 82 % and 63 %
+  to 67 %. At the other eight sites recall moves by 2 points or less.
 - **It does not explain the hotspots.** False alarms inside the hotspot
   blocks of section 4.50 are on open WorldCover cells neither clearly
   more nor less often than the others (more in the Chiquitania, less in
