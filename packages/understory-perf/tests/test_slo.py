@@ -21,7 +21,11 @@ def make_result(
     peak_rss_bytes: int = 2_000_000_000,
     n_failed: int = 0,
     rss_samples: int = 100,
+    arrival_gap: float | None = None,
 ) -> RunResult:
+    # Items arrive evenly across the cycle unless told otherwise, as a steady
+    # cycle does; arrival_gap=0 offers them all at once, as a backlog does.
+    gap = CYCLE_SECONDS / max(1, n_items) if arrival_gap is None else arrival_gap
     timings = []
     for i in range(n_items):
         ok = i >= n_failed
@@ -32,8 +36,8 @@ def make_result(
                 "stage": "detect",
                 "n_pairs": 24,
                 "input_bytes": 100_000_000,
-                "available_at": 1000.0,
-                "service_start": 1000.0 + queue_wait,
+                "available_at": 1000.0 + i * gap,
+                "service_start": 1000.0 + i * gap + queue_wait,
                 "service_seconds": service_seconds,
                 "peak_rss_bytes": peak_rss_bytes,
                 "n_detections": 1,
@@ -150,6 +154,11 @@ def compressed(compression: float, **kwargs) -> RunResult:
     result = make_result(**kwargs)
     result.model_deadline_seconds = CYCLE_SECONDS * compression
     result.seconds_per_model_day = SECONDS_PER_DAY * compression
+    # The run saw the arrivals squeezed by the same factor; service is real.
+    for timing in result.timings:
+        wait = timing["service_start"] - timing["available_at"]
+        timing["available_at"] = 1000.0 + (timing["available_at"] - 1000.0) * compression
+        timing["service_start"] = timing["available_at"] + wait
     return result
 
 
@@ -347,3 +356,95 @@ def test_rescore_verdict_survives_display_rounding():
     assert RunResult.from_report(base).peak_total_rss_bytes == int(
         round(round(boundary_bytes / 1e9, 3) * 1e9)
     )
+
+
+# --- latency at the real arrival rate ----------------------------------------
+
+
+def test_latency_replays_a_backlog_offered_all_at_once():
+    """A backlog lands at t=0 whatever the compression, so its queue wait is real.
+    Gating on service time alone passed 20 nine-hour items on 2 workers."""
+    result = compressed(1e-4, n_items=20, service_seconds=9 * 3600.0, workers=2, arrival_gap=0.0)
+    objective = next(o for o in slo.evaluate(result).objectives if o.name == "alert-latency-p95")
+    assert objective.status == "FAIL"
+    assert "p95 queue wait at the real rate" in objective.note
+    # Spread across the cycle, the same items never queue.
+    steady = compressed(1e-4, n_items=20, service_seconds=9 * 3600.0, workers=2)
+    assert max(steady.real_latencies) == pytest.approx(9 * 3600.0)
+
+
+def test_real_latency_replay_matches_a_hand_queue():
+    result = make_result(n_items=5, service_seconds=10.0, workers=2, arrival_gap=0.0)
+    # Two at a time: 10, 10, 20, 20, 30 seconds from arrival to finish.
+    assert result.real_latencies == [10.0, 10.0, 20.0, 20.0, 30.0]
+
+
+def test_throughput_counts_only_workers_that_had_work():
+    two_items = make_result(n_items=2, workers=8)
+    eight_items = make_result(n_items=8, workers=8)
+    assert eight_items.throughput_bytes_per_second == pytest.approx(
+        two_items.throughput_bytes_per_second * 4
+    )
+
+
+# --- the runner's failure paths ---------------------------------------------
+
+
+def test_a_dead_worker_is_recorded_as_a_failure_for_its_own_item():
+    from concurrent.futures import Future
+    from concurrent.futures.process import BrokenProcessPool
+
+    from understory_perf.runner import RunConfig, _harvest, _unfinished
+    from understory_perf.workload import WorkItem
+
+    item = WorkItem(aoi="aoi-3", frame_group=2, n_pairs=24, seed=1)
+    future: Future = Future()
+    future.set_exception(BrokenProcessPool("worker killed"))
+    timing = _harvest(future, item, 123.0, RunConfig(aoi_side_km=6.0))
+    assert not timing.ok
+    assert timing.error.startswith("BrokenProcessPool")
+    assert (timing.aoi, timing.frame_group, timing.available_at) == ("aoi-3", 2, 123.0)
+    late = _unfinished([(item, 5.0)], RunConfig(aoi_side_km=6.0), "timed out after 9s")[0]
+    assert (late.aoi, late.frame_group, late.ok) == ("aoi-3", 2, False)
+
+
+def test_a_setting_the_shape_does_not_use_is_refused():
+    from understory_perf.cli import ScenarioConfig, shape_kwargs
+
+    backlog = ScenarioConfig(name="x", shape="reprocess-backlog", n_aoi=1, stack_depth=60)
+    with pytest.raises(ValueError, match="does not use stack_depth"):
+        shape_kwargs(backlog)
+    cycle = ScenarioConfig(name="x", shape="steady-cycle", n_aoi=1, history_years=2.0)
+    with pytest.raises(ValueError, match="does not use history_years"):
+        shape_kwargs(cycle)
+    kept = ScenarioConfig(name="x", shape="aoi-backfill", n_aoi=1, history_years=2.0)
+    assert shape_kwargs(kept)["history_years"] == 2.0
+    with pytest.raises(ValueError):
+        ScenarioConfig(name="x", shape="steady-cycle", n_aoi=0)
+
+
+def test_the_replay_uses_scheduled_times_so_a_parent_stall_cannot_fake_a_queue():
+    """Wall stamps bunched by a 0.3 s stall would read as hours apart collapsing
+    to seconds once the 1e-4 compression is undone."""
+    result = compressed(1e-4, n_items=6, service_seconds=3600.0, workers=1)
+    for i, timing in enumerate(result.timings):
+        timing["available_at"] = 1000.0 + i * 0.001  # all stamped in one stall
+        timing["extra"] = {"scheduled_at": i * 2 * SECONDS_PER_DAY * 1e-4}
+    assert max(result.real_latencies) == pytest.approx(3600.0)
+    assert max(result.real_queue_waits) == 0.0
+
+
+def test_worker_time_spent_on_failures_is_still_charged_in_the_queue():
+    result = make_result(n_items=3, service_seconds=10.0, workers=1, arrival_gap=0.0, n_failed=2)
+    # Two failed items ran 10 s each before the one that succeeded.
+    assert result.real_latencies == [30.0]
+
+
+def test_unknown_shapes_and_empty_histories_are_named():
+    from understory_perf import workload
+    from understory_perf.cli import ScenarioConfig, shape_kwargs
+
+    with pytest.raises(ValueError, match="unknown workload shape 'steady_cycle'"):
+        shape_kwargs(ScenarioConfig(name="x", shape="steady_cycle", n_aoi=1, stack_depth=24))
+    with pytest.raises(ValueError, match="gives no pairs"):
+        workload.build("aoi-backfill", 1, history_years=0.001)

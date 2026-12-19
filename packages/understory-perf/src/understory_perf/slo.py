@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from understory_detect.kill_criteria import LEAD_OVER_OPTICAL_MIN_DAYS
 
 Status = Literal["PASS", "FAIL", "INSUFFICIENT_DATA"]
@@ -50,6 +50,8 @@ MAX_FAILURE_RATE = 0.0
 
 
 class Objective(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
     name: str
     threshold: str
     observed: str
@@ -58,6 +60,8 @@ class Objective(BaseModel):
 
 
 class SloVerdict(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
     objectives: list[Objective]
     scenario: str
     synthetic_workload: bool = True
@@ -124,12 +128,12 @@ def _latency(result) -> Objective:
     a prediction. Scaling that figure back by 1/compression is worse than
     useless — it multiplies a real, already-elapsed measurement by ten thousand.
 
-    At the real cadence the queue is empty whenever utilization is below 1, so
-    latency is the service time. When utilization exceeds 1 there is no steady
-    state and latency is unbounded, which the utilization objective already
-    fails on; this one reports the service floor and says so.
+    Instead the measured service times are replayed through a queue at the real
+    arrival times (``RunResult.real_latencies``). At a steady cadence that is the
+    service time; a backlog offered all at once, or a burst, waits in the queue
+    and the wait counts, as it would for an operator.
     """
-    p95_service = result.percentile(result.service_times, 0.95)
+    p95_service = result.percentile(result.real_latencies, 0.95)
     if p95_service is None:
         return Objective(
             name="alert-latency-p95",
@@ -149,6 +153,9 @@ def _latency(result) -> Objective:
             f"; under a {1 / result.compression:.0f}x compressed arrival rate the measured "
             f"end-to-end p95 was {burst_p95 / 60:.1f} min"
         )
+    wait_p95 = result.percentile(result.real_queue_waits, 0.95)
+    if wait_p95 is not None and wait_p95 > 0:
+        note += f"; p95 queue wait at the real rate {wait_p95 / 3600:.2f} h"
     if utilization is not None and utilization >= 1.0:
         note += "; queue is unstable at this utilization, so this is a floor, not a bound"
     return Objective(
