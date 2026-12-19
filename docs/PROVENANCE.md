@@ -1,20 +1,21 @@
 # Coherence product provenance
 
-**Report schema 2 / stack schema 2.** A coherence number on its own is not
-interpretable. `gamma = 0.45` over pine-oak means something different on a
-12-day pair than on a 48-day one; a 3-sigma drop means one thing at 4 looks and
-another at 60. (Perpendicular baseline matters much less: with the current
-placeholder critical baseline of 6 km, a 300 m and a 40 m baseline change
-expected coherence by only about 4%.) So every coherence product the pipeline emits carries the
-metadata needed to read it, in the product itself rather than in a lab
-notebook. This page is one entry per field: what it is, how it is obtained, and
-what goes wrong without it.
+**Report schema 2 / stack schema 2.** This page explains where each coherence number comes from
+and what is stored with it. Coherence is how alike two radar images of the same spot are, taken
+days apart (written gamma or γ). A coherence number on its own
+cannot be read. `gamma = 0.45` over pine-oak means something different on a 12-day pair than on a
+48-day one. A 3-sigma drop (three times the expected noise) means one thing at 4 looks and another
+at 60 (looks are the independent samples averaged into one value). (The perpendicular baseline,
+the sideways distance between the two satellite positions, matters much less: with the current
+placeholder critical baseline of 6 km, a 300 m and a 40 m baseline change expected coherence by
+only about 4%.) So every coherence product the pipeline writes carries the information needed to
+read it, inside the product itself, not in a lab notebook. Below is one entry per field: what it
+is, how we get it, and what goes wrong without it.
 
-The governing rule for all of them: **null is a claim, and it comes with a
-reason.** A field that was not measured is null *and* carries a `*_reason`
-string. It is never absent, never zero, and never quietly backfilled with a
-plausible substitute — the substitution is exactly how a wrong number acquires
-the authority of a measured one.
+One rule covers all of them: **an empty value (null) is a statement, and it comes with a reason.**
+A field that was not measured is null *and* has a `*_reason` text saying why. It is never left
+out, never zero, and never quietly filled with a likely-looking stand-in. A stand-in is exactly how
+a wrong number comes to be trusted like a measured one.
 
 ## Where the fields live
 
@@ -26,24 +27,26 @@ the authority of a measured one.
 
 ## Radiometry
 
+These fields describe how noisy each coherence value is.
+
 ### `looks_nominal`
 
-Azimuth looks × range looks, as recorded by the processor
-(`understory_core.ingest.read_nominal_looks`, walked up from the coherence
-layer because the path differs across maturity tiers). Provenance only — it is
-never used as the denominator of a statistic.
+The look count the processing software reports: looks along the flight path (azimuth) × looks
+across it (range). Read by `understory_core.ingest.read_nominal_looks`, which searches upward from
+the coherence layer because its place in the file differs between data quality levels. For the
+record only: it is never used to divide by in a statistic.
 
-**Why it exists:** to be comparable against `looks_effective`. The gap between
-the two is the oversampling factor, and seeing it is how you know the grid is
-oversampled at all.
+**Why it exists:** to compare with `looks_effective`. The gap between the two is the oversampling
+factor (how much neighbouring pixels repeat each other), and seeing that gap is how you know the
+grid is oversampled at all.
 
 ### `looks_effective` — the one that statistics use
 
-Estimated empirically by inverting the zero-coherence bias of the sample
-coherence magnitude over a fully decorrelated reference region (open water),
-via `CoherenceStack.with_effective_looks`. Over water the true coherence is
-known *a priori* to be zero, which is what makes this an inversion rather than
-an assumption.
+Measured from the data. Over a region where the two images share nothing (open water), measured
+coherence still comes out above zero, by an amount that depends on the number of looks.
+`CoherenceStack.with_effective_looks` works backwards from that bias to the look count. Over water
+the true coherence is known in advance to be zero, which makes this a calculation from a known
+fact rather than an assumption.
 
 The exact relation for `L` looks is
 
@@ -51,23 +54,21 @@ The exact relation for `L` looks is
 E[|gamma_hat|] = (sqrt(pi)/2) * Gamma(L) / Gamma(L + 1/2)
 ```
 
-whose large-`L` limit is the familiar `0.886 / sqrt(L)`. The limit is
-optimistic at small `L` — it recovers 3.74 looks from a true 4 — so
-`understory_core.radiometry` inverts the exact expression numerically by
-bisection and keeps `0.886` only as documentation of the limit.
+For large `L` this becomes the familiar `0.886 / sqrt(L)`. That shortcut is too optimistic at
+small `L`: it gives 3.74 looks when the truth is 4. So `understory_core.radiometry` solves the exact
+formula numerically (by bisection, repeatedly halving the search range) and keeps `0.886` only to
+document the shortcut.
 
-**Why not the window size:** a multilook window on an oversampled grid produces
-correlated neighbours. Counting them as independent overstates the information
-content by roughly 1.4× on typical GUNW grids, which understates
-`sigma_gamma` and inflates every z-score built on it — turning ordinary speckle
-into a detection. The estimator is deliberately blind to window dimensions;
-`test_radiometry.py::test_oversampling_is_visible_as_fewer_effective_looks`
-pins the behaviour by duplicating samples and asserting the estimate does not
-move.
+**Why not the window size:** averaging a window of pixels on an oversampled grid averages
+neighbours that are not independent. Counting them as independent overstates the information by
+roughly 1.4× on typical GUNW grids. That makes `sigma_gamma` too small and inflates every z-score
+built on it, turning ordinary speckle (random grain in radar images) into a detection. The
+estimate deliberately ignores window size.
+`test_radiometry.py::test_oversampling_is_visible_as_fewer_effective_looks` locks this in: it
+duplicates samples and checks that the estimate does not move.
 
-Refuses rather than guesses when the reference region is thinner than 1000
-samples (relative error scales as `1/sqrt(n)`), or when the observed mean is
-outside `(0, 1)`.
+It refuses to answer, rather than guess, when the reference region has fewer than 1000 samples
+(relative error grows as `1/sqrt(n)`), or when the measured average is outside `(0, 1)`.
 
 ### `sigma_gamma`
 
@@ -75,107 +76,106 @@ outside `(0, 1)`.
 sigma_gamma = (1 - gamma^2) / sqrt(2 * L_eff)
 ```
 
-The Cramér–Rao spread of a coherence estimate, always computed from
-`looks_effective`. `coherence_sigma` raises on a non-positive look count rather
-than returning a huge z — the failure this module exists to prevent.
+The expected spread (noise) of a coherence measurement, from the Cramér–Rao formula, always
+computed from `looks_effective`. If the look count is zero or negative, `coherence_sigma` stops
+with an error instead of returning a huge z-score: the very failure this module exists to prevent.
 
 ## Predicted coherence (`gamma_pred`)
 
-`understory_core.decorrelation` predicts the decorrelation budget a pair is
-expected to spend, from metadata the product already carries:
+`understory_core.decorrelation` predicts how much coherence a pair should lose, using information
+the product already carries:
 
 ```
 gamma_pred = gamma_geometric * gamma_temporal * gamma_class
 z          = (gamma_pred - gamma_obs) / sigma_gamma
 ```
 
-- **Geometric** — `max(0, 1 - |B_perp| / B_critical)`. At L-band `B_critical`
-  is kilometres, so on NISAR's orbital tube this is a small correction; that is
-  also why a kilometre-scale baseline is a defect signal rather than a hard
-  modelling case. The code's value (`CRITICAL_BASELINE_M = 6000`) was derived
-  from pixel posting rather than range bandwidth; it is a placeholder to
-  recompute from NISAR's range bandwidth and geometry.
-- **Temporal** — `exp(-dt / tau)` with a per-land-cover time constant. Forest
-  decorrelates in weeks, bare ground in months.
-- **Class ceiling** — volume scattering in canopy never reaches the coherence
-  of bare rock, however short the baseline. This is a zero-lag ceiling: the
-  model has no long-lag floor (γ∞) term, unlike the
-  `(1 − ρ∞)·exp(−t/τ) + ρ∞` fit of the global Sentinel-1 coherence data set
+Here z is how far measured coherence falls below the prediction, in units of expected noise.
+
+- **Geometric** — `max(0, 1 - |B_perp| / B_critical)`. `B_critical` is the baseline at which
+  coherence would fall to zero. At L-band (long radar waves) `B_critical` is kilometres. NISAR keeps its
+  orbit inside a narrow tube, so this is a small correction, which is also why a kilometre-scale
+  baseline signals a bug rather than a hard case to model. The code's value
+  (`CRITICAL_BASELINE_M = 6000`) was worked out from pixel spacing, not from range bandwidth (the
+  width of the radar's frequency band). It is a placeholder, to be recomputed from NISAR's range
+  bandwidth and geometry.
+- **Temporal** — `exp(-dt / tau)`, where dt is the time gap and tau is a time constant for each
+  land-cover type. Forest loses coherence in weeks, bare ground in months.
+- **Class ceiling** — scattering inside a tree canopy (volume scattering) never reaches the
+  coherence of bare rock, however short the baseline. This is the ceiling at zero time gap. The
+  model has no floor for long gaps (γ∞ term), unlike the `(1 − ρ∞)·exp(−t/τ) + ρ∞` fit of the
+  global Sentinel-1 coherence data set
   ([results/public-coherence](../results/public-coherence/README.md)).
 
-Reported as a **band** (`gamma_pred_low/high`), not a point value: predicting
-coherence exactly would be a physics claim this project has not earned. Every
-record names its `land_cover_class` and `priors_version`, because the v0
-coefficients are uncited placeholder values, pending citation or fitting, to
-be re-fit against the real benchmark — that fit is the paper's contribution, and a report must say which
-priors produced its numbers.
+The prediction is reported as a **band** (`gamma_pred_low/high`), not a single value: predicting
+coherence exactly would be a physics claim this project has not earned. Every record names its
+`land_cover_class` and `priors_version`, because the v0 model values (priors) are uncited
+placeholders, waiting for a citation or a fit, to be re-fit on the real benchmark. That fit is the
+paper's contribution, and a report must say which priors produced its numbers.
 
-`gamma_pred` is computed at **report** time rather than stored on the stack: it
-is derived, and a stack built last month must not silently carry last month's
-physics.
+`gamma_pred` is computed when a **report** is made, not stored on the stack. It is derived, and a
+stack built last month must not quietly carry last month's physics.
 
-**Why it exists:** it converts the detection statistic from a raw level into a
-normalized residual, so a pixel is judged against what its own geometry and
-land cover predict rather than against a global threshold.
+**Why it exists:** it turns the detection score from a raw coherence level into a normalized gap
+(residual). Each pixel is judged against what its own geometry and land cover predict, not against
+one threshold for everywhere.
 
 ## Geometry
 
 ### `pair_geometry`: `b_perp_near_m`, `b_perp_mid_m`, `b_perp_far_m`
 
-Perpendicular baseline at three ground targets across the swath, computed from
-the granule's **own orbit state vectors** — reference and secondary positions
-at closest approach to each target, with the line-of-sight component removed
-and a sign from the `(LOS × velocity)` normal.
+The perpendicular baseline at three ground points across the imaged strip (the swath): near,
+middle and far. It is computed from the file's **own orbit state vectors** (its record of the
+satellite's position and velocity). For each point we take the first and second satellite
+positions at closest approach, remove the part along the line of sight, and take the sign from the
+`(LOS × velocity)` direction.
 
-**Why computed, not read:** a summary baseline field inherits whatever
-pairing or parsing bug produced it, so trusting it makes the gate below
-unable to fire on the very defect it exists to catch. Ephemeris plus a ground
-target is checkable arithmetic, verified in `test_geometry.py` against an
-analytic orbit whose perpendicular baseline is known exactly.
+**Why computed, not read:** a ready-made baseline field carries any pairing or file-reading bug
+that produced it. Trusting it would stop the gate below from catching the very bug it exists to
+catch. Satellite positions (ephemeris) plus a ground point give arithmetic we can check;
+`test_geometry.py` checks it against an orbit defined by formula, whose perpendicular baseline is
+known exactly.
 
-**Why three:** baseline varies across the swath, so a pair can sit inside the
-tube at mid-range and outside it at far range. The gate uses the worst corner.
+**Why three:** the baseline changes across the strip, so a pair can be inside the orbit tube in
+the middle and outside it at the far edge. The gate uses the worst corner.
 
-State vectors are interpolated with cubic Hermite rather than linearly: linear
-interpolation of a curved orbit sags by ~100 m over a 10 s state-vector gap,
-which is two orders of magnitude larger than the quantity being measured.
+Positions between recorded points are filled in with a smooth curve (cubic Hermite), not straight
+lines. A straight line across a curved orbit sags by ~100 m over a 10 s gap between records, about
+a hundred times larger than the quantity being measured.
 
 ### `dem_id` / `dem_ids`
 
-The DEM identifier each granule was processed against. Where the product
-records it per acquisition, reference and secondary **must agree**; a mismatch
-means the interferogram mixes two topographic models, and the pair is
-disqualified with `dem-mismatch: ...` recorded in `disqualified_pairs`.
+The ID of the elevation model (DEM) each file was processed with. Where the product records it per
+image, the first and second images **must match**. If they do not, the pair mixes two height
+models, so it is thrown out with `dem-mismatch: ...` recorded in `disqualified_pairs`.
 
 ## Ingest gates
 
-Both gates record a reason in `disqualified_pairs` and exclude the pair from
-the stack. Neither is a tuning knob.
+These checks run as data comes in. Both record a reason in `disqualified_pairs` and leave the pair
+out of the stack. Neither is a setting to tune.
 
 | Gate | Threshold | Meaning when it fires |
 |---|---|---|
 | `b_perp` | `|B_perp| > 1000 m` at any of near/mid/far | **A defect, not data.** NISAR flies a ~350 m orbital tube; a kilometre-scale baseline can only be a pairing or parsing bug. Every firing is worth investigating as a code or catalog problem. |
-| `dem` | reference DEM ≠ secondary DEM | Processing inconsistency; the pair's topographic reference is not single-valued. |
+| `dem` | reference DEM ≠ secondary DEM | Processing mismatch: the pair does not use a single height model (DEM). |
 
-Screening runs twice. The first pass reads only granules the ingest manifest
-already vouches for, so a metadata question can never trigger a download. The
-second pass runs after the build, when every granule is local: geometry that
-was unavailable becomes computable, and a defect that was invisible up front
-fails the build loudly rather than leaving a stack that silently contains a bad
-pair. The granule is cached by then, so re-running the build excludes it.
+The checks run twice. The first pass reads only files the download record (ingest manifest)
+already confirms, so a question about metadata can never start a download. The second pass runs
+after the build, when every file is on the machine: geometry that was missing can now be computed,
+and a bug that was hidden at the start makes the build fail loudly instead of leaving a stack that
+quietly holds a bad pair. The file is stored locally by then, so rerunning the build leaves it out.
 
-**Absence of metadata is not a defect.** A granule with no readable ephemeris
-is stacked with `source: "unavailable"` recorded — punishing missing metadata
-would discard good coherence for a documentation gap.
+**Missing metadata is not a defect.** A file with no readable orbit record is still stacked, with
+`source: "unavailable"` recorded. Punishing missing metadata would throw away good coherence over
+a gap in the paperwork.
 
 ## Synthetic products
 
-Generated scenes answer the same questions, and for them every answer is
-"there is no instrument here": looks null with a reason naming the Gaussian
-noise model, `pair_geometry` entries marked `no-ephemeris`, empty `dem_ids`.
-This is what stops a synthetic stack from being read as though its coherence
-carried a real error model. The toy benchmark's CI assertion checks the fields
-are present and honestly null (`scripts/assert_toy_report.py`).
+Computer-made (synthetic) scenes fill in the same fields, and every answer says "there is no real
+instrument here": looks are null with a reason naming the Gaussian (bell-curve) noise model,
+`pair_geometry` entries are marked `no-ephemeris`, and `dem_ids` is empty. This stops anyone
+reading a synthetic stack as if its coherence had a real error model. An automated test on the toy
+benchmark checks the fields are present and honestly null (`scripts/assert_toy_report.py`).
 
 ## Tests
 
