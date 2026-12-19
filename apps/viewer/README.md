@@ -83,7 +83,8 @@ plot outlines, so keep it out of the repository.
 - **Status**: a detection inherits the status of the label it matched (confirmed / rejected),
   otherwise it is a candidate. Confirm/Reject in the inspector (or `c` / `x`) overrides this
   locally; the marks are kept in this browser's local storage for that report, detector and run
-  only, and the queue's "clear" link removes them. Promoting a decision into the label library is
+  only (a report with no run time is told apart by its file date; with neither, marks are not
+  kept, and the queue says so), and the queue's "clear" link removes them after asking. Promoting a decision into the label library is
   a reviewed pull request against `packages/understory-labels`, never a click here. The arrow
   keys (or `j` / `k`) move through the queue from the page or the queue; the map keeps them for
   panning.

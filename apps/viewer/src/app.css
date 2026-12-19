@@ -1344,3 +1344,7 @@ button.legend-item {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.marks-lost {
+  color: var(--amber);
+}

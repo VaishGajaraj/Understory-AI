@@ -22,7 +22,7 @@ import {
   filterCounts,
   queueFor,
 } from './triage'
-import { browserStorage, loadMarks, marksKey, saveMarks } from './triage-store'
+import { browserStorage, loadMarks, marksKey, saveMarks, withMark } from './triage-store'
 
 type View = 'alerts' | 'report'
 
@@ -71,14 +71,18 @@ function fatal(error: unknown): Raw {
 function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
   const { report } = loaded
   const storage = browserStorage()
-  const marks = marksKey(loaded.resolved.report, report)
+  const marks = marksKey(loaded.resolved.report, report, loaded.reportLastModified)
+  const ids = new Set(report.detections.map((d) => d.id))
+  // Whether the browser will keep marks for this run: no storage, or no way to
+  // tell this run from a later one at the same path, means it will not.
+  let marksKept = storage !== null && marks !== null
   const state: State = {
     view: 'alerts',
     selectedId: null,
     filter: 'all',
     sort: 'score',
     labelsVisible: true,
-    overrides: loadMarks(storage, marks, new Set(report.detections.map((d) => d.id))),
+    overrides: loadMarks(storage, marks, ids),
   }
 
   setHtml(root, shell(loaded))
@@ -110,6 +114,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
         sort: state.sort,
         selectedId: state.selectedId,
         marks: Object.keys(state.overrides).length,
+        marksKept,
       }),
     )
     const selected = rows.find((row) => row.detection.id === state.selectedId) ?? null
@@ -136,11 +141,27 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
   function toggleMark(status: TriageStatus): void {
     const id = state.selectedId
     if (!id) return
-    if (state.overrides[id] === status) delete state.overrides[id]
-    else state.overrides[id] = status
-    saveMarks(storage, marks, state.overrides)
-    render()
+    const before = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    const at = before.indexOf(id)
+    // Start from what storage holds now, so another tab's marks are not overwritten.
+    const stored = marksKept ? loadMarks(storage, marks, ids) : state.overrides
+    state.overrides = withMark(stored, id, stored[id] === status ? null : status)
+    marksKept = saveMarks(storage, marks, state.overrides)
+    rows = rowsFor(state.overrides)
+    // A mark can move the row out of a filtered list; keep the place in the list.
+    const after = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    if (at >= 0 && !after.includes(id)) {
+      state.selectedId = after[Math.min(at, after.length - 1)] ?? null
+    }
+    renderKeepingFocus()
   }
+
+  // Another tab marking the same run updates this one.
+  window.addEventListener('storage', (event) => {
+    if (marks === null || event.key !== marks) return
+    state.overrides = loadMarks(storage, marks, ids)
+    render()
+  })
 
   /** A filter change keeps the selection only if the new list still shows it. */
   function keepSelectionInQueue(): void {
@@ -166,29 +187,34 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     again?.focus({ preventScroll: true })
   }
 
-  // c and x work from the page, the queue and the inspector, moving from the page
-  // and the queue; the map keeps its arrow keys for panning, the inspector for
-  // scrolling, and the Report tab ignores them all.
+  // c and x mark the selected alert from anywhere on the alerts view but a text
+  // field; the Report tab ignores the keys.
   document.addEventListener('keydown', (event) => {
     if (state.view !== 'alerts') return
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     const target = event.target
-    const onPage = target === document.body || target === document.documentElement
-    const inQueue = target instanceof Node && queueEl.contains(target)
-    const inInspector = target instanceof Node && inspectorEl.contains(target)
-    if (!onPage && !inQueue && !inInspector) return
-    if (event.key === 'c' || event.key === 'x') {
+    const typing =
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement ||
+      target instanceof HTMLSelectElement ||
+      (target instanceof HTMLElement && target.isContentEditable)
+    if (typing) return
+    const key = event.key.toLowerCase()
+    if (key === 'c' || key === 'x') {
       event.preventDefault()
-      toggleMark(event.key === 'c' ? 'confirmed' : 'rejected')
+      // A held key would flip the mark on and off with each repeat.
+      if (!event.repeat) toggleMark(key === 'c' ? 'confirmed' : 'rejected')
       return
     }
-    // In the inspector the arrow keys keep scrolling it.
-    if (inInspector) return
+    // Arrows move through the queue only from the queue or the bare page; the
+    // map pans with them and the inspector scrolls.
+    const onPage = target === document.body || target === document.documentElement
+    if (!onPage && !(target instanceof Node && queueEl.contains(target))) return
     const delta = keyDelta(event.key, false)
     if (delta === 0) return
     event.preventDefault()
-    const ids = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
-    state.selectedId = stepId(ids, state.selectedId, delta)
+    const queueIds = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    state.selectedId = stepId(queueIds, state.selectedId, delta)
     renderKeepingFocus()
   })
 
@@ -221,8 +247,10 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     }
 
     if (target.closest('[data-clear-marks]')) {
+      const n = Object.keys(state.overrides).length
+      if (!window.confirm(`Remove all ${n} ${n === 1 ? 'mark' : 'marks'} for this run?`)) return
       state.overrides = {}
-      saveMarks(storage, marks, state.overrides)
+      marksKept = saveMarks(storage, marks, state.overrides) || marks === null
       render()
       return
     }

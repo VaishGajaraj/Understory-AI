@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import { keyDelta, stepId } from './dom'
-import { type MarkStorage, loadMarks, marksKey, saveMarks } from './triage-store'
+import { type MarkStorage, loadMarks, marksKey, saveMarks, withMark } from './triage-store'
 import type { BenchmarkReport } from './types'
 
 function memory(): MarkStorage & { data: Map<string, string> } {
@@ -25,7 +25,7 @@ const report = {
 } as BenchmarkReport
 
 describe('kept triage marks', () => {
-  const key = marksKey('/benchmarks/toy/reports/toy.json', report)
+  const key = marksKey('/benchmarks/toy/reports/toy.json', report, null) ?? 'missing'
   const ids = new Set(['a', 'b'])
 
   test('a mark saved for a report reads back for it', () => {
@@ -35,16 +35,31 @@ describe('kept triage marks', () => {
   })
 
   test('marks are kept apart by report, detector and run', () => {
-    expect(marksKey('/r/other.json', report)).not.toBe(key)
-    expect(
-      marksKey('/benchmarks/toy/reports/toy.json', { ...report, detectorVersion: '0.2.0' }),
-    ).not.toBe(key)
-    expect(
-      marksKey('/benchmarks/toy/reports/toy.json', {
-        ...report,
-        generatedAt: '2026-12-17T00:00:00Z',
-      }),
-    ).not.toBe(key)
+    const path = '/benchmarks/toy/reports/toy.json'
+    expect(marksKey('/r/other.json', report, null)).not.toBe(key)
+    expect(marksKey(path, { ...report, detectorVersion: '0.2.0' }, null)).not.toBe(key)
+    expect(marksKey(path, { ...report, generatedAt: '2026-12-17T00:00:00Z' }, null)).not.toBe(key)
+  })
+
+  test('a run with no timestamp is told apart by its file date, or keeps no marks', () => {
+    const path = '/r/old.json'
+    const old = { ...report, generatedAt: null }
+    const monday = marksKey(path, old, 'Mon, 14 Dec 2026 10:00:00 GMT')
+    const tuesday = marksKey(path, old, 'Tue, 15 Dec 2026 10:00:00 GMT')
+    expect(monday).not.toBeNull()
+    expect(monday).not.toBe(tuesday)
+    expect(marksKey(path, old, null)).toBeNull()
+    const store = memory()
+    expect(saveMarks(store, null, { a: 'confirmed' })).toBe(false)
+    expect(loadMarks(store, null, ids)).toEqual({})
+  })
+
+  test('a mark is set, replaced or taken off without touching the others', () => {
+    const start = { a: 'confirmed' as const }
+    expect(withMark(start, 'b', 'rejected')).toEqual({ a: 'confirmed', b: 'rejected' })
+    expect(withMark(start, 'a', 'rejected')).toEqual({ a: 'rejected' })
+    expect(withMark(start, 'a', null)).toEqual({})
+    expect(start).toEqual({ a: 'confirmed' })
   })
 
   test('ids the report no longer has and unknown statuses are dropped', () => {

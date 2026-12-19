@@ -7,7 +7,7 @@
  * pipeline's:
  *
  * - `triage_status` — the resolved status, which is the label-derived one
- *   unless a click in this session overrode it;
+ *   unless an analyst's mark (kept per report in this browser) overrode it;
  * - `matched_label_id` — the label this detection matched, according to the
  *   viewer's reimplementation of the matcher in ./triage.ts. It reproduces
  *   understory_detect.scoring.match_detections rather than being read off the

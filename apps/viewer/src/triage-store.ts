@@ -21,9 +21,31 @@ export interface MarkStorage {
 
 const PREFIX = 'understory:triage:v1'
 
-export function marksKey(reportPath: string, report: BenchmarkReport): string {
-  const run = report.generatedAt ?? 'unknown-run'
+/**
+ * The storage key for one run's marks, or null when the run cannot be told
+ * apart from a later one written to the same path: then marks are not kept,
+ * since detection ids repeat between runs and would land on other alerts.
+ */
+export function marksKey(
+  reportPath: string,
+  report: BenchmarkReport,
+  lastModified: string | null,
+): string | null {
+  const run = report.generatedAt ?? (lastModified ? `file ${lastModified}` : null)
+  if (run === null) return null
   return [PREFIX, reportPath, `${report.detector}@${report.detectorVersion}`, run].join('|')
+}
+
+/** `marks` with one detection's mark set, or taken off when `status` is null. */
+export function withMark(
+  marks: TriageOverrides,
+  id: string,
+  status: TriageStatus | null,
+): TriageOverrides {
+  const out = { ...marks }
+  if (status === null) delete out[id]
+  else out[id] = status
+  return out
 }
 
 /**
@@ -33,10 +55,10 @@ export function marksKey(reportPath: string, report: BenchmarkReport): string {
  */
 export function loadMarks(
   storage: MarkStorage | null,
-  key: string,
+  key: string | null,
   ids: ReadonlySet<string>,
 ): TriageOverrides {
-  if (!storage) return {}
+  if (!storage || key === null) return {}
   let raw: string | null
   try {
     raw = storage.getItem(key)
@@ -63,10 +85,10 @@ export function loadMarks(
 /** Save the marks; an empty set removes the entry. Returns false if storage refused. */
 export function saveMarks(
   storage: MarkStorage | null,
-  key: string,
+  key: string | null,
   marks: TriageOverrides,
 ): boolean {
-  if (!storage) return false
+  if (!storage || key === null) return false
   try {
     if (Object.keys(marks).length === 0) storage.removeItem(key)
     else storage.setItem(key, JSON.stringify(marks))

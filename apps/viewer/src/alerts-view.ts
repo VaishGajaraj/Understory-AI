@@ -24,8 +24,10 @@ export interface QueueViewModel {
   filter: QueueFilter
   sort: QueueSort
   selectedId: string | null
-  /** How many triage marks this browser keeps for the report. */
+  /** How many triage marks the analyst has made for the report. */
   marks?: number
+  /** Whether the browser kept the last change; false shows that marks will not survive a reload. */
+  marksKept?: boolean
 }
 
 export function renderQueue(model: QueueViewModel): Raw {
@@ -61,7 +63,8 @@ export function renderQueue(model: QueueViewModel): Raw {
     <div class="queue-keys">
       ↑ ↓ move · c confirm · x reject${
         model.marks
-          ? html` · ${model.marks} ${model.marks === 1 ? 'mark' : 'marks'} kept in this browser
+          ? html` · ${model.marks} ${model.marks === 1 ? 'mark' : 'marks'}
+              ${model.marksKept === false ? html`<span class="marks-lost">not saved: they end with this page</span>` : 'kept in this browser'}
               <button class="link-btn" data-clear-marks type="button">clear</button>`
           : ''
       }
