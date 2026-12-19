@@ -2,21 +2,65 @@
 
 [![check](https://github.com/VaishGajaraj/Understory-AI/actions/workflows/check.yml/badge.svg)](https://github.com/VaishGajaraj/Understory-AI/actions/workflows/check.yml)
 
-**An open benchmark for detecting ground disturbance beneath forest canopy using free NISAR L-band radar.**
+**Can a radar satellite spot forest being cut, even through cloud? Understory tests that on free public data.**
 
-Most forest monitoring can't see under trees. Optical satellites are blocked by cloud and canopy; short-wavelength radar scatters off the treetops. NISAR's L-band radar penetrates the canopy further and returns partly from the ground — and repeat-pass interferometric **coherence change detection** may reveal where the ground physically changed between two passes, including under canopy: logging skid trails, access roads, mining pits. That is the hypothesis under test, not a result. What is measured so far: 74 real-data studies at C-band (Sentinel-1) over twelve forests, written up in [docs/WHITEPAPER.md](docs/WHITEPAPER.md) section 4, with every number traced to a file in [results/public-coherence/](results/public-coherence/README.md). The first of them found that closed forest already sits near the estimator floor and that clearing *raised* coherence rather than lowering it. Synthetic benchmarks exist only to test the code; they are scaffolding, not evidence about real forests. Nothing has yet been measured at L-band.
+## What this is, from the start
 
-This project is scoped as a question, not a platform:
+Forests are being cut, and many people need to know where and when: governments
+enforcing forest laws, companies that must prove their cocoa, coffee, soy, beef,
+palm oil or wood did not come from newly cleared land, and conservation groups.
+
+Most forest monitoring uses camera satellites. They cannot see through cloud,
+which covers tropical forests for much of the year. Radar satellites can. A radar
+satellite sends microwaves down and records what bounces back, day or night,
+through cloud.
+
+One radar measurement is called **coherence**: how alike two radar images of the
+same spot look when taken days apart (0 = nothing alike, 1 = identical). Leaves
+and branches move, so a forest scores low. When the trees are cut, the ground is
+often stiller, so the score can change. Understory asks whether that change is a
+reliable sign of clearing.
+
+The target is NISAR, a NASA and Indian (ISRO) radar satellite. Its longer
+L-band waves (about 24 cm) reach further through leaves than older radars, so it
+may also see logging roads and skid trails under the canopy. That is an idea being
+tested, not a result. Nothing has been measured on NISAR data yet.
+
+What has been measured: 74 studies on real, free data from the European
+Sentinel-1 radar (shorter C-band waves) over twelve forests, checked against the
+University of Maryland's yearly map of where trees were lost. The write-up is
+[docs/WHITEPAPER.md](docs/WHITEPAPER.md) section 4, and every number comes from a
+file in [results/public-coherence/](results/public-coherence/README.md). The first
+surprise: in closed forest, coherence is already near its lowest possible value,
+and clearing *raised* it rather than lowering it. Small made-up scenes are used only
+to test that the code works; they are never used as evidence.
+
+The project's one question:
 
 > **Can NISAR L-band coherence detect documented forest degradation events — how early, at what minimum event size, and at what false-alarm rate?**
 
-Nobody knows the answer on real NISAR data yet. We intend to publish it, favorable or not.
+Nobody knows the answer on real NISAR data yet. We will publish it, good or bad.
 
-**Understory is research first** — the short-term goal is one paper (physics-normalized L-band coherence change detection + this open benchmark, targeted at IEEE JSTARS; plan and de-risk gates in [docs/RESEARCH.md](docs/RESEARCH.md)). More broadly: a reproducible methods-plus-benchmark contribution — the framework for separating anthropogenic disturbance from natural decorrelation in L-band coherence time series, an openly versioned ground-truth library, and machine-generated results a reviewer can re-run. If you use the benchmark, harness, or labels, cite via [CITATION.cff](CITATION.cff).
+**Research comes first.** The near-term goal is one paper, aimed at the journal
+IEEE JSTARS (plan and checkpoints in [docs/RESEARCH.md](docs/RESEARCH.md)). The
+lasting parts are a method for telling human-made clearing apart from natural
+changes in coherence, an open library of known clearing events, and results anyone
+can re-run. If you use the benchmark, code or labels, cite it with
+[CITATION.cff](CITATION.cff).
 
-The working paper, [docs/WHITEPAPER.md](docs/WHITEPAPER.md), explains the code, the results so far (every result from real, public data; generated scenes are used only to test the code), and what they are useful for in the NISAR community.
+Where to read next:
 
-For one buyer, [docs/PILOT_EUDR.md](docs/PILOT_EUDR.md) turns those results into a pilot report: what a cut-off-year radar check adds for EU operators screening plots under the EU Deforestation Regulation, which applies from 30 December 2026, and where it does not help. `understory-screen-plots` runs that check on a buyer's own plot file and writes one sheet per plot. For researchers studying forest loss in Central America, [docs/CLEARING_PATCHES.md](docs/CLEARING_PATCHES.md) checks which clearing patches the radar watch sees, by size, distance to earlier loss and season.
+- [docs/WHITEPAPER.md](docs/WHITEPAPER.md): the working paper. What the code does,
+  every result so far (all from real, public data), and what it is useful for.
+- [docs/PILOT_EUDR.md](docs/PILOT_EUDR.md): a report for one kind of buyer. The EU
+  Deforestation Regulation, which applies from 30 December 2026, bars products grown
+  on land cleared after 2020. The report says what a radar check of the cut-off year
+  adds when EU importers screen farm plots, and where it does not help.
+  `understory-screen-plots` runs that check on a buyer's own plot file and writes one
+  sheet per plot.
+- [docs/CLEARING_PATCHES.md](docs/CLEARING_PATCHES.md): for researchers studying
+  forest loss in Central America. Which patches of clearing the radar catches, by
+  size, distance to older clearing and season.
 
 ## Repository layout
 
@@ -109,19 +153,37 @@ results and the paper's L-band prediction. It reads your login from
 
 ## Design principles
 
-- **Benchmark first.** Precision/recall against external ground truth, detection lead over optical alerts, minimum detectable event size, and an honest failure analysis. Published tables are generated by the scoring harness, never hand-assembled.
-- **Kill criteria as code.** The go/no-go thresholds live in `understory_detect.kill_criteria` and every benchmark report embeds its verdict — PASS, FAIL, or INSUFFICIENT_DATA on real data. A synthetic run gives no verdict: its criteria report SYNTHETIC, because synthetic data cannot pass or fail a kill criterion.
-- **Honest confidence.** Every report carries a calibration table, and the target is that of detections emitted at ~0.8 score, ~80% should confirm. Calibration has not yet been measured on real data. Overconfidence costs a partner a wasted field trip and is treated as a defect.
-- **Legible before clever.** v0 is statistical baselines plus persistence, clustering, and geometry filters. ML enters at v1 only if the benchmark shows it beats the filters.
-- **No application layer without a named user. No feature in core that only one application needs.**
-- **Open data outlives pipelines.** The label library is versioned and governed separately from code.
-- **Civilian, terrain-not-people, conservative by default** — see [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+- **Measure first.** Score every method against an outside answer key: how much
+  real clearing it finds, how many false alarms it raises, how many days it beats
+  camera-based alerts by, and the smallest clearing it can see. Write up the
+  failures too. Published tables are made by the scoring code, never by hand.
+- **Pass/fail rules written as code.** The go/no-go limits live in
+  `understory_detect.kill_criteria`, and every benchmark report includes its
+  verdict: PASS, FAIL, or INSUFFICIENT_DATA on real data. A run on made-up data
+  reports SYNTHETIC instead, because made-up data cannot pass or fail.
+- **Honest confidence.** Every report includes a calibration table. The goal: of
+  alerts given a score of ~0.8, ~80% should turn out real. This has not yet been
+  measured on real data. Overconfidence can send a partner on a wasted field trip,
+  so it counts as a bug.
+- **Simple before clever.** Version 0 uses plain statistics plus filters for how
+  long a change lasts, how many cells it covers and its shape. Machine learning
+  comes in at version 1 only if the benchmark shows it beats the filters.
+- **No add-on product without a named user. No feature in the core code that only one product needs.**
+- **Open data outlives code.** The label library has its own versions and rules,
+  separate from the code.
+- **Civilian use only, about land not people, cautious by default.** See
+  [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## Success and kill criteria
 
-Stated before building: the signal is worth pursuing if precision against external ground truth reaches ≥70% at operationally useful recall, events ≤2 ha are detectable, and median detection lead over optical alerts in cloudy-season tropics is ≥21 days. If the numbers land short, the failure analysis gets published anyway.
+Set before building: the idea is worth pursuing if, against an outside answer
+key, at least 70% of its alerts are real at a useful catch rate, clearings of
+2 ha or less can be seen, and in cloudy tropical seasons it beats camera-based
+alerts by a median of at least 21 days. If it falls short,
+the failure analysis is published anyway.
 
-Every benchmark run also emits a QGIS-loadable `*-alerts.geojson` next to its report — the delivery format field partners already use.
+Every benchmark run also writes a `*-alerts.geojson` file next to its report, a map
+file that the free QGIS mapping program opens and field partners already use.
 
 ## Licensing
 

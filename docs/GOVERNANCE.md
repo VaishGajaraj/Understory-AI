@@ -1,24 +1,24 @@
-# Governance and use norms
+# Governance and use rules
 
-**Version 0.1.0** — versioned like the methodology, because norms that aren't written down erode.
+**Version 0.1.0.** Rules get version numbers, like the method, because unwritten rules slip.
 
 ## What this project is for
 
-Understory detects **physical disturbance of terrain and vegetation** — logging roads, mining pits, clearings — to support forest protection: NGO and indigenous territorial monitoring, environmental enforcement, carbon-market integrity, and evidence for deforestation-due-diligence work such as the EU Deforestation Regulation (EUDR). It does not by itself satisfy any compliance requirement. It is a civilian project. Defense applications are out of scope for this repository, its partnerships, and its communications. A companion planning note only exists at [docs/WORKING_DEFENSE.md](WORKING_DEFENSE.md); see also [docs/WORKING_OPEN.md](WORKING_OPEN.md) §10.
+Understory looks for **physical changes to the ground and plants**, such as logging roads, mining pits and clearings. It helps protect forests: charities and indigenous groups watching their land, law enforcement, checks on carbon credits, and evidence for laws such as the EU Deforestation Regulation (EUDR), which bans selling goods grown on cleared forest land. It does not, on its own, meet any legal requirement. It is a civilian project. Military uses are out of scope for this repository, its partners and its public messages. A separate planning note exists only at [docs/WORKING_DEFENSE.md](WORKING_DEFENSE.md); see also [docs/WORKING_OPEN.md](WORKING_OPEN.md) §10.
 
-## Norms, in force from the first release
+## Rules, in force from the first release
 
-1. **Terrain, not people.** The method detects ground-surface change. The project does not build, accept, or optimize features whose purpose is locating or tracking people. The 12-day revisit makes this an infrastructure-and-pattern instrument by physics, and the project keeps it that way by policy.
-2. **Conservative by default.** Shipped alert feeds are thresholded high: a short list a partner can act on beats a comprehensive layer that costs them wasted field trips. A false alarm is not free — it is someone's boat trip.
-3. **Honest uncertainty, always.** Every detection carries a confidence score and every benchmark reports calibration error alongside precision. Calibration has not yet been measured on real data, so no score should be read as a calibrated probability until it has. Overconfidence is treated as a defect of the same severity as a missed detection.
-4. **Sensitive locations.** Where publishing an exact location could endanger field verifiers, expose community monitors' patrol patterns, or tip off actors under active enforcement, coordinates are coarsened or embargoed by agreement with the affected partner (`location_precision: coarsened` in the label schema). Partners decide; the project defaults to caution.
-5. **Consent for case studies.** No partner's verification work, territory, or operational detail is published without their explicit consent.
-6. **Negative results get published.** If the benchmark fails its kill criteria, the failure analysis ships anyway. The project's credibility is its honesty, not its numbers.
+1. **Ground, not people.** The method detects changes to the ground surface. The project does not build, accept or tune features for finding or tracking people. The satellite returns only every 12 days, so physics already limits it to infrastructure and patterns. Policy keeps it that way.
+2. **Careful by default.** The alert feeds we release use a high threshold (the cut-off score above which a spot is flagged). A short list a partner can act on beats a complete map that wastes their field trips. A false alarm costs someone a boat trip.
+3. **Always honest about uncertainty.** Every detection has a confidence score. Every benchmark (standard test) reports calibration error (how far scores are from how often the method is right) next to precision (the share of flags that are real). Calibration has not been measured on real data yet, so no score is a true probability until it has. Overconfidence is a bug as serious as a missed detection.
+4. **Sensitive locations.** If an exact location could endanger field checkers, reveal community patrol routes, or warn people under active enforcement, it is blurred or held back, as agreed with the partner (`location_precision: coarsened` in the label schema). Partners decide; the project leans toward caution.
+5. **Consent for case studies.** No partner's checking work, land or operating details are published without their clear consent.
+6. **Negative results get published.** If the benchmark fails its kill criteria (pass/fail tests set in advance), the analysis of why still gets published. The project's credibility is its honesty, not its numbers.
 
 ## Label library governance
 
-The labeled event library is the project's most consequential asset and has its own review standard — see [packages/understory-labels/CONTRIBUTING.md](../packages/understory-labels/CONTRIBUTING.md). Editorial decisions (what counts as confirmed, what evidence suffices) are documented in public issues even while the maintainer count is one.
+The label library (forest-change events that people have checked and labelled) is the project's most important asset. It has its own review standard: see [packages/understory-labels/CONTRIBUTING.md](../packages/understory-labels/CONTRIBUTING.md). Choices about what counts as confirmed, and what evidence is enough, go in public issues, even while there is only one maintainer.
 
 ## Decision-making
 
-Single maintainer, decisions in public GitHub issues. This document changes by pull request with the reasoning in the PR description, and the version bumps.
+One maintainer. Decisions are made in public GitHub issues. This document changes by pull request, with the reasoning in the pull request description, and the version number goes up.
