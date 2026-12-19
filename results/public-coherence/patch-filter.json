@@ -115,10 +115,10 @@
       },
       "same false-alarm rate": {
         "1": {
-          "2020 clearings found": 0.6027,
-          "false alarms on stable forest": 0.0098,
-          "alerts": 358994,
-          "share of alerts on 2020 loss": 0.0301
+          "2020 clearings found": 0.6175,
+          "false alarms on stable forest": 0.01,
+          "alerts": 364992,
+          "share of alerts on 2020 loss": 0.0304
         },
         "2": {
           "2020 clearings found": 0.638,
@@ -184,7 +184,7 @@
         "1": {
           "2020 clearings found": 0.6692,
           "false alarms on stable forest": 0.01,
-          "alerts": 113025,
+          "alerts": 113026,
           "share of alerts on 2020 loss": 0.1034
         },
         "2": {
@@ -249,10 +249,10 @@
       },
       "same false-alarm rate": {
         "1": {
-          "2020 clearings found": 0.4287,
+          "2020 clearings found": 0.4299,
           "false alarms on stable forest": 0.01,
-          "alerts": 146531,
-          "share of alerts on 2020 loss": 0.1363
+          "alerts": 146667,
+          "share of alerts on 2020 loss": 0.1364
         },
         "2": {
           "2020 clearings found": 0.5084,
@@ -450,10 +450,10 @@
       },
       "same false-alarm rate": {
         "1": {
-          "2020 clearings found": 0.7952,
-          "false alarms on stable forest": 0.0098,
-          "alerts": 220864,
-          "share of alerts on 2020 loss": 0.081
+          "2020 clearings found": 0.7956,
+          "false alarms on stable forest": 0.01,
+          "alerts": 222405,
+          "share of alerts on 2020 loss": 0.0805
         },
         "2": {
           "2020 clearings found": 0.7971,
@@ -517,10 +517,10 @@
       },
       "same false-alarm rate": {
         "1": {
-          "2020 clearings found": 0.7515,
-          "false alarms on stable forest": 0.0099,
-          "alerts": 211955,
-          "share of alerts on 2020 loss": 0.0578
+          "2020 clearings found": 0.7526,
+          "false alarms on stable forest": 0.01,
+          "alerts": 213435,
+          "share of alerts on 2020 loss": 0.0576
         },
         "2": {
           "2020 clearings found": 0.7564,
@@ -586,7 +586,7 @@
         "1": {
           "2020 clearings found": 0.4203,
           "false alarms on stable forest": 0.01,
-          "alerts": 262118,
+          "alerts": 262114,
           "share of alerts on 2020 loss": 0.0368
         },
         "2": {
@@ -720,7 +720,7 @@
         "1": {
           "2020 clearings found": 0.3951,
           "false alarms on stable forest": 0.01,
-          "alerts": 126349,
+          "alerts": 126350,
           "share of alerts on 2020 loss": 0.0778
         },
         "2": {
@@ -787,7 +787,7 @@
         "1": {
           "2020 clearings found": 0.1978,
           "false alarms on stable forest": 0.01,
-          "alerts": 268323,
+          "alerts": 268322,
           "share of alerts on 2020 loss": 0.0539
         },
         "2": {

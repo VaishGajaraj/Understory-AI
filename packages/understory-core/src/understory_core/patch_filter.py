@@ -114,6 +114,10 @@ def site_patches(site: Site) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, "same threshold": {}, "same false-alarm rate": {}}
     for k in MIN_CELLS:
         out["same threshold"][str(k)] = grouped_row(score, plain, k, share=tie_share, **kwargs)
+        if k <= 1:  # no grouping: the shared rule hits the rate exactly, ties included
+            out["same false-alarm rate"][str(k)] = out["same threshold"][str(k)]
+            continue
+        # A grouped map cannot be tuned to the rate exactly; the search keeps it at or under.
         matched = threshold_for_rate(score, stable, k, FALSE_ALARM_RATE)
         out["same false-alarm rate"][str(k)] = grouped_row(score, matched, k, **kwargs)
     return out

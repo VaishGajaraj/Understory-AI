@@ -81,9 +81,9 @@ Sentinel-2 and its own labels for the cloudy and clear parts of each image
 | Chiquitania, Bolivia | standard | 52 % | 0.4 % | 60 % | <0.1 % | <0.1 % | 1.0 % (26 %) |
 | Mosquitia, Honduras | standard | 25 % | 0.5 % | 53 % | 6.5 % | 30 % | 0.2 % (–) |
 | Petén, Guatemala | standard | 9.4 % | 0.5 % | 43 % | 3.8 % | 22 % | 0.4 % (–) |
-| Oregon Coast Range, United States | low | 38 % | 0.4 % | 65 % | 8.7 % | 25 % | 1.1 % (55 %) |
+| Oregon Coast Range, United States | low | 38 % | 0.4 % | 65 % | 8.7 % | 25 % | 1.1 % (57 %) |
 | Virginia, United States | low | 49 % | 0.2 % | 78 % | <0.1 % | 0.1 % | 0.9 % (73 %) |
-| Alberta, Canada | low | 37 % | 0.2 % | 85 % | 34 % | 90 % | 5.2 % (75 %) |
+| Alberta, Canada | low | 37 % | 0.2 % | 85 % | 34 % | 90 % | 5.2 % (74 %) |
 | Boreal Sweden | low | 20 % | 0.5 % | 52 % | 39 % | 98 % | 2.3 % (87 %) |
 | Georgia pine, United States | low | 22 % | 0.4 % | 68 % | 0 % | 0 % | <0.1 % (–) |
 <!-- pilot-table:end -->

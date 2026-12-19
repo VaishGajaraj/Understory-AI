@@ -119,9 +119,9 @@
       "found clearing with no clear image by 31 December 2020": 0.0868,
       "found fall clearing with no clear image by 31 December 2020": 0.2518,
       "false alarms that read open in 2020 images": 0.0257,
-      "forest loss dated 2021 flagged in 2020": 0.0108,
-      "forest loss dated 2021 flagged in 2020: cells": 109,
-      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.5505
+      "forest loss dated 2021 flagged in 2020": 0.0114,
+      "forest loss dated 2021 flagged in 2020: cells": 115,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.5739
     },
     {
       "site": "eastern-woodland",
@@ -149,9 +149,9 @@
       "found clearing with no clear image by 31 December 2020": 0.3369,
       "found fall clearing with no clear image by 31 December 2020": 0.8953,
       "false alarms that read open in 2020 images": 0.0127,
-      "forest loss dated 2021 flagged in 2020": 0.052,
-      "forest loss dated 2021 flagged in 2020: cells": 500,
-      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.748
+      "forest loss dated 2021 flagged in 2020": 0.0522,
+      "forest loss dated 2021 flagged in 2020: cells": 502,
+      "forest loss dated 2021 flagged in 2020: first flagged September-November": 0.745
     },
     {
       "site": "sweden-boreal",
