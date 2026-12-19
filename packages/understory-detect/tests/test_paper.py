@@ -273,6 +273,7 @@ def _benchmarks(root: Path) -> Path:
                                 "cut next year, first flagged in the fall": 0.15,
                                 "cut next year, first flagged earlier": 0.05,
                                 "cut two or three years on": 0.05,
+                                "cut by 2023, split across years": 0.0,
                                 "partly lost later": 0.05,
                                 "no loss through 2023": 0.7,
                             },

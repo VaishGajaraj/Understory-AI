@@ -3597,9 +3597,10 @@ September–November on forest Hansen dates to 2021 as a hit, and report
 the false alarms that leave as a multiple of the target, and the hits
 the rule adds for every 100 the strict score finds [REAL]:
 
+<!-- dating-lag-table:start -->
 | Site | False alarms at 1 %, year-end → with the rule | The same at 0.1 % | At 0.1 %: fall alerts on 2021 loss | Other later loss | No loss through 2023 | Hits added per 100, at 0.1 % |
 |---|---|---|---|---|---|---|
-| Pará, Brazil | 1.30× → 1.26× | 1.49× → 1.40× | 6 % | 19 % | 75 % | 0.4 |
+| Pará, Brazil | 1.30× → 1.27× | 1.49× → 1.40× | 6 % | 19 % | 75 % | 0.4 |
 | Oregon Coast Range | 0.98× → 0.97× | 1.01× → 0.99× | 2 % | 5 % | 94 % | 0.6 |
 | Virginia | 0.98× → 0.97× | 1.04× → 0.99× | 5 % | 4 % | 91 % | 0.7 |
 | Riau, Sumatra | 1.08× → 1.00× | 1.61× → 1.21× | 25 % | 19 % | 57 % | 2.2 |
@@ -3609,12 +3610,15 @@ the rule adds for every 100 the strict score finds [REAL]:
 | Alberta, boreal | 1.14× → 1.07× | 1.20× → 0.99× | 18 % | 11 % | 72 % | 1.7 |
 | Sweden, boreal | 1.01× → 0.96× | 0.96× → 0.95× | 2 % | 9 % | 89 % | 0.8 |
 | Georgia, pine | 0.91× → 0.91× | 0.91× → 0.91× | 0 % | 3 % | 97 % | 0.0 |
-| Mosquitia, Honduras | 1.06× → 1.05× | 1.05× → 1.04× | 1 % | 2 % | 98 % | 0.2 |
+| Mosquitia, Honduras | 1.06× → 1.05× | 1.05× → 1.04× | 0.5 % | 2 % | 98 % | 0.2 |
 | Petén, Guatemala | 1.20× → 1.20× | 1.11× → 1.11× | 0.3 % | 4 % | 96 % | 0.2 |
+<!-- dating-lag-table:end -->
 
 "Other later loss" is forest cut in 2021 but first flagged in spring or
-summer, cut in 2022–2023, or with over 5 % but under half of the cell
-lost in 2021–2023. Year-end negatives also keep cells with up to 5 %
+summer, cut in 2022–2023, cut only when 2021 and 2022–2023 are added
+together (at most 1.7 % of a site's false alarms), or with over 5 % but
+under half of the cell lost in 2021–2023. Under the rule, the alerts it
+counts as hits leave the year-end negatives too. Year-end negatives also keep cells with up to 5 %
 lost before 2021, which the stable-forest benchmark drops, so a rate
 can sit a little under 1×. False alarms at 0.1 % are 177–1,256 cells
 per site.

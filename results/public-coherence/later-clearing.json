@@ -24,12 +24,12 @@
             "lift": 1.801,
             "lift matched on distance": 1.485,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 6326,
                 "cut later, flagged": 0.04853,
                 "cut later, unflagged": 0.03425
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 3696,
                 "cut later, flagged": 0.04167,
                 "cut later, unflagged": 0.02683
@@ -49,12 +49,12 @@
             "lift": 2.283,
             "lift matched on distance": 1.556,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 6326,
                 "cut later, flagged": 0.11239,
                 "cut later, unflagged": 0.0733
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 3696,
                 "cut later, flagged": 0.05979,
                 "cut later, unflagged": 0.03548
@@ -107,12 +107,12 @@
             "lift": 3.204,
             "lift matched on distance": 2.489,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 934,
                 "cut later, flagged": 0.08565,
                 "cut later, unflagged": 0.03447
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 257,
                 "cut later, flagged": 0.07393,
                 "cut later, unflagged": 0.02693
@@ -132,12 +132,12 @@
             "lift": 1.758,
             "lift matched on distance": 1.058,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 934,
                 "cut later, flagged": 0.0803,
                 "cut later, unflagged": 0.07458
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 257,
                 "cut later, flagged": 0.03502,
                 "cut later, unflagged": 0.03567
@@ -198,12 +198,12 @@
             "lift": 1.109,
             "lift matched on distance": 1.062,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 2525,
                 "cut later, flagged": 0.02495,
                 "cut later, unflagged": 0.02796
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 2740,
                 "cut later, flagged": 0.01679,
                 "cut later, unflagged": 0.0116
@@ -223,12 +223,12 @@
             "lift": 0.377,
             "lift matched on distance": 0.367,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 2525,
                 "cut later, flagged": 0.02376,
                 "cut later, unflagged": 0.0479
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 2740,
                 "cut later, flagged": 0.00511,
                 "cut later, unflagged": 0.02937
@@ -281,12 +281,12 @@
             "lift": 1.38,
             "lift matched on distance": 1.302,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 269,
                 "cut later, flagged": 0.03717,
                 "cut later, unflagged": 0.02792
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 276,
                 "cut later, flagged": 0.01449,
                 "cut later, unflagged": 0.01164
@@ -306,12 +306,12 @@
             "lift": 0.294,
             "lift matched on distance": 0.284,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 269,
                 "cut later, flagged": 0.0223,
                 "cut later, unflagged": 0.04767
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 276,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.02917
@@ -372,12 +372,12 @@
             "lift": 0.91,
             "lift matched on distance": 0.973,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 2123,
                 "cut later, flagged": 0.01978,
                 "cut later, unflagged": 0.01789
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 2467,
                 "cut later, flagged": 0.00811,
                 "cut later, unflagged": 0.01044
@@ -397,12 +397,12 @@
             "lift": 0.487,
             "lift matched on distance": 0.513,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 2123,
                 "cut later, flagged": 0.02214,
                 "cut later, unflagged": 0.03212
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 2467,
                 "cut later, flagged": 0.00689,
                 "cut later, unflagged": 0.02264
@@ -455,12 +455,12 @@
             "lift": 3.744,
             "lift matched on distance": 3.68,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 279,
                 "cut later, flagged": 0.07527,
                 "cut later, unflagged": 0.01784
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 227,
                 "cut later, flagged": 0.02643,
                 "cut later, unflagged": 0.0104
@@ -480,12 +480,12 @@
             "lift": 0.36,
             "lift matched on distance": 0.355,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 279,
                 "cut later, flagged": 0.01434,
                 "cut later, unflagged": 0.03206
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 227,
                 "cut later, flagged": 0.00441,
                 "cut later, unflagged": 0.02249
@@ -546,12 +546,12 @@
             "lift": 2.126,
             "lift matched on distance": 2.089,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1527,
                 "cut later, flagged": 0.11133,
                 "cut later, unflagged": 0.04593
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 446,
                 "cut later, flagged": 0.03587,
                 "cut later, unflagged": 0.03782
@@ -571,12 +571,12 @@
             "lift": 0.428,
             "lift matched on distance": 0.431,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1527,
                 "cut later, flagged": 0.03667,
                 "cut later, unflagged": 0.09323
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 446,
                 "cut later, flagged": 0.05605,
                 "cut later, unflagged": 0.09545
@@ -629,12 +629,12 @@
             "lift": 6.598,
             "lift matched on distance": 6.387,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 269,
                 "cut later, flagged": 0.30483,
                 "cut later, unflagged": 0.04624
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 29,
                 "cut later, flagged": 0.17241,
                 "cut later, unflagged": 0.03776
@@ -654,12 +654,12 @@
             "lift": 0.142,
             "lift matched on distance": 0.144,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 269,
                 "cut later, flagged": 0.01115,
                 "cut later, unflagged": 0.09258
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 29,
                 "cut later, flagged": 0.03448,
                 "cut later, unflagged": 0.09525
@@ -720,12 +720,12 @@
             "lift": 4.281,
             "lift matched on distance": 3.774,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 5088,
                 "cut later, flagged": 0.04049,
                 "cut later, unflagged": 0.00936
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 2072,
                 "cut later, flagged": 0.00676,
                 "cut later, unflagged": 0.00508
@@ -745,12 +745,12 @@
             "lift": 1.332,
             "lift matched on distance": 1.186,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 5088,
                 "cut later, flagged": 0.03361,
                 "cut later, unflagged": 0.02784
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 2072,
                 "cut later, flagged": 0.01834,
                 "cut later, unflagged": 0.01695
@@ -803,12 +803,12 @@
             "lift": 8.577,
             "lift matched on distance": 6.932,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 704,
                 "cut later, flagged": 0.07244,
                 "cut later, unflagged": 0.00971
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 131,
                 "cut later, flagged": 0.00763,
                 "cut later, unflagged": 0.00509
@@ -828,12 +828,12 @@
             "lift": 0.825,
             "lift matched on distance": 0.685,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 704,
                 "cut later, flagged": 0.01989,
                 "cut later, unflagged": 0.02795
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 131,
                 "cut later, flagged": 0.00763,
                 "cut later, unflagged": 0.01697
@@ -894,12 +894,12 @@
             "lift": 1.95,
             "lift matched on distance": 1.745,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1369,
                 "cut later, flagged": 0.02484,
                 "cut later, unflagged": 0.01469
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 5563,
                 "cut later, flagged": 0.00072,
                 "cut later, unflagged": 0.00029
@@ -919,12 +919,12 @@
             "lift": 1.068,
             "lift matched on distance": 0.967,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1369,
                 "cut later, flagged": 0.03871,
                 "cut later, unflagged": 0.03821
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 5563,
                 "cut later, flagged": 0.00144,
                 "cut later, unflagged": 0.00187
@@ -977,12 +977,12 @@
             "lift": 2.876,
             "lift matched on distance": 2.466,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 127,
                 "cut later, flagged": 0.03937,
                 "cut later, unflagged": 0.01478
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 495,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.0003
@@ -1002,12 +1002,12 @@
             "lift": 1.979,
             "lift matched on distance": 1.724,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 127,
                 "cut later, flagged": 0.07874,
                 "cut later, unflagged": 0.03817
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 495,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00187
@@ -1068,12 +1068,12 @@
             "lift": 0.981,
             "lift matched on distance": 0.802,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 4840,
                 "cut later, flagged": 0.03884,
                 "cut later, unflagged": 0.04118
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 4720,
                 "cut later, flagged": 0.01356,
                 "cut later, unflagged": 0.0239
@@ -1093,12 +1093,12 @@
             "lift": 1.32,
             "lift matched on distance": 1.106,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 4840,
                 "cut later, flagged": 0.06074,
                 "cut later, unflagged": 0.08337
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 4720,
                 "cut later, flagged": 0.09428,
                 "cut later, unflagged": 0.05706
@@ -1151,12 +1151,12 @@
             "lift": 1.75,
             "lift matched on distance": 1.378,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 592,
                 "cut later, flagged": 0.07432,
                 "cut later, unflagged": 0.04105
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 435,
                 "cut later, flagged": 0.0092,
                 "cut later, unflagged": 0.02383
@@ -1176,12 +1176,12 @@
             "lift": 0.74,
             "lift matched on distance": 0.605,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 592,
                 "cut later, flagged": 0.03885,
                 "cut later, unflagged": 0.08303
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 435,
                 "cut later, flagged": 0.05057,
                 "cut later, unflagged": 0.05739
@@ -1242,12 +1242,12 @@
             "lift": 4.744,
             "lift matched on distance": 4.721,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1987,
                 "cut later, flagged": 0.12733,
                 "cut later, unflagged": 0.01971
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 3550,
                 "cut later, flagged": 0.05465,
                 "cut later, unflagged": 0.01475
@@ -1267,12 +1267,12 @@
             "lift": 1.539,
             "lift matched on distance": 1.524,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1987,
                 "cut later, flagged": 0.07046,
                 "cut later, unflagged": 0.08282
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 3550,
                 "cut later, flagged": 0.17887,
                 "cut later, unflagged": 0.09271
@@ -1325,12 +1325,12 @@
             "lift": 10.064,
             "lift matched on distance": 9.865,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 254,
                 "cut later, flagged": 0.36614,
                 "cut later, unflagged": 0.02031
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 331,
                 "cut later, flagged": 0.0574,
                 "cut later, unflagged": 0.01519
@@ -1350,12 +1350,12 @@
             "lift": 0.944,
             "lift matched on distance": 0.943,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 254,
                 "cut later, flagged": 0.01969,
                 "cut later, unflagged": 0.08278
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 331,
                 "cut later, flagged": 0.14199,
                 "cut later, unflagged": 0.09372
@@ -1416,12 +1416,12 @@
             "lift": 2.273,
             "lift matched on distance": 2.298,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 2931,
                 "cut later, flagged": 0.07813,
                 "cut later, unflagged": 0.0268
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 1728,
                 "cut later, flagged": 0.02431,
                 "cut later, unflagged": 0.02276
@@ -1441,12 +1441,12 @@
             "lift": 0.349,
             "lift matched on distance": 0.352,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 2931,
                 "cut later, flagged": 0.02422,
                 "cut later, unflagged": 0.05795
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 1728,
                 "cut later, flagged": 0.01215,
                 "cut later, unflagged": 0.05266
@@ -1499,12 +1499,12 @@
             "lift": 1.133,
             "lift matched on distance": 1.128,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 280,
                 "cut later, flagged": 0.04286,
                 "cut later, unflagged": 0.0273
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 170,
                 "cut later, flagged": 0.00588,
                 "cut later, unflagged": 0.0228
@@ -1524,12 +1524,12 @@
             "lift": 0.562,
             "lift matched on distance": 0.559,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 280,
                 "cut later, flagged": 0.04643,
                 "cut later, unflagged": 0.05762
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 170,
                 "cut later, flagged": 0.00588,
                 "cut later, unflagged": 0.0523
@@ -1590,12 +1590,12 @@
             "lift": 0.05,
             "lift matched on distance": 0.051,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1184,
                 "cut later, flagged": 0.00253,
                 "cut later, unflagged": 0.03614
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 602,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.02688
@@ -1615,12 +1615,12 @@
             "lift": 0.248,
             "lift matched on distance": 0.252,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 1184,
                 "cut later, flagged": 0.01605,
                 "cut later, unflagged": 0.06881
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 602,
                 "cut later, flagged": 0.01495,
                 "cut later, unflagged": 0.04925
@@ -1673,12 +1673,12 @@
             "lift": 0.0,
             "lift matched on distance": 0.0,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 138,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.03589
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 39,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.0266
@@ -1698,12 +1698,12 @@
             "lift": 0.27,
             "lift matched on distance": 0.264,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 138,
                 "cut later, flagged": 0.02174,
                 "cut later, unflagged": 0.06841
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 39,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.0489
@@ -1764,12 +1764,12 @@
             "lift": 0.238,
             "lift matched on distance": 0.178,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 4404,
                 "cut later, flagged": 0.00341,
                 "cut later, unflagged": 0.02406
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 1020,
                 "cut later, flagged": 0.00588,
                 "cut later, unflagged": 0.01164
@@ -1789,12 +1789,12 @@
             "lift": 0.463,
             "lift matched on distance": 0.362,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 4404,
                 "cut later, flagged": 0.01544,
                 "cut later, unflagged": 0.04428
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 1020,
                 "cut later, flagged": 0.01176,
                 "cut later, unflagged": 0.02522
@@ -1847,12 +1847,12 @@
             "lift": 0.345,
             "lift matched on distance": 0.25,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 468,
                 "cut later, flagged": 0.00214,
                 "cut later, unflagged": 0.02373
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 78,
                 "cut later, flagged": 0.02564,
                 "cut later, unflagged": 0.01161
@@ -1872,12 +1872,12 @@
             "lift": 0.0,
             "lift matched on distance": 0.0,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 468,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.04385
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 78,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.02516
@@ -1938,12 +1938,12 @@
             "lift": 0.346,
             "lift matched on distance": 0.143,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 5845,
                 "cut later, flagged": 0.00325,
                 "cut later, unflagged": 0.02236
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 781,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00243
@@ -1963,12 +1963,12 @@
             "lift": 0.565,
             "lift matched on distance": 0.265,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 5845,
                 "cut later, flagged": 0.02019,
                 "cut later, unflagged": 0.08219
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 781,
                 "cut later, flagged": 0.01665,
                 "cut later, unflagged": 0.01887
@@ -2021,12 +2021,12 @@
             "lift": 0.396,
             "lift matched on distance": 0.16,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 569,
                 "cut later, flagged": 0.00351,
                 "cut later, unflagged": 0.0218
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 51,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00242
@@ -2046,12 +2046,12 @@
             "lift": 0.234,
             "lift matched on distance": 0.107,
             "by distance": {
-              "1-2 cells": {
+              "up to 2 cells": {
                 "flagged cells": 569,
                 "cut later, flagged": 0.00879,
                 "cut later, unflagged": 0.08042
               },
-              "3-10 cells": {
+              "over 2 to 10 cells": {
                 "flagged cells": 51,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.01887

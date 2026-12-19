@@ -5,6 +5,40 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 19, 2026, code review of the study modules
+
+Scope: the code behind the clearing-patch, later-clearing and dating-lag
+studies, and the inputs every study reads. Each study whose method
+changed was rerun from the public sources (GSSIC coherence, Hansen loss
+year), and its results file and write-up were brought in line.
+
+- **Clearing patches.** A patch's distance to earlier loss now ignores
+  that patch's own cells, which can carry up to 10 % loss from other
+  years; loss under a neighbouring patch still counts. Large patches
+  within 2 cells of earlier loss: 1,104 → 1,097 of 1,141; more than 2 and
+  up to 10 cells: 37 → 44; over 10 cells: still none. Prediction (b)
+  stays untestable at Petén and Mosquitia; (a) and (c) are unchanged.
+  `docs/CLEARING_PATCHES.md` is corrected.
+- **Later clearing.** Distance bands are renamed to say what they hold
+  ("up to 2 cells", "over 2 to 10 cells"); cells with missing prior-loss
+  values now count as lost for distance, as in the forest mask. Every
+  value in `later-clearing.json` is unchanged.
+- **Dating lag.** Under the lag rule, the alerts it counts as hits now
+  leave the negatives as well; a new class holds cells cut only when 2021
+  and 2022-2023 are added together (at most 1.7 % of false alarms, inside
+  "other later loss"). Section 4.49's table is now written from
+  `dating-lag.json` by `understory-dating-lag` and checked by a test, not
+  kept by hand. Two cells move: Pará at 1 % with the rule, 1.26× → 1.27×
+  (the rerun), and Mosquitia's fall share at 0.1 %, "1 %" → "0.5 %" (the
+  hand-kept cell had rounded 0.55 % up, unlike its neighbours). The
+  figure is unchanged.
+- **Inputs.** All 14 coherence layers the repeat-interval study reports
+  missing answer 404 on the archive, and every local Sentinel-2 cloud and
+  scene cache holds every product the archive lists for its site, year
+  and months, so no study lost data to a network failure. Three NaN
+  values in `edge-threshold.json` and `local-calibration.json` (bands
+  with no cells) are now null.
+
 ## December 17, 2026, second pass
 
 Scope: the whitepaper (`docs/WHITEPAPER.md`), the root `README.md`, and

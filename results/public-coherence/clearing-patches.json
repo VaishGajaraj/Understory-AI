@@ -176,16 +176,16 @@
       },
       "20+ cell patches by distance to 2001-2019 loss": {
         "up to 2 cells": {
-          "patches": 111,
-          "patches the watch covers": 111,
-          "share found": 0.982,
-          "share of watched cells flagged": 0.5708
+          "patches": 110,
+          "patches the watch covers": 110,
+          "share found": 0.9818,
+          "share of watched cells flagged": 0.5717
         },
         "over 2 to 10 cells": {
-          "patches": 3,
-          "patches the watch covers": 3,
+          "patches": 4,
+          "patches the watch covers": 4,
           "share found": 1.0,
-          "share of watched cells flagged": 0.6324
+          "share of watched cells flagged": 0.5778
         },
         "over 10 cells": {
           "patches": 0,
@@ -241,16 +241,16 @@
       },
       "20+ cell patches by distance to 2001-2019 loss": {
         "up to 2 cells": {
-          "patches": 55,
-          "patches the watch covers": 55,
-          "share found": 0.5818,
-          "share of watched cells flagged": 0.1078
+          "patches": 54,
+          "patches the watch covers": 54,
+          "share found": 0.5926,
+          "share of watched cells flagged": 0.1083
         },
         "over 2 to 10 cells": {
-          "patches": 1,
-          "patches the watch covers": 1,
-          "share found": 1.0,
-          "share of watched cells flagged": 0.2
+          "patches": 2,
+          "patches the watch covers": 2,
+          "share found": 0.5,
+          "share of watched cells flagged": 0.0606
         },
         "over 10 cells": {
           "patches": 0,
@@ -499,16 +499,16 @@
       },
       "20+ cell patches by distance to 2001-2019 loss": {
         "up to 2 cells": {
-          "patches": 137,
-          "patches the watch covers": 137,
-          "share found": 0.9416,
-          "share of watched cells flagged": 0.3906
+          "patches": 133,
+          "patches the watch covers": 133,
+          "share found": 0.9398,
+          "share of watched cells flagged": 0.3817
         },
         "over 2 to 10 cells": {
-          "patches": 7,
-          "patches the watch covers": 7,
-          "share found": 0.8571,
-          "share of watched cells flagged": 0.3938
+          "patches": 11,
+          "patches the watch covers": 11,
+          "share found": 0.9091,
+          "share of watched cells flagged": 0.5328
         },
         "over 10 cells": {
           "patches": 0,
@@ -692,16 +692,16 @@
       },
       "20+ cell patches by distance to 2001-2019 loss": {
         "up to 2 cells": {
-          "patches": 87,
-          "patches the watch covers": 87,
-          "share found": 0.9425,
-          "share of watched cells flagged": 0.3388
+          "patches": 86,
+          "patches the watch covers": 86,
+          "share found": 0.9535,
+          "share of watched cells flagged": 0.3413
         },
         "over 2 to 10 cells": {
-          "patches": 3,
-          "patches the watch covers": 3,
-          "share found": 1.0,
-          "share of watched cells flagged": 0.2815
+          "patches": 4,
+          "patches the watch covers": 4,
+          "share found": 0.75,
+          "share of watched cells flagged": 0.239
         },
         "over 10 cells": {
           "patches": 0,
