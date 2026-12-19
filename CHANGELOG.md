@@ -7,6 +7,19 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Which clearings the radar watch sees.** `understory-clearing-patches`
+  groups 2020 Hansen clearing into patches at all twelve tiles and reports,
+  per site, how often the 2020 watch finds patches of each size and
+  distance from earlier loss, and in which season it first sees the large
+  ones. It measures the patch features that published studies of
+  trafficking-linked forest loss in Central America use (Sesnie et al.
+  2017). Large patches (20+ cells, ~16 ha) are found 44-98 % of the time
+  at the eleven tiles with more than one,
+  single cells 5-52 %; Petén is the weak case at 44 %. Results are per site
+  only, with no coordinates. Written up in `docs/CLEARING_PATCHES.md`, with
+  a pre-registered prediction (held 11/11 for size, untestable for
+  distance, failed for timing).
+
 - **Plot screener.** `understory-screen-plots` reads a buyer's GeoJSON plot file and writes one
   sheet per plot: Hansen loss by year band at 30 m, the first 2020 radar
   alert season, whether Sentinel-2 had a clear look by 31 December 2020, and

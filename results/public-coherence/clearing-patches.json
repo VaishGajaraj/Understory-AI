@@ -1,0 +1,653 @@
+{
+  "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
+  "patch": "eight-way connected cells Hansen marks as cleared in 2020, ~90 m grid",
+  "found": "at least one cell of the patch flagged in 2020",
+  "distance": "cells from the patch's nearest cell to a cell with over 5 % of its area lost in 2001-2019",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "patches": 1108,
+      "cleared cells": 22625,
+      "by size": {
+        "1 cell": {
+          "patches": 562,
+          "share found": 0.0765,
+          "share of cleared cells": 0.0248
+        },
+        "2-4 cells": {
+          "patches": 309,
+          "share found": 0.1683,
+          "share of cleared cells": 0.0359
+        },
+        "5-19 cells": {
+          "patches": 151,
+          "share found": 0.4503,
+          "share of cleared cells": 0.0549
+        },
+        "20+ cells": {
+          "patches": 86,
+          "share found": 0.7907,
+          "share of cleared cells": 0.8844
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 83,
+          "share found": 0.8193
+        },
+        "3-10 cells": {
+          "patches": 3,
+          "share found": 0.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 68,
+        "spring": 0.4118,
+        "summer": 0.3382,
+        "fall": 0.25
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "patches": 848,
+      "cleared cells": 9251,
+      "by size": {
+        "1 cell": {
+          "patches": 257,
+          "share found": 0.1868,
+          "share of cleared cells": 0.0278
+        },
+        "2-4 cells": {
+          "patches": 230,
+          "share found": 0.3348,
+          "share of cleared cells": 0.0696
+        },
+        "5-19 cells": {
+          "patches": 199,
+          "share found": 0.7186,
+          "share of cleared cells": 0.205
+        },
+        "20+ cells": {
+          "patches": 162,
+          "share found": 0.9506,
+          "share of cleared cells": 0.6977
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 156,
+          "share found": 0.9487
+        },
+        "3-10 cells": {
+          "patches": 6,
+          "share found": 1.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 154,
+        "spring": 0.474,
+        "summer": 0.3247,
+        "fall": 0.2013
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "patches": 948,
+      "cleared cells": 7455,
+      "by size": {
+        "1 cell": {
+          "patches": 371,
+          "share found": 0.1429,
+          "share of cleared cells": 0.0498
+        },
+        "2-4 cells": {
+          "patches": 247,
+          "share found": 0.3887,
+          "share of cleared cells": 0.0911
+        },
+        "5-19 cells": {
+          "patches": 224,
+          "share found": 0.817,
+          "share of cleared cells": 0.2966
+        },
+        "20+ cells": {
+          "patches": 106,
+          "share found": 0.9811,
+          "share of cleared cells": 0.5626
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 103,
+          "share found": 0.9806
+        },
+        "3-10 cells": {
+          "patches": 3,
+          "share found": 1.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 104,
+        "spring": 0.5288,
+        "summer": 0.3365,
+        "fall": 0.1346
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "patches": 1158,
+      "cleared cells": 12746,
+      "by size": {
+        "1 cell": {
+          "patches": 600,
+          "share found": 0.16,
+          "share of cleared cells": 0.0471
+        },
+        "2-4 cells": {
+          "patches": 361,
+          "share found": 0.2188,
+          "share of cleared cells": 0.0734
+        },
+        "5-19 cells": {
+          "patches": 149,
+          "share found": 0.4094,
+          "share of cleared cells": 0.1051
+        },
+        "20+ cells": {
+          "patches": 48,
+          "share found": 0.5833,
+          "share of cleared cells": 0.7744
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 47,
+          "share found": 0.5745
+        },
+        "3-10 cells": {
+          "patches": 1,
+          "share found": 1.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 28,
+        "spring": 0.6429,
+        "summer": 0.2143,
+        "fall": 0.1429
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "patches": 1429,
+      "cleared cells": 7749,
+      "by size": {
+        "1 cell": {
+          "patches": 792,
+          "share found": 0.1806,
+          "share of cleared cells": 0.1022
+        },
+        "2-4 cells": {
+          "patches": 433,
+          "share found": 0.3395,
+          "share of cleared cells": 0.1456
+        },
+        "5-19 cells": {
+          "patches": 171,
+          "share found": 0.5731,
+          "share of cleared cells": 0.1832
+        },
+        "20+ cells": {
+          "patches": 33,
+          "share found": 0.7576,
+          "share of cleared cells": 0.569
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 32,
+          "share found": 0.75
+        },
+        "3-10 cells": {
+          "patches": 1,
+          "share found": 1.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 25,
+        "spring": 0.72,
+        "summer": 0.2,
+        "fall": 0.08
+      }
+    },
+    {
+      "site": "congo-basin",
+      "patches": 1225,
+      "cleared cells": 1927,
+      "by size": {
+        "1 cell": {
+          "patches": 853,
+          "share found": 0.5217,
+          "share of cleared cells": 0.4427
+        },
+        "2-4 cells": {
+          "patches": 334,
+          "share found": 0.7994,
+          "share of cleared cells": 0.4214
+        },
+        "5-19 cells": {
+          "patches": 37,
+          "share found": 1.0,
+          "share of cleared cells": 0.1245
+        },
+        "20+ cells": {
+          "patches": 1,
+          "share found": 1.0,
+          "share of cleared cells": 0.0114
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 1,
+          "share found": 1.0
+        },
+        "3-10 cells": {
+          "patches": 0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 1,
+        "spring": 1.0,
+        "summer": 0.0,
+        "fall": 0.0
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "patches": 1062,
+      "cleared cells": 9480,
+      "by size": {
+        "1 cell": {
+          "patches": 459,
+          "share found": 0.2462,
+          "share of cleared cells": 0.0484
+        },
+        "2-4 cells": {
+          "patches": 316,
+          "share found": 0.3259,
+          "share of cleared cells": 0.0883
+        },
+        "5-19 cells": {
+          "patches": 182,
+          "share found": 0.6758,
+          "share of cleared cells": 0.1935
+        },
+        "20+ cells": {
+          "patches": 105,
+          "share found": 0.8667,
+          "share of cleared cells": 0.6698
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 104,
+          "share found": 0.875
+        },
+        "3-10 cells": {
+          "patches": 1,
+          "share found": 0.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 91,
+        "spring": 0.3956,
+        "summer": 0.4286,
+        "fall": 0.1758
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "patches": 420,
+      "cleared cells": 11766,
+      "by size": {
+        "1 cell": {
+          "patches": 92,
+          "share found": 0.0978,
+          "share of cleared cells": 0.0078
+        },
+        "2-4 cells": {
+          "patches": 79,
+          "share found": 0.2025,
+          "share of cleared cells": 0.0184
+        },
+        "5-19 cells": {
+          "patches": 107,
+          "share found": 0.5327,
+          "share of cleared cells": 0.0932
+        },
+        "20+ cells": {
+          "patches": 142,
+          "share found": 0.9437,
+          "share of cleared cells": 0.8805
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 135,
+          "share found": 0.9481
+        },
+        "3-10 cells": {
+          "patches": 7,
+          "share found": 0.8571
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 134,
+        "spring": 0.5896,
+        "summer": 0.2388,
+        "fall": 0.1716
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "patches": 1900,
+      "cleared cells": 10502,
+      "by size": {
+        "1 cell": {
+          "patches": 641,
+          "share found": 0.0499,
+          "share of cleared cells": 0.061
+        },
+        "2-4 cells": {
+          "patches": 643,
+          "share found": 0.1555,
+          "share of cleared cells": 0.1643
+        },
+        "5-19 cells": {
+          "patches": 512,
+          "share found": 0.4102,
+          "share of cleared cells": 0.4403
+        },
+        "20+ cells": {
+          "patches": 104,
+          "share found": 0.75,
+          "share of cleared cells": 0.3343
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 97,
+          "share found": 0.7835
+        },
+        "3-10 cells": {
+          "patches": 7,
+          "share found": 0.2857
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 78,
+        "spring": 0.6154,
+        "summer": 0.2179,
+        "fall": 0.1667
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "patches": 1128,
+      "cleared cells": 5911,
+      "by size": {
+        "1 cell": {
+          "patches": 473,
+          "share found": 0.1121,
+          "share of cleared cells": 0.08
+        },
+        "2-4 cells": {
+          "patches": 337,
+          "share found": 0.2849,
+          "share of cleared cells": 0.1511
+        },
+        "5-19 cells": {
+          "patches": 257,
+          "share found": 0.4942,
+          "share of cleared cells": 0.4035
+        },
+        "20+ cells": {
+          "patches": 61,
+          "share found": 0.8197,
+          "share of cleared cells": 0.3654
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 61,
+          "share found": 0.8197
+        },
+        "3-10 cells": {
+          "patches": 0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 50,
+        "spring": 0.38,
+        "summer": 0.32,
+        "fall": 0.3
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "patches": 2409,
+      "cleared cells": 9814,
+      "by size": {
+        "1 cell": {
+          "patches": 1151,
+          "share found": 0.093,
+          "share of cleared cells": 0.1173
+        },
+        "2-4 cells": {
+          "patches": 754,
+          "share found": 0.2653,
+          "share of cleared cells": 0.2013
+        },
+        "5-19 cells": {
+          "patches": 422,
+          "share found": 0.6327,
+          "share of cleared cells": 0.3524
+        },
+        "20+ cells": {
+          "patches": 82,
+          "share found": 0.9634,
+          "share of cleared cells": 0.329
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 79,
+          "share found": 0.962
+        },
+        "3-10 cells": {
+          "patches": 3,
+          "share found": 1.0
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 79,
+        "spring": 0.5316,
+        "summer": 0.4051,
+        "fall": 0.0633
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "patches": 2739,
+      "cleared cells": 21551,
+      "by size": {
+        "1 cell": {
+          "patches": 1309,
+          "share found": 0.1008,
+          "share of cleared cells": 0.0607
+        },
+        "2-4 cells": {
+          "patches": 820,
+          "share found": 0.1988,
+          "share of cleared cells": 0.1002
+        },
+        "5-19 cells": {
+          "patches": 484,
+          "share found": 0.3492,
+          "share of cleared cells": 0.1992
+        },
+        "20+ cells": {
+          "patches": 126,
+          "share found": 0.4444,
+          "share of cleared cells": 0.6399
+        }
+      },
+      "20+ cell patches by distance to 2001-2019 loss": {
+        "0-2 cells": {
+          "patches": 121,
+          "share found": 0.4545
+        },
+        "3-10 cells": {
+          "patches": 5,
+          "share found": 0.2
+        },
+        "over 10 cells": {
+          "patches": 0
+        }
+      },
+      "20+ cell patches, first season flagged": {
+        "found patches": 56,
+        "spring": 0.4643,
+        "summer": 0.375,
+        "fall": 0.1607
+      }
+    }
+  ],
+  "prediction": {
+    "(a)": [
+      {
+        "site": "amazon-para",
+        "held": true
+      },
+      {
+        "site": "oregon-coast-range",
+        "held": true
+      },
+      {
+        "site": "eastern-woodland",
+        "held": true
+      },
+      {
+        "site": "sumatra-riau",
+        "held": true
+      },
+      {
+        "site": "central-kalimantan",
+        "held": true
+      },
+      {
+        "site": "bolivia-chiquitania",
+        "held": true
+      },
+      {
+        "site": "alberta-boreal",
+        "held": true
+      },
+      {
+        "site": "sweden-boreal",
+        "held": true
+      },
+      {
+        "site": "georgia-pine",
+        "held": true
+      },
+      {
+        "site": "honduras-moskitia",
+        "held": true
+      },
+      {
+        "site": "guatemala-peten",
+        "held": true
+      }
+    ],
+    "(b)": [
+      {
+        "site": "honduras-moskitia",
+        "held": null,
+        "note": "too few patches to test"
+      },
+      {
+        "site": "guatemala-peten",
+        "held": null,
+        "note": "too few patches to test"
+      }
+    ],
+    "(c)": [
+      {
+        "site": "honduras-moskitia",
+        "held": false
+      },
+      {
+        "site": "guatemala-peten",
+        "held": false
+      }
+    ]
+  },
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "patch features": {
+      "name": "Sesnie et al. 2017",
+      "citation": "Sesnie, S. E., et al. (2017). A spatio-temporal analysis of forest loss related to cocaine trafficking in Central America. Environmental Research Letters 12, 054015",
+      "url": "https://doi.org/10.1088/1748-9326/aa6fff"
+    }
+  }
+}
