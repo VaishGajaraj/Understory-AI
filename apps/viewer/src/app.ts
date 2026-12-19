@@ -6,7 +6,7 @@
 
 import { renderInspector, renderLegend, renderMapCaption, renderQueue } from './alerts-view'
 import { DataError, type LoadedBenchmark, loadBenchmark, sourcesFromQuery } from './data'
-import { type Raw, html, setHtml } from './dom'
+import { type Raw, html, keyDelta, setHtml, stepId } from './dom'
 import { downloadAlerts } from './export'
 import { type DetectionMap, createDetectionMap } from './map'
 import { renderReport } from './report-view'
@@ -22,6 +22,7 @@ import {
   filterCounts,
   queueFor,
 } from './triage'
+import { browserStorage, loadMarks, marksKey, saveMarks } from './triage-store'
 
 type View = 'alerts' | 'report'
 
@@ -69,13 +70,15 @@ function fatal(error: unknown): Raw {
 
 function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
   const { report } = loaded
+  const storage = browserStorage()
+  const marks = marksKey(loaded.resolved.report, report)
   const state: State = {
     view: 'alerts',
     selectedId: null,
     filter: 'all',
     sort: 'score',
     labelsVisible: true,
-    overrides: {},
+    overrides: loadMarks(storage, marks, new Set(report.detections.map((d) => d.id))),
   }
 
   setHtml(root, shell(loaded))
@@ -106,6 +109,7 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
         filter: state.filter,
         sort: state.sort,
         selectedId: state.selectedId,
+        marks: Object.keys(state.overrides).length,
       }),
     )
     const selected = rows.find((row) => row.detection.id === state.selectedId) ?? null
@@ -128,6 +132,66 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     })
   }
 
+  /** Mark the selected detection, or take the mark off if it already has it. */
+  function toggleMark(status: TriageStatus): void {
+    const id = state.selectedId
+    if (!id) return
+    if (state.overrides[id] === status) delete state.overrides[id]
+    else state.overrides[id] = status
+    saveMarks(storage, marks, state.overrides)
+    render()
+  }
+
+  /** A filter change keeps the selection only if the new list still shows it. */
+  function keepSelectionInQueue(): void {
+    const queue = queueFor(rows, state.filter, state.sort)
+    if (!queue.some((row) => row.detection.id === state.selectedId)) {
+      state.selectedId = queue[0]?.detection.id ?? null
+    }
+  }
+
+  /**
+   * render() replaces the list, so a focused row or filter chip would drop focus
+   * to the page; put it back on the same chip, or on the selected row.
+   */
+  function renderKeepingFocus(): void {
+    const active = document.activeElement
+    const inQueue = queueEl.contains(active)
+    const chip = inQueue ? active?.getAttribute('data-filter') : null
+    render()
+    const row = queueEl.querySelector<HTMLElement>('.queue-row.is-selected')
+    row?.scrollIntoView({ block: 'nearest' })
+    if (!inQueue) return
+    const again = chip ? queueEl.querySelector<HTMLElement>(`[data-filter="${chip}"]`) : row
+    again?.focus({ preventScroll: true })
+  }
+
+  // c and x work from the page, the queue and the inspector, moving from the page
+  // and the queue; the map keeps its arrow keys for panning, the inspector for
+  // scrolling, and the Report tab ignores them all.
+  document.addEventListener('keydown', (event) => {
+    if (state.view !== 'alerts') return
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const target = event.target
+    const onPage = target === document.body || target === document.documentElement
+    const inQueue = target instanceof Node && queueEl.contains(target)
+    const inInspector = target instanceof Node && inspectorEl.contains(target)
+    if (!onPage && !inQueue && !inInspector) return
+    if (event.key === 'c' || event.key === 'x') {
+      event.preventDefault()
+      toggleMark(event.key === 'c' ? 'confirmed' : 'rejected')
+      return
+    }
+    // In the inspector the arrow keys keep scrolling it.
+    if (inInspector) return
+    const delta = keyDelta(event.key, false)
+    if (delta === 0) return
+    event.preventDefault()
+    const ids = queueFor(rows, state.filter, state.sort).map((row) => row.detection.id)
+    state.selectedId = stepId(ids, state.selectedId, delta)
+    renderKeepingFocus()
+  })
+
   root.addEventListener('click', (event) => {
     const target = event.target
     if (!(target instanceof Element)) return
@@ -144,13 +208,21 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     const selectId = target.closest('[data-select]')?.getAttribute('data-select')
     if (selectId) {
       state.selectedId = selectId
-      render()
+      renderKeepingFocus()
       return
     }
 
     const filter = target.closest('[data-filter]')?.getAttribute('data-filter')
     if (filter) {
       state.filter = filter as QueueFilter
+      keepSelectionInQueue()
+      renderKeepingFocus()
+      return
+    }
+
+    if (target.closest('[data-clear-marks]')) {
+      state.overrides = {}
+      saveMarks(storage, marks, state.overrides)
       render()
       return
     }
@@ -168,15 +240,8 @@ function mount(root: HTMLElement, loaded: LoadedBenchmark): void {
     }
 
     const triage = target.closest('[data-triage]')?.getAttribute('data-triage')
-    if (triage && state.selectedId) {
-      const status = triage as TriageStatus
-      const current = state.overrides[state.selectedId]
-      if (current === status) {
-        delete state.overrides[state.selectedId]
-      } else {
-        state.overrides[state.selectedId] = status
-      }
-      render()
+    if (triage) {
+      toggleMark(triage as TriageStatus)
       return
     }
 

@@ -4,7 +4,7 @@
  */
 
 import { DataError, sameOriginPath, siblingPath } from './data'
-import { type Raw, html, setHtml } from './dom'
+import { type Raw, html, keyDelta, setHtml } from './dom'
 import {
   type PlotScreen,
   type ToneFilter,
@@ -203,13 +203,7 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     const onPage = target === document.body || target === document.documentElement
     const inList = target instanceof Node && (listPane?.contains(target) ?? false)
     if (!onPage && !inList) return
-    const typing = target instanceof HTMLInputElement
-    const delta =
-      event.key === 'ArrowDown' || (!typing && event.key === 'j')
-        ? 1
-        : event.key === 'ArrowUp' || (!typing && event.key === 'k')
-          ? -1
-          : 0
+    const delta = keyDelta(event.key, target instanceof HTMLInputElement)
     if (delta === 0) return
     event.preventDefault()
     select(stepSelection(plotQueue(screen.plots, filter, query), selectedId, delta))

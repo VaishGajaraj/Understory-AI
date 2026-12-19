@@ -10,7 +10,7 @@
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 
 import { DataError } from './data'
-import { type Raw, html } from './dom'
+import { type Raw, html, stepId } from './dom'
 
 export const LOSS_BANDS = ['2001-2019', '2020', '2021', '2022-2023'] as const
 export type LossBand = (typeof LOSS_BANDS)[number]
@@ -227,10 +227,11 @@ export function stepSelection(
   selectedId: string | null,
   delta: 1 | -1,
 ): string | null {
-  if (queue.length === 0) return null
-  const at = queue.findIndex((p) => p.id === selectedId)
-  if (at < 0) return queue[0]?.id ?? null
-  return queue[Math.min(queue.length - 1, Math.max(0, at + delta))]?.id ?? null
+  return stepId(
+    queue.map((p) => p.id),
+    selectedId,
+    delta,
+  )
 }
 
 /** "12 plots", or "3 of 12 plots" when a status filter or a search narrows the list. */
