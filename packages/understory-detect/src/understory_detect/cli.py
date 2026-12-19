@@ -12,24 +12,27 @@ import hashlib
 import json
 import sys
 import tempfile
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
+from shapely.geometry import shape
+from shapely.geometry.base import BaseGeometry
 from understory_core.aoi import AreaOfInterest
 from understory_core.decorrelation import DEFAULT_CLASS, predict_coherence
 from understory_core.logutil import setup_logging
+from understory_core.priors import builtin_priors
 from understory_core.stack import CoherenceStack
 from understory_labels import __version__ as labels_version
-from understory_labels.events import load_collection
+from understory_labels.events import DisturbanceEvent, load_collection
 
 from understory_detect import kill_criteria
 from understory_detect.detectors import build_detector
 from understory_detect.report import render_markdown
-from understory_detect.scoring import score
+from understory_detect.scoring import MatchingTolerances, score
 
 METHODOLOGY_VERSION = "0.1.10"
 # 2 adds the radiometric and geometric provenance block: without looks,
@@ -78,7 +81,15 @@ def run_benchmark(config_path: Path) -> dict:
     base = config_path.parent
 
     aoi = AreaOfInterest.from_yaml(base / config.aoi)
-    labels = load_collection(base / config.labels)
+    all_labels = load_collection(base / config.labels)
+    tolerances = MatchingTolerances()
+    labels, scope = labels_in_scope(
+        all_labels,
+        aoi.shape,
+        date.fromisoformat(config.start),
+        date.fromisoformat(config.end),
+        tolerances.temporal_window_days,
+    )
 
     store = base / config.stack_store
     if not store.exists():
@@ -97,6 +108,7 @@ def run_benchmark(config_path: Path) -> dict:
     report = score(
         detections,
         labels,
+        tolerances,
         benchmark=config.name,
         detector=detector.name,
         detector_version=detector.version,
@@ -115,10 +127,14 @@ def run_benchmark(config_path: Path) -> dict:
         "report_schema_version": REPORT_SCHEMA_VERSION,
         "config_schema_version": config.schema_version,
         "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+        # The files the config points at, so a report pins its inputs and an
+        # edited label file cannot hide behind an unchanged config.
+        "input_sha256": _input_hashes(config, base),
+        "labels_in_scope": scope,
         "generated_at": datetime.now(UTC).isoformat(),
         "application": config.application,
         "software_version": _software_version(),
-        "stack": _stack_manifest(stack),
+        "stack": _stack_manifest(stack, detector),
     }
 
     out = base / config.report_out
@@ -138,6 +154,46 @@ def run_benchmark(config_path: Path) -> dict:
     return report_dict
 
 
+def labels_in_scope(
+    labels: list[DisturbanceEvent],
+    aoi: BaseGeometry,
+    start: date,
+    end: date,
+    window_days: int,
+) -> tuple[list[DisturbanceEvent], dict[str, int]]:
+    """The labels a run over ``aoi`` from ``start`` to ``end`` could have seen.
+
+    A label outside the benchmark's area, or whose date window (widened by the
+    matching tolerance) misses the benchmark's dates, cannot be matched by any
+    detection from this stack; scored, it would count as a miss and pull
+    recall and the size curve down for events the detector never saw.
+    """
+    pad = timedelta(days=window_days)
+    kept: list[DisturbanceEvent] = []
+    tally = {"in_file": len(labels), "outside_area": 0, "outside_dates": 0}
+    for label in labels:
+        if not shape(label.geometry).intersects(aoi):
+            tally["outside_area"] += 1
+        elif label.date_window.end + pad < start or label.date_window.start - pad > end:
+            tally["outside_dates"] += 1
+        else:
+            kept.append(label)
+    tally["scored"] = len(kept)
+    return kept, tally
+
+
+def _input_hashes(config: BenchmarkConfig, base: Path) -> dict[str, str]:
+    files = {"aoi": base / config.aoi, "labels": base / config.labels}
+    priors = (config.detector_config or {}).get("priors")
+    if priors:
+        files["priors"] = Path(resolve_config_paths({"priors": priors}, base)["priors"])
+    return {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in files.items()
+        if path.is_file()
+    }
+
+
 def _software_version() -> str:
     try:
         return version("understory-detect")
@@ -153,7 +209,7 @@ def _json_safe(value: Any) -> Any:
         return str(value)
 
 
-def _stack_manifest(stack: CoherenceStack) -> dict[str, Any]:
+def _stack_manifest(stack: CoherenceStack, detector: Any = None) -> dict[str, Any]:
     fields = (
         "stack_schema_version",
         "aoi",
@@ -170,11 +226,11 @@ def _stack_manifest(stack: CoherenceStack) -> dict[str, Any]:
     )
     attrs = stack.dataset.attrs
     manifest = {field: _json_safe(attrs[field]) for field in fields if field in attrs}
-    manifest["provenance"] = _provenance_block(attrs)
+    manifest["provenance"] = _provenance_block(attrs, detector)
     return manifest
 
 
-def _provenance_block(attrs: dict[str, Any]) -> dict[str, Any]:
+def _provenance_block(attrs: dict[str, Any], detector: Any = None) -> dict[str, Any]:
     """Radiometry and geometry, copied into the report rather than referenced.
 
     A report that points at a stack for its looks and baselines is only as
@@ -196,19 +252,26 @@ def _provenance_block(attrs: dict[str, Any]) -> dict[str, Any]:
         "b_perp_gate_m": _json_safe(attrs.get("b_perp_gate_m")),
         "pair_geometry": geometry,
         "disqualified_pairs": _json_loads(attrs.get("disqualified_pairs"), default=[]),
-        "predicted_coherence": _predicted_coherence(geometry),
+        "predicted_coherence": _predicted_coherence(geometry, detector),
     }
     return block
 
 
-def _predicted_coherence(geometry: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The gamma_pred band per pair, for the benchmark's forest class.
+def _predicted_coherence(
+    geometry: list[dict[str, Any]], detector: Any = None
+) -> list[dict[str, Any]]:
+    """The gamma_pred band per pair, from the priors and class the detector used.
 
     Computed here rather than stored on the stack because it is a *derived*
     quantity: the priors behind it are versioned and re-fit, and a stack built
-    last month must not silently carry last month's physics. The class is
-    named in every record so a reader knows which prior produced the band.
+    last month must not silently carry last month's physics. A detector with
+    its own prior set (v1-physics with a re-fit file) supplies its tau and
+    ceiling; one without (v0-filters) gets the built-in priors. Each band names
+    its class and prior version, so a reader knows which physics produced it.
     """
+    priors = getattr(detector, "priors", None) or builtin_priors()
+    land_cover_class = getattr(getattr(detector, "config", None), "land_cover_class", DEFAULT_CLASS)
+    prior = priors.prior(land_cover_class)
     bands = []
     for record in geometry:
         if record.get("source") != "computed-from-orbit-ephemeris":
@@ -216,9 +279,17 @@ def _predicted_coherence(geometry: list[dict[str, Any]]) -> list[dict[str, Any]]
         predicted = predict_coherence(
             b_perp_m=float(record["b_perp_mid_m"]),
             temporal_baseline_days=float(record["temporal_baseline_days"]),
-            land_cover_class=DEFAULT_CLASS,
+            land_cover_class=land_cover_class,
+            tau_days=prior.tau_days,
+            ceiling=prior.ceiling,
         )
-        bands.append({"granule_id": record["granule_id"], **predicted.model_dump(mode="json")})
+        bands.append(
+            {
+                "granule_id": record["granule_id"],
+                **predicted.model_dump(mode="json"),
+                "priors_version": priors.version,
+            }
+        )
     return bands
 
 
@@ -242,9 +313,10 @@ def _atomic_write_text(path: Path, content: str) -> None:
         with tempfile.NamedTemporaryFile(
             "w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
         ) as temporary:
+            # Named before writing, so a failed write still removes the file.
+            temporary_path = Path(temporary.name)
             temporary.write(content)
             temporary.flush()
-            temporary_path = Path(temporary.name)
         temporary_path.replace(path)
     finally:
         if temporary_path and temporary_path.exists():
@@ -289,8 +361,9 @@ def main(argv: list[str] | None = None) -> int:
     setup_logging(args.verbose)
     try:
         report = run_benchmark(args.config)
-    except FileNotFoundError as e:
-        print(str(e), file=sys.stderr)
+    except (FileNotFoundError, yaml.YAMLError, ValidationError, ValueError) as e:
+        # A config or input mistake: say what it is and exit 2, no traceback.
+        print(f"{args.config}: {e}", file=sys.stderr)
         return 2
 
     summary = {k: v for k, v in report.items() if k != "detections"}

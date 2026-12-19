@@ -74,3 +74,26 @@ def test_synthetic_runs_give_no_verdict():
     table = format_table(verdict)
     assert "verdict: none" in table
     assert "thesis alive" not in table and "KILL" not in table
+
+
+def test_a_run_with_no_detections_has_no_precision_verdict():
+    report = report_with(n_detections=0, true_positives=0, event_precision=0.0, event_recall=0.0)
+    criterion = by_name(evaluate(report, synthetic=False))["precision"]
+    assert criterion.status == "INSUFFICIENT_DATA"
+    assert "undefined" in criterion.observed
+
+
+def test_precision_shows_recall_and_says_recall_is_not_gated():
+    criterion = by_name(evaluate(report_with(), synthetic=False))["precision"]
+    assert "at recall 80% (8/10)" in criterion.observed
+    assert "not gated" in criterion.note
+
+
+def test_lead_names_the_matched_sample_not_every_optical_record():
+    report = report_with(
+        median_lead_over_optical_days=30.0, n_events_with_optical_record=50, n_lead_samples=1
+    )
+    criterion = by_name(evaluate(report, synthetic=False))["lead-over-optical"]
+    assert "median of 1 matched" in criterion.observed
+    assert "50 confirmed events carry an optical date" in criterion.observed
+    assert "matched events only" in criterion.note

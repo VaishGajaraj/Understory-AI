@@ -201,6 +201,8 @@ export interface BenchmarkReport {
   medianDetectionLatencyDays: number | null
   medianLeadOverOpticalDays: number | null
   nEventsWithOpticalRecord: number
+  /** Matched events with an optical date: the lead median's sample. Absent in older reports. */
+  nLeadSamples: number | null
   recallByAreaHa: RecallByAreaBin[]
   calibration: CalibrationReport
   killCriteria: KillCriteriaVerdict

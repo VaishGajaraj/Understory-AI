@@ -10,6 +10,8 @@ generated from these reports, never hand-assembled.
 
 from __future__ import annotations
 
+import statistics
+
 from pydantic import BaseModel, Field
 from shapely.geometry import shape
 from understory_core.geodesy import METERS_PER_DEGREE_LAT, METERS_PER_DEGREE_LON
@@ -61,6 +63,8 @@ class BenchmarkReport(BaseModel):
     median_detection_latency_days: float | None = None
     median_lead_over_optical_days: float | None = None
     n_events_with_optical_record: int = 0
+    # Matched events with an optical date: the sample the lead median is over.
+    n_lead_samples: int = 0
     # Mean spatial IoU over matched pairs — reported for honesty; not a match
     # requirement in v0; IoU is reported via mean_match_iou, not gated on.
     mean_match_iou: float | None = None
@@ -120,7 +124,7 @@ def score(
     # Latency: first anomalous pair midpoint minus event window start. Negative
     # values are possible when the window is conservative and are reported as-is.
     latencies = sorted((det.first_seen.date() - ev.date_window.start).days for det, ev in matches)
-    median_latency = float(latencies[len(latencies) // 2]) if latencies else None
+    median_latency = float(statistics.median(latencies)) if latencies else None
 
     # Lead over the optical alert record: positive = radar saw it first.
     with_optical = [e for e in confirmed if e.optical_alert_date is not None]
@@ -129,7 +133,7 @@ def score(
         for det, ev in matches
         if ev.optical_alert_date is not None
     )
-    median_lead = float(leads[len(leads) // 2]) if leads else None
+    median_lead = float(statistics.median(leads)) if leads else None
 
     ious = [_iou(shape(det.geometry), shape(ev.geometry)) for det, ev in matches]
     mean_iou = float(sum(ious) / len(ious)) if ious else None
@@ -152,6 +156,7 @@ def score(
         median_detection_latency_days=median_latency,
         median_lead_over_optical_days=median_lead,
         n_events_with_optical_record=len(with_optical),
+        n_lead_samples=len(leads),
         mean_match_iou=mean_iou,
         recall_by_area_ha=_recall_by_area(confirmed, {id(ev) for _, ev in matches}),
         calibration=_calibration(detections, {id(det) for det, _ in matches}),

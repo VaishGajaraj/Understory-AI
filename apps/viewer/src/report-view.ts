@@ -166,7 +166,9 @@ function renderMetrics(report: BenchmarkReport): Raw {
         'Lead vs optical',
         lead === null ? 'n/a' : lead > 0 ? `+${lead}` : String(lead),
         lead === null ? null : 'd',
-        `matched events only · ${report.nEventsWithOpticalRecord} of ${report.nEvents} confirmed have an optical date`,
+        report.nLeadSamples === null
+          ? `matched events only · ${report.nEventsWithOpticalRecord} of ${report.nEvents} confirmed have an optical date`
+          : `median of ${report.nLeadSamples} matched · ${report.nEventsWithOpticalRecord} of ${report.nEvents} confirmed have an optical date`,
         lead !== null && lead > 0,
       )}
     </div>

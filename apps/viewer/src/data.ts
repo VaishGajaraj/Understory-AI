@@ -224,6 +224,7 @@ export function parseReport(json: unknown, source: string): BenchmarkReport {
     medianDetectionLatencyDays: numOrNull(root, 'median_detection_latency_days', source),
     medianLeadOverOpticalDays: numOrNull(root, 'median_lead_over_optical_days', source),
     nEventsWithOpticalRecord: num(root, 'n_events_with_optical_record', source),
+    nLeadSamples: optionalNum(root.n_lead_samples, source, 'n_lead_samples') ?? null,
     recallByAreaHa: parseRecallByArea(root.recall_by_area_ha, source),
     calibration: parseCalibration(root.calibration, source),
     killCriteria: parseKillCriteria(root.kill_criteria, source),

@@ -119,3 +119,37 @@ def test_one_to_one_matching():
     )
     assert report.true_positives == 1
     assert report.false_positives == 1
+
+
+def test_medians_average_the_two_middle_values():
+    from datetime import timedelta
+
+    events = []
+    detections = []
+    for i, lead in enumerate((6, 30)):
+        base = event(f"e{i}", -55.0 + i, -7.0)
+        events.append(
+            base.model_copy(update={"optical_alert_date": date(2026, 2, 7) + timedelta(days=lead)})
+        )
+        detections.append(detection(f"d{i}", -55.0 + i, -7.0))
+    report = make_report(detections, events)
+    assert report.median_lead_over_optical_days == 18.0  # not 30, the upper middle
+    assert report.n_lead_samples == 2
+
+
+def test_labels_outside_the_area_or_dates_are_not_scored():
+    from shapely.geometry import box
+    from understory_detect.cli import labels_in_scope
+
+    aoi = box(-56, -8, -54, -6)
+    inside = event("in", -55.0, -7.0)
+    elsewhere = event("out", 10.0, 10.0)
+    last_year = event("old", -55.0, -7.0).model_copy(
+        update={"date_window": DateWindow(start=date(2025, 1, 1), end=date(2025, 1, 10))}
+    )
+    near_edge = event("edge", -55.0, -7.0)  # ends 2026-02-13, window opens 2026-03-01
+    kept, tally = labels_in_scope(
+        [inside, elsewhere, last_year, near_edge], aoi, date(2026, 3, 1), date(2026, 6, 1), 36
+    )
+    assert [e.id for e in kept] == ["in", "edge"]
+    assert tally == {"in_file": 4, "outside_area": 1, "outside_dates": 1, "scored": 2}

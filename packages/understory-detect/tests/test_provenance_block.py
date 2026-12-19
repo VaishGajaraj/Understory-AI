@@ -102,3 +102,32 @@ def test_corrupt_json_attr_does_not_take_the_report_down():
     block = _provenance_block(stack_attrs(pair_geometry="{not json"))
     assert block["pair_geometry"] == []
     assert block["predicted_coherence"] == []
+
+
+def test_predicted_band_uses_the_detectors_own_priors():
+    from understory_core.priors import ClassPrior, PriorSet
+    from understory_detect.cli import _predicted_coherence
+
+    record = {
+        "granule_id": "g1",
+        "source": "computed-from-orbit-ephemeris",
+        "b_perp_mid_m": 50.0,
+        "temporal_baseline_days": 12.0,
+    }
+
+    class Config:
+        land_cover_class = "tree-cover"
+
+    class Fitted:
+        config = Config()
+        priors = PriorSet(
+            version="fitted-test",
+            source="test",
+            classes={"tree-cover": ClassPrior(tau_days=40.0, ceiling=0.6)},
+        )
+
+    builtin = _predicted_coherence([record])[0]
+    fitted = _predicted_coherence([record], Fitted())[0]
+    assert fitted["priors_version"] == "fitted-test"
+    assert fitted["class_ceiling"] == 0.6
+    assert fitted["gamma_pred"] != builtin["gamma_pred"]
