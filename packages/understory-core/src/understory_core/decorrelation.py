@@ -202,6 +202,10 @@ def predict_coherence(
     )
 
 
+# Coherence above which the estimator sigma is held, so z stays finite at 1.
+MAX_SIGMA_COHERENCE = 0.99
+
+
 def residual_z(
     gamma_observed: float | np.ndarray,
     gamma_predicted: float | np.ndarray,
@@ -214,12 +218,16 @@ def residual_z(
     convention of ``understory_detect.baseline.anomaly_deficit``, so the two
     statistics stay comparable.
 
-    sigma_gamma uses the observed coherence (the value whose uncertainty is
-    being asked about) and the *effective* looks; passing nominal looks here
-    is the mistake this module and ``radiometry`` exist to prevent, so a
+    sigma_gamma is built from the *predicted* coherence, as in
+    ``null_sigma``: under "nothing happened" the observation is drawn around
+    the prediction, and a sigma built from the observation goes to zero (and
+    z to infinity) whenever a pixel reads 1. The prediction is held below 1
+    for the same reason. It uses the *effective* looks; passing nominal looks
+    here is the mistake this module and ``radiometry`` exist to prevent, so a
     non-positive looks count is an error rather than a silently huge z.
     """
     from understory_core.radiometry import coherence_sigma
 
-    sigma = coherence_sigma(gamma_observed, looks_effective)
-    return (np.asarray(gamma_predicted) - np.asarray(gamma_observed)) / sigma
+    predicted = np.asarray(gamma_predicted, dtype=float)
+    sigma = coherence_sigma(np.clip(predicted, 0.0, MAX_SIGMA_COHERENCE), looks_effective)
+    return (predicted - np.asarray(gamma_observed, dtype=float)) / sigma

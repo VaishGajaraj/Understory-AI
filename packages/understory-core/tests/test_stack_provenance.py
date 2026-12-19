@@ -8,6 +8,7 @@ construction and the round trip through Zarr.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from datetime import datetime
 
@@ -17,6 +18,7 @@ import xarray as xr
 from test_geometry import straight_orbit
 from understory_core.aoi import AreaOfInterest
 from understory_core.discovery import GunwPair
+from understory_core.geometry import GeometryDefectError
 from understory_core.manifest import GranuleRecord, IngestManifest, utcnow
 from understory_core.radiometry import simulate_zero_coherence_magnitudes
 from understory_core.stack import STACK_SCHEMA_VERSION, CoherenceStack
@@ -217,19 +219,21 @@ def test_dem_mismatch_excludes_the_pair_and_records_the_reason(tmp_path, aoi):
     )
     stack = CoherenceStack.build(aoi, pairs, tmp_path / "stack.zarr", cache_dir=cache)
 
-    assert stack.coherence.sizes["time"] == 2
-    assert stack.dataset.attrs["granule_ids"] == ["pair-0", "pair-2"]
+    # Dropping the middle pair breaks the 12-day chain, so only the longest
+    # unbroken run (earliest on a tie) is stacked: no 24-day hole.
+    assert stack.coherence.sizes["time"] == 1
+    assert stack.dataset.attrs["granule_ids"] == ["pair-0"]
     disqualified = json.loads(stack.dataset.attrs["disqualified_pairs"])
-    assert len(disqualified) == 1
-    assert disqualified[0]["granule_id"] == "pair-1"
+    assert [d["granule_id"] for d in disqualified] == ["pair-1", "pair-2"]
     assert "dem-mismatch" in disqualified[0]["reason"]
+    assert "longest unbroken run" in disqualified[1]["reason"]
 
 
 def test_kilometre_baseline_excludes_the_pair_as_a_defect(tmp_path, aoi):
     cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {"b_perp_m": 4200.0}, {}])
     stack = CoherenceStack.build(aoi, pairs, tmp_path / "stack.zarr", cache_dir=cache)
 
-    assert stack.dataset.attrs["granule_ids"] == ["pair-0", "pair-2"]
+    assert stack.dataset.attrs["granule_ids"] == ["pair-0"]
     disqualified = json.loads(stack.dataset.attrs["disqualified_pairs"])
     assert disqualified[0]["granule_id"] == "pair-1"
     assert "defect" in disqualified[0]["reason"]
@@ -248,3 +252,57 @@ def test_absent_look_metadata_is_recorded_as_unknown(tmp_path, aoi):
     assert stack.dataset.attrs["looks_nominal"] is None
     per_granule = json.loads(stack.dataset.attrs["looks_nominal_per_granule"])
     assert set(per_granule.values()) == {None}
+
+
+def test_a_late_geometry_defect_poisons_the_store(tmp_path, aoi, monkeypatch):
+    """The final screen finds a defect: the store is refused, not left looking done."""
+    import understory_core.stack as stack_module
+
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}])
+    real_screen = stack_module._screen_pair_geometry
+    calls = []
+
+    def screen(ordered, *args, **kwargs):
+        calls.append(1)
+        kept, geometries, defects = real_screen(ordered, *args, **kwargs)
+        if len(calls) == 2:
+            defects = [*defects, {"granule_id": "pair-1", "reason": "late defect"}]
+        return kept, geometries, defects
+
+    monkeypatch.setattr(stack_module, "_screen_pair_geometry", screen)
+    store = tmp_path / "stack.zarr"
+    with pytest.raises(GeometryDefectError, match="delete it and rebuild"):
+        CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    with pytest.raises(GeometryDefectError, match="delete it and rebuild"):
+        CoherenceStack.open(store, aoi)
+    with pytest.raises(GeometryDefectError, match="delete it and rebuild"):
+        CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+
+
+def test_a_build_stopped_before_provenance_is_finished_on_rerun(tmp_path, aoi):
+    from understory_core.stack import _marker_path
+
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}])
+    store = tmp_path / "stack.zarr"
+    CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    # Simulate a run killed after its last append: first-pass attrs, marker
+    # not yet complete.
+    marker = json.loads(_marker_path(store).read_text())
+    marker["complete"] = False
+    _marker_path(store).write_text(json.dumps(marker))
+    import zarr
+
+    zarr.open_group(str(store), mode="a").attrs["pair_geometry"] = "unavailable"
+
+    stack = CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    assert stack.dataset.attrs["pair_geometry"] != "unavailable"
+    assert json.loads(_marker_path(store).read_text())["complete"] is True
+
+
+def test_a_reprocessed_granule_at_the_same_midpoint_is_refused(tmp_path, aoi):
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}])
+    store = tmp_path / "stack.zarr"
+    CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    reprocessed = [pairs[0], dataclasses.replace(pairs[1], granule_id="pair-1-v2"), pairs[2]]
+    with pytest.raises(ValueError, match="other granules at the same midpoints"):
+        CoherenceStack.build(aoi, reprocessed, store, cache_dir=cache)

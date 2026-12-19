@@ -374,3 +374,57 @@ def test_dedupe_prefers_full_coverage_then_latest():
     assert len(kept) == 2
     assert kept[0].granule_id == "NISAR_L2_PR_GUNW_x_X05010_N_F_J_002"
     assert kept[1] == other_pair
+
+
+def test_size_comes_only_from_the_hdf5_entry():
+    from understory_core.discovery import _h5_size_bytes
+
+    assert _h5_size_bytes({"bytes": {"a.png": {"bytes": 10}, "a.xml": {"bytes": 2}}}) is None
+    assert _h5_size_bytes({"bytes": {"a.png": {"bytes": 10}, "a.h5": {"bytes": 99}}}) == 99
+
+
+def test_a_bad_request_is_not_retried():
+    import asf_search as asf
+    from understory_core.discovery import _with_retry
+
+    calls = []
+
+    def op():
+        calls.append(1)
+        raise asf.exceptions.ASFSearch4xxError("400 bad parameter")
+
+    with pytest.raises(asf.exceptions.ASFSearch4xxError):
+        _with_retry(op, base_delay_s=0.0)
+    assert len(calls) == 1
+
+
+class _Results(list):
+    def __init__(self, items, complete):
+        super().__init__(items)
+        self.complete = complete
+
+    def raise_if_incomplete(self):
+        import asf_search as asf
+
+        if not self.complete:
+            raise asf.exceptions.ASFSearchError("incomplete")
+
+
+def test_an_incomplete_search_is_retried_and_the_end_date_is_inclusive(monkeypatch):
+    import asf_search as asf
+    from understory_core.aoi import AreaOfInterest
+
+    seen = []
+    answers = [_Results([], complete=False), _Results([], complete=True)]
+
+    def fake_search(**kwargs):
+        seen.append(kwargs)
+        return answers[len(seen) - 1]
+
+    monkeypatch.setattr(asf, "search", fake_search)
+    monkeypatch.setattr("time.sleep", lambda _s: None)
+    ring = [[-55.0, -5.0], [-54.9, -5.0], [-54.9, -4.9], [-55.0, -4.9], [-55.0, -5.0]]
+    aoi = AreaOfInterest(name="t", geometry={"type": "Polygon", "coordinates": [ring]})
+    search_gunw_pairs(aoi, date(2026, 7, 3), date(2026, 8, 8))
+    assert len(seen) == 2
+    assert seen[0]["end"] == "2026-08-08T23:59:59Z"

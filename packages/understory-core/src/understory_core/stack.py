@@ -16,7 +16,7 @@ from shapely.geometry import mapping
 from shapely.ops import transform as shapely_transform
 
 from understory_core.aoi import AreaOfInterest
-from understory_core.discovery import GunwPair, dedupe_pairs
+from understory_core.discovery import GunwPair, consecutive_runs, dedupe_pairs, longest_run
 from understory_core.geometry import (
     B_PERP_DEFECT_METERS,
     GeometryDefectError,
@@ -115,6 +115,7 @@ class CoherenceStack:
 
         cache = Path(cache_dir) if cache_dir else Path("data/scratch/granules")
         ordered = sorted(dedupe_pairs(pairs), key=lambda pair: pair.midpoint)
+        was_one_chain = len(consecutive_runs(ordered)) == 1
         ordered, geometries, disqualifications = _screen_pair_geometry(
             ordered,
             cache,
@@ -122,6 +123,34 @@ class CoherenceStack:
             polarization=polarization,
             frequency=frequency,
         )
+        if not ordered:
+            raise GeometryDefectError(
+                f"every pair is disqualified on its geometry: {disqualifications}"
+            )
+        if was_one_chain and len(consecutive_runs(ordered)) > 1:
+            # A pair dropped from the middle of an unbroken run leaves a
+            # 24-day hole the rolling baseline would average across. Keep the
+            # longest surviving chain, so the stack stays a 12-day series.
+            survivors = longest_run(ordered)
+            logger.warning(
+                "geometry screening broke the pair chain; stacking the longest unbroken "
+                "run of %d of %d surviving pairs",
+                len(survivors),
+                len(ordered),
+            )
+            kept = {pair.granule_id for pair in survivors}
+            disqualifications = [
+                *disqualifications,
+                *(
+                    {
+                        "granule_id": pair.granule_id,
+                        "reason": "outside the longest unbroken run after geometry screening",
+                    }
+                    for pair in ordered
+                    if pair.granule_id not in kept
+                ),
+            ]
+            ordered = survivors
         midpoints = cast("list[pd.Timestamp]", [pd.Timestamp(pair.midpoint) for pair in ordered])
         duplicates = {timestamp for timestamp in midpoints if midpoints.count(timestamp) > 1}
         if duplicates:
@@ -140,7 +169,35 @@ class CoherenceStack:
         }
         committed = _resume_point(store_path, midpoints, frame_key, tier, layer)
         if committed == len(ordered):
-            logger.info("stack already complete at %s (%d timesteps)", store_path, committed)
+            marker = _read_marker(store_path) or {}
+            _, stored_attrs = _grid_and_attrs_of(store_path)
+            stored_ids = list(stored_attrs.get("granule_ids") or [])
+            wanted_ids = [pair.granule_id for pair in ordered]
+            if stored_ids and stored_ids != wanted_ids:
+                raise ValueError(
+                    f"stack store {store_path} holds other granules at the same midpoints "
+                    "(a reprocessed granule?); delete it and rebuild"
+                )
+            if marker.get("complete", True):
+                logger.info("stack already complete at %s (%d timesteps)", store_path, committed)
+                return cls.open(store_path, aoi)
+            # Every timestep is in, but the run stopped before the final
+            # geometry screen and provenance: finish those now.
+            logger.info("finishing %s: final geometry screen and provenance", store_path)
+            _finish_build(
+                store_path,
+                ordered,
+                stored_attrs,
+                disqualifications,
+                midpoints,
+                frame_key,
+                tier,
+                layer,
+                cache=cache,
+                resolution_m=resolution_m,
+                polarization=polarization,
+                frequency=frequency,
+            )
             return cls.open(store_path, aoi)
 
         grid: GridSpec | None = None
@@ -204,36 +261,39 @@ class CoherenceStack:
                 frame_key,
                 tier,
                 layer,
+                complete=False,
             )
             logger.info("stacked %d/%d %s", index + 1, len(ordered), pair.granule_id)
 
-        # Second screening pass. The up-front screen can only read granules the
-        # cache already held; by now every granule is on disk, so geometry that
-        # was unavailable is computable — and a defect that was invisible up
-        # front becomes visible. A defect found here fails the build loudly
-        # rather than leaving a stack that silently contains a bad pair; the
-        # granule is cached now, so the rebuild's up-front screen excludes it.
-        _, resolved, late_defects = _screen_pair_geometry(
+        _finish_build(
+            store_path,
             ordered,
-            cache,
+            attrs,
+            disqualifications,
+            midpoints,
+            frame_key,
+            tier,
+            layer,
+            cache=cache,
             resolution_m=resolution_m,
             polarization=polarization,
             frequency=frequency,
         )
-        if late_defects:
-            raise GeometryDefectError(
-                f"{store_path}: {len(late_defects)} stacked pair(s) are disqualified on "
-                f"full metadata: {late_defects}. The granules are cached now, so re-running "
-                "this build excludes them; the stack as written must not be trusted."
-            )
-        attrs.update(_provenance_attrs(ordered, resolved, disqualifications))
-        _update_stack_attrs(store_path, attrs)
-
         return cls.open(store_path, aoi)
 
     @classmethod
     def open(cls, store: Path | str, aoi: AreaOfInterest) -> CoherenceStack:
-        """Open an existing stack without recomputing."""
+        """Open an existing stack without recomputing.
+
+        A store whose build found a geometry defect after stacking is refused:
+        it holds a pair the metadata disqualifies.
+        """
+        marker = _read_marker(Path(store))
+        if marker is not None and marker.get("poisoned"):
+            raise GeometryDefectError(
+                f"stack store {store} holds a pair disqualified on its geometry; "
+                "delete it and rebuild"
+            )
         return cls(xr.open_zarr(store), aoi)
 
     def with_effective_looks(
@@ -248,8 +308,15 @@ class CoherenceStack:
         persisted into the stack on disk so downstream products inherit it.
         """
         aligned = water_mask.astype(bool).reindex_like(self.coherence.isel(time=0), method=None)
-        samples = self.coherence.where(aligned.fillna(False)).values
-        estimate = estimate_effective_looks(samples[np.isfinite(samples)])
+        mask = np.asarray(aligned.fillna(False).values, dtype=bool)
+        # One timestep at a time: a year of one frame does not fit in memory,
+        # and only the water pixels are needed.
+        pieces = []
+        for t in range(self.coherence.sizes["time"]):
+            values = np.asarray(self.coherence.isel(time=t).values)[mask]
+            pieces.append(values[np.isfinite(values)])
+        samples = np.concatenate(pieces) if pieces else np.empty(0)
+        estimate = estimate_effective_looks(samples)
         dataset = self.dataset.copy()
         dataset.attrs.update(
             {
@@ -263,6 +330,50 @@ class CoherenceStack:
         if store is not None:
             _update_stack_attrs(Path(store), dataset.attrs)
         return CoherenceStack(dataset, self.aoi)
+
+
+def _finish_build(
+    store_path: Path,
+    ordered: list[GunwPair],
+    attrs: dict,
+    disqualifications: list[dict[str, str]],
+    midpoints: Sequence[pd.Timestamp],
+    frame_key: tuple[int, int, str],
+    tier: str,
+    layer: dict,
+    *,
+    cache: Path,
+    resolution_m: int,
+    polarization: str,
+    frequency: str,
+) -> None:
+    """Final geometry screen and provenance, then mark the build complete.
+
+    The up-front screen can only read granules the cache already held; by now
+    every granule is on disk, so geometry that was unavailable is computable,
+    and a defect that was invisible up front becomes visible. A defect found
+    here poisons the store (``open`` and resume both refuse it) and fails the
+    build loudly, rather than leaving a stack that silently contains a bad
+    pair. The granule is cached now, so a rebuild's up-front screen excludes it.
+    """
+    _, resolved, late_defects = _screen_pair_geometry(
+        ordered,
+        cache,
+        resolution_m=resolution_m,
+        polarization=polarization,
+        frequency=frequency,
+    )
+    if late_defects:
+        _write_marker(store_path, midpoints, frame_key, tier, layer, complete=False, poisoned=True)
+        raise GeometryDefectError(
+            f"{store_path}: {len(late_defects)} stacked pair(s) are disqualified on "
+            f"full metadata: {late_defects}. The stack as written must not be used: delete "
+            "it and rebuild; the granules are cached now, so the rebuild excludes them."
+        )
+    attrs = dict(attrs)
+    attrs.update(_provenance_attrs(ordered, resolved, disqualifications))
+    _update_stack_attrs(store_path, attrs)
+    _write_marker(store_path, midpoints, frame_key, tier, layer, complete=True)
 
 
 def _screen_pair_geometry(
@@ -411,10 +522,19 @@ def _write_marker(
     frame_key: tuple[int, int, str],
     tier: str,
     layer: dict,
+    *,
+    complete: bool,
+    poisoned: bool = False,
 ) -> None:
-    """Record committed timesteps atomically after each successful append."""
+    """Record committed timesteps atomically after each successful append.
+
+    ``complete`` turns true only after the final geometry screen and the
+    provenance write; ``poisoned`` marks a store that screen disqualified.
+    """
     marker = {
         "schema_version": "1",
+        "complete": complete,
+        "poisoned": poisoned,
         "committed": len(midpoints),
         "midpoints": [pd.Timestamp(midpoint).isoformat() for midpoint in midpoints],
         "frame_key": list(frame_key),
@@ -450,6 +570,10 @@ def _resume_point(
     marker = _read_marker(store)
     if marker is None:
         raise ValueError(f"stack store {store} has no build marker; delete it and rebuild")
+    if marker.get("poisoned"):
+        raise GeometryDefectError(
+            f"stack store {store} holds a pair disqualified on its geometry; delete it and rebuild"
+        )
 
     committed = int(marker.get("committed", 0))
     try:

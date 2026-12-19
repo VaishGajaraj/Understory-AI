@@ -10,6 +10,8 @@ import pytest
 from understory_core.decorrelation import CLASS_PRIORS, PRIORS_VERSION, pair_decorrelation_factor
 from understory_core.priors import (
     ClassPrior,
+    PairStats,
+    _fit_decay,
     builtin_priors,
     debias,
     estimate_variance,
@@ -215,3 +217,43 @@ def test_small_classes_are_skipped_and_lengths_checked():
             version="t",
             source="t",
         )
+
+
+def _pair(t: int, days: float, debiased: float) -> PairStats:
+    return PairStats(
+        pair=t,
+        temporal_baseline_days=days,
+        b_perp_m=0.0,
+        n_pixels=500,
+        median=debiased,
+        iqr=0.1,
+        fraction_near_floor=0.0,
+        debiased_median=debiased,
+    )
+
+
+def test_a_free_ceiling_above_one_refits_tau_at_one():
+    """Clipping only the ceiling would leave a slope that predicts ~40% low."""
+    stats = [_pair(0, 12, 1.05), _pair(1, 24, 0.62), _pair(2, 36, 0.40)]
+    prior, fitted, note, rmse = _fit_decay(stats, ClassPrior(tau_days=30.0, ceiling=0.8))
+    assert fitted and prior.ceiling == 1.0
+    assert "ceiling 1" in note
+    # With the ceiling held at 1, the predictions straddle the data instead of
+    # sitting below every point.
+    predicted = [math.exp(-d / prior.tau_days) for d in (12, 24, 36)]
+    assert predicted[1] == pytest.approx(0.62, rel=0.25)
+    assert not all(p < o for p, o in zip(predicted, (1.05, 0.62, 0.40), strict=True))
+    assert rmse is not None and rmse < 0.3
+
+
+def test_floor_pairs_count_in_the_level_at_each_baseline():
+    """Three of five 12-day pairs at the floor: the median level is 0, not 0.3."""
+    stats = [_pair(t, 12, v) for t, v in enumerate([0, 0, 0, 0.30, 0.35])]
+    prior, fitted, note, rmse = _fit_decay(stats, ClassPrior(tau_days=30.0, ceiling=0.8))
+    assert not fitted and rmse is None
+    assert "floor" in note
+
+
+def test_fit_priors_refuses_looks_below_two_up_front():
+    with pytest.raises(ValueError, match="at least 2"):
+        floor_quantile(1.8)

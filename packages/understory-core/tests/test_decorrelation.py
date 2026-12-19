@@ -89,8 +89,16 @@ def test_unknown_class_falls_back_and_says_so():
 
 def test_residual_z_is_the_normalized_deficit():
     z = residual_z(gamma_observed=0.30, gamma_predicted=0.60, looks_effective=16)
-    expected = (0.60 - 0.30) / coherence_sigma(0.30, 16)
+    expected = (0.60 - 0.30) / coherence_sigma(0.60, 16)
     assert float(z) == pytest.approx(expected)
+
+
+def test_residual_z_stays_finite_when_a_pixel_reads_one():
+    """Sigma comes from the prediction, so an observed 1.0 is not -inf."""
+    z = residual_z(gamma_observed=1.0, gamma_predicted=0.7, looks_effective=5.0)
+    assert np.isfinite(z)
+    assert float(z) < 0
+    assert np.isfinite(residual_z(0.9, 1.0, 5.0))
 
 
 def test_residual_z_sign_matches_the_baseline_deficit_convention():
