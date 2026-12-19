@@ -7,13 +7,17 @@ here.
 
 ## December 19, 2026, threshold review
 
-Scope: how every study sets a threshold from a sample of stable forest.
+Scope: how the studies set a threshold from a sample of stable forest.
 The 1 % threshold was a linearly interpolated quantile, which on a small
 sample sits between two values and flags more than the target (25 cells
 at 1 %: 4 % flagged). It is now the inverted-CDF quantile, a value of the
 sample, with ties at it counted in the share that gives the target
-exactly. Every study that sets a threshold this way was rerun from the
-public sources (GSSIC coherence and backscatter, Hansen loss year).
+exactly. Every study that sets its threshold through `calibrate` or
+`recall_at_rate` was rerun from the public sources (GSSIC coherence and
+backscatter, Hansen loss year). Eight older modules still take a linear
+quantile directly (the base coherence summary, alert sorting, loss area,
+clean-up choice's ring, alert growing, the patch filter and fusion); they
+move onto the shared rule, and are rerun, in the next pass.
 
 - **Local calibration (section 4.11).** Patches spread over the tile may
   no longer overlap, so no cell counts twice, and a design that fits
@@ -28,13 +32,15 @@ public sources (GSSIC coherence and backscatter, Hansen loss year).
 - **Labelling budget (section 4.41).** Split-sample rows move: 250 cells
   at 1 %, 62–79 % → 73–85 % within a factor of two, recall 32 % → 29 %;
   1,000 cells at 0.1 %, 71–81 % → 74–84 %, recall 13 % → 11 % (also in
-  the text); 4,000 cells at 0.03 %, recall 10 % → 9 %; 16,000 cells at
+  the text and the design-rules table); 4,000 cells at 0.03 %, recall 10 % → 9 %; 16,000 cells at
   0.03 %, same cells 70–82 % → 75–88 % and 1.4–1.7 → 1.3–1.5 times the
   target, split 77–88 % → 79–91 %, recall 26 % / 18 % → 25 % / 17 %.
   The conclusions are unchanged.
-- **Edge threshold.** The by-distance false-alarm rate is now exactly
-  the target by construction; a site with no 2020 clearing would report
-  both recalls as null. Bands with no clearing report null recall, not 0.
+- **Edge threshold.** The by-distance false-alarm rate is measured; it
+  equals the target when every distance band has enough stable forest
+  for its own threshold, as at all twelve sites. A site with no 2020
+  clearing would report both recalls as null, and every band now carries
+  `band_recall` (null when it has no clearing or no threshold of its own).
 - **Tile alert rates (section 4.38).** Oregon's masked share at 0.1 %,
   75 % → 76 %; Alberta's clearings found with the mask at 0.1 %, 37 % →
   36 % (and "37–78 %" → "36–78 %" in the text).
@@ -59,7 +65,9 @@ public sources (GSSIC coherence and backscatter, Hansen loss year).
 - **Label audit (section 4.44, findings 45 and 46).** Eight sites move
   by a point; mean recall at 0.1 % with the top 1,024 checked, 32 % →
   31 %, false alarms 0.7–1.3 → 0.7–1.2 times the target, and checking
-  only the 16 cells above the threshold, 10 % → 9 %.
+  only the 16 cells above the threshold, 10 % → 9 %. Separately, the
+  text gave clean-label recall at 1 % as 57 %; the file says 56 % before
+  and after the rerun, as section 4.45 does, and it now reads 56 %.
 - **Figures.** Five embedded figures move by under a pixel and are
   redrawn from the results (`real-alert-share`, `real-operating-points`,
   `real-label-timing`, `real-dating-lag`, `real-label-audit`).

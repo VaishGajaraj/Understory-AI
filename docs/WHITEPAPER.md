@@ -3385,7 +3385,7 @@ multiple of the 0.1 % target.
 What this shows:
 
 - **At 1 %, checking 640 cells is enough.** That is 4 % of the sample.
-  Mean recall comes back from 31 % to 54 %, against 57 % with clean
+  Mean recall comes back from 31 % to 54 %, against 56 % with clean
   labels, and false alarms are 0.6–1.1 times the target at every site.
   Checking more changes nothing.
 - **At 0.1 %, checking 1,024 cells gets most of the way.** Mean recall
@@ -5532,7 +5532,7 @@ step measured on the twelve sites [REAL]:
 | Mask, then rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 58 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
 | Stricter, with no labels | Do not lower a self-set watch's budget to cut false alarms; it caps alerts | A 1 % budget already gives 0.16–0.85 % false alarms on stable forest | At a 0.1 % budget mean recall is 6 %, against 34 % with labels | 4.39 |
 | A budget with no labels | Add last year's clearing share to the target, and report the result as a budget, not a false-alarm rate; label about 1,000 stable cells for a strict rate | At a 1 % target, mean recall 33 % to 57 %, the labelled watch's figure | False alarms on stable forest 1.06–3.6 % at nine sites; at a 0.1 % target, 2–29 times the target | 4.40 |
-| How many labels | Label about 15 divided by the rate of stable cells, scattered across the region: 1,000 at 1 %, 16,000 at 0.1 %; rank and threshold on them | Within a factor of two of the target in 93–100 % of draws at every site, with fully labelled recall | 1,000 cells at 0.1 % give 3.6–4.6 times the target; ranking on one half and setting on the other holds the rate but finds 13 % | 4.41 |
+| How many labels | Label about 15 divided by the rate of stable cells, scattered across the region: 1,000 at 1 %, 16,000 at 0.1 %; rank and threshold on them | Within a factor of two of the target in 93–100 % of draws at every site, with fully labelled recall | 1,000 cells at 0.1 % give 3.6–4.6 times the target; ranking on one half and setting on the other holds the rate but finds 11 % | 4.41 |
 | Which labels | Set a strict threshold on stable forest checked for the year being watched, from optical images or a later loss map | Keeps section 4.41's recall | Forest standing last year holds the year's clearing: mean recall 57 % to 31 % at 1 % and 35 % to 6 % at 0.1 % | 4.42 |
 | Labels without this year's check | Do not move the labelled sample away from old clearing; check scattered cells for the current year | Avoids a threshold set on forest quieter than the forest watched | 3+ cells from old clearing: mean recall 12 % at 0.1 %; 10+ cells: false alarms up to 55 times the target | 4.43 |
 | Checking labels | Rank the labelled sample with the watch and check the top 64 times the cells the threshold sets aside on this year's images | Mean recall at 0.1 % 31 % against 35 % with every label checked; about 1,000 of 16,000 cells checked | Partly cleared cells a checker misses keep the threshold up in Pará, Kalimantan and Riau | 4.44 |

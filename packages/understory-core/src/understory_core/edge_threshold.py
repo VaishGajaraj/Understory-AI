@@ -128,6 +128,7 @@ def compare_thresholds(
             found += flagged_share(pos, one_t, one_share) * pos.size if pos.size else 0.0
             flagged_stable += flagged_share(neg, one_t, one_share) * neg.size if neg.size else 0.0
             row["band_threshold"] = None
+            row["band_recall"] = None  # no threshold of its own; same keys in every band
         rows.append(row)
     n_stable = int(sum(r["stable_cells"] for r in rows))
     return {

@@ -8,12 +8,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 ## Unreleased
 
 - **Thresholds: exact in-sample rate, rerun on the public data.** Every
-  study sets its threshold at a value of the stable-forest sample
+  study that sets its threshold through the shared calibration helpers
+  now sets it at a value of the stable-forest sample
   (inverted-CDF quantile), so the sample's own false-alarm rate is exactly
   the target; linear interpolation overshot on small samples. The local
   calibration study no longer lets spread patches overlap and leaves out
-  designs that fit fewer than 20 times. Every threshold-setting study was
-  rerun; sections 4.11, 4.38, 4.41, 4.44, 4.45, 4.50, 4.51 and 4.65 are corrected
+  designs that fit fewer than 20 times. Every such study was rerun; sections 4.11, 4.38, 4.41, 4.44, 4.45, 4.50, 4.51 and 4.65 are corrected
   where a published cell moved (for example, split-sample recall with
   1,000 labels at 0.1 %: 13 % → 11 %), and section 4.45's sentence on
   where a weaker checker loses most now matches its table. Logged in

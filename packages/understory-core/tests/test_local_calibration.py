@@ -83,8 +83,11 @@ def test_spread_trials_never_count_a_cell_twice():
     # every draw succeed; without overlap a third window never fits.
     out = spread_trials(layer, stable, 3, side=10, placements=50, rng=rng)
     assert out["status"] == "no-stable-patch"
-    two = spread_trials(layer, stable, 2, side=10, placements=200, rng=rng)
-    assert two.get("median_stable_cells", 200) == 200
+    # Two do fit, side by side, when the first lands at either end, so
+    # enough placements succeed for the design to be reported.
+    two = spread_trials(layer, stable, 2, side=10, placements=2000, rng=rng)
+    assert "status" not in two
+    assert two["median_stable_cells"] == 200
 
 
 def test_a_design_that_rarely_fits_reports_its_count_not_percentiles():

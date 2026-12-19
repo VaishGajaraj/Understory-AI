@@ -73,3 +73,9 @@ def test_a_tile_with_no_clearing_reports_both_recalls_as_null():
     out = et.compare_thresholds(layer, stable, nothing, bands)
     assert out["one_threshold_recall"] is None
     assert out["by_distance_recall"] is None
+
+
+def test_every_band_carries_the_same_keys():
+    layer, stable, cleared, bands = _tile(np.random.default_rng(3), cleared_near=True)
+    out = et.compare_thresholds(layer, stable, cleared, bands)
+    assert all("band_recall" in b and "band_threshold" in b for b in out["bands"])
