@@ -2,26 +2,6 @@
   "watch": "cleaned two-signal season watch, 1 % yearly budget (section 4.19)",
   "agreed forest": "2019 forest that WorldCover 2020 maps as tree cover",
   "recall": "on every 2020 clearing in the full forest",
-  "sources": {
-    "coherence": {
-      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
-      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
-      "license": "CC BY 4.0",
-      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
-    },
-    "land_cover": {
-      "name": "ESA WorldCover 2020 v100",
-      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
-      "license": "CC BY 4.0",
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
-    },
-    "forest_loss": {
-      "name": "Global Forest Change 2000-2023 v1.11",
-      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
-      "license": "CC BY 4.0",
-      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
-    }
-  },
   "sites": [
     {
       "site": "amazon-para",
@@ -81,12 +61,12 @@
       "share of 2020 clearings left out": 0.304,
       "share of stable forest left out": 0.0014,
       "all forest": {
-        "2020 clearings found": 0.1209,
+        "2020 clearings found": 0.1208,
         "false alarms on stable forest": 0.0016,
         "false alarms on agreed stable forest": 0.0015
       },
       "agreed forest": {
-        "2020 clearings found": 0.112,
+        "2020 clearings found": 0.1118,
         "false alarms on stable forest": 0.0019,
         "false alarms on agreed stable forest": 0.0019
       }
@@ -98,7 +78,7 @@
       "share of 2020 clearings left out": 0.2906,
       "share of stable forest left out": 0.0041,
       "all forest": {
-        "2020 clearings found": 0.4843,
+        "2020 clearings found": 0.4842,
         "false alarms on stable forest": 0.0024,
         "false alarms on agreed stable forest": 0.0018
       },
@@ -185,7 +165,7 @@
       "all forest": {
         "2020 clearings found": 0.2203,
         "false alarms on stable forest": 0.004,
-        "false alarms on agreed stable forest": 0.0039
+        "false alarms on agreed stable forest": 0.0038
       },
       "agreed forest": {
         "2020 clearings found": 0.1971,
@@ -227,5 +207,25 @@
         "false alarms on agreed stable forest": 0.0044
       }
     }
-  ]
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
 }

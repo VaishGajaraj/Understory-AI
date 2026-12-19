@@ -100,7 +100,7 @@
       },
       "both cleaned-watch": {
         "false_alarm": 0.0016,
-        "recall": 0.1209
+        "recall": 0.1208
       }
     },
     {
@@ -121,7 +121,7 @@
       },
       "both cleaned-watch": {
         "false_alarm": 0.0024,
-        "recall": 0.4843
+        "recall": 0.4842
       }
     },
     {
@@ -222,7 +222,7 @@
       },
       "both self-watch": {
         "false_alarm": 0.0033,
-        "recall": 0.1707
+        "recall": 0.1705
       },
       "both cleaned-watch": {
         "false_alarm": 0.004,

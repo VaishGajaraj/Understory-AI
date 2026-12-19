@@ -66,7 +66,7 @@
         {
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0003,
-          "recall": 0.0418,
+          "recall": 0.0417,
           "ceiling": 0.0645,
           "labelled watch recall": 0.1486
         },
@@ -94,21 +94,21 @@
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0007,
-          "recall": 0.1575,
+          "recall": 0.1573,
           "ceiling": 0.2042,
           "labelled watch recall": 0.5249
         },
         {
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0003,
-          "recall": 0.0453,
+          "recall": 0.0451,
           "ceiling": 0.0681,
           "labelled watch recall": 0.4411
         },
         {
           "yearly budget": 0.0003,
           "false alarms on stable forest": 0.0001,
-          "recall": 0.0106,
+          "recall": 0.0105,
           "ceiling": 0.0204,
           "labelled watch recall": 0.3538
         }
@@ -122,14 +122,14 @@
         {
           "yearly budget": 0.01,
           "false alarms on stable forest": 0.0016,
-          "recall": 0.1209,
+          "recall": 0.1208,
           "ceiling": 0.1605,
           "labelled watch recall": 0.4296
         },
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0007,
-          "recall": 0.0321,
+          "recall": 0.032,
           "ceiling": 0.0482,
           "labelled watch recall": 0.3082
         },
@@ -157,14 +157,14 @@
         {
           "yearly budget": 0.01,
           "false alarms on stable forest": 0.0024,
-          "recall": 0.4843,
+          "recall": 0.4842,
           "ceiling": 0.8384,
           "labelled watch recall": 0.5785
         },
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0004,
-          "recall": 0.1709,
+          "recall": 0.1706,
           "ceiling": 0.2515,
           "labelled watch recall": 0.515
         },
@@ -241,14 +241,14 @@
         {
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0002,
-          "recall": 0.0743,
+          "recall": 0.0742,
           "ceiling": 0.0996,
           "labelled watch recall": 0.6333
         },
         {
           "yearly budget": 0.0003,
           "false alarms on stable forest": 0.0001,
-          "recall": 0.0235,
+          "recall": 0.0233,
           "ceiling": 0.0299,
           "labelled watch recall": 0.5437
         }
@@ -269,7 +269,7 @@
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0004,
-          "recall": 0.1219,
+          "recall": 0.1218,
           "ceiling": 0.1368,
           "labelled watch recall": 0.642
         },
@@ -283,7 +283,7 @@
         {
           "yearly budget": 0.0003,
           "false alarms on stable forest": 0.0001,
-          "recall": 0.0097,
+          "recall": 0.0096,
           "ceiling": 0.0137,
           "labelled watch recall": 0.3171
         }
@@ -304,7 +304,7 @@
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0015,
-          "recall": 0.0643,
+          "recall": 0.0642,
           "ceiling": 0.1391,
           "labelled watch recall": 0.221
         },
@@ -339,21 +339,21 @@
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0007,
-          "recall": 0.0815,
+          "recall": 0.0814,
           "ceiling": 0.104,
           "labelled watch recall": 0.2279
         },
         {
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0002,
-          "recall": 0.0264,
+          "recall": 0.0262,
           "ceiling": 0.0347,
           "labelled watch recall": 0.1543
         },
         {
           "yearly budget": 0.0003,
           "false alarms on stable forest": 0.0001,
-          "recall": 0.0073,
+          "recall": 0.0069,
           "ceiling": 0.0104,
           "labelled watch recall": 0.1034
         }
@@ -381,7 +381,7 @@
         {
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0004,
-          "recall": 0.0317,
+          "recall": 0.0316,
           "ceiling": 0.0555,
           "labelled watch recall": 0.1247
         },
@@ -409,7 +409,7 @@
         {
           "yearly budget": 0.003,
           "false alarms on stable forest": 0.0015,
-          "recall": 0.0307,
+          "recall": 0.0306,
           "ceiling": 0.0835,
           "labelled watch recall": 0.0851
         },

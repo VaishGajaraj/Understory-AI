@@ -14,7 +14,7 @@
     {
       "site": "oregon-coast-range",
       "alerts on 2020 clearing": 3251,
-      "false alarms": 1814,
+      "false alarms": 1813,
       "AUC, radar decay time": 0.838,
       "AUC, scene not-vegetated share": 0.888,
       "AUC, combined": 0.919
@@ -37,8 +37,8 @@
     },
     {
       "site": "central-kalimantan",
-      "alerts on 2020 clearing": 3224,
-      "false alarms": 1259,
+      "alerts on 2020 clearing": 3223,
+      "false alarms": 1258,
       "AUC, radar decay time": 0.749,
       "AUC, scene not-vegetated share": 0.89,
       "AUC, combined": 0.895
@@ -46,7 +46,7 @@
     {
       "site": "congo-basin",
       "alerts on 2020 clearing": 1096,
-      "false alarms": 9710,
+      "false alarms": 9709,
       "AUC, radar decay time": 0.508,
       "AUC, scene not-vegetated share": 0.665,
       "AUC, combined": 0.632
@@ -54,8 +54,8 @@
     {
       "site": "bolivia-chiquitania",
       "alerts on 2020 clearing": 4958,
-      "false alarms": 3349,
-      "AUC, radar decay time": 0.417,
+      "false alarms": 3348,
+      "AUC, radar decay time": 0.416,
       "AUC, scene not-vegetated share": 0.917,
       "AUC, combined": 0.766
     },
@@ -78,22 +78,22 @@
     {
       "site": "georgia-pine",
       "alerts on 2020 clearing": 1302,
-      "false alarms": 625,
-      "AUC, radar decay time": 0.843,
+      "false alarms": 623,
+      "AUC, radar decay time": 0.842,
       "AUC, scene not-vegetated share": 0.856,
       "AUC, combined": 0.922
     },
     {
       "site": "honduras-moskitia",
       "alerts on 2020 clearing": 2279,
-      "false alarms": 1966,
-      "AUC, radar decay time": 0.478,
+      "false alarms": 1965,
+      "AUC, radar decay time": 0.477,
       "AUC, scene not-vegetated share": 0.622,
       "AUC, combined": 0.574
     },
     {
       "site": "guatemala-peten",
-      "alerts on 2020 clearing": 1952,
+      "alerts on 2020 clearing": 1951,
       "false alarms": 2469,
       "AUC, radar decay time": 0.539,
       "AUC, scene not-vegetated share": 0.622,

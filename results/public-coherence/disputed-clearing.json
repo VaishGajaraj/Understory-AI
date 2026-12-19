@@ -51,7 +51,7 @@
       },
       "agreed stable": {
         "cells": 518064,
-        "alerts": 1848,
+        "alerts": 1847,
         "alert rate": 0.00357,
         "2021 looks not vegetated": 0.0523,
         "WorldCover 2020 tree cover": 0.9995
@@ -81,8 +81,8 @@
       "site": "sumatra-riau",
       "agreed clearing": {
         "cells": 1665,
-        "alerts": 591,
-        "alert rate": 0.35495,
+        "alerts": 590,
+        "alert rate": 0.35435,
         "2021 looks not vegetated": 0.1202,
         "WorldCover 2020 tree cover": 0.8901
       },
@@ -139,7 +139,7 @@
       },
       "agreed stable": {
         "cells": 1166058,
-        "alerts": 9856,
+        "alerts": 9855,
         "alert rate": 0.00845,
         "2021 looks not vegetated": 0.0217,
         "WorldCover 2020 tree cover": 1.0
@@ -163,7 +163,7 @@
       },
       "agreed stable": {
         "cells": 807788,
-        "alerts": 3221,
+        "alerts": 3220,
         "alert rate": 0.00399,
         "2021 looks not vegetated": 0.1741,
         "WorldCover 2020 tree cover": 0.9925
@@ -227,8 +227,8 @@
       },
       "agreed stable": {
         "cells": 154933,
-        "alerts": 604,
-        "alert rate": 0.0039,
+        "alerts": 602,
+        "alert rate": 0.00389,
         "2021 looks not vegetated": 0.0402,
         "WorldCover 2020 tree cover": 0.9992
       }
@@ -251,8 +251,8 @@
       },
       "agreed stable": {
         "cells": 449892,
-        "alerts": 1946,
-        "alert rate": 0.00433,
+        "alerts": 1945,
+        "alert rate": 0.00432,
         "2021 looks not vegetated": 0.0285,
         "WorldCover 2020 tree cover": 0.9491
       }

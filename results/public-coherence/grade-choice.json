@@ -32,8 +32,8 @@
     },
     {
       "site": "oregon-coast-range",
-      "labelled alerts": 5065,
-      "share on 2020 clearing": 0.6419,
+      "labelled alerts": 5064,
+      "share on 2020 clearing": 0.642,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.888,
         "combined": 0.919
@@ -41,20 +41,20 @@
       "better grade": "combined",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.666,
-          "mean loss in area under the curve": 0.0104
+          "share of draws keeping the better grade": 0.664,
+          "mean loss in area under the curve": 0.0105
         },
         "50": {
-          "share of draws keeping the better grade": 0.792,
-          "mean loss in area under the curve": 0.0065
+          "share of draws keeping the better grade": 0.77,
+          "mean loss in area under the curve": 0.0072
         },
         "100": {
-          "share of draws keeping the better grade": 0.856,
-          "mean loss in area under the curve": 0.0045
+          "share of draws keeping the better grade": 0.888,
+          "mean loss in area under the curve": 0.0035
         },
         "200": {
-          "share of draws keeping the better grade": 0.944,
-          "mean loss in area under the curve": 0.0017
+          "share of draws keeping the better grade": 0.964,
+          "mean loss in area under the curve": 0.0011
         }
       }
     },
@@ -116,8 +116,8 @@
     },
     {
       "site": "central-kalimantan",
-      "labelled alerts": 4483,
-      "share on 2020 clearing": 0.7192,
+      "labelled alerts": 4481,
+      "share on 2020 clearing": 0.7193,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.89,
         "combined": 0.895
@@ -125,26 +125,26 @@
       "better grade": "combined",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.516,
-          "mean loss in area under the curve": 0.0027
+          "share of draws keeping the better grade": 0.502,
+          "mean loss in area under the curve": 0.0029
         },
         "50": {
-          "share of draws keeping the better grade": 0.54,
-          "mean loss in area under the curve": 0.0026
+          "share of draws keeping the better grade": 0.526,
+          "mean loss in area under the curve": 0.0027
         },
         "100": {
-          "share of draws keeping the better grade": 0.564,
+          "share of draws keeping the better grade": 0.566,
           "mean loss in area under the curve": 0.0025
         },
         "200": {
-          "share of draws keeping the better grade": 0.58,
-          "mean loss in area under the curve": 0.0024
+          "share of draws keeping the better grade": 0.626,
+          "mean loss in area under the curve": 0.0021
         }
       }
     },
     {
       "site": "congo-basin",
-      "labelled alerts": 10806,
+      "labelled alerts": 10805,
       "share on 2020 clearing": 0.1014,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.665,
@@ -153,27 +153,27 @@
       "better grade": "scene not-vegetated share",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.644,
-          "mean loss in area under the curve": 0.0116
+          "share of draws keeping the better grade": 0.624,
+          "mean loss in area under the curve": 0.0122
         },
         "50": {
-          "share of draws keeping the better grade": 0.658,
-          "mean loss in area under the curve": 0.0111
+          "share of draws keeping the better grade": 0.638,
+          "mean loss in area under the curve": 0.0118
         },
         "100": {
-          "share of draws keeping the better grade": 0.68,
-          "mean loss in area under the curve": 0.0104
+          "share of draws keeping the better grade": 0.716,
+          "mean loss in area under the curve": 0.0092
         },
         "200": {
-          "share of draws keeping the better grade": 0.748,
-          "mean loss in area under the curve": 0.0082
+          "share of draws keeping the better grade": 0.754,
+          "mean loss in area under the curve": 0.008
         }
       }
     },
     {
       "site": "bolivia-chiquitania",
-      "labelled alerts": 8307,
-      "share on 2020 clearing": 0.5968,
+      "labelled alerts": 8306,
+      "share on 2020 clearing": 0.5969,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.917,
         "combined": 0.766
@@ -181,12 +181,12 @@
       "better grade": "scene not-vegetated share",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.98,
-          "mean loss in area under the curve": 0.003
+          "share of draws keeping the better grade": 0.982,
+          "mean loss in area under the curve": 0.0027
         },
         "50": {
-          "share of draws keeping the better grade": 0.998,
-          "mean loss in area under the curve": 0.0003
+          "share of draws keeping the better grade": 1.0,
+          "mean loss in area under the curve": 0.0
         },
         "100": {
           "share of draws keeping the better grade": 1.0,
@@ -256,8 +256,8 @@
     },
     {
       "site": "georgia-pine",
-      "labelled alerts": 1927,
-      "share on 2020 clearing": 0.6757,
+      "labelled alerts": 1925,
+      "share on 2020 clearing": 0.6764,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.856,
         "combined": 0.922
@@ -265,16 +265,16 @@
       "better grade": "combined",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.808,
-          "mean loss in area under the curve": 0.0126
+          "share of draws keeping the better grade": 0.806,
+          "mean loss in area under the curve": 0.0127
         },
         "50": {
-          "share of draws keeping the better grade": 0.912,
-          "mean loss in area under the curve": 0.0058
+          "share of draws keeping the better grade": 0.916,
+          "mean loss in area under the curve": 0.0055
         },
         "100": {
-          "share of draws keeping the better grade": 0.98,
-          "mean loss in area under the curve": 0.0013
+          "share of draws keeping the better grade": 0.976,
+          "mean loss in area under the curve": 0.0016
         },
         "200": {
           "share of draws keeping the better grade": 0.998,
@@ -284,8 +284,8 @@
     },
     {
       "site": "honduras-moskitia",
-      "labelled alerts": 4245,
-      "share on 2020 clearing": 0.5369,
+      "labelled alerts": 4244,
+      "share on 2020 clearing": 0.537,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.622,
         "combined": 0.574
@@ -293,27 +293,27 @@
       "better grade": "scene not-vegetated share",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.72,
-          "mean loss in area under the curve": 0.0134
+          "share of draws keeping the better grade": 0.724,
+          "mean loss in area under the curve": 0.0133
         },
         "50": {
-          "share of draws keeping the better grade": 0.752,
-          "mean loss in area under the curve": 0.0119
+          "share of draws keeping the better grade": 0.73,
+          "mean loss in area under the curve": 0.013
         },
         "100": {
-          "share of draws keeping the better grade": 0.884,
-          "mean loss in area under the curve": 0.0056
+          "share of draws keeping the better grade": 0.88,
+          "mean loss in area under the curve": 0.0058
         },
         "200": {
-          "share of draws keeping the better grade": 0.928,
-          "mean loss in area under the curve": 0.0035
+          "share of draws keeping the better grade": 0.942,
+          "mean loss in area under the curve": 0.0028
         }
       }
     },
     {
       "site": "guatemala-peten",
-      "labelled alerts": 4421,
-      "share on 2020 clearing": 0.4415,
+      "labelled alerts": 4420,
+      "share on 2020 clearing": 0.4414,
       "area under the curve, all alerts": {
         "scene not-vegetated share": 0.622,
         "combined": 0.603
@@ -321,20 +321,20 @@
       "better grade": "scene not-vegetated share",
       "by number of checked alerts": {
         "25": {
-          "share of draws keeping the better grade": 0.648,
-          "mean loss in area under the curve": 0.0069
+          "share of draws keeping the better grade": 0.62,
+          "mean loss in area under the curve": 0.0074
         },
         "50": {
-          "share of draws keeping the better grade": 0.638,
-          "mean loss in area under the curve": 0.0071
+          "share of draws keeping the better grade": 0.658,
+          "mean loss in area under the curve": 0.0067
         },
         "100": {
-          "share of draws keeping the better grade": 0.722,
-          "mean loss in area under the curve": 0.0054
+          "share of draws keeping the better grade": 0.694,
+          "mean loss in area under the curve": 0.006
         },
         "200": {
-          "share of draws keeping the better grade": 0.772,
-          "mean loss in area under the curve": 0.0044
+          "share of draws keeping the better grade": 0.778,
+          "mean loss in area under the curve": 0.0043
         }
       }
     }

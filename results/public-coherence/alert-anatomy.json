@@ -1137,7 +1137,7 @@
       "all alerts": {
         "2020 clearings found": 0.5785,
         "false alarms on stable forest": 0.01,
-        "alerts": 120632,
+        "alerts": 120629,
         "alerts on 2020 loss": 12362,
         "share of area flagged": 0.0838,
         "share of alerts on 2020 loss": 0.1025,
@@ -1192,7 +1192,7 @@
       "dropping cells open in winter": {
         "2020 clearings found": 0.5265,
         "false alarms on stable forest": 0.0064,
-        "alerts": 26177,
+        "alerts": 26174,
         "alerts on 2020 loss": 8813,
         "share of area flagged": 0.0182,
         "share of alerts on 2020 loss": 0.3367,
@@ -1208,7 +1208,7 @@
             "share flagged": 0.1805
           },
           "stable forest": {
-            "share of alerts": 0.1368,
+            "share of alerts": 0.1367,
             "share of area": 0.387,
             "share flagged": 0.0064
           },
@@ -1247,13 +1247,13 @@
       "inside a 2019 forest mask": {
         "2020 clearings found": 0.5785,
         "false alarms on stable forest": 0.01,
-        "alerts": 15440,
+        "alerts": 15437,
         "alerts on 2020 loss": 6693,
         "share of area flagged": 0.0107,
-        "share of alerts on 2020 loss": 0.4335,
+        "share of alerts on 2020 loss": 0.4336,
         "by category": {
           "2020 clearing": {
-            "share of alerts": 0.3101,
+            "share of alerts": 0.3102,
             "share of area": 0.0057,
             "share flagged": 0.5785
           },
@@ -1263,7 +1263,7 @@
             "share flagged": 0.0772
           },
           "stable forest": {
-            "share of alerts": 0.3609,
+            "share of alerts": 0.3608,
             "share of area": 0.387,
             "share flagged": 0.01
           },
@@ -1302,23 +1302,23 @@
       "forest mask, dropping cells open in winter": {
         "2020 clearings found": 0.5265,
         "false alarms on stable forest": 0.0064,
-        "alerts": 11242,
+        "alerts": 11239,
         "alerts on 2020 loss": 6004,
         "share of area flagged": 0.0078,
-        "share of alerts on 2020 loss": 0.5341,
+        "share of alerts on 2020 loss": 0.5342,
         "by category": {
           "2020 clearing": {
-            "share of alerts": 0.3877,
+            "share of alerts": 0.3878,
             "share of area": 0.0057,
             "share flagged": 0.5265
           },
           "other 2020 loss": {
-            "share of alerts": 0.1464,
+            "share of alerts": 0.1465,
             "share of area": 0.0171,
             "share flagged": 0.0667
           },
           "stable forest": {
-            "share of alerts": 0.3184,
+            "share of alerts": 0.3183,
             "share of area": 0.387,
             "share flagged": 0.0064
           },
@@ -1328,12 +1328,12 @@
             "share flagged": 0.0
           },
           "cut 2021-2023": {
-            "share of alerts": 0.0342,
+            "share of alerts": 0.0343,
             "share of area": 0.0145,
             "share flagged": 0.0185
           },
           "other forest, mixed loss": {
-            "share of alerts": 0.1132,
+            "share of alerts": 0.1133,
             "share of area": 0.1875,
             "share flagged": 0.0047
           },
@@ -1357,7 +1357,7 @@
       "forest in 2000, dropping cells open in winter": {
         "2020 clearings found": 0.5265,
         "false alarms on stable forest": 0.0064,
-        "alerts": 21615,
+        "alerts": 21612,
         "alerts on 2020 loss": 8140,
         "share of area flagged": 0.015,
         "share of alerts on 2020 loss": 0.3766,
@@ -1373,12 +1373,12 @@
             "share flagged": 0.1532
           },
           "stable forest": {
-            "share of alerts": 0.1656,
+            "share of alerts": 0.1655,
             "share of area": 0.387,
             "share flagged": 0.0064
           },
           "cleared 2001-2019": {
-            "share of alerts": 0.2786,
+            "share of alerts": 0.2787,
             "share of area": 0.2317,
             "share flagged": 0.0181
           },
@@ -1416,8 +1416,8 @@
       "all alerts": {
         "2020 clearings found": 0.6149,
         "false alarms on stable forest": 0.01,
-        "alerts": 43499,
-        "alerts on 2020 loss": 16243,
+        "alerts": 43496,
+        "alerts on 2020 loss": 16242,
         "share of area flagged": 0.0302,
         "share of alerts on 2020 loss": 0.3734,
         "by category": {
@@ -1437,7 +1437,7 @@
             "share flagged": 0.01
           },
           "cleared 2001-2019": {
-            "share of alerts": 0.2507,
+            "share of alerts": 0.2508,
             "share of area": 0.0678,
             "share flagged": 0.1117
           },
@@ -1471,8 +1471,8 @@
       "dropping cells open in winter": {
         "2020 clearings found": 0.5995,
         "false alarms on stable forest": 0.0098,
-        "alerts": 41861,
-        "alerts on 2020 loss": 15918,
+        "alerts": 41858,
+        "alerts on 2020 loss": 15917,
         "share of area flagged": 0.0291,
         "share of alerts on 2020 loss": 0.3803,
         "by category": {
@@ -1487,12 +1487,12 @@
             "share flagged": 0.3906
           },
           "stable forest": {
-            "share of alerts": 0.2734,
+            "share of alerts": 0.2733,
             "share of area": 0.8105,
             "share flagged": 0.0098
           },
           "cleared 2001-2019": {
-            "share of alerts": 0.248,
+            "share of alerts": 0.2481,
             "share of area": 0.0678,
             "share flagged": 0.1063
           },
@@ -1526,7 +1526,7 @@
       "inside a 2019 forest mask": {
         "2020 clearings found": 0.6149,
         "false alarms on stable forest": 0.01,
-        "alerts": 14904,
+        "alerts": 14902,
         "alerts on 2020 loss": 2532,
         "share of area flagged": 0.0103,
         "share of alerts on 2020 loss": 0.1699,
@@ -1581,7 +1581,7 @@
       "forest mask, dropping cells open in winter": {
         "2020 clearings found": 0.5995,
         "false alarms on stable forest": 0.0098,
-        "alerts": 14597,
+        "alerts": 14595,
         "alerts on 2020 loss": 2475,
         "share of area flagged": 0.0101,
         "share of alerts on 2020 loss": 0.1696,
@@ -1636,8 +1636,8 @@
       "forest in 2000, dropping cells open in winter": {
         "2020 clearings found": 0.5995,
         "false alarms on stable forest": 0.0098,
-        "alerts": 41532,
-        "alerts on 2020 loss": 15776,
+        "alerts": 41529,
+        "alerts on 2020 loss": 15775,
         "share of area flagged": 0.0288,
         "share of alerts on 2020 loss": 0.3799,
         "by category": {
@@ -2253,7 +2253,7 @@
       "all alerts": {
         "2020 clearings found": 0.4203,
         "false alarms on stable forest": 0.01,
-        "alerts": 262118,
+        "alerts": 262086,
         "alerts on 2020 loss": 9649,
         "share of area flagged": 0.182,
         "share of alerts on 2020 loss": 0.0368,
@@ -2299,16 +2299,16 @@
             "share flagged": 0.6602
           },
           "not forest in 2000: other": {
-            "share of alerts": 0.233,
+            "share of alerts": 0.2329,
             "share of area": 0.1025,
-            "share flagged": 0.4137
+            "share flagged": 0.4135
           }
         }
       },
       "dropping cells open in winter": {
         "2020 clearings found": 0.3055,
         "false alarms on stable forest": 0.0057,
-        "alerts": 34019,
+        "alerts": 34017,
         "alerts on 2020 loss": 6290,
         "share of area flagged": 0.0236,
         "share of alerts on 2020 loss": 0.1849,
@@ -2363,10 +2363,10 @@
       "inside a 2019 forest mask": {
         "2020 clearings found": 0.4203,
         "false alarms on stable forest": 0.01,
-        "alerts": 10805,
+        "alerts": 10803,
         "alerts on 2020 loss": 5482,
         "share of area flagged": 0.0075,
-        "share of alerts on 2020 loss": 0.5074,
+        "share of alerts on 2020 loss": 0.5075,
         "by category": {
           "2020 clearing": {
             "share of alerts": 0.4266,
@@ -2379,7 +2379,7 @@
             "share flagged": 0.0391
           },
           "stable forest": {
-            "share of alerts": 0.3538,
+            "share of alerts": 0.3537,
             "share of area": 0.2655,
             "share flagged": 0.01
           },
@@ -2394,7 +2394,7 @@
             "share flagged": 0.0101
           },
           "other forest, mixed loss": {
-            "share of alerts": 0.1014,
+            "share of alerts": 0.1015,
             "share of area": 0.1313,
             "share flagged": 0.0058
           },
@@ -2418,13 +2418,13 @@
       "forest mask, dropping cells open in winter": {
         "2020 clearings found": 0.3055,
         "false alarms on stable forest": 0.0057,
-        "alerts": 7112,
+        "alerts": 7111,
         "alerts on 2020 loss": 4065,
         "share of area flagged": 0.0049,
         "share of alerts on 2020 loss": 0.5716,
         "by category": {
           "2020 clearing": {
-            "share of alerts": 0.471,
+            "share of alerts": 0.4711,
             "share of area": 0.0076,
             "share flagged": 0.3055
           },
@@ -2434,7 +2434,7 @@
             "share flagged": 0.032
           },
           "stable forest": {
-            "share of alerts": 0.3068,
+            "share of alerts": 0.3067,
             "share of area": 0.2655,
             "share flagged": 0.0057
           },
@@ -2473,7 +2473,7 @@
       "forest in 2000, dropping cells open in winter": {
         "2020 clearings found": 0.3055,
         "false alarms on stable forest": 0.0057,
-        "alerts": 20388,
+        "alerts": 20386,
         "alerts on 2020 loss": 5484,
         "share of area flagged": 0.0142,
         "share of alerts on 2020 loss": 0.269,
@@ -2532,7 +2532,7 @@
       "all alerts": {
         "2020 clearings found": 0.3881,
         "false alarms on stable forest": 0.01,
-        "alerts": 220404,
+        "alerts": 220403,
         "alerts on 2020 loss": 9696,
         "share of area flagged": 0.1531,
         "share of alerts on 2020 loss": 0.044,
@@ -2587,7 +2587,7 @@
       "dropping cells open in winter": {
         "2020 clearings found": 0.3486,
         "false alarms on stable forest": 0.0067,
-        "alerts": 24735,
+        "alerts": 24734,
         "alerts on 2020 loss": 6863,
         "share of area flagged": 0.0172,
         "share of alerts on 2020 loss": 0.2775,
@@ -2598,7 +2598,7 @@
             "share flagged": 0.3486
           },
           "other 2020 loss": {
-            "share of alerts": 0.1839,
+            "share of alerts": 0.184,
             "share of area": 0.0219,
             "share flagged": 0.1444
           },
@@ -2623,7 +2623,7 @@
             "share flagged": 0.0069
           },
           "not forest in 2000: tree cover": {
-            "share of alerts": 0.1892,
+            "share of alerts": 0.1893,
             "share of area": 0.2763,
             "share flagged": 0.0118
           },
@@ -2642,13 +2642,13 @@
       "inside a 2019 forest mask": {
         "2020 clearings found": 0.3881,
         "false alarms on stable forest": 0.01,
-        "alerts": 4848,
+        "alerts": 4847,
         "alerts on 2020 loss": 2751,
         "share of area flagged": 0.0034,
-        "share of alerts on 2020 loss": 0.5675,
+        "share of alerts on 2020 loss": 0.5676,
         "by category": {
           "2020 clearing": {
-            "share of alerts": 0.5311,
+            "share of alerts": 0.5313,
             "share of area": 0.0046,
             "share flagged": 0.3881
           },
@@ -2658,7 +2658,7 @@
             "share flagged": 0.0056
           },
           "stable forest": {
-            "share of alerts": 0.3201,
+            "share of alerts": 0.32,
             "share of area": 0.1077,
             "share flagged": 0.01
           },
@@ -2697,13 +2697,13 @@
       "forest mask, dropping cells open in winter": {
         "2020 clearings found": 0.3486,
         "false alarms on stable forest": 0.0067,
-        "alerts": 3748,
+        "alerts": 3747,
         "alerts on 2020 loss": 2467,
         "share of area flagged": 0.0026,
-        "share of alerts on 2020 loss": 0.6582,
+        "share of alerts on 2020 loss": 0.6584,
         "by category": {
           "2020 clearing": {
-            "share of alerts": 0.6171,
+            "share of alerts": 0.6173,
             "share of area": 0.0046,
             "share flagged": 0.3486
           },
@@ -2713,7 +2713,7 @@
             "share flagged": 0.0049
           },
           "stable forest": {
-            "share of alerts": 0.2772,
+            "share of alerts": 0.277,
             "share of area": 0.1077,
             "share flagged": 0.0067
           },
@@ -2752,7 +2752,7 @@
       "forest in 2000, dropping cells open in winter": {
         "2020 clearings found": 0.3486,
         "false alarms on stable forest": 0.0067,
-        "alerts": 14244,
+        "alerts": 14243,
         "alerts on 2020 loss": 4498,
         "share of area flagged": 0.0099,
         "share of alerts on 2020 loss": 0.3158,
@@ -2773,7 +2773,7 @@
             "share flagged": 0.0067
           },
           "cleared 2001-2019": {
-            "share of alerts": 0.539,
+            "share of alerts": 0.5391,
             "share of area": 0.2801,
             "share flagged": 0.019
           },
@@ -3090,7 +3090,7 @@
       "all alerts": {
         "2020 clearings found": 0.1978,
         "false alarms on stable forest": 0.01,
-        "alerts": 268323,
+        "alerts": 268322,
         "alerts on 2020 loss": 14463,
         "share of area flagged": 0.1863,
         "share of alerts on 2020 loss": 0.0539,
@@ -3145,7 +3145,7 @@
       "dropping cells open in winter": {
         "2020 clearings found": 0.1947,
         "false alarms on stable forest": 0.005,
-        "alerts": 91916,
+        "alerts": 91915,
         "alerts on 2020 loss": 13490,
         "share of area flagged": 0.0638,
         "share of alerts on 2020 loss": 0.1468,
@@ -3200,7 +3200,7 @@
       "inside a 2019 forest mask": {
         "2020 clearings found": 0.1978,
         "false alarms on stable forest": 0.01,
-        "alerts": 15004,
+        "alerts": 15003,
         "alerts on 2020 loss": 5991,
         "share of area flagged": 0.0104,
         "share of alerts on 2020 loss": 0.3993,
@@ -3255,7 +3255,7 @@
       "forest mask, dropping cells open in winter": {
         "2020 clearings found": 0.1947,
         "false alarms on stable forest": 0.005,
-        "alerts": 10404,
+        "alerts": 10403,
         "alerts on 2020 loss": 5802,
         "share of area flagged": 0.0072,
         "share of alerts on 2020 loss": 0.5577,
@@ -3310,7 +3310,7 @@
       "forest in 2000, dropping cells open in winter": {
         "2020 clearings found": 0.1947,
         "false alarms on stable forest": 0.005,
-        "alerts": 46674,
+        "alerts": 46673,
         "alerts on 2020 loss": 11002,
         "share of area flagged": 0.0324,
         "share of alerts on 2020 loss": 0.2357,
@@ -3326,7 +3326,7 @@
             "share flagged": 0.1448
           },
           "stable forest": {
-            "share of alerts": 0.0544,
+            "share of alerts": 0.0543,
             "share of area": 0.3493,
             "share flagged": 0.005
           },

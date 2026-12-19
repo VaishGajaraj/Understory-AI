@@ -57,7 +57,7 @@
           "budget": "target plus this year's clearing",
           "yearly budget": 0.02664,
           "false alarms on stable forest": 0.0074,
-          "recall": 0.6735,
+          "recall": 0.6734,
           "labelled watch recall": 0.7976
         }
       ]
@@ -96,7 +96,7 @@
           "budget": "target alone",
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0003,
-          "recall": 0.0418,
+          "recall": 0.0417,
           "labelled watch recall": 0.1486
         },
         {
@@ -151,7 +151,7 @@
           "budget": "target alone",
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0003,
-          "recall": 0.0453,
+          "recall": 0.0451,
           "labelled watch recall": 0.4411
         },
         {
@@ -182,7 +182,7 @@
           "budget": "target alone",
           "yearly budget": 0.01,
           "false alarms on stable forest": 0.0016,
-          "recall": 0.1209,
+          "recall": 0.1208,
           "labelled watch recall": 0.4296
         },
         {
@@ -237,7 +237,7 @@
           "budget": "target alone",
           "yearly budget": 0.01,
           "false alarms on stable forest": 0.0024,
-          "recall": 0.4843,
+          "recall": 0.4842,
           "labelled watch recall": 0.5785
         },
         {
@@ -277,7 +277,7 @@
           "budget": "target plus this year's clearing",
           "yearly budget": 0.01293,
           "false alarms on stable forest": 0.0041,
-          "recall": 0.5305,
+          "recall": 0.5304,
           "labelled watch recall": 0.4024
         }
       ]
@@ -371,7 +371,7 @@
           "budget": "target alone",
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0002,
-          "recall": 0.0743,
+          "recall": 0.0742,
           "labelled watch recall": 0.6333
         },
         {
@@ -427,7 +427,7 @@
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0002,
           "recall": 0.038,
-          "labelled watch recall": 0.5312
+          "labelled watch recall": 0.5308
         },
         {
           "target": 0.001,
@@ -435,7 +435,7 @@
           "yearly budget": 0.0166,
           "false alarms on stable forest": 0.0041,
           "recall": 0.5543,
-          "labelled watch recall": 0.5312
+          "labelled watch recall": 0.5308
         },
         {
           "target": 0.001,
@@ -443,7 +443,7 @@
           "yearly budget": 0.02293,
           "false alarms on stable forest": 0.0072,
           "recall": 0.6747,
-          "labelled watch recall": 0.5312
+          "labelled watch recall": 0.5308
         }
       ]
     },
@@ -465,7 +465,7 @@
           "budget": "target plus last year's clearing",
           "yearly budget": 0.03167,
           "false alarms on stable forest": 0.0205,
-          "recall": 0.455,
+          "recall": 0.4549,
           "labelled watch recall": 0.4203
         },
         {
@@ -536,7 +536,7 @@
           "budget": "target alone",
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0002,
-          "recall": 0.0264,
+          "recall": 0.0262,
           "labelled watch recall": 0.1543
         },
         {
@@ -552,7 +552,7 @@
           "budget": "target plus this year's clearing",
           "yearly budget": 0.02985,
           "false alarms on stable forest": 0.019,
-          "recall": 0.4378,
+          "recall": 0.4377,
           "labelled watch recall": 0.1543
         }
       ]
@@ -591,7 +591,7 @@
           "budget": "target alone",
           "yearly budget": 0.001,
           "false alarms on stable forest": 0.0004,
-          "recall": 0.0317,
+          "recall": 0.0316,
           "labelled watch recall": 0.1247
         },
         {
@@ -630,7 +630,7 @@
           "budget": "target plus last year's clearing",
           "yearly budget": 0.02849,
           "false alarms on stable forest": 0.0163,
-          "recall": 0.2016,
+          "recall": 0.2015,
           "labelled watch recall": 0.1978
         },
         {
@@ -654,7 +654,7 @@
           "budget": "target plus last year's clearing",
           "yearly budget": 0.01949,
           "false alarms on stable forest": 0.0107,
-          "recall": 0.1581,
+          "recall": 0.158,
           "labelled watch recall": 0.0342
         },
         {

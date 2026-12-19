@@ -92,9 +92,9 @@
 <line x1='326.19' y1='279' x2='328.17' y2='279' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='328.17' cy='279' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='326.19' cy='279' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<line x1='617.06' y1='279' x2='620.76' y2='279' stroke='#b3b3b3' stroke-width='2'/>
+<line x1='617.06' y1='279' x2='620.73' y2='279' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='617.06' cy='279' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='620.76' cy='279' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='620.73' cy='279' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='305' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Sweden, boreal</text>
 <line x1='283.48' y1='301' x2='290.93' y2='301' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='290.93' cy='301' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
@@ -113,8 +113,8 @@
 <line x1='285.99' y1='345' x2='323.28' y2='345' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='323.28' cy='345' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='285.99' cy='345' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<line x1='522.64' y1='345' x2='523.67' y2='345' stroke='#b3b3b3' stroke-width='2'/>
+<line x1='522.62' y1='345' x2='523.67' y2='345' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='523.67' cy='345' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='522.64' cy='345' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='522.62' cy='345' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='16' y='428' font-size='10' text-anchor='start' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>12-day Sentinel-1 VV coherence and VH backscatter drop since Dec - Feb, Mar - Nov 2020 season watch. Real data.</text>
 </svg>

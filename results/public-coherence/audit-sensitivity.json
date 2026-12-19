@@ -32,15 +32,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00548,
-            "mean recall": 0.7703
+            "mean recall": 0.7702
           },
           "sees half cleared": {
             "median false alarms": 0.00535,
-            "mean recall": 0.7643
+            "mean recall": 0.7642
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00517,
-            "mean recall": 0.7566
+            "median false alarms": 0.00515,
+            "mean recall": 0.7565
           }
         },
         {
@@ -55,16 +55,16 @@
             "mean recall": 0.0286
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00074,
-            "mean recall": 0.6657
+            "median false alarms": 0.00072,
+            "mean recall": 0.6613
           },
           "sees half cleared": {
-            "median false alarms": 0.00067,
-            "mean recall": 0.6179
+            "median false alarms": 0.00066,
+            "mean recall": 0.6128
           },
           "sees three-quarters cleared": {
             "median false alarms": 0.00059,
-            "mean recall": 0.5246
+            "mean recall": 0.5216
           }
         }
       ]
@@ -86,16 +86,16 @@
             "mean recall": 0.3699
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.01036,
-            "mean recall": 0.6069
+            "median false alarms": 0.01035,
+            "mean recall": 0.6067
           },
           "sees half cleared": {
             "median false alarms": 0.00994,
-            "mean recall": 0.5963
+            "mean recall": 0.5961
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00955,
-            "mean recall": 0.5809
+            "median false alarms": 0.00953,
+            "mean recall": 0.5808
           }
         },
         {
@@ -110,16 +110,16 @@
             "mean recall": 0.0455
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00117,
-            "mean recall": 0.1715
+            "median false alarms": 0.00116,
+            "mean recall": 0.1654
           },
           "sees half cleared": {
-            "median false alarms": 0.00115,
-            "mean recall": 0.17
+            "median false alarms": 0.00114,
+            "mean recall": 0.1627
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.0011,
-            "mean recall": 0.1658
+            "median false alarms": 0.00109,
+            "mean recall": 0.1574
           }
         }
       ]
@@ -141,16 +141,16 @@
             "mean recall": 0.4537
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.01003,
+            "median false alarms": 0.01001,
             "mean recall": 0.6675
           },
           "sees half cleared": {
             "median false alarms": 0.00924,
-            "mean recall": 0.6601
+            "mean recall": 0.6599
           },
           "sees three-quarters cleared": {
             "median false alarms": 0.00835,
-            "mean recall": 0.6483
+            "mean recall": 0.6482
           }
         },
         {
@@ -166,15 +166,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.001,
-            "mean recall": 0.4191
+            "mean recall": 0.416
           },
           "sees half cleared": {
-            "median false alarms": 0.00084,
-            "mean recall": 0.3729
+            "median false alarms": 0.00082,
+            "mean recall": 0.365
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00065,
-            "mean recall": 0.3149
+            "median false alarms": 0.00063,
+            "mean recall": 0.311
           }
         }
       ]
@@ -196,16 +196,16 @@
             "mean recall": 0.1306
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00861,
-            "mean recall": 0.432
+            "median false alarms": 0.00855,
+            "mean recall": 0.4319
           },
           "sees half cleared": {
-            "median false alarms": 0.00764,
-            "mean recall": 0.4243
+            "median false alarms": 0.00763,
+            "mean recall": 0.4242
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00638,
-            "mean recall": 0.4125
+            "median false alarms": 0.00637,
+            "mean recall": 0.4122
           }
         },
         {
@@ -220,16 +220,16 @@
             "mean recall": 0.0122
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00072,
-            "mean recall": 0.2111
+            "median false alarms": 0.00071,
+            "mean recall": 0.2104
           },
           "sees half cleared": {
-            "median false alarms": 0.0006,
-            "mean recall": 0.1852
+            "median false alarms": 0.00059,
+            "mean recall": 0.1843
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00045,
-            "mean recall": 0.1292
+            "median false alarms": 0.00044,
+            "mean recall": 0.1289
           }
         }
       ]
@@ -255,12 +255,12 @@
             "mean recall": 0.5609
           },
           "sees half cleared": {
-            "median false alarms": 0.00745,
-            "mean recall": 0.5533
+            "median false alarms": 0.00743,
+            "mean recall": 0.5531
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.0069,
-            "mean recall": 0.546
+            "median false alarms": 0.00689,
+            "mean recall": 0.5459
           }
         },
         {
@@ -275,16 +275,16 @@
             "mean recall": 0.0663
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00086,
-            "mean recall": 0.3363
+            "median false alarms": 0.00084,
+            "mean recall": 0.3292
           },
           "sees half cleared": {
             "median false alarms": 0.00074,
-            "mean recall": 0.3077
+            "mean recall": 0.3047
           },
           "sees three-quarters cleared": {
             "median false alarms": 0.00063,
-            "mean recall": 0.2773
+            "mean recall": 0.2735
           }
         }
       ]
@@ -307,15 +307,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00956,
-            "mean recall": 0.612
+            "mean recall": 0.6111
           },
           "sees half cleared": {
-            "median false alarms": 0.00933,
-            "mean recall": 0.6075
+            "median false alarms": 0.00931,
+            "mean recall": 0.6072
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00897,
-            "mean recall": 0.6
+            "median false alarms": 0.00895,
+            "mean recall": 0.5994
           }
         },
         {
@@ -331,15 +331,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00098,
-            "mean recall": 0.4562
+            "mean recall": 0.4552
           },
           "sees half cleared": {
-            "median false alarms": 0.00089,
-            "mean recall": 0.4418
+            "median false alarms": 0.00086,
+            "mean recall": 0.4403
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.0007,
-            "mean recall": 0.4089
+            "median false alarms": 0.00067,
+            "mean recall": 0.4067
           }
         }
       ]
@@ -365,12 +365,12 @@
             "mean recall": 0.776
           },
           "sees half cleared": {
-            "median false alarms": 0.00866,
-            "mean recall": 0.7653
+            "median false alarms": 0.00865,
+            "mean recall": 0.7652
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00778,
-            "mean recall": 0.7439
+            "median false alarms": 0.00771,
+            "mean recall": 0.7431
           }
         },
         {
@@ -385,16 +385,16 @@
             "mean recall": 0.0829
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00104,
-            "mean recall": 0.5842
+            "median false alarms": 0.00103,
+            "mean recall": 0.5814
           },
           "sees half cleared": {
             "median false alarms": 0.00092,
-            "mean recall": 0.5603
+            "mean recall": 0.5566
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00076,
-            "mean recall": 0.5163
+            "median false alarms": 0.00075,
+            "mean recall": 0.5121
           }
         }
       ]
@@ -417,15 +417,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00845,
-            "mean recall": 0.7327
+            "mean recall": 0.7326
           },
           "sees half cleared": {
             "median false alarms": 0.00825,
             "mean recall": 0.7285
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00756,
-            "mean recall": 0.7153
+            "median false alarms": 0.00754,
+            "mean recall": 0.7151
           }
         },
         {
@@ -440,16 +440,16 @@
             "mean recall": 0.0447
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00117,
-            "mean recall": 0.5102
+            "median false alarms": 0.00116,
+            "mean recall": 0.5071
           },
           "sees half cleared": {
-            "median false alarms": 0.00113,
-            "mean recall": 0.4991
+            "median false alarms": 0.00108,
+            "mean recall": 0.4956
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00095,
-            "mean recall": 0.4592
+            "median false alarms": 0.0009,
+            "mean recall": 0.4543
           }
         }
       ]
@@ -472,15 +472,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00994,
-            "mean recall": 0.3862
+            "mean recall": 0.386
           },
           "sees half cleared": {
             "median false alarms": 0.00929,
-            "mean recall": 0.3739
+            "mean recall": 0.3736
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00862,
-            "mean recall": 0.3531
+            "median false alarms": 0.00861,
+            "mean recall": 0.3529
           }
         },
         {
@@ -495,16 +495,16 @@
             "mean recall": 0.0202
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00114,
-            "mean recall": 0.1015
+            "median false alarms": 0.00111,
+            "mean recall": 0.0976
           },
           "sees half cleared": {
-            "median false alarms": 0.00109,
-            "mean recall": 0.0959
+            "median false alarms": 0.001,
+            "mean recall": 0.0932
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.001,
-            "mean recall": 0.0813
+            "median false alarms": 0.00094,
+            "mean recall": 0.0783
           }
         }
       ]
@@ -526,16 +526,16 @@
             "mean recall": 0.2065
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.01164,
-            "mean recall": 0.3968
+            "median false alarms": 0.01159,
+            "mean recall": 0.3966
           },
           "sees half cleared": {
-            "median false alarms": 0.01146,
-            "mean recall": 0.3947
+            "median false alarms": 0.01141,
+            "mean recall": 0.3946
           },
           "sees three-quarters cleared": {
             "median false alarms": 0.01069,
-            "mean recall": 0.3846
+            "mean recall": 0.3845
           }
         },
         {
@@ -550,16 +550,16 @@
             "mean recall": 0.0338
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00122,
-            "mean recall": 0.1572
+            "median false alarms": 0.00118,
+            "mean recall": 0.1563
           },
           "sees half cleared": {
-            "median false alarms": 0.00122,
-            "mean recall": 0.1523
+            "median false alarms": 0.00118,
+            "mean recall": 0.1517
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00107,
-            "mean recall": 0.1428
+            "median false alarms": 0.001,
+            "mean recall": 0.1423
           }
         }
       ]
@@ -582,15 +582,15 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00957,
-            "mean recall": 0.3847
+            "mean recall": 0.3846
           },
           "sees half cleared": {
-            "median false alarms": 0.009,
-            "mean recall": 0.3722
+            "median false alarms": 0.00897,
+            "mean recall": 0.372
           },
           "sees three-quarters cleared": {
             "median false alarms": 0.00842,
-            "mean recall": 0.3591
+            "mean recall": 0.3589
           }
         },
         {
@@ -605,16 +605,16 @@
             "mean recall": 0.0345
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00129,
-            "mean recall": 0.1401
+            "median false alarms": 0.00127,
+            "mean recall": 0.1385
           },
           "sees half cleared": {
-            "median false alarms": 0.00121,
-            "mean recall": 0.1319
+            "median false alarms": 0.00119,
+            "mean recall": 0.1289
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00107,
-            "mean recall": 0.1191
+            "median false alarms": 0.00105,
+            "mean recall": 0.1164
           }
         }
       ]
@@ -637,7 +637,7 @@
           },
           "sees a quarter cleared": {
             "median false alarms": 0.00883,
-            "mean recall": 0.1755
+            "mean recall": 0.1752
           },
           "sees half cleared": {
             "median false alarms": 0.00821,
@@ -645,7 +645,7 @@
           },
           "sees three-quarters cleared": {
             "median false alarms": 0.00781,
-            "mean recall": 0.1562
+            "mean recall": 0.1557
           }
         },
         {
@@ -660,16 +660,16 @@
             "mean recall": 0.0136
           },
           "sees a quarter cleared": {
-            "median false alarms": 0.00101,
-            "mean recall": 0.0344
+            "median false alarms": 0.00099,
+            "mean recall": 0.0339
           },
           "sees half cleared": {
-            "median false alarms": 0.00091,
-            "mean recall": 0.0313
+            "median false alarms": 0.00088,
+            "mean recall": 0.0311
           },
           "sees three-quarters cleared": {
-            "median false alarms": 0.00083,
-            "mean recall": 0.0296
+            "median false alarms": 0.0008,
+            "mean recall": 0.0289
           }
         }
       ]

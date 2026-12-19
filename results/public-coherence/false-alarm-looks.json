@@ -49,10 +49,10 @@
         8,
         9
       ],
-      "false alarms": 1943,
+      "false alarms": 1942,
       "false alarms reading open in 2020": 0.0257,
       "false alarms, WorldCover tree cover": {
-        "cells": 1830,
+        "cells": 1829,
         "read open in 2020": 0.0044,
         "2021 looks not vegetated": 0.0899
       },
@@ -67,7 +67,7 @@
         "2021 looks not vegetated": 0.7182
       },
       "standing forest, no alert": {
-        "cells": 519477,
+        "cells": 519478,
         "read open in 2020": 0.0001,
         "2021 looks not vegetated": 0.0524
       }
@@ -125,8 +125,8 @@
         "cells": 9
       },
       "found clearings": {
-        "cells": 1541,
-        "read open in 2020": 0.2511,
+        "cells": 1540,
+        "read open in 2020": 0.2513,
         "2021 looks not vegetated": 0.1304
       },
       "standing forest, no alert": {
@@ -144,11 +144,11 @@
         5,
         12
       ],
-      "false alarms": 1355,
-      "false alarms reading open in 2020": 0.0605,
+      "false alarms": 1354,
+      "false alarms reading open in 2020": 0.0598,
       "false alarms, WorldCover tree cover": {
-        "cells": 978,
-        "read open in 2020": 0.0123,
+        "cells": 977,
+        "read open in 2020": 0.0113,
         "2021 looks not vegetated": 0.0853
       },
       "false alarms, WorldCover not tree cover": {
@@ -157,12 +157,12 @@
         "2021 looks not vegetated": 0.245
       },
       "found clearings": {
-        "cells": 3753,
-        "read open in 2020": 0.4135,
-        "2021 looks not vegetated": 0.8034
+        "cells": 3752,
+        "read open in 2020": 0.4136,
+        "2021 looks not vegetated": 0.8037
       },
       "standing forest, no alert": {
-        "cells": 555859,
+        "cells": 555860,
         "read open in 2020": 0.001,
         "2021 looks not vegetated": 0.0515
       }
@@ -179,10 +179,10 @@
         11,
         12
       ],
-      "false alarms": 9866,
+      "false alarms": 9865,
       "false alarms reading open in 2020": 0.0,
       "false alarms, WorldCover tree cover": {
-        "cells": 9865,
+        "cells": 9864,
         "read open in 2020": 0.0,
         "2021 looks not vegetated": 0.0213
       },
@@ -195,7 +195,7 @@
         "2021 looks not vegetated": 0.0415
       },
       "standing forest, no alert": {
-        "cells": 1157311,
+        "cells": 1157312,
         "read open in 2020": 0.0,
         "2021 looks not vegetated": 0.0217
       }
@@ -213,10 +213,10 @@
         11,
         12
       ],
-      "false alarms": 3353,
+      "false alarms": 3352,
       "false alarms reading open in 2020": 0.0009,
       "false alarms, WorldCover tree cover": {
-        "cells": 1560,
+        "cells": 1559,
         "read open in 2020": 0.0,
         "2021 looks not vegetated": 0.2124
       },
@@ -231,7 +231,7 @@
         "2021 looks not vegetated": 0.492
       },
       "standing forest, no alert": {
-        "cells": 804964,
+        "cells": 804965,
         "read open in 2020": 0.0,
         "2021 looks not vegetated": 0.1737
       }
@@ -315,12 +315,12 @@
         10,
         11
       ],
-      "false alarms": 627,
-      "false alarms reading open in 2020": 0.0191,
+      "false alarms": 625,
+      "false alarms reading open in 2020": 0.0192,
       "false alarms, WorldCover tree cover": {
-        "cells": 597,
+        "cells": 595,
         "read open in 2020": 0.0101,
-        "2021 looks not vegetated": 0.1472
+        "2021 looks not vegetated": 0.1471
       },
       "false alarms, WorldCover not tree cover": {
         "cells": 30,
@@ -333,7 +333,7 @@
         "2021 looks not vegetated": 0.5888
       },
       "standing forest, no alert": {
-        "cells": 154514,
+        "cells": 154516,
         "read open in 2020": 0.0007,
         "2021 looks not vegetated": 0.0402
       }
@@ -353,7 +353,7 @@
         11,
         12
       ],
-      "false alarms": 2156,
+      "false alarms": 2155,
       "false alarms reading open in 2020": 0.0292,
       "false alarms, WorldCover tree cover": {
         "cells": 1094,
@@ -361,8 +361,8 @@
         "2021 looks not vegetated": 0.0521
       },
       "false alarms, WorldCover not tree cover": {
-        "cells": 1062,
-        "read open in 2020": 0.0565,
+        "cells": 1061,
+        "read open in 2020": 0.0566,
         "2021 looks not vegetated": 0.1273
       },
       "found clearings": {
@@ -371,7 +371,7 @@
         "2021 looks not vegetated": 0.0577
       },
       "standing forest, no alert": {
-        "cells": 448200,
+        "cells": 448201,
         "read open in 2020": 0.0002,
         "2021 looks not vegetated": 0.0284
       }
@@ -399,7 +399,7 @@
         "2021 looks not vegetated": 0.1205
       },
       "found clearings": {
-        "cells": 2031,
+        "cells": 2030,
         "read open in 2020": 0.035,
         "2021 looks not vegetated": 0.1284
       },

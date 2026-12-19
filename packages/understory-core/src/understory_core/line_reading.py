@@ -20,10 +20,11 @@ false-alarm rate, and compares recall:
 Positives are closed-forest cells cleared only in 2020, split by shape
 using the Hansen loss shares of their 8 neighbours:
 
-- ``partial-linear``: 5-30 % cleared, with partly or wholly cleared
-  neighbours on two opposite sides and uncleared neighbours on the two
-  sides across them, so a thin line of loss runs through the cell with
-  forest either side;
+- ``partial-linear``: 5-30 % cleared, with neighbours on two opposite
+  sides cleared in 2020 and neighbours on the two sides across them with
+  under 5 % lost in 2020, so a thin line of 2020 loss runs through the
+  cell. The side neighbours are not checked for forest in 2000 or for loss
+  in other years, so the line may run beside open ground;
 - ``partial-edge``: 5-30 % cleared, next to a cell that is at least 75 %
   cleared, so the cell sits on the edge of a larger clearing;
 - ``partial-other``: the remaining 5-30 % cleared cells;
@@ -146,8 +147,14 @@ def shape_masks(hansen: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
 def recall_at_rate(
     positive: np.ndarray, negative: np.ndarray, false_alarm_rate: float
 ) -> tuple[float, float]:
-    """Threshold and recall at exactly ``false_alarm_rate``, ties counted in proportion."""
-    threshold = float(np.quantile(negative, 1 - false_alarm_rate))
+    """Threshold and recall at exactly ``false_alarm_rate``, ties counted in proportion.
+
+    The threshold is a value of ``negative`` (inverted-CDF quantile), as in
+    ``local_calibration.calibrate``, so the in-sample rate is exact.
+    """
+    if negative.size == 0:
+        raise ValueError("cannot set a threshold on an empty negative sample")
+    threshold = float(np.quantile(negative, 1 - false_alarm_rate, method="inverted_cdf"))
     above = float((negative > threshold).mean())
     tied = float((negative == threshold).mean())
     share = 0.0 if tied == 0 else min(1.0, max(0.0, (false_alarm_rate - above) / tied))

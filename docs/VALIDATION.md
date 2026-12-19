@@ -5,6 +5,133 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 19, 2026, threshold review
+
+Scope: how the studies set a threshold from a sample of stable forest.
+The 1 % threshold was a linearly interpolated quantile, which on a small
+sample sits between two values and flags more than the target (25 cells
+at 1 %: 4 % flagged). It is now the inverted-CDF quantile, a value of the
+sample, with ties at it counted in the share that gives the target
+exactly. Every study that sets its threshold through `calibrate` or
+`recall_at_rate` was rerun from the public sources (GSSIC coherence and
+backscatter, Hansen loss year). Eight older modules still take a linear
+quantile directly (the base coherence summary, alert sorting, loss area,
+clean-up choice's ring, alert growing, the patch filter and fusion); they
+move onto the shared rule, and are rerun, in the next pass.
+
+- **Local calibration (section 4.11).** Patches spread over the tile may
+  no longer overlap, so no cell counts twice, and a design that fits
+  fewer than 20 of its 200 draws is left out rather than summarised.
+  Georgia's 64-block design fit once and is out (eleven sites remain).
+  Table cells that move: 60–100 scattered cells, 42–65 % → 41–65 % of
+  draws within tolerance and a median of 0.7–1.3 % (was "about 1 %");
+  230–400 cells, 76–90 % → 71–90 %; 64 small blocks, 3–100 % → 2–100 %
+  and 1.0–3.5 % → 0.95–3.4 %, with 4,100–6,200 cells (was "about
+  6,000"). The sentence on 64 blocks now states its measure: the median
+  is above twice the target at five of the eleven sites.
+- **Labelling budget (section 4.41).** Split-sample rows move: 250 cells
+  at 1 %, 62–79 % → 73–85 % within a factor of two, recall 32 % → 29 %;
+  1,000 cells at 0.1 %, 71–81 % → 74–84 %, recall 13 % → 11 % (also in
+  the text and the design-rules table); 4,000 cells at 0.03 %, recall 10 % → 9 %; 16,000 cells at
+  0.03 %, same cells 70–82 % → 75–88 % and 1.4–1.7 → 1.3–1.5 times the
+  target, split 77–88 % → 79–91 %, recall 26 % / 18 % → 25 % / 17 %.
+  The conclusions are unchanged.
+- **Edge threshold.** The by-distance false-alarm rate is measured; it
+  equals the target when every distance band has enough stable forest
+  for its own threshold, as at all twelve sites. A site with no 2020
+  clearing would report both recalls as null, and every band now carries
+  `band_recall` (null when it has no clearing or no threshold of its own).
+- **Tile alert rates (section 4.38).** Oregon's masked share at 0.1 %,
+  75 % → 76 %; Alberta's clearings found with the mask at 0.1 %, 37 % →
+  36 % (and "37–78 %" → "36–78 %" in the text).
+- **False-alarm hotspots (section 4.50).** 1 km blocks holding half the
+  1 % false alarms: Central Kalimantan 403 → 402, Congo basin 1,682 →
+  1,683; Sweden's crowding 5.2× → 5.1×; the false-alarm range 730–11,489
+  → 730–11,487.
+- **Hotspot cover (section 4.51).** Pará's 0.1 % false alarms on cells
+  WorldCover calls open, 16 % → 15 %.
+- **Checker quality (section 4.45).** Seven sites move by a point in the
+  half or three-quarters columns; mean recall at 0.1 % for the quarter
+  and half checkers, 32 % → 31 % and 30 % → 29 %. The sentence on where
+  the checker loses most was already off before the rerun (it gave Pará
+  15 points, said 14 in the data, missed Virginia's 10 and put the Congo
+  basin's 5 points at 2 or less); it now reads Pará, Virginia and Riau
+  14, 10 and 8 points, and Oregon, Petén, Georgia, Sweden and the
+  Mosquitia about 2 or less.
+- **Cloud audit (section 4.65).** The quarter-checker's recall at 0.1 %
+  with and without real cloud: Pará 67 % → 66 %, Central Kalimantan 34 %
+  → 33 % (both columns). Alberta's cloud cost is now 0.47 points, still
+  "at most half a point".
+- **Label audit (section 4.44, findings 45 and 46).** Eight sites move
+  by a point; mean recall at 0.1 % with the top 1,024 checked, 32 % →
+  31 %, false alarms 0.7–1.3 → 0.7–1.2 times the target, and checking
+  only the 16 cells above the threshold, 10 % → 9 %. Separately, the
+  text gave clean-label recall at 1 % as 57 %; the file says 56 % before
+  and after the rerun, as section 4.45 does, and it now reads 56 %.
+- **EU pilot report.** Regenerated from the results: Riau's found
+  clearing with no clear image by 31 December, 23 % → 22 % (also in the
+  report's text).
+- **Figures.** Six embedded figures move by under a pixel and are
+  redrawn from the results (`real-alert-share`, `real-operating-points`,
+  `real-label-timing`, `real-dating-lag`, `real-label-audit`,
+  `real-two-signal`).
+- **Studies that reach the helpers through the season watch.** A call
+  trace found 30 more studies that use the shared threshold helpers,
+  most through section 4.19's no-label watch; all were rerun. Cells that
+  move: forecast budget (section 4.40), Sweden 46 % → 45 %; woodland
+  watch (section 4.56), the Mosquitia's woodland recall 9 % → 8 %, the
+  Congo basin's woodland false alarms 1.1 % → 0.7 % (1,003 woodland
+  cells), and mean woodland recall 17 % → 16 % (also in the design-rules
+  table); optical wait (section 4.66), alert counts in Riau, Central
+  Kalimantan and Petén each one lower; false-alarm looks (section 4.76),
+  six false-alarm counts one or two lower and Central Kalimantan's tree-
+  cover share reading open 1.2 % → 1.1 %; next-year look, Riau's hidden
+  alerts 472 → 471 (section 4.71); mask label check (section 4.55), Virginia with 50
+  clearings 82 % → 83 %; terrain watch (section 4.57), Riau's recall
+  change −0.1 → 0.0 points and the Congo basin's per-class ratio away
+  from the radar 1.1× → 1.2×; decay grade at new sites (section 4.60), Mississippi's
+  alerts on clearing 2,109 → 2,108, the Chaco's false alarms 275 → 274
+  and Côte d'Ivoire's alerts 8 → 7 (also in the text).
+  New-sites watch (section 4.61) and edge watch (section 4.63): eastern
+  Madagascar's recall 8 % → 7 % (7.5 % → 7.45 %), also in the text; the
+  Congo basin's recall with as few alerts as the zone, 29 % → 28 %.
+  Later clearing (section 4.48), from the first rerun above but caught
+  only in the second pass over the text: Alberta's distance-matched ratio
+  at 0.1 %, 9.9× → 9.8× (and in the text), flagged-forest ranges
+  1,786–12,066 → 1,785–12,064 and 177–1,256 → 177–1,253 (also in section
+  4.49's text). Hidden alerts (section 4.67): Riau's hidden alerts 377 →
+  376. Grade versus budget (section 4.64): Georgia's cut-budget recall
+  12.52 % → 12.5 %, which prints as 12 %, not 13 %; Côte d'Ivoire's
+  alerts 12, 6 and 5 → 10, 5 and 5, so its two matched runs now send the
+  same number and it leaves the list of tiles where they differ. The checked-alerts study (section 4.70)
+  resamples the alerts, so one alert more or fewer redraws its samples:
+  Oregon, Central Kalimantan, the Congo basin, Georgia, the Mosquitia and
+  Petén move by up to 5 points, the largest loss with 100 checks is
+  0.009 (was 0.010), and prediction (b) now holds at all twelve sites
+  (the Congo basin was 0.0103, now 0.009). Prediction (a) still holds at
+  four of seven sites.
+- **Unchanged or below the published precision.** Two-signal watch (8
+  values at the 4th decimal), line reading (1), sequential calibration,
+  held-out, two-signal held-out, standing labels, distant labels,
+  self-set rates, season watch, signal choice, operating points, alert
+  anatomy, miss anatomy, clean-up choice, dating lag's generated table
+  (section 4.49, still in sync), matched calibration, two-signal
+  sequential, confirm watch, agreed-forest watch, radar forest mask, mask
+  warning, scene check, combined grade, optical labels, disputed clearing,
+  optical-label sensitivity, season window, clearing patches, clearing
+  timing, radar contrast and patch cover.
+- **Older cells corrected on the way.** Two cells were off before the
+  rerun and are fixed: Riau's alert rate on agreed clearing in section
+  4.74, 36 % → 35 % (the file gave 35.5 % before and 35.4 % now), and the
+  bound in section 4.63's note, "within 8 points" → "within 9 points"
+  (Finland's gap is 8.2), along with the earlier 57 % → 56 % in section
+  4.44 and the woodland mean in finding 57.
+- **Flag maps and ties.** Studies that map flags use `score > threshold`,
+  which leaves out cells tied at the threshold, while recall counts a
+  share of them. Measured on the real scores, the gap is at most 4 % of
+  the target rate (Petén at 0.1 %) and 0.04 points of recall; a shared
+  tie rule is the next change.
+
 ## December 19, 2026, code review of the study modules
 
 Scope: the code behind the clearing-patch, later-clearing and dating-lag

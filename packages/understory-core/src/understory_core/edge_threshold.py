@@ -4,8 +4,10 @@ Section 4.11 of the whitepaper finds that false alarms in stable forest
 come mostly from cells next to past clearing. That suggests a detector
 with two or more thresholds: stricter near old clearings, where stable
 forest is often coherent, and looser deep in the forest, where it almost
-never is. Both detectors below flag exactly 1 % of stable forest overall,
-so any change in what they find is a fair comparison.
+never is. Both detectors below aim at 1 % of stable forest overall, so a
+change in what they find is a fair comparison. A band with too little
+stable forest keeps the tile-wide threshold, so the by-distance rate is
+measured, not assumed, and reported as ``by_distance_false_alarm``.
 
 - ``one-threshold``: one 1 % threshold for the whole tile;
 - ``by-distance``: a separate 1 % threshold within each band of distance
@@ -70,7 +72,12 @@ def distance_bands(prior_loss: np.ndarray) -> list[np.ndarray]:
     from scipy import ndimage
 
     lossy = np.nan_to_num(prior_loss, nan=0.0) > PRIOR_LOSS_SHARE
-    distance = np.asarray(ndimage.distance_transform_edt(~lossy), dtype=np.float64)
+    # With no loss cell the transform measures to a point off the tile's corner.
+    distance = (
+        np.asarray(ndimage.distance_transform_edt(~lossy), dtype=np.float64)
+        if lossy.any()
+        else np.full(lossy.shape, np.inf)
+    )
     masks = []
     for lo, hi in EDGE_BANDS:
         low = distance >= lo if lo == 0 else distance > lo
@@ -90,6 +97,8 @@ def compare_thresholds(
     ok = np.isfinite(layer)
     neg_all = layer[stable & ok]
     pos_all = layer[cleared & ok]
+    if neg_all.size < MIN_DETECTION_CELLS:
+        return {"status": "too-few-stable-cells", "stable_cells": int(neg_all.size)}
     _, recall_one = recall_at_rate(pos_all, neg_all, false_alarm_rate)
     one_t, one_share = calibrate(neg_all, false_alarm_rate)
     found = 0.0
@@ -109,23 +118,25 @@ def compare_thresholds(
         }
         if neg.size >= MIN_DETECTION_CELLS:
             t, share = calibrate(neg, false_alarm_rate)
-            band_recall = flagged_share(pos, t, share) if pos.size else 0.0
             row["band_threshold"] = round(t, 4)
-            row["band_recall"] = round(band_recall, 4)
-            found += band_recall * pos.size
-            flagged_stable += false_alarm_rate * neg.size
+            row["band_recall"] = round(flagged_share(pos, t, share), 4) if pos.size else None
+            found += flagged_share(pos, t, share) * pos.size if pos.size else 0.0
+            # What the band's threshold flags, measured, not assumed to be the target.
+            flagged_stable += flagged_share(neg, t, share) * neg.size
         else:
             # Too little stable forest to set a threshold: keep the tile-wide one.
             found += flagged_share(pos, one_t, one_share) * pos.size if pos.size else 0.0
             flagged_stable += flagged_share(neg, one_t, one_share) * neg.size if neg.size else 0.0
             row["band_threshold"] = None
+            row["band_recall"] = None  # no threshold of its own; same keys in every band
         rows.append(row)
     n_stable = int(sum(r["stable_cells"] for r in rows))
     return {
         "target_false_alarm_rate": false_alarm_rate,
         "cleared_cells": int(pos_all.size),
-        "one_threshold_recall": round(recall_one, 4),
-        "by_distance_recall": round(found / max(pos_all.size, 1), 4),
+        "one_threshold_recall": rounded(recall_one, 4),
+        # With no 2020 clearing there is nothing to find: null, as one_threshold_recall.
+        "by_distance_recall": round(found / pos_all.size, 4) if pos_all.size else None,
         "by_distance_false_alarm": round(flagged_stable / max(n_stable, 1), 5),
         "bands": rows,
     }

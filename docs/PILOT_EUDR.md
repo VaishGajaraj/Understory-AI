@@ -56,7 +56,7 @@ scene classification. Standard-risk sites come first.
 | Site | EU risk class | 2020 clearing the watch finds | Forest it flags wrongly | Alerts that are real clearing | Found clearing with no clear image by 31 Dec 2020 | The same, fall alerts | 2021-dated loss flagged in 2020 (first flagged Sep–Nov) |
 |---|---|---|---|---|---|---|---|
 | Pará, Brazil | standard | 28 % | 0.2 % | 78 % | 21 % | 47 % | 2.3 % (59 %) |
-| Riau, Sumatra, Indonesia | standard | 12 % | 0.2 % | 87 % | 23 % | 73 % | 2.3 % (78 %) |
+| Riau, Sumatra, Indonesia | standard | 12 % | 0.2 % | 87 % | 22 % | 73 % | 2.3 % (78 %) |
 | Central Kalimantan, Indonesia | standard | 48 % | 0.2 % | 73 % | 14 % | 39 % | 4.8 % (68 %) |
 | Congo basin, DR Congo | standard | 57 % | 0.9 % | 10 % | 0 % | – | 1.9 % (–) |
 | Chiquitania, Bolivia | standard | 52 % | 0.4 % | 60 % | <0.1 % | <0.1 % | 1.0 % (26 %) |
@@ -93,7 +93,7 @@ How to read the columns:
   alert has not been shown to be clean. Use it next to a loss map, never
   in place of one.
 - **It gives a 2020 reading where the sky gave none.** In Pará and Riau,
-  about a fifth of the clearing the watch found (21 % and 23 %) had no
+  about a fifth of the clearing the watch found (21 % and 22 %) had no
   clear Sentinel-2 image left in 2020. For alerts raised at the end of
   November the shares are 47 % and 73 %. For those plots the radar
   season is the only 2020 image-like evidence in this data.

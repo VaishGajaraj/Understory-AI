@@ -55,28 +55,28 @@
           "false alarm rate": 0.001,
           "2020 clearings found": 0.7976,
           "agreed stable forest": {
-            "false alarms at the same threshold, times the target": 0.846,
+            "false alarms at the same threshold, times the target": 0.844,
             "2020 clearings found, threshold set on it": 0.8107
           },
           "false alarms in hotspots": {
-            "cells": 212,
-            "not tree cover": 0.0708,
+            "cells": 211,
+            "not tree cover": 0.0711,
             "worldcover": {
-              "tree-cover": 0.9292,
-              "grassland": 0.0566,
-              "bare-sparse": 0.0094
+              "tree-cover": 0.9289,
+              "grassland": 0.0569,
+              "bare-sparse": 0.0095
             },
-            "within 2 cells of loss": 0.3962
+            "within 2 cells of loss": 0.3981
           },
           "false alarms elsewhere": {
-            "cells": 535,
-            "not tree cover": 0.1888,
+            "cells": 533,
+            "not tree cover": 0.1876,
             "worldcover": {
-              "tree-cover": 0.8112,
-              "grassland": 0.1757,
-              "water": 0.0093
+              "tree-cover": 0.8124,
+              "grassland": 0.1745,
+              "water": 0.0094
             },
-            "within 2 cells of loss": 0.7551
+            "within 2 cells of loss": 0.7561
           },
           "stable forest in hotspots": {
             "cells": 4303,
@@ -138,7 +138,7 @@
           "false alarm rate": 0.001,
           "2020 clearings found": 0.1486,
           "agreed stable forest": {
-            "false alarms at the same threshold, times the target": 0.89,
+            "false alarms at the same threshold, times the target": 0.885,
             "2020 clearings found, threshold set on it": 0.1655
           },
           "false alarms in hotspots": {
@@ -148,28 +148,28 @@
               "tree-cover": 0.9881,
               "grassland": 0.0119
             },
-            "within 2 cells of loss": 0.4048
+            "within 2 cells of loss": 0.3929
           },
           "false alarms elsewhere": {
-            "cells": 354,
-            "not tree cover": 0.1582,
+            "cells": 351,
+            "not tree cover": 0.1595,
             "worldcover": {
-              "tree-cover": 0.8418,
-              "grassland": 0.0508,
-              "cropland": 0.0819,
-              "bare-sparse": 0.0113,
-              "water": 0.0056,
-              "herbaceous-wetland": 0.0056
+              "tree-cover": 0.8405,
+              "grassland": 0.0513,
+              "cropland": 0.0826,
+              "bare-sparse": 0.0114,
+              "water": 0.0057,
+              "herbaceous-wetland": 0.0057
             },
-            "within 2 cells of loss": 0.4746
+            "within 2 cells of loss": 0.4786
           },
           "stable forest in hotspots": {
-            "cells": 5238,
+            "cells": 5326,
             "not tree cover": 0.0011,
             "worldcover": {
               "tree-cover": 0.9989
             },
-            "within 2 cells of loss": 0.2362
+            "within 2 cells of loss": 0.2306
           }
         }
       ]
@@ -304,7 +304,7 @@
           "2020 clearings found": 0.2521,
           "agreed stable forest": {
             "false alarms at the same threshold, times the target": 0.876,
-            "2020 clearings found, threshold set on it": 0.2604
+            "2020 clearings found, threshold set on it": 0.2583
           },
           "false alarms in hotspots": {
             "cells": 22,
@@ -355,43 +355,43 @@
           "false alarm rate": 0.01,
           "2020 clearings found": 0.5785,
           "agreed stable forest": {
-            "false alarms at the same threshold, times the target": 0.849,
+            "false alarms at the same threshold, times the target": 0.848,
             "2020 clearings found, threshold set on it": 0.5884
           },
           "false alarms in hotspots": {
-            "cells": 2068,
-            "not tree cover": 0.1335,
+            "cells": 2066,
+            "not tree cover": 0.1336,
             "worldcover": {
-              "tree-cover": 0.8665,
-              "shrubland": 0.0904,
+              "tree-cover": 0.8664,
+              "shrubland": 0.0905,
               "grassland": 0.0155,
               "cropland": 0.0068,
               "bare-sparse": 0.0106,
               "water": 0.0053
             },
-            "within 2 cells of loss": 0.5808
+            "within 2 cells of loss": 0.5813
           },
           "false alarms elsewhere": {
-            "cells": 3505,
+            "cells": 3504,
             "not tree cover": 0.1678,
             "worldcover": {
               "tree-cover": 0.8322,
-              "shrubland": 0.0633,
-              "grassland": 0.0262,
+              "shrubland": 0.0634,
+              "grassland": 0.0263,
               "cropland": 0.0086,
               "bare-sparse": 0.0605,
               "water": 0.008
             },
-            "within 2 cells of loss": 0.7315
+            "within 2 cells of loss": 0.7312
           },
           "stable forest in hotspots": {
-            "cells": 33416,
+            "cells": 33351,
             "not tree cover": 0.012,
             "worldcover": {
               "tree-cover": 0.988,
               "shrubland": 0.008
             },
-            "within 2 cells of loss": 0.4606
+            "within 2 cells of loss": 0.4597
           }
         },
         {
@@ -467,18 +467,18 @@
             "worldcover": {
               "tree-cover": 1.0
             },
-            "within 2 cells of loss": 0.0743
+            "within 2 cells of loss": 0.0745
           },
           "false alarms elsewhere": {
-            "cells": 5927,
+            "cells": 5925,
             "not tree cover": 0.0003,
             "worldcover": {
               "tree-cover": 0.9997
             },
-            "within 2 cells of loss": 0.122
+            "within 2 cells of loss": 0.1219
           },
           "stable forest in hotspots": {
-            "cells": 195882,
+            "cells": 196003,
             "not tree cover": 0.0,
             "worldcover": {
               "tree-cover": 1.0
@@ -575,7 +575,7 @@
           "2020 clearings found": 0.6333,
           "agreed stable forest": {
             "false alarms at the same threshold, times the target": 0.552,
-            "2020 clearings found, threshold set on it": 0.6719
+            "2020 clearings found, threshold set on it": 0.6718
           },
           "false alarms in hotspots": {
             "cells": 302,
@@ -658,9 +658,9 @@
         },
         {
           "false alarm rate": 0.001,
-          "2020 clearings found": 0.5312,
+          "2020 clearings found": 0.5308,
           "agreed stable forest": {
-            "false alarms at the same threshold, times the target": 0.91,
+            "false alarms at the same threshold, times the target": 0.905,
             "2020 clearings found, threshold set on it": 0.5443
           },
           "false alarms in hotspots": {
@@ -674,16 +674,16 @@
             "within 2 cells of loss": 0.3393
           },
           "false alarms elsewhere": {
-            "cells": 270,
-            "not tree cover": 0.0481,
+            "cells": 268,
+            "not tree cover": 0.0485,
             "worldcover": {
-              "tree-cover": 0.9519,
-              "shrubland": 0.0074,
-              "grassland": 0.0185,
-              "bare-sparse": 0.0074,
-              "water": 0.0148
+              "tree-cover": 0.9515,
+              "shrubland": 0.0075,
+              "grassland": 0.0187,
+              "bare-sparse": 0.0075,
+              "water": 0.0149
             },
-            "within 2 cells of loss": 0.3519
+            "within 2 cells of loss": 0.347
           },
           "stable forest in hotspots": {
             "cells": 1919,
@@ -712,7 +712,7 @@
           "false alarm rate": 0.01,
           "2020 clearings found": 0.4203,
           "agreed stable forest": {
-            "false alarms at the same threshold, times the target": 0.952,
+            "false alarms at the same threshold, times the target": 0.951,
             "2020 clearings found, threshold set on it": 0.4239
           },
           "false alarms in hotspots": {
@@ -726,15 +726,15 @@
             "within 2 cells of loss": 0.434
           },
           "false alarms elsewhere": {
-            "cells": 3005,
-            "not tree cover": 0.0572,
+            "cells": 3003,
+            "not tree cover": 0.0573,
             "worldcover": {
-              "tree-cover": 0.9428,
+              "tree-cover": 0.9427,
               "grassland": 0.011,
               "cropland": 0.027,
               "water": 0.0173
             },
-            "within 2 cells of loss": 0.6529
+            "within 2 cells of loss": 0.6527
           },
           "stable forest in hotspots": {
             "cells": 5476,
@@ -812,14 +812,14 @@
             "within 2 cells of loss": 0.5295
           },
           "false alarms elsewhere": {
-            "cells": 1095,
+            "cells": 1094,
             "not tree cover": 0.0384,
             "worldcover": {
               "tree-cover": 0.9616,
               "grassland": 0.0256,
               "cropland": 0.0064
             },
-            "within 2 cells of loss": 0.6877
+            "within 2 cells of loss": 0.6883
           },
           "stable forest in hotspots": {
             "cells": 2935,
@@ -1000,12 +1000,12 @@
             "within 2 cells of loss": 0.6595
           },
           "false alarms elsewhere": {
-            "cells": 4196,
-            "not tree cover": 0.689,
+            "cells": 4195,
+            "not tree cover": 0.6892,
             "worldcover": {
-              "tree-cover": 0.311,
+              "tree-cover": 0.3108,
               "shrubland": 0.0212,
-              "grassland": 0.648,
+              "grassland": 0.6482,
               "cropland": 0.0129
             },
             "within 2 cells of loss": 0.9042
@@ -1027,7 +1027,7 @@
           "2020 clearings found": 0.0342,
           "agreed stable forest": {
             "false alarms at the same threshold, times the target": 0.118,
-            "2020 clearings found, threshold set on it": 0.1134
+            "2020 clearings found, threshold set on it": 0.1133
           },
           "false alarms in hotspots": {
             "cells": 63,

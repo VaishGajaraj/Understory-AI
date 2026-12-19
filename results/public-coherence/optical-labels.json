@@ -53,16 +53,16 @@
       "forest cells with an optical label": 590627,
       "optical": {
         "alerts on clearing": 751,
-        "alerts on stable forest": 3560,
+        "alerts on stable forest": 3559,
         "clearing cells": 1555,
         "precision": 0.1742,
         "recall": 0.483
       },
       "Hansen": {
         "alerts on clearing": 3561,
-        "alerts on stable forest": 1943,
+        "alerts on stable forest": 1942,
         "clearing cells": 9251,
-        "precision": 0.647,
+        "precision": 0.6471,
         "recall": 0.3849
       },
       "agreement": {
@@ -70,8 +70,8 @@
         "optical clearing that Hansen calls stable forest": 0.0617,
         "Hansen 2020 clearing with an optical clearing label": 0.1494,
         "Hansen 2020 clearing with an optical stable label": 0.6222,
-        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3711,
-        "alerts on optical stable forest that Hansen calls stable forest": 0.5191
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3712,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.519
       }
     },
     {
@@ -121,18 +121,18 @@
       ],
       "forest cells with an optical label": 200586,
       "optical": {
-        "alerts on clearing": 694,
+        "alerts on clearing": 693,
         "alerts on stable forest": 791,
         "clearing cells": 2436,
-        "precision": 0.4673,
-        "recall": 0.2849
+        "precision": 0.467,
+        "recall": 0.2845
       },
       "Hansen": {
-        "alerts on clearing": 1541,
+        "alerts on clearing": 1540,
         "alerts on stable forest": 223,
         "clearing cells": 12746,
-        "precision": 0.8736,
-        "recall": 0.1209
+        "precision": 0.8735,
+        "recall": 0.1208
       },
       "agreement": {
         "optical clearing that Hansen calls 2020 clearing": 0.6835,
@@ -161,11 +161,11 @@
         "recall": 0.0761
       },
       "Hansen": {
-        "alerts on clearing": 3753,
-        "alerts on stable forest": 1355,
+        "alerts on clearing": 3752,
+        "alerts on stable forest": 1354,
         "clearing cells": 7749,
-        "precision": 0.7347,
-        "recall": 0.4843
+        "precision": 0.7348,
+        "recall": 0.4842
       },
       "agreement": {
         "optical clearing that Hansen calls 2020 clearing": 0.087,
@@ -191,14 +191,14 @@
       "forest cells with an optical label": 1205246,
       "optical": {
         "alerts on clearing": 9,
-        "alerts on stable forest": 11971,
+        "alerts on stable forest": 11970,
         "clearing cells": 1022,
         "precision": null,
         "recall": 0.0088
       },
       "Hansen": {
         "alerts on clearing": 1096,
-        "alerts on stable forest": 9866,
+        "alerts on stable forest": 9865,
         "clearing cells": 1927,
         "precision": 0.1,
         "recall": 0.5688
@@ -228,16 +228,16 @@
       "forest cells with an optical label": 943635,
       "optical": {
         "alerts on clearing": 4058,
-        "alerts on stable forest": 5009,
+        "alerts on stable forest": 5008,
         "clearing cells": 8451,
         "precision": 0.4476,
         "recall": 0.4802
       },
       "Hansen": {
         "alerts on clearing": 4959,
-        "alerts on stable forest": 3353,
+        "alerts on stable forest": 3352,
         "clearing cells": 9480,
-        "precision": 0.5966,
+        "precision": 0.5967,
         "recall": 0.5231
       },
       "agreement": {
@@ -333,16 +333,16 @@
       "forest cells with an optical label": 203630,
       "optical": {
         "alerts on clearing": 480,
-        "alerts on stable forest": 995,
+        "alerts on stable forest": 993,
         "clearing cells": 1502,
-        "precision": 0.3254,
+        "precision": 0.3259,
         "recall": 0.3196
       },
       "Hansen": {
         "alerts on clearing": 1302,
-        "alerts on stable forest": 627,
+        "alerts on stable forest": 625,
         "clearing cells": 5911,
-        "precision": 0.675,
+        "precision": 0.6757,
         "recall": 0.2203
       },
       "agreement": {
@@ -350,8 +350,8 @@
         "optical clearing that Hansen calls stable forest": 0.0406,
         "Hansen 2020 clearing with an optical clearing label": 0.2287,
         "Hansen 2020 clearing with an optical stable label": 0.5906,
-        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.2945,
-        "alerts on optical stable forest that Hansen calls stable forest": 0.607
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.2951,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.6062
       }
     },
     {
@@ -372,16 +372,16 @@
       "forest cells with an optical label": 543119,
       "optical": {
         "alerts on clearing": 232,
-        "alerts on stable forest": 4506,
+        "alerts on stable forest": 4505,
         "clearing cells": 427,
         "precision": 0.049,
         "recall": 0.5433
       },
       "Hansen": {
         "alerts on clearing": 2439,
-        "alerts on stable forest": 2156,
+        "alerts on stable forest": 2155,
         "clearing cells": 9814,
-        "precision": 0.5308,
+        "precision": 0.5309,
         "recall": 0.2485
       },
       "agreement": {
@@ -389,8 +389,8 @@
         "optical clearing that Hansen calls stable forest": 0.1944,
         "Hansen 2020 clearing with an optical clearing label": 0.0288,
         "Hansen 2020 clearing with an optical stable label": 0.8832,
-        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3992,
-        "alerts on optical stable forest that Hansen calls stable forest": 0.4319
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3993,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4317
       }
     },
     {
@@ -406,16 +406,16 @@
       "forest cells with an optical label": 598475,
       "optical": {
         "alerts on clearing": 144,
-        "alerts on stable forest": 5235,
+        "alerts on stable forest": 5234,
         "clearing cells": 1343,
         "precision": 0.0268,
         "recall": 0.1072
       },
       "Hansen": {
-        "alerts on clearing": 2031,
+        "alerts on clearing": 2030,
         "alerts on stable forest": 2649,
         "clearing cells": 21551,
-        "precision": 0.434,
+        "precision": 0.4339,
         "recall": 0.0942
       },
       "agreement": {
@@ -423,8 +423,8 @@
         "optical clearing that Hansen calls stable forest": 0.6359,
         "Hansen 2020 clearing with an optical clearing label": 0.0129,
         "Hansen 2020 clearing with an optical stable label": 0.9722,
-        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3284,
-        "alerts on optical stable forest that Hansen calls stable forest": 0.4514
+        "alerts on optical stable forest that Hansen calls 2020 clearing": 0.3282,
+        "alerts on optical stable forest that Hansen calls stable forest": 0.4515
       }
     }
   ],

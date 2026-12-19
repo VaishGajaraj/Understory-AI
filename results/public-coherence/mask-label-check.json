@@ -2,26 +2,6 @@
   "mask": "the 3 % winter radar mask of section 4.53",
   "call": "mask when a random set of labelled 2020 clearings shows the mask finding more of them; right when it matches the full labels, with changes under half a point counted as either",
   "draws": 400,
-  "sources": {
-    "coherence": {
-      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
-      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
-      "license": "CC BY 4.0",
-      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
-    },
-    "land_cover": {
-      "name": "ESA WorldCover 2020 v100",
-      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
-      "license": "CC BY 4.0",
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
-    },
-    "forest_loss": {
-      "name": "Global Forest Change 2000-2023 v1.11",
-      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
-      "license": "CC BY 4.0",
-      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
-    }
-  },
   "sites": [
     {
       "site": "amazon-para",
@@ -48,11 +28,11 @@
     {
       "site": "eastern-woodland",
       "2020 clearings": 7455,
-      "recall gain": -0.0254,
+      "recall gain": -0.0255,
       "right call": "no mask",
       "10 clearings": 0.843,
       "25 clearings": 0.748,
-      "50 clearings": 0.825,
+      "50 clearings": 0.828,
       "100 clearings": 0.868,
       "200 clearings": 0.905
     },
@@ -70,13 +50,13 @@
     {
       "site": "central-kalimantan",
       "2020 clearings": 7749,
-      "recall gain": -0.007,
+      "recall gain": -0.0068,
       "right call": "no mask",
       "10 clearings": 0.795,
-      "25 clearings": 0.698,
+      "25 clearings": 0.695,
       "50 clearings": 0.67,
       "100 clearings": 0.677,
-      "200 clearings": 0.682
+      "200 clearings": 0.675
     },
     {
       "site": "congo-basin",
@@ -125,7 +105,7 @@
     {
       "site": "georgia-pine",
       "2020 clearings": 5911,
-      "recall gain": -0.003,
+      "recall gain": -0.0032,
       "right call": "either",
       "10 clearings": 1.0,
       "25 clearings": 1.0,
@@ -150,10 +130,30 @@
       "recall gain": 0.0144,
       "right call": "mask",
       "10 clearings": 0.18,
-      "25 clearings": 0.33,
-      "50 clearings": 0.512,
+      "25 clearings": 0.333,
+      "50 clearings": 0.51,
       "100 clearings": 0.695,
       "200 clearings": 0.902
     }
-  ]
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
 }

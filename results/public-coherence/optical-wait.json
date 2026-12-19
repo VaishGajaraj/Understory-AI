@@ -40,9 +40,9 @@
         "share with no clear look by 31 December": 0.0868
       },
       "false alarms": {
-        "alerts": 1943,
-        "share clear in the first month after the season": 0.825,
-        "share with no clear look by 31 December": 0.0638
+        "alerts": 1942,
+        "share clear in the first month after the season": 0.8249,
+        "share with no clear look by 31 December": 0.0639
       },
       "alerts on 2020 clearing, by season": {
         "spring": {
@@ -95,9 +95,9 @@
     {
       "site": "sumatra-riau",
       "alerts on 2020 clearing": {
-        "alerts": 1541,
-        "share clear in the first month after the season": 0.6697,
-        "share with no clear look by 31 December": 0.2252
+        "alerts": 1540,
+        "share clear in the first month after the season": 0.6701,
+        "share with no clear look by 31 December": 0.2247
       },
       "false alarms": {
         "alerts": 223,
@@ -116,22 +116,22 @@
           "share with no clear look by 31 December": 0.0065
         },
         "fall": {
-          "alerts": 468,
-          "share clear in the first month after the season": 0.2692,
-          "share with no clear look by 31 December": 0.7308
+          "alerts": 467,
+          "share clear in the first month after the season": 0.2698,
+          "share with no clear look by 31 December": 0.7302
         }
       }
     },
     {
       "site": "central-kalimantan",
       "alerts on 2020 clearing": {
-        "alerts": 3753,
+        "alerts": 3752,
         "share clear in the first month after the season": 0.8433,
         "share with no clear look by 31 December": 0.141
       },
       "false alarms": {
-        "alerts": 1355,
-        "share clear in the first month after the season": 0.8878,
+        "alerts": 1354,
+        "share clear in the first month after the season": 0.8877,
         "share with no clear look by 31 December": 0.0672
       },
       "alerts on 2020 clearing, by season": {
@@ -141,7 +141,7 @@
           "share with no clear look by 31 December": 0.0
         },
         "summer": {
-          "alerts": 1560,
+          "alerts": 1559,
           "share clear in the first month after the season": 0.9731,
           "share with no clear look by 31 December": 0.009
         },
@@ -160,7 +160,7 @@
         "share with no clear look by 31 December": 0.0
       },
       "false alarms": {
-        "alerts": 9866,
+        "alerts": 9865,
         "share clear in the first month after the season": 0.8906,
         "share with no clear look by 31 December": 0.0158
       },
@@ -190,7 +190,7 @@
         "share with no clear look by 31 December": 0.0002
       },
       "false alarms": {
-        "alerts": 3353,
+        "alerts": 3352,
         "share clear in the first month after the season": 0.9976,
         "share with no clear look by 31 December": 0.0012
       },
@@ -280,7 +280,7 @@
         "share with no clear look by 31 December": 0.0
       },
       "false alarms": {
-        "alerts": 627,
+        "alerts": 625,
         "share clear in the first month after the season": 0.9872,
         "share with no clear look by 31 December": 0.0
       },
@@ -310,18 +310,18 @@
         "share with no clear look by 31 December": 0.0652
       },
       "false alarms": {
-        "alerts": 2156,
+        "alerts": 2155,
         "share clear in the first month after the season": 0.8956,
         "share with no clear look by 31 December": 0.0849
       },
       "alerts on 2020 clearing, by season": {
         "spring": {
-          "alerts": 629,
-          "share clear in the first month after the season": 0.849,
+          "alerts": 628,
+          "share clear in the first month after the season": 0.8487,
           "share with no clear look by 31 December": 0.0
         },
         "summer": {
-          "alerts": 1286,
+          "alerts": 1287,
           "share clear in the first month after the season": 0.9922,
           "share with no clear look by 31 December": 0.0
         },
@@ -335,7 +335,7 @@
     {
       "site": "guatemala-peten",
       "alerts on 2020 clearing": {
-        "alerts": 2031,
+        "alerts": 2030,
         "share clear in the first month after the season": 0.9473,
         "share with no clear look by 31 December": 0.0379
       },
@@ -351,7 +351,7 @@
           "share with no clear look by 31 December": 0.0015
         },
         "summer": {
-          "alerts": 1046,
+          "alerts": 1045,
           "share clear in the first month after the season": 0.9742,
           "share with no clear look by 31 December": 0.0048
         },

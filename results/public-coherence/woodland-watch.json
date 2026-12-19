@@ -86,7 +86,7 @@
         "watched alone": {
           "false alarms on stable cells": 0.0066,
           "cleared cells": 1184,
-          "2020 clearings found": 0.3277
+          "2020 clearings found": 0.326
         },
         "pooled with forest": {
           "false alarms on stable cells": 0.0108,
@@ -103,7 +103,7 @@
         "watched alone": {
           "false alarms on stable cells": 0.0016,
           "cleared cells": 12746,
-          "2020 clearings found": 0.1209
+          "2020 clearings found": 0.1208
         },
         "pooled with woodland": {
           "false alarms on stable cells": 0.0006,
@@ -132,7 +132,7 @@
         "watched alone": {
           "false alarms on stable cells": 0.0024,
           "cleared cells": 7749,
-          "2020 clearings found": 0.4843
+          "2020 clearings found": 0.4842
         },
         "pooled with woodland": {
           "false alarms on stable cells": 0.0015,
@@ -142,7 +142,7 @@
       },
       "woodland": {
         "watched alone": {
-          "false alarms on stable cells": 0.0076,
+          "false alarms on stable cells": 0.0075,
           "cleared cells": 536,
           "2020 clearings found": 0.166
         },
@@ -171,7 +171,7 @@
       },
       "woodland": {
         "watched alone": {
-          "false alarms on stable cells": 0.0111,
+          "false alarms on stable cells": 0.0074,
           "cleared cells": 6
         },
         "pooled with forest": {
@@ -200,7 +200,7 @@
         "watched alone": {
           "false alarms on stable cells": 0.0067,
           "cleared cells": 1143,
-          "2020 clearings found": 0.3228
+          "2020 clearings found": 0.322
         },
         "pooled with forest": {
           "false alarms on stable cells": 0.0447,
@@ -309,14 +309,14 @@
         "pooled with woodland": {
           "false alarms on stable cells": 0.0021,
           "cleared cells": 9814,
-          "2020 clearings found": 0.1976
+          "2020 clearings found": 0.1975
         }
       },
       "woodland": {
         "watched alone": {
           "false alarms on stable cells": 0.0098,
           "cleared cells": 643,
-          "2020 clearings found": 0.0855
+          "2020 clearings found": 0.084
         },
         "pooled with forest": {
           "false alarms on stable cells": 0.0274,
