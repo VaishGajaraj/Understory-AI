@@ -129,6 +129,10 @@ def site_signals(site: Site) -> dict[str, Any]:
         "forest": forest,
         "stable": masks[STABLE] & forest,
         "cleared": masks[CLEARING] & forest,
+        # 2020 clearing before the watch's forest mask, and the 2001-2019 loss share,
+        # for studies that need whole clearings or the distance to earlier loss.
+        "cleared-any": masks[CLEARING],
+        "prior": prior,
     }
 
 

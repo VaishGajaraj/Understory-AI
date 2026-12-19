@@ -7,18 +7,36 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Code review fixes (plot screener and clearing-patch study).** A code
+  review of #125 and #126 found real bugs, now fixed and rerun on real
+  data. Screener: the Hansen read window dropped the last row and column
+  of each plot, so loss was undercounted (the Pará check cells now read
+  0.85 and 0.69 ha of 2020 loss, not 0.46 and 0.69); multi-part plots
+  with rings drawn in mixed directions got near-zero areas; one unreadable
+  tile stopped the whole screen; a plot with Hansen loss in 2020 or later
+  and no radar change read as unchanged (it now has its own "check"
+  status); slivers could report more loss than their area; null ids broke
+  id matching. Clearing patches: patches are now built from whole 2020
+  clearings, not cut by the watch's forest mask; the size result is now
+  backed by a per-cell rate and an independent-cells baseline, because
+  the any-cell rule made the committed size prediction near-certain;
+  distance bands are labelled for Euclidean distances; the timing
+  prediction needs 10 found patches to be scored; missing prior-loss
+  values count as lost. New result: at Petén and Riau a cell in a large
+  clearing is flagged less often than a lone cleared cell.
+
 - **Which clearings the radar watch sees.** `understory-clearing-patches`
   groups 2020 Hansen clearing into patches at all twelve tiles and reports,
   per site, how often the 2020 watch finds patches of each size and
   distance from earlier loss, and in which season it first sees the large
   ones. It measures the patch features that published studies of
   trafficking-linked forest loss in Central America use (Sesnie et al.
-  2017). Large patches (20+ cells, ~16 ha) are found 44-98 % of the time
-  at the eleven tiles with more than one,
-  single cells 5-52 %; Petén is the weak case at 44 %. Results are per site
-  only, with no coordinates. Written up in `docs/CLEARING_PATCHES.md`, with
-  a pre-registered prediction (held 11/11 for size, untestable for
-  distance, failed for timing).
+  2017). After the review fixes below, large patches (20+ cells, ~16 ha)
+  are found 49-98 % of the time at the eleven tiles with more than one,
+  single cells 4.5-51 %; Petén is the weak case at 49 %. Results are per
+  site only, with no coordinates. Written up in `docs/CLEARING_PATCHES.md`,
+  with a pre-registered prediction (held 11/11 for size, but near-certain
+  by construction; untestable for distance; failed for timing).
 
 - **Plot screener.** `understory-screen-plots` reads a buyer's GeoJSON plot file and writes one
   sheet per plot: Hansen loss by year band at 30 m, the first 2020 radar

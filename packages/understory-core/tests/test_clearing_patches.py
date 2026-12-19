@@ -23,42 +23,66 @@ def test_patches_join_diagonal_neighbours():
     assert labels[0, 0] == labels[1, 1]
 
 
-def test_patch_table_takes_earliest_season_and_nearest_distance():
-    labels = np.array([[1, 1, 0, 2]])
-    first = np.array([[2, 1, 0, -1]])
-    distance = np.array([[5.0, 3.0, 0.0, 12.0]])
-    table = patch_table(labels, 2, first, distance)
-    assert table["size"].tolist() == [2, 1]
+def test_patch_table_counts_watched_and_flagged_cells():
+    labels = np.array([[1, 1, 1, 0, 2]])
+    first = np.array([[2, 1, -1, 0, -1]])
+    watched = np.array([[True, True, False, True, True]])
+    distance = np.array([[5.0, 3.0, 0.0, 0.0, 12.0]])
+    table = patch_table(labels, 2, first, watched, distance)
+    assert table["size"].tolist() == [3, 1]
+    assert table["watched"].tolist() == [2, 1]
+    assert table["flagged"].tolist() == [2, 0]
     assert table["season"].tolist() == [1, -1]
-    assert table["distance"].tolist() == [3.0, 12.0]
+    assert table["distance"].tolist() == [0.0, 12.0]
 
 
-def test_summarize_bands():
-    table = {
-        "size": np.array([1, 1, 25, 30]),
-        "season": np.array([-1, 0, 1, 1], dtype=np.int8),
-        "distance": np.array([0.0, 4.0, 1.0, 20.0]),
+def _table(size, watched, flagged, season, distance):
+    return {
+        "size": np.array(size),
+        "watched": np.array(watched),
+        "flagged": np.array(flagged),
+        "season": np.array(season, dtype=np.int8),
+        "distance": np.array(distance, dtype=float),
     }
+
+
+def test_summarize_bands_and_independence_baseline():
+    # two single cells (one flagged), two large patches (each 1 of 20 watched cells flagged)
+    table = _table([1, 1, 25, 30], [1, 1, 20, 20], [0, 1, 1, 1], [-1, 0, 1, 1], [0, 4, 1, 20])
     out = summarize(table)
     assert out["cleared cells"] == 57
-    assert out["by size"][size_name(1, 1)] == {
-        "patches": 2,
-        "share found": 0.5,
-        "share of cleared cells": round(2 / 57, 4),
-    }
+    assert out["watched cleared cells"] == 42
+    rate = 3 / 42
+    assert out["share of watched cleared cells flagged"] == round(rate, 4)
+    single = out["by size"][size_name(1, 1)]
+    assert single["share found"] == 0.5
+    assert single["share of watched cells flagged"] == 0.5
+    assert single["share found if cells were independent"] == round(rate, 4)
+    big = out["by size"][size_name(20, None)]
+    assert big["share found"] == 1.0
+    assert big["share of watched cells flagged"] == 0.05
+    assert big["share found if cells were independent"] == round(1 - (1 - rate) ** 20, 4)
     by_d = out["20+ cell patches by distance to 2001-2019 loss"]
-    assert by_d[distance_name(0, 2)] == {"patches": 1, "share found": 1.0}
-    assert by_d[distance_name(10, None)] == {"patches": 1, "share found": 1.0}
-    assert by_d[distance_name(2, 10)] == {"patches": 0}
+    assert by_d[distance_name(0, 2)]["patches"] == 1
+    assert by_d[distance_name(10, None)]["patches"] == 1
+    assert by_d[distance_name(2, 10)] == {"patches": 0, "patches the watch covers": 0}
     assert out["20+ cell patches, first season flagged"]["summer"] == 1.0
+
+
+def test_patches_the_watch_does_not_cover_are_not_counted_as_missed():
+    table = _table([20, 20], [0, 20], [0, 0], [-1, -1], [1, 1])
+    big = summarize(table)["by size"][size_name(20, None)]
+    assert big["patches"] == 2
+    assert big["patches the watch covers"] == 1
+    assert big["share found"] == 0.0
 
 
 def test_band_names():
     assert size_name(1, 1) == "1 cell"
     assert size_name(2, 4) == "2-4 cells"
     assert size_name(20, None) == "20+ cells"
-    assert distance_name(0, 2) == "0-2 cells"
-    assert distance_name(2, 10) == "3-10 cells"
+    assert distance_name(0, 2) == "up to 2 cells"
+    assert distance_name(2, 10) == "over 2 to 10 cells"
     assert distance_name(10, None) == "over 10 cells"
 
 
@@ -71,12 +95,12 @@ def test_check_prediction_scores_each_part():
                 "20+ cells": {"patches": 12, "share found": big_found},
             },
             "20+ cell patches by distance to 2001-2019 loss": {
-                "0-2 cells": {"patches": 6, "share found": near},
-                "3-10 cells": {"patches": 0},
+                "up to 2 cells": {"patches": 6, "share found": near},
+                "over 2 to 10 cells": {"patches": 0},
                 "over 10 cells": {"patches": 6, "share found": far},
             },
             "20+ cell patches, first season flagged": {
-                "found patches": 5,
+                "found patches": 12,
                 "spring": 0.2,
                 "summer": summer,
                 "fall": 0.2,
@@ -92,6 +116,7 @@ def test_check_prediction_scores_each_part():
     ]
     assert out["(b)"] == [{"site": "guatemala-peten", "held": True}]
     assert out["(c)"] == [{"site": "guatemala-peten", "held": True}]
+    assert out["large patches against independent cells (added after review)"] == []
 
 
 def test_committed_doc_table_matches_committed_results():

@@ -171,15 +171,19 @@ at least 70 % tree cover in 2000 and no more than 5 % of the cell lost in
 2001-2019, so a plot with none of those says "no watched forest in the
 plot" instead of reading as unchanged.
 
-The status is a second opinion for a reviewer. It does not replace the
-loss map: a plot with Hansen loss after 2020 and no 2020 radar change
-reads "no change seen in 2020", and its sheet still shows the later loss
-in its own column.
+The status is a second opinion for a reviewer, not a compliance
+decision. Two statuses go beyond the four above: a plot where Hansen maps
+loss in 2020 or later but the radar saw no change reads "Hansen loss in
+2020 or later, no radar change: check", and a plot in a tile whose radar
+data could not be read is listed as such, with the reason, while the
+other tiles are still screened. Loss inside a plot is read from every
+Hansen pixel its outline covers, and a sliver smaller than one pixel never
+reports more loss than its own area.
 
 The screener was checked end to end on real data at the Pará tile: four
 radar cells taken from the study's own cell classes, two that Hansen marks
 as 2020 clearing and the watch flagged, and two on stable forest the watch
-left alone. The first two came back "change seen in 2020" with 0.46 and
+left alone. The first two came back "change seen in 2020" with 0.85 and
 0.69 ha of 2020 loss and a clear Sentinel-2 look after the alert; the
 other two came back "no change seen in 2020" with no loss. That check is a
 test of the code, not a pilot result, and no screen output is committed

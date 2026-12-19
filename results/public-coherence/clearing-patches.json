@@ -6,41 +6,60 @@
   "sites": [
     {
       "site": "amazon-para",
-      "patches": 1108,
-      "cleared cells": 22625,
+      "patches": 1199,
+      "cleared cells": 23318,
+      "watched cleared cells": 22625,
+      "share of watched cleared cells flagged": 0.2781,
       "by size": {
         "1 cell": {
-          "patches": 562,
-          "share found": 0.0765,
-          "share of cleared cells": 0.0248
+          "patches": 609,
+          "patches the watch covers": 499,
+          "share found": 0.0701,
+          "share of watched cells flagged": 0.0701,
+          "share found if cells were independent": 0.2781,
+          "share of cleared cells": 0.0261
         },
         "2-4 cells": {
-          "patches": 309,
-          "share found": 0.1683,
-          "share of cleared cells": 0.0359
+          "patches": 339,
+          "patches the watch covers": 331,
+          "share found": 0.1571,
+          "share of watched cells flagged": 0.1061,
+          "share found if cells were independent": 0.5186,
+          "share of cleared cells": 0.0378
         },
         "5-19 cells": {
-          "patches": 151,
-          "share found": 0.4503,
-          "share of cleared cells": 0.0549
+          "patches": 164,
+          "patches the watch covers": 164,
+          "share found": 0.439,
+          "share of watched cells flagged": 0.2622,
+          "share found if cells were independent": 0.8738,
+          "share of cleared cells": 0.0595
         },
         "20+ cells": {
-          "patches": 86,
-          "share found": 0.7907,
-          "share of cleared cells": 0.8844
+          "patches": 87,
+          "patches the watch covers": 87,
+          "share found": 0.7816,
+          "share of watched cells flagged": 0.2909,
+          "share found if cells were independent": 0.9998,
+          "share of cleared cells": 0.8765
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 83,
-          "share found": 0.8193
+        "up to 2 cells": {
+          "patches": 84,
+          "patches the watch covers": 84,
+          "share found": 0.8095,
+          "share of watched cells flagged": 0.2948
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 3,
-          "share found": 0.0
+          "patches the watch covers": 3,
+          "share found": 0.0,
+          "share of watched cells flagged": 0.0
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
@@ -52,224 +71,318 @@
     },
     {
       "site": "oregon-coast-range",
-      "patches": 848,
-      "cleared cells": 9251,
+      "patches": 853,
+      "cleared cells": 9702,
+      "watched cleared cells": 9251,
+      "share of watched cleared cells flagged": 0.3849,
       "by size": {
         "1 cell": {
-          "patches": 257,
-          "share found": 0.1868,
-          "share of cleared cells": 0.0278
+          "patches": 250,
+          "patches the watch covers": 220,
+          "share found": 0.1636,
+          "share of watched cells flagged": 0.1636,
+          "share found if cells were independent": 0.3849,
+          "share of cleared cells": 0.0258
         },
         "2-4 cells": {
-          "patches": 230,
-          "share found": 0.3348,
-          "share of cleared cells": 0.0696
+          "patches": 236,
+          "patches the watch covers": 230,
+          "share found": 0.3304,
+          "share of watched cells flagged": 0.209,
+          "share found if cells were independent": 0.6925,
+          "share of cleared cells": 0.0689
         },
         "5-19 cells": {
-          "patches": 199,
-          "share found": 0.7186,
-          "share of cleared cells": 0.205
+          "patches": 196,
+          "patches the watch covers": 196,
+          "share found": 0.6939,
+          "share of watched cells flagged": 0.3489,
+          "share found if cells were independent": 0.9603,
+          "share of cleared cells": 0.1961
         },
         "20+ cells": {
-          "patches": 162,
-          "share found": 0.9506,
-          "share of cleared cells": 0.6977
+          "patches": 171,
+          "patches the watch covers": 171,
+          "share found": 0.9474,
+          "share of watched cells flagged": 0.4179,
+          "share found if cells were independent": 1.0,
+          "share of cleared cells": 0.7092
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 156,
-          "share found": 0.9487
+        "up to 2 cells": {
+          "patches": 165,
+          "patches the watch covers": 165,
+          "share found": 0.9455,
+          "share of watched cells flagged": 0.4151
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 6,
-          "share found": 1.0
+          "patches the watch covers": 6,
+          "share found": 1.0,
+          "share of watched cells flagged": 0.5101
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 154,
-        "spring": 0.474,
-        "summer": 0.3247,
-        "fall": 0.2013
+        "found patches": 162,
+        "spring": 0.4877,
+        "summer": 0.3148,
+        "fall": 0.1975
       }
     },
     {
       "site": "eastern-woodland",
-      "patches": 948,
-      "cleared cells": 7455,
+      "patches": 958,
+      "cleared cells": 7960,
+      "watched cleared cells": 7455,
+      "share of watched cleared cells flagged": 0.4915,
       "by size": {
         "1 cell": {
-          "patches": 371,
-          "share found": 0.1429,
-          "share of cleared cells": 0.0498
+          "patches": 351,
+          "patches the watch covers": 298,
+          "share found": 0.1376,
+          "share of watched cells flagged": 0.1376,
+          "share found if cells were independent": 0.4915,
+          "share of cleared cells": 0.0441
         },
         "2-4 cells": {
-          "patches": 247,
-          "share found": 0.3887,
-          "share of cleared cells": 0.0911
+          "patches": 259,
+          "patches the watch covers": 254,
+          "share found": 0.3386,
+          "share of watched cells flagged": 0.2472,
+          "share found if cells were independent": 0.7715,
+          "share of cleared cells": 0.0901
         },
         "5-19 cells": {
-          "patches": 224,
-          "share found": 0.817,
-          "share of cleared cells": 0.2966
+          "patches": 234,
+          "patches the watch covers": 234,
+          "share found": 0.7778,
+          "share of watched cells flagged": 0.4473,
+          "share found if cells were independent": 0.9814,
+          "share of cleared cells": 0.2898
         },
         "20+ cells": {
-          "patches": 106,
-          "share found": 0.9811,
-          "share of cleared cells": 0.5626
+          "patches": 114,
+          "patches the watch covers": 114,
+          "share found": 0.9825,
+          "share of watched cells flagged": 0.5718,
+          "share found if cells were independent": 1.0,
+          "share of cleared cells": 0.576
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 103,
-          "share found": 0.9806
+        "up to 2 cells": {
+          "patches": 111,
+          "patches the watch covers": 111,
+          "share found": 0.982,
+          "share of watched cells flagged": 0.5708
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 3,
-          "share found": 1.0
+          "patches the watch covers": 3,
+          "share found": 1.0,
+          "share of watched cells flagged": 0.6324
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 104,
-        "spring": 0.5288,
-        "summer": 0.3365,
-        "fall": 0.1346
+        "found patches": 112,
+        "spring": 0.5357,
+        "summer": 0.3393,
+        "fall": 0.125
       }
     },
     {
       "site": "sumatra-riau",
-      "patches": 1158,
-      "cleared cells": 12746,
+      "patches": 1284,
+      "cleared cells": 13402,
+      "watched cleared cells": 12746,
+      "share of watched cleared cells flagged": 0.1209,
       "by size": {
         "1 cell": {
-          "patches": 600,
-          "share found": 0.16,
-          "share of cleared cells": 0.0471
+          "patches": 670,
+          "patches the watch covers": 519,
+          "share found": 0.1464,
+          "share of watched cells flagged": 0.1464,
+          "share found if cells were independent": 0.1209,
+          "share of cleared cells": 0.05
         },
         "2-4 cells": {
-          "patches": 361,
-          "share found": 0.2188,
-          "share of cleared cells": 0.0734
+          "patches": 405,
+          "patches the watch covers": 392,
+          "share found": 0.2245,
+          "share of watched cells flagged": 0.1548,
+          "share found if cells were independent": 0.2542,
+          "share of cleared cells": 0.0791
         },
         "5-19 cells": {
-          "patches": 149,
-          "share found": 0.4094,
-          "share of cleared cells": 0.1051
+          "patches": 153,
+          "patches the watch covers": 153,
+          "share found": 0.3922,
+          "share of watched cells flagged": 0.1921,
+          "share found if cells were independent": 0.6016,
+          "share of cleared cells": 0.0993
         },
         "20+ cells": {
-          "patches": 48,
-          "share found": 0.5833,
-          "share of cleared cells": 0.7744
+          "patches": 56,
+          "patches the watch covers": 56,
+          "share found": 0.5893,
+          "share of watched cells flagged": 0.1079,
+          "share found if cells were independent": 0.975,
+          "share of cleared cells": 0.7716
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 47,
-          "share found": 0.5745
+        "up to 2 cells": {
+          "patches": 55,
+          "patches the watch covers": 55,
+          "share found": 0.5818,
+          "share of watched cells flagged": 0.1078
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 1,
-          "share found": 1.0
+          "patches the watch covers": 1,
+          "share found": 1.0,
+          "share of watched cells flagged": 0.2
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 28,
-        "spring": 0.6429,
-        "summer": 0.2143,
-        "fall": 0.1429
+        "found patches": 33,
+        "spring": 0.5758,
+        "summer": 0.1818,
+        "fall": 0.2424
       }
     },
     {
       "site": "central-kalimantan",
-      "patches": 1429,
-      "cleared cells": 7749,
+      "patches": 1566,
+      "cleared cells": 8277,
+      "watched cleared cells": 7749,
+      "share of watched cleared cells flagged": 0.4843,
       "by size": {
         "1 cell": {
-          "patches": 792,
-          "share found": 0.1806,
-          "share of cleared cells": 0.1022
+          "patches": 857,
+          "patches the watch covers": 704,
+          "share found": 0.1747,
+          "share of watched cells flagged": 0.1747,
+          "share found if cells were independent": 0.4843,
+          "share of cleared cells": 0.1035
         },
         "2-4 cells": {
-          "patches": 433,
-          "share found": 0.3395,
-          "share of cleared cells": 0.1456
+          "patches": 483,
+          "patches the watch covers": 472,
+          "share found": 0.3263,
+          "share of watched cells flagged": 0.2194,
+          "share found if cells were independent": 0.7506,
+          "share of cleared cells": 0.1513
         },
         "5-19 cells": {
-          "patches": 171,
-          "share found": 0.5731,
-          "share of cleared cells": 0.1832
+          "patches": 187,
+          "patches the watch covers": 187,
+          "share found": 0.5187,
+          "share of watched cells flagged": 0.2732,
+          "share found if cells were independent": 0.9748,
+          "share of cleared cells": 0.1826
         },
         "20+ cells": {
-          "patches": 33,
-          "share found": 0.7576,
-          "share of cleared cells": 0.569
+          "patches": 39,
+          "patches the watch covers": 39,
+          "share found": 0.7949,
+          "share of watched cells flagged": 0.6601,
+          "share found if cells were independent": 1.0,
+          "share of cleared cells": 0.5626
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 32,
-          "share found": 0.75
+        "up to 2 cells": {
+          "patches": 38,
+          "patches the watch covers": 38,
+          "share found": 0.7895,
+          "share of watched cells flagged": 0.6631
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 1,
-          "share found": 1.0
+          "patches the watch covers": 1,
+          "share found": 1.0,
+          "share of watched cells flagged": 0.0833
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 25,
-        "spring": 0.72,
-        "summer": 0.2,
-        "fall": 0.08
+        "found patches": 31,
+        "spring": 0.7097,
+        "summer": 0.2258,
+        "fall": 0.0645
       }
     },
     {
       "site": "congo-basin",
-      "patches": 1225,
-      "cleared cells": 1927,
+      "patches": 1498,
+      "cleared cells": 2342,
+      "watched cleared cells": 1927,
+      "share of watched cleared cells flagged": 0.5688,
       "by size": {
         "1 cell": {
-          "patches": 853,
-          "share found": 0.5217,
-          "share of cleared cells": 0.4427
+          "patches": 1047,
+          "patches the watch covers": 779,
+          "share found": 0.5148,
+          "share of watched cells flagged": 0.5148,
+          "share found if cells were independent": 0.5688,
+          "share of cleared cells": 0.4471
         },
         "2-4 cells": {
-          "patches": 334,
-          "share found": 0.7994,
-          "share of cleared cells": 0.4214
+          "patches": 409,
+          "patches the watch covers": 401,
+          "share found": 0.7606,
+          "share of watched cells flagged": 0.5621,
+          "share found if cells were independent": 0.8039,
+          "share of cleared cells": 0.4257
         },
         "5-19 cells": {
-          "patches": 37,
+          "patches": 41,
+          "patches the watch covers": 41,
           "share found": 1.0,
-          "share of cleared cells": 0.1245
+          "share of watched cells flagged": 0.7539,
+          "share found if cells were independent": 0.9894,
+          "share of cleared cells": 0.1174
         },
         "20+ cells": {
           "patches": 1,
+          "patches the watch covers": 1,
           "share found": 1.0,
-          "share of cleared cells": 0.0114
+          "share of watched cells flagged": 0.5909,
+          "share found if cells were independent": 1.0,
+          "share of cleared cells": 0.0098
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
+        "up to 2 cells": {
           "patches": 1,
-          "share found": 1.0
+          "patches the watch covers": 1,
+          "share found": 1.0,
+          "share of watched cells flagged": 0.5909
         },
-        "3-10 cells": {
-          "patches": 0
+        "over 2 to 10 cells": {
+          "patches": 0,
+          "patches the watch covers": 0
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
@@ -281,277 +394,390 @@
     },
     {
       "site": "bolivia-chiquitania",
-      "patches": 1062,
-      "cleared cells": 9480,
+      "patches": 1117,
+      "cleared cells": 9982,
+      "watched cleared cells": 9480,
+      "share of watched cleared cells flagged": 0.5231,
       "by size": {
         "1 cell": {
-          "patches": 459,
-          "share found": 0.2462,
-          "share of cleared cells": 0.0484
+          "patches": 479,
+          "patches the watch covers": 406,
+          "share found": 0.2094,
+          "share of watched cells flagged": 0.2094,
+          "share found if cells were independent": 0.5231,
+          "share of cleared cells": 0.048
         },
         "2-4 cells": {
-          "patches": 316,
-          "share found": 0.3259,
-          "share of cleared cells": 0.0883
+          "patches": 342,
+          "patches the watch covers": 332,
+          "share found": 0.3042,
+          "share of watched cells flagged": 0.2462,
+          "share found if cells were independent": 0.7993,
+          "share of cleared cells": 0.0902
         },
         "5-19 cells": {
-          "patches": 182,
-          "share found": 0.6758,
-          "share of cleared cells": 0.1935
+          "patches": 183,
+          "patches the watch covers": 183,
+          "share found": 0.6612,
+          "share of watched cells flagged": 0.5035,
+          "share found if cells were independent": 0.9896,
+          "share of cleared cells": 0.1794
         },
         "20+ cells": {
-          "patches": 105,
-          "share found": 0.8667,
-          "share of cleared cells": 0.6698
+          "patches": 113,
+          "patches the watch covers": 113,
+          "share found": 0.8673,
+          "share of watched cells flagged": 0.5812,
+          "share found if cells were independent": 1.0,
+          "share of cleared cells": 0.6824
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 104,
-          "share found": 0.875
+        "up to 2 cells": {
+          "patches": 112,
+          "patches the watch covers": 112,
+          "share found": 0.875,
+          "share of watched cells flagged": 0.5859
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 1,
-          "share found": 0.0
+          "patches the watch covers": 1,
+          "share found": 0.0,
+          "share of watched cells flagged": 0.0
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 91,
-        "spring": 0.3956,
+        "found patches": 98,
+        "spring": 0.3776,
         "summer": 0.4286,
-        "fall": 0.1758
+        "fall": 0.1939
       }
     },
     {
       "site": "alberta-boreal",
-      "patches": 420,
-      "cleared cells": 11766,
+      "patches": 406,
+      "cleared cells": 12194,
+      "watched cleared cells": 11766,
+      "share of watched cleared cells flagged": 0.3691,
       "by size": {
         "1 cell": {
-          "patches": 92,
-          "share found": 0.0978,
-          "share of cleared cells": 0.0078
+          "patches": 85,
+          "patches the watch covers": 77,
+          "share found": 0.1039,
+          "share of watched cells flagged": 0.1039,
+          "share found if cells were independent": 0.3691,
+          "share of cleared cells": 0.007
         },
         "2-4 cells": {
-          "patches": 79,
-          "share found": 0.2025,
-          "share of cleared cells": 0.0184
+          "patches": 78,
+          "patches the watch covers": 78,
+          "share found": 0.1795,
+          "share of watched cells flagged": 0.1865,
+          "share found if cells were independent": 0.6491,
+          "share of cleared cells": 0.0174
         },
         "5-19 cells": {
-          "patches": 107,
-          "share found": 0.5327,
-          "share of cleared cells": 0.0932
+          "patches": 99,
+          "patches the watch covers": 99,
+          "share found": 0.5253,
+          "share of watched cells flagged": 0.1978,
+          "share found if cells were independent": 0.9676,
+          "share of cleared cells": 0.0854
         },
         "20+ cells": {
-          "patches": 142,
-          "share found": 0.9437,
-          "share of cleared cells": 0.8805
+          "patches": 144,
+          "patches the watch covers": 144,
+          "share found": 0.9375,
+          "share of watched cells flagged": 0.3907,
+          "share found if cells were independent": 1.0,
+          "share of cleared cells": 0.8903
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 135,
-          "share found": 0.9481
+        "up to 2 cells": {
+          "patches": 137,
+          "patches the watch covers": 137,
+          "share found": 0.9416,
+          "share of watched cells flagged": 0.3906
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 7,
-          "share found": 0.8571
+          "patches the watch covers": 7,
+          "share found": 0.8571,
+          "share of watched cells flagged": 0.3938
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 134,
-        "spring": 0.5896,
-        "summer": 0.2388,
-        "fall": 0.1716
+        "found patches": 135,
+        "spring": 0.5852,
+        "summer": 0.2444,
+        "fall": 0.1704
       }
     },
     {
       "site": "sweden-boreal",
-      "patches": 1900,
-      "cleared cells": 10502,
+      "patches": 1951,
+      "cleared cells": 10966,
+      "watched cleared cells": 10502,
+      "share of watched cleared cells flagged": 0.2045,
       "by size": {
         "1 cell": {
-          "patches": 641,
-          "share found": 0.0499,
-          "share of cleared cells": 0.061
+          "patches": 652,
+          "patches the watch covers": 572,
+          "share found": 0.0455,
+          "share of watched cells flagged": 0.0455,
+          "share found if cells were independent": 0.2045,
+          "share of cleared cells": 0.0595
         },
         "2-4 cells": {
-          "patches": 643,
-          "share found": 0.1555,
-          "share of cleared cells": 0.1643
+          "patches": 666,
+          "patches the watch covers": 665,
+          "share found": 0.1398,
+          "share of watched cells flagged": 0.0883,
+          "share found if cells were independent": 0.4317,
+          "share of cleared cells": 0.1647
         },
         "5-19 cells": {
-          "patches": 512,
-          "share found": 0.4102,
-          "share of cleared cells": 0.4403
+          "patches": 521,
+          "patches the watch covers": 521,
+          "share found": 0.4069,
+          "share of watched cells flagged": 0.1786,
+          "share found if cells were independent": 0.8197,
+          "share of cleared cells": 0.4333
         },
         "20+ cells": {
-          "patches": 104,
+          "patches": 112,
+          "patches the watch covers": 112,
           "share found": 0.75,
-          "share of cleared cells": 0.3343
+          "share of watched cells flagged": 0.3153,
+          "share found if cells were independent": 0.9956,
+          "share of cleared cells": 0.3425
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 97,
-          "share found": 0.7835
+        "up to 2 cells": {
+          "patches": 105,
+          "patches the watch covers": 105,
+          "share found": 0.781,
+          "share of watched cells flagged": 0.3269
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 7,
-          "share found": 0.2857
+          "patches the watch covers": 7,
+          "share found": 0.2857,
+          "share of watched cells flagged": 0.0519
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 78,
-        "spring": 0.6154,
-        "summer": 0.2179,
-        "fall": 0.1667
+        "found patches": 84,
+        "spring": 0.5714,
+        "summer": 0.2381,
+        "fall": 0.1905
       }
     },
     {
       "site": "georgia-pine",
-      "patches": 1128,
-      "cleared cells": 5911,
+      "patches": 1184,
+      "cleared cells": 6635,
+      "watched cleared cells": 5911,
+      "share of watched cleared cells flagged": 0.2203,
       "by size": {
         "1 cell": {
-          "patches": 473,
-          "share found": 0.1121,
-          "share of cleared cells": 0.08
+          "patches": 487,
+          "patches the watch covers": 375,
+          "share found": 0.104,
+          "share of watched cells flagged": 0.104,
+          "share found if cells were independent": 0.2203,
+          "share of cleared cells": 0.0734
         },
         "2-4 cells": {
-          "patches": 337,
-          "share found": 0.2849,
-          "share of cleared cells": 0.1511
+          "patches": 360,
+          "patches the watch covers": 352,
+          "share found": 0.2358,
+          "share of watched cells flagged": 0.1516,
+          "share found if cells were independent": 0.4182,
+          "share of cleared cells": 0.1435
         },
         "5-19 cells": {
-          "patches": 257,
-          "share found": 0.4942,
-          "share of cleared cells": 0.4035
+          "patches": 261,
+          "patches the watch covers": 261,
+          "share found": 0.4866,
+          "share of watched cells flagged": 0.2037,
+          "share found if cells were independent": 0.8321,
+          "share of cleared cells": 0.3699
         },
         "20+ cells": {
-          "patches": 61,
-          "share found": 0.8197,
-          "share of cleared cells": 0.3654
+          "patches": 76,
+          "patches the watch covers": 76,
+          "share found": 0.7895,
+          "share of watched cells flagged": 0.2744,
+          "share found if cells were independent": 0.9969,
+          "share of cleared cells": 0.4133
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 61,
-          "share found": 0.8197
+        "up to 2 cells": {
+          "patches": 76,
+          "patches the watch covers": 76,
+          "share found": 0.7895,
+          "share of watched cells flagged": 0.2744
         },
-        "3-10 cells": {
-          "patches": 0
+        "over 2 to 10 cells": {
+          "patches": 0,
+          "patches the watch covers": 0
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 50,
-        "spring": 0.38,
-        "summer": 0.32,
-        "fall": 0.3
+        "found patches": 60,
+        "spring": 0.4167,
+        "summer": 0.3167,
+        "fall": 0.2667
       }
     },
     {
       "site": "honduras-moskitia",
-      "patches": 2409,
-      "cleared cells": 9814,
+      "patches": 2606,
+      "cleared cells": 10770,
+      "watched cleared cells": 9814,
+      "share of watched cleared cells flagged": 0.2485,
       "by size": {
         "1 cell": {
-          "patches": 1151,
-          "share found": 0.093,
-          "share of cleared cells": 0.1173
+          "patches": 1218,
+          "patches the watch covers": 983,
+          "share found": 0.0885,
+          "share of watched cells flagged": 0.0885,
+          "share found if cells were independent": 0.2485,
+          "share of cleared cells": 0.1131
         },
         "2-4 cells": {
-          "patches": 754,
-          "share found": 0.2653,
-          "share of cleared cells": 0.2013
+          "patches": 841,
+          "patches the watch covers": 826,
+          "share found": 0.2349,
+          "share of watched cells flagged": 0.1435,
+          "share found if cells were independent": 0.4698,
+          "share of cleared cells": 0.2068
         },
         "5-19 cells": {
-          "patches": 422,
-          "share found": 0.6327,
-          "share of cleared cells": 0.3524
+          "patches": 457,
+          "patches the watch covers": 457,
+          "share found": 0.6083,
+          "share of watched cells flagged": 0.2659,
+          "share found if cells were independent": 0.845,
+          "share of cleared cells": 0.353
         },
         "20+ cells": {
-          "patches": 82,
-          "share found": 0.9634,
-          "share of cleared cells": 0.329
+          "patches": 90,
+          "patches the watch covers": 90,
+          "share found": 0.9444,
+          "share of watched cells flagged": 0.3365,
+          "share found if cells were independent": 0.9989,
+          "share of cleared cells": 0.3271
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 79,
-          "share found": 0.962
+        "up to 2 cells": {
+          "patches": 87,
+          "patches the watch covers": 87,
+          "share found": 0.9425,
+          "share of watched cells flagged": 0.3388
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 3,
-          "share found": 1.0
+          "patches the watch covers": 3,
+          "share found": 1.0,
+          "share of watched cells flagged": 0.2815
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 79,
-        "spring": 0.5316,
-        "summer": 0.4051,
-        "fall": 0.0633
+        "found patches": 85,
+        "spring": 0.5294,
+        "summer": 0.4118,
+        "fall": 0.0588
       }
     },
     {
       "site": "guatemala-peten",
-      "patches": 2739,
-      "cleared cells": 21551,
+      "patches": 2859,
+      "cleared cells": 23346,
+      "watched cleared cells": 21551,
+      "share of watched cleared cells flagged": 0.0942,
       "by size": {
         "1 cell": {
-          "patches": 1309,
-          "share found": 0.1008,
-          "share of cleared cells": 0.0607
+          "patches": 1332,
+          "patches the watch covers": 1092,
+          "share found": 0.0934,
+          "share of watched cells flagged": 0.0934,
+          "share found if cells were independent": 0.0942,
+          "share of cleared cells": 0.0571
         },
         "2-4 cells": {
-          "patches": 820,
-          "share found": 0.1988,
-          "share of cleared cells": 0.1002
+          "patches": 887,
+          "patches the watch covers": 871,
+          "share found": 0.186,
+          "share of watched cells flagged": 0.1257,
+          "share found if cells were independent": 0.2052,
+          "share of cleared cells": 0.1021
         },
         "5-19 cells": {
-          "patches": 484,
-          "share found": 0.3492,
-          "share of cleared cells": 0.1992
+          "patches": 502,
+          "patches the watch covers": 502,
+          "share found": 0.3426,
+          "share of watched cells flagged": 0.1594,
+          "share found if cells were independent": 0.5249,
+          "share of cleared cells": 0.192
         },
         "20+ cells": {
-          "patches": 126,
-          "share found": 0.4444,
-          "share of cleared cells": 0.6399
+          "patches": 138,
+          "patches the watch covers": 138,
+          "share found": 0.4928,
+          "share of watched cells flagged": 0.0712,
+          "share found if cells were independent": 0.9395,
+          "share of cleared cells": 0.6488
         }
       },
       "20+ cell patches by distance to 2001-2019 loss": {
-        "0-2 cells": {
-          "patches": 121,
-          "share found": 0.4545
+        "up to 2 cells": {
+          "patches": 133,
+          "patches the watch covers": 133,
+          "share found": 0.5038,
+          "share of watched cells flagged": 0.072
         },
-        "3-10 cells": {
+        "over 2 to 10 cells": {
           "patches": 5,
-          "share found": 0.2
+          "patches the watch covers": 5,
+          "share found": 0.2,
+          "share of watched cells flagged": 0.006
         },
         "over 10 cells": {
-          "patches": 0
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
-        "found patches": 56,
-        "spring": 0.4643,
-        "summer": 0.375,
-        "fall": 0.1607
+        "found patches": 68,
+        "spring": 0.4853,
+        "summer": 0.3676,
+        "fall": 0.1471
       }
     }
   ],
@@ -622,6 +848,63 @@
       {
         "site": "guatemala-peten",
         "held": false
+      }
+    ],
+    "large patches against independent cells (added after review)": [
+      {
+        "site": "amazon-para",
+        "found": 0.7816,
+        "if cells were independent": 0.9998
+      },
+      {
+        "site": "oregon-coast-range",
+        "found": 0.9474,
+        "if cells were independent": 1.0
+      },
+      {
+        "site": "eastern-woodland",
+        "found": 0.9825,
+        "if cells were independent": 1.0
+      },
+      {
+        "site": "sumatra-riau",
+        "found": 0.5893,
+        "if cells were independent": 0.975
+      },
+      {
+        "site": "central-kalimantan",
+        "found": 0.7949,
+        "if cells were independent": 1.0
+      },
+      {
+        "site": "bolivia-chiquitania",
+        "found": 0.8673,
+        "if cells were independent": 1.0
+      },
+      {
+        "site": "alberta-boreal",
+        "found": 0.9375,
+        "if cells were independent": 1.0
+      },
+      {
+        "site": "sweden-boreal",
+        "found": 0.75,
+        "if cells were independent": 0.9956
+      },
+      {
+        "site": "georgia-pine",
+        "found": 0.7895,
+        "if cells were independent": 0.9969
+      },
+      {
+        "site": "honduras-moskitia",
+        "found": 0.9444,
+        "if cells were independent": 0.9989
+      },
+      {
+        "site": "guatemala-peten",
+        "found": 0.4928,
+        "if cells were independent": 0.9395
       }
     ]
   },

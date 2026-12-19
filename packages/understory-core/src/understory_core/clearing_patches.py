@@ -50,6 +50,7 @@ SIZE_BANDS = ((1, 1), (2, 4), (5, 19), (20, None))
 DISTANCE_BANDS = ((0, 2), (2, 10), (10, None))
 LARGE = 20
 MIN_PATCHES = 5
+MIN_FOUND_FOR_SEASONS = 10  # seasons are shown only from 10 found large patches
 SEASONS = ("spring", "summer", "fall")
 
 
@@ -61,8 +62,10 @@ def size_name(lo: int, hi: int | None) -> str:
 
 
 def distance_name(lo: int, hi: int | None) -> str:
-    """A distance band's name in cells."""
-    return f"over {lo} cells" if hi is None else f"{lo + 1 if lo else 0}-{hi} cells"
+    """A distance band's name in cells (Euclidean, so a band can hold 2.24 or 2.83)."""
+    if hi is None:
+        return f"over {lo} cells"
+    return f"up to {hi} cells" if lo == 0 else f"over {lo} to {hi} cells"
 
 
 def patches(cleared: np.ndarray) -> tuple[np.ndarray, int]:
@@ -74,18 +77,30 @@ def patches(cleared: np.ndarray) -> tuple[np.ndarray, int]:
 
 
 def patch_table(
-    labels: np.ndarray, n: int, first: np.ndarray, distance: np.ndarray
+    labels: np.ndarray, n: int, first: np.ndarray, watched: np.ndarray, distance: np.ndarray
 ) -> dict[str, np.ndarray]:
-    """Per-patch size, earliest flagged season (-1 if none) and nearest distance to earlier loss."""
+    """Per patch: size, watched and flagged cells, earliest flagged season, nearest distance.
+
+    ``first`` is -1 on cells the watch does not cover or never flagged;
+    ``watched`` marks the cells it covers.
+    """
     from scipy import ndimage
 
     index = np.arange(1, n + 1)
     size = np.bincount(labels.ravel(), minlength=n + 1)[1:]
+    n_watched = np.bincount(labels.ravel(), weights=watched.ravel(), minlength=n + 1)[1:]
+    n_flagged = np.bincount(labels.ravel(), weights=(first >= 0).ravel(), minlength=n + 1)[1:]
     flagged = np.where(first >= 0, first, 99).astype(np.float64)
     earliest = np.asarray(ndimage.minimum(flagged, labels, index), dtype=np.float64)
     nearest = np.asarray(ndimage.minimum(distance, labels, index), dtype=np.float64)
     season = np.where(earliest >= 99, -1, earliest).astype(np.int8)
-    return {"size": size, "season": season, "distance": nearest}
+    return {
+        "size": size,
+        "watched": n_watched.astype(np.int64),
+        "flagged": n_flagged.astype(np.int64),
+        "season": season,
+        "distance": nearest,
+    }
 
 
 def in_band(values: np.ndarray, lo: float, hi: float | None, *, inclusive_low: bool) -> np.ndarray:
@@ -96,12 +111,31 @@ def in_band(values: np.ndarray, lo: float, hi: float | None, *, inclusive_low: b
     return low & (values <= hi) if hi is not None else low
 
 
-def found_share(season: np.ndarray, mask: np.ndarray) -> dict[str, Any]:
-    """Patches in a group and the share the watch flagged in at least one cell."""
-    n = int(mask.sum())
-    out: dict[str, Any] = {"patches": n}
-    if n:
-        out["share found"] = round(float((season[mask] >= 0).mean()), 4)
+def found_share(
+    table: dict[str, np.ndarray], mask: np.ndarray, cell_rate: float | None = None
+) -> dict[str, Any]:
+    """Patches in a group, and how the watch did on those it covers.
+
+    A patch is found if any watched cell is flagged, so a big patch has
+    more chances than a small one even if every cell is equally likely to
+    be flagged. ``cell_rate`` is that site-wide chance; with it, the result
+    also gives the share expected under independent cells, 1-(1-p)^cells,
+    and the share of the group's watched cells actually flagged.
+    """
+    covered = mask & (table["watched"] > 0)
+    out: dict[str, Any] = {
+        "patches": int(mask.sum()),
+        "patches the watch covers": int(covered.sum()),
+    }
+    if covered.any():
+        out["share found"] = round(float((table["season"][covered] >= 0).mean()), 4)
+        cells = table["watched"][covered]
+        out["share of watched cells flagged"] = round(
+            float(table["flagged"][covered].sum() / cells.sum()), 4
+        )
+        if cell_rate is not None:
+            expected = 1.0 - (1.0 - cell_rate) ** cells
+            out["share found if cells were independent"] = round(float(expected.mean()), 4)
     return out
 
 
@@ -120,23 +154,29 @@ def summarize(table: dict[str, np.ndarray]) -> dict[str, Any]:
     """Size, remoteness and timing summary for one site's patches."""
     size, season, distance = table["size"], table["season"], table["distance"]
     cells = int(size.sum())
+    watched = int(table["watched"].sum())
+    cell_rate = float(table["flagged"].sum() / watched) if watched else None
     by_size = {}
     for lo, hi in SIZE_BANDS:
         mask = in_band(size, lo, hi, inclusive_low=True)
         by_size[size_name(lo, hi)] = {
-            **found_share(season, mask),
+            **found_share(table, mask, cell_rate),
             "share of cleared cells": round(float(size[mask].sum() / cells), 4) if cells else None,
         }
     large = size >= LARGE
     by_distance = {
         distance_name(lo, hi): found_share(
-            season, large & in_band(distance, lo, hi, inclusive_low=False)
+            table, large & in_band(distance, lo, hi, inclusive_low=False)
         )
         for lo, hi in DISTANCE_BANDS
     }
     return {
         "patches": int(len(size)),
         "cleared cells": cells,
+        "watched cleared cells": watched,
+        "share of watched cleared cells flagged": (
+            round(cell_rate, 4) if cell_rate is not None else None
+        ),
         "by size": by_size,
         f"{LARGE}+ cell patches by distance to 2001-2019 loss": by_distance,
         f"{LARGE}+ cell patches, first season flagged": season_split(season, large),
@@ -146,7 +186,6 @@ def summarize(table: dict[str, np.ndarray]) -> dict[str, Any]:
 def site_clearing_patches(site: Site) -> dict[str, Any]:
     """Patch summary for one site."""
     from understory_core.confirm_watch import first_flag_season
-    from understory_core.edge_threshold import read_loss_before_2020
     from understory_core.later_clearing import distance_to_loss
     from understory_core.two_signal_sequential import site_signals
 
@@ -155,9 +194,13 @@ def site_clearing_patches(site: Site) -> dict[str, Any]:
         return data
     forest = data["forest"]
     first = np.where(forest, first_flag_season(data["signals"], forest), -1)
-    labels, n = patches(data["cleared"])
-    distance = distance_to_loss(read_loss_before_2020(site))
-    return {"site": site.name, **summarize(patch_table(labels, n, first, distance))}
+    # Whole 2020 clearings, before the watch's forest mask cuts them where they
+    # cross earlier loss or radar no-data; detection is measured on watched cells.
+    labels, n = patches(data["cleared-any"])
+    # Missing prior-loss values count as lost, as the watch's forest mask treats them.
+    distance = distance_to_loss(np.nan_to_num(data["prior"], nan=1.0))
+    table = patch_table(labels, n, first, data["cleared"], distance)
+    return {"site": site.name, **summarize(table)}
 
 
 def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -184,10 +227,32 @@ def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
         else:
             b.append({"site": r["site"], "held": None, "note": "too few patches to test"})
         split = r[f"{LARGE}+ cell patches, first season flagged"]
-        if split["found patches"]:
+        if split["found patches"] >= MIN_FOUND_FOR_SEASONS:
             held = split["summer"] > max(split["spring"], split["fall"])
             c.append({"site": r["site"], "held": held})
-    return {"(a)": a, "(b)": b, "(c)": c}
+        else:
+            c.append({"site": r["site"], "held": None, "note": "too few patches to test"})
+    # Added after review, not part of the committed prediction: (a) is close to
+    # guaranteed by the any-cell rule, so compare large patches with what
+    # independent cells at the site-wide rate would give.
+    beyond = []
+    for r in rows:
+        big = r["by size"][large_name]
+        expected = big.get("share found if cells were independent")
+        if big.get("patches the watch covers", 0) >= 10 and expected is not None:
+            beyond.append(
+                {
+                    "site": r["site"],
+                    "found": big["share found"],
+                    "if cells were independent": expected,
+                }
+            )
+    return {
+        "(a)": a,
+        "(b)": b,
+        "(c)": c,
+        "large patches against independent cells (added after review)": beyond,
+    }
 
 
 TABLE_START = "<!-- patch-table:start -->"
@@ -212,12 +277,13 @@ def render_table(rows: list[dict[str, Any]]) -> str:
     """The doc's results table, Central American sites first, from the result rows."""
     from understory_core.pilot_report import _pct
 
-    big = size_name(LARGE, None)
+    big, one = size_name(LARGE, None), size_name(1, 1)
     lines = [
         "| Site | 2020 patches | 20+ cell patches | Their share of 2020 clearing "
-        "| Found: 1 cell | Found: 5-19 cells | Found: 20+ cells "
+        "| 20+ found | 20+ found if cells were independent "
+        "| Cells flagged: 1-cell patches | Cells flagged: 20+ patches "
         "| Found 20+ first seen in spring / summer / fall |",
-        "|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     ok = {r["site"]: r for r in rows if "status" not in r}
     for name in [n for n in PLACES if n in ok]:
@@ -225,14 +291,17 @@ def render_table(rows: list[dict[str, Any]]) -> str:
         s = r["by size"]
         split = r[f"{LARGE}+ cell patches, first season flagged"]
         seasons = (
-            " / ".join(_pct(split[x]) for x in SEASONS) if split["found patches"] >= 10 else "–"
+            " / ".join(_pct(split[x]) for x in SEASONS)
+            if split["found patches"] >= MIN_FOUND_FOR_SEASONS
+            else "–"
         )
         lines.append(
             f"| {PLACES[name]} | {r['patches']:,} | {s[big]['patches']} "
             f"| {_pct(s[big]['share of cleared cells'])} "
-            f"| {_pct(s[size_name(1, 1)].get('share found'))} "
-            f"| {_pct(s[size_name(5, 19)].get('share found'))} "
-            f"| {_pct(s[big].get('share found'))} | {seasons} |"
+            f"| {_pct(s[big].get('share found'))} "
+            f"| {_pct(s[big].get('share found if cells were independent'))} "
+            f"| {_pct(s[one].get('share of watched cells flagged'))} "
+            f"| {_pct(s[big].get('share of watched cells flagged'))} | {seasons} |"
         )
     return "\n".join(lines)
 

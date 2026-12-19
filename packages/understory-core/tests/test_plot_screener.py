@@ -6,12 +6,15 @@ from shapely.geometry import Point, box
 from understory_core.plot_screener import (
     CHANGE,
     CHECK,
+    LOSS_NO_RADAR,
     NO_CHANGE,
     NO_FOREST,
     OUTSIDE,
     RADAR_ONLY,
     Plot,
+    cap_to_area,
     classify,
+    covering_window,
     footprint,
     loss_hectares,
     plot_area_ha,
@@ -41,7 +44,7 @@ def test_read_plots_takes_ids_and_rejects_lines(tmp_path):
         {"type": "Feature", "properties": {}, "geometry": mapping_point(-55.4, -7.4)},
     ]
     plots = read_plots(_write(tmp_path, feats))
-    assert [p.plot_id for p in plots] == ["A", "2"]
+    assert [p.plot_id for p in plots] == ["A", "feature-2"]
     line = {"type": "LineString", "coordinates": [[0, 0], [1, 1]]}
     with pytest.raises(ValueError, match="geometry"):
         read_plots(_write(tmp_path, [{"type": "Feature", "properties": {}, "geometry": line}]))
@@ -83,7 +86,10 @@ def test_loss_hectares_by_band():
 
 def test_classify_follows_the_pilot_statuses():
     loss21 = {**NO_LOSS, "2021": 0.5}
-    assert classify(-1, False, loss21) == NO_CHANGE
+    assert classify(-1, False, NO_LOSS) == NO_CHANGE
+    assert classify(-1, False, loss21) == LOSS_NO_RADAR
+    assert classify(-1, False, {**NO_LOSS, "2020": 0.3}) == LOSS_NO_RADAR
+    assert classify(-1, False, {**NO_LOSS, "2001-2019": 2.0}) == NO_CHANGE
     assert classify(2, True, loss21) == CHECK
     assert classify(0, False, NO_LOSS) == RADAR_ONLY
     assert classify(1, True, NO_LOSS) == CHANGE
@@ -138,3 +144,55 @@ def test_outputs_carry_every_plot_and_the_sources(tmp_path):
     lines = (tmp_path / "plots.csv").read_text().splitlines()
     assert len(lines) == 3
     assert "Hansen loss 2021 ha" in lines[0]
+
+
+def test_null_id_falls_back_to_plot_id(tmp_path):
+    feats = [
+        {
+            "type": "Feature",
+            "properties": {"id": None, "plot_id": "A"},
+            "geometry": mapping_point(0, 0),
+        },
+        {
+            "type": "Feature",
+            "properties": {"id": None, "plot_id": "B"},
+            "geometry": mapping_point(0, 1),
+        },
+    ]
+    assert [p.plot_id for p in read_plots(_write(tmp_path, feats))] == ["A", "B"]
+
+
+def test_area_ignores_ring_direction():
+    from shapely.geometry import MultiPolygon, Polygon
+
+    ccw = Polygon([(0, 0), (0.01, 0), (0.01, 0.01), (0, 0.01)])
+    cw = Polygon([(1, 0), (1, 0.01), (1.01, 0.01), (1.01, 0)])
+    one = plot_area_ha(ccw)
+    assert one is not None
+    assert plot_area_ha(MultiPolygon([ccw, cw])) == pytest.approx(2 * one, abs=0.05)
+    with_hole = Polygon(
+        [(0, 0), (0.01, 0), (0.01, 0.01), (0, 0.01)],
+        [[(0.002, 0.002), (0.004, 0.002), (0.004, 0.004), (0.002, 0.004)]],  # hole drawn CCW
+    )
+    holed = plot_area_ha(with_hole)
+    assert holed is not None and holed < one
+
+
+def test_covering_window_includes_the_last_row_and_column():
+    from affine import Affine
+
+    transform = Affine(0.00025, 0, -60.0, 0, -0.00025, 0.0)  # Hansen 00N_060W grid
+    step = 1 / 1200
+    west, north = -55.5 - 0.5 * step, -7.5 + 0.5 * step  # a radar cell around (-55.5, -7.5)
+    w = covering_window((west, north - step, west + step, north), transform)
+    left = (west + 60.0) / 0.00025
+    right = (west + step + 60.0) / 0.00025
+    assert w.col_off <= left and w.col_off + w.width >= right
+    assert w.width == int(np.ceil(right) - np.floor(left))
+
+
+def test_loss_is_capped_at_the_plot_area():
+    loss = {"2001-2019": 0.0, "2020": 0.0, "2021": 0.16, "2022-2023": 0.0}
+    assert cap_to_area(loss, 0.02)["2021"] == 0.02
+    assert cap_to_area(loss, None) == loss
+    assert cap_to_area(loss, 1.0) == loss
