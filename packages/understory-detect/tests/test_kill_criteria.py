@@ -76,11 +76,13 @@ def test_synthetic_runs_give_no_verdict():
     assert "thesis alive" not in table and "KILL" not in table
 
 
-def test_a_run_with_no_detections_has_no_precision_verdict():
+def test_a_run_that_finds_nothing_does_not_read_as_alive():
     report = report_with(n_detections=0, true_positives=0, event_precision=0.0, event_recall=0.0)
-    criterion = by_name(evaluate(report, synthetic=False))["precision"]
-    assert criterion.status == "INSUFFICIENT_DATA"
-    assert "undefined" in criterion.observed
+    verdict = evaluate(report, synthetic=False)
+    criterion = by_name(verdict)["precision"]
+    assert criterion.status == "FAIL"
+    assert "no detections against 10 confirmed events" in criterion.observed
+    assert not verdict.alive
 
 
 def test_precision_shows_recall_and_says_recall_is_not_gated():

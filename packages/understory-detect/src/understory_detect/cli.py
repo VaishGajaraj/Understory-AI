@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 import tempfile
 from datetime import UTC, date, datetime, timedelta
@@ -22,7 +23,7 @@ from pydantic import BaseModel, Field, ValidationError
 from shapely.geometry import shape
 from shapely.geometry.base import BaseGeometry
 from understory_core.aoi import AreaOfInterest
-from understory_core.decorrelation import DEFAULT_CLASS, predict_coherence
+from understory_core.decorrelation import CLASS_PRIORS, DEFAULT_CLASS, predict_coherence
 from understory_core.logutil import setup_logging
 from understory_core.priors import builtin_priors
 from understory_core.stack import CoherenceStack
@@ -34,7 +35,7 @@ from understory_detect.detectors import build_detector
 from understory_detect.report import render_markdown
 from understory_detect.scoring import MatchingTolerances, score
 
-METHODOLOGY_VERSION = "0.1.10"
+METHODOLOGY_VERSION = "0.1.11"
 # 2 adds the radiometric and geometric provenance block: without looks,
 # baseline, and DEM identity a coherence number cannot be interpreted, so the
 # report carries them rather than referring to a stack that may move.
@@ -80,15 +81,20 @@ def run_benchmark(config_path: Path) -> dict:
         config = BenchmarkConfig.model_validate(yaml.safe_load(f))
     base = config_path.parent
 
-    aoi = AreaOfInterest.from_yaml(base / config.aoi)
-    all_labels = load_collection(base / config.labels)
+    try:
+        aoi = AreaOfInterest.from_yaml(base / config.aoi)
+        all_labels = load_collection(base / config.labels)
+        start, end = date.fromisoformat(config.start), date.fromisoformat(config.end)
+    except (ValueError, KeyError) as e:
+        raise BenchmarkInputError(str(e)) from e
     tolerances = MatchingTolerances()
     labels, scope = labels_in_scope(
         all_labels,
         aoi.shape,
-        date.fromisoformat(config.start),
-        date.fromisoformat(config.end),
+        start,
+        end,
         tolerances.temporal_window_days,
+        tolerances.max_centroid_distance_m,
     )
 
     store = base / config.stack_store
@@ -154,21 +160,32 @@ def run_benchmark(config_path: Path) -> dict:
     return report_dict
 
 
+class BenchmarkInputError(ValueError):
+    """A config or input file the benchmark cannot use (not a bug in the code)."""
+
+
 def labels_in_scope(
     labels: list[DisturbanceEvent],
     aoi: BaseGeometry,
     start: date,
     end: date,
     window_days: int,
+    distance_m: float = 0.0,
 ) -> tuple[list[DisturbanceEvent], dict[str, int]]:
-    """The labels a run over ``aoi`` from ``start`` to ``end`` could have seen.
+    """The labels a run over ``aoi`` from ``start`` to ``end`` could have matched.
 
-    A label outside the benchmark's area, or whose date window (widened by the
-    matching tolerance) misses the benchmark's dates, cannot be matched by any
-    detection from this stack; scored, it would count as a miss and pull
-    recall and the size curve down for events the detector never saw.
+    A label farther from the area than the matching distance, or whose date
+    window (widened by the matching window) misses the benchmark's dates,
+    cannot be matched by any detection from this stack; scored, it would count
+    as a miss and pull recall and the size curve down for events the detector
+    never saw. The area is widened generously (the longitude degree at the
+    area's highest latitude), so no matchable label is dropped.
     """
     pad = timedelta(days=window_days)
+    if distance_m > 0:
+        lat = max(abs(aoi.bounds[1]), abs(aoi.bounds[3]))
+        degrees = distance_m / 111_320.0 / max(math.cos(math.radians(lat)), 0.01)
+        aoi = aoi.buffer(degrees)
     kept: list[DisturbanceEvent] = []
     tally = {"in_file": len(labels), "outside_area": 0, "outside_dates": 0}
     for label in labels:
@@ -178,7 +195,8 @@ def labels_in_scope(
             tally["outside_dates"] += 1
         else:
             kept.append(label)
-    tally["scored"] = len(kept)
+    tally["in_scope"] = len(kept)
+    tally["confirmed_in_scope"] = sum(1 for label in kept if label.status == "confirmed")
     return kept, tally
 
 
@@ -272,6 +290,12 @@ def _predicted_coherence(
     priors = getattr(detector, "priors", None) or builtin_priors()
     land_cover_class = getattr(getattr(detector, "config", None), "land_cover_class", DEFAULT_CLASS)
     prior = priors.prior(land_cover_class)
+    # The class the prior actually came from: the set's own, a built-in one, or forest.
+    prior_class = (
+        land_cover_class
+        if land_cover_class in priors.classes or land_cover_class in CLASS_PRIORS
+        else DEFAULT_CLASS
+    )
     bands = []
     for record in geometry:
         if record.get("source") != "computed-from-orbit-ephemeris":
@@ -287,6 +311,7 @@ def _predicted_coherence(
             {
                 "granule_id": record["granule_id"],
                 **predicted.model_dump(mode="json"),
+                "land_cover_class": prior_class,
                 "priors_version": priors.version,
             }
         )
@@ -361,8 +386,9 @@ def main(argv: list[str] | None = None) -> int:
     setup_logging(args.verbose)
     try:
         report = run_benchmark(args.config)
-    except (FileNotFoundError, yaml.YAMLError, ValidationError, ValueError) as e:
+    except (FileNotFoundError, yaml.YAMLError, ValidationError, BenchmarkInputError) as e:
         # A config or input mistake: say what it is and exit 2, no traceback.
+        # Any other error is a bug and keeps its traceback.
         print(f"{args.config}: {e}", file=sys.stderr)
         return 2
 

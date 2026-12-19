@@ -152,4 +152,21 @@ def test_labels_outside_the_area_or_dates_are_not_scored():
         [inside, elsewhere, last_year, near_edge], aoi, date(2026, 3, 1), date(2026, 6, 1), 36
     )
     assert [e.id for e in kept] == ["in", "edge"]
-    assert tally == {"in_file": 4, "outside_area": 1, "outside_dates": 1, "scored": 2}
+    assert tally == {
+        "in_file": 4,
+        "outside_area": 1,
+        "outside_dates": 1,
+        "in_scope": 2,
+        "confirmed_in_scope": 2,
+    }
+
+
+def test_a_label_just_outside_the_area_but_within_matching_distance_is_kept():
+    from shapely.geometry import box
+    from understory_detect.cli import labels_in_scope
+
+    aoi = box(-56, -8, -55, -6)
+    near = event("near", -54.998, -7.0)  # about 220 m east of the edge
+    far = event("far", -54.9, -7.0)  # about 11 km east
+    kept, _ = labels_in_scope([near, far], aoi, date(2026, 1, 1), date(2026, 6, 1), 36, 500.0)
+    assert [e.id for e in kept] == ["near"]

@@ -77,13 +77,14 @@ def _precision(report: BenchmarkReport) -> Criterion:
             status="INSUFFICIENT_DATA",
         )
     if report.n_detections == 0:
-        # 0 of 0 has no precision; an empty run is usually an empty or
-        # misconfigured stack, not evidence against the thesis.
+        # 0 of 0 has no precision, but a run that finds none of its confirmed
+        # events has not shown the method works, so it must not read as alive.
         return Criterion(
             name="precision",
             threshold=f">= {PRECISION_MIN:.0%}",
-            observed="no detections: precision is undefined",
-            status="INSUFFICIENT_DATA",
+            observed=f"no detections against {report.n_events} confirmed events (recall 0%)",
+            status="FAIL",
+            note="precision is undefined with no detections; check the stack is not empty",
         )
     status: Status = "PASS" if report.event_precision >= PRECISION_MIN else "FAIL"
     return Criterion(
