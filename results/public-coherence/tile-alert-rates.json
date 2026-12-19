@@ -48,13 +48,13 @@
             "2020 clearings found": 0.7976,
             "share of alerts on 2020 loss": 0.0984,
             "share of area flagged": 0.2129,
-            "alerts": 306627
+            "alerts": 306630
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.7779,
-            "share of alerts on 2020 loss": 0.9563,
+            "share of alerts on 2020 loss": 0.9562,
             "share of area flagged": 0.0144,
-            "alerts": 20701
+            "alerts": 20704
           }
         },
         {
@@ -63,13 +63,13 @@
             "2020 clearings found": 0.6526,
             "share of alerts on 2020 loss": 0.0962,
             "share of area flagged": 0.1624,
-            "alerts": 233788
+            "alerts": 233791
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.6376,
-            "share of alerts on 2020 loss": 0.9848,
+            "share of alerts on 2020 loss": 0.9847,
             "share of area flagged": 0.011,
-            "alerts": 15843
+            "alerts": 15845
           }
         }
       ]
@@ -80,31 +80,31 @@
         {
           "false alarm rate": 0.01,
           "all alerts": {
-            "2020 clearings found": 0.6027,
-            "share of alerts on 2020 loss": 0.0301,
-            "share of area flagged": 0.2493,
-            "alerts": 358994
+            "2020 clearings found": 0.6175,
+            "share of alerts on 2020 loss": 0.0304,
+            "share of area flagged": 0.2535,
+            "alerts": 364992
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.4971,
-            "share of alerts on 2020 loss": 0.5335,
-            "share of area flagged": 0.007,
-            "alerts": 10097
+            "2020 clearings found": 0.5108,
+            "share of alerts on 2020 loss": 0.5357,
+            "share of area flagged": 0.0072,
+            "alerts": 10396
           }
         },
         {
           "false alarm rate": 0.003,
           "all alerts": {
-            "2020 clearings found": 0.3555,
-            "share of alerts on 2020 loss": 0.0262,
-            "share of area flagged": 0.1649,
-            "alerts": 237461
+            "2020 clearings found": 0.3566,
+            "share of alerts on 2020 loss": 0.0261,
+            "share of area flagged": 0.1655,
+            "alerts": 238386
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.2849,
-            "share of alerts on 2020 loss": 0.6948,
-            "share of area flagged": 0.0029,
-            "alerts": 4247
+            "2020 clearings found": 0.2853,
+            "share of alerts on 2020 loss": 0.6938,
+            "share of area flagged": 0.003,
+            "alerts": 4262
           }
         },
         {
@@ -113,28 +113,28 @@
             "2020 clearings found": 0.1486,
             "share of alerts on 2020 loss": 0.0187,
             "share of area flagged": 0.1022,
-            "alerts": 147171
+            "alerts": 147174
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.1186,
-            "share of alerts on 2020 loss": 0.7551,
+            "share of alerts on 2020 loss": 0.7537,
             "share of area flagged": 0.0011,
-            "alerts": 1617
+            "alerts": 1620
           }
         },
         {
           "false alarm rate": 0.0003,
           "all alerts": {
-            "2020 clearings found": 0.0624,
+            "2020 clearings found": 0.0631,
             "share of alerts on 2020 loss": 0.0147,
-            "share of area flagged": 0.0636,
-            "alerts": 91581
+            "share of area flagged": 0.0638,
+            "alerts": 91877
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.0512,
-            "share of alerts on 2020 loss": 0.8134,
-            "share of area flagged": 0.0004,
-            "alerts": 643
+            "2020 clearings found": 0.0518,
+            "share of alerts on 2020 loss": 0.8126,
+            "share of area flagged": 0.0005,
+            "alerts": 651
           }
         }
       ]
@@ -148,13 +148,13 @@
             "2020 clearings found": 0.6692,
             "share of alerts on 2020 loss": 0.1034,
             "share of area flagged": 0.0785,
-            "alerts": 113025
+            "alerts": 113026
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.5657,
             "share of alerts on 2020 loss": 0.555,
             "share of area flagged": 0.0066,
-            "alerts": 9443
+            "alerts": 9444
           }
         },
         {
@@ -163,13 +163,13 @@
             "2020 clearings found": 0.5249,
             "share of alerts on 2020 loss": 0.1933,
             "share of area flagged": 0.0301,
-            "alerts": 43395
+            "alerts": 43397
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.4612,
-            "share of alerts on 2020 loss": 0.7847,
+            "share of alerts on 2020 loss": 0.7844,
             "share of area flagged": 0.0037,
-            "alerts": 5336
+            "alerts": 5338
           }
         },
         {
@@ -178,28 +178,28 @@
             "2020 clearings found": 0.4411,
             "share of alerts on 2020 loss": 0.4052,
             "share of area flagged": 0.0111,
-            "alerts": 16043
+            "alerts": 16045
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3992,
-            "share of alerts on 2020 loss": 0.9119,
+            "share of alerts on 2020 loss": 0.9114,
             "share of area flagged": 0.0027,
-            "alerts": 3893
+            "alerts": 3895
           }
         },
         {
           "false alarm rate": 0.0003,
           "all alerts": {
             "2020 clearings found": 0.3538,
-            "share of alerts on 2020 loss": 0.587,
+            "share of alerts on 2020 loss": 0.5803,
             "share of area flagged": 0.0059,
-            "alerts": 8458
+            "alerts": 8556
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3237,
-            "share of alerts on 2020 loss": 0.9728,
+            "share of alerts on 2020 loss": 0.9718,
             "share of area flagged": 0.002,
-            "alerts": 2866
+            "alerts": 2869
           }
         }
       ]
@@ -210,16 +210,16 @@
         {
           "false alarm rate": 0.01,
           "all alerts": {
-            "2020 clearings found": 0.4287,
-            "share of alerts on 2020 loss": 0.1363,
-            "share of area flagged": 0.1018,
-            "alerts": 146531
+            "2020 clearings found": 0.4299,
+            "share of alerts on 2020 loss": 0.1364,
+            "share of area flagged": 0.1019,
+            "alerts": 146667
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.383,
-            "share of alerts on 2020 loss": 0.7856,
+            "2020 clearings found": 0.384,
+            "share of alerts on 2020 loss": 0.7861,
             "share of area flagged": 0.0053,
-            "alerts": 7688
+            "alerts": 7703
           }
         },
         {
@@ -228,13 +228,13 @@
             "2020 clearings found": 0.3082,
             "share of alerts on 2020 loss": 0.148,
             "share of area flagged": 0.0704,
-            "alerts": 101365
+            "alerts": 101366
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.2961,
-            "share of alerts on 2020 loss": 0.8784,
+            "share of alerts on 2020 loss": 0.8782,
             "share of area flagged": 0.0036,
-            "alerts": 5247
+            "alerts": 5248
           }
         },
         {
@@ -243,28 +243,28 @@
             "2020 clearings found": 0.2521,
             "share of alerts on 2020 loss": 0.1574,
             "share of area flagged": 0.0529,
-            "alerts": 76155
+            "alerts": 76156
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.2441,
-            "share of alerts on 2020 loss": 0.9243,
+            "share of alerts on 2020 loss": 0.9241,
             "share of area flagged": 0.0028,
-            "alerts": 4018
+            "alerts": 4019
           }
         },
         {
           "false alarm rate": 0.0003,
           "all alerts": {
-            "2020 clearings found": 0.1865,
-            "share of alerts on 2020 loss": 0.1556,
-            "share of area flagged": 0.0387,
-            "alerts": 55716
+            "2020 clearings found": 0.1885,
+            "share of alerts on 2020 loss": 0.1553,
+            "share of area flagged": 0.0391,
+            "alerts": 56319
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.1814,
-            "share of alerts on 2020 loss": 0.9527,
+            "2020 clearings found": 0.1833,
+            "share of alerts on 2020 loss": 0.9531,
             "share of area flagged": 0.002,
-            "alerts": 2832
+            "alerts": 2858
           }
         }
       ]
@@ -278,13 +278,13 @@
             "2020 clearings found": 0.5785,
             "share of alerts on 2020 loss": 0.1025,
             "share of area flagged": 0.0838,
-            "alerts": 120629
+            "alerts": 120632
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.5265,
-            "share of alerts on 2020 loss": 0.5342,
+            "share of alerts on 2020 loss": 0.5341,
             "share of area flagged": 0.0078,
-            "alerts": 11239
+            "alerts": 11242
           }
         },
         {
@@ -293,13 +293,13 @@
             "2020 clearings found": 0.515,
             "share of alerts on 2020 loss": 0.1675,
             "share of area flagged": 0.04,
-            "alerts": 57577
+            "alerts": 57578
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.4753,
-            "share of alerts on 2020 loss": 0.7583,
+            "share of alerts on 2020 loss": 0.7581,
             "share of area flagged": 0.0047,
-            "alerts": 6809
+            "alerts": 6810
           }
         },
         {
@@ -308,13 +308,13 @@
             "2020 clearings found": 0.4024,
             "share of alerts on 2020 loss": 0.2268,
             "share of area flagged": 0.021,
-            "alerts": 30263
+            "alerts": 30265
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3722,
-            "share of alerts on 2020 loss": 0.873,
+            "share of alerts on 2020 loss": 0.8726,
             "share of area flagged": 0.003,
-            "alerts": 4314
+            "alerts": 4316
           }
         },
         {
@@ -323,13 +323,13 @@
             "2020 clearings found": 0.2221,
             "share of alerts on 2020 loss": 0.2594,
             "share of area flagged": 0.0105,
-            "alerts": 15158
+            "alerts": 15160
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.2003,
-            "share of alerts on 2020 loss": 0.9162,
+            "share of alerts on 2020 loss": 0.9153,
             "share of area flagged": 0.0015,
-            "alerts": 2148
+            "alerts": 2150
           }
         }
       ]
@@ -343,43 +343,43 @@
             "2020 clearings found": 0.6149,
             "share of alerts on 2020 loss": 0.3734,
             "share of area flagged": 0.0302,
-            "alerts": 43496
+            "alerts": 43499
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.5995,
             "share of alerts on 2020 loss": 0.1696,
             "share of area flagged": 0.0101,
-            "alerts": 14595
+            "alerts": 14597
           }
         },
         {
           "false alarm rate": 0.003,
           "all alerts": {
-            "2020 clearings found": 0.5337,
-            "share of alerts on 2020 loss": 0.4963,
-            "share of area flagged": 0.0191,
-            "alerts": 27507
+            "2020 clearings found": 0.5346,
+            "share of alerts on 2020 loss": 0.4852,
+            "share of area flagged": 0.0196,
+            "alerts": 28191
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.5196,
-            "share of alerts on 2020 loss": 0.3783,
-            "share of area flagged": 0.0036,
-            "alerts": 5112
+            "2020 clearings found": 0.5205,
+            "share of alerts on 2020 loss": 0.3465,
+            "share of area flagged": 0.0039,
+            "alerts": 5611
           }
         },
         {
           "false alarm rate": 0.001,
           "all alerts": {
-            "2020 clearings found": 0.4509,
-            "share of alerts on 2020 loss": 0.5513,
-            "share of area flagged": 0.0143,
-            "alerts": 20530
+            "2020 clearings found": 0.4552,
+            "share of alerts on 2020 loss": 0.5434,
+            "share of area flagged": 0.0146,
+            "alerts": 21051
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.4377,
-            "share of alerts on 2020 loss": 0.5805,
-            "share of area flagged": 0.0018,
-            "alerts": 2584
+            "2020 clearings found": 0.4419,
+            "share of alerts on 2020 loss": 0.5523,
+            "share of area flagged": 0.0019,
+            "alerts": 2770
           }
         },
         {
@@ -388,13 +388,13 @@
             "2020 clearings found": 0.4137,
             "share of alerts on 2020 loss": 0.579,
             "share of area flagged": 0.0121,
-            "alerts": 17494
+            "alerts": 17495
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.4009,
-            "share of alerts on 2020 loss": 0.7745,
+            "share of alerts on 2020 loss": 0.7741,
             "share of area flagged": 0.0012,
-            "alerts": 1703
+            "alerts": 1704
           }
         }
       ]
@@ -405,16 +405,16 @@
         {
           "false alarm rate": 0.01,
           "all alerts": {
-            "2020 clearings found": 0.7952,
-            "share of alerts on 2020 loss": 0.081,
-            "share of area flagged": 0.1534,
-            "alerts": 220864
+            "2020 clearings found": 0.7956,
+            "share of alerts on 2020 loss": 0.0805,
+            "share of area flagged": 0.1544,
+            "alerts": 222405
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.7727,
-            "share of alerts on 2020 loss": 0.5908,
-            "share of area flagged": 0.0117,
-            "alerts": 16915
+            "2020 clearings found": 0.773,
+            "share of alerts on 2020 loss": 0.5884,
+            "share of area flagged": 0.0118,
+            "alerts": 16998
           }
         },
         {
@@ -423,13 +423,13 @@
             "2020 clearings found": 0.709,
             "share of alerts on 2020 loss": 0.0951,
             "share of area flagged": 0.1077,
-            "alerts": 155036
+            "alerts": 155039
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.6933,
-            "share of alerts on 2020 loss": 0.8105,
+            "share of alerts on 2020 loss": 0.8103,
             "share of area flagged": 0.0072,
-            "alerts": 10348
+            "alerts": 10351
           }
         },
         {
@@ -438,13 +438,13 @@
             "2020 clearings found": 0.6333,
             "share of alerts on 2020 loss": 0.1106,
             "share of area flagged": 0.0784,
-            "alerts": 112923
+            "alerts": 112924
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.6217,
-            "share of alerts on 2020 loss": 0.9116,
-            "share of area flagged": 0.0054,
-            "alerts": 7848
+            "share of alerts on 2020 loss": 0.9115,
+            "share of area flagged": 0.0055,
+            "alerts": 7849
           }
         },
         {
@@ -470,31 +470,31 @@
         {
           "false alarm rate": 0.01,
           "all alerts": {
-            "2020 clearings found": 0.7515,
-            "share of alerts on 2020 loss": 0.0578,
-            "share of area flagged": 0.1472,
-            "alerts": 211955
+            "2020 clearings found": 0.7526,
+            "share of alerts on 2020 loss": 0.0576,
+            "share of area flagged": 0.1482,
+            "alerts": 213435
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.484,
-            "share of alerts on 2020 loss": 0.5594,
+            "2020 clearings found": 0.4846,
+            "share of alerts on 2020 loss": 0.557,
             "share of area flagged": 0.0081,
-            "alerts": 11661
+            "alerts": 11730
           }
         },
         {
           "false alarm rate": 0.003,
           "all alerts": {
-            "2020 clearings found": 0.6415,
-            "share of alerts on 2020 loss": 0.0745,
-            "share of area flagged": 0.0926,
-            "alerts": 133319
+            "2020 clearings found": 0.6419,
+            "share of alerts on 2020 loss": 0.0734,
+            "share of area flagged": 0.094,
+            "alerts": 135373
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.4282,
-            "share of alerts on 2020 loss": 0.7827,
+            "share of alerts on 2020 loss": 0.7812,
             "share of area flagged": 0.005,
-            "alerts": 7207
+            "alerts": 7221
           }
         },
         {
@@ -503,28 +503,28 @@
             "2020 clearings found": 0.5308,
             "share of alerts on 2020 loss": 0.0858,
             "share of area flagged": 0.0636,
-            "alerts": 91557
+            "alerts": 91559
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3649,
-            "share of alerts on 2020 loss": 0.913,
+            "share of alerts on 2020 loss": 0.9129,
             "share of area flagged": 0.0036,
-            "alerts": 5152
+            "alerts": 5153
           }
         },
         {
           "false alarm rate": 0.0003,
           "all alerts": {
-            "2020 clearings found": 0.3165,
+            "2020 clearings found": 0.3171,
             "share of alerts on 2020 loss": 0.0871,
             "share of area flagged": 0.0355,
-            "alerts": 51102
+            "alerts": 51181
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.212,
+            "2020 clearings found": 0.2121,
             "share of alerts on 2020 loss": 0.9667,
             "share of area flagged": 0.0019,
-            "alerts": 2733
+            "alerts": 2734
           }
         }
       ]
@@ -538,28 +538,28 @@
             "2020 clearings found": 0.4203,
             "share of alerts on 2020 loss": 0.0368,
             "share of area flagged": 0.182,
-            "alerts": 262086
+            "alerts": 262114
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3055,
             "share of alerts on 2020 loss": 0.5716,
             "share of area flagged": 0.0049,
-            "alerts": 7111
+            "alerts": 7112
           }
         },
         {
           "false alarm rate": 0.003,
           "all alerts": {
-            "2020 clearings found": 0.2206,
-            "share of alerts on 2020 loss": 0.0336,
-            "share of area flagged": 0.088,
-            "alerts": 126716
+            "2020 clearings found": 0.221,
+            "share of alerts on 2020 loss": 0.0333,
+            "share of area flagged": 0.0888,
+            "alerts": 127933
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.1608,
-            "share of alerts on 2020 loss": 0.7524,
-            "share of area flagged": 0.0018,
-            "alerts": 2657
+            "2020 clearings found": 0.161,
+            "share of alerts on 2020 loss": 0.7513,
+            "share of area flagged": 0.0019,
+            "alerts": 2666
           }
         },
         {
@@ -580,16 +580,16 @@
         {
           "false alarm rate": 0.0003,
           "all alerts": {
-            "2020 clearings found": 0.0131,
+            "2020 clearings found": 0.0133,
             "share of alerts on 2020 loss": 0.0117,
-            "share of area flagged": 0.016,
-            "alerts": 23074
+            "share of area flagged": 0.0163,
+            "alerts": 23459
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.0127,
-            "share of alerts on 2020 loss": 0.84,
+            "2020 clearings found": 0.0129,
+            "share of alerts on 2020 loss": 0.8418,
             "share of area flagged": 0.0001,
-            "alerts": 175
+            "alerts": 177
           }
         }
       ]
@@ -603,58 +603,58 @@
             "2020 clearings found": 0.3881,
             "share of alerts on 2020 loss": 0.044,
             "share of area flagged": 0.1531,
-            "alerts": 220403
+            "alerts": 220404
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3486,
-            "share of alerts on 2020 loss": 0.6584,
+            "share of alerts on 2020 loss": 0.6582,
             "share of area flagged": 0.0026,
-            "alerts": 3747
+            "alerts": 3748
           }
         },
         {
           "false alarm rate": 0.003,
           "all alerts": {
-            "2020 clearings found": 0.225,
-            "share of alerts on 2020 loss": 0.0451,
-            "share of area flagged": 0.0764,
-            "alerts": 110057
+            "2020 clearings found": 0.228,
+            "share of alerts on 2020 loss": 0.0455,
+            "share of area flagged": 0.0767,
+            "alerts": 110492
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.2014,
-            "share of alerts on 2020 loss": 0.8103,
+            "2020 clearings found": 0.2039,
+            "share of alerts on 2020 loss": 0.8117,
             "share of area flagged": 0.0012,
-            "alerts": 1729
+            "alerts": 1747
           }
         },
         {
           "false alarm rate": 0.001,
           "all alerts": {
-            "2020 clearings found": 0.1501,
-            "share of alerts on 2020 loss": 0.0475,
-            "share of area flagged": 0.0459,
-            "alerts": 66126
+            "2020 clearings found": 0.1542,
+            "share of alerts on 2020 loss": 0.0482,
+            "share of area flagged": 0.0462,
+            "alerts": 66568
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.1375,
-            "share of alerts on 2020 loss": 0.8966,
-            "share of area flagged": 0.0007,
-            "alerts": 1073
+            "2020 clearings found": 0.1405,
+            "share of alerts on 2020 loss": 0.8976,
+            "share of area flagged": 0.0008,
+            "alerts": 1094
           }
         },
         {
           "false alarm rate": 0.0003,
           "all alerts": {
             "2020 clearings found": 0.1034,
-            "share of alerts on 2020 loss": 0.055,
-            "share of area flagged": 0.0273,
-            "alerts": 39306
+            "share of alerts on 2020 loss": 0.0548,
+            "share of area flagged": 0.0274,
+            "alerts": 39449
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.0969,
-            "share of alerts on 2020 loss": 0.9455,
+            "share of alerts on 2020 loss": 0.9441,
             "share of area flagged": 0.0005,
-            "alerts": 715
+            "alerts": 716
           }
         }
       ]
@@ -668,43 +668,43 @@
             "2020 clearings found": 0.3951,
             "share of alerts on 2020 loss": 0.0778,
             "share of area flagged": 0.0877,
-            "alerts": 126349
+            "alerts": 126350
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.3925,
             "share of alerts on 2020 loss": 0.5082,
             "share of area flagged": 0.0072,
-            "alerts": 10312
+            "alerts": 10313
           }
         },
         {
           "false alarm rate": 0.003,
           "all alerts": {
             "2020 clearings found": 0.2337,
-            "share of alerts on 2020 loss": 0.0817,
-            "share of area flagged": 0.0428,
-            "alerts": 61581
+            "share of alerts on 2020 loss": 0.0801,
+            "share of area flagged": 0.0436,
+            "alerts": 62839
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.2327,
-            "share of alerts on 2020 loss": 0.6738,
-            "share of area flagged": 0.0029,
-            "alerts": 4227
+            "share of alerts on 2020 loss": 0.6693,
+            "share of area flagged": 0.003,
+            "alerts": 4255
           }
         },
         {
           "false alarm rate": 0.001,
           "all alerts": {
-            "2020 clearings found": 0.1245,
-            "share of alerts on 2020 loss": 0.0743,
-            "share of area flagged": 0.0231,
-            "alerts": 33235
+            "2020 clearings found": 0.1248,
+            "share of alerts on 2020 loss": 0.0742,
+            "share of area flagged": 0.0232,
+            "alerts": 33337
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.124,
+            "2020 clearings found": 0.1243,
             "share of alerts on 2020 loss": 0.7645,
             "share of area flagged": 0.0013,
-            "alerts": 1911
+            "alerts": 1915
           }
         },
         {
@@ -747,8 +747,8 @@
           "all alerts": {
             "2020 clearings found": 0.0851,
             "share of alerts on 2020 loss": 0.0514,
-            "share of area flagged": 0.0771,
-            "alerts": 111018
+            "share of area flagged": 0.0772,
+            "alerts": 111170
           },
           "forest mask, dropping cells open in winter": {
             "2020 clearings found": 0.0835,
@@ -760,31 +760,31 @@
         {
           "false alarm rate": 0.001,
           "all alerts": {
-            "2020 clearings found": 0.0338,
-            "share of alerts on 2020 loss": 0.0443,
-            "share of area flagged": 0.0344,
-            "alerts": 49497
+            "2020 clearings found": 0.0342,
+            "share of alerts on 2020 loss": 0.0438,
+            "share of area flagged": 0.0352,
+            "alerts": 50737
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.0329,
-            "share of alerts on 2020 loss": 0.7225,
+            "2020 clearings found": 0.0332,
+            "share of alerts on 2020 loss": 0.7203,
             "share of area flagged": 0.0008,
-            "alerts": 1189
+            "alerts": 1205
           }
         },
         {
           "false alarm rate": 0.0003,
           "all alerts": {
-            "2020 clearings found": 0.0108,
+            "2020 clearings found": 0.011,
             "share of alerts on 2020 loss": 0.0326,
-            "share of area flagged": 0.0165,
-            "alerts": 23744
+            "share of area flagged": 0.0167,
+            "alerts": 24046
           },
           "forest mask, dropping cells open in winter": {
-            "2020 clearings found": 0.0103,
-            "share of alerts on 2020 loss": 0.7203,
+            "2020 clearings found": 0.0105,
+            "share of alerts on 2020 loss": 0.7214,
             "share of area flagged": 0.0003,
-            "alerts": 379
+            "alerts": 384
           }
         }
       ]

@@ -172,8 +172,8 @@
         "open share": 0.155,
         "chance, stable forest": 0.0194,
         "n open": 1299,
-        "found, not open": 0.5555,
-        "found, open": 0.7883,
+        "found, not open": 0.5718,
+        "found, open": 0.7968,
         "open share, forest-cut-later": 0.0223,
         "open share, cut-2016-2018": 0.7688
       },
@@ -233,7 +233,7 @@
         "tree-cover": {
           "n": 9409,
           "share of cleared": 0.9698,
-          "found": 0.5976
+          "found": 0.6128
         },
         "shrubland": {
           "n": 0,
@@ -242,7 +242,7 @@
         "grassland": {
           "n": 281,
           "share of cleared": 0.029,
-          "found": 0.7616
+          "found": 0.7651
         },
         "cropland": {
           "n": 12,
@@ -257,17 +257,17 @@
         "1-4 cells": {
           "n": 918,
           "share of cleared": 0.0946,
-          "found": 0.3529
+          "found": 0.3649
         },
         "5-24 cells": {
           "n": 2554,
           "share of cleared": 0.2632,
-          "found": 0.5697
+          "found": 0.5834
         },
         "25-99 cells": {
           "n": 6230,
           "share of cleared": 0.6421,
-          "found": 0.653
+          "found": 0.6687
         },
         "100 cells and up": {
           "n": 0,
@@ -278,17 +278,17 @@
         "0.5-0.75": {
           "n": 1459,
           "share of cleared": 0.1504,
-          "found": 0.2084
+          "found": 0.2248
         },
         "0.75-0.95": {
           "n": 1799,
           "share of cleared": 0.1854,
-          "found": 0.4653
+          "found": 0.4808
         },
         "0.95 and up": {
           "n": 6444,
           "share of cleared": 0.6642,
-          "found": 0.7303
+          "found": 0.7446
         }
       },
       "tree cover 2020, still tree cover 2021": {
@@ -297,12 +297,12 @@
           "share": 0.9995
         },
         "loss, found": {
-          "n": 5623,
-          "share": 0.7816
+          "n": 5766,
+          "share": 0.7804
         },
         "loss, missed": {
-          "n": 3786,
-          "share": 0.8045
+          "n": 3643,
+          "share": 0.8073
         }
       }
     },
@@ -475,8 +475,8 @@
         "open share": 0.3667,
         "chance, stable forest": 0.0192,
         "n open": 4914,
-        "found, not open": 0.6047,
-        "found, open": 0.1245,
+        "found, not open": 0.6064,
+        "found, open": 0.1249,
         "open share, forest-cut-later": 0.0096,
         "open share, cut-2016-2018": 0.1018
       },
@@ -536,7 +536,7 @@
         "tree-cover": {
           "n": 9422,
           "share of cleared": 0.703,
-          "found": 0.4031
+          "found": 0.4045
         },
         "shrubland": {
           "n": 1,
@@ -545,39 +545,39 @@
         "grassland": {
           "n": 1740,
           "share of cleared": 0.1298,
-          "found": 0.2557
+          "found": 0.2563
         },
         "cropland": {
           "n": 2121,
           "share of cleared": 0.1583,
-          "found": 0.6681
+          "found": 0.6686
         },
         "other": {
           "n": 118,
           "share of cleared": 0.0088,
-          "found": 0.7203
+          "found": 0.7288
         }
       },
       "patch size": {
         "1-4 cells": {
           "n": 1730,
           "share of cleared": 0.1291,
-          "found": 0.4139
+          "found": 0.415
         },
         "5-24 cells": {
           "n": 1539,
           "share of cleared": 0.1148,
-          "found": 0.4639
+          "found": 0.4652
         },
         "25-99 cells": {
           "n": 1441,
           "share of cleared": 0.1075,
-          "found": 0.4573
+          "found": 0.458
         },
         "100 cells and up": {
           "n": 8692,
           "share of cleared": 0.6486,
-          "found": 0.4206
+          "found": 0.4219
         }
       },
       "loss share": {
@@ -589,12 +589,12 @@
         "0.75-0.95": {
           "n": 1910,
           "share of cleared": 0.1425,
-          "found": 0.401
+          "found": 0.4016
         },
         "0.95 and up": {
           "n": 10070,
           "share of cleared": 0.7514,
-          "found": 0.4651
+          "found": 0.4666
         }
       },
       "tree cover 2020, still tree cover 2021": {
@@ -603,12 +603,12 @@
           "share": 0.9994
         },
         "loss, found": {
-          "n": 3798,
-          "share": 0.8478
+          "n": 3811,
+          "share": 0.8475
         },
         "loss, missed": {
-          "n": 5624,
-          "share": 0.9122
+          "n": 5611,
+          "share": 0.9125
         }
       }
     },
@@ -928,8 +928,8 @@
         "open share": 0.051,
         "chance, stable forest": 0.0158,
         "n open": 509,
-        "found, not open": 0.8142,
-        "found, open": 0.442,
+        "found, not open": 0.8145,
+        "found, open": 0.444,
         "open share, forest-cut-later": 0.0047,
         "open share, cut-2016-2018": 0.5009
       },
@@ -989,7 +989,7 @@
         "tree-cover": {
           "n": 3903,
           "share of cleared": 0.391,
-          "found": 0.5386
+          "found": 0.5393
         },
         "shrubland": {
           "n": 3612,
@@ -999,7 +999,7 @@
         "grassland": {
           "n": 375,
           "share of cleared": 0.0376,
-          "found": 0.8933
+          "found": 0.896
         },
         "cropland": {
           "n": 2090,
@@ -1015,17 +1015,17 @@
         "1-4 cells": {
           "n": 1379,
           "share of cleared": 0.1381,
-          "found": 0.6374
+          "found": 0.6381
         },
         "5-24 cells": {
           "n": 2437,
           "share of cleared": 0.2441,
-          "found": 0.7932
+          "found": 0.7936
         },
         "25-99 cells": {
           "n": 3137,
           "share of cleared": 0.3143,
-          "found": 0.8597
+          "found": 0.8604
         },
         "100 cells and up": {
           "n": 3029,
@@ -1037,17 +1037,17 @@
         "0.5-0.75": {
           "n": 1306,
           "share of cleared": 0.1308,
-          "found": 0.5475
+          "found": 0.549
         },
         "0.75-0.95": {
           "n": 1773,
           "share of cleared": 0.1776,
-          "found": 0.7552
+          "found": 0.7558
         },
         "0.95 and up": {
           "n": 6903,
           "share of cleared": 0.6915,
-          "found": 0.8524
+          "found": 0.8525
         }
       },
       "tree cover 2020, still tree cover 2021": {
@@ -1056,12 +1056,12 @@
           "share": 0.9999
         },
         "loss, found": {
-          "n": 2102,
-          "share": 0.8321
+          "n": 2105,
+          "share": 0.8323
         },
         "loss, missed": {
-          "n": 1801,
-          "share": 0.7901
+          "n": 1798,
+          "share": 0.7898
         }
       }
     },
@@ -1081,8 +1081,8 @@
         "open share": 0.3562,
         "chance, stable forest": 0.0181,
         "n open": 4344,
-        "found, not open": 0.7518,
-        "found, open": 0.7509,
+        "found, not open": 0.7527,
+        "found, open": 0.7523,
         "open share, forest-cut-later": 0.0018,
         "open share, cut-2016-2018": 0.757
       },
@@ -1142,7 +1142,7 @@
         "tree-cover": {
           "n": 6536,
           "share of cleared": 0.536,
-          "found": 0.6307
+          "found": 0.6317
         },
         "shrubland": {
           "n": 0,
@@ -1160,7 +1160,7 @@
         "other": {
           "n": 3154,
           "share of cleared": 0.2587,
-          "found": 0.8928
+          "found": 0.8947
         }
       },
       "patch size": {
@@ -1172,34 +1172,34 @@
         "5-24 cells": {
           "n": 1440,
           "share of cleared": 0.1181,
-          "found": 0.5875
+          "found": 0.5882
         },
         "25-99 cells": {
           "n": 4985,
           "share of cleared": 0.4088,
-          "found": 0.7723
+          "found": 0.7725
         },
         "100 cells and up": {
           "n": 5472,
           "share of cleared": 0.4487,
-          "found": 0.7939
+          "found": 0.7959
         }
       },
       "loss share": {
         "0.5-0.75": {
           "n": 1850,
           "share of cleared": 0.1517,
-          "found": 0.3135
+          "found": 0.3146
         },
         "0.75-0.95": {
           "n": 2446,
           "share of cleared": 0.2006,
-          "found": 0.576
+          "found": 0.5765
         },
         "0.95 and up": {
           "n": 7898,
           "share of cleared": 0.6477,
-          "found": 0.9085
+          "found": 0.9097
         }
       },
       "tree cover 2020, still tree cover 2021": {
@@ -1208,12 +1208,12 @@
           "share": 0.9996
         },
         "loss, found": {
-          "n": 4122,
-          "share": 0.3935
+          "n": 4129,
+          "share": 0.3938
         },
         "loss, missed": {
-          "n": 2414,
-          "share": 0.867
+          "n": 2407,
+          "share": 0.8679
         }
       }
     },

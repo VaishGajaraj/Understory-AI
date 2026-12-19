@@ -46,17 +46,17 @@
         "ring at 95 %": 0.4942
       },
       "east": {
-        "none": 0.5948,
+        "none": 0.6027,
         "patch of 4": 0.6075,
         "ring at 95 %": 0.4361
       },
       "chosen on west, scored on east": {
         "chosen": "patch of 4",
         "best here": "patch of 4",
-        "loss area found, none": 0.5948,
+        "loss area found, none": 0.6027,
         "loss area found, chosen": 0.6075,
         "loss area found, best": 0.6075,
-        "gain over none": 0.0127
+        "gain over none": 0.0048
       },
       "chosen on east, scored on west": {
         "chosen": "patch of 4",
@@ -133,17 +133,17 @@
         "ring at 95 %": 0.449
       },
       "east": {
-        "none": 0.5478,
+        "none": 0.5477,
         "patch of 4": 0.6238,
         "ring at 95 %": 0.6084
       },
       "chosen on west, scored on east": {
         "chosen": "ring at 95 %",
         "best here": "patch of 4",
-        "loss area found, none": 0.5478,
+        "loss area found, none": 0.5477,
         "loss area found, chosen": 0.6084,
         "loss area found, best": 0.6238,
-        "gain over none": 0.0606
+        "gain over none": 0.0607
       },
       "chosen on east, scored on west": {
         "chosen": "patch of 4",
@@ -191,17 +191,17 @@
         "ring at 95 %": 0.6844
       },
       "east": {
-        "none": 0.8258,
+        "none": 0.8256,
         "patch of 4": 0.8338,
         "ring at 95 %": 0.8169
       },
       "chosen on west, scored on east": {
         "chosen": "ring at 95 %",
         "best here": "patch of 4",
-        "loss area found, none": 0.8258,
+        "loss area found, none": 0.8256,
         "loss area found, chosen": 0.8169,
         "loss area found, best": 0.8338,
-        "gain over none": -0.0089
+        "gain over none": -0.0087
       },
       "chosen on east, scored on west": {
         "chosen": "patch of 4",
@@ -249,25 +249,25 @@
         "ring at 95 %": 0.3119
       },
       "east": {
-        "none": 0.3564,
+        "none": 0.3703,
         "patch of 4": 0.3605,
         "ring at 95 %": 0.2611
       },
       "chosen on west, scored on east": {
         "chosen": "patch of 4",
-        "best here": "patch of 4",
-        "loss area found, none": 0.3564,
+        "best here": "none",
+        "loss area found, none": 0.3703,
         "loss area found, chosen": 0.3605,
-        "loss area found, best": 0.3605,
-        "gain over none": 0.0041
+        "loss area found, best": 0.3703,
+        "gain over none": -0.0098
       },
       "chosen on east, scored on west": {
-        "chosen": "patch of 4",
+        "chosen": "none",
         "best here": "patch of 4",
         "loss area found, none": 0.3524,
-        "loss area found, chosen": 0.3579,
+        "loss area found, chosen": 0.3524,
         "loss area found, best": 0.3579,
-        "gain over none": 0.0055
+        "gain over none": 0.0
       }
     },
     {
@@ -278,17 +278,17 @@
         "ring at 95 %": 0.3021
       },
       "east": {
-        "none": 0.3338,
+        "none": 0.3377,
         "patch of 4": 0.391,
         "ring at 95 %": 0.3932
       },
       "chosen on west, scored on east": {
         "chosen": "patch of 4",
         "best here": "ring at 95 %",
-        "loss area found, none": 0.3338,
+        "loss area found, none": 0.3377,
         "loss area found, chosen": 0.391,
         "loss area found, best": 0.3932,
-        "gain over none": 0.0572
+        "gain over none": 0.0533
       },
       "chosen on east, scored on west": {
         "chosen": "ring at 95 %",
@@ -331,30 +331,30 @@
     {
       "site": "guatemala-peten",
       "west": {
-        "none": 0.1461,
+        "none": 0.1465,
         "patch of 4": 0.1393,
         "ring at 95 %": 0.1052
       },
       "east": {
-        "none": 0.23,
+        "none": 0.2302,
         "patch of 4": 0.2613,
         "ring at 95 %": 0.2422
       },
       "chosen on west, scored on east": {
         "chosen": "none",
         "best here": "patch of 4",
-        "loss area found, none": 0.23,
-        "loss area found, chosen": 0.23,
+        "loss area found, none": 0.2302,
+        "loss area found, chosen": 0.2302,
         "loss area found, best": 0.2613,
         "gain over none": 0.0
       },
       "chosen on east, scored on west": {
         "chosen": "patch of 4",
         "best here": "none",
-        "loss area found, none": 0.1461,
+        "loss area found, none": 0.1465,
         "loss area found, chosen": 0.1393,
-        "loss area found, best": 0.1461,
-        "gain over none": -0.0068
+        "loss area found, best": 0.1465,
+        "gain over none": -0.0072
       }
     }
   ],
