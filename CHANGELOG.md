@@ -7,6 +7,18 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Viewer review fixes (alerts and report screens).** The Report tab now
+  shows when the run happened, from the report's own `run.generated_at`
+  (converted to UTC), with the file date only as a fallback, and refuses a
+  report schema version it does not read. Loading now checks GeoJSON shapes
+  all the way down, real calendar dates (no 30 February), and duplicate
+  detection, alert and label ids, so bad input is a named error instead of a
+  blank page or a dot at NaN. Empty geometries stay loadable, as the Python
+  matcher scores them, and are left off the map. Synthetic runs no longer
+  print "No kill condition met"; each synthetic criterion shows the verdict
+  the scaffolding would have given. The queue no longer claims scores are
+  calibrated, and `?report=`, `?alerts=`, `?labels=` and `?aoi=` must be
+  paths on the viewer's own server.
 - **Code review fixes (later-year checks and shared caches).** A review of
   `later_clearing`, `hidden_alerts`, `false_alarm_looks` and `s2_cloud`
   found latent bugs, now fixed. The two 2021 Sentinel-2 caches are read

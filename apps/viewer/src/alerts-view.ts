@@ -126,7 +126,8 @@ export function renderInspector(row: TriageRow | null, tolerances: MatchingToler
         <span class="pill ${row.status}">${row.status}</span>
       </div>
       <div class="inspector-coords">
-        ${fixed(lat, 3)}°, ${fixed(lon, 3)}° · first seen ${isoDate(d.firstSeen)} · last
+        ${Number.isFinite(lat) && Number.isFinite(lon) ? `${fixed(lat, 3)}°, ${fixed(lon, 3)}°` : 'empty geometry, no location'}
+        · first seen ${isoDate(d.firstSeen)} · last
         ${isoDate(d.lastSeen)}
       </div>
     </div>

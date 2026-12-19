@@ -13,7 +13,8 @@ import {
   siblingPath,
   sourcesFromQuery,
 } from './data'
-import { runWhen } from './report-view'
+import { renderReport, runWhen } from './report-view'
+import { centroid } from './triage'
 
 /**
  * Shaped after a real `make toy-bench` run (benchmarks/toy/reports/toy.json):
@@ -554,10 +555,17 @@ describe('report run block', () => {
     ).toThrow(/report_schema_version is "3"/)
   })
 
-  test('a malformed run time is refused', () => {
-    expect(() =>
-      parseReport({ ...toyReport(), run: { ...run, generated_at: 'yesterday' } }, 'toy.json'),
-    ).toThrow(/not an ISO timestamp/)
+  test('a run time that is not ISO with a zone is refused', () => {
+    for (const bad of [
+      'yesterday',
+      '12/19/2026',
+      'Sat, 19 Dec 2026 10:00:00 GMT',
+      '2026-12-19T10:00:00',
+    ]) {
+      expect(() =>
+        parseReport({ ...toyReport(), run: { ...run, generated_at: bad } }, 'toy.json'),
+      ).toThrow(/not an ISO timestamp with a time zone/)
+    }
   })
 
   test('the page names the run time first, then the file date, then says unknown', () => {
@@ -566,6 +574,14 @@ describe('report run block', () => {
     } as unknown as Parameters<typeof runWhen>[0]
     const withRun = { ...base, report: parseReport({ ...toyReport(), run }, 'toy.json') }
     expect(runWhen(withRun)).toBe('run 2026-12-16 01:13:38 UTC')
+    const offset = {
+      ...base,
+      report: parseReport(
+        { ...toyReport(), run: { ...run, generated_at: '2026-12-19T10:00:00-05:00' } },
+        'toy.json',
+      ),
+    }
+    expect(runWhen(offset)).toBe('run 2026-12-19 15:00:00 UTC')
     const noRun = { ...base, report: parseReport(toyReport(), 'toy.json') }
     expect(runWhen(noRun)).toBe('report file dated Tue, 21 Jul 2026 01:12:00 GMT')
     expect(runWhen({ ...noRun, reportLastModified: null })).toBe('run time not recorded')
@@ -580,10 +596,19 @@ describe('geometry, dates and ids are checked before anything draws', () => {
     return raw
   }
 
-  test('an empty polygon is refused instead of drawing at NaN', () => {
+  test('an empty geometry is kept, as the Python matcher keeps it, with no centroid', () => {
+    const report = parseReport(
+      withDetection({ geometry: { type: 'MultiPolygon', coordinates: [] } }),
+      'r.json',
+    )
+    const [detection] = report.detections
+    expect(detection && centroid(detection.geometry).every(Number.isNaN)).toBe(true)
     expect(() =>
-      parseReport(withDetection({ geometry: { type: 'Polygon', coordinates: [] } }), 'r.json'),
-    ).toThrow(/detections\[0\]\.geometry\.coordinates must be a non-empty array/)
+      parseReport(withDetection({ geometry: { type: 'Polygon', coordinates: [[]] } }), 'r.json'),
+    ).toThrow(/coordinates\[0\] must be a non-empty array/)
+    expect(() =>
+      parseReport(withDetection({ geometry: { type: 'Point', coordinates: [] } }), 'r.json'),
+    ).toThrow(/must be a position/)
   })
 
   test('a mis-nested polygon is refused with the bad position path', () => {
@@ -608,10 +633,10 @@ describe('geometry, dates and ids are checked before anything draws', () => {
     expect(good.detections).toHaveLength(1)
     expect(() =>
       parseReport(
-        withDetection({ geometry: { type: 'GeometryCollection', geometries: [] } }),
+        withDetection({ geometry: { type: 'GeometryCollection', geometries: {} } }),
         'r.json',
       ),
-    ).toThrow(/geometries must be a non-empty array/)
+    ).toThrow(/geometries must be an array/)
     expect(() =>
       parseReport(
         withDetection({
@@ -629,9 +654,12 @@ describe('geometry, dates and ids are checked before anything draws', () => {
     expect(() => parseReport(withDetection({ first_seen: '23/02/2026' }), 'r.json')).toThrow(
       /detections\[0\]\.first_seen is "23\/02\/2026", not an ISO date/,
     )
-    expect(() => parseReport(withDetection({ last_seen: '2026-02-31x' }), 'r.json')).toThrow(
-      DataError,
-    )
+    for (const bad of ['2026-02-30', '2026-04-31T00:00:00', '2020-03-15Tgarbage', '2026-1-05']) {
+      expect(() => parseReport(withDetection({ last_seen: bad }), 'r.json')).toThrow(DataError)
+    }
+    for (const good of ['2024-02-29', '2026-02-23T00:00:00', '2026-02-23T00:00:00.5+01:00']) {
+      expect(parseReport(withDetection({ last_seen: good }), 'r.json').detections).toHaveLength(1)
+    }
     const labels = toyLabels() as { features: { properties: Record<string, unknown> }[] }
     const first = labels.features[0]
     if (first) first.properties.optical_alert_date = 'March'
@@ -672,8 +700,13 @@ describe('geometry, dates and ids are checked before anything draws', () => {
     const report = parseReport(raw, 'r.json')
     expect(report.killCriteria.criteria[0]?.scaffoldStatus).toBe('PASS')
     expect(report.killCriteria.criteria[1]?.scaffoldStatus).toBeNull()
-    if (first) first.scaffold_status = 'MAYBE'
-    expect(() => parseReport(raw, 'r.json')).toThrow(/scaffold_status is "MAYBE"/)
+    if (first) first.scaffold_status = 'SYNTHETIC'
+    expect(() => parseReport(raw, 'r.json')).toThrow(/scaffold_status is "SYNTHETIC"/)
+    if (first) {
+      first.status = 'PASS'
+      first.scaffold_status = 'FAIL'
+    }
+    expect(() => parseReport(raw, 'r.json')).toThrow(/belongs only on SYNTHETIC/)
   })
 })
 
@@ -706,5 +739,32 @@ describe('sources stay on this server', () => {
       )
     }
     expect(sameOriginPath('/a.json', origin)).toBe('/a.json')
+  })
+})
+
+describe('report verdict wording', () => {
+  function loadedFrom(raw: Record<string, unknown>) {
+    return {
+      report: parseReport(raw, 'r.json'),
+      reportLastModified: null,
+      resolved: { report: 'r.json', alerts: 'a.geojson', labels: 'l.geojson', aoi: null },
+    } as unknown as Parameters<typeof renderReport>[0]
+  }
+
+  test('a synthetic run makes no pass-like claim in the verdict note', () => {
+    const text = String(renderReport(loadedFrom(toyReport())))
+    expect(text).not.toContain('No kill condition met')
+    expect(text).toContain('NONE (SYNTHETIC DATA)')
+  })
+
+  test('real-data counts use the right plural', () => {
+    const raw = toyReport()
+    const kill = raw.kill_criteria as { criteria: Record<string, unknown>[]; synthetic: boolean }
+    kill.synthetic = false
+    for (const c of kill.criteria) c.status = 'FAIL'
+    expect(String(renderReport(loadedFrom(raw)))).toContain('2 kill conditions met')
+    const [first] = kill.criteria
+    if (first) first.status = 'PASS'
+    expect(String(renderReport(loadedFrom(raw)))).toContain('1 kill condition met')
   })
 })

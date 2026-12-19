@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import { DataError } from './data'
+import { sameOriginPath } from './data'
 import {
   STATUS_ORDER,
   nextStep,
@@ -13,7 +14,7 @@ import {
   toneCounts,
   toneOf,
 } from './plot-screen'
-import { sameOriginPath, screenSummary } from './screen-app'
+import { screenSummary } from './screen-app'
 import { plotFeatures, screenBounds } from './screen-map'
 
 // Shape-only test objects in the screener's output format (no real plots).

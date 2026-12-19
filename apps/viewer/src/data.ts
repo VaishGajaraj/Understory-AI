@@ -253,8 +253,10 @@ function parseRun(
     )
   }
   const generatedAt = optionalStr(run.generated_at, source, 'run.generated_at') ?? null
-  if (generatedAt !== null && Number.isNaN(Date.parse(generatedAt))) {
-    throw new DataError(`${source}: run.generated_at is "${generatedAt}", not an ISO timestamp`)
+  if (generatedAt !== null && !ISO_TIMESTAMP.test(generatedAt)) {
+    throw new DataError(
+      `${source}: run.generated_at is "${generatedAt}", not an ISO timestamp with a time zone`,
+    )
   }
   return { generatedAt, schemaVersion }
 }
@@ -339,7 +341,7 @@ function parseKillCriteria(json: unknown, source: string): KillCriteriaVerdict {
       observed: str(c, 'observed', source, path),
       status: status as KillCriterionStatus,
       note: typeof c.note === 'string' ? c.note : '',
-      scaffoldStatus: parseScaffoldStatus(c.scaffold_status, source, path),
+      scaffoldStatus: parseScaffoldStatus(c.scaffold_status, status, source, path),
     }
   })
   // kill_criteria.KillCriteriaVerdict.alive is a @property, not a serialised
@@ -351,19 +353,28 @@ function parseKillCriteria(json: unknown, source: string): KillCriteriaVerdict {
   }
 }
 
+const SCAFFOLD_STATUSES: KillCriterionStatus[] = ['PASS', 'FAIL', 'INSUFFICIENT_DATA']
+
 /**
  * kill_criteria.KillCriterion.scaffold_status: on synthetic data the status is
  * SYNTHETIC and the verdict the scaffolding would have given is kept here.
+ * kill_criteria.py sets it only then, so it is refused anywhere else.
  */
 function parseScaffoldStatus(
   value: unknown,
+  status: string,
   source: string,
   path: string,
 ): KillCriterionStatus | null {
   if (value === undefined || value === null) return null
-  if (typeof value !== 'string' || !(KILL_STATUSES as string[]).includes(value)) {
+  if (status !== 'SYNTHETIC') {
     throw new DataError(
-      `${source}: ${path}.scaffold_status is "${String(value)}", not one of ${KILL_STATUSES}`,
+      `${source}: ${path}.scaffold_status is set on a ${status} criterion; it belongs only on SYNTHETIC ones`,
+    )
+  }
+  if (typeof value !== 'string' || !(SCAFFOLD_STATUSES as string[]).includes(value)) {
+    throw new DataError(
+      `${source}: ${path}.scaffold_status is "${String(value)}", not one of ${SCAFFOLD_STATUSES}`,
     )
   }
   return value as KillCriterionStatus
@@ -706,9 +717,11 @@ const POSITION_DEPTH: Record<string, number> = {
 }
 
 /**
- * A GeoJSON geometry, checked all the way down. An empty geometry has no
- * centroid (it would come back NaN and crash the map), and a mis-nested one
- * draws nothing with no error, so both are refused here with their path.
+ * A GeoJSON geometry, checked all the way down: a mis-nested one draws nothing
+ * with no error, so it is refused here with its path. An empty geometry
+ * (`coordinates: []`, or a collection with no parts) is valid GeoJSON and the
+ * Python matcher scores it, so it is kept: triage gives it no centroid and the
+ * map leaves it off rather than drawing it at NaN.
  */
 function geometry(json: unknown, source: string, path: string): Geometry {
   const obj = asObject(json, source, path)
@@ -717,8 +730,8 @@ function geometry(json: unknown, source: string, path: string): Geometry {
   }
   if (obj.type === 'GeometryCollection') {
     const parts = obj.geometries
-    if (!Array.isArray(parts) || parts.length === 0) {
-      throw new DataError(`${source}: ${path}.geometries must be a non-empty array`)
+    if (!Array.isArray(parts)) {
+      throw new DataError(`${source}: ${path}.geometries must be an array`)
     }
     parts.forEach((part, i) => {
       geometry(part, source, `${path}.geometries[${i}]`)
@@ -729,7 +742,10 @@ function geometry(json: unknown, source: string, path: string): Geometry {
   if (depth === undefined) {
     throw new DataError(`${source}: ${path}.type is "${obj.type}", not a GeoJSON geometry type`)
   }
-  checkPositions(obj.coordinates, depth, source, `${path}.coordinates`)
+  const coordinates = obj.coordinates
+  if (!(depth > 0 && Array.isArray(coordinates) && coordinates.length === 0)) {
+    checkPositions(coordinates, depth, source, `${path}.coordinates`)
+  }
   return obj as unknown as Geometry
 }
 
@@ -766,10 +782,16 @@ function assertUniqueIds(ids: string[], source: string, path: string): void {
   }
 }
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:$|T)/
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/
 
-function isIsoDate(value: string): boolean {
-  return ISO_DATE.test(value) && !Number.isNaN(Date.parse(`${value.slice(0, 10)}T00:00:00Z`))
+/** An ISO datetime that names its zone, so it can be shown in UTC without guessing. */
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/
+
+/** A real calendar date (no 30 February), optionally with a time. */
+export function isIsoDate(value: string): boolean {
+  if (!ISO_DATE.test(value)) return false
+  const day = new Date(`${value.slice(0, 10)}T00:00:00Z`)
+  return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === value.slice(0, 10)
 }
 
 /** A required ISO date or datetime. A malformed one is refused here, with its path. */

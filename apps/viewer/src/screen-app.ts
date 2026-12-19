@@ -16,14 +16,10 @@ import {
 } from './plot-screen'
 import { type ScreenMap, createScreenMap } from './screen-map'
 
-/**
- * Only a path on this server: the viewer serves the repository's own output,
- * and a screen file from elsewhere could carry links the reviewer did not expect.
- */
-export { sameOriginPath }
-
 export async function bootstrapScreen(root: HTMLElement, requested: string): Promise<void> {
   let screen: PlotScreen
+  // Only a path on this server: a screen file from elsewhere could carry links
+  // the reviewer did not expect.
   const source = sameOriginPath(requested, window.location.origin)
   if (!source) {
     setHtml(root, screenFatal(new DataError('?screen= must be a path on this server'), requested))

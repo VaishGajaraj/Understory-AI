@@ -48,14 +48,16 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
   const verdict = report.killCriteria
   const failed = verdict.criteria.filter((c) => c.status === 'FAIL').length
   const unknown = verdict.criteria.filter((c) => c.status === 'INSUFFICIENT_DATA').length
-  const notes = [
-    failed === 0
-      ? 'No kill condition met'
-      : `${failed} kill ${failed === 1 ? 'condition' : 'conditions'} met`,
-    unknown
-      ? `${unknown} ${unknown === 1 ? 'criterion lacks' : 'criteria lack'} data — unknown is not dead`
-      : null,
-  ].filter(Boolean)
+  const notes = verdict.synthetic
+    ? []
+    : [
+        failed === 0
+          ? 'No kill condition met'
+          : `${failed} kill ${failed === 1 ? 'condition' : 'conditions'} met`,
+        unknown
+          ? `${unknown} ${unknown === 1 ? 'criterion lacks' : 'criteria lack'} data — unknown is not dead`
+          : null,
+      ].filter(Boolean)
   return html`
     <div class="verdict ${verdict.alive ? '' : 'is-dead'}">
       <div class="verdict-dot"></div>
@@ -70,8 +72,7 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
           }
         </div>
         <div class="verdict-note">
-          ${notes.join(' · ')}.
-          ${
+          ${notes.length ? `${notes.join(' · ')}. ` : ''}          ${
             verdict.synthetic
               ? 'Synthetic benchmark: it cannot pass or fail a kill criterion; it only tests the scaffolding. '
               : ''
@@ -92,7 +93,10 @@ function renderVerdict(loaded: LoadedBenchmark): Raw {
 /** When the run happened: the report's own timestamp, else the file's date. */
 export function runWhen(loaded: LoadedBenchmark): string {
   const { generatedAt } = loaded.report
-  if (generatedAt) return `run ${generatedAt.replace('T', ' ').slice(0, 19)} UTC`
+  if (generatedAt) {
+    // parseRun only lets through timestamps that name their zone, so this is exact.
+    return `run ${new Date(generatedAt).toISOString().replace('T', ' ').slice(0, 19)} UTC`
+  }
   if (loaded.reportLastModified) return `report file dated ${loaded.reportLastModified}`
   return 'run time not recorded'
 }
