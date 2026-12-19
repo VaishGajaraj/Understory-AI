@@ -15,6 +15,7 @@ the false alarms by what Hansen later records on the cell:
 - cut in 2021, first flagged in the fall: the dating lag;
 - cut in 2021, first flagged in spring or summer;
 - cut in 2022-2023;
+- cut only when 2021 and 2022-2023 are added together;
 - partly lost in 2021-2023 (over 5 % of the cell but under half);
 - no loss through 2023.
 
@@ -108,8 +109,10 @@ def lag_score(
             "false alarms, times the target": round(year_end / rate, 3),
             # Under the lag rule the lagged alarms are hits, so their cells
             # leave the negatives as well as the false alarms.
-            "with the lag rule, times the target": round(
-                (n_alarms - lagged) / (n_standing - lagged) / rate, 3
+            "with the lag rule, times the target": (
+                round((n_alarms - lagged) / (n_standing - lagged) / rate, 3)
+                if n_standing > lagged
+                else None
             ),
             "hits added per 100": round(100 * lagged / hits, 2) if hits else None,
         }
@@ -160,6 +163,73 @@ def site_dating_lag(site: Site) -> dict[str, Any]:
     return out
 
 
+# Whitepaper section 4.49's table, written from dating-lag.json by render_table.
+TABLE_START = "<!-- dating-lag-table:start -->"
+TABLE_END = "<!-- dating-lag-table:end -->"
+PLACES = {
+    "amazon-para": "Pará, Brazil",
+    "oregon-coast-range": "Oregon Coast Range",
+    "eastern-woodland": "Virginia",
+    "sumatra-riau": "Riau, Sumatra",
+    "central-kalimantan": "Central Kalimantan",
+    "congo-basin": "Congo basin, DR Congo",
+    "bolivia-chiquitania": "Chiquitania, Bolivia",
+    "alberta-boreal": "Alberta, boreal",
+    "sweden-boreal": "Sweden, boreal",
+    "georgia-pine": "Georgia, pine",
+    "honduras-moskitia": "Mosquitia, Honduras",
+    "guatemala-peten": "Petén, Guatemala",
+}
+OTHER_LATER = (
+    "cut next year, first flagged earlier",
+    "cut two or three years on",
+    "cut by 2023, split across years",
+    "partly lost later",
+)
+
+
+def _share(value: float) -> str:
+    if value == 0:
+        return "0 %"
+    return f"{value * 100:.1f} %" if value * 100 < 1 else f"{value * 100:.0f} %"
+
+
+def render_table(rows: list[dict[str, Any]]) -> str:
+    """Section 4.49's table, in the whitepaper's site order, from the result rows."""
+    lines = [
+        "| Site | False alarms at 1 %, year-end → with the rule | The same at 0.1 % "
+        "| At 0.1 %: fall alerts on 2021 loss | Other later loss | No loss through 2023 "
+        "| Hits added per 100, at 0.1 % |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    by_site = {r["site"]: r for r in rows if "rates" in r}
+    for name in [n for n in PLACES if n in by_site]:
+        rates = {r["false alarm rate"]: r for r in by_site[name]["rates"]}
+        loose, strict = rates[0.01], rates[0.001]
+
+        def times(r: dict[str, Any]) -> str:
+            with_rule = r["with the lag rule, times the target"]
+            rule = "–" if with_rule is None else f"{with_rule:.2f}×"
+            return f"{r['false alarms, times the target']:.2f}× → {rule}"
+
+        share = strict["share of false alarms"]
+        hits = strict["hits added per 100"]
+        lines.append(
+            f"| {PLACES[name]} | {times(loose)} | {times(strict)} "
+            f"| {_share(share['cut next year, first flagged in the fall'])} "
+            f"| {_share(sum(share[k] for k in OTHER_LATER))} "
+            f"| {_share(share['no loss through 2023'])} "
+            f"| {'–' if hits is None else f'{hits:.1f}'} |"
+        )
+    return "\n".join(lines)
+
+
+def replace_table(doc: str, table: str) -> str:
+    """Put ``table`` between the whitepaper's dating-lag markers."""
+    start, end = doc.index(TABLE_START) + len(TABLE_START), doc.index(TABLE_END)
+    return doc[:start] + "\n" + table + "\n" + doc[end:]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Score the 2020 watch against forest standing at the year's end, as a validator would."""
     import argparse
@@ -170,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(prog="understory-dating-lag", description=main.__doc__)
     parser.add_argument("--dir", type=Path, default=Path("results/public-coherence"))
+    parser.add_argument("--doc", type=Path, default=Path("docs/WHITEPAPER.md"))
     parser.add_argument(
         "--sites", nargs="*", help="run only these sites and keep the others from the last run"
     )
@@ -179,6 +250,14 @@ def main(argv: list[str] | None = None) -> int:
     kept = {}
     if args.sites and out.exists():
         kept = {s["site"]: s for s in json.loads(out.read_text())["sites"]}
+        # Rows from a run with other classes cannot be mixed with this one's.
+        for name, row in kept.items():
+            for rate in row.get("rates", []):
+                held = set(rate.get("share of false alarms", CLASSES))
+                if held != set(CLASSES):
+                    raise SystemExit(
+                        f"{name} in {out} was scored with other classes; rerun every site"
+                    )
     rows = []
     for row in summary["sites"]:
         if args.sites and row["site"] not in args.sites:
@@ -215,6 +294,9 @@ def main(argv: list[str] | None = None) -> int:
         + "\n"
     )
     print(f"wrote {out}")
+    if args.doc.exists():
+        args.doc.write_text(replace_table(args.doc.read_text(), render_table(rows)))
+        print(f"wrote the table in {args.doc}")
     return 0
 
 

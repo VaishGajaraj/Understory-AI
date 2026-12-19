@@ -13,11 +13,12 @@ changed was rerun from the public sources (GSSIC coherence, Hansen loss
 year), and its results file and write-up were brought in line.
 
 - **Clearing patches.** A patch's distance to earlier loss now ignores
-  the patch's own cells, which can carry up to 10 % loss from other years.
-  Large patches within 2 cells of earlier loss: 1,104 → 1,097 of 1,141;
-  more than 2 and up to 10 cells: 37 → 43; over 10 cells: 0 → 1 (Alberta).
-  Prediction (b) stays untestable at Petén and Mosquitia; (a) and (c)
-  are unchanged. `docs/CLEARING_PATCHES.md` is corrected.
+  that patch's own cells, which can carry up to 10 % loss from other
+  years; loss under a neighbouring patch still counts. Large patches
+  within 2 cells of earlier loss: 1,104 → 1,097 of 1,141; more than 2 and
+  up to 10 cells: 37 → 44; over 10 cells: still none. Prediction (b)
+  stays untestable at Petén and Mosquitia; (a) and (c) are unchanged.
+  `docs/CLEARING_PATCHES.md` is corrected.
 - **Later clearing.** Distance bands are renamed to say what they hold
   ("up to 2 cells", "over 2 to 10 cells"); cells with missing prior-loss
   values now count as lost for distance, as in the forest mask. Every
@@ -25,8 +26,12 @@ year), and its results file and write-up were brought in line.
 - **Dating lag.** Under the lag rule, the alerts it counts as hits now
   leave the negatives as well; a new class holds cells cut only when 2021
   and 2022-2023 are added together (at most 1.7 % of false alarms, inside
-  "other later loss"). One whitepaper cell moves: Pará at 1 % with the
-  rule, 1.26× → 1.27×. The figure is unchanged.
+  "other later loss"). Section 4.49's table is now written from
+  `dating-lag.json` by `understory-dating-lag` and checked by a test, not
+  kept by hand. Two cells move: Pará at 1 % with the rule, 1.26× → 1.27×
+  (the rerun), and Mosquitia's fall share at 0.1 %, "1 %" → "0.5 %" (the
+  hand-kept cell had rounded 0.55 % up, unlike its neighbours). The
+  figure is unchanged.
 - **Inputs.** All 14 coherence layers the repeat-interval study reports
   missing answer 404 on the archive, and every local Sentinel-2 cloud and
   scene cache holds every product the archive lists for its site, year

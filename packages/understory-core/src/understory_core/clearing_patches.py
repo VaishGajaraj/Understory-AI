@@ -68,16 +68,37 @@ def distance_name(lo: int, hi: int | None) -> str:
     return f"up to {hi} cells" if lo == 0 else f"over {lo} to {hi} cells"
 
 
-def earlier_loss_outside(prior: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    """2001-2019 loss shares for measuring a patch's distance to earlier clearing.
+def patch_distance(labels: np.ndarray, n: int, prior: np.ndarray, reach: int = 10) -> np.ndarray:
+    """Per cell, its patch's distance in cells to 2001-2019 loss outside that patch.
 
-    Missing values count as lost, as the watch's forest mask treats them.
-    Cells inside a 2020 patch count as no earlier loss: a 2020 clearing cell
-    may carry up to 10 % loss from other years, and counting that sliver
-    would put the patch at distance 0 from itself.
+    Missing prior-loss values count as lost, as the watch's forest mask
+    treats them. A patch's own cells are left out: a 2020 clearing cell may
+    carry up to 10 % loss from other years, and counting that sliver would
+    put the patch at distance 0 from itself. Loss under a neighbouring
+    patch still counts. Each patch is measured in a window ``reach`` + 1
+    cells past its edges, which holds every loss cell within ``reach``;
+    a patch with none there is beyond ``reach`` (infinity). Cells outside
+    every patch are infinity too: only patch values are read.
     """
-    out = np.nan_to_num(prior, nan=1.0)
-    return np.where(labels > 0, 0.0, out)
+    from scipy import ndimage
+
+    from understory_core.later_clearing import PRIOR_LOSS_SHARE
+
+    lossy = np.nan_to_num(prior, nan=1.0) > PRIOR_LOSS_SHARE
+    out = np.full(labels.shape, np.inf)
+    pad = reach + 1
+    for index, box in enumerate(ndimage.find_objects(labels, max_label=n), start=1):
+        if box is None:
+            continue
+        rows = slice(max(box[0].start - pad, 0), min(box[0].stop + pad, labels.shape[0]))
+        cols = slice(max(box[1].start - pad, 0), min(box[1].stop + pad, labels.shape[1]))
+        own = labels[rows, cols] == index
+        other = lossy[rows, cols] & ~own
+        if not other.any():
+            continue
+        nearest = ndimage.distance_transform_edt(~other)
+        out[rows, cols][own] = float(np.min(np.asarray(nearest)[own]))
+    return out
 
 
 def patches(cleared: np.ndarray) -> tuple[np.ndarray, int]:
@@ -198,7 +219,6 @@ def summarize(table: dict[str, np.ndarray]) -> dict[str, Any]:
 def site_clearing_patches(site: Site) -> dict[str, Any]:
     """Patch summary for one site."""
     from understory_core.confirm_watch import first_flag_season
-    from understory_core.later_clearing import distance_to_loss
     from understory_core.two_signal_sequential import site_signals
 
     data = site_signals(site)
@@ -209,7 +229,7 @@ def site_clearing_patches(site: Site) -> dict[str, Any]:
     # Whole 2020 clearings, before the watch's forest mask cuts them where they
     # cross earlier loss or radar no-data; detection is measured on watched cells.
     labels, n = patches(data["cleared-any"])
-    distance = distance_to_loss(earlier_loss_outside(data["prior"], labels))
+    distance = patch_distance(labels, n, data["prior"])
     table = patch_table(labels, n, first, data["cleared"], distance)
     return {"site": site.name, **summarize(table)}
 
@@ -221,10 +241,14 @@ def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for r in rows:
         big, single = r["by size"][large_name], r["by size"][size_name(1, 1)]
         big_found, single_found = big.get("share found"), single.get("share found")
-        # Gate on patches the watch covers: "share found" exists only for those.
-        enough = big.get("patches the watch covers", 0) >= 10
-        if enough and single_found is not None and big_found is not None:
-            a.append({"site": r["site"], "held": big_found >= 2 * single_found})
+        # The committed gate: at least 10 large patches. "share found" exists
+        # only where the watch covers some, so a site it covers none of is
+        # listed as untestable rather than crashing or dropping out.
+        if big["patches"] >= 10 and single_found is not None:
+            if big_found is None:
+                a.append({"site": r["site"], "held": None, "note": "the watch covers none"})
+            else:
+                a.append({"site": r["site"], "held": big_found >= 2 * single_found})
     b, c = [], []
     for r in rows:
         if r["site"] not in ("guatemala-peten", "honduras-moskitia"):

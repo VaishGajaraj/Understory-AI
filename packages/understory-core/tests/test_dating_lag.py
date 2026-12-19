@@ -58,3 +58,27 @@ def test_a_cell_cut_only_across_both_periods_is_its_own_class():
     assert CLASSES[out[0]] == "cut by 2023, split across years"
     assert CLASSES[out[1]] == "partly lost later"
     assert CLASSES[out[2]].startswith("cut next year")
+
+
+def test_the_lag_rule_rate_is_none_when_every_standing_cell_is_lagged():
+    from understory_core.dating_lag import CLASSES, lag_score
+
+    flagged = np.array([True, True, True])
+    classes = np.full(3, CLASSES.index("cut next year, first flagged in the fall"))
+    standing = np.array([True, True, True])
+    cleared = np.array([False, False, False])
+    out = lag_score(flagged, classes, standing, cleared, 0.01)
+    assert out["with the lag rule, times the target"] is None
+
+
+def test_whitepaper_table_matches_the_committed_results():
+    import json
+    from pathlib import Path
+
+    from understory_core.dating_lag import TABLE_END, TABLE_START, render_table
+
+    root = Path(__file__).resolve().parents[3]
+    rows = json.loads((root / "results/public-coherence/dating-lag.json").read_text())["sites"]
+    doc = (root / "docs/WHITEPAPER.md").read_text()
+    inside = doc[doc.index(TABLE_START) + len(TABLE_START) : doc.index(TABLE_END)].strip()
+    assert inside == render_table(rows)

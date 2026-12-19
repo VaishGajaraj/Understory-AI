@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from understory_core.clearing_patches import (
     check_prediction,
     distance_name,
@@ -158,15 +159,34 @@ def test_check_prediction_skips_groups_the_watch_does_not_cover():
         "20+ cell patches, first season flagged": {"found patches": 0},
     }
     out = check_prediction([row])
-    assert out["(a)"] == []
+    assert out["(a)"] == [
+        {"site": "guatemala-peten", "held": None, "note": "the watch covers none"}
+    ]
     assert out["(b)"][0]["held"] is None
 
 
-def test_a_patch_is_not_its_own_earlier_loss():
-    from understory_core.clearing_patches import earlier_loss_outside
+def test_a_patch_is_not_its_own_earlier_loss_but_a_neighbour_is():
+    from understory_core.clearing_patches import patch_distance
 
-    prior = np.array([[0.0, 0.07, 0.0], [0.0, 0.0, 0.0], [0.5, np.nan, 0.0]])
-    labels = np.array([[1, 1, 0], [1, 1, 0], [0, 0, 0]])
-    out = earlier_loss_outside(prior, labels)
-    assert out[0, 1] == 0.0, "the patch's own 7 % sliver is not earlier loss"
-    assert out[2, 0] == 0.5 and out[2, 1] == 1.0, "outside the patch, missing counts as lost"
+    labels = np.zeros((30, 30), int)
+    labels[5:8, 5:8] = 1  # patch 1, with a 7 % sliver of its own
+    labels[5:8, 12:15] = 2  # patch 2, 4 cells to the east, with real earlier loss
+    prior = np.zeros((30, 30))
+    prior[6, 6] = 0.07
+    prior[6, 13] = 0.5
+    out = patch_distance(labels, 2, prior)
+    # Patch 1's own sliver is ignored; its nearest loss is in patch 2.
+    assert out[6, 6] == pytest.approx(6.0)  # (6, 7) to (6, 13)
+    # Patch 2's own loss is ignored; patch 1's sliver (7 %) is earlier loss for it.
+    assert out[6, 13] == pytest.approx(6.0)  # (6, 12) to (6, 6)
+    assert np.isinf(out[0, 0]), "cells outside patches are not measured"
+
+
+def test_a_patch_far_from_any_loss_is_beyond_reach():
+    from understory_core.clearing_patches import patch_distance
+
+    labels = np.zeros((40, 40), int)
+    labels[2:4, 2:4] = 1
+    prior = np.zeros((40, 40))
+    prior[35, 35] = 0.9
+    assert np.isinf(patch_distance(labels, 1, prior)[2, 2])

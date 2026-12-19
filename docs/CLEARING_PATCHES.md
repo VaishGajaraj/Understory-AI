@@ -103,12 +103,12 @@ not a result.
 
 **Distance to earlier loss could not be tested.** Of 1,141 large patches
 across all twelve tiles, 1,097 (96.1 %) come within 2 cells (~180 m) of
-loss recorded in 2001–2019, 43 lie more than 2 and up to 10 cells away,
-and one (in Alberta) lies more than 10 cells away. Distance is measured
-to earlier loss outside the 2020 patches themselves: a 2020 clearing
-cell can carry up to 10 % loss from other years, and an earlier run
-counted that sliver, which put the patch at distance 0 from itself
-(1,104, 37 and none). The prediction about remote
+loss recorded in 2001–2019, 44 lie more than 2 and up to 10 cells away,
+and none lies more than 10 cells away. A patch's distance is measured to
+earlier loss outside that patch: a 2020 clearing cell can carry up to
+10 % loss from other years, and an earlier run counted the patch's own
+sliver, which put it at distance 0 from itself (1,104, 37 and none then).
+Loss under a neighbouring 2020 patch still counts. The prediction about remote
 patches could not be scored at Petén or Mosquitia, because fewer than
 five large patches there lie away from earlier loss. Part of this is
 geometry: a large patch has a long edge, so its nearest cell is close to

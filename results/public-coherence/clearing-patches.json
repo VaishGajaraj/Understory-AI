@@ -505,16 +505,14 @@
           "share of watched cells flagged": 0.3817
         },
         "over 2 to 10 cells": {
-          "patches": 10,
-          "patches the watch covers": 10,
-          "share found": 0.9,
-          "share of watched cells flagged": 0.5428
+          "patches": 11,
+          "patches the watch covers": 11,
+          "share found": 0.9091,
+          "share of watched cells flagged": 0.5328
         },
         "over 10 cells": {
-          "patches": 1,
-          "patches the watch covers": 1,
-          "share found": 1.0,
-          "share of watched cells flagged": 0.3902
+          "patches": 0,
+          "patches the watch covers": 0
         }
       },
       "20+ cell patches, first season flagged": {
