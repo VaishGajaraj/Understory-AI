@@ -24,6 +24,8 @@ from typing import Any
 
 import numpy as np
 
+from understory_core.thresholds import calibrate, flag
+
 RATES = (0.01, 0.001)
 # Block sides in ~90 m cells: about 1 km and 5 km.
 BLOCKS = {"1 km": 11, "5 km": 55}
@@ -100,7 +102,7 @@ def site_hotspots(site: Any) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, "stable forest cells": int(stable.sum()), "rates": []}
     for rate in RATES:
         threshold, found = recall_at_rate(score[cleared], score[stable], rate)
-        flagged = score > threshold
+        flagged = flag(score, threshold, calibrate(score[stable], rate)[1])
         out["rates"].append(
             {
                 "false alarm rate": rate,

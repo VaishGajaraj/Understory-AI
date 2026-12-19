@@ -33,6 +33,7 @@ from understory_core.alert_anatomy import categorize, read_loss_shares, site_inp
 from understory_core.harvest_age import auc
 from understory_core.miss_anatomy import FALSE_ALARM_RATE, MIN_GROUP_CELLS, WATCH, opened_early
 from understory_core.public_coherence import DETECTION_INTERVAL_DAYS, Site, read_worldcover
+from understory_core.thresholds import calibrate, flag
 from understory_core.two_signal_watch import BASELINE, GROWING
 
 SEASONS = (BASELINE, *GROWING)
@@ -135,9 +136,8 @@ def site_samples(site: Site) -> dict[str, Any]:
     parts = categorize(
         inputs["hansen"], inputs["masks"], read_loss_shares(site), read_worldcover(site)
     )
-    threshold = float(np.quantile(score[stable], 1 - FALSE_ALARM_RATE))
-    with np.errstate(invalid="ignore"):
-        alerts = valid & (score > threshold)
+    threshold, share = calibrate(score[stable], FALSE_ALARM_RATE)
+    alerts = valid & flag(score, threshold, share)
     new = parts["2020 clearing"] | parts["other 2020 loss"]
     old = np.zeros_like(new)
     for name in OLD_OPEN:

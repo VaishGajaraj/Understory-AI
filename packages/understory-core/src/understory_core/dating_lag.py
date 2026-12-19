@@ -38,6 +38,7 @@ from understory_core.later_clearing import (
     read_loss_share,
 )
 from understory_core.public_coherence import MIN_LOSS_FRACTION, MIN_TREECOVER_FOREST, Site
+from understory_core.thresholds import calibrate, flag, tie_draw
 
 RATES = (0.01, 0.001)
 NEXT = (21, 21)
@@ -149,9 +150,11 @@ def site_dating_lag(site: Site) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, "rates": []}
     for rate in RATES:
         threshold, found = recall_at_rate(score[cleared], score[stable], rate)
-        flagged = score > threshold
+        _, share = calibrate(score[stable], rate)
+        draw = tie_draw(score.shape, share)
+        flagged = flag(score, threshold, share, draw)
         classes = classify(
-            first_alert_season(ranks, threshold), cut_next, cut_later, any_later, cut_split
+            first_alert_season(ranks, threshold, draw), cut_next, cut_later, any_later, cut_split
         )
         out["rates"].append(
             {

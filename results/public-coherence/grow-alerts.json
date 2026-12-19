@@ -96,10 +96,10 @@
     {
       "site": "oregon-coast-range",
       "plain": {
-        "false alarms": 0.0098,
-        "2020 clearings found": 0.6027,
-        "loss area found": 0.5502,
-        "partly cleared loss flagged": 0.2992
+        "false alarms": 0.01,
+        "2020 clearings found": 0.6175,
+        "loss area found": 0.5641,
+        "partly cleared loss flagged": 0.3096
       },
       "grown": {
         "connected": {
@@ -255,9 +255,9 @@
       "site": "sumatra-riau",
       "plain": {
         "false alarms": 0.01,
-        "2020 clearings found": 0.4287,
-        "loss area found": 0.4638,
-        "partly cleared loss flagged": 0.2919
+        "2020 clearings found": 0.4299,
+        "loss area found": 0.4645,
+        "partly cleared loss flagged": 0.2921
       },
       "grown": {
         "connected": {
@@ -491,10 +491,10 @@
     {
       "site": "bolivia-chiquitania",
       "plain": {
-        "false alarms": 0.0098,
-        "2020 clearings found": 0.7952,
-        "loss area found": 0.7218,
-        "partly cleared loss flagged": 0.4486
+        "false alarms": 0.01,
+        "2020 clearings found": 0.7956,
+        "loss area found": 0.7225,
+        "partly cleared loss flagged": 0.4498
       },
       "grown": {
         "connected": {
@@ -570,10 +570,10 @@
     {
       "site": "alberta-boreal",
       "plain": {
-        "false alarms": 0.0099,
-        "2020 clearings found": 0.7515,
-        "loss area found": 0.7024,
-        "partly cleared loss flagged": 0.2322
+        "false alarms": 0.01,
+        "2020 clearings found": 0.7526,
+        "loss area found": 0.7035,
+        "partly cleared loss flagged": 0.2343
       },
       "grown": {
         "connected": {

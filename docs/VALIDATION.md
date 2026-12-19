@@ -5,6 +5,60 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 19, 2026, alert maps
+
+Scope: the twelve studies that draw alert maps. A map has to say yes or no
+for each cell. These maps flagged only cells strictly above the cut-off
+score, so cells exactly at the cut-off were never flagged, and the maps
+flagged a little less forest than the stated rate (as low as 0.85 of it,
+in the Congo basin at 0.3 %). Now a fixed random share of the tied cells
+is flagged, so each map flags the stated share of stable forest, give or
+take a few cells
+(`thresholds.flag`; the draw is seeded, so a map is the same every run).
+The five studies that set the cut-off with a different formula now use
+the shared one. In the patch-size study the no-filter baseline now uses
+the same rule; grouped maps still search for a cut-off at or just under
+the rate. Rerun from the public sources: alert anatomy, miss anatomy,
+patch filter, alert sorting, loss area, alert growing, clean-up choice,
+label-free choice, tile alert rates, later clearing, dating lag,
+false-alarm hotspots and hotspot cover, then the EUDR pilot report.
+
+- **Most changes are a point or less** (for example, Oregon's share of
+  2020 clearing found in section 4.27, 60 % → 62 %; Riau's share found
+  where the land was not already open, 60 % → 61 %).
+- **Patch size (section 4.24).** Oregon's gain from a 4-cell minimum,
+  +7 → +5 points, and from an 8-cell minimum, +9 → +7; Riau's 4-cell gain
+  +12 → +11. The conclusions hold.
+- **Clean-up choice (sections 4.29, 4.30).** Choosing the step on the
+  other half gains 3.9 points on average (was 4.1) and loses in 4 of 24
+  trials (was 3), each by a point or less. Sweden's east half now does
+  best with no step. The label-free rule gains 3.1 (was 3.2) and loses up
+  to 10.9 points in Sweden (was 9.5). One sentence was wrong before this
+  rerun: the 1.2-point average cost was over all 24 trials, not over the
+  trials where the choice differs; it now reads 2.1 points over the 14
+  trials where it differs.
+- **Forest mask (section 4.38).** In the Congo basin the share of alerts
+  on 2020 loss inside the mask at 0.1 % is 55 % (was 58 %), so it is now
+  7 points above section 4.37's figure, not 10.
+- **Dating lag (section 4.49).** The Congo basin's false alarms at 0.1 %,
+  0.89× → 1.02× the target: the old map under-flagged there. Riau 1.61 →
+  1.62 and 1.21 → 1.22.
+- **False-alarm hotspots (section 4.50).** At 0.1 %, the Congo basin's
+  false alarms fill more blocks (367 → 413 blocks hold half of them) and
+  the highest false-alarm count rises 999 → 1,148, because the old map
+  under-flagged there; Georgia 15 blocks at 2.1× → 14 at 2.4×; Petén 12 at
+  5.0× → 13 at 4.8×; the range of blocks, 8–74 → 8–75. Other cells move by
+  one block or 0.1×, some back to the values the previous entry moved.
+- **Found before this rerun and fixed.** Section 4.22's row for forest in
+  2000 with winter-open cells dropped said 7–40 % (Congo basin 96 %);
+  the data say 6–40 % (95 %).
+- **Wording fixed (section 4.51 and abstract finding 52).** The 4.51
+  bullet now names the Chiquitania (80 % → 82 % and 63 % → 67 %), which
+  "the other eight sites" left out; the abstract now says "the other ten
+  sites", which is the count its 2.5-point limit covers.
+- **EUDR pilot report.** Its table was regenerated: Oregon 55 % → 57 % and
+  Alberta 75 % → 74 % in the last column.
+
 ## December 19, 2026, tied thresholds
 
 Scope: the studies that set their 1 % threshold outside the shared
@@ -76,7 +130,7 @@ finding ranges.
   maps and false-alarm counts drop the tied share that their recall
   includes. Measured on these watch scores the rate falls short by at
   most 4 % of the target and recall by at most 0.04 points; they move
-  onto the shared rule in the next pass. The previous entry's list of
+  onto the shared rule in the next pass (done: see "alert maps" above). The previous entry's list of
   eight is otherwise done.
 
 ## December 19, 2026, threshold review

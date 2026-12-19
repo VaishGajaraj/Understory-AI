@@ -32,6 +32,7 @@ from understory_core.public_coherence import (
     MIN_TREECOVER_FOREST,
     Site,
 )
+from understory_core.thresholds import calibrate, flag
 
 BINS = (
     ("at least half", 0.5, 1.01),
@@ -70,9 +71,8 @@ def site_area(site: Site) -> dict[str, Any]:
     if "status" in inputs:
         return inputs
     score, stable, cleared, valid = (inputs[k] for k in ("score", "stable", "cleared", "valid"))
-    threshold = float(np.quantile(score[stable], 1 - FALSE_ALARM_RATE))
-    with np.errstate(invalid="ignore"):
-        flagged = valid & (score > threshold)
+    threshold, tie_share = calibrate(score[stable], FALSE_ALARM_RATE)
+    flagged = valid & flag(score, threshold, tie_share)
     share = inputs["hansen"]["cut-during-2020"]
     with np.errstate(invalid="ignore"):
         closed = inputs["hansen"]["treecover2000"] >= MIN_TREECOVER_FOREST

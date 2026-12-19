@@ -15,22 +15,22 @@
   ],
   "policies": {
     "label-free rule": {
-      "mean gain": 0.0323,
-      "worst": -0.0953,
+      "mean gain": 0.0313,
+      "worst": -0.1092,
       "halves losing over half a point": 5
     },
     "always the patch filter": {
-      "mean gain": 0.0272,
+      "mean gain": 0.0261,
       "worst": -0.045,
-      "halves losing over half a point": 4
+      "halves losing over half a point": 5
     },
     "always the ring": {
-      "mean gain": 0.0253,
-      "worst": -0.1587,
+      "mean gain": 0.0242,
+      "worst": -0.1666,
       "halves losing over half a point": 6
     },
     "best in hindsight": {
-      "mean gain": 0.0526,
+      "mean gain": 0.0519,
       "worst": 0.0,
       "halves losing over half a point": 0
     }
@@ -66,7 +66,7 @@
       "lone share": 0.077,
       "cut-off": 0.15,
       "step": "patch of 4",
-      "gain over none": 0.0127
+      "gain over none": 0.0048
     },
     {
       "site": "eastern-woodland",
@@ -114,7 +114,7 @@
       "lone share": 0.0854,
       "cut-off": 0.15,
       "step": "patch of 4",
-      "gain over none": 0.076
+      "gain over none": 0.0761
     },
     {
       "site": "congo-basin",
@@ -146,7 +146,7 @@
       "lone share": 0.0535,
       "cut-off": 0.15,
       "step": "patch of 4",
-      "gain over none": 0.008
+      "gain over none": 0.0082
     },
     {
       "site": "alberta-boreal",
@@ -178,7 +178,7 @@
       "lone share": 0.1094,
       "cut-off": 0.1,
       "step": "ring at 95 %",
-      "gain over none": -0.0953
+      "gain over none": -0.1092
     },
     {
       "site": "georgia-pine",
@@ -194,7 +194,7 @@
       "lone share": 0.1034,
       "cut-off": 0.15,
       "step": "patch of 4",
-      "gain over none": 0.0572
+      "gain over none": 0.0533
     },
     {
       "site": "honduras-moskitia",
@@ -218,7 +218,7 @@
       "lone share": 0.1474,
       "cut-off": 0.15,
       "step": "patch of 4",
-      "gain over none": -0.0068
+      "gain over none": -0.0072
     },
     {
       "site": "guatemala-peten",
@@ -226,7 +226,7 @@
       "lone share": 0.1015,
       "cut-off": 0.15,
       "step": "patch of 4",
-      "gain over none": 0.0313
+      "gain over none": 0.0311
     }
   ],
   "sources": {

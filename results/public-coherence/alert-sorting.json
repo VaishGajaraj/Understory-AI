@@ -42,48 +42,48 @@
       },
       "from the other sites": {
         "AUC, 2020 loss vs old open land": 0.877,
-        "share of alerts kept": 0.6378,
+        "share of alerts kept": 0.6385,
         "share of alerts on 2020 loss, before": 0.099,
-        "share of alerts on 2020 loss, kept": 0.1514,
-        "alerts on 2020 loss kept": 0.9753,
+        "share of alerts on 2020 loss, kept": 0.1513,
+        "alerts on 2020 loss kept": 0.9755,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.9178,
           "share of alerts on 2020 loss, winter rule": 0.1922,
-          "share of alerts on 2020 loss, fitted score": 0.2317
+          "share of alerts on 2020 loss, fitted score": 0.2314
         }
       }
     },
     {
       "site": "oregon-coast-range",
-      "alerts": 278794,
+      "alerts": 283813,
       "within the tile": {
-        "AUC, 2020 loss vs old open land": 0.8547,
-        "share of alerts kept": 0.3772,
-        "share of alerts on 2020 loss, before": 0.0217,
-        "share of alerts on 2020 loss, kept": 0.0504,
-        "alerts on 2020 loss kept": 0.8766,
+        "AUC, 2020 loss vs old open land": 0.8545,
+        "share of alerts kept": 0.3816,
+        "share of alerts on 2020 loss, before": 0.0219,
+        "share of alerts on 2020 loss, kept": 0.0505,
+        "alerts on 2020 loss kept": 0.8785,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.6028,
-          "share of alerts on 2020 loss, winter rule": 0.1334,
-          "share of alerts on 2020 loss, fitted score": 0.1256
+          "alerts on 2020 loss kept": 0.6073,
+          "share of alerts on 2020 loss, winter rule": 0.1319,
+          "share of alerts on 2020 loss, fitted score": 0.1252
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.849,
-        "share of alerts kept": 0.1948,
-        "share of alerts on 2020 loss, before": 0.0327,
-        "share of alerts on 2020 loss, kept": 0.1239,
-        "alerts on 2020 loss kept": 0.7383,
+        "AUC, 2020 loss vs old open land": 0.8497,
+        "share of alerts kept": 0.1995,
+        "share of alerts on 2020 loss, before": 0.033,
+        "share of alerts on 2020 loss, kept": 0.1229,
+        "alerts on 2020 loss kept": 0.7422,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.6299,
-          "share of alerts on 2020 loss, winter rule": 0.1632,
-          "share of alerts on 2020 loss, fitted score": 0.1941
+          "alerts on 2020 loss kept": 0.6349,
+          "share of alerts on 2020 loss, winter rule": 0.1623,
+          "share of alerts on 2020 loss, fitted score": 0.1929
         }
       }
     },
     {
       "site": "eastern-woodland",
-      "alerts": 113025,
+      "alerts": 113026,
       "within the tile": {
         "AUC, 2020 loss vs old open land": 0.958,
         "share of alerts kept": 0.3548,
@@ -98,42 +98,42 @@
       },
       "from the other sites": {
         "AUC, 2020 loss vs old open land": 0.9323,
-        "share of alerts kept": 0.2507,
+        "share of alerts kept": 0.2522,
         "share of alerts on 2020 loss, before": 0.1034,
-        "share of alerts on 2020 loss, kept": 0.3542,
-        "alerts on 2020 loss kept": 0.8584,
+        "share of alerts on 2020 loss, kept": 0.3527,
+        "alerts on 2020 loss kept": 0.8601,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.7146,
-          "share of alerts on 2020 loss, winter rule": 0.4141,
-          "share of alerts on 2020 loss, fitted score": 0.4484
+          "share of alerts on 2020 loss, winter rule": 0.414,
+          "share of alerts on 2020 loss, fitted score": 0.4483
         }
       }
     },
     {
       "site": "sumatra-riau",
-      "alerts": 146531,
+      "alerts": 146667,
       "within the tile": {
-        "AUC, 2020 loss vs old open land": 0.8271,
-        "share of alerts kept": 0.5484,
-        "share of alerts on 2020 loss, before": 0.1505,
-        "share of alerts on 2020 loss, kept": 0.2448,
-        "alerts on 2020 loss kept": 0.8917,
+        "AUC, 2020 loss vs old open land": 0.827,
+        "share of alerts kept": 0.5487,
+        "share of alerts on 2020 loss, before": 0.1506,
+        "share of alerts on 2020 loss, kept": 0.2446,
+        "alerts on 2020 loss kept": 0.8915,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.8524,
-          "share of alerts on 2020 loss, winter rule": 0.2102,
-          "share of alerts on 2020 loss, fitted score": 0.2763
+          "alerts on 2020 loss kept": 0.8522,
+          "share of alerts on 2020 loss, winter rule": 0.2103,
+          "share of alerts on 2020 loss, fitted score": 0.2762
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.6936,
-        "share of alerts kept": 0.4216,
-        "share of alerts on 2020 loss, before": 0.1363,
-        "share of alerts on 2020 loss, kept": 0.2181,
-        "alerts on 2020 loss kept": 0.6745,
+        "AUC, 2020 loss vs old open land": 0.6929,
+        "share of alerts kept": 0.4238,
+        "share of alerts on 2020 loss, before": 0.1364,
+        "share of alerts on 2020 loss, kept": 0.2177,
+        "alerts on 2020 loss kept": 0.6766,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.8329,
-          "share of alerts on 2020 loss, winter rule": 0.2314,
-          "share of alerts on 2020 loss, fitted score": 0.2148
+          "alerts on 2020 loss kept": 0.8327,
+          "share of alerts on 2020 loss, winter rule": 0.2316,
+          "share of alerts on 2020 loss, fitted score": 0.2145
         }
       }
     },
@@ -153,11 +153,11 @@
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.84,
-        "share of alerts kept": 0.3561,
+        "AUC, 2020 loss vs old open land": 0.8399,
+        "share of alerts kept": 0.3568,
         "share of alerts on 2020 loss, before": 0.1025,
-        "share of alerts on 2020 loss, kept": 0.2294,
-        "alerts on 2020 loss kept": 0.797,
+        "share of alerts on 2020 loss, kept": 0.229,
+        "alerts on 2020 loss kept": 0.7975,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.7129,
           "share of alerts on 2020 loss, winter rule": 0.3367,
@@ -182,76 +182,76 @@
       },
       "from the other sites": {
         "AUC, 2020 loss vs old open land": 0.5578,
-        "share of alerts kept": 0.9348,
+        "share of alerts kept": 0.9365,
         "share of alerts on 2020 loss, before": 0.3734,
-        "share of alerts on 2020 loss, kept": 0.3833,
-        "alerts on 2020 loss kept": 0.9595,
+        "share of alerts on 2020 loss, kept": 0.3832,
+        "alerts on 2020 loss kept": 0.9612,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.98,
           "share of alerts on 2020 loss, winter rule": 0.3803,
-          "share of alerts on 2020 loss, fitted score": 0.3817
+          "share of alerts on 2020 loss, fitted score": 0.382
         }
       }
     },
     {
       "site": "bolivia-chiquitania",
-      "alerts": 220864,
+      "alerts": 222405,
       "within the tile": {
-        "AUC, 2020 loss vs old open land": 0.8774,
-        "share of alerts kept": 0.2963,
-        "share of alerts on 2020 loss, before": 0.0759,
-        "share of alerts on 2020 loss, kept": 0.2105,
-        "alerts on 2020 loss kept": 0.822,
+        "AUC, 2020 loss vs old open land": 0.8765,
+        "share of alerts kept": 0.2993,
+        "share of alerts on 2020 loss, before": 0.0758,
+        "share of alerts on 2020 loss, kept": 0.2083,
+        "alerts on 2020 loss kept": 0.8228,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.8661,
+          "alerts on 2020 loss kept": 0.8656,
           "share of alerts on 2020 loss, winter rule": 0.2165,
-          "share of alerts on 2020 loss, fitted score": 0.1831
+          "share of alerts on 2020 loss, fitted score": 0.1821
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.9106,
-        "share of alerts kept": 0.5481,
-        "share of alerts on 2020 loss, before": 0.081,
-        "share of alerts on 2020 loss, kept": 0.1415,
+        "AUC, 2020 loss vs old open land": 0.9107,
+        "share of alerts kept": 0.5476,
+        "share of alerts on 2020 loss, before": 0.0805,
+        "share of alerts on 2020 loss, kept": 0.1408,
         "alerts on 2020 loss kept": 0.9579,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.8938,
-          "share of alerts on 2020 loss, winter rule": 0.2274,
-          "share of alerts on 2020 loss, fitted score": 0.2299
+          "alerts on 2020 loss kept": 0.8933,
+          "share of alerts on 2020 loss, winter rule": 0.2267,
+          "share of alerts on 2020 loss, fitted score": 0.2298
         }
       }
     },
     {
       "site": "alberta-boreal",
-      "alerts": 211955,
+      "alerts": 213435,
       "within the tile": {
-        "AUC, 2020 loss vs old open land": 0.9315,
-        "share of alerts kept": 0.2831,
-        "share of alerts on 2020 loss, before": 0.0504,
-        "share of alerts on 2020 loss, kept": 0.1646,
-        "alerts on 2020 loss kept": 0.9241,
+        "AUC, 2020 loss vs old open land": 0.9316,
+        "share of alerts kept": 0.2844,
+        "share of alerts on 2020 loss, before": 0.0503,
+        "share of alerts on 2020 loss, kept": 0.1636,
+        "alerts on 2020 loss kept": 0.9248,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.5683,
-          "share of alerts on 2020 loss, winter rule": 0.2132,
-          "share of alerts on 2020 loss, fitted score": 0.4741
+          "alerts on 2020 loss kept": 0.568,
+          "share of alerts on 2020 loss, winter rule": 0.211,
+          "share of alerts on 2020 loss, fitted score": 0.4737
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.8556,
-        "share of alerts kept": 0.3743,
-        "share of alerts on 2020 loss, before": 0.0578,
-        "share of alerts on 2020 loss, kept": 0.1273,
-        "alerts on 2020 loss kept": 0.8239,
+        "AUC, 2020 loss vs old open land": 0.8548,
+        "share of alerts kept": 0.3765,
+        "share of alerts on 2020 loss, before": 0.0576,
+        "share of alerts on 2020 loss, kept": 0.1259,
+        "alerts on 2020 loss kept": 0.8236,
         "at the winter rule's share of alerts on 2020 loss kept": {
-          "alerts on 2020 loss kept": 0.6318,
-          "share of alerts on 2020 loss, winter rule": 0.1534,
-          "share of alerts on 2020 loss, fitted score": 0.2998
+          "alerts on 2020 loss kept": 0.6321,
+          "share of alerts on 2020 loss, winter rule": 0.151,
+          "share of alerts on 2020 loss, fitted score": 0.2976
         }
       }
     },
     {
       "site": "sweden-boreal",
-      "alerts": 262118,
+      "alerts": 262114,
       "within the tile": {
         "AUC, 2020 loss vs old open land": 0.9125,
         "share of alerts kept": 0.2408,
@@ -265,15 +265,15 @@
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.8925,
-        "share of alerts kept": 0.3406,
+        "AUC, 2020 loss vs old open land": 0.8928,
+        "share of alerts kept": 0.3428,
         "share of alerts on 2020 loss, before": 0.0368,
-        "share of alerts on 2020 loss, kept": 0.0971,
-        "alerts on 2020 loss kept": 0.8983,
+        "share of alerts on 2020 loss, kept": 0.0966,
+        "alerts on 2020 loss kept": 0.8998,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.6519,
           "share of alerts on 2020 loss, winter rule": 0.1849,
-          "share of alerts on 2020 loss, fitted score": 0.1908
+          "share of alerts on 2020 loss, fitted score": 0.1912
         }
       }
     },
@@ -293,21 +293,21 @@
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.8557,
-        "share of alerts kept": 0.4672,
+        "AUC, 2020 loss vs old open land": 0.8555,
+        "share of alerts kept": 0.48,
         "share of alerts on 2020 loss, before": 0.044,
-        "share of alerts on 2020 loss, kept": 0.089,
-        "alerts on 2020 loss kept": 0.9455,
+        "share of alerts on 2020 loss, kept": 0.087,
+        "alerts on 2020 loss kept": 0.9488,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.7078,
           "share of alerts on 2020 loss, winter rule": 0.2775,
-          "share of alerts on 2020 loss, fitted score": 0.1677
+          "share of alerts on 2020 loss, fitted score": 0.1672
         }
       }
     },
     {
       "site": "honduras-moskitia",
-      "alerts": 126349,
+      "alerts": 126350,
       "within the tile": {
         "AUC, 2020 loss vs old open land": 0.8366,
         "share of alerts kept": 0.6519,
@@ -321,11 +321,11 @@
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.8931,
-        "share of alerts kept": 0.4252,
+        "AUC, 2020 loss vs old open land": 0.8928,
+        "share of alerts kept": 0.4269,
         "share of alerts on 2020 loss, before": 0.0778,
-        "share of alerts on 2020 loss, kept": 0.1773,
-        "alerts on 2020 loss kept": 0.9687,
+        "share of alerts on 2020 loss, kept": 0.1767,
+        "alerts on 2020 loss kept": 0.9695,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.984,
           "share of alerts on 2020 loss, winter rule": 0.1299,
@@ -335,7 +335,7 @@
     },
     {
       "site": "guatemala-peten",
-      "alerts": 268323,
+      "alerts": 268322,
       "within the tile": {
         "AUC, 2020 loss vs old open land": 0.9525,
         "share of alerts kept": 0.2058,
@@ -349,15 +349,15 @@
         }
       },
       "from the other sites": {
-        "AUC, 2020 loss vs old open land": 0.8667,
-        "share of alerts kept": 0.3255,
+        "AUC, 2020 loss vs old open land": 0.8656,
+        "share of alerts kept": 0.3267,
         "share of alerts on 2020 loss, before": 0.0539,
-        "share of alerts on 2020 loss, kept": 0.1492,
-        "alerts on 2020 loss kept": 0.9009,
+        "share of alerts on 2020 loss, kept": 0.1486,
+        "alerts on 2020 loss kept": 0.9006,
         "at the winter rule's share of alerts on 2020 loss kept": {
           "alerts on 2020 loss kept": 0.9327,
           "share of alerts on 2020 loss, winter rule": 0.1468,
-          "share of alerts on 2020 loss, fitted score": 0.1326
+          "share of alerts on 2020 loss, fitted score": 0.132
         }
       }
     }

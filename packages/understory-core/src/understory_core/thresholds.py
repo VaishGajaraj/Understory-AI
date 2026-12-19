@@ -36,3 +36,35 @@ def flagged_share(values: np.ndarray, threshold: float, share: float) -> float:
     if values.size == 0:
         return float("nan")
     return float((values > threshold).mean()) + share * float((values == threshold).mean())
+
+
+TIE_SEED = 0
+
+
+def tie_draw(shape: tuple[int, ...], share: float, seed: int = TIE_SEED) -> np.ndarray:
+    """Which cells tied at the threshold are flagged: a fixed random ``share`` of them.
+
+    A map needs a yes or no for each cell, so the tied cells that the rate
+    counts in proportion are drawn. The draw is seeded, so a map is the same
+    on every run, and drawn once per map, so every step that asks whether a
+    tied cell is flagged gets the same answer.
+    """
+    if share <= 0:
+        return np.zeros(shape, dtype=bool)
+    if share >= 1:
+        return np.ones(shape, dtype=bool)
+    return np.random.default_rng(seed).random(shape) < share
+
+
+def flag(
+    values: np.ndarray, threshold: float, share: float, draw: np.ndarray | None = None
+) -> np.ndarray:
+    """Cells above ``threshold``, and a ``share`` of those tied at it (NaN is never flagged).
+
+    Pass ``draw`` from ``tie_draw`` when several flags on the same cells must
+    agree on which tied cells count; otherwise a seeded draw is made here.
+    """
+    if draw is None:
+        draw = tie_draw(values.shape, share)
+    with np.errstate(invalid="ignore"):
+        return (values > threshold) | ((values == threshold) & draw)

@@ -51,45 +51,45 @@
     },
     {
       "site": "oregon-coast-range",
-      "2020 clearings found": 0.6027,
-      "loss area found": 0.5502,
+      "2020 clearings found": 0.6175,
+      "loss area found": 0.5641,
       "by cell share lost": {
         "at least half": {
           "share of loss area": 0.7996,
-          "share flagged": 0.6131
+          "share flagged": 0.6278
         },
         "a quarter to a half": {
           "share of loss area": 0.1234,
-          "share flagged": 0.3192
+          "share flagged": 0.3303
         },
         "a tenth to a quarter": {
           "share of loss area": 0.0569,
-          "share flagged": 0.2695
+          "share flagged": 0.2781
         },
         "under a tenth": {
           "share of loss area": 0.0202,
-          "share flagged": 0.2608
+          "share flagged": 0.2717
         }
       },
       "closed forest": {
         "share of loss area": 0.9513,
-        "loss area found": 0.5496,
+        "loss area found": 0.5637,
         "by cell share lost": {
           "at least half": {
             "share of loss area": 0.8173,
-            "share flagged": 0.6135
+            "share flagged": 0.6283
           },
           "a quarter to a half": {
             "share of loss area": 0.114,
-            "share flagged": 0.2855
+            "share flagged": 0.2976
           },
           "a tenth to a quarter": {
             "share of loss area": 0.0505,
-            "share flagged": 0.2306
+            "share flagged": 0.2392
           },
           "under a tenth": {
             "share of loss area": 0.0181,
-            "share flagged": 0.2194
+            "share flagged": 0.2306
           }
         }
       }
@@ -141,45 +141,45 @@
     },
     {
       "site": "sumatra-riau",
-      "2020 clearings found": 0.4287,
-      "loss area found": 0.4638,
+      "2020 clearings found": 0.4299,
+      "loss area found": 0.4645,
       "by cell share lost": {
         "at least half": {
           "share of loss area": 0.7459,
-          "share flagged": 0.5224
+          "share flagged": 0.5232
         },
         "a quarter to a half": {
           "share of loss area": 0.1383,
-          "share flagged": 0.328
+          "share flagged": 0.3281
         },
         "a tenth to a quarter": {
           "share of loss area": 0.0786,
-          "share flagged": 0.2485
+          "share flagged": 0.2487
         },
         "under a tenth": {
           "share of loss area": 0.0371,
-          "share flagged": 0.2493
+          "share flagged": 0.2495
         }
       },
       "closed forest": {
         "share of loss area": 0.7012,
-        "loss area found": 0.3999,
+        "loss area found": 0.4008,
         "by cell share lost": {
           "at least half": {
             "share of loss area": 0.7695,
-            "share flagged": 0.4389
+            "share flagged": 0.44
           },
           "a quarter to a half": {
             "share of loss area": 0.1252,
-            "share flagged": 0.2881
+            "share flagged": 0.2883
           },
           "a tenth to a quarter": {
             "share of loss area": 0.0706,
-            "share flagged": 0.243
+            "share flagged": 0.2432
           },
           "under a tenth": {
             "share of loss area": 0.0347,
-            "share flagged": 0.2556
+            "share flagged": 0.2558
           }
         }
       }
@@ -276,90 +276,90 @@
     },
     {
       "site": "bolivia-chiquitania",
-      "2020 clearings found": 0.7952,
-      "loss area found": 0.7218,
+      "2020 clearings found": 0.7956,
+      "loss area found": 0.7225,
       "by cell share lost": {
         "at least half": {
           "share of loss area": 0.7916,
-          "share flagged": 0.7937
+          "share flagged": 0.7942
         },
         "a quarter to a half": {
           "share of loss area": 0.1278,
-          "share flagged": 0.4935
+          "share flagged": 0.4947
         },
         "a tenth to a quarter": {
           "share of loss area": 0.0584,
-          "share flagged": 0.4003
+          "share flagged": 0.4015
         },
         "under a tenth": {
           "share of loss area": 0.0222,
-          "share flagged": 0.3173
+          "share flagged": 0.3184
         }
       },
       "closed forest": {
         "share of loss area": 0.8956,
-        "loss area found": 0.7058,
+        "loss area found": 0.7063,
         "by cell share lost": {
           "at least half": {
             "share of loss area": 0.8007,
-            "share flagged": 0.7816
+            "share flagged": 0.7821
           },
           "a quarter to a half": {
             "share of loss area": 0.1235,
-            "share flagged": 0.4479
+            "share flagged": 0.4487
           },
           "a tenth to a quarter": {
             "share of loss area": 0.0551,
-            "share flagged": 0.3472
+            "share flagged": 0.3479
           },
           "under a tenth": {
             "share of loss area": 0.0207,
-            "share flagged": 0.2664
+            "share flagged": 0.2672
           }
         }
       }
     },
     {
       "site": "alberta-boreal",
-      "2020 clearings found": 0.7515,
-      "loss area found": 0.7024,
+      "2020 clearings found": 0.7526,
+      "loss area found": 0.7035,
       "by cell share lost": {
         "at least half": {
           "share of loss area": 0.8775,
-          "share flagged": 0.768
+          "share flagged": 0.769
         },
         "a quarter to a half": {
           "share of loss area": 0.0826,
-          "share flagged": 0.2554
+          "share flagged": 0.2581
         },
         "a tenth to a quarter": {
           "share of loss area": 0.0309,
-          "share flagged": 0.1881
+          "share flagged": 0.189
         },
         "under a tenth": {
           "share of loss area": 0.009,
-          "share flagged": 0.1709
+          "share flagged": 0.1722
         }
       },
       "closed forest": {
         "share of loss area": 0.8898,
-        "loss area found": 0.7289,
+        "loss area found": 0.73,
         "by cell share lost": {
           "at least half": {
             "share of loss area": 0.9076,
-            "share flagged": 0.7823
+            "share flagged": 0.7833
           },
           "a quarter to a half": {
             "share of loss area": 0.0637,
-            "share flagged": 0.2276
+            "share flagged": 0.2293
           },
           "a tenth to a quarter": {
             "share of loss area": 0.0221,
-            "share flagged": 0.1582
+            "share flagged": 0.159
           },
           "under a tenth": {
             "share of loss area": 0.0066,
-            "share flagged": 0.1433
+            "share flagged": 0.1451
           }
         }
       }

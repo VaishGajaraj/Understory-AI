@@ -30,6 +30,7 @@ from typing import Any
 import numpy as np
 
 from understory_core.false_alarm_hotspots import BLOCKS, MIN_STABLE_SHARE, block_sums, blocks_for
+from understory_core.thresholds import calibrate, flag
 
 RATES = (0.01, 0.001)
 TREE_COVER = 10  # WorldCover class code
@@ -92,7 +93,8 @@ def site_hotspot_cover(site: Any) -> dict[str, Any]:
     agreed = stable & (cover == TREE_COVER)
     for rate in RATES:
         threshold, found = recall_at_rate(score[cleared], score[stable], rate)
-        alarms = stable & (score > threshold)
+        flagged = flag(score, threshold, calibrate(score[stable], rate)[1])
+        alarms = stable & flagged
         hot = hotspot_cells(alarms, stable)
         agreed_threshold, agreed_found = recall_at_rate(score[cleared], score[agreed], rate)
         out["rates"].append(
@@ -101,7 +103,7 @@ def site_hotspot_cover(site: Any) -> dict[str, Any]:
                 "2020 clearings found": round(found, 4),
                 "agreed stable forest": {
                     "false alarms at the same threshold, times the target": round(
-                        float((score[agreed] > threshold).mean()) / rate, 3
+                        float(flagged[agreed].mean()) / rate, 3
                     ),
                     "2020 clearings found, threshold set on it": round(agreed_found, 4),
                 },

@@ -28,6 +28,7 @@ from understory_core.line_reading import recall_at_rate
 from understory_core.miss_anatomy import opened_early
 from understory_core.operating_points import RATES
 from understory_core.public_coherence import Site, read_worldcover
+from understory_core.thresholds import calibrate, flag
 from understory_core.two_signal_watch import BASELINE
 
 NO_MASK = "all alerts"
@@ -47,7 +48,7 @@ def rate_rows(
     rows = []
     for rate in rates:
         threshold, _ = recall_at_rate(score[cleared], score[stable], rate)
-        flagged = (score > threshold) & valid
+        flagged = flag(score, threshold, calibrate(score[stable], rate)[1]) & valid
         row: dict[str, Any] = {"false alarm rate": rate}
         for name, alerts in ((NO_MASK, flagged), (MASKED, flagged & keep)):
             landed = where_alerts_land(alerts, parts, valid)

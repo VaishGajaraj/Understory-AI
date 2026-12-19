@@ -425,7 +425,7 @@ cells flagged in earlier seasons.
 35. **In Riau a third of 2020 loss was open before 2020 began.** 37 % of
     it is more coherent, or darker in VH, in Dec–Feb than 99 % of stable
     forest, against 1 % of forest cut in 2022–2023. The watch finds 12 %
-    of that part and 60 % of the rest. Alberta has an early part just as
+    of that part and 61 % of the rest. Alberta has an early part just as
     large (36 %) and finds 75 % of both. At the managed-forest sites,
     early cuts are found more often (`opened early, either signal`).
 36. **How long a clearing stays visible depends on land use.** Each
@@ -449,7 +449,7 @@ cells flagged in earlier seasons.
     40–73 % with no 2020 clearing lost, but drops 84 % of the Congo
     basin's alerts on 2020 loss: land cleared again after resting as
     fallow. Dropping cells open in Dec–Feb, with no map, raises it to
-    6–41 % (`alert-anatomy.json`). Watching forest in 2000 and dropping
+    7–41 % (`alert-anatomy.json`). Watching forest in 2000 and dropping
     cells open in Dec–Feb keeps regrown fallow: in the Congo basin it
     keeps 97 % of the alerts on 2020 loss at a 38 % share, and elsewhere
     46–90 % at 14–50 %.
@@ -498,13 +498,13 @@ cells flagged in earlier seasons.
     (`grow-alerts.json`).
 44. **Labels on half a tile pick the clean-up step for the other half.**
     Choosing among no step, a 4-cell minimum and a one-cell ring on one
-    half gains 4.1 points of the other half's loss area on average and
-    never loses more than 0.9. Always using the ring gains 2.5 and can
-    lose 15.9 (`clean-up-choice.json`).
+    half gains 3.9 points of the other half's loss area on average and
+    never loses more than 1.0. Always using the ring gains 2.4 and can
+    lose 16.7 (`clean-up-choice.json`).
 45. **Without labels, the clean-up step cannot yet be chosen safely.** A
     rule based on the share of top-1 % alerts that are lone cells, with
-    its cut-off tuned on the other sites, gains 3.2 points of loss area on
-    average (patch filter alone 2.7) and loses up to 9.5 (Sweden). Only
+    its cut-off tuned on the other sites, gains 3.1 points of loss area on
+    average (patch filter alone 2.6) and loses up to 10.9 (Sweden). Only
     the Congo basin stands out, at 31–48 % lone cells
     (`label-free-choice.json`).
 46. **Twelve days is the right gap at C-band.** Sep–Nov coherence at 12
@@ -601,21 +601,21 @@ cells flagged in earlier seasons.
     unflagged forest the same distance from old clearing in Pará, Riau,
     Central Kalimantan, the Congo basin, Alberta and Sweden, and 0.1–0.2
     times as often in Georgia, the Mosquitia and Petén. The watch flags
-    0.1–5.2 % of 2021's clearing. At those sites 55–87 % of the flagged
+    0.1–5.2 % of 2021's clearing. At those sites 57–87 % of the flagged
     forest cut in 2021 was first flagged in September–November, against
     17–28 % of false alarms that stay false (`later-clearing.json`).
 64. **Hansen's dating lag matters at a strict rate where clearing is
     fast.** (Hansen can record a clearing in the year after it happened.)
     Scored against forest standing at the end of 2020, as a one-year check
     would be, false alarms are 0.9–1.6 times the target. Counting fall
-    alerts on forest Hansen dates to 2021 as hits takes Riau from 1.61 to
-    1.21 and Alberta from 1.20 to 0.99 times the target at 0.1 %, and
+    alerts on forest Hansen dates to 2021 as hits takes Riau from 1.62 to
+    1.22 and Alberta from 1.20 to 0.99 times the target at 0.1 %, and
     moves the other sites by 0.1 or less. 57–98 % of the false alarms are
     on forest with no loss through 2023 (`dating-lag.json`).
 65. **False alarms crowd into a few square kilometres.** At eleven sites,
     half of the 1 % false alarms sit in 1.3–6.2 % of the 1 km forest
     blocks, 2.3–8.7 times fewer blocks than chance would give. At 0.1 %,
-    half sit in 8–74 blocks. The Congo basin's are spread almost as
+    half sit in 8–75 blocks. The Congo basin's are spread almost as
     chance would spread them (1.2–1.3 times)
     (`false-alarm-hotspots.json`).
 66. **Many false alarms are where the two forest maps disagree.** In

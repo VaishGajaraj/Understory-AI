@@ -23,17 +23,17 @@
 <line x1='170' y1='356' x2='730' y2='356' stroke='#b3b3b3' stroke-width='1'/>
 <text x='450' y='390' font-size='11' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Change in 2020 clearings found, percentage points, against no minimum</text>
 <text x='162' y='107' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Riau, Sumatra</text>
-<line x1='666.72' y1='103' x2='709.65' y2='103' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='666.72' cy='103' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='709.65' cy='103' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<line x1='664.48' y1='103' x2='707.41' y2='103' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='664.48' cy='103' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='707.41' cy='103' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='129' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Virginia</text>
 <line x1='566.29' y1='125' x2='632.93' y2='125' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='566.29' cy='125' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='632.93' cy='125' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='151' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Oregon Coast Range</text>
-<line x1='573.39' y1='147' x2='617.44' y2='147' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='573.39' cy='147' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='617.44' cy='147' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<line x1='545.76' y1='147' x2='589.81' y2='147' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='545.76' cy='147' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='589.81' cy='147' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='173' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Central Kalimantan</text>
 <line x1='530.27' y1='169' x2='539.23' y2='169' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='539.23' cy='169' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
@@ -43,17 +43,17 @@
 <circle cx='520' cy='191' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='526.72' cy='191' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='217' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Alberta, boreal</text>
-<line x1='493.87' y1='213' x2='494.8' y2='213' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='494.8' cy='213' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='493.87' cy='213' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<line x1='491.81' y1='213' x2='492.75' y2='213' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='492.75' cy='213' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='491.81' cy='213' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='239' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Para, Brazil</text>
 <line x1='481.17' y1='235' x2='487.15' y2='235' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='481.17' cy='235' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='487.15' cy='235' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='261' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Chiquitania, Bolivia</text>
-<line x1='427.6' y1='257' x2='455.97' y2='257' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='455.97' cy='257' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='427.6' cy='257' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<line x1='426.85' y1='257' x2='455.23' y2='257' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='455.23' cy='257' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='426.85' cy='257' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='283' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Peten, Guatemala</text>
 <line x1='424.05' y1='279' x2='432.83' y2='279' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='432.83' cy='279' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>

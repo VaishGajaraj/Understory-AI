@@ -43,6 +43,7 @@ from understory_core.public_coherence import (
     read_worldcover,
 )
 from understory_core.season_watch import stable_rank
+from understory_core.thresholds import calibrate, flag
 from understory_core.two_signal_watch import BASELINE, GROWING, signal_ranks, watch_scores
 
 FALSE_ALARM_RATE = 0.01
@@ -242,7 +243,7 @@ def site_anatomy(site: Site) -> dict[str, Any]:
     winter = np.isfinite(coherence[BASELINE])
     score = watch_scores(ranks)[WATCH]
     threshold, found = recall_at_rate(score[cleared], score[stable], FALSE_ALARM_RATE)
-    flagged = score > threshold
+    flagged = flag(score, threshold, calibrate(score[stable], FALSE_ALARM_RATE)[1])
     winter_both = winter & np.isfinite(vh[BASELINE])
     cover = read_worldcover(site)
     parts = groups(cover, patch_sizes(masks[CLEARING]), hansen[CLEARING])

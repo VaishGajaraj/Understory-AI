@@ -21,50 +21,50 @@
 <line x1='170' y1='356' x2='730' y2='356' stroke='#b3b3b3' stroke-width='1'/>
 <text x='450' y='390' font-size='11' text-anchor='middle' fill='#666666' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Share of alerts on cells with 2020 loss</text>
 <text x='162' y='107' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Riau, Sumatra</text>
-<line x1='246.33' y1='103' x2='580.65' y2='103' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='246.33' cy='103' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='299.58' cy='103' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='580.65' cy='103' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<line x1='246.38' y1='103' x2='580.87' y2='103' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='246.38' cy='103' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='299.7' cy='103' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='580.87' cy='103' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='129' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Para, Brazil</text>
 <line x1='225.44' y1='125' x2='541.78' y2='125' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='225.44' cy='125' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='277.63' cy='125' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <circle cx='541.78' cy='125' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='151' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Alberta, boreal</text>
-<line x1='202.37' y1='147' x2='513.11' y2='147' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='202.37' cy='147' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='255.9' cy='147' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='513.11' cy='147' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<line x1='202.26' y1='147' x2='511.88' y2='147' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='202.26' cy='147' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='254.56' cy='147' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='511.88' cy='147' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='173' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Georgia, pine</text>
-<line x1='194.64' y1='169' x2='487.86' y2='169' stroke='#b3b3b3' stroke-width='2'/>
+<line x1='194.64' y1='169' x2='487.8' y2='169' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='194.64' cy='169' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='325.4' cy='169' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='487.86' cy='169' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='487.8' cy='169' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='195' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Virginia</text>
 <line x1='227.9' y1='191' x2='473.46' y2='191' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='227.9' cy='191' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='401.9' cy='191' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='401.84' cy='191' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
 <circle cx='473.46' cy='191' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='217' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Oregon Coast Range</text>
-<line x1='186.86' y1='213' x2='457.11' y2='213' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='186.86' cy='213' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='206.01' cy='213' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='457.11' cy='213' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<line x1='187.02' y1='213' x2='457.17' y2='213' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='187.02' cy='213' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='206.46' cy='213' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='457.17' cy='213' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='239' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Sweden, boreal</text>
-<line x1='190.61' y1='235' x2='454.2' y2='235' stroke='#b3b3b3' stroke-width='2'/>
+<line x1='190.61' y1='235' x2='454.14' y2='235' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='190.61' cy='235' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='273.54' cy='235' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='454.2' cy='235' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='454.14' cy='235' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='261' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Chiquitania, Bolivia</text>
-<line x1='215.36' y1='257' x2='444.4' y2='257' stroke='#b3b3b3' stroke-width='2'/>
-<circle cx='215.36' cy='257' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
-<circle cx='297.34' cy='257' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='444.4' cy='257' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<line x1='215.08' y1='257' x2='441.49' y2='257' stroke='#b3b3b3' stroke-width='2'/>
+<circle cx='215.08' cy='257' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='296.95' cy='257' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='441.49' cy='257' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='283' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Central Kalimantan</text>
-<line x1='227.4' y1='279' x2='412.82' y2='279' stroke='#b3b3b3' stroke-width='2'/>
+<line x1='227.4' y1='279' x2='412.76' y2='279' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='227.4' cy='279' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
 <circle cx='358.55' cy='279' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
-<circle cx='412.82' cy='279' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='412.76' cy='279' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
 <text x='162' y='305' font-size='11' text-anchor='end' fill='#191919' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Mosquitia, Honduras</text>
 <line x1='213.57' y1='301' x2='411.53' y2='301' stroke='#b3b3b3' stroke-width='2'/>
 <circle cx='213.57' cy='301' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>

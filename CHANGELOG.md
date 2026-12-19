@@ -7,6 +7,17 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Alert maps flag the stated share of forest.** Maps used to skip
+  cells sitting exactly at the cut-off score, so they flagged slightly less
+  forest than stated. A fixed random share of those cells is now flagged
+  (`thresholds.flag`), and thirteen studies were rerun on the public data.
+  Most numbers move by a point or less; the largest are Oregon's gain from
+  a minimum patch size (+7 → +5 points) and the Congo basin at 0.1 %,
+  where the old map under-flagged: false alarms 0.89× → 1.02× the target
+  in the dating study, and 367 → 413 blocks holding half of them in the
+  hotspot study. The EUDR pilot report table was regenerated. Logged in
+  `docs/VALIDATION.md`.
+
 - **Thresholds: tied cells counted, one shared module.** The base
   coherence study, the fusion and transfer studies and the block
   bootstrap flagged only cells strictly above the threshold, so cells

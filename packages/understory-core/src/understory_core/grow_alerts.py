@@ -34,6 +34,7 @@ from understory_core.loss_area import area_found
 from understory_core.miss_anatomy import FALSE_ALARM_RATE, WATCH
 from understory_core.public_coherence import DETECTION_INTERVAL_DAYS, Site
 from understory_core.public_coherence import share as share_of
+from understory_core.thresholds import calibrate, flag
 
 GROW_QUANTILES = (0.9, 0.95, 0.97, 0.98)
 MODES = ("connected", "ring")
@@ -114,9 +115,8 @@ def site_growth(site: Site) -> dict[str, Any]:
         return inputs
     score, stable, cleared, valid = (inputs[k] for k in ("score", "stable", "cleared", "valid"))
     share = inputs["hansen"]["cut-during-2020"]
-    plain = float(np.quantile(score[stable], 1 - FALSE_ALARM_RATE))
-    with np.errstate(invalid="ignore"):
-        flagged = valid & (score > plain)
+    plain, tie_share = calibrate(score[stable], FALSE_ALARM_RATE)
+    flagged = valid & flag(score, plain, tie_share)
     out: dict[str, Any] = {
         "site": site.name,
         "plain": scored(flagged, stable, cleared, share, valid),

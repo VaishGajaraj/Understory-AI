@@ -51,6 +51,7 @@ from understory_core.public_coherence import (
     read_worldcover,
     share,
 )
+from understory_core.thresholds import calibrate, flag
 from understory_core.two_signal_watch import BASELINE, GROWING, signal_ranks, watch_scores
 
 SOME_2020_LOSS = 0.1  # a cell touches 2020 loss when this share of it was lost that year
@@ -206,7 +207,7 @@ def site_alerts(site: Site) -> dict[str, Any]:
     hansen, masks, coherence, vh = (inputs[k] for k in ("hansen", "masks", "coherence", "vh"))
     valid, stable, cleared, score = (inputs[k] for k in ("valid", "stable", "cleared", "score"))
     threshold, found = recall_at_rate(score[cleared], score[stable], FALSE_ALARM_RATE)
-    flagged = score > threshold
+    flagged = flag(score, threshold, calibrate(score[stable], FALSE_ALARM_RATE)[1])
     shares = read_loss_shares(site)
     parts = categorize(hansen, masks, shares, read_worldcover(site))
     winter_open = opened_early(coherence[BASELINE], vh[BASELINE], stable)

@@ -30,6 +30,7 @@ from scipy import ndimage
 from understory_core.alert_anatomy import categorize, read_loss_shares, site_inputs
 from understory_core.miss_anatomy import FALSE_ALARM_RATE, WATCH
 from understory_core.public_coherence import DETECTION_INTERVAL_DAYS, Site, read_worldcover
+from understory_core.thresholds import calibrate, flag
 
 MIN_CELLS = (1, 2, 4, 8, 16)
 CELL_HECTARES = 0.8  # a 3-arcsecond cell near the equator, about 90 m on a side
@@ -79,14 +80,14 @@ def grouped_row(
     threshold: float,
     min_cells: int,
     *,
+    share: float = 0.0,
     stable: np.ndarray,
     cleared: np.ndarray,
     touches: np.ndarray,
     valid: np.ndarray,
 ) -> dict[str, Any]:
-    """What the grouped map flags at ``threshold``."""
-    with np.errstate(invalid="ignore"):
-        alerts = keep_groups(score > threshold, min_cells) & valid
+    """What the grouped map flags at ``threshold``, with ``share`` of tied cells."""
+    alerts = keep_groups(flag(score, threshold, share), min_cells) & valid
     n = int(alerts.sum())
     return {
         "2020 clearings found": round(float(alerts[cleared].mean()), 4),
@@ -108,11 +109,15 @@ def site_patches(site: Site) -> dict[str, Any]:
         inputs["hansen"], inputs["masks"], read_loss_shares(site), read_worldcover(site)
     )
     touches = parts["2020 clearing"] | parts["other 2020 loss"]
-    plain = float(np.quantile(score[stable], 1 - FALSE_ALARM_RATE))
+    plain, tie_share = calibrate(score[stable], FALSE_ALARM_RATE)
     kwargs = {"stable": stable, "cleared": cleared, "touches": touches, "valid": valid}
     out: dict[str, Any] = {"site": site.name, "same threshold": {}, "same false-alarm rate": {}}
     for k in MIN_CELLS:
-        out["same threshold"][str(k)] = grouped_row(score, plain, k, **kwargs)
+        out["same threshold"][str(k)] = grouped_row(score, plain, k, share=tie_share, **kwargs)
+        if k <= 1:  # no grouping: the shared rule hits the rate exactly, ties included
+            out["same false-alarm rate"][str(k)] = out["same threshold"][str(k)]
+            continue
+        # A grouped map cannot be tuned to the rate exactly; the search keeps it at or under.
         matched = threshold_for_rate(score, stable, k, FALSE_ALARM_RATE)
         out["same false-alarm rate"][str(k)] = grouped_row(score, matched, k, **kwargs)
     return out
