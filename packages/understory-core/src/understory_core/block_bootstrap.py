@@ -56,15 +56,23 @@ def weighted_threshold(values: np.ndarray, weights: np.ndarray, rate: float) -> 
 def weighted_scores(
     pos: np.ndarray, pos_w: np.ndarray, neg: np.ndarray, neg_w: np.ndarray, rate: float
 ) -> tuple[float, float]:
-    """AUC (ties half) and recall above the weighted 1 - ``rate`` quantile.
+    """AUC (ties half) and recall at the weighted 1 - ``rate`` quantile.
 
-    ``neg`` must be sorted ascending.
+    As in ``thresholds.calibrate``: cells above the threshold are flagged, and
+    cells tied at it in the share that makes the negatives' weighted rate
+    exactly ``rate``. ``neg`` must be sorted ascending.
     """
     keep = neg_w > 0
     neg, neg_w = neg[keep], neg_w[keep]
     threshold = weighted_threshold(neg, neg_w, rate)
+    total_neg = float(neg_w.sum())
+    above = float(neg_w[neg > threshold].sum())
+    tied = float(neg_w[neg == threshold].sum())
+    share = 0.0 if tied == 0 else min(1.0, max(0.0, (rate * total_neg - above) / tied))
     total_pos = float(pos_w.sum())
-    recall = float(pos_w[pos > threshold].sum() / total_pos)
+    recall = float(
+        (pos_w[pos > threshold].sum() + share * pos_w[pos == threshold].sum()) / total_pos
+    )
     cum = np.concatenate([[0.0], np.cumsum(neg_w)])
     below = cum[np.searchsorted(neg, pos, side="left")]
     at_or_below = cum[np.searchsorted(neg, pos, side="right")]

@@ -7,6 +7,23 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Thresholds: tied cells counted, one shared module.** The base
+  coherence study, the fusion and transfer studies and the block
+  bootstrap flagged only cells strictly above the threshold, so cells
+  tied at it (coherence is stored in 0.01 steps) were never flagged and
+  the base study ran at as little as a sixth of its stated rate. Every
+  threshold set at a rate now comes from `understory_core.thresholds`,
+  which counts tied cells in the share that makes the rate exact, with a
+  test on quantised scores. Rerun on the public data: year-end recall at
+  1 % rises 0–5 points (Pará 81 % → 86 %), the partial-clearing table
+  rises up to 10 points, and the watch's gains over year-end coherence
+  shrink (block bootstrap, Pará +4 to +13 → +4 to +8). In the finding
+  ranges, adding coherence to a backscatter watch now holds at nine
+  sites, and watching every season is a clear loss in Pará and Oregon as
+  well as Sweden. Corrected in sections 4.3–4.6, 4.8, 4.31–4.33, 4.36,
+  the abstract findings, the design rules, section 6 and the results
+  README. Logged in `docs/VALIDATION.md`.
+
 - **Thresholds: exact in-sample rate, rerun on the public data.** Every
   study that sets its threshold through the shared calibration helpers
   now sets it at a value of the stable-forest sample (inverted-CDF

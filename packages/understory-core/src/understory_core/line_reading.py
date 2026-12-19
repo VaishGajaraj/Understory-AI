@@ -59,6 +59,7 @@ from understory_core.public_coherence import (
     read_gssic,
     read_hansen,
 )
+from understory_core.thresholds import calibrate
 
 LINE_FALSE_ALARM_RATE = 0.01
 PARTIAL = (0.05, 0.3)
@@ -149,15 +150,11 @@ def recall_at_rate(
 ) -> tuple[float, float]:
     """Threshold and recall at exactly ``false_alarm_rate``, ties counted in proportion.
 
-    The threshold is a value of ``negative`` (inverted-CDF quantile), as in
-    ``local_calibration.calibrate``, so the in-sample rate is exact.
+    The rule is ``understory_core.thresholds.calibrate``, as in every study.
     """
     if negative.size == 0:
         raise ValueError("cannot set a threshold on an empty negative sample")
-    threshold = float(np.quantile(negative, 1 - false_alarm_rate, method="inverted_cdf"))
-    above = float((negative > threshold).mean())
-    tied = float((negative == threshold).mean())
-    share = 0.0 if tied == 0 else min(1.0, max(0.0, (false_alarm_rate - above) / tied))
+    threshold, share = calibrate(negative, false_alarm_rate)
     recall = float((positive > threshold).mean()) + share * float((positive == threshold).mean())
     return threshold, recall
 

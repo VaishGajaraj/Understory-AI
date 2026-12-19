@@ -65,8 +65,8 @@
         "coherence": {
           "auc": 0.97,
           "local": {
-            "false_alarm_rate": 0.00949,
-            "recall": 0.8605
+            "false_alarm_rate": 0.01,
+            "recall": 0.8636
           },
           "carried": {
             "false_alarm_rate": 0.00054,
@@ -80,7 +80,7 @@
             "recall": 0.8024
           },
           "carried": {
-            "false_alarm_rate": 0.02106,
+            "false_alarm_rate": 0.02105,
             "recall": 0.8332
           }
         },
@@ -92,7 +92,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.0008,
-            "recall": 0.6992
+            "recall": 0.6991
           }
         }
       }
@@ -106,8 +106,8 @@
         "coherence": {
           "auc": 0.9697,
           "local": {
-            "false_alarm_rate": 0.00947,
-            "recall": 0.8604
+            "false_alarm_rate": 0.01,
+            "recall": 0.8635
           },
           "carried": {
             "false_alarm_rate": 0.00014,
@@ -147,12 +147,12 @@
         "coherence": {
           "auc": 0.9676,
           "local": {
-            "false_alarm_rate": 0.00978,
-            "recall": 0.8101
+            "false_alarm_rate": 0.01,
+            "recall": 0.8102
           },
           "carried": {
-            "false_alarm_rate": 0.00065,
-            "recall": 0.3265
+            "false_alarm_rate": 0.00066,
+            "recall": 0.3267
           }
         },
         "backscatter": {
@@ -162,8 +162,8 @@
             "recall": 0.2471
           },
           "carried": {
-            "false_alarm_rate": 0.04314,
-            "recall": 0.6069
+            "false_alarm_rate": 0.04313,
+            "recall": 0.6068
           }
         },
         "both": {
@@ -173,8 +173,8 @@
             "recall": 0.5485
           },
           "carried": {
-            "false_alarm_rate": 0.01345,
-            "recall": 0.6086
+            "false_alarm_rate": 0.01344,
+            "recall": 0.6085
           }
         }
       }
@@ -188,12 +188,12 @@
         "coherence": {
           "auc": 0.9735,
           "local": {
-            "false_alarm_rate": 0.00826,
-            "recall": 0.8388
+            "false_alarm_rate": 0.01,
+            "recall": 0.8538
           },
           "carried": {
             "false_alarm_rate": 0.00044,
-            "recall": 0.4069
+            "recall": 0.407
           }
         },
         "backscatter": {
@@ -203,7 +203,7 @@
             "recall": 0.6763
           },
           "carried": {
-            "false_alarm_rate": 0.06164,
+            "false_alarm_rate": 0.06163,
             "recall": 0.8477
           }
         },
@@ -215,7 +215,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00113,
-            "recall": 0.5713
+            "recall": 0.5712
           }
         }
       }
@@ -229,12 +229,12 @@
         "coherence": {
           "auc": 0.9734,
           "local": {
-            "false_alarm_rate": 0.00811,
-            "recall": 0.8383
+            "false_alarm_rate": 0.01,
+            "recall": 0.8545
           },
           "carried": {
-            "false_alarm_rate": 0.00494,
-            "recall": 0.8176
+            "false_alarm_rate": 0.00504,
+            "recall": 0.8182
           }
         },
         "backscatter": {
@@ -270,8 +270,8 @@
         "coherence": {
           "auc": 0.9694,
           "local": {
-            "false_alarm_rate": 0.00945,
-            "recall": 0.8603
+            "false_alarm_rate": 0.01,
+            "recall": 0.8636
           },
           "carried": {
             "false_alarm_rate": 0.00011,
@@ -311,8 +311,8 @@
         "coherence": {
           "auc": 0.97,
           "local": {
-            "false_alarm_rate": 0.00949,
-            "recall": 0.8605
+            "false_alarm_rate": 0.01,
+            "recall": 0.8636
           },
           "carried": {
             "false_alarm_rate": 7e-05,
@@ -338,7 +338,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00049,
-            "recall": 0.5808
+            "recall": 0.5807
           }
         }
       }
@@ -352,8 +352,8 @@
         "coherence": {
           "auc": 0.9697,
           "local": {
-            "false_alarm_rate": 0.00947,
-            "recall": 0.8604
+            "false_alarm_rate": 0.01,
+            "recall": 0.8635
           },
           "carried": {
             "false_alarm_rate": 6e-05,
@@ -393,8 +393,8 @@
         "coherence": {
           "auc": 0.9648,
           "local": {
-            "false_alarm_rate": 0.00727,
-            "recall": 0.8457
+            "false_alarm_rate": 0.01,
+            "recall": 0.8483
           },
           "carried": {
             "false_alarm_rate": 3e-05,
@@ -434,12 +434,12 @@
         "coherence": {
           "auc": 0.9578,
           "local": {
-            "false_alarm_rate": 0.00984,
+            "false_alarm_rate": 0.01,
             "recall": 0.8452
           },
           "carried": {
-            "false_alarm_rate": 0.00044,
-            "recall": 0.6015
+            "false_alarm_rate": 0.00047,
+            "recall": 0.6102
           }
         },
         "backscatter": {
@@ -475,12 +475,12 @@
         "coherence": {
           "auc": 0.9532,
           "local": {
-            "false_alarm_rate": 0.00805,
-            "recall": 0.8166
+            "false_alarm_rate": 0.01,
+            "recall": 0.8333
           },
           "carried": {
-            "false_alarm_rate": 0.00805,
-            "recall": 0.8166
+            "false_alarm_rate": 0.00977,
+            "recall": 0.8314
           }
         },
         "backscatter": {
@@ -490,7 +490,7 @@
             "recall": 0.4294
           },
           "carried": {
-            "false_alarm_rate": 0.11398,
+            "false_alarm_rate": 0.11397,
             "recall": 0.6992
           }
         },
@@ -501,7 +501,7 @@
             "recall": 0.8255
           },
           "carried": {
-            "false_alarm_rate": 0.11568,
+            "false_alarm_rate": 0.11566,
             "recall": 0.9292
           }
         }
@@ -526,8 +526,8 @@
         "coherence": {
           "auc": 0.9689,
           "local": {
-            "false_alarm_rate": 0.00959,
-            "recall": 0.8606
+            "false_alarm_rate": 0.01,
+            "recall": 0.863
           },
           "carried": {
             "false_alarm_rate": 0.00011,
@@ -567,12 +567,12 @@
         "coherence": {
           "auc": 0.9721,
           "local": {
-            "false_alarm_rate": 0.00993,
-            "recall": 0.7099
+            "false_alarm_rate": 0.01,
+            "recall": 0.7104
           },
           "carried": {
-            "false_alarm_rate": 0.22359,
-            "recall": 0.9681
+            "false_alarm_rate": 0.23534,
+            "recall": 0.9701
           }
         },
         "backscatter": {
@@ -608,12 +608,12 @@
         "coherence": {
           "auc": 0.9689,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.7741
+            "false_alarm_rate": 0.01,
+            "recall": 0.7747
           },
           "carried": {
-            "false_alarm_rate": 0.00127,
-            "recall": 0.4529
+            "false_alarm_rate": 0.00128,
+            "recall": 0.4531
           }
         },
         "backscatter": {
@@ -650,11 +650,11 @@
           "auc": 0.9473,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.4142
+            "recall": 0.4139
           },
           "carried": {
-            "false_alarm_rate": 0.04948,
-            "recall": 0.7476
+            "false_alarm_rate": 0.04954,
+            "recall": 0.7483
           }
         },
         "backscatter": {
@@ -664,7 +664,7 @@
             "recall": 0.0352
           },
           "carried": {
-            "false_alarm_rate": 0.3591,
+            "false_alarm_rate": 0.35909,
             "recall": 0.3991
           }
         },
@@ -675,8 +675,8 @@
             "recall": 0.3116
           },
           "carried": {
-            "false_alarm_rate": 0.284,
-            "recall": 0.78
+            "false_alarm_rate": 0.28392,
+            "recall": 0.7799
           }
         }
       }
@@ -690,12 +690,12 @@
         "coherence": {
           "auc": 0.9694,
           "local": {
-            "false_alarm_rate": 0.00998,
-            "recall": 0.6545
+            "false_alarm_rate": 0.01,
+            "recall": 0.6552
           },
           "carried": {
-            "false_alarm_rate": 0.01553,
-            "recall": 0.7305
+            "false_alarm_rate": 0.01554,
+            "recall": 0.7309
           }
         },
         "backscatter": {
@@ -705,7 +705,7 @@
             "recall": 0.1174
           },
           "carried": {
-            "false_alarm_rate": 0.21152,
+            "false_alarm_rate": 0.2115,
             "recall": 0.5625
           }
         },
@@ -731,12 +731,12 @@
         "coherence": {
           "auc": 0.9719,
           "local": {
-            "false_alarm_rate": 0.00993,
-            "recall": 0.7078
+            "false_alarm_rate": 0.01,
+            "recall": 0.7083
           },
           "carried": {
-            "false_alarm_rate": 0.18891,
-            "recall": 0.9618
+            "false_alarm_rate": 0.19033,
+            "recall": 0.9621
           }
         },
         "backscatter": {
@@ -772,12 +772,12 @@
         "coherence": {
           "auc": 0.967,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.7756
+            "false_alarm_rate": 0.01,
+            "recall": 0.7765
           },
           "carried": {
             "false_alarm_rate": 0.00096,
-            "recall": 0.3917
+            "recall": 0.3927
           }
         },
         "backscatter": {
@@ -818,7 +818,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00087,
-            "recall": 0.2862
+            "recall": 0.2866
           }
         },
         "backscatter": {
@@ -854,8 +854,8 @@
         "coherence": {
           "auc": 0.9689,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.7741
+            "false_alarm_rate": 0.01,
+            "recall": 0.7747
           },
           "carried": {
             "false_alarm_rate": 0.00064,
@@ -881,7 +881,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00094,
-            "recall": 0.3763
+            "recall": 0.3762
           }
         }
       }
@@ -895,12 +895,12 @@
         "coherence": {
           "auc": 0.9298,
           "local": {
-            "false_alarm_rate": 0.00968,
-            "recall": 0.7547
+            "false_alarm_rate": 0.01,
+            "recall": 0.7556
           },
           "carried": {
             "false_alarm_rate": 0.0001,
-            "recall": 0.1247
+            "recall": 0.1248
           }
         },
         "backscatter": {
@@ -936,12 +936,12 @@
         "coherence": {
           "auc": 0.8782,
           "local": {
-            "false_alarm_rate": 0.00997,
-            "recall": 0.6996
+            "false_alarm_rate": 0.01,
+            "recall": 0.6998
           },
           "carried": {
-            "false_alarm_rate": 0.00288,
-            "recall": 0.623
+            "false_alarm_rate": 0.00302,
+            "recall": 0.6263
           }
         },
         "backscatter": {
@@ -977,12 +977,12 @@
         "coherence": {
           "auc": 0.8224,
           "local": {
-            "false_alarm_rate": 0.0087,
-            "recall": 0.6466
+            "false_alarm_rate": 0.01,
+            "recall": 0.6477
           },
           "carried": {
-            "false_alarm_rate": 0.04439,
-            "recall": 0.7214
+            "false_alarm_rate": 0.05508,
+            "recall": 0.7232
           }
         },
         "backscatter": {
@@ -1000,10 +1000,10 @@
           "auc": 0.7054,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.2023
+            "recall": 0.2022
           },
           "carried": {
-            "false_alarm_rate": 0.16597,
+            "false_alarm_rate": 0.16595,
             "recall": 0.5249
           }
         }
@@ -1028,12 +1028,12 @@
         "coherence": {
           "auc": 0.9445,
           "local": {
-            "false_alarm_rate": 0.00937,
-            "recall": 0.7615
+            "false_alarm_rate": 0.01,
+            "recall": 0.7658
           },
           "carried": {
             "false_alarm_rate": 0.00074,
-            "recall": 0.4003
+            "recall": 0.4024
           }
         },
         "backscatter": {
@@ -1069,11 +1069,11 @@
         "coherence": {
           "auc": 0.9555,
           "local": {
-            "false_alarm_rate": 0.00991,
-            "recall": 0.6225
+            "false_alarm_rate": 0.01,
+            "recall": 0.623
           },
           "carried": {
-            "false_alarm_rate": 0.90269,
+            "false_alarm_rate": 0.90271,
             "recall": 0.9976
           }
         },
@@ -1114,8 +1114,8 @@
             "recall": 0.6808
           },
           "carried": {
-            "false_alarm_rate": 0.1842,
-            "recall": 0.9455
+            "false_alarm_rate": 0.18741,
+            "recall": 0.9459
           }
         },
         "backscatter": {
@@ -1136,7 +1136,7 @@
             "recall": 0.7465
           },
           "carried": {
-            "false_alarm_rate": 0.1208,
+            "false_alarm_rate": 0.12078,
             "recall": 0.9339
           }
         }
@@ -1151,11 +1151,11 @@
         "coherence": {
           "auc": 0.8808,
           "local": {
-            "false_alarm_rate": 0.00999,
+            "false_alarm_rate": 0.01,
             "recall": 0.2765
           },
           "carried": {
-            "false_alarm_rate": 0.87341,
+            "false_alarm_rate": 0.87343,
             "recall": 0.9935
           }
         },
@@ -1163,10 +1163,10 @@
           "auc": 0.7383,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.0266
+            "recall": 0.0264
           },
           "carried": {
-            "false_alarm_rate": 0.57566,
+            "false_alarm_rate": 0.57562,
             "recall": 0.8315
           }
         },
@@ -1177,7 +1177,7 @@
             "recall": 0.4329
           },
           "carried": {
-            "false_alarm_rate": 0.8234,
+            "false_alarm_rate": 0.82333,
             "recall": 0.9935
           }
         }
@@ -1215,10 +1215,10 @@
           "auc": 0.9585,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.627
+            "recall": 0.6269
           },
           "carried": {
-            "false_alarm_rate": 0.37915,
+            "false_alarm_rate": 0.37914,
             "recall": 0.9756
           }
         }
@@ -1274,12 +1274,12 @@
         "coherence": {
           "auc": 0.9631,
           "local": {
-            "false_alarm_rate": 0.00983,
-            "recall": 0.7186
+            "false_alarm_rate": 0.01,
+            "recall": 0.7192
           },
           "carried": {
-            "false_alarm_rate": 0.0056,
-            "recall": 0.6437
+            "false_alarm_rate": 0.00561,
+            "recall": 0.6447
           }
         },
         "backscatter": {
@@ -1315,12 +1315,12 @@
         "coherence": {
           "auc": 0.9617,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.6628
+            "false_alarm_rate": 0.01,
+            "recall": 0.663
           },
           "carried": {
             "false_alarm_rate": 0.006,
-            "recall": 0.592
+            "recall": 0.5932
           }
         },
         "backscatter": {
@@ -1341,8 +1341,8 @@
             "recall": 0.7991
           },
           "carried": {
-            "false_alarm_rate": 0.01406,
-            "recall": 0.8193
+            "false_alarm_rate": 0.01405,
+            "recall": 0.8191
           }
         }
       }
@@ -1356,19 +1356,19 @@
         "coherence": {
           "auc": 0.9633,
           "local": {
-            "false_alarm_rate": 0.00995,
-            "recall": 0.7142
+            "false_alarm_rate": 0.01,
+            "recall": 0.7144
           },
           "carried": {
-            "false_alarm_rate": 0.0028,
-            "recall": 0.5298
+            "false_alarm_rate": 0.00281,
+            "recall": 0.5304
           }
         },
         "backscatter": {
           "auc": 0.9095,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.5165
+            "recall": 0.5163
           },
           "carried": {
             "false_alarm_rate": 0.00094,
@@ -1397,12 +1397,12 @@
         "coherence": {
           "auc": 0.9511,
           "local": {
-            "false_alarm_rate": 0.00992,
-            "recall": 0.7343
+            "false_alarm_rate": 0.01,
+            "recall": 0.7348
           },
           "carried": {
             "false_alarm_rate": 0.00053,
-            "recall": 0.2901
+            "recall": 0.2904
           }
         },
         "backscatter": {
@@ -1438,8 +1438,8 @@
         "coherence": {
           "auc": 0.924,
           "local": {
-            "false_alarm_rate": 0.00992,
-            "recall": 0.7186
+            "false_alarm_rate": 0.01,
+            "recall": 0.7192
           },
           "carried": {
             "false_alarm_rate": 0.00473,
@@ -1479,11 +1479,11 @@
         "coherence": {
           "auc": 0.8895,
           "local": {
-            "false_alarm_rate": 0.00982,
-            "recall": 0.6829
+            "false_alarm_rate": 0.01,
+            "recall": 0.6837
           },
           "carried": {
-            "false_alarm_rate": 0.00623,
+            "false_alarm_rate": 0.00624,
             "recall": 0.6552
           }
         },
@@ -1502,10 +1502,10 @@
           "auc": 0.7859,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.4438
+            "recall": 0.4437
           },
           "carried": {
-            "false_alarm_rate": 0.04973,
+            "false_alarm_rate": 0.04972,
             "recall": 0.5626
           }
         }
@@ -1530,8 +1530,8 @@
         "coherence": {
           "auc": 0.9634,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.7031
+            "false_alarm_rate": 0.01,
+            "recall": 0.7032
           },
           "carried": {
             "false_alarm_rate": 0.00917,
@@ -1571,12 +1571,12 @@
         "coherence": {
           "auc": 0.843,
           "local": {
-            "false_alarm_rate": 0.00987,
-            "recall": 0.2909
+            "false_alarm_rate": 0.01,
+            "recall": 0.2912
           },
           "carried": {
-            "false_alarm_rate": 0.04543,
-            "recall": 0.4807
+            "false_alarm_rate": 0.04853,
+            "recall": 0.4931
           }
         },
         "backscatter": {
@@ -1594,7 +1594,7 @@
           "auc": 0.5838,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.3684
+            "recall": 0.3683
           },
           "carried": {
             "false_alarm_rate": 0.01187,
@@ -1612,12 +1612,12 @@
         "coherence": {
           "auc": 0.7092,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.3064
+            "false_alarm_rate": 0.01,
+            "recall": 0.3066
           },
           "carried": {
             "false_alarm_rate": 0.00709,
-            "recall": 0.2762
+            "recall": 0.2763
           }
         },
         "backscatter": {
@@ -1639,7 +1639,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00822,
-            "recall": 0.2893
+            "recall": 0.2892
           }
         }
       }
@@ -1653,12 +1653,12 @@
         "coherence": {
           "auc": 0.6356,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.3169
+            "false_alarm_rate": 0.01,
+            "recall": 0.3221
           },
           "carried": {
             "false_alarm_rate": 0.00278,
-            "recall": 0.1718
+            "recall": 0.1719
           }
         },
         "backscatter": {
@@ -1676,7 +1676,7 @@
           "auc": 0.4782,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.2731
+            "recall": 0.273
           },
           "carried": {
             "false_alarm_rate": 0.00153,
@@ -1694,11 +1694,11 @@
         "coherence": {
           "auc": 0.8825,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.2958
+            "false_alarm_rate": 0.01,
+            "recall": 0.2959
           },
           "carried": {
-            "false_alarm_rate": 0.00714,
+            "false_alarm_rate": 0.00715,
             "recall": 0.2441
           }
         },
@@ -1717,7 +1717,7 @@
           "auc": 0.7342,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.2932
+            "recall": 0.2931
           },
           "carried": {
             "false_alarm_rate": 0.01502,
@@ -1735,12 +1735,12 @@
         "coherence": {
           "auc": 0.8507,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.2914
+            "false_alarm_rate": 0.01,
+            "recall": 0.2917
           },
           "carried": {
-            "false_alarm_rate": 0.03575,
-            "recall": 0.4678
+            "false_alarm_rate": 0.03614,
+            "recall": 0.4681
           }
         },
         "backscatter": {
@@ -1776,19 +1776,19 @@
         "coherence": {
           "auc": 0.625,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.3221
+            "false_alarm_rate": 0.01,
+            "recall": 0.3223
           },
           "carried": {
-            "false_alarm_rate": 0.00228,
-            "recall": 0.1472
+            "false_alarm_rate": 0.00229,
+            "recall": 0.1473
           }
         },
         "backscatter": {
           "auc": 0.5926,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.1509
+            "recall": 0.1507
           },
           "carried": {
             "false_alarm_rate": 0.00232,
@@ -1799,7 +1799,7 @@
           "auc": 0.558,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.2003
+            "recall": 0.2002
           },
           "carried": {
             "false_alarm_rate": 0.00258,
@@ -1817,8 +1817,8 @@
         "coherence": {
           "auc": 0.7267,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.3067
+            "false_alarm_rate": 0.01,
+            "recall": 0.3069
           },
           "carried": {
             "false_alarm_rate": 0.00172,
@@ -1840,7 +1840,7 @@
           "auc": 0.4662,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.2793
+            "recall": 0.2792
           },
           "carried": {
             "false_alarm_rate": 0.00027,
@@ -1858,8 +1858,8 @@
         "coherence": {
           "auc": 0.6356,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.3169
+            "false_alarm_rate": 0.01,
+            "recall": 0.3221
           },
           "carried": {
             "false_alarm_rate": 0.00149,
@@ -1873,7 +1873,7 @@
             "recall": 0.0334
           },
           "carried": {
-            "false_alarm_rate": 0.54314,
+            "false_alarm_rate": 0.54312,
             "recall": 0.2153
           }
         },
@@ -1899,8 +1899,8 @@
         "coherence": {
           "auc": 0.5825,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.3376
+            "false_alarm_rate": 0.01,
+            "recall": 0.3404
           },
           "carried": {
             "false_alarm_rate": 0.00051,
@@ -1914,7 +1914,7 @@
             "recall": 0.0116
           },
           "carried": {
-            "false_alarm_rate": 0.11207,
+            "false_alarm_rate": 0.11206,
             "recall": 0.0319
           }
         },
@@ -1922,11 +1922,11 @@
           "auc": 0.3298,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.1276
+            "recall": 0.1275
           },
           "carried": {
             "false_alarm_rate": 0.00027,
-            "recall": 0.0221
+            "recall": 0.022
           }
         }
       }
@@ -1940,12 +1940,12 @@
         "coherence": {
           "auc": 0.5604,
           "local": {
-            "false_alarm_rate": 0.00985,
-            "recall": 0.3589
+            "false_alarm_rate": 0.01,
+            "recall": 0.3596
           },
           "carried": {
-            "false_alarm_rate": 0.0037,
-            "recall": 0.2864
+            "false_alarm_rate": 0.00372,
+            "recall": 0.2891
           }
         },
         "backscatter": {
@@ -1981,19 +1981,19 @@
         "coherence": {
           "auc": 0.549,
           "local": {
-            "false_alarm_rate": 0.00938,
-            "recall": 0.3655
+            "false_alarm_rate": 0.01,
+            "recall": 0.3662
           },
           "carried": {
-            "false_alarm_rate": 0.01359,
-            "recall": 0.3768
+            "false_alarm_rate": 0.01642,
+            "recall": 0.3881
           }
         },
         "backscatter": {
           "auc": 0.663,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.1329
+            "recall": 0.1327
           },
           "carried": {
             "false_alarm_rate": 0.06681,
@@ -2007,7 +2007,7 @@
             "recall": 0.3389
           },
           "carried": {
-            "false_alarm_rate": 0.06903,
+            "false_alarm_rate": 0.06901,
             "recall": 0.4125
           }
         }
@@ -2036,7 +2036,7 @@
             "recall": 0.3445
           },
           "carried": {
-            "false_alarm_rate": 0.00182,
+            "false_alarm_rate": 0.00183,
             "recall": 0.1792
           }
         },
@@ -2073,12 +2073,12 @@
         "coherence": {
           "auc": 0.92,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.5825
+            "false_alarm_rate": 0.01,
+            "recall": 0.5826
           },
           "carried": {
-            "false_alarm_rate": 0.14119,
-            "recall": 0.8402
+            "false_alarm_rate": 0.15202,
+            "recall": 0.8474
           }
         },
         "backscatter": {
@@ -2114,11 +2114,11 @@
         "coherence": {
           "auc": 0.9126,
           "local": {
-            "false_alarm_rate": 0.00997,
-            "recall": 0.5904
+            "false_alarm_rate": 0.01,
+            "recall": 0.5905
           },
           "carried": {
-            "false_alarm_rate": 0.01062,
+            "false_alarm_rate": 0.01063,
             "recall": 0.607
           }
         },
@@ -2155,8 +2155,8 @@
         "coherence": {
           "auc": 0.903,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.5971
+            "false_alarm_rate": 0.01,
+            "recall": 0.5983
           },
           "carried": {
             "false_alarm_rate": 0.00427,
@@ -2196,12 +2196,12 @@
         "coherence": {
           "auc": 0.9152,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.5512
+            "false_alarm_rate": 0.01,
+            "recall": 0.5517
           },
           "carried": {
-            "false_alarm_rate": 0.01561,
-            "recall": 0.611
+            "false_alarm_rate": 0.01571,
+            "recall": 0.6116
           }
         },
         "backscatter": {
@@ -2211,7 +2211,7 @@
             "recall": 0.0535
           },
           "carried": {
-            "false_alarm_rate": 0.05088,
+            "false_alarm_rate": 0.05087,
             "recall": 0.1508
           }
         },
@@ -2222,7 +2222,7 @@
             "recall": 0.5216
           },
           "carried": {
-            "false_alarm_rate": 0.04081,
+            "false_alarm_rate": 0.0408,
             "recall": 0.6342
           }
         }
@@ -2237,12 +2237,12 @@
         "coherence": {
           "auc": 0.9205,
           "local": {
-            "false_alarm_rate": 0.00981,
-            "recall": 0.5815
+            "false_alarm_rate": 0.01,
+            "recall": 0.5834
           },
           "carried": {
-            "false_alarm_rate": 0.11501,
-            "recall": 0.8271
+            "false_alarm_rate": 0.11602,
+            "recall": 0.8276
           }
         },
         "backscatter": {
@@ -2278,12 +2278,12 @@
         "coherence": {
           "auc": 0.8997,
           "local": {
-            "false_alarm_rate": 0.00992,
-            "recall": 0.598
+            "false_alarm_rate": 0.01,
+            "recall": 0.5985
           },
           "carried": {
-            "false_alarm_rate": 0.00357,
-            "recall": 0.4783
+            "false_alarm_rate": 0.00359,
+            "recall": 0.4784
           }
         },
         "backscatter": {
@@ -2319,12 +2319,12 @@
         "coherence": {
           "auc": 0.9129,
           "local": {
-            "false_alarm_rate": 0.00997,
-            "recall": 0.5907
+            "false_alarm_rate": 0.01,
+            "recall": 0.5908
           },
           "carried": {
-            "false_alarm_rate": 0.00283,
-            "recall": 0.4407
+            "false_alarm_rate": 0.00284,
+            "recall": 0.4409
           }
         },
         "backscatter": {
@@ -2360,11 +2360,11 @@
         "coherence": {
           "auc": 0.903,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.5971
+            "false_alarm_rate": 0.01,
+            "recall": 0.5983
           },
           "carried": {
-            "false_alarm_rate": 0.00247,
+            "false_alarm_rate": 0.00248,
             "recall": 0.4442
           }
         },
@@ -2383,11 +2383,11 @@
           "auc": 0.8739,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.6108
+            "recall": 0.6107
           },
           "carried": {
             "false_alarm_rate": 0.00324,
-            "recall": 0.4812
+            "recall": 0.4811
           }
         }
       }
@@ -2401,8 +2401,8 @@
         "coherence": {
           "auc": 0.8706,
           "local": {
-            "false_alarm_rate": 0.00981,
-            "recall": 0.6001
+            "false_alarm_rate": 0.01,
+            "recall": 0.6021
           },
           "carried": {
             "false_alarm_rate": 0.00066,
@@ -2442,12 +2442,12 @@
         "coherence": {
           "auc": 0.843,
           "local": {
-            "false_alarm_rate": 0.00959,
-            "recall": 0.6007
+            "false_alarm_rate": 0.01,
+            "recall": 0.6046
           },
           "carried": {
-            "false_alarm_rate": 0.00819,
-            "recall": 0.5903
+            "false_alarm_rate": 0.00839,
+            "recall": 0.5925
           }
         },
         "backscatter": {
@@ -2483,12 +2483,12 @@
         "coherence": {
           "auc": 0.8201,
           "local": {
-            "false_alarm_rate": 0.0095,
-            "recall": 0.6025
+            "false_alarm_rate": 0.01,
+            "recall": 0.6064
           },
           "carried": {
-            "false_alarm_rate": 0.06109,
-            "recall": 0.6952
+            "false_alarm_rate": 0.07094,
+            "recall": 0.7018
           }
         },
         "backscatter": {
@@ -2498,7 +2498,7 @@
             "recall": 0.0532
           },
           "carried": {
-            "false_alarm_rate": 0.35732,
+            "false_alarm_rate": 0.3573,
             "recall": 0.3046
           }
         },
@@ -2509,7 +2509,7 @@
             "recall": 0.5375
           },
           "carried": {
-            "false_alarm_rate": 0.3716,
+            "false_alarm_rate": 0.37157,
             "recall": 0.7371
           }
         }
@@ -2534,12 +2534,12 @@
         "coherence": {
           "auc": 0.8814,
           "local": {
-            "false_alarm_rate": 0.00993,
-            "recall": 0.6012
+            "false_alarm_rate": 0.01,
+            "recall": 0.6015
           },
           "carried": {
-            "false_alarm_rate": 0.00345,
-            "recall": 0.4871
+            "false_alarm_rate": 0.00346,
+            "recall": 0.4873
           }
         },
         "backscatter": {
@@ -2575,12 +2575,12 @@
         "coherence": {
           "auc": 0.6224,
           "local": {
-            "false_alarm_rate": 0.00966,
-            "recall": 0.0649
+            "false_alarm_rate": 0.01,
+            "recall": 0.0661
           },
           "carried": {
-            "false_alarm_rate": 0.02102,
-            "recall": 0.1025
+            "false_alarm_rate": 0.02815,
+            "recall": 0.1212
           }
         },
         "backscatter": {
@@ -2616,8 +2616,8 @@
         "coherence": {
           "auc": 0.6172,
           "local": {
-            "false_alarm_rate": 0.0085,
-            "recall": 0.0581
+            "false_alarm_rate": 0.01,
+            "recall": 0.0605
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2657,8 +2657,8 @@
         "coherence": {
           "auc": 0.6173,
           "local": {
-            "false_alarm_rate": 0.00849,
-            "recall": 0.0581
+            "false_alarm_rate": 0.01,
+            "recall": 0.0606
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2698,8 +2698,8 @@
         "coherence": {
           "auc": 0.6096,
           "local": {
-            "false_alarm_rate": 0.00932,
-            "recall": 0.0529
+            "false_alarm_rate": 0.01,
+            "recall": 0.0536
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2713,7 +2713,7 @@
             "recall": 0.041
           },
           "carried": {
-            "false_alarm_rate": 0.01807,
+            "false_alarm_rate": 0.01806,
             "recall": 0.0598
           }
         },
@@ -2739,8 +2739,8 @@
         "coherence": {
           "auc": 0.6223,
           "local": {
-            "false_alarm_rate": 0.00967,
-            "recall": 0.0649
+            "false_alarm_rate": 0.01,
+            "recall": 0.0661
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2780,8 +2780,8 @@
         "coherence": {
           "auc": 0.6172,
           "local": {
-            "false_alarm_rate": 0.00844,
-            "recall": 0.0581
+            "false_alarm_rate": 0.01,
+            "recall": 0.0606
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2821,8 +2821,8 @@
         "coherence": {
           "auc": 0.6172,
           "local": {
-            "false_alarm_rate": 0.0085,
-            "recall": 0.0581
+            "false_alarm_rate": 0.01,
+            "recall": 0.0605
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2862,8 +2862,8 @@
         "coherence": {
           "auc": 0.6173,
           "local": {
-            "false_alarm_rate": 0.00849,
-            "recall": 0.0581
+            "false_alarm_rate": 0.01,
+            "recall": 0.0606
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2903,8 +2903,8 @@
         "coherence": {
           "auc": 0.6101,
           "local": {
-            "false_alarm_rate": 0.00693,
-            "recall": 0.0491
+            "false_alarm_rate": 0.01,
+            "recall": 0.0542
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -2944,12 +2944,12 @@
         "coherence": {
           "auc": 0.5996,
           "local": {
-            "false_alarm_rate": 0.00558,
-            "recall": 0.038
+            "false_alarm_rate": 0.01,
+            "recall": 0.0453
           },
           "carried": {
             "false_alarm_rate": 4e-05,
-            "recall": 0.0047
+            "recall": 0.0051
           }
         },
         "backscatter": {
@@ -2985,12 +2985,12 @@
         "coherence": {
           "auc": 0.5932,
           "local": {
-            "false_alarm_rate": 0.00542,
-            "recall": 0.0354
+            "false_alarm_rate": 0.01,
+            "recall": 0.043
           },
           "carried": {
-            "false_alarm_rate": 0.0175,
-            "recall": 0.0636
+            "false_alarm_rate": 0.02399,
+            "recall": 0.0806
           }
         },
         "backscatter": {
@@ -3011,7 +3011,7 @@
             "recall": 0.0376
           },
           "carried": {
-            "false_alarm_rate": 0.05872,
+            "false_alarm_rate": 0.05871,
             "recall": 0.1255
           }
         }
@@ -3036,8 +3036,8 @@
         "coherence": {
           "auc": 0.6147,
           "local": {
-            "false_alarm_rate": 0.00787,
-            "recall": 0.0551
+            "false_alarm_rate": 0.01,
+            "recall": 0.0586
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -3077,12 +3077,12 @@
         "coherence": {
           "auc": 0.9228,
           "local": {
-            "false_alarm_rate": 0.00996,
+            "false_alarm_rate": 0.01,
             "recall": 0.2536
           },
           "carried": {
-            "false_alarm_rate": 0.35772,
-            "recall": 0.9435
+            "false_alarm_rate": 0.39919,
+            "recall": 0.9515
           }
         },
         "backscatter": {
@@ -3118,8 +3118,8 @@
         "coherence": {
           "auc": 0.9232,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.29
+            "false_alarm_rate": 0.01,
+            "recall": 0.2908
           },
           "carried": {
             "false_alarm_rate": 0.03748,
@@ -3186,7 +3186,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00882,
-            "recall": 0.6173
+            "recall": 0.6172
           }
         }
       }
@@ -3200,12 +3200,12 @@
         "coherence": {
           "auc": 0.9143,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.1516
+            "false_alarm_rate": 0.01,
+            "recall": 0.1556
           },
           "carried": {
-            "false_alarm_rate": 0.02714,
-            "recall": 0.5026
+            "false_alarm_rate": 0.02728,
+            "recall": 0.5029
           }
         },
         "backscatter": {
@@ -3215,7 +3215,7 @@
             "recall": 0.5561
           },
           "carried": {
-            "false_alarm_rate": 0.21412,
+            "false_alarm_rate": 0.21409,
             "recall": 0.9365
           }
         },
@@ -3226,8 +3226,8 @@
             "recall": 0.1747
           },
           "carried": {
-            "false_alarm_rate": 0.28134,
-            "recall": 0.9464
+            "false_alarm_rate": 0.28119,
+            "recall": 0.9463
           }
         }
       }
@@ -3241,12 +3241,12 @@
         "coherence": {
           "auc": 0.9227,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.229
+            "false_alarm_rate": 0.01,
+            "recall": 0.2384
           },
           "carried": {
-            "false_alarm_rate": 0.02685,
-            "recall": 0.5571
+            "false_alarm_rate": 0.0269,
+            "recall": 0.5572
           }
         },
         "backscatter": {
@@ -3282,12 +3282,12 @@
         "coherence": {
           "auc": 0.9228,
           "local": {
-            "false_alarm_rate": 0.00997,
+            "false_alarm_rate": 0.01,
             "recall": 0.2536
           },
           "carried": {
-            "false_alarm_rate": 0.27774,
-            "recall": 0.9253
+            "false_alarm_rate": 0.28017,
+            "recall": 0.9257
           }
         },
         "backscatter": {
@@ -3323,11 +3323,11 @@
         "coherence": {
           "auc": 0.9232,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.29
+            "false_alarm_rate": 0.01,
+            "recall": 0.2908
           },
           "carried": {
-            "false_alarm_rate": 0.00531,
+            "false_alarm_rate": 0.00532,
             "recall": 0.1456
           }
         },
@@ -3405,8 +3405,8 @@
         "coherence": {
           "auc": 0.9194,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.3313
+            "false_alarm_rate": 0.01,
+            "recall": 0.3314
           },
           "carried": {
             "false_alarm_rate": 0.00143,
@@ -3450,8 +3450,8 @@
             "recall": 0.3695
           },
           "carried": {
-            "false_alarm_rate": 0.04623,
-            "recall": 0.6904
+            "false_alarm_rate": 0.04868,
+            "recall": 0.7004
           }
         },
         "backscatter": {
@@ -3487,12 +3487,12 @@
         "coherence": {
           "auc": 0.9088,
           "local": {
-            "false_alarm_rate": 0.00995,
-            "recall": 0.3949
+            "false_alarm_rate": 0.01,
+            "recall": 0.395
           },
           "carried": {
-            "false_alarm_rate": 0.24167,
-            "recall": 0.8866
+            "false_alarm_rate": 0.27939,
+            "recall": 0.8939
           }
         },
         "backscatter": {
@@ -3502,7 +3502,7 @@
             "recall": 0.3184
           },
           "carried": {
-            "false_alarm_rate": 0.6397,
+            "false_alarm_rate": 0.63969,
             "recall": 0.8396
           }
         },
@@ -3513,7 +3513,7 @@
             "recall": 0.4594
           },
           "carried": {
-            "false_alarm_rate": 0.79282,
+            "false_alarm_rate": 0.79279,
             "recall": 0.9521
           }
         }
@@ -3538,12 +3538,12 @@
         "coherence": {
           "auc": 0.9209,
           "local": {
-            "false_alarm_rate": 0.00993,
-            "recall": 0.3189
+            "false_alarm_rate": 0.01,
+            "recall": 0.3191
           },
           "carried": {
-            "false_alarm_rate": 0.01213,
-            "recall": 0.3698
+            "false_alarm_rate": 0.01228,
+            "recall": 0.3702
           }
         },
         "backscatter": {
@@ -3579,19 +3579,19 @@
         "coherence": {
           "auc": 0.9793,
           "local": {
-            "false_alarm_rate": 0.00987,
-            "recall": 0.7363
+            "false_alarm_rate": 0.01,
+            "recall": 0.7381
           },
           "carried": {
-            "false_alarm_rate": 0.90397,
-            "recall": 0.9996
+            "false_alarm_rate": 0.90669,
+            "recall": 0.9998
           }
         },
         "backscatter": {
           "auc": 0.9333,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.5959
+            "recall": 0.5958
           },
           "carried": {
             "false_alarm_rate": 0.00132,
@@ -3620,11 +3620,11 @@
         "coherence": {
           "auc": 0.9803,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.7348
+            "false_alarm_rate": 0.01,
+            "recall": 0.7352
           },
           "carried": {
-            "false_alarm_rate": 0.22207,
+            "false_alarm_rate": 0.22215,
             "recall": 0.9823
           }
         },
@@ -3635,8 +3635,8 @@
             "recall": 0.7696
           },
           "carried": {
-            "false_alarm_rate": 0.02631,
-            "recall": 0.8288
+            "false_alarm_rate": 0.0263,
+            "recall": 0.8287
           }
         },
         "both": {
@@ -3646,8 +3646,8 @@
             "recall": 0.789
           },
           "carried": {
-            "false_alarm_rate": 0.22573,
-            "recall": 0.99
+            "false_alarm_rate": 0.22569,
+            "recall": 0.9899
           }
         }
       }
@@ -3661,19 +3661,19 @@
         "coherence": {
           "auc": 0.9797,
           "local": {
-            "false_alarm_rate": 0.00986,
-            "recall": 0.7313
+            "false_alarm_rate": 0.01,
+            "recall": 0.732
           },
           "carried": {
             "false_alarm_rate": 0.04166,
-            "recall": 0.891
+            "recall": 0.8911
           }
         },
         "backscatter": {
           "auc": 0.9789,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.7856
+            "recall": 0.7855
           },
           "carried": {
             "false_alarm_rate": 0.80167,
@@ -3687,7 +3687,7 @@
             "recall": 0.8253
           },
           "carried": {
-            "false_alarm_rate": 0.26416,
+            "false_alarm_rate": 0.26415,
             "recall": 0.9946
           }
         }
@@ -3702,19 +3702,19 @@
         "coherence": {
           "auc": 0.9671,
           "local": {
-            "false_alarm_rate": 0.00994,
-            "recall": 0.6634
+            "false_alarm_rate": 0.01,
+            "recall": 0.6637
           },
           "carried": {
-            "false_alarm_rate": 0.32725,
-            "recall": 0.9797
+            "false_alarm_rate": 0.32999,
+            "recall": 0.9798
           }
         },
         "backscatter": {
           "auc": 0.8538,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.2783
+            "recall": 0.2782
           },
           "carried": {
             "false_alarm_rate": 0.99986,
@@ -3743,12 +3743,12 @@
         "coherence": {
           "auc": 0.9784,
           "local": {
-            "false_alarm_rate": 0.00992,
-            "recall": 0.7376
+            "false_alarm_rate": 0.01,
+            "recall": 0.7385
           },
           "carried": {
-            "false_alarm_rate": 0.20523,
-            "recall": 0.9782
+            "false_alarm_rate": 0.20595,
+            "recall": 0.9783
           }
         },
         "backscatter": {
@@ -3769,7 +3769,7 @@
             "recall": 0.7361
           },
           "carried": {
-            "false_alarm_rate": 0.80093,
+            "false_alarm_rate": 0.80091,
             "recall": 0.9998
           }
         }
@@ -3784,12 +3784,12 @@
         "coherence": {
           "auc": 0.9792,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.7381
+            "false_alarm_rate": 0.01,
+            "recall": 0.7383
           },
           "carried": {
-            "false_alarm_rate": 0.87763,
-            "recall": 0.9993
+            "false_alarm_rate": 0.87897,
+            "recall": 0.9994
           }
         },
         "backscatter": {
@@ -3825,22 +3825,22 @@
         "coherence": {
           "auc": 0.9795,
           "local": {
-            "false_alarm_rate": 0.00978,
-            "recall": 0.7286
+            "false_alarm_rate": 0.01,
+            "recall": 0.7302
           },
           "carried": {
-            "false_alarm_rate": 0.02726,
-            "recall": 0.8481
+            "false_alarm_rate": 0.02757,
+            "recall": 0.8487
           }
         },
         "backscatter": {
           "auc": 0.9676,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.7504
+            "recall": 0.7503
           },
           "carried": {
-            "false_alarm_rate": 0.21896,
+            "false_alarm_rate": 0.21895,
             "recall": 0.9569
           }
         },
@@ -3851,7 +3851,7 @@
             "recall": 0.7155
           },
           "carried": {
-            "false_alarm_rate": 0.36045,
+            "false_alarm_rate": 0.36044,
             "recall": 0.9342
           }
         }
@@ -3866,12 +3866,12 @@
         "coherence": {
           "auc": 0.9797,
           "local": {
-            "false_alarm_rate": 0.00986,
-            "recall": 0.7313
+            "false_alarm_rate": 0.01,
+            "recall": 0.732
           },
           "carried": {
             "false_alarm_rate": 0.00928,
-            "recall": 0.7251
+            "recall": 0.7252
           }
         },
         "backscatter": {
@@ -3889,7 +3889,7 @@
           "auc": 0.9816,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.7542
+            "recall": 0.7541
           },
           "carried": {
             "false_alarm_rate": 0.00584,
@@ -3907,12 +3907,12 @@
         "coherence": {
           "auc": 0.9754,
           "local": {
-            "false_alarm_rate": 0.00954,
-            "recall": 0.6987
+            "false_alarm_rate": 0.01,
+            "recall": 0.702
           },
           "carried": {
             "false_alarm_rate": 0.00149,
-            "recall": 0.473
+            "recall": 0.4731
           }
         },
         "backscatter": {
@@ -3933,7 +3933,7 @@
             "recall": 0.8456
           },
           "carried": {
-            "false_alarm_rate": 0.03747,
+            "false_alarm_rate": 0.03746,
             "recall": 0.9239
           }
         }
@@ -3948,12 +3948,12 @@
         "coherence": {
           "auc": 0.9643,
           "local": {
-            "false_alarm_rate": 0.00992,
-            "recall": 0.6619
+            "false_alarm_rate": 0.01,
+            "recall": 0.6628
           },
           "carried": {
-            "false_alarm_rate": 0.15648,
-            "recall": 0.9412
+            "false_alarm_rate": 0.15863,
+            "recall": 0.9415
           }
         },
         "backscatter": {
@@ -3989,12 +3989,12 @@
         "coherence": {
           "auc": 0.9354,
           "local": {
-            "false_alarm_rate": 0.00974,
-            "recall": 0.6207
+            "false_alarm_rate": 0.01,
+            "recall": 0.6225
           },
           "carried": {
-            "false_alarm_rate": 0.37837,
-            "recall": 0.9414
+            "false_alarm_rate": 0.38085,
+            "recall": 0.9417
           }
         },
         "backscatter": {
@@ -4040,12 +4040,12 @@
         "coherence": {
           "auc": 0.9784,
           "local": {
-            "false_alarm_rate": 0.00991,
-            "recall": 0.7204
+            "false_alarm_rate": 0.01,
+            "recall": 0.721
           },
           "carried": {
-            "false_alarm_rate": 0.04369,
-            "recall": 0.8873
+            "false_alarm_rate": 0.04413,
+            "recall": 0.888
           }
         },
         "backscatter": {
@@ -4082,11 +4082,11 @@
           "auc": 0.9574,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.5119
+            "recall": 0.512
           },
           "carried": {
-            "false_alarm_rate": 0.92143,
-            "recall": 0.9998
+            "false_alarm_rate": 0.92798,
+            "recall": 0.9999
           }
         },
         "backscatter": {
@@ -4104,7 +4104,7 @@
           "auc": 0.9469,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.497
+            "recall": 0.4969
           },
           "carried": {
             "false_alarm_rate": 0.40692,
@@ -4122,11 +4122,11 @@
         "coherence": {
           "auc": 0.9599,
           "local": {
-            "false_alarm_rate": 0.00991,
-            "recall": 0.5343
+            "false_alarm_rate": 0.01,
+            "recall": 0.5384
           },
           "carried": {
-            "false_alarm_rate": 0.32605,
+            "false_alarm_rate": 0.32607,
             "recall": 0.9819
           }
         },
@@ -4148,7 +4148,7 @@
             "recall": 0.5461
           },
           "carried": {
-            "false_alarm_rate": 0.24179,
+            "false_alarm_rate": 0.24175,
             "recall": 0.9646
           }
         }
@@ -4163,12 +4163,12 @@
         "coherence": {
           "auc": 0.9602,
           "local": {
-            "false_alarm_rate": 0.00998,
-            "recall": 0.5516
+            "false_alarm_rate": 0.01,
+            "recall": 0.5518
           },
           "carried": {
-            "false_alarm_rate": 0.04951,
-            "recall": 0.7885
+            "false_alarm_rate": 0.04952,
+            "recall": 0.7886
           }
         },
         "backscatter": {
@@ -4189,7 +4189,7 @@
             "recall": 0.4871
           },
           "carried": {
-            "false_alarm_rate": 0.06488,
+            "false_alarm_rate": 0.06487,
             "recall": 0.7593
           }
         }
@@ -4204,12 +4204,12 @@
         "coherence": {
           "auc": 0.9355,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.3597
+            "false_alarm_rate": 0.01,
+            "recall": 0.3598
           },
           "carried": {
-            "false_alarm_rate": 0.35349,
-            "recall": 0.9683
+            "false_alarm_rate": 0.35692,
+            "recall": 0.9686
           }
         },
         "backscatter": {
@@ -4219,7 +4219,7 @@
             "recall": 0.0075
           },
           "carried": {
-            "false_alarm_rate": 0.98292,
+            "false_alarm_rate": 0.98291,
             "recall": 0.9705
           }
         },
@@ -4245,12 +4245,12 @@
         "coherence": {
           "auc": 0.955,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.4877
+            "false_alarm_rate": 0.01,
+            "recall": 0.4888
           },
           "carried": {
-            "false_alarm_rate": 0.27608,
-            "recall": 0.9695
+            "false_alarm_rate": 0.27713,
+            "recall": 0.9697
           }
         },
         "backscatter": {
@@ -4260,7 +4260,7 @@
             "recall": 0.0473
           },
           "carried": {
-            "false_alarm_rate": 0.43043,
+            "false_alarm_rate": 0.43041,
             "recall": 0.632
           }
         },
@@ -4271,7 +4271,7 @@
             "recall": 0.4933
           },
           "carried": {
-            "false_alarm_rate": 0.49651,
+            "false_alarm_rate": 0.49647,
             "recall": 0.9913
           }
         }
@@ -4286,11 +4286,11 @@
         "coherence": {
           "auc": 0.9571,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.5088
+            "false_alarm_rate": 0.01,
+            "recall": 0.5095
           },
           "carried": {
-            "false_alarm_rate": 0.8905,
+            "false_alarm_rate": 0.89189,
             "recall": 0.9998
           }
         },
@@ -4312,7 +4312,7 @@
             "recall": 0.4973
           },
           "carried": {
-            "false_alarm_rate": 0.23329,
+            "false_alarm_rate": 0.23328,
             "recall": 0.9205
           }
         }
@@ -4327,12 +4327,12 @@
         "coherence": {
           "auc": 0.9601,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.555
+            "false_alarm_rate": 0.01,
+            "recall": 0.5556
           },
           "carried": {
-            "false_alarm_rate": 0.02985,
-            "recall": 0.7183
+            "false_alarm_rate": 0.03037,
+            "recall": 0.7198
           }
         },
         "backscatter": {
@@ -4368,12 +4368,12 @@
         "coherence": {
           "auc": 0.9598,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.5295
+            "false_alarm_rate": 0.01,
+            "recall": 0.5311
           },
           "carried": {
-            "false_alarm_rate": 0.01161,
-            "recall": 0.5602
+            "false_alarm_rate": 0.01169,
+            "recall": 0.5608
           }
         },
         "backscatter": {
@@ -4391,7 +4391,7 @@
           "auc": 0.9082,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.3892
+            "recall": 0.3891
           },
           "carried": {
             "false_alarm_rate": 0.00838,
@@ -4409,12 +4409,12 @@
         "coherence": {
           "auc": 0.9564,
           "local": {
-            "false_alarm_rate": 0.00988,
-            "recall": 0.5651
+            "false_alarm_rate": 0.01,
+            "recall": 0.5673
           },
           "carried": {
             "false_alarm_rate": 0.00196,
-            "recall": 0.332
+            "recall": 0.3321
           }
         },
         "backscatter": {
@@ -4450,12 +4450,12 @@
         "coherence": {
           "auc": 0.9452,
           "local": {
-            "false_alarm_rate": 0.00978,
-            "recall": 0.5547
+            "false_alarm_rate": 0.01,
+            "recall": 0.5577
           },
           "carried": {
-            "false_alarm_rate": 0.24477,
-            "recall": 0.9373
+            "false_alarm_rate": 0.24993,
+            "recall": 0.9376
           }
         },
         "backscatter": {
@@ -4476,7 +4476,7 @@
             "recall": 0.5558
           },
           "carried": {
-            "false_alarm_rate": 0.22084,
+            "false_alarm_rate": 0.22083,
             "recall": 0.9242
           }
         }
@@ -4491,11 +4491,11 @@
         "coherence": {
           "auc": 0.9182,
           "local": {
-            "false_alarm_rate": 0.00985,
-            "recall": 0.5275
+            "false_alarm_rate": 0.01,
+            "recall": 0.5283
           },
           "carried": {
-            "false_alarm_rate": 0.56298,
+            "false_alarm_rate": 0.56894,
             "recall": 0.9612
           }
         },
@@ -4517,8 +4517,8 @@
             "recall": 0.3686
           },
           "carried": {
-            "false_alarm_rate": 0.22235,
-            "recall": 0.7197
+            "false_alarm_rate": 0.22233,
+            "recall": 0.7196
           }
         }
       }
@@ -4542,12 +4542,12 @@
         "coherence": {
           "auc": 0.9592,
           "local": {
-            "false_alarm_rate": 0.00995,
-            "recall": 0.562
+            "false_alarm_rate": 0.01,
+            "recall": 0.5625
           },
           "carried": {
-            "false_alarm_rate": 0.05199,
-            "recall": 0.7967
+            "false_alarm_rate": 0.05249,
+            "recall": 0.798
           }
         },
         "backscatter": {
@@ -4565,7 +4565,7 @@
           "auc": 0.9589,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.552
+            "recall": 0.5519
           },
           "carried": {
             "false_alarm_rate": 0.01615,
@@ -4587,8 +4587,8 @@
             "recall": 0.3759
           },
           "carried": {
-            "false_alarm_rate": 0.85436,
-            "recall": 0.9801
+            "false_alarm_rate": 0.85541,
+            "recall": 0.9802
           }
         },
         "backscatter": {
@@ -4628,7 +4628,7 @@
             "recall": 0.4032
           },
           "carried": {
-            "false_alarm_rate": 0.4019,
+            "false_alarm_rate": 0.40228,
             "recall": 0.8876
           }
         },
@@ -4636,7 +4636,7 @@
           "auc": 0.7954,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.3593
+            "recall": 0.3592
           },
           "carried": {
             "false_alarm_rate": 0.0054,
@@ -4650,7 +4650,7 @@
             "recall": 0.4485
           },
           "carried": {
-            "false_alarm_rate": 0.37743,
+            "false_alarm_rate": 0.37735,
             "recall": 0.8894
           }
         }
@@ -4665,11 +4665,11 @@
         "coherence": {
           "auc": 0.8713,
           "local": {
-            "false_alarm_rate": 0.00999,
+            "false_alarm_rate": 0.01,
             "recall": 0.4258
           },
           "carried": {
-            "false_alarm_rate": 0.13719,
+            "false_alarm_rate": 0.13725,
             "recall": 0.7445
           }
         },
@@ -4706,12 +4706,12 @@
         "coherence": {
           "auc": 0.8471,
           "local": {
-            "false_alarm_rate": 0.00998,
+            "false_alarm_rate": 0.01,
             "recall": 0.2297
           },
           "carried": {
-            "false_alarm_rate": 0.5764,
-            "recall": 0.9379
+            "false_alarm_rate": 0.57759,
+            "recall": 0.9382
           }
         },
         "backscatter": {
@@ -4721,7 +4721,7 @@
             "recall": 0.0078
           },
           "carried": {
-            "false_alarm_rate": 0.68065,
+            "false_alarm_rate": 0.68063,
             "recall": 0.8892
           }
         },
@@ -4732,7 +4732,7 @@
             "recall": 0.2404
           },
           "carried": {
-            "false_alarm_rate": 0.78507,
+            "false_alarm_rate": 0.78505,
             "recall": 0.9931
           }
         }
@@ -4747,22 +4747,22 @@
         "coherence": {
           "auc": 0.8656,
           "local": {
-            "false_alarm_rate": 0.00998,
+            "false_alarm_rate": 0.01,
             "recall": 0.3482
           },
           "carried": {
-            "false_alarm_rate": 0.4216,
-            "recall": 0.8931
+            "false_alarm_rate": 0.42195,
+            "recall": 0.8934
           }
         },
         "backscatter": {
           "auc": 0.8699,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.3592
+            "recall": 0.359
           },
           "carried": {
-            "false_alarm_rate": 0.22155,
+            "false_alarm_rate": 0.22154,
             "recall": 0.7919
           }
         },
@@ -4770,10 +4770,10 @@
           "auc": 0.8809,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.3687
+            "recall": 0.3685
           },
           "carried": {
-            "false_alarm_rate": 0.42828,
+            "false_alarm_rate": 0.42826,
             "recall": 0.9177
           }
         }
@@ -4788,11 +4788,11 @@
         "coherence": {
           "auc": 0.8679,
           "local": {
-            "false_alarm_rate": 0.00998,
+            "false_alarm_rate": 0.01,
             "recall": 0.3726
           },
           "carried": {
-            "false_alarm_rate": 0.84657,
+            "false_alarm_rate": 0.84697,
             "recall": 0.9798
           }
         },
@@ -4829,12 +4829,12 @@
         "coherence": {
           "auc": 0.8713,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.4304
+            "false_alarm_rate": 0.01,
+            "recall": 0.4306
           },
           "carried": {
-            "false_alarm_rate": 0.10287,
-            "recall": 0.7026
+            "false_alarm_rate": 0.1039,
+            "recall": 0.7048
           }
         },
         "backscatter": {
@@ -4870,12 +4870,12 @@
         "coherence": {
           "auc": 0.8703,
           "local": {
-            "false_alarm_rate": 0.00996,
+            "false_alarm_rate": 0.01,
             "recall": 0.403
           },
           "carried": {
-            "false_alarm_rate": 0.06727,
-            "recall": 0.6323
+            "false_alarm_rate": 0.06765,
+            "recall": 0.6331
           }
         },
         "backscatter": {
@@ -4896,7 +4896,7 @@
             "recall": 0.5426
           },
           "carried": {
-            "false_alarm_rate": 0.10677,
+            "false_alarm_rate": 0.10672,
             "recall": 0.7677
           }
         }
@@ -4911,12 +4911,12 @@
         "coherence": {
           "auc": 0.8713,
           "local": {
-            "false_alarm_rate": 0.00999,
+            "false_alarm_rate": 0.01,
             "recall": 0.4258
           },
           "carried": {
-            "false_alarm_rate": 0.05612,
-            "recall": 0.6173
+            "false_alarm_rate": 0.05625,
+            "recall": 0.6176
           }
         },
         "backscatter": {
@@ -4952,12 +4952,12 @@
         "coherence": {
           "auc": 0.8666,
           "local": {
-            "false_alarm_rate": 0.00989,
-            "recall": 0.4847
+            "false_alarm_rate": 0.01,
+            "recall": 0.4864
           },
           "carried": {
-            "false_alarm_rate": 0.21845,
-            "recall": 0.8047
+            "false_alarm_rate": 0.21907,
+            "recall": 0.8048
           }
         },
         "backscatter": {
@@ -4978,7 +4978,7 @@
             "recall": 0.4877
           },
           "carried": {
-            "false_alarm_rate": 0.38078,
+            "false_alarm_rate": 0.38076,
             "recall": 0.8537
           }
         }
@@ -4993,12 +4993,12 @@
         "coherence": {
           "auc": 0.8588,
           "local": {
-            "false_alarm_rate": 0.00999,
-            "recall": 0.5035
+            "false_alarm_rate": 0.01,
+            "recall": 0.5036
           },
           "carried": {
-            "false_alarm_rate": 0.31672,
-            "recall": 0.8374
+            "false_alarm_rate": 0.31767,
+            "recall": 0.8375
           }
         },
         "backscatter": {
@@ -5008,7 +5008,7 @@
             "recall": 0.0003
           },
           "carried": {
-            "false_alarm_rate": 0.54615,
+            "false_alarm_rate": 0.54614,
             "recall": 0.1159
           }
         },
@@ -5019,7 +5019,7 @@
             "recall": 0.2115
           },
           "carried": {
-            "false_alarm_rate": 0.59222,
+            "false_alarm_rate": 0.59219,
             "recall": 0.7573
           }
         }
@@ -5044,19 +5044,19 @@
         "coherence": {
           "auc": 0.8713,
           "local": {
-            "false_alarm_rate": 0.00999,
+            "false_alarm_rate": 0.01,
             "recall": 0.4442
           },
           "carried": {
-            "false_alarm_rate": 0.13076,
-            "recall": 0.7397
+            "false_alarm_rate": 0.13106,
+            "recall": 0.7399
           }
         },
         "backscatter": {
           "auc": 0.774,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.3415
+            "recall": 0.3414
           },
           "carried": {
             "false_alarm_rate": 0.00637,
@@ -5085,12 +5085,12 @@
         "coherence": {
           "auc": 0.743,
           "local": {
-            "false_alarm_rate": 0.00989,
-            "recall": 0.0934
+            "false_alarm_rate": 0.01,
+            "recall": 0.0935
           },
           "carried": {
-            "false_alarm_rate": 0.23118,
-            "recall": 0.6147
+            "false_alarm_rate": 0.24272,
+            "recall": 0.6307
           }
         },
         "backscatter": {
@@ -5126,11 +5126,11 @@
         "coherence": {
           "auc": 0.7528,
           "local": {
-            "false_alarm_rate": 0.00989,
+            "false_alarm_rate": 0.01,
             "recall": 0.124
           },
           "carried": {
-            "false_alarm_rate": 0.03594,
+            "false_alarm_rate": 0.03616,
             "recall": 0.254
           }
         },
@@ -5152,7 +5152,7 @@
             "recall": 0.1479
           },
           "carried": {
-            "false_alarm_rate": 0.02963,
+            "false_alarm_rate": 0.02962,
             "recall": 0.276
           }
         }
@@ -5167,11 +5167,11 @@
         "coherence": {
           "auc": 0.7594,
           "local": {
-            "false_alarm_rate": 0.00998,
+            "false_alarm_rate": 0.01,
             "recall": 0.1498
           },
           "carried": {
-            "false_alarm_rate": 0.00575,
+            "false_alarm_rate": 0.00576,
             "recall": 0.1163
           }
         },
@@ -5190,7 +5190,7 @@
           "auc": 0.6955,
           "local": {
             "false_alarm_rate": 0.01,
-            "recall": 0.117
+            "recall": 0.1169
           },
           "carried": {
             "false_alarm_rate": 0.00698,
@@ -5208,12 +5208,12 @@
         "coherence": {
           "auc": 0.706,
           "local": {
-            "false_alarm_rate": 0.00989,
+            "false_alarm_rate": 0.01,
             "recall": 0.0203
           },
           "carried": {
-            "false_alarm_rate": 0.08341,
-            "recall": 0.2188
+            "false_alarm_rate": 0.08351,
+            "recall": 0.2197
           }
         },
         "backscatter": {
@@ -5223,7 +5223,7 @@
             "recall": 0.0241
           },
           "carried": {
-            "false_alarm_rate": 0.22086,
+            "false_alarm_rate": 0.22085,
             "recall": 0.3123
           }
         },
@@ -5234,7 +5234,7 @@
             "recall": 0.0164
           },
           "carried": {
-            "false_alarm_rate": 0.20397,
+            "false_alarm_rate": 0.20394,
             "recall": 0.357
           }
         }
@@ -5249,12 +5249,12 @@
         "coherence": {
           "auc": 0.7371,
           "local": {
-            "false_alarm_rate": 0.00999,
+            "false_alarm_rate": 0.01,
             "recall": 0.0747
           },
           "carried": {
-            "false_alarm_rate": 0.04547,
-            "recall": 0.2127
+            "false_alarm_rate": 0.0455,
+            "recall": 0.2129
           }
         },
         "backscatter": {
@@ -5264,7 +5264,7 @@
             "recall": 0.0395
           },
           "carried": {
-            "false_alarm_rate": 0.17912,
+            "false_alarm_rate": 0.17911,
             "recall": 0.2762
           }
         },
@@ -5290,12 +5290,12 @@
         "coherence": {
           "auc": 0.7422,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.0917
+            "false_alarm_rate": 0.01,
+            "recall": 0.0918
           },
           "carried": {
-            "false_alarm_rate": 0.20063,
-            "recall": 0.5753
+            "false_alarm_rate": 0.20182,
+            "recall": 0.5769
           }
         },
         "backscatter": {
@@ -5305,7 +5305,7 @@
             "recall": 0.016
           },
           "carried": {
-            "false_alarm_rate": 0.08708,
+            "false_alarm_rate": 0.08707,
             "recall": 0.1462
           }
         },
@@ -5331,12 +5331,12 @@
         "coherence": {
           "auc": 0.761,
           "local": {
-            "false_alarm_rate": 0.00996,
-            "recall": 0.1569
+            "false_alarm_rate": 0.01,
+            "recall": 0.1571
           },
           "carried": {
-            "false_alarm_rate": 0.00361,
-            "recall": 0.0992
+            "false_alarm_rate": 0.00364,
+            "recall": 0.0993
           }
         },
         "backscatter": {
@@ -5346,7 +5346,7 @@
             "recall": 0.0721
           },
           "carried": {
-            "false_alarm_rate": 0.0513,
+            "false_alarm_rate": 0.05129,
             "recall": 0.1758
           }
         },
@@ -5376,8 +5376,8 @@
             "recall": 0.1183
           },
           "carried": {
-            "false_alarm_rate": 0.00231,
-            "recall": 0.0587
+            "false_alarm_rate": 0.00232,
+            "recall": 0.0588
           }
         },
         "backscatter": {
@@ -5413,11 +5413,11 @@
         "coherence": {
           "auc": 0.7594,
           "local": {
-            "false_alarm_rate": 0.00998,
+            "false_alarm_rate": 0.01,
             "recall": 0.1498
           },
           "carried": {
-            "false_alarm_rate": 0.00142,
+            "false_alarm_rate": 0.00143,
             "recall": 0.0609
           }
         },
@@ -5428,7 +5428,7 @@
             "recall": 0.0195
           },
           "carried": {
-            "false_alarm_rate": 0.01656,
+            "false_alarm_rate": 0.01655,
             "recall": 0.0305
           }
         },
@@ -5495,12 +5495,12 @@
         "coherence": {
           "auc": 0.7659,
           "local": {
-            "false_alarm_rate": 0.00966,
-            "recall": 0.2802
+            "false_alarm_rate": 0.01,
+            "recall": 0.2844
           },
           "carried": {
-            "false_alarm_rate": 0.05756,
-            "recall": 0.4511
+            "false_alarm_rate": 0.06806,
+            "recall": 0.4656
           }
         },
         "backscatter": {
@@ -5521,7 +5521,7 @@
             "recall": 0.2071
           },
           "carried": {
-            "false_alarm_rate": 0.13798,
+            "false_alarm_rate": 0.13797,
             "recall": 0.5084
           }
         }
@@ -5546,12 +5546,12 @@
         "coherence": {
           "auc": 0.765,
           "local": {
-            "false_alarm_rate": 0.0099,
+            "false_alarm_rate": 0.01,
             "recall": 0.1799
           },
           "carried": {
-            "false_alarm_rate": 0.00329,
-            "recall": 0.1097
+            "false_alarm_rate": 0.0033,
+            "recall": 0.1101
           }
         },
         "backscatter": {
@@ -5562,7 +5562,7 @@
           },
           "carried": {
             "false_alarm_rate": 0.00453,
-            "recall": 0.0699
+            "recall": 0.0698
           }
         },
         "both": {
@@ -5591,8 +5591,8 @@
             "recall": 0.0463
           },
           "carried": {
-            "false_alarm_rate": 0.0435,
-            "recall": 0.1232
+            "false_alarm_rate": 0.04629,
+            "recall": 0.135
           }
         },
         "backscatter": {
@@ -5628,8 +5628,8 @@
         "coherence": {
           "auc": 0.6409,
           "local": {
-            "false_alarm_rate": 0.00989,
-            "recall": 0.0593
+            "false_alarm_rate": 0.01,
+            "recall": 0.0595
           },
           "carried": {
             "false_alarm_rate": 0.00181,
@@ -5669,7 +5669,7 @@
         "coherence": {
           "auc": 0.6433,
           "local": {
-            "false_alarm_rate": 0.00995,
+            "false_alarm_rate": 0.01,
             "recall": 0.0657
           },
           "carried": {
@@ -5710,12 +5710,12 @@
         "coherence": {
           "auc": 0.5371,
           "local": {
-            "false_alarm_rate": 0.00992,
+            "false_alarm_rate": 0.01,
             "recall": 0.0196
           },
           "carried": {
-            "false_alarm_rate": 0.00813,
-            "recall": 0.016
+            "false_alarm_rate": 0.00815,
+            "recall": 0.0161
           }
         },
         "backscatter": {
@@ -5725,7 +5725,7 @@
             "recall": 0.0193
           },
           "carried": {
-            "false_alarm_rate": 0.08184,
+            "false_alarm_rate": 0.08183,
             "recall": 0.1617
           }
         },
@@ -5736,7 +5736,7 @@
             "recall": 0.0177
           },
           "carried": {
-            "false_alarm_rate": 0.0474,
+            "false_alarm_rate": 0.04738,
             "recall": 0.1165
           }
         }
@@ -5751,8 +5751,8 @@
         "coherence": {
           "auc": 0.5892,
           "local": {
-            "false_alarm_rate": 0.00984,
-            "recall": 0.0421
+            "false_alarm_rate": 0.01,
+            "recall": 0.0424
           },
           "carried": {
             "false_alarm_rate": 0.0025,
@@ -5792,12 +5792,12 @@
         "coherence": {
           "auc": 0.5917,
           "local": {
-            "false_alarm_rate": 0.00968,
-            "recall": 0.0451
+            "false_alarm_rate": 0.01,
+            "recall": 0.046
           },
           "carried": {
-            "false_alarm_rate": 0.03435,
-            "recall": 0.0986
+            "false_alarm_rate": 0.03471,
+            "recall": 0.0994
           }
         },
         "backscatter": {
@@ -5833,8 +5833,8 @@
         "coherence": {
           "auc": 0.645,
           "local": {
-            "false_alarm_rate": 0.00964,
-            "recall": 0.0656
+            "false_alarm_rate": 0.01,
+            "recall": 0.068
           },
           "carried": {
             "false_alarm_rate": 7e-05,
@@ -5874,8 +5874,8 @@
         "coherence": {
           "auc": 0.6409,
           "local": {
-            "false_alarm_rate": 0.0099,
-            "recall": 0.0593
+            "false_alarm_rate": 0.01,
+            "recall": 0.0594
           },
           "carried": {
             "false_alarm_rate": 3e-05,
@@ -5915,7 +5915,7 @@
         "coherence": {
           "auc": 0.6433,
           "local": {
-            "false_alarm_rate": 0.00995,
+            "false_alarm_rate": 0.01,
             "recall": 0.0657
           },
           "carried": {
@@ -5956,8 +5956,8 @@
         "coherence": {
           "auc": 0.6618,
           "local": {
-            "false_alarm_rate": 0.00958,
-            "recall": 0.0741
+            "false_alarm_rate": 0.01,
+            "recall": 0.0758
           },
           "carried": {
             "false_alarm_rate": 0.0,
@@ -5997,12 +5997,12 @@
         "coherence": {
           "auc": 0.6724,
           "local": {
-            "false_alarm_rate": 0.00868,
-            "recall": 0.073
+            "false_alarm_rate": 0.01,
+            "recall": 0.0786
           },
           "carried": {
-            "false_alarm_rate": 0.00052,
-            "recall": 0.0227
+            "false_alarm_rate": 0.00054,
+            "recall": 0.0237
           }
         },
         "backscatter": {
@@ -6048,8 +6048,8 @@
         "coherence": {
           "auc": 0.645,
           "local": {
-            "false_alarm_rate": 0.00956,
-            "recall": 0.0656
+            "false_alarm_rate": 0.01,
+            "recall": 0.0685
           },
           "carried": {
             "false_alarm_rate": 8e-05,

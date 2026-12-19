@@ -62,11 +62,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
    later.
 3. By the end of the clearing year, one 12-day seasonal coherence value
    separates 2020 clearings from stable forest with an area under the ROC
-   curve of 0.96–0.97 at all three sites, finding 62–81 % of cleared cells
-   while flagging at most 1 % of stable-forest cells.
+   curve of 0.96–0.97 at all three sites, finding 66–86 % of cleared cells
+   while flagging 1 % of stable-forest cells.
 4. That signal comes from cells that are almost entirely cleared. At the
-   same threshold, cells 75–100 % cleared are found 72–85 % of the time,
-   but cells 30–50 % cleared only 12–21 % of the time. Partial clearing and
+   same threshold, cells 75–100 % cleared are found 75–89 % of the time,
+   but cells 30–50 % cleared only 15–29 % of the time. Partial clearing and
    selective logging inside a ~90 m cell are mostly invisible at C-band.
 5. Coherence and backscatter see different things. In tropical Pará the
    drop in VH backscatter separates clearings as well as coherence does; in
@@ -231,11 +231,11 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     (section 4.30).
 32. At C-band, 12 days is the right wait for one pair. It finds the most
     clearings, or within 2 points of the most, at ten of twelve sites, and
-    a 24-day pair, what a missed pass leaves, finds 4–35 points less at
-    nine. Shorter is not better: 6-day pairs lose to 12 at three of five
+    a 24-day pair, what a missed pass leaves, finds 4–36 points less at
+    eight. Shorter is not better: 6-day pairs lose to 12 at three of five
     sites that have them (section 4.31).
 33. A recall from one tile is less certain than its cell count suggests.
-    Resampling blocks of about 9 km gives ranges 2–16 times wider than
+    Resampling blocks of about 9 km gives ranges 2–17 times wider than
     resampling cells: Central Kalimantan's could be 36–72 %. The second
     signal's gains hold at six sites and its losses in Oregon and Sweden,
     but at four sites the range includes no change (section 4.32).
@@ -256,7 +256,7 @@ Coast Range; broadleaf forest in Virginia), we find **[REAL]**:
     38–48 days, and the fit now refuses a decay time where a class is at
     the floor, after first giving meaningless values there (section 4.35).
 37. With 9 km ranges on each design choice, adding 12-day coherence to a
-    VH backscatter watch gains 2–28 points at eight of twelve sites with
+    VH backscatter watch gains 2–28 points at nine of twelve sites with
     every range clear of zero, and costs points only in Petén. Neither
     signal is better everywhere: each wins clearly at five or seven
     sites, and using both gives up 2 points on average against the
@@ -499,7 +499,7 @@ the longer pairs a 12-day mission collects anyway add a signal of their
 own (section 4.33); C-band decay priors and a pass/fail gate, run on
 real data, to set L-band against (section 4.35); a measured case,
 with honest ranges, that coherence adds clearings to a backscatter
-watch at eight of twelve sites (section 4.36); the recall each forest
+watch at nine of twelve sites (section 4.36); the recall each forest
 keeps when false alarms must be rarer than 1 %, and how many alerts are
 real at each rate, inside a forest mask that has to come first
 (sections 4.37 and 4.38); why a watch calibrated on each scene's own
@@ -654,11 +654,11 @@ What the real data has taught so far is mostly not obvious:
 17. **A missed pass costs more than a shorter pair gains.** At C-band
     the 12-day pair finds the most clearings, or within 2 points of the
     most, at ten of twelve sites. A 24-day pair, what a skipped pass
-    leaves, finds 4–35 points less at nine, because cleared ground also
+    leaves, finds 4–36 points less at eight, because cleared ground also
     loses coherence within weeks; 6-day pairs beat 12 at only two of five
     sites (section 4.31).
 18. **One tile holds fewer independent samples than its cell count.**
-    Resampling blocks of about 9 km widens recall ranges 2–16 times. Ten
+    Resampling blocks of about 9 km widens recall ranges 2–17 times. Ten
     points between two plantation sites can be noise, and four of the
     twelve gains from watching backscatter beside coherence are too small
     to call (section 4.32).
@@ -681,8 +681,8 @@ What the real data has taught so far is mostly not obvious:
     can work at all (section 4.35).
 22. **Report a design choice by its paired gain and range, not its
     point estimate.** With 9 km ranges, watching every season is a clear
-    gain at four sites and noise at seven, and backscatter against
-    coherence is never close. The choices that survive are the ones to
+    gain at four sites, a clear loss at three and noise at five, and
+    backscatter against coherence is never close. The choices that survive are the ones to
     carry to NISAR; the rest need more tiles before anyone argues for
     them (section 4.36).
 23. **A false-alarm rate is a decision about what an alert costs.** At
@@ -970,20 +970,23 @@ cells have nothing left to lose.
 
 For each cell and season we take one 12-day coherence value and ask how
 well it ranks 2020 clearings above stable forest. The threshold is set so
-that at most 1 % (or 0.1 %) of stable-forest cells are flagged.
+that 1 % (or 0.1 %) of stable-forest cells are flagged. Coherence is
+stored in 0.01 steps, so many cells tie at the threshold; tied cells are
+counted in the share that makes the rate exactly 1 %, as everywhere in
+this paper.
 
 September–November, coherence level as the score:
 
-| Site | AUC vs stable forest | AUC vs control | Recall at ≤ 1 % false alarms | Recall at ≤ 0.1 % |
+| Site | AUC vs stable forest | AUC vs control | Recall at 1 % false alarms | Recall at 0.1 % |
 |---|---|---|---|---|
-| Pará | 0.97 | 0.96 | 81 % | 62 % |
-| Oregon Coast Range | 0.97 | 0.97 | 69 % | 23 % |
-| Virginia | 0.96 | 0.96 | 62 % | 21 % |
+| Pará | 0.97 | 0.96 | 86 % | 62 % |
+| Oregon Coast Range | 0.97 | 0.97 | 72 % | 26 % |
+| Virginia | 0.96 | 0.96 | 66 % | 23 % |
 
 What else the measurement shows:
 
 - **Earlier in the year it is weaker.** In June–August, AUC is 0.85–0.87
-  and recall at 1 % false alarms is 39–51 %. Some cells labelled as cleared
+  and recall at 1 % false alarms is 45–54 %. Some cells labelled as cleared
   in 2020 had likely not yet been cleared.
 - **Subtracting each cell's own winter value helps only in Pará** (AUC
   0.94). It hurts in Oregon (0.77) and Virginia (0.85), where winter
@@ -1007,16 +1010,16 @@ each cell that Hansen records as lost in 2020 (September–November):
 
 | Share of cell cleared | Pará | Oregon | Virginia |
 |---|---|---|---|
-| 75–100 % | 85 % | 76 % | 72 % |
-| 50–75 % | 30 % | 32 % | 25 % |
-| 30–50 % | 21 % | 20 % | 12 % |
-| 15–30 % | 16 % | 14 % | 6 % |
-| 5–15 % | 12 % | 9 % | 3 % |
+| 75–100 % | 89 % | 78 % | 75 % |
+| 50–75 % | 40 % | 36 % | 30 % |
+| 30–50 % | 29 % | 23 % | 15 % |
+| 15–30 % | 21 % | 16 % | 8 % |
+| 5–15 % | 19 % | 10 % | 3 % |
 
 ![Share of cleared cells found at a 1 % false-alarm rate, by how much of the cell was cleared in 2020, at three sites](figures/real-partial-clearing.svg)
 
 Recall falls by more than half between cells 75–100 % cleared and cells
-50–75 % cleared. Below half, a cell is found 4 to 50 times more often than
+50–75 % cleared. Below half, a cell is found 3 to 29 times more often than
 a stable-forest cell is falsely flagged, which is a real but weak signal; part
 of it may come from cleared neighbours, since coherence was estimated over
 windows of up to 7 × 7 cells. This is where L-band has the most to prove.
@@ -1034,12 +1037,12 @@ logistic regression on each season and the winter baseline) to three
 feature sets, on one half of each tile, and score it on the other half,
 both ways round.
 
-September–November, recall at ≤ 1 % false alarms on the held-out half
+September–November, recall at 1 % false alarms on the held-out half
 (east / west):
 
 | Site | Coherence | Backscatter (VH + VV) | Both |
 |---|---|---|---|
-| Pará | 77 % / 88 % | 92 % / 92 % | 92 % / 96 % |
+| Pará | 79 % / 88 % | 92 % / 92 % | 92 % / 96 % |
 | Oregon Coast Range | 67 % / 82 % | 37 % / 40 % | 69 % / 84 % |
 | Virginia | 77 % / 66 % | 63 % / 64 % | 80 % / 77 % |
 
@@ -1067,7 +1070,7 @@ pooled:
 The ranking carries: with a local threshold, a coherence model fitted
 elsewhere finds 62–86 % of clearings, about as many as a model fitted at
 the site. The threshold does not: a coherence threshold from Pará flags
-22 % of Oregon's stable forest and 90 % of Virginia's, and one from
+24 % of Oregon's stable forest and 90 % of Virginia's, and one from
 Virginia flags 0.01 % of Pará's and finds only a quarter of its clearings.
 Backscatter carries less well than coherence (AUC 0.75–0.95 at a new site),
 and a combined model fitted in Pará or Virginia does worse in Oregon (AUC
@@ -1091,30 +1094,30 @@ Alberta and Sweden, southern pine plantations in Georgia, and two Central
 American forest frontiers that include protected areas, in Honduras's
 Mosquitia and Guatemala's Petén. (A fourth original tile in Mexico's
 Sierra Madre has too few 2020 clearings to score.) One 12-day coherence
-value against stable forest, recall at ≤ 1 % false alarms, and the
+value against stable forest, recall at 1 % false alarms, and the
 combined coherence-and-backscatter model of section 4.5 (mean of the two
 held-out halves):
 
 | Site | Sep–Nov AUC | Sep–Nov recall | Best season (AUC, recall) | Recall, cells 75–100 % cleared | Combined model recall |
 |---|---|---|---|---|---|
-| Alberta, boreal | 0.98 | 70 % | Sep–Nov | 78 % | 91 % |
-| Pará, Brazil | 0.97 | 81 % | Sep–Nov | 85 % | 94 % |
-| Oregon Coast Range | 0.97 | 69 % | Sep–Nov | 76 % | 77 % |
-| Virginia | 0.96 | 62 % | Sep–Nov | 72 % | 79 % |
+| Alberta, boreal | 0.98 | 74 % | Sep–Nov | 81 % | 91 % |
+| Pará, Brazil | 0.97 | 86 % | Sep–Nov | 89 % | 94 % |
+| Oregon Coast Range | 0.97 | 72 % | Sep–Nov | 78 % | 77 % |
+| Virginia | 0.96 | 66 % | Sep–Nov | 75 % | 79 % |
 | Sweden, boreal | 0.96 | 53 % | Sep–Nov | 63 % | 56 % |
-| Central Kalimantan | 0.92 | 57 % | Sep–Nov | 67 % | 50 % |
-| Chiquitania, Bolivia | 0.92 | 25 % | Sep–Nov | 28 % | 81 % |
-| Georgia, pine | 0.87 | 38 % | Sep–Nov | 43 % | 62 % |
-| Riau, Sumatra | 0.77 | 28 % | Mar–May (0.81, 35 %) | 30 % | 50 % |
-| Mosquitia, Honduras | 0.75 | 10 % | Jun–Aug (0.87, 29 %) | 13 % | 26 % |
-| Petén, Guatemala | 0.62 | 4 % | Jun–Aug (0.79, 11 %) | 5 % | 13 % |
-| Congo basin, DR Congo | 0.62 | 5 % | Mar–May (0.73, 15 %) | 7 % | 10 % |
+| Central Kalimantan | 0.92 | 59 % | Sep–Nov | 69 % | 50 % |
+| Chiquitania, Bolivia | 0.92 | 27 % | Sep–Nov | 29 % | 81 % |
+| Georgia, pine | 0.87 | 39 % | Sep–Nov | 45 % | 62 % |
+| Riau, Sumatra | 0.77 | 30 % | Mar–May (0.81, 36 %) | 32 % | 50 % |
+| Mosquitia, Honduras | 0.75 | 11 % | Jun–Aug (0.87, 29 %) | 14 % | 26 % |
+| Petén, Guatemala | 0.62 | 5 % | Jun–Aug (0.79, 13 %) | 6 % | 13 % |
+| Congo basin, DR Congo | 0.62 | 6 % | Mar–May (0.73, 20 %) | 8 % | 10 % |
 
 Four patterns:
 
 - **Wholesale clearing in managed and frontier forest is found.** Boreal,
-  temperate and Amazon-frontier sites reach AUC 0.96–0.98 and find half to
-  four-fifths of clearings at 1 % false alarms with a single value.
+  temperate and Amazon-frontier sites reach AUC 0.96–0.98 and find
+  53–86 % of clearings at 1 % false alarms with a single value.
 - **The measurement has to match the disturbance.** In Chiquitania
   coherence ranks clearings well (AUC 0.92) but finds a quarter of them at
   1 % false alarms. Fitted on half the tile, a backscatter model finds
@@ -1137,7 +1140,7 @@ Four patterns:
   disturbed before 2020 and the year-of-loss label is late; section 4.20
   measures how much that costs.
 - **Some loss is not seen at all.** At the Congo basin site, cells that
-  Hansen records as 75–100 % cleared in 2020 are found 7 % of the time at
+  Hansen records as 75–100 % cleared in 2020 are found 8 % of the time at
   1 % false alarms, and no season or feature set does much better. Why is
   open: small rotating plots inside 90 m cells, felled trees left in place,
   and loss after the last season in the data are all possible.
@@ -1150,7 +1153,7 @@ Cross-site transfer (section 4.6) was rerun with all twelve sites
 a coherence model fitted on the other eleven sites pooled reaches AUC
 0.94–0.98 at the five sites where a local fit also works well, and its
 threshold, set for 1 % false alarms where it was fitted, gives 0–13 %
-at a new site. A model fitted at any single other site gives 0–92 %,
+at a new site. A model fitted at any single other site gives 0–93 %,
 with a third of the 132 cases above 5 % and another third below 0.2 %.
 Pooling many forests narrows the miss but does not remove it, so local
 calibration stays necessary. Transfer also exposes label problems: in
@@ -2517,27 +2520,27 @@ beside 12 days on the same cells:
 
 | Site | 6 days (12 days, same cells) | 12 days | 24 days | 48 days | Fitted τ |
 |---|---|---|---|---|---|
-| Pará, Brazil | 91 % (81 %) | 81 % | 61 % | 16 % | 90 % |
-| Oregon Coast Range | — | 69 % | 56 % | 19 % | 71 % |
-| Virginia | — | 62 % | 68 % | 37 % | 53 % |
-| Riau, Sumatra | — | 28 % | 14 % | 1 % | 40 % |
-| Central Kalimantan | — | 57 % | 50 % | 43 % | 58 % |
-| Congo basin, DR Congo | — | 5 % | 1 % | 0.4 % | 5 % |
-| Chiquitania, Bolivia | 53 % (62 %) | 25 % | 12 % | 4 % | 16 % |
-| Alberta, boreal | 59 % (70 %) | 70 % | 35 % | 58 % | 53 % |
-| Sweden, boreal | 50 % (53 %) | 53 % | 39 % | 23 % | 49 % |
-| Georgia, pine | — | 38 % | 34 % | 27 % | 32 % |
-| Mosquitia, Honduras | — | 10 % | 9 % | 8 % | 9 % |
-| Petén, Guatemala | 3 % (3 %) | 4 % | 3 % | 1 % | 1 % |
+| Pará, Brazil | 93 % (86 %) | 86 % | 63 % | 18 % | 90 % |
+| Oregon Coast Range | — | 72 % | 59 % | 24 % | 71 % |
+| Virginia | — | 66 % | 69 % | 43 % | 53 % |
+| Riau, Sumatra | — | 30 % | 15 % | 2 % | 40 % |
+| Central Kalimantan | — | 59 % | 53 % | 43 % | 58 % |
+| Congo basin, DR Congo | — | 6 % | 2 % | 1 % | 5 % |
+| Chiquitania, Bolivia | 54 % (68 %) | 27 % | 15 % | 5 % | 16 % |
+| Alberta, boreal | 59 % (74 %) | 74 % | 38 % | 63 % | 53 % |
+| Sweden, boreal | 52 % (53 %) | 53 % | 43 % | 23 % | 49 % |
+| Georgia, pine | — | 39 % | 37 % | 28 % | 32 % |
+| Mosquitia, Honduras | — | 11 % | 10 % | 10 % | 9 % |
+| Petén, Guatemala | 3 % (3 %) | 5 % | 4 % | 2 % | 1 % |
 
 What this shows:
 
 - **12 days is the best single wait, or within 2 points of it, at ten of
-  the twelve sites.** The exceptions are Pará, where 6 days finds 10
-  points more, and Virginia, where 24 days finds 5 more. The 12-day row
+  the twelve sites.** The exceptions are Pará, where 6 days finds 7
+  points more, and Virginia, where 24 days finds 3 more. The 12-day row
   reproduces section 4.8.
-- **A missed pass is expensive.** A 24-day pair finds 4–35 points less at
-  nine sites, most in Alberta (35), Pará (20), Riau and Sweden (14 each).
+- **A missed pass is expensive.** A 24-day pair finds 4–36 points less at
+  eight sites, most in Alberta (36), Pará (23), Riau (16) and Oregon (13).
   The clearing signal itself fades: in Pará the median coherence of 2020
   clearings is 0.19 at 6 days, 0.12 at 12, 0.07 at 24 and 0.05 at 48,
   while stable forest sits at 0.04 throughout. Cleared ground in a wet
@@ -2545,22 +2548,24 @@ What this shows:
   exception because its stable forest fades faster than its clearings
   (0.10 to 0.06 from 12 to 24 days, against 0.26 to 0.18).
 - **Shorter is not better.** Where 6-day values exist, 12 days finds more
-  on the same cells in Chiquitania (9 points), Alberta (12) and Sweden
-  (3), because forest is also more coherent over 6 days (Alberta's stable
+  on the same cells in Chiquitania (14 points) and Alberta (15), and
+  about as much in Sweden (1 point more), because forest is also more
+  coherent over 6 days (Alberta's stable
   forest: 0.15 at 6 days, 0.10 at 12).
 - **The fitted decay helps in Riau.** τ finds 40 % of Riau's clearings
-  against 28 % for 12 days, and 90 % against 81 % in Pará; it ties in
-  Oregon and Central Kalimantan and loses 1–17 points elsewhere. At sites
+  against 30 % for 12 days, and 90 % against 86 % in Pará; it is within
+  2 points in Oregon, Central Kalimantan and the Congo basin and loses
+  2–21 points elsewhere. At sites
   without 6-day values τ is fitted from 12–48 days alone, so a 12-day
   mission could compute it from one season of its own pairs.
-- **One oddity is unexplained.** Alberta's 24-day value (35 %) is below
-  its 36- and 48-day values (58 %). The data set does not say how many
+- **One oddity is unexplained.** Alberta's 24-day value (38 %) is below
+  its 36- and 48-day values (59 % and 63 %). The data set does not say how many
   pairs went into each interval, which is the likeliest cause.
 
 **What it means.** At C-band, NISAR's 12-day cycle is the right wait for
 one pair, and a skipped pass should be scored against a 24-day threshold
 of its own and expected to find less: a quarter to a half less in Pará,
-Riau, Sweden and Alberta. Where fast regrowth hides clearings,
+Riau, the Chiquitania and Alberta. Where fast regrowth hides clearings,
 as in Riau, a season's decay fit is worth trying beside the single pair.
 L-band loses coherence more slowly on both forest and cleared ground, so
 the cost of a missed pass should be smaller for NISAR; comparing 12- and
@@ -2587,30 +2592,30 @@ and for the watch's gain, both scored on the same draw [REAL]:
 
 | Site | Coherence, Sep–Nov | Two-signal watch | Watch range if cells were independent | Watch minus coherence |
 |---|---|---|---|---|
-| Pará, Brazil | 81 % (75–88) | 92 % (88–94) | 91–92 | +4 to +13 |
-| Oregon Coast Range | 69 % (64–75) | 60 % (55–66) | 59–63 | −13 to −4 |
-| Virginia | 62 % (59–68) | 67 % (63–71) | 66–68 | −1 to +6 |
-| Riau, Sumatra | 28 % (19–44) | 43 % (30–56) | 42–44 | +5 to +22 |
-| Central Kalimantan | 57 % (32–74) | 58 % (36–72) | 57–59 | −4 to +6 |
-| Congo basin, DR Congo | 5 % (3–7) | 61 % (58–65) | 59–63 | +52 to +60 |
-| Chiquitania, Bolivia | 25 % (12–42) | 80 % (72–86) | 79–80 | +41 to +65 |
-| Alberta, boreal | 70 % (65–80) | 75 % (70–80) | 74–76 | −4 to +10 |
-| Sweden, boreal | 53 % (46–56) | 42 % (37–46) | 40–43 | −13 to −6 |
-| Georgia, pine | 38 % (31–45) | 39 % (31–44) | 37–40 | −6 to +6 |
-| Mosquitia, Honduras | 10 % (7–15) | 40 % (34–46) | 38–40 | +25 to +33 |
-| Petén, Guatemala | 4 % (3–8) | 20 % (14–29) | 19–21 | +10 to +22 |
+| Pará, Brazil | 86 % (80–89) | 92 % (88–94) | 91–92 | +4 to +8 |
+| Oregon Coast Range | 72 % (67–76) | 62 % (55–66) | 60–63 | −14 to −7 |
+| Virginia | 66 % (62–70) | 67 % (63–71) | 66–68 | −1 to +4 |
+| Riau, Sumatra | 30 % (20–44) | 43 % (30–56) | 42–44 | +5 to +20 |
+| Central Kalimantan | 59 % (33–74) | 58 % (36–72) | 57–59 | −5 to +5 |
+| Congo basin, DR Congo | 6 % (4–8) | 61 % (58–65) | 59–63 | +52 to +59 |
+| Chiquitania, Bolivia | 27 % (14–45) | 80 % (72–86) | 79–80 | +37 to +63 |
+| Alberta, boreal | 74 % (68–80) | 75 % (71–80) | 74–76 | −5 to +9 |
+| Sweden, boreal | 53 % (49–57) | 42 % (37–46) | 40–43 | −14 to −9 |
+| Georgia, pine | 39 % (31–46) | 39 % (32–44) | 37–40 | −7 to +6 |
+| Mosquitia, Honduras | 11 % (8–16) | 40 % (34–46) | 38–40 | +25 to +32 |
+| Petén, Guatemala | 5 % (4–9) | 20 % (14–29) | 19–20 | +10 to +21 |
 
 What this shows:
 
-- **The naive ranges are 2–16 times too narrow.** For the watch, the
-  range with 9 km blocks is 1.9 times the naive one in the Congo basin,
-  where clearings are small and scattered, and 10–16 times in Pará, Riau,
+- **The naive ranges are 2–17 times too narrow.** For the watch, the
+  range with 9 km blocks is 1.6 times the naive one in the Congo basin,
+  where clearings are small and scattered, and 10–17 times in Pará, Riau,
   Central Kalimantan and Petén, where they come in large patches. The
   ranges still widen from 4 km to 9 km blocks at every site, so even
   these are lower bounds.
 - **One tile says little in some forests.** Central Kalimantan's recall
   could be anywhere from about a third to three-quarters, and Riau's and
-  Chiquitania's year-end coherence spans 20–30 points. A few large
+  Chiquitania's year-end coherence spans 24–31 points. A few large
   plantation or ranch clearings decide these numbers, so differences of
   ten points between such sites in sections 4.8 and 4.17 are not
   findings.
@@ -2619,7 +2624,7 @@ What this shows:
   six sites (Pará, Riau, the Congo basin, Chiquitania, Mosquitia and
   Petén) and below zero in Oregon and Sweden. At Virginia, Central
   Kalimantan, Alberta and Georgia the range includes zero; the naive ranges would have called
-  the gains at Virginia, Kalimantan and Alberta real.
+  Alberta's gain and Central Kalimantan's loss real.
 - **AUC is steadier.** For the watch, the 9 km range is within about
   ±0.01 of the estimate at six sites; the widest are Central Kalimantan
   (0.86–0.94) and Petén (0.81–0.90).
@@ -2638,7 +2643,7 @@ these ranges takes more tiles, not more cells from the same tile. The result is
 
 Section 4.31 found one place where something other than 12-day coherence
 did better: the fitted decay time τ found 40 % of Riau's clearings in
-September–November, against 28 %. A 12-day mission collects the pairs
+September–November, against 30 %. A 12-day mission collects the pairs
 to fit it, since each season gives 12, 24, 36 and 48-day pairs, so we
 added τ as a third signal to the two-signal watch of section 4.17. Each
 growing season's τ is ranked against that season's stable forest, as
@@ -2851,54 +2856,55 @@ coherence to a backscatter watch with its range [REAL]:
 | Site | Coherence watch | VH-drop watch | Both watch | Adding coherence to backscatter |
 |---|---|---|---|---|
 | Pará, Brazil | 83 % | 89 % | 92 % | +2 (+2 to +3) |
-| Oregon Coast Range | 66 % | 34 % | 60 % | +27 (+23 to +31) |
-| Virginia | 64 % | 57 % | 67 % | +10 (+8 to +13) |
+| Oregon Coast Range | 67 % | 34 % | 62 % | +28 (+23 to +31) |
+| Virginia | 65 % | 57 % | 67 % | +10 (+8 to +13) |
 | Riau, Sumatra | 57 % | 36 % | 43 % | +7 (+3 to +11) |
-| Central Kalimantan | 58 % | 47 % | 58 % | +11 (+5 to +15) |
-| Congo basin, DR Congo | 22 % | 59 % | 61 % | +3 (0 to +4) |
+| Central Kalimantan | 59 % | 47 % | 58 % | +11 (+5 to +15) |
+| Congo basin, DR Congo | 23 % | 59 % | 61 % | +3 (+0.5 to +4) |
 | Chiquitania, Bolivia | 34 % | 81 % | 80 % | −1 (−4 to +2) |
-| Alberta, boreal | 71 % | 48 % | 75 % | +28 (+21 to +37) |
+| Alberta, boreal | 72 % | 48 % | 75 % | +28 (+21 to +37) |
 | Sweden, boreal | 45 % | 30 % | 42 % | +12 (+9 to +14) |
 | Georgia, pine | 39 % | 18 % | 39 % | +21 (+13 to +26) |
-| Mosquitia, Honduras | 22 % | 39 % | 40 % | 0 (−3 to +4) |
-| Petén, Guatemala | 9 % | 26 % | 20 % | −6 (−9 to −4) |
+| Mosquitia, Honduras | 24 % | 39 % | 40 % | 0 (−3 to +4) |
+| Petén, Guatemala | 11 % | 26 % | 20 % | −6 (−9 to −4) |
 
 | Choice | Held | Open | Reversed |
 |---|---|---|---|
-| Add coherence to a backscatter watch | 8 | 3 (Congo basin, Chiquitania, Mosquitia) | 1 (Petén) |
+| Add coherence to a backscatter watch | 9 | 2 (Chiquitania, Mosquitia) | 1 (Petén) |
 | Add backscatter to a coherence watch | 5 | 5 | 2 (Oregon, Riau) |
 | Backscatter instead of coherence | 5 | 0 | 7 |
-| Watch every season, not only Sep–Nov | 4 (Riau, Congo basin, Mosquitia, Petén) | 7 | 1 (Sweden) |
+| Watch every season, not only Sep–Nov | 4 (Riau, Congo basin, Mosquitia, Petén) | 5 | 3 (Pará, Oregon, Sweden) |
 
 What this shows:
 
 - **Coherence earns its place beside backscatter.** Most radar
   disturbance alerts read backscatter alone. Adding 12-day coherence to
   a VH-drop watch, at the same 1 % false alarms, gains 2–28 points at
-  eight sites, with every range clear of zero: all the managed
-  temperate and boreal forest, and Pará, Riau and Central Kalimantan.
-  Where it adds nothing (the Congo basin, Chiquitania, Mosquitia) the
+  nine sites, with every range clear of zero: all the managed
+  temperate and boreal forest, and Pará, Riau, Central Kalimantan and
+  the Congo basin. Where it adds nothing (Chiquitania, Mosquitia) the
   range includes zero, and only in Petén does it cost points, 4–9.
 - **Neither signal is the better one everywhere, and the gap is never
   small.** At every site one signal beats the other with a range clear
   of zero: coherence at seven, backscatter at five (Pará and the four
-  smallholder, fire and fallow forests). On average each finds 47 %,
+  smallholder, fire and fallow forests). On average each finds 47–48 %,
   the two together 56 %, and the better one chosen after the fact 58 %.
   Using both gives up 2 points on average, and at most 14 (Riau), for not
   having to know which forest one is in.
 - **Watching every season is a targeted gain, not a general one.** Its
   gain over September–November coherence holds at the four sites
   section 4.10 picked out, where loss is seasonal or small, is reversed
-  in Sweden (−12 to −4) and is open at the other seven. Section 4.10's
-  cost of 0–8 points where clearing is wholesale is within the ranges
-  everywhere but Sweden, where the cost is real.
+  in Pará (−4 to −1), Oregon (−6 to −3) and Sweden (−12 to −7), and is
+  open at the other five. Section 4.10's cost of 0–8 points where
+  clearing is wholesale is real at those three sites and within the
+  ranges at the rest.
 
 **What it means.** The two-signal watch is the right default for a
 region nobody has scored, because the better single signal is decided
-by the forest and a wrong guess costs 7–47 points; NISAR's coherence and
+by the forest and a wrong guess costs 6–46 points; NISAR's coherence and
 backscatter together should be scored the same way, with these ranges,
 before either is dropped [PREDICTION, untested]. For a backscatter-only
-alert system the measured case is direct: at eight of twelve sites,
+alert system the measured case is direct: at nine of twelve sites,
 coherence from the same passes adds clearings at no extra false alarms.
 The result is `results/public-coherence/finding-ranges.json`, written by
 `understory-finding-ranges`.
@@ -5522,11 +5528,11 @@ step measured on the twelve sites [REAL]:
 | Clearing edges | Flag cells touching an alert at a looser threshold (95 % of stable forest), raising the strict one to hold 1 % false alarms | 1–10 more points of loss area at nine sites; helps the Congo basin, where the patch filter hurts | 4–9 points fewer in Oregon, Sweden and Petén; the connected textbook version cannot hold the rate at most sites | 4.28 |
 | Which clean-up step | Choose among none, a 4-cell minimum and a one-cell ring on labelled ground about the size of the watched area | 4.1 points more loss area on average, never more than 1 point lost | Needs a loss map for part of the region; with none, use no step and give up about 4 points | 4.29 |
 | Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 10; labels do better | 4.30 |
-| How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–35 points less at nine sites | 4.31 |
+| How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–36 points less at eight sites | 4.31 |
 | Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal, everywhere unless the region has a known reason to differ, such as burned forest | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
 | Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
 | Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, ten of twelve sites fail; only Alberta passes for the whole year | 4.35 |
-| Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at eight sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
+| Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at nine sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
 | Which false-alarm rate | Choose it per region from the recall curve, by what an alert costs to act on | At 0.1 %, 59–87 % of the 1 % recall kept at seven sites, and 86 % of alerts on clearing (median) | Oregon, Sweden, Mosquitia and Petén keep 17–32 %; at 1 % about half of alerts are false | 4.37 |
 | Mask, then rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 58 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
 | Stricter, with no labels | Do not lower a self-set watch's budget to cut false alarms; it caps alerts | A 1 % budget already gives 0.16–0.85 % false alarms on stable forest | At a 0.1 % budget mean recall is 6 %, against 34 % with labels | 4.39 |
@@ -5555,7 +5561,7 @@ step measured on the twelve sites [REAL]:
 | Scoring a region with no loss map yet | Score recall on Sentinel-2 scene labels if needed, but check a sample of alerts by eye for false alarms | Scene clearing labels are Hansen clearing 89–96 % of the time in Pará, Oregon, Virginia, Sweden and Georgia | Precision from scene labels is a lower bound: 15–82 points under Hansen's, because much clearing reads green |
 | Trusting a scene-class clearing | Count it only where the radar also alerts or a later clear look still reads bare | Separates false bare readings (Central Kalimantan, Riau, the Congo basin: radar alert rate 1 to 3.4 times standing forest's) from real change (Pará, Oregon, the Chiquitania, the Mosquitia: 61–138 times) | Waits a year where the radar watch is not running |
 | Ranking visible alerts | Rank by the mean of the radar decay-time rank and the scene not-vegetated rank where both work; otherwise by the scene class alone | 0.87–0.95 in Pará, Oregon, Riau and Georgia, 0.03–0.07 above either alone | Averaging in a weak radar grade costs up to 0.15 (the Chiquitania); check about 25 alerts by hand to choose, which keeps the mean loss under 0.02 | 4.69, 4.70 |
-| Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–16 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
+| Reporting a result | Give recall with a range from a block bootstrap with blocks of about 9 km, and compare methods by their paired gain | Separates real gains (six sites for the second signal) from noise (four sites) | Ranges 2–17 times wider than cell counts suggest; ten points between sites is often noise | 4.32 |
 
 ![For each site, false alarms (worse direction) and share of 2020 clearings found when the threshold is set 50 km away or on the watched forest itself](figures/real-threshold-choice.svg)
 
@@ -5717,7 +5723,7 @@ neither signal is enough everywhere: backscatter carries the tropical
 site, coherence carries the conifer site, and the combination is never
 more than half a point behind the better one there. Section 4.36 measures it across twelve sites with honest ranges:
 adding 12-day coherence to a VH-drop watch finds 2–28 points more at
-eight sites, and the better single signal is decided by the forest.
+nine sites, and the better single signal is decided by the forest.
 NISAR delivers both from the same passes, so a disturbance product that
 reads only backscatter leaves measured clearing on the table, and the
 L-band gain is the next thing to score [PREDICTION, untested].
@@ -5804,8 +5810,8 @@ processing chain should leave this choice open per region rather than fix
 it globally.
 
 **Score a missed pass as its own interval.** Section 4.31 shows that at
-C-band a 24-day pair finds 4–35 points fewer clearings than a 12-day pair
-at nine of twelve sites. A NISAR alert chain should set a separate
+C-band a 24-day pair finds 4–36 points fewer clearings than a 12-day pair
+at eight of twelve sites. A NISAR alert chain should set a separate
 threshold for pairs that span a skipped acquisition and flag the lower
 recall to users, rather than score them against the 12-day threshold.
 Whether L-band's slower decorrelation shrinks this cost is a direct test
@@ -5867,7 +5873,7 @@ which in Petén and the Mosquitia agrees with WorldCover on the
 disputed cells and cuts false alarms by 15–20 %.
 
 **Report ranges from spatial blocks, and validate on many tiles.**
-Section 4.32 shows that ranges built from single cells are 2–16 times too
+Section 4.32 shows that ranges built from single cells are 2–17 times too
 narrow. Validation of a NISAR disturbance product should give block
 bootstrap ranges and spread its reference sites over many tiles, since
 more cells from the same tile add little certainty.

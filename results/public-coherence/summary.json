@@ -12,21 +12,21 @@
       "seasons": {
         "spring": {
           "auc": 0.6664,
-          "recall_1pct": 0.1379
+          "recall_1pct": 0.1705
         },
         "summer": {
           "auc": 0.8532,
-          "recall_1pct": 0.3936
+          "recall_1pct": 0.446
         },
         "fall": {
           "auc": 0.9717,
-          "recall_1pct": 0.8135
+          "recall_1pct": 0.8587
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.8456,
+      "fall_recall_mostly_cleared": 0.8871,
       "fall_fusion_mean_recall": {
-        "coherence": 0.828,
+        "coherence": 0.835,
         "backscatter": 0.923,
         "both": 0.942
       }
@@ -41,21 +41,21 @@
       "seasons": {
         "spring": {
           "auc": 0.8041,
-          "recall_1pct": 0.356
+          "recall_1pct": 0.3768
         },
         "summer": {
           "auc": 0.8714,
-          "recall_1pct": 0.4693
+          "recall_1pct": 0.4889
         },
         "fall": {
           "auc": 0.9709,
-          "recall_1pct": 0.6932
+          "recall_1pct": 0.7192
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.7597,
+      "fall_recall_mostly_cleared": 0.7836,
       "fall_fusion_mean_recall": {
-        "coherence": 0.741,
+        "coherence": 0.743,
         "backscatter": 0.387,
         "both": 0.765
       }
@@ -70,19 +70,19 @@
       "seasons": {
         "spring": {
           "auc": 0.7185,
-          "recall_1pct": 0.2494
+          "recall_1pct": 0.2587
         },
         "summer": {
           "auc": 0.8666,
-          "recall_1pct": 0.5094
+          "recall_1pct": 0.5433
         },
         "fall": {
           "auc": 0.9598,
-          "recall_1pct": 0.6236
+          "recall_1pct": 0.6605
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.7192,
+      "fall_recall_mostly_cleared": 0.7512,
       "fall_fusion_mean_recall": {
         "coherence": 0.717,
         "backscatter": 0.635,
@@ -99,22 +99,22 @@
       "seasons": {
         "spring": {
           "auc": 0.8063,
-          "recall_1pct": 0.3477
+          "recall_1pct": 0.3554
         },
         "summer": {
           "auc": 0.7859,
-          "recall_1pct": 0.2242
+          "recall_1pct": 0.2513
         },
         "fall": {
           "auc": 0.7695,
-          "recall_1pct": 0.2841
+          "recall_1pct": 0.3036
         }
       },
       "best_season": "spring",
-      "fall_recall_mostly_cleared": 0.3013,
+      "fall_recall_mostly_cleared": 0.32,
       "fall_fusion_mean_recall": {
         "coherence": 0.329,
-        "backscatter": 0.364,
+        "backscatter": 0.363,
         "both": 0.497
       }
     },
@@ -128,21 +128,21 @@
       "seasons": {
         "spring": {
           "auc": 0.6743,
-          "recall_1pct": 0.207
+          "recall_1pct": 0.2216
         },
         "summer": {
           "auc": 0.8191,
-          "recall_1pct": 0.4853
+          "recall_1pct": 0.4899
         },
         "fall": {
           "auc": 0.9162,
-          "recall_1pct": 0.5681
+          "recall_1pct": 0.591
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.6731,
+      "fall_recall_mostly_cleared": 0.6932,
       "fall_fusion_mean_recall": {
-        "coherence": 0.476,
+        "coherence": 0.478,
         "backscatter": 0.322,
         "both": 0.504
       }
@@ -157,21 +157,21 @@
       "seasons": {
         "spring": {
           "auc": 0.7322,
-          "recall_1pct": 0.152
+          "recall_1pct": 0.1999
         },
         "summer": {
           "auc": 0.7312,
-          "recall_1pct": 0.1845
+          "recall_1pct": 0.1904
         },
         "fall": {
           "auc": 0.6198,
-          "recall_1pct": 0.0529
+          "recall_1pct": 0.0616
         }
       },
       "best_season": "spring",
-      "fall_recall_mostly_cleared": 0.0725,
+      "fall_recall_mostly_cleared": 0.0815,
       "fall_fusion_mean_recall": {
-        "coherence": 0.051,
+        "coherence": 0.056,
         "backscatter": 0.08,
         "both": 0.101
       }
@@ -186,21 +186,21 @@
       "seasons": {
         "spring": {
           "auc": 0.6561,
-          "recall_1pct": 0.1221
+          "recall_1pct": 0.1396
         },
         "summer": {
           "auc": 0.7631,
-          "recall_1pct": 0.2841
+          "recall_1pct": 0.2902
         },
         "fall": {
           "auc": 0.923,
-          "recall_1pct": 0.2518
+          "recall_1pct": 0.2667
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.2754,
+      "fall_recall_mostly_cleared": 0.2911,
       "fall_fusion_mean_recall": {
-        "coherence": 0.34,
+        "coherence": 0.342,
         "backscatter": 0.83,
         "both": 0.809
       }
@@ -215,21 +215,21 @@
       "seasons": {
         "spring": {
           "auc": 0.6998,
-          "recall_1pct": 0.152
+          "recall_1pct": 0.1607
         },
         "summer": {
           "auc": 0.9563,
-          "recall_1pct": 0.6365
+          "recall_1pct": 0.6714
         },
         "fall": {
           "auc": 0.9798,
-          "recall_1pct": 0.7044
+          "recall_1pct": 0.7388
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.7788,
+      "fall_recall_mostly_cleared": 0.8096,
       "fall_fusion_mean_recall": {
-        "coherence": 0.742,
+        "coherence": 0.743,
         "backscatter": 0.878,
         "both": 0.905
       }
@@ -244,21 +244,21 @@
       "seasons": {
         "spring": {
           "auc": 0.7869,
-          "recall_1pct": 0.1165
+          "recall_1pct": 0.1176
         },
         "summer": {
           "auc": 0.8227,
-          "recall_1pct": 0.1456
+          "recall_1pct": 0.164
         },
         "fall": {
           "auc": 0.9588,
-          "recall_1pct": 0.5282
+          "recall_1pct": 0.5289
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.6324,
+      "fall_recall_mostly_cleared": 0.6331,
       "fall_fusion_mean_recall": {
-        "coherence": 0.551,
+        "coherence": 0.552,
         "backscatter": 0.056,
         "both": 0.558
       }
@@ -273,19 +273,19 @@
       "seasons": {
         "spring": {
           "auc": 0.745,
-          "recall_1pct": 0.1614
+          "recall_1pct": 0.1755
         },
         "summer": {
           "auc": 0.8042,
-          "recall_1pct": 0.2662
+          "recall_1pct": 0.269
         },
         "fall": {
           "auc": 0.8695,
-          "recall_1pct": 0.3827
+          "recall_1pct": 0.3933
         }
       },
       "best_season": "fall",
-      "fall_recall_mostly_cleared": 0.4345,
+      "fall_recall_mostly_cleared": 0.4455,
       "fall_fusion_mean_recall": {
         "coherence": 0.488,
         "backscatter": 0.519,
@@ -302,19 +302,19 @@
       "seasons": {
         "spring": {
           "auc": 0.7395,
-          "recall_1pct": 0.0302
+          "recall_1pct": 0.0324
         },
         "summer": {
           "auc": 0.8672,
-          "recall_1pct": 0.2862
+          "recall_1pct": 0.2937
         },
         "fall": {
           "auc": 0.7483,
-          "recall_1pct": 0.1036
+          "recall_1pct": 0.1129
         }
       },
       "best_season": "summer",
-      "fall_recall_mostly_cleared": 0.1253,
+      "fall_recall_mostly_cleared": 0.1369,
       "fall_fusion_mean_recall": {
         "coherence": 0.222,
         "backscatter": 0.218,
@@ -331,21 +331,21 @@
       "seasons": {
         "spring": {
           "auc": 0.7422,
-          "recall_1pct": 0.0377
+          "recall_1pct": 0.0432
         },
         "summer": {
           "auc": 0.7938,
-          "recall_1pct": 0.1144
+          "recall_1pct": 0.1301
         },
         "fall": {
           "auc": 0.6164,
-          "recall_1pct": 0.0435
+          "recall_1pct": 0.0541
         }
       },
       "best_season": "summer",
-      "fall_recall_mostly_cleared": 0.0473,
+      "fall_recall_mostly_cleared": 0.0585,
       "fall_fusion_mean_recall": {
-        "coherence": 0.067,
+        "coherence": 0.073,
         "backscatter": 0.085,
         "both": 0.126
       }

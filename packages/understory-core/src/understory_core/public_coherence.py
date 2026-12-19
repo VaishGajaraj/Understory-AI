@@ -46,6 +46,8 @@ from rasterio.warp import reproject
 from rasterio.windows import from_bounds
 from scipy.stats import rankdata
 
+from understory_core.thresholds import calibrate, flagged_share
+
 GSSIC_BASE = (
     "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
 )
@@ -487,10 +489,11 @@ def roc_summary(
 
     ``auc`` is the probability that a random positive outscores a random
     negative (ties count half). For each target false-alarm rate, the
-    threshold is the negatives' quantile at ``1 - rate``; a cell is flagged
-    when its score is strictly above it. Scores here are quantised to 0.01,
-    so the achieved false-alarm rate is reported, and can sit below the
-    target.
+    threshold is set on the negatives by ``thresholds.calibrate``: cells
+    above it are flagged, and cells tied at it in the share that makes the
+    negatives' rate exactly the target. Scores here are quantised to 0.01,
+    so flagging no tied cells would run well under the target (a sixth of it
+    in places) and understate recall. The rate is computed, not assumed.
     """
     pos = positives[np.isfinite(positives)]
     neg = negatives[np.isfinite(negatives)]
@@ -503,13 +506,13 @@ def roc_summary(
     out["auc"] = round(float(auc), 4)
     out["operating_points"] = []
     for rate in false_alarm_rates:
-        threshold = float(np.quantile(neg, 1 - rate))
+        threshold, tie_share = calibrate(neg, rate)
         out["operating_points"].append(
             {
                 "target_false_alarm_rate": rate,
                 "threshold": round(threshold, 4),
-                "false_alarm_rate": round(float((neg > threshold).mean()), 5),
-                "recall": round(float((pos > threshold).mean()), 4),
+                "false_alarm_rate": round(flagged_share(neg, threshold, tie_share), 5),
+                "recall": round(flagged_share(pos, threshold, tie_share), 4),
             }
         )
     return out
@@ -598,7 +601,7 @@ def recall_by_loss_share(
         out["status"] = "too-few-cells"
         return out
     for rate in false_alarm_rates:
-        threshold = float(np.quantile(neg, 1 - rate))
+        threshold, tie_share = calibrate(neg, rate)
         rows = []
         for i, (lo, hi) in enumerate(bins):
             upper = share <= hi if i == len(bins) - 1 else share < hi
@@ -606,14 +609,14 @@ def recall_by_loss_share(
             n = int(cells.sum())
             row: dict[str, Any] = {"loss_share": [lo, hi], "n": n}
             if n >= MIN_DETECTION_CELLS:
-                row["recall"] = round(float((score[cells] > threshold).mean()), 4)
+                row["recall"] = round(flagged_share(score[cells], threshold, tie_share), 4)
                 row["median_cleared_ha"] = round(float(np.median(share[cells])) * cell_ha, 3)
             rows.append(row)
         out["operating_points"].append(
             {
                 "target_false_alarm_rate": rate,
                 "threshold": round(threshold, 4),
-                "false_alarm_rate": round(float((neg > threshold).mean()), 5),
+                "false_alarm_rate": round(flagged_share(neg, threshold, tie_share), 5),
                 "bins": rows,
             }
         )

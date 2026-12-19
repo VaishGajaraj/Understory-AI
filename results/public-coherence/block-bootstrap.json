@@ -17,7 +17,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.9717,
-          "recall at 1 %": 0.8135
+          "recall at 1 %": 0.8587
         },
         "two-signal watch": {
           "auc": 0.9885,
@@ -34,8 +34,8 @@
               0.973
             ],
             "recall at 1 %": [
-              0.8092,
-              0.8181
+              0.8543,
+              0.8631
             ]
           },
           "two-signal watch": {
@@ -49,8 +49,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.098,
-            0.1058
+            0.0532,
+            0.0609
           ]
         },
         {
@@ -62,8 +62,8 @@
               0.9756
             ],
             "recall at 1 %": [
-              0.7929,
-              0.8346
+              0.8413,
+              0.8747
             ]
           },
           "two-signal watch": {
@@ -77,8 +77,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0907,
-            0.1158
+            0.0483,
+            0.0665
           ]
         },
         {
@@ -90,8 +90,8 @@
               0.9777
             ],
             "recall at 1 %": [
-              0.7726,
-              0.8479
+              0.8215,
+              0.8886
             ]
           },
           "two-signal watch": {
@@ -101,12 +101,12 @@
             ],
             "recall at 1 %": [
               0.8896,
-              0.9353
+              0.9355
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.079,
-            0.1275
+            0.0406,
+            0.0779
           ]
         },
         {
@@ -118,8 +118,8 @@
               0.9788
             ],
             "recall at 1 %": [
-              0.7517,
-              0.8821
+              0.7996,
+              0.8928
             ]
           },
           "two-signal watch": {
@@ -128,13 +128,13 @@
               0.992
             ],
             "recall at 1 %": [
-              0.878,
-              0.9372
+              0.8783,
+              0.9373
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0433,
-            0.1265
+            0.0357,
+            0.0802
           ]
         }
       ]
@@ -146,11 +146,11 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.9709,
-          "recall at 1 %": 0.6932
+          "recall at 1 %": 0.7192
         },
         "two-signal watch": {
           "auc": 0.9621,
-          "recall at 1 %": 0.6027
+          "recall at 1 %": 0.6179
         }
       },
       "intervals": [
@@ -163,8 +163,8 @@
               0.9727
             ],
             "recall at 1 %": [
-              0.6853,
-              0.7027
+              0.71,
+              0.7293
             ]
           },
           "two-signal watch": {
@@ -173,13 +173,13 @@
               0.9641
             ],
             "recall at 1 %": [
-              0.5933,
-              0.6316
+              0.6024,
+              0.6319
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0989,
-            -0.0634
+            -0.1176,
+            -0.0894
           ]
         },
         {
@@ -191,8 +191,8 @@
               0.9746
             ],
             "recall at 1 %": [
-              0.673,
-              0.7155
+              0.6993,
+              0.7441
             ]
           },
           "two-signal watch": {
@@ -201,13 +201,13 @@
               0.9661
             ],
             "recall at 1 %": [
-              0.582,
-              0.6411
+              0.5853,
+              0.6458
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1044,
-            -0.0575
+            -0.1267,
+            -0.0825
           ]
         },
         {
@@ -219,8 +219,8 @@
               0.9752
             ],
             "recall at 1 %": [
-              0.6609,
-              0.7233
+              0.6816,
+              0.7505
             ]
           },
           "two-signal watch": {
@@ -229,13 +229,13 @@
               0.9682
             ],
             "recall at 1 %": [
-              0.5657,
-              0.6557
+              0.5665,
+              0.6578
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1101,
-            -0.0506
+            -0.1298,
+            -0.0753
           ]
         },
         {
@@ -247,8 +247,8 @@
               0.9755
             ],
             "recall at 1 %": [
-              0.6447,
-              0.7506
+              0.6683,
+              0.7579
             ]
           },
           "two-signal watch": {
@@ -257,13 +257,13 @@
               0.9685
             ],
             "recall at 1 %": [
-              0.547,
-              0.6635
+              0.5511,
+              0.6648
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1306,
-            -0.045
+            -0.1399,
+            -0.0725
           ]
         }
       ]
@@ -275,7 +275,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.9598,
-          "recall at 1 %": 0.6236
+          "recall at 1 %": 0.6605
         },
         "two-signal watch": {
           "auc": 0.9556,
@@ -292,8 +292,8 @@
               0.962
             ],
             "recall at 1 %": [
-              0.6132,
-              0.6666
+              0.6499,
+              0.67
             ]
           },
           "two-signal watch": {
@@ -302,13 +302,13 @@
               0.9583
             ],
             "recall at 1 %": [
-              0.6575,
-              0.6794
+              0.6581,
+              0.6796
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0041,
-            0.056
+            -0.0019,
+            0.0223
           ]
         },
         {
@@ -320,8 +320,8 @@
               0.9653
             ],
             "recall at 1 %": [
-              0.6057,
-              0.6774
+              0.6351,
+              0.6832
             ]
           },
           "two-signal watch": {
@@ -330,13 +330,13 @@
               0.962
             ],
             "recall at 1 %": [
-              0.6482,
-              0.693
+              0.6503,
+              0.6974
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0046,
-            0.0572
+            -0.0054,
+            0.0287
           ]
         },
         {
@@ -348,8 +348,8 @@
               0.9655
             ],
             "recall at 1 %": [
-              0.5965,
-              0.6809
+              0.6197,
+              0.6916
             ]
           },
           "two-signal watch": {
@@ -358,13 +358,13 @@
               0.9628
             ],
             "recall at 1 %": [
-              0.636,
-              0.6987
+              0.6392,
+              0.6996
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.009,
-            0.0642
+            -0.0164,
+            0.0401
           ]
         },
         {
@@ -376,8 +376,8 @@
               0.9654
             ],
             "recall at 1 %": [
-              0.5931,
-              0.6828
+              0.6158,
+              0.6985
             ]
           },
           "two-signal watch": {
@@ -391,8 +391,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0052,
-            0.0644
+            -0.0143,
+            0.0412
           ]
         }
       ]
@@ -404,11 +404,11 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.7695,
-          "recall at 1 %": 0.2841
+          "recall at 1 %": 0.3036
         },
         "two-signal watch": {
           "auc": 0.9222,
-          "recall at 1 %": 0.4287
+          "recall at 1 %": 0.4296
         }
       },
       "intervals": [
@@ -421,8 +421,8 @@
               0.7748
             ],
             "recall at 1 %": [
-              0.276,
-              0.292
+              0.2924,
+              0.3131
             ]
           },
           "two-signal watch": {
@@ -431,13 +431,13 @@
               0.9251
             ],
             "recall at 1 %": [
-              0.415,
-              0.4406
+              0.4194,
+              0.4408
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.1266,
-            0.1572
+            0.1155,
+            0.1385
           ]
         },
         {
@@ -449,8 +449,8 @@
               0.7945
             ],
             "recall at 1 %": [
-              0.2468,
-              0.3344
+              0.2634,
+              0.3496
             ]
           },
           "two-signal watch": {
@@ -459,13 +459,13 @@
               0.9349
             ],
             "recall at 1 %": [
-              0.3715,
+              0.3739,
               0.4753
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0935,
-            0.1836
+            0.0777,
+            0.1674
           ]
         },
         {
@@ -477,8 +477,8 @@
               0.8219
             ],
             "recall at 1 %": [
-              0.1947,
-              0.3878
+              0.2076,
+              0.3936
             ]
           },
           "two-signal watch": {
@@ -487,13 +487,13 @@
               0.9419
             ],
             "recall at 1 %": [
-              0.3388,
-              0.519
+              0.3439,
+              0.5245
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0713,
-            0.2037
+            0.0605,
+            0.1925
           ]
         },
         {
@@ -505,8 +505,8 @@
               0.8454
             ],
             "recall at 1 %": [
-              0.1923,
-              0.4378
+              0.2041,
+              0.4398
             ]
           },
           "two-signal watch": {
@@ -516,12 +516,12 @@
             ],
             "recall at 1 %": [
               0.3035,
-              0.5564
+              0.564
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0534,
-            0.2163
+            0.0461,
+            0.2023
           ]
         }
       ]
@@ -533,7 +533,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.9162,
-          "recall at 1 %": 0.5681
+          "recall at 1 %": 0.591
         },
         "two-signal watch": {
           "auc": 0.9117,
@@ -550,8 +550,8 @@
               0.9197
             ],
             "recall at 1 %": [
-              0.5589,
-              0.5784
+              0.5806,
+              0.6032
             ]
           },
           "two-signal watch": {
@@ -560,13 +560,13 @@
               0.9159
             ],
             "recall at 1 %": [
-              0.5659,
+              0.5664,
               0.5881
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0016,
-            0.0188
+            -0.0223,
+            -0.0028
           ]
         },
         {
@@ -578,8 +578,8 @@
               0.9264
             ],
             "recall at 1 %": [
-              0.5256,
-              0.6214
+              0.5395,
+              0.6335
             ]
           },
           "two-signal watch": {
@@ -589,12 +589,12 @@
             ],
             "recall at 1 %": [
               0.53,
-              0.6173
+              0.6178
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.027,
-            0.0233
+            -0.0322,
+            0.0078
           ]
         },
         {
@@ -606,8 +606,8 @@
               0.9383
             ],
             "recall at 1 %": [
-              0.4295,
-              0.6812
+              0.4397,
+              0.6875
             ]
           },
           "two-signal watch": {
@@ -616,13 +616,13 @@
               0.9372
             ],
             "recall at 1 %": [
-              0.4282,
+              0.4289,
               0.6834
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0428,
-            0.0403
+            -0.0494,
+            0.0277
           ]
         },
         {
@@ -634,8 +634,8 @@
               0.9468
             ],
             "recall at 1 %": [
-              0.3157,
-              0.736
+              0.3315,
+              0.7421
             ]
           },
           "two-signal watch": {
@@ -645,12 +645,12 @@
             ],
             "recall at 1 %": [
               0.3601,
-              0.7176
+              0.7197
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0359,
-            0.0646
+            -0.0459,
+            0.0532
           ]
         }
       ]
@@ -662,7 +662,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.6198,
-          "recall at 1 %": 0.0529
+          "recall at 1 %": 0.0616
         },
         "two-signal watch": {
           "auc": 0.9285,
@@ -679,8 +679,8 @@
               0.6299
             ],
             "recall at 1 %": [
-              0.0445,
-              0.0619
+              0.0536,
+              0.0709
             ]
           },
           "two-signal watch": {
@@ -694,8 +694,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.5406,
-            0.5814
+            0.5327,
+            0.5723
           ]
         },
         {
@@ -707,8 +707,8 @@
               0.6345
             ],
             "recall at 1 %": [
-              0.0398,
-              0.0712
+              0.0482,
+              0.08
             ]
           },
           "two-signal watch": {
@@ -722,8 +722,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.5418,
-            0.5897
+            0.5323,
+            0.581
           ]
         },
         {
@@ -735,8 +735,8 @@
               0.6356
             ],
             "recall at 1 %": [
-              0.0378,
-              0.0707
+              0.0459,
+              0.0792
             ]
           },
           "two-signal watch": {
@@ -745,13 +745,13 @@
               0.9352
             ],
             "recall at 1 %": [
-              0.586,
+              0.5904,
               0.6402
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.5344,
-            0.5923
+            0.5277,
+            0.5829
           ]
         },
         {
@@ -763,8 +763,8 @@
               0.6412
             ],
             "recall at 1 %": [
-              0.0331,
-              0.0702
+              0.0402,
+              0.0814
             ]
           },
           "two-signal watch": {
@@ -773,13 +773,13 @@
               0.936
             ],
             "recall at 1 %": [
-              0.5755,
+              0.5843,
               0.6488
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.5248,
-            0.5988
+            0.5193,
+            0.5897
           ]
         }
       ]
@@ -791,11 +791,11 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.923,
-          "recall at 1 %": 0.2518
+          "recall at 1 %": 0.2667
         },
         "two-signal watch": {
           "auc": 0.9697,
-          "recall at 1 %": 0.7952
+          "recall at 1 %": 0.7956
         }
       },
       "intervals": [
@@ -808,8 +808,8 @@
               0.9259
             ],
             "recall at 1 %": [
-              0.2436,
-              0.2601
+              0.2566,
+              0.2752
             ]
           },
           "two-signal watch": {
@@ -818,13 +818,13 @@
               0.9716
             ],
             "recall at 1 %": [
-              0.7877,
-              0.8027
+              0.788,
+              0.8033
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.5343,
-            0.5524
+            0.5194,
+            0.5408
           ]
         },
         {
@@ -836,8 +836,8 @@
               0.9321
             ],
             "recall at 1 %": [
-              0.2068,
-              0.2855
+              0.2294,
+              0.3106
             ]
           },
           "two-signal watch": {
@@ -847,12 +847,12 @@
             ],
             "recall at 1 %": [
               0.7647,
-              0.8246
+              0.8249
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.515,
-            0.5811
+            0.4925,
+            0.567
           ]
         },
         {
@@ -864,8 +864,8 @@
               0.9374
             ],
             "recall at 1 %": [
-              0.1754,
-              0.3442
+              0.1905,
+              0.3628
             ]
           },
           "two-signal watch": {
@@ -875,12 +875,12 @@
             ],
             "recall at 1 %": [
               0.7384,
-              0.8437
+              0.8438
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.4664,
-            0.6066
+            0.4501,
+            0.5843
           ]
         },
         {
@@ -892,8 +892,8 @@
               0.941
             ],
             "recall at 1 %": [
-              0.1209,
-              0.4248
+              0.1415,
+              0.447
             ]
           },
           "two-signal watch": {
@@ -902,13 +902,13 @@
               0.9795
             ],
             "recall at 1 %": [
-              0.7231,
+              0.7246,
               0.8607
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.4062,
-            0.6468
+            0.3714,
+            0.6257
           ]
         }
       ]
@@ -920,11 +920,11 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.9798,
-          "recall at 1 %": 0.7044
+          "recall at 1 %": 0.7388
         },
         "two-signal watch": {
           "auc": 0.9809,
-          "recall at 1 %": 0.7515
+          "recall at 1 %": 0.7527
         }
       },
       "intervals": [
@@ -937,8 +937,8 @@
               0.9809
             ],
             "recall at 1 %": [
-              0.6966,
-              0.7136
+              0.7313,
+              0.7469
             ]
           },
           "two-signal watch": {
@@ -947,13 +947,13 @@
               0.9818
             ],
             "recall at 1 %": [
-              0.7426,
-              0.7594
+              0.7442,
+              0.761
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.0389,
-            0.0564
+            0.0045,
+            0.024
           ]
         },
         {
@@ -965,8 +965,8 @@
               0.9834
             ],
             "recall at 1 %": [
-              0.6788,
-              0.7573
+              0.7119,
+              0.7643
             ]
           },
           "two-signal watch": {
@@ -975,13 +975,13 @@
               0.9831
             ],
             "recall at 1 %": [
-              0.7299,
-              0.7751
+              0.7316,
+              0.778
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0047,
-            0.0711
+            -0.0064,
+            0.0437
           ]
         },
         {
@@ -993,8 +993,8 @@
               0.9857
             ],
             "recall at 1 %": [
-              0.6645,
-              0.7687
+              0.6955,
+              0.7764
             ]
           },
           "two-signal watch": {
@@ -1003,13 +1003,13 @@
               0.985
             ],
             "recall at 1 %": [
-              0.7089,
-              0.7955
+              0.7115,
+              0.7985
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0289,
-            0.1023
+            -0.0391,
+            0.0792
           ]
         },
         {
@@ -1021,8 +1021,8 @@
               0.9882
             ],
             "recall at 1 %": [
-              0.6538,
-              0.7951
+              0.6815,
+              0.804
             ]
           },
           "two-signal watch": {
@@ -1031,13 +1031,13 @@
               0.9858
             ],
             "recall at 1 %": [
-              0.703,
-              0.8024
+              0.7072,
+              0.8033
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0426,
-            0.104
+            -0.0507,
+            0.0874
           ]
         }
       ]
@@ -1049,7 +1049,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.9588,
-          "recall at 1 %": 0.5282
+          "recall at 1 %": 0.5289
         },
         "two-signal watch": {
           "auc": 0.926,
@@ -1066,8 +1066,8 @@
               0.9601
             ],
             "recall at 1 %": [
-              0.4799,
-              0.5359
+              0.5178,
+              0.5402
             ]
           },
           "two-signal watch": {
@@ -1076,13 +1076,13 @@
               0.9282
             ],
             "recall at 1 %": [
-              0.3955,
+              0.3988,
               0.4308
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1306,
-            -0.0625
+            -0.1295,
+            -0.1003
           ]
         },
         {
@@ -1094,8 +1094,8 @@
               0.9622
             ],
             "recall at 1 %": [
-              0.4673,
-              0.542
+              0.5015,
+              0.5547
             ]
           },
           "two-signal watch": {
@@ -1104,13 +1104,13 @@
               0.9317
             ],
             "recall at 1 %": [
-              0.3833,
+              0.3849,
               0.4429
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1333,
-            -0.0587
+            -0.1362,
+            -0.0948
           ]
         },
         {
@@ -1122,8 +1122,8 @@
               0.9624
             ],
             "recall at 1 %": [
-              0.4568,
-              0.5497
+              0.4928,
+              0.5588
             ]
           },
           "two-signal watch": {
@@ -1132,13 +1132,13 @@
               0.9323
             ],
             "recall at 1 %": [
-              0.3674,
-              0.4512
+              0.3753,
+              0.4514
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1376,
-            -0.0576
+            -0.1413,
+            -0.0902
           ]
         },
         {
@@ -1150,8 +1150,8 @@
               0.9634
             ],
             "recall at 1 %": [
-              0.4582,
-              0.5571
+              0.4912,
+              0.5675
             ]
           },
           "two-signal watch": {
@@ -1160,13 +1160,13 @@
               0.9339
             ],
             "recall at 1 %": [
-              0.3658,
+              0.3659,
               0.4601
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.1345,
-            -0.0595
+            -0.1434,
+            -0.0877
           ]
         }
       ]
@@ -1178,7 +1178,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.8695,
-          "recall at 1 %": 0.3827
+          "recall at 1 %": 0.3933
         },
         "two-signal watch": {
           "auc": 0.8616,
@@ -1195,8 +1195,8 @@
               0.8751
             ],
             "recall at 1 %": [
-              0.3715,
-              0.3949
+              0.3814,
+              0.405
             ]
           },
           "two-signal watch": {
@@ -1205,13 +1205,13 @@
               0.8667
             ],
             "recall at 1 %": [
-              0.3665,
-              0.3976
+              0.3693,
+              0.4002
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0146,
-            0.0162
+            -0.0213,
+            0.0062
           ]
         },
         {
@@ -1223,8 +1223,8 @@
               0.8834
             ],
             "recall at 1 %": [
-              0.3476,
-              0.4215
+              0.3633,
+              0.4317
             ]
           },
           "two-signal watch": {
@@ -1238,8 +1238,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0296,
-            0.0295
+            -0.038,
+            0.0221
           ]
         },
         {
@@ -1251,8 +1251,8 @@
               0.8898
             ],
             "recall at 1 %": [
-              0.314,
-              0.4394
+              0.3232,
+              0.4511
             ]
           },
           "two-signal watch": {
@@ -1261,13 +1261,13 @@
               0.887
             ],
             "recall at 1 %": [
-              0.3306,
-              0.4319
+              0.3322,
+              0.4332
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0484,
-            0.0514
+            -0.0571,
+            0.0399
           ]
         },
         {
@@ -1279,8 +1279,8 @@
               0.8924
             ],
             "recall at 1 %": [
-              0.3077,
-              0.4499
+              0.314,
+              0.4629
             ]
           },
           "two-signal watch": {
@@ -1289,13 +1289,13 @@
               0.8846
             ],
             "recall at 1 %": [
-              0.3142,
-              0.4377
+              0.3201,
+              0.4378
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            -0.0578,
-            0.064
+            -0.0654,
+            0.057
           ]
         }
       ]
@@ -1307,7 +1307,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.7483,
-          "recall at 1 %": 0.1036
+          "recall at 1 %": 0.1129
         },
         "two-signal watch": {
           "auc": 0.9018,
@@ -1324,8 +1324,8 @@
               0.7532
             ],
             "recall at 1 %": [
-              0.0975,
-              0.1094
+              0.1068,
+              0.1195
             ]
           },
           "two-signal watch": {
@@ -1339,8 +1339,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.2807,
-            0.3009
+            0.2715,
+            0.2923
           ]
         },
         {
@@ -1352,8 +1352,8 @@
               0.7598
             ],
             "recall at 1 %": [
-              0.0912,
-              0.1203
+              0.0979,
+              0.1283
             ]
           },
           "two-signal watch": {
@@ -1362,13 +1362,13 @@
               0.9083
             ],
             "recall at 1 %": [
-              0.3745,
+              0.3746,
               0.4186
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.2727,
-            0.3151
+            0.2642,
+            0.3038
           ]
         },
         {
@@ -1380,8 +1380,8 @@
               0.7698
             ],
             "recall at 1 %": [
-              0.0828,
-              0.1389
+              0.0911,
+              0.1448
             ]
           },
           "two-signal watch": {
@@ -1395,8 +1395,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.2577,
-            0.3213
+            0.25,
+            0.311
           ]
         },
         {
@@ -1408,8 +1408,8 @@
               0.7795
             ],
             "recall at 1 %": [
-              0.0728,
-              0.1508
+              0.0787,
+              0.1553
             ]
           },
           "two-signal watch": {
@@ -1419,12 +1419,12 @@
             ],
             "recall at 1 %": [
               0.3434,
-              0.456
+              0.4561
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.251,
-            0.3299
+            0.2457,
+            0.3231
           ]
         }
       ]
@@ -1436,7 +1436,7 @@
       "estimate": {
         "coherence level, Sep-Nov": {
           "auc": 0.6164,
-          "recall at 1 %": 0.0435
+          "recall at 1 %": 0.0541
         },
         "two-signal watch": {
           "auc": 0.8504,
@@ -1453,8 +1453,8 @@
               0.6202
             ],
             "recall at 1 %": [
-              0.0411,
-              0.0462
+              0.0513,
+              0.0567
             ]
           },
           "two-signal watch": {
@@ -1463,13 +1463,13 @@
               0.8531
             ],
             "recall at 1 %": [
-              0.1931,
+              0.1932,
               0.2049
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.1489,
-            0.1613
+            0.1388,
+            0.1509
           ]
         },
         {
@@ -1481,8 +1481,8 @@
               0.6265
             ],
             "recall at 1 %": [
-              0.0365,
-              0.0496
+              0.0469,
+              0.0614
             ]
           },
           "two-signal watch": {
@@ -1491,13 +1491,13 @@
               0.861
             ],
             "recall at 1 %": [
-              0.179,
-              0.2201
+              0.1792,
+              0.2203
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.1387,
-            0.1737
+            0.129,
+            0.1613
           ]
         },
         {
@@ -1509,8 +1509,8 @@
               0.6374
             ],
             "recall at 1 %": [
-              0.0313,
-              0.0643
+              0.04,
+              0.0762
             ]
           },
           "two-signal watch": {
@@ -1524,8 +1524,8 @@
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.1209,
-            0.1968
+            0.1137,
+            0.1836
           ]
         },
         {
@@ -1537,8 +1537,8 @@
               0.6594
             ],
             "recall at 1 %": [
-              0.0285,
-              0.0757
+              0.035,
+              0.0878
             ]
           },
           "two-signal watch": {
@@ -1548,12 +1548,12 @@
             ],
             "recall at 1 %": [
               0.1358,
-              0.2942
+              0.2945
             ]
           },
           "two-signal watch minus coherence level, Sep-Nov, recall": [
-            0.1029,
-            0.2172
+            0.0978,
+            0.2121
           ]
         }
       ]

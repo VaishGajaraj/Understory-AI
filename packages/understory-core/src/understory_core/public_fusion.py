@@ -42,6 +42,7 @@ from understory_core.public_coherence import (
     read_hansen,
     roc_summary,
 )
+from understory_core.thresholds import calibrate, flagged_share
 
 FUSION_SEASONS = ("summer", "fall")
 FEATURE_SETS = {
@@ -238,7 +239,7 @@ def transfer_scores(
                 fit_rows = pos_train | neg_train
                 model = fit_logistic(x_train[fit_rows][:, idx], pos_train[fit_rows].astype(float))
                 train_neg_scores = score_logistic(model, x_train[neg_train][:, idx])
-                carried = float(np.quantile(train_neg_scores, 1 - false_alarm_rate))
+                carried, carried_share = calibrate(train_neg_scores, false_alarm_rate)
                 s_pos = score_logistic(model, x_test[pos_test][:, idx])
                 s_neg = score_logistic(model, x_test[neg_test][:, idx])
                 local = roc_summary(s_pos, s_neg, false_alarm_rates=[false_alarm_rate])
@@ -251,8 +252,8 @@ def transfer_scores(
                     if "operating_points" in local
                     else {"status": local.get("status")},
                     "carried": {
-                        "false_alarm_rate": round(float((s_neg > carried).mean()), 5),
-                        "recall": round(float((s_pos > carried).mean()), 4),
+                        "false_alarm_rate": round(flagged_share(s_neg, carried, carried_share), 5),
+                        "recall": round(flagged_share(s_pos, carried, carried_share), 4),
                     },
                 }
             rows.append(row)

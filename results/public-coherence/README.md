@@ -85,27 +85,29 @@ value per cell separates the 2020 clearings from forest. Two scores:
 `level` is the season's coherence itself (one fixed threshold for all
 forest); `change` is that season minus the same cell in December–February,
 before most 2020 clearing. The false-alarm population is every
-stable-forest cell; the threshold is set so that about 1 % of them, or
-0.1 %, are flagged.
+stable-forest cell; the threshold is set so that 1 % of them, or 0.1 %,
+are flagged.
 
 12-day coherence, September–November 2020, `level` score:
 
-| Site | AUC vs stable forest | Recall at ≤ 1 % false alarms | Recall at ≤ 0.1 % |
+| Site | AUC vs stable forest | Recall at 1 % false alarms | Recall at 0.1 % |
 |---|---|---|---|
-| Pará | 0.97 | 81 % (threshold 0.07) | 62 % (0.10) |
-| Oregon Coast Range | 0.97 | 69 % (0.13) | 23 % (0.24) |
-| Virginia | 0.96 | 62 % (0.22) | 21 % (0.34) |
+| Pará | 0.97 | 86 % (threshold 0.07) | 62 % (0.10) |
+| Oregon Coast Range | 0.97 | 72 % (0.13) | 26 % (0.24) |
+| Virginia | 0.96 | 66 % (0.22) | 23 % (0.34) |
 
-Achieved false-alarm rates sit a little under the target because coherence
-is stored in steps of 0.01 (Pará 0.39 % and 0.10 %; Oregon 0.84 % and
-0.09 %; Virginia 0.78 % and 0.09 %).
+Coherence is stored in steps of 0.01, so many stable-forest cells tie at
+the threshold. Tied cells are counted in the share that makes the
+false-alarm rate exactly the target (`understory_core.thresholds`); before
+December 19, 2026 they were never flagged, so this study ran at 0.39–0.84 %
+and understated recall by 3–5 points at 1 %.
 
 6. **By the end of the clearing year, real C-band coherence separates most
    2020 clearings from standing forest.** AUC is 0.96–0.97 at all three
    sites, and the separation against the cleared-later control is as good
    (0.96–0.97), so it is the clearing being seen, not the kind of place.
 7. **Earlier in the year it is much weaker.** In June–August, AUC falls to
-   0.85–0.87 and recall at 1 % false alarms to 39–51 %, likely in part because
+   0.85–0.87 and recall at 1 % false alarms to 45–54 %, likely in part because
    many cells marked as cleared in 2020 had not yet been cleared.
 8. **Comparing a cell with its own winter value helps only in Pará.**
    There the `change` score is close to `level` (AUC 0.94); in Oregon
@@ -117,29 +119,28 @@ is stored in steps of 0.01 (Pará 0.39 % and 0.10 %; Oregon 0.84 % and
 ### Partly cleared cells
 
 The cells above are at least half cleared. `detection.by_loss_share`
-keeps the same threshold (at most 1 % of stable forest flagged) and asks
+keeps the same threshold (1 % of stable forest flagged) and asks
 how many closed-forest cells are found by how much of each cell Hansen
 records as lost in 2020 (September–November, 12-day coherence):
 
 | Share of cell cleared | Pará | Oregon | Virginia |
 |---|---|---|---|
-| 75–100 % | 85 % | 76 % | 72 % |
-| 50–75 % | 30 % | 32 % | 25 % |
-| 30–50 % | 21 % | 20 % | 12 % |
-| 15–30 % | 16 % | 14 % | 6 % |
-| 5–15 % | 12 % | 9 % | 3 % |
+| 75–100 % | 89 % | 78 % | 75 % |
+| 50–75 % | 40 % | 36 % | 30 % |
+| 30–50 % | 29 % | 23 % | 15 % |
+| 15–30 % | 21 % | 16 % | 8 % |
+| 5–15 % | 19 % | 10 % | 3 % |
 
-Achieved false-alarm rates: 0.39 %, 0.84 % and 0.78 %. Each bin has at
-least 1,100 cells.
+False alarms are 1 % at each site. Each bin has at least 1,100 cells.
 
 9. **The signal comes from cells that are almost entirely cleared.**
-   Recall drops from 72–85 % for cells 75–100 % cleared to 25–32 % for
+   Recall drops from 75–89 % for cells 75–100 % cleared to 30–40 % for
    cells 50–75 % cleared. A cell 30–50 % cleared (a median of 0.2–0.3 ha
-   lost) is found 12–21 % of the time, and smaller losses less often. Selective logging and
+   lost) is found 15–29 % of the time, and smaller losses less often. Selective logging and
    small gaps inside a cell are mostly invisible to a ~90 m seasonal C-band
    composite.
 10. **Partly cleared cells are still found well above chance in Pará and
-    Oregon** (9–21 % against a false-alarm rate under 1 %). Part of this may
+    Oregon** (10–29 % against a 1 % false-alarm rate). Part of this may
     come from neighbouring cleared cells, since coherence was estimated over
     windows of up to 7 × 7 cells; this data set cannot separate the two.
 
@@ -153,12 +154,12 @@ feature set is fitted the same way (class-balanced logistic regression on
 the season and the winter baseline), on one half of the tile, and scored on
 the other half, both ways round, because neighbouring cells are correlated.
 
-September–November, recall at ≤ 1 % false alarms on the held-out half
+September–November, recall at 1 % false alarms on the held-out half
 (east half / west half):
 
 | Site | Coherence | Backscatter (VH + VV) | Both |
 |---|---|---|---|
-| Pará | 77 % / 88 % | 92 % / 92 % | 92 % / 96 % |
+| Pará | 79 % / 88 % | 92 % / 92 % | 92 % / 96 % |
 | Oregon Coast Range | 67 % / 82 % | 37 % / 40 % | 69 % / 84 % |
 | Virginia | 77 % / 66 % | 63 % / 64 % | 80 % / 77 % |
 
@@ -197,7 +198,7 @@ September–November, model fitted on the other two sites pooled:
     set on the new site's stable forest it finds 62–86 % of clearings
     (single-site and pooled fits), about what a model fitted at the site
     finds. Carrying the threshold instead gives anywhere from 0.01 % to
-    90 % false alarms: a coherence threshold from Pará flags 22 % of
+    90 % false alarms: a coherence threshold from Pará flags 24 % of
     Oregon's stable forest and 90 % of Virginia's.
 14. **Backscatter carries less well.** Its AUC at a new site is 0.75–0.95,
     lowest in Oregon (0.75–0.78). A combined model fitted in Pará or
@@ -234,12 +235,12 @@ to `summary.json`; section 4.8 of the whitepaper prints it.
     (coherence 0.09 against 0.04 for stable forest), so its year-of-loss
     label is likely late for many cells.
 20. **The Congo basin site is a failure case.** Cells Hansen records as
-    75–100 % cleared in 2020 are found 7 % of the time at 1 % false alarms;
+    75–100 % cleared in 2020 are found 8 % of the time at 1 % false alarms;
     the best season reaches AUC 0.73.
 21. **Pooling forests helps calibration but does not replace it.** Fitted
     on the other eleven sites, a coherence threshold set for 1 % false
     alarms gives 0–13 % at a new site in Sep–Nov; fitted on one other
-    site, 0–92 % (`transfer-all-fall.json`).
+    site, 0–93 % (`transfer-all-fall.json`).
 
 ### Reading along lines
 
@@ -471,11 +472,11 @@ earlier seasons.
     the Congo basin stands out, at 31–48 % lone (`label-free-choice.json`).
 46. **Twelve days is the right wait at C-band.** Sep–Nov coherence at 12
     days finds the most 2020 clearings at 1 % false alarms, or within 2
-    points, at ten of twelve sites; 24 days finds 4–35 points less at
-    nine, and 6 days loses to 12 on the same cells at three of five. The
-    fitted decay time finds 40 % in Riau against 28 %
+    points, at ten of twelve sites; 24 days finds 4–36 points less at
+    eight, and 6 days loses to 12 on the same cells at three of five. The
+    fitted decay time finds 40 % in Riau against 30 %
     (`repeat-interval.json`).
-47. **Ranges from 9 km blocks are 2–16 times the naive ones.** A spatial
+47. **Ranges from 9 km blocks are 2–17 times the naive ones.** A spatial
     block bootstrap of recall at 1 % false alarms gives, for the
     two-signal watch, 36–72 % in Central Kalimantan and 58–65 % in the
     Congo basin. Its gain over year-end coherence excludes zero at six
@@ -500,12 +501,12 @@ earlier seasons.
     6–14 days (Alberta, Chiquitania) or 38–48 (Sweden, leaf-off
     temperate). Prior sets per site are in `priors/c-band-gssic-2020/`
     (`cband-priors.json`).
-51. **Coherence adds to a backscatter watch at eight of twelve sites.**
+51. **Coherence adds to a backscatter watch at nine of twelve sites.**
     With 9 km block-bootstrap ranges on the paired gain, adding 12-day
-    coherence to the VH-drop watch finds 2–28 points more at eight
-    sites, none at three, and 6 fewer in Petén. Watching every season
-    holds at four sites, is open at seven and costs 4–12 points in
-    Sweden (`finding-ranges.json`).
+    coherence to the VH-drop watch finds 2–28 points more at nine
+    sites, none at two, and 6 fewer in Petén. Watching every season
+    holds at four sites, is open at five and costs 1–12 points in Pará,
+    Oregon and Sweden (`finding-ranges.json`).
 52. **At 1 % false alarms about half the alerts are false.** Reading the
     two-signal watch at 0.3 %, 0.1 % and 0.03 % false alarms, with 9 km
     ranges: at 0.1 % mean recall falls from 57 % to 34 % and the median
