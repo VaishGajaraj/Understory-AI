@@ -281,6 +281,17 @@ export function nextStep(status: ScreenStatus): string {
   }
 }
 
+/** The next step for one plot: a loss-map check on ground the radar does not watch says so. */
+export function stepFor(plot: ScreenedPlot): string {
+  if (
+    plot.status === 'Hansen loss in 2020 or later, no radar change: check' &&
+    plot.watchedCells === 0
+  ) {
+    return 'The radar does not watch this plot, and the loss map shows loss in 2020 or later. Review it before accepting.'
+  }
+  return nextStep(plot.status)
+}
+
 export function renderPlotSheet(plot: ScreenedPlot | null, sources: PlotScreen['sources']): Raw {
   if (!plot) return html`<div class="inspector-empty">Select a plot to see its sheet.</div>`
   const tone = toneOf(plot.status)
@@ -305,7 +316,7 @@ export function renderPlotSheet(plot: ScreenedPlot | null, sources: PlotScreen['
       <div class="status-pill" style="border-color:${TONE_COLOR[tone]};color:${TONE_COLOR[tone]}">
         ${plot.status}
       </div>
-      <p class="sheet-next">${nextStep(plot.status)}</p>
+      <p class="sheet-next">${stepFor(plot)}</p>
       ${plot.reason ? html`<p class="sheet-reason">Reason: ${plot.reason}</p>` : ''}
     </div>
     <dl class="sheet-facts">

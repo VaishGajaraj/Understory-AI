@@ -9,6 +9,7 @@ import {
   renderPlotSheet,
   renderScreenQueue,
   safeUrl,
+  stepFor,
   toneCounts,
   toneOf,
 } from './plot-screen'
@@ -199,5 +200,21 @@ describe('safety and strictness', () => {
     const screen = parseScreen(collection([feature('a', 'no watched forest in the plot')]), 'x')
     expect(toneCounts(screen.plots).mapOnly).toBe(1)
     expect(screenSummary(screen)).toBe('1 plot · 1 loss map only')
+  })
+})
+
+describe('next step', () => {
+  test('a loss-map check on ground the radar does not watch says so', () => {
+    const screen = parseScreen(
+      collection([
+        feature('a', 'Hansen loss in 2020 or later, no radar change: check', {
+          'watched forest cells': 0,
+        }),
+        feature('b', 'Hansen loss in 2020 or later, no radar change: check'),
+      ]),
+      'x',
+    )
+    expect(stepFor(screen.plots[0] as never)).toContain('does not watch this plot')
+    expect(stepFor(screen.plots[1] as never)).toContain('disagree')
   })
 })

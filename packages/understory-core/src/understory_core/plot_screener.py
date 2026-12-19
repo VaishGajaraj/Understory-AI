@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -390,6 +391,24 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
 )
 
 
+UNWATCHED_LOSS_STEP = (
+    "The radar does not watch this plot, and the loss map shows loss in 2020 or later. "
+    "Review it before accepting."
+)
+
+
+def step_for(row: dict[str, Any]) -> str:
+    """What a reviewer should do with this plot, in plain words."""
+    if row["status"] == LOSS_NO_RADAR and row.get("watched forest cells") == 0:
+        return UNWATCHED_LOSS_STEP
+    return GROUPS[group_of(row["status"])][3]
+
+
+def natural_key(value: Any) -> list[Any]:
+    """Sort key that puts feature-2 before feature-10."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", str(value))]
+
+
 def group_of(status: str) -> int:
     """Index in ``GROUPS`` of the group a status belongs to."""
     for i, (_, _, statuses, _) in enumerate(GROUPS):
@@ -409,7 +428,7 @@ def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
     def e(value: Any) -> str:
         return escape(_cell(value))
 
-    ordered = sorted(rows, key=lambda r: (group_of(r["status"]), str(r["plot"])))
+    ordered = sorted(rows, key=lambda r: (group_of(r["status"]), natural_key(r["plot"])))
     counts = [sum(group_of(r["status"]) == i for r in rows) for i in range(len(GROUPS))]
     cards = "".join(
         f'<div class="card" style="border-color:{color}"><div class="n">{n}</div>'
@@ -419,11 +438,20 @@ def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
     )
     body_rows = []
     for r in ordered:
-        name, color, _, step = GROUPS[group_of(r["status"])]
+        name, color, _, _ = GROUPS[group_of(r["status"])]
+        step = step_for(r)
         loss = r.get("Hansen loss ha")
+        # Red marks the loss behind a check: after 2020, and 2020 too when no radar saw it.
+        red = ("2021", "2022-2023") + (("2020",) if r["status"] == LOSS_NO_RADAR else ())
+        shape = "point" if r.get("geometry") == "Point" else e(r.get("area ha")) + " ha"
+        cells = (
+            f"{e(r.get('flagged cells'))} of {e(r.get('watched forest cells'))}"
+            if "watched forest cells" in r
+            else "–"
+        )
         loss_cells = ""
         for band in LOSS_BANDS:
-            late = band in ("2021", "2022-2023") and bool(loss and loss[band])
+            late = band in red and bool(loss and loss[band])
             css = "num after" if late else "num"
             loss_cells += f'<td class="{css}">{e(loss[band] if loss else None)}</td>'
         body_rows.append(
@@ -432,7 +460,8 @@ def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
             f'</span><div class="status">{e(r["status"])}</div>'
             f'<div class="step">{escape(step)}</div>'
             + (f'<div class="reason">Reason: {e(r["reason"])}</div>' if r.get("reason") else "")
-            + f"</td><td>{e(r.get('site'))}</td><td>{e(r.get('first 2020 alert'))}</td>"
+            + f'</td><td>{e(r.get("site"))}</td><td class="num">{shape}</td>'
+            f'<td class="num">{cells}</td><td>{e(r.get("first 2020 alert"))}</td>'
             f"<td>{e(r.get('clear Sentinel-2 look by 31 December 2020'))}</td>{loss_cells}</tr>"
         )
     source_items = "".join(
@@ -482,14 +511,16 @@ listed most urgent first. Statuses are a second opinion for a reviewer, not a co
 decision. EUDR cut-off: 31 December 2020.</p>
 <div class="cards">{cards}</div>
 <table>
-<thead><tr><th>Plot</th><th>What to do</th><th>Site</th><th>First 2020 radar alert</th>
+<thead><tr><th>Plot</th><th>What to do</th><th>Site</th><th class="num">Size</th>
+<th class="num">Radar cells flagged of watched</th><th>First 2020 radar alert</th>
 <th>Clear image by 31 Dec 2020</th>{band_heads}</tr></thead>
 <tbody>
 {"".join(body_rows)}
 </tbody>
 </table>
-<footer><p>Loss after 2020 is shown in red. A point plot is screened as the ~90 m radar
-cell that holds it.</p><p>Sources:</p><ul>{source_items}</ul></footer>
+<footer><p>Red marks the loss behind a check: after 2020, and 2020 too when the radar saw no
+change. A point plot is screened as the ~90 m radar cell that holds it.</p>
+<p>Sources:</p><ul>{source_items}</ul></footer>
 </body>
 </html>
 """
@@ -542,7 +573,7 @@ def write_csv(rows: list[dict], path: Path) -> None:
         "clear Sentinel-2 look by 31 December 2020",
         *(f"Hansen loss {band} ha" for band in LOSS_BANDS),
     ]
-    with Path(path).open("w", newline="") as f:
+    with Path(path).open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         for r in rows:
@@ -554,7 +585,7 @@ def write_csv(rows: list[dict], path: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Screen a plot file and write per-plot sheets (Markdown, CSV and JSON)."""
+    """Screen a plot file and write per-plot sheets (HTML report, Markdown, CSV, JSON, GeoJSON)."""
     import argparse
 
     from understory_core.pilot_report import SITE_INFO
@@ -571,14 +602,14 @@ def main(argv: list[str] | None = None) -> int:
     sources = {**SOURCES, "cloud": SOURCE}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "plots.json").write_text(
-        json.dumps({"plots": rows, "sources": sources}, indent=2) + "\n"
+        json.dumps({"plots": rows, "sources": sources}, indent=2) + "\n", encoding="utf-8"
     )
     write_csv(rows, args.out / "plots.csv")
     (args.out / "plots.geojson").write_text(
-        json.dumps(to_geojson(plots, rows, sources), indent=2) + "\n"
+        json.dumps(to_geojson(plots, rows, sources), indent=2) + "\n", encoding="utf-8"
     )
-    (args.out / "plots.md").write_text(render_sheets(rows, sources))
-    (args.out / "plots.html").write_text(render_html(rows, sources))
+    (args.out / "plots.md").write_text(render_sheets(rows, sources), encoding="utf-8")
+    (args.out / "plots.html").write_text(render_html(rows, sources), encoding="utf-8")
     counts = {s: sum(r["status"] == s for r in rows) for s in STATUSES}
     print(json.dumps({k: v for k, v in counts.items() if v}, indent=2))
     print(f"wrote {args.out}/plots.html, plots.md, plots.csv, plots.json, plots.geojson")

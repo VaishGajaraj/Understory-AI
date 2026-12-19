@@ -12,8 +12,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   remote files) with counts by what a reviewer does next, then every plot
   most urgent first, with its status, the next step in plain words, the
   radar and Sentinel-2 facts and Hansen loss by year band (loss after 2020
-  in red). It prints cleanly and uses the same groups and words as the
-  viewer's plot-screen page.
+  in red), plus each plot's size and how many of its watched radar cells
+  were flagged. It prints cleanly and uses the same groups and words as
+  the viewer's plot-screen page; a test keeps the two in step. A review
+  before merge added: UTF-8 output everywhere, red on 2020 loss when no
+  radar saw it, its own next step for loss on ground the radar does not
+  watch, and natural ordering of plot ids.
 
 - **Radar contrast of large and lone clearings.** `understory-radar-contrast`
   ranks 2020 clearing cells' coherence and VH drop among stable forest,
