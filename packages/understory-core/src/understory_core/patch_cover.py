@@ -5,8 +5,9 @@ watch misses about half of the large 2020 clearings (20+ cells, about
 16 ha) while at Mosquitia it finds nearly all, that winter timing does not
 explain the gap, and that Petén's missed large patches stand out less from
 forest in the radar than its found ones. ``miss_anatomy`` showed, cell by
-cell, that loss the watch misses is far more often still mapped as tree
-cover by ESA WorldCover 2021.
+cell and for another watch (a fixed 1 % false-alarm rate) on cells
+WorldCover mapped as tree cover in 2020, that loss the watch misses is far
+more often still mapped as tree cover by ESA WorldCover 2021.
 
 This module asks the same question patch by patch, so a few big patches
 cannot carry the result. For each large patch it takes the watched cells
@@ -29,12 +30,19 @@ Prediction, committed before the run:
 
 (a) At Petén, missed large patches have a higher median share of watched
     cells mapped as tree cover in WorldCover 2021 than found large patches.
-    The cell-level split in ``miss_anatomy`` (90 % against 46 %) makes this
-    likely; the test is whether it holds per patch.
+    The cell-level split in ``miss_anatomy`` (90 % against 46 %, another
+    watch and cell subset) makes this likely; the test is whether it holds
+    per patch.
 (b) At Petén, missed large patches have a lower median 2020 loss share
     than found large patches.
 (c) Watched cells of Petén's large patches are mapped as tree cover in
     2021 more often than watched cells of Mosquitia's large patches.
+
+Scoring note added after review: (c) is a cell-weighted mean, so the
+biggest patches count most; (b) is scored as committed, with the gap
+recorded, and a gap under ``NO_DIFFERENCE`` is read in the write-up as no
+difference. All cells here are at least half cleared by Hansen's 2020
+record, so (b) cannot speak to cells cleared less than that.
 """
 
 from __future__ import annotations
@@ -50,6 +58,7 @@ NO_DATA = 0  # WorldCover class code for no data
 MIN_PATCHES = 10
 MIN_CELLS = 50
 MEASURES = ("tree cover 2021", "2020 loss share", "2000 tree cover")
+NO_DIFFERENCE = 0.02  # a found/missed gap under 2 points is read as no difference
 
 
 def patch_means(labels: np.ndarray, n: int, values: np.ndarray) -> np.ndarray:
@@ -139,8 +148,11 @@ def check_prediction(rows: list[dict[str, Any]]) -> dict[str, Any]:
     def compare(row: dict[str, Any], measure: str, higher: str) -> dict[str, Any]:
         f = row[measure]["found patches, median"]
         m = row[measure]["missed patches, median"]
-        held = None if f is None or m is None else (m > f if higher == "missed" else m < f)
-        return {"held": held, "found": f, "missed": m}
+        if f is None or m is None:
+            return {"held": None, "found": f, "missed": m}
+        held = m > f if higher == "missed" else m < f
+        gap = round(abs(m - f), 4)
+        return {"held": held, "found": f, "missed": m, "gap": gap, "too small": gap < NO_DIFFERENCE}
 
     p_cells = peten["tree cover 2021"]["large-patch cells, mean"]
     m_cells = mosq["tree cover 2021"]["large-patch cells, mean"] if mosq else None
@@ -238,6 +250,8 @@ def main(argv: list[str] | None = None) -> int:
                 "2020 loss share": "mean share of a cell's 30 m pixels Hansen marks lost in 2020",
                 "2000 tree cover": "mean Hansen 2000 tree cover, %",
                 "medians": f"over patches; groups under {MIN_PATCHES} patches are null",
+                "prediction scoring": "as committed; the gap and a 'too small' flag (under "
+                f"{NO_DIFFERENCE:.2f}) were added after review, and (c) is a cell-weighted mean",
                 "cell means": f"over cells; groups under {MIN_CELLS} cells are null",
                 "sites": rows,
                 "prediction": check_prediction(rows),

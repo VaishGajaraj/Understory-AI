@@ -287,38 +287,50 @@ lone cleared cells.
 **Petén's missed large clearings were mapped as tree cover a year
 later.** The median missed large patch at Petén has 99 % of its watched
 cells in WorldCover 2021's tree-cover class, against 58 % for found
-patches. Hansen marks about nine in ten of their 30 m pixels lost in 2020
-in both groups (89 % and 90 %), and both started as closed forest (95 %
-and 94 % tree cover in 2000). So the two groups were cleared about as
-completely, by Hansen's account, and differ in what they looked like
-afterwards.
+patches. Among these cells, all of which Hansen counts as at least half
+cleared in 2020, the two groups look alike on the other two measures:
+about nine in ten 30 m pixels lost (89 % missed, 90 % found) and closed
+forest in 2000 (95 % and 94 % tree cover).
 
-**The same split appears wherever there are enough missed patches.** At
-the six tiles with at least 10 found and 10 missed large patches, missed
-patches are mapped as tree cover in 2021 at least as often as found ones:
-Petén (99 % against 58 %), Chiquitania (80 % against 38 %), Georgia (98 %
-against 84 %), Riau (94 % against 88 %), Pará (100 % against 97 %) and
-Boreal Sweden (100 % in both). What sets Petén apart is the share of its
-large clearings in that state: 83 % of its large-patch cells are tree
-cover in 2021, against 71 % at Mosquitia.
+**Within a tile the split repeats; across tiles the label means
+little.** At the six tiles with at least 10 found and 10 missed large
+patches, missed patches are mapped as tree cover in 2021 at least as
+often as found ones: Petén (99 % against 58 %), Chiquitania (80 % against
+38 %), Georgia (98 % against 84 %), Riau (94 % against 88 %), Pará (100 %
+against 97 %) and Boreal Sweden (100 % in both). But the label keeps
+most cleared cells as tree cover at several tiles, found ones included
+(Pará 97 %, Sweden 100 %), as whitepaper section 4.20 found cell by cell.
+So "tree cover" here sorts finds from misses within a tile; it is weak
+evidence that forest still stands. Petén's large-patch cells are tree
+cover in 2021 more often than Mosquitia's (83 % against 71 %), but Pará,
+Riau and Sweden are higher still.
 
-**Prediction.** All three committed predictions held: missed Petén
-patches are tree cover in 2021 more often than found ones; their 2020
-loss share is lower; and Petén's large-patch cells are tree cover in 2021
-more often than Mosquitia's. The second held by about one percentage
-point (89 % against 90 %), which is too small to read as a difference, so
-partial clearing within a cell does not explain the misses.
+**Prediction.** Two of the three committed predictions held clearly:
+missed Petén patches are tree cover in 2021 more often than found ones,
+and Petén's large-patch cells more often than Mosquitia's (a
+cell-weighted mean, so the biggest patches count most). The third,
+that missed patches have a lower 2020 loss share, held by about one
+percentage point (89 % against 90 %), too small to count as a
+difference. The comparison only covers cells at least half cleared, so
+it cannot rule out partial clearing in cells below that line.
 
 **What this does and does not say.** WorldCover's tree-cover class
 covers any area dominated by trees with at least 10 % cover, so it does
-not mean the canopy closed again. Two readings fit: the cleared ground
-greened up with woody regrowth, or the clearing left enough standing
-trees and slash to look like tree cover to both the radar and the
-land-cover map, while Hansen's 30 m change detection still recorded it as
-loss. The data here cannot tell those apart. Either way, the watch and an
-independent land-cover map agree on these patches and Hansen does not, so
-a buyer checking a plot in such a place would be checking against a
-disputed record, not a missed clear-cut.
+not mean the canopy closed again. WorldCover is also built partly from
+Sentinel-1, the radar the watch uses, so it is not an independent check
+on the watch. Two readings fit the Petén result: the cleared ground
+greened up with woody regrowth within the year, or the clearing left
+enough standing trees and slash to look tree-like to both. The data here
+cannot tell those apart, and it does not make Hansen's 2020 loss record
+for these patches any less reliable.
+
+**Why Chiquitania differs from section 4.20.** The whitepaper's cell
+breakdown found Chiquitania the one site where missed loss is less often
+tree cover in 2021. That study counts only cells WorldCover mapped as
+tree cover in 2020 and scores a different watch (a fixed 1 % false-alarm
+rate per site); this one counts every watched cell in large patches and
+the section 4.19 cleaned watch. Chiquitania's result turns on which cells
+are counted, so it should not be read as settled either way.
 
 ## What this means for patch-based studies
 

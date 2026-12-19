@@ -58,8 +58,11 @@ def test_prediction_and_table():
     peten = _row("guatemala-peten", 0.4, 0.9, 0.8, 0.7, 0.7)
     mosq = _row("honduras-moskitia", 0.3, None, 0.9, None, 0.4)
     out = check_prediction([peten, mosq])
-    assert out["(a)"]["held"] is True
+    assert out["(a)"] == {"held": True, "found": 0.4, "missed": 0.9, "gap": 0.5, "too small": False}
     assert out["(b)"]["held"] is True
+    assert out["(b)"]["too small"] is False
+    near = check_prediction([_row("guatemala-peten", 0.4, 0.9, 0.9, 0.89, 0.7), mosq])
+    assert near["(b)"]["held"] is True and near["(b)"]["too small"] is True
     assert out["(c)"] == {"held": True, "Petén": 0.7, "Mosquitia": 0.4}
     assert check_prediction([mosq]) == {"note": "Petén could not be read"}
     assert check_prediction([peten])["(c)"]["held"] is None

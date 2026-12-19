@@ -5,6 +5,7 @@
   "2020 loss share": "mean share of a cell's 30 m pixels Hansen marks lost in 2020",
   "2000 tree cover": "mean Hansen 2000 tree cover, %",
   "medians": "over patches; groups under 10 patches are null",
+  "prediction scoring": "as committed; the gap and a 'too small' flag (under 0.02) were added after review, and (c) is a cell-weighted mean",
   "cell means": "over cells; groups under 50 cells are null",
   "sites": [
     {
@@ -300,12 +301,16 @@
     "(a)": {
       "held": true,
       "found": 0.583,
-      "missed": 0.9853
+      "missed": 0.9853,
+      "gap": 0.4023,
+      "too small": false
     },
     "(b)": {
       "held": true,
       "found": 0.9031,
-      "missed": 0.8929
+      "missed": 0.8929,
+      "gap": 0.0102,
+      "too small": true
     },
     "(c)": {
       "held": true,
