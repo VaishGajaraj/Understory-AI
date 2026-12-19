@@ -7,7 +7,7 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
-- **Alert maps flag exactly the stated share of forest.** Maps used to skip
+- **Alert maps flag the stated share of forest.** Maps used to skip
   cells sitting exactly at the cut-off score, so they flagged slightly less
   forest than stated. A fixed random share of those cells is now flagged
   (`thresholds.flag`), and thirteen studies were rerun on the public data.

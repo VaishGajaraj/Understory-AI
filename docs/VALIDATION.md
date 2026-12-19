@@ -12,7 +12,8 @@ for each cell. These maps flagged only cells strictly above the cut-off
 score, so cells exactly at the cut-off were never flagged, and the maps
 flagged a little less forest than the stated rate (as low as 0.85 of it,
 in the Congo basin at 0.3 %). Now a fixed random share of the tied cells
-is flagged, so each map flags exactly the stated share of stable forest
+is flagged, so each map flags the stated share of stable forest, give or
+take a few cells
 (`thresholds.flag`; the draw is seeded, so a map is the same every run).
 The five studies that set the cut-off with a different formula now use
 the shared one. In the patch-size study the no-filter baseline now uses
