@@ -44,12 +44,14 @@ CHANGE = "change seen in 2020"
 CHECK = "loss dated 2021, change seen in 2020: check"
 RADAR_ONLY = "change seen in 2020, no clear 2020 image: radar only"
 NO_FOREST = "no watched forest in the plot"
+LOSS_NO_RADAR = "Hansen loss in 2020 or later, no radar change: check"
+UNREADABLE = "study tile could not be read"
 OUTSIDE = "outside the screened tiles"
-STATUSES = (NO_CHANGE, CHANGE, CHECK, RADAR_ONLY, NO_FOREST, OUTSIDE)
+STATUSES = (NO_CHANGE, CHANGE, CHECK, RADAR_ONLY, LOSS_NO_RADAR, NO_FOREST, UNREADABLE, OUTSIDE)
 
 SEASONS = ("spring", "summer", "fall")
 LOSS_BANDS = {"2001-2019": (1, 19), "2020": (20, 20), "2021": (21, 21), "2022-2023": (22, 23)}
-HANSEN_PIXEL_DEG = 0.00025  # 1 arcsecond Hansen grid
+HANSEN_PIXEL_DEG = 0.00025  # 1/4000 degree (about 0.9 arcsecond) Hansen grid
 GEOMETRY_TYPES = ("Point", "Polygon", "MultiPolygon")
 
 
@@ -72,8 +74,9 @@ def read_plots(path: Path) -> list[Plot]:
         if geometry.get("type") not in GEOMETRY_TYPES:
             raise ValueError(f"feature {i}: geometry must be one of {', '.join(GEOMETRY_TYPES)}")
         props = feature.get("properties") or {}
-        plot_id = props.get("id", props.get("plot_id", feature.get("id", i)))
-        plots.append(Plot(str(plot_id), shape(geometry)))
+        given = [props.get("id"), props.get("plot_id"), feature.get("id")]
+        plot_id = next((str(v) for v in given if v not in (None, "")), f"feature-{i}")
+        plots.append(Plot(plot_id, shape(geometry)))
     ids = [p.plot_id for p in plots]
     if len(set(ids)) != len(ids):
         raise ValueError("plot ids must be unique")
@@ -85,9 +88,19 @@ def plot_area_ha(geometry: BaseGeometry) -> float | None:
     if isinstance(geometry, Point):
         return None
     from pyproj import Geod
+    from shapely.geometry import MultiPolygon, Polygon
+    from shapely.geometry.polygon import orient
 
-    area, _ = Geod(ellps="WGS84").geometry_area_perimeter(geometry)
-    return round(abs(area) / 1e4, 2)
+    # Geod adds signed ring areas, so rings drawn in mixed directions would cancel;
+    # orient each part (outer ring counter-clockwise, holes clockwise) first.
+    parts = list(geometry.geoms) if isinstance(geometry, MultiPolygon) else [geometry]
+    geod = Geod(ellps="WGS84")
+    total = 0.0
+    for part in parts:
+        if isinstance(part, Polygon):
+            area, _ = geod.geometry_area_perimeter(orient(part, sign=1.0))
+            total += area
+    return round(abs(total) / 1e4, 2)
 
 
 def site_for(geometry: BaseGeometry, sites: dict[str, Site]) -> Site | None:
@@ -136,22 +149,35 @@ def loss_hectares(years: np.ndarray, inside: np.ndarray, pixel_ha: float) -> dic
     return out
 
 
-def read_loss_years(area: BaseGeometry, site: Site) -> dict[str, float]:
-    """Hansen loss hectares by band inside the screened area, read at 30 m."""
-    import rasterio
-    from rasterio.features import geometry_mask
-    from rasterio.windows import from_bounds
+def covering_window(bounds: tuple[float, float, float, float], transform: Any) -> Any:
+    """The pixel window that covers ``bounds`` completely (floor the start, ceil the end)."""
+    import math
 
-    from understory_core.public_coherence import HANSEN_BASE, _vsicurl, hansen_tile
+    from rasterio.windows import Window, from_bounds
+
+    w = from_bounds(*bounds, transform=transform)
+    col0, row0 = math.floor(w.col_off + 1e-9), math.floor(w.row_off + 1e-9)
+    col1 = math.ceil(w.col_off + w.width - 1e-9)
+    row1 = math.ceil(w.row_off + w.height - 1e-9)
+    return Window(col0, row0, max(col1 - col0, 1), max(row1 - row0, 1))  # type: ignore[call-arg]
+
+
+def hansen_url(site: Site) -> str:
+    """The Hansen lossyear tile that holds a study site."""
+    from understory_core.public_coherence import HANSEN_BASE, hansen_tile
 
     west, _, _, north = site.bounds
     tile = hansen_tile(north - 1e-6, west + 1e-6)
-    url = f"{HANSEN_BASE}/Hansen_GFC-2023-v1.11_lossyear_{tile}.tif"
-    with rasterio.open(_vsicurl(url)) as src:
-        window = from_bounds(*area.bounds, transform=src.transform).round_offsets()
-        window = window.round_lengths()
-        years = src.read(1, window=window, boundless=True, fill_value=0)
-        transform = src.window_transform(window)
+    return f"{HANSEN_BASE}/Hansen_GFC-2023-v1.11_lossyear_{tile}.tif"
+
+
+def read_loss_years(area: BaseGeometry, src: Any) -> dict[str, float]:
+    """Hansen loss hectares by band inside the screened area, read at 30 m from open ``src``."""
+    from rasterio.features import geometry_mask
+
+    window = covering_window(area.bounds, src.transform)
+    years = src.read(1, window=window, boundless=True, fill_value=0)
+    transform = src.window_transform(window)
     inside = geometry_mask([mapping(area)], out_shape=years.shape, transform=transform, invert=True)
     if not inside.any():  # a sliver that holds no pixel centre
         inside = geometry_mask(
@@ -161,12 +187,23 @@ def read_loss_years(area: BaseGeometry, site: Site) -> dict[str, float]:
             invert=True,
             all_touched=True,
         )
-    return loss_hectares(years, inside, pixel_hectares(area.centroid.y))
+    loss = loss_hectares(years, inside, pixel_hectares(area.centroid.y))
+    return cap_to_area(loss, plot_area_ha(area))
+
+
+def cap_to_area(loss: dict[str, float], area_ha: float | None) -> dict[str, float]:
+    """Scale the loss bands down if whole touched pixels add up to more than the plot."""
+    total = sum(loss.values())
+    if area_ha is None or total <= area_ha or total == 0:
+        return loss
+    return {band: round(ha * area_ha / total, 2) for band, ha in loss.items()}
 
 
 def classify(season: int, clear_look: bool, loss: dict[str, float]) -> str:
     """The plot's status from its first 2020 alert season (-1 if none) and what followed."""
     if season < 0:
+        if loss.get("2020", 0.0) + loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
+            return LOSS_NO_RADAR
         return NO_CHANGE
     if loss.get("2021", 0.0) > 0:
         return CHECK
@@ -239,19 +276,30 @@ def screen(plots: list[Plot], sites: dict[str, Site]) -> list[dict]:
     for plot, site in placed:
         if site is not None:
             by_site.setdefault(site.name, []).append(plot)
+    import rasterio
+
+    from understory_core.public_coherence import _vsicurl
+
     rows: dict[str, dict] = {}
     for name, members in by_site.items():
         site = sites[name]
         data = site_signals(site)
-        if "status" in data:
-            raise RuntimeError(f"{name}: {data['status']}")
+        if "status" in data:  # list the tile's plots with the reason, screen the rest
+            for plot in members:
+                rows[plot.plot_id] = {
+                    **sheet(plot, site, None, None),
+                    "status": UNREADABLE,
+                    "reason": data["status"],
+                }
+            continue
         forest = data["forest"]
         first = np.where(forest, first_flag_season(data["signals"], forest), -1)
         wait = months_to_clear(first, site_cloud(site)["clear"])
-        for plot in members:
-            area = footprint(plot.geometry, site)
-            facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
-            rows[plot.plot_id] = sheet(plot, site, facts, read_loss_years(area, site))
+        with rasterio.open(_vsicurl(hansen_url(site))) as src:
+            for plot in members:
+                area = footprint(plot.geometry, site)
+                facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
+                rows[plot.plot_id] = sheet(plot, site, facts, read_loss_years(area, src))
     return [rows.get(p.plot_id) or sheet(p, None, None, None) for p, _ in placed]
 
 
@@ -272,11 +320,14 @@ def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
         "Sentinel-2 cloud-free looks. Statuses are a second opinion for a reviewer, not a "
         "compliance decision.",
         "",
-        "| Plot | Status | Hansen loss after 2020 |",
-        "|---|---|---|",
+        "| Plot | Status | Hansen loss 2020 ha | Hansen loss after 2020 |",
+        "|---|---|---|---|",
     ]
     for r in rows:
-        lines.append(f"| {r['plot']} | {r['status']} | {_cell(r.get('Hansen loss after 2020'))} |")
+        loss = r.get("Hansen loss ha")
+        in_2020 = _cell(loss["2020"] if loss else None)
+        after = _cell(r.get("Hansen loss after 2020"))
+        lines.append(f"| {r['plot']} | {r['status']} | {in_2020} | {after} |")
     for r in rows:
         lines += ["", f"## Plot {r['plot']}", ""]
         for key, value in r.items():

@@ -26,14 +26,28 @@ which patches the watch actually sees before anyone builds on it.
 
 ## What was measured
 
-At each of the twelve study tiles (1° each), the cells Hansen marks as
-cleared in 2020 were grouped into patches of touching cells (eight-way) on
-the ~90 m GSSIC grid. A cell is about 0.8 ha in the tropics, so a 20-cell
-patch is about 16 ha. For each patch, the note records its size, the
-distance from its nearest cell to loss recorded in 2001–2019, and the
-earliest season in which the cleaned 2020 watch (whitepaper section 4.19,
-1 % yearly false-alarm budget) flagged any of its cells. A patch counts as
-found if at least one of its cells was flagged.
+At each of the twelve study tiles (1° each), the cells where Hansen's 2020
+loss dominates (in forest of 2000) were grouped into patches of touching
+cells (eight-way) on the ~90 m GSSIC grid. A cell is about 0.8 ha in the
+tropics, so a 20-cell patch is about 16 ha. Patches are built from the
+whole clearing, so a clearing that crosses a strip of earlier loss or
+radar no-data stays one patch. Detection is then measured only on the
+patch's watched cells: those with at least 70 % canopy in 2000, no more
+than 5 % of the cell lost in 2001–2019, and radar data in every season.
+Every large patch at every tile has watched cells.
+
+For each patch the note records its size, the distance from its nearest
+cell to loss recorded in 2001–2019, how many of its watched cells the
+cleaned 2020 watch (whitepaper section 4.19, 1 % yearly false-alarm
+budget) flagged, and the earliest season it flagged any of them. A patch
+counts as found if at least one watched cell was flagged.
+
+A big patch has more cells, so it gets more chances to be found even if
+each cell is equally likely to be flagged. To separate a real size effect
+from that, the note also gives two checks: the share of a size band's
+watched cells that were flagged, and the share of large patches that
+would be found if each cell were flagged independently at the site's
+overall rate.
 
 Results are reported per site and per band only. The output holds no
 coordinates and no list of patches.
@@ -41,75 +55,90 @@ coordinates and no list of patches.
 ## Results
 
 <!-- patch-table:start -->
-| Site | 2020 patches | 20+ cell patches | Their share of 2020 clearing | Found: 1 cell | Found: 5-19 cells | Found: 20+ cells | Found 20+ first seen in spring / summer / fall |
-|---|---|---|---|---|---|---|---|
-| Petén, Guatemala | 2,739 | 126 | 64 % | 10 % | 35 % | 44 % | 46 % / 38 % / 16 % |
-| Mosquitia, Honduras | 2,409 | 82 | 33 % | 9.3 % | 63 % | 96 % | 53 % / 41 % / 6.3 % |
-| Pará, Brazil | 1,108 | 86 | 88 % | 7.6 % | 45 % | 79 % | 41 % / 34 % / 25 % |
-| Chiquitania, Bolivia | 1,062 | 105 | 67 % | 25 % | 68 % | 87 % | 40 % / 43 % / 18 % |
-| Riau, Indonesia | 1,158 | 48 | 77 % | 16 % | 41 % | 58 % | 64 % / 21 % / 14 % |
-| Central Kalimantan, Indonesia | 1,429 | 33 | 57 % | 18 % | 57 % | 76 % | 72 % / 20 % / 8.0 % |
-| Congo basin, DRC | 1,225 | 1 | 1.1 % | 52 % | 100 % | 100 % | – |
-| Oregon, USA | 848 | 162 | 70 % | 19 % | 72 % | 95 % | 47 % / 32 % / 20 % |
-| Virginia, USA | 948 | 106 | 56 % | 14 % | 82 % | 98 % | 53 % / 34 % / 13 % |
-| Georgia, USA | 1,128 | 61 | 37 % | 11 % | 49 % | 82 % | 38 % / 32 % / 30 % |
-| Alberta, Canada | 420 | 142 | 88 % | 9.8 % | 53 % | 94 % | 59 % / 24 % / 17 % |
-| Boreal Sweden | 1,900 | 104 | 33 % | 5.0 % | 41 % | 75 % | 62 % / 22 % / 17 % |
+| Site | 2020 patches | 20+ cell patches | Their share of 2020 clearing | 20+ found | 20+ found if cells were independent | Cells flagged: 1-cell patches | Cells flagged: 20+ patches | Found 20+ first seen in spring / summer / fall |
+|---|---|---|---|---|---|---|---|---|
+| Petén, Guatemala | 2,859 | 138 | 65 % | 49 % | 94 % | 9.3 % | 7.1 % | 49 % / 37 % / 15 % |
+| Mosquitia, Honduras | 2,606 | 90 | 33 % | 94 % | 100 % | 8.8 % | 34 % | 53 % / 41 % / 5.9 % |
+| Pará, Brazil | 1,199 | 87 | 88 % | 78 % | 100 % | 7.0 % | 29 % | 41 % / 34 % / 25 % |
+| Chiquitania, Bolivia | 1,117 | 113 | 68 % | 87 % | 100 % | 21 % | 58 % | 38 % / 43 % / 19 % |
+| Riau, Indonesia | 1,284 | 56 | 77 % | 59 % | 98 % | 15 % | 11 % | 58 % / 18 % / 24 % |
+| Central Kalimantan, Indonesia | 1,566 | 39 | 56 % | 79 % | 100 % | 17 % | 66 % | 71 % / 23 % / 6.5 % |
+| Congo basin, DRC | 1,498 | 1 | 1.0 % | 100 % | 100 % | 51 % | 59 % | – |
+| Oregon, USA | 853 | 171 | 71 % | 95 % | 100 % | 16 % | 42 % | 49 % / 31 % / 20 % |
+| Virginia, USA | 958 | 114 | 58 % | 98 % | 100 % | 14 % | 57 % | 54 % / 34 % / 12 % |
+| Georgia, USA | 1,184 | 76 | 41 % | 79 % | 100 % | 10 % | 27 % | 42 % / 32 % / 27 % |
+| Alberta, Canada | 406 | 144 | 89 % | 94 % | 100 % | 10 % | 39 % | 59 % / 24 % / 17 % |
+| Boreal Sweden | 1,951 | 112 | 34 % | 75 % | 100 % | 4.5 % | 32 % | 57 % / 24 % / 19 % |
 <!-- patch-table:end -->
 
 Seasons are shown only where at least 10 large patches were found.
 
 ## What the results show
 
-**Large patches are found; small ones mostly are not.** At every site with
-at least 10 large patches, the watch finds 20+ cell patches at least twice
-as often as single cells, as predicted. Patches of 20 or more cells hold
-33–88 % of 2020 clearing at eleven sites (the Congo basin, where clearing
-is small and scattered, is the exception at 1.1 %). So a watch that finds
-large patches covers most of the cleared area, but it says little about
-the small clearings that make up most patches by count.
+**Size matters per cell, not only by count, at nine of the twelve tiles.**
+At those nine, a cell inside a 20+ cell patch is flagged 2.6–6.9 times as
+often as a lone cleared cell (for example 29 % against 7.0 % at Pará and
+34 % against 8.8 % at Mosquitia). Large patches hold 33–89 % of 2020
+clearing at eleven tiles (the Congo basin, where clearing is small and
+scattered, is the exception at 1.0 %), and the watch finds 75 % or more
+of them at nine tiles.
 
-**Petén is the weak case.** Petén has the most 2020 patches of any tile
-(2,739) and 126 large ones holding 64 % of its 2020 clearing, but the watch
-finds only 44 % of those large patches, the lowest of all twelve sites.
-At Mosquitia, the other Central American tile, it finds 96 %. Section 4.10 had
-already shown that a year-end view undercounts the two Central American
-tiles; this note shows the gap at Petén sits in large patches too, not only
-in small ones. Why is open: candidates are clearing done in the dry season
-before the radar's spring window, and the tile's mix of forest types. That
-is a question for the next study, not a result.
+**Detection comes in whole patches.** At every tile, fewer large patches
+are found than independent cells would give (for example 78 % against
+nearly 100 % at Pará). The watch tends to flag many cells of a clearing
+or none of them. That is what a patch-level signal should do, and it
+means a missed large patch is usually missed outright, not partly seen.
 
-**Distance to earlier loss could not be tested.** Of 1,056 large patches
-across all twelve tiles, 1,019 (96.5 %) come within 2 cells (~180 m) of
-loss recorded in 2001–2019, 37 lie 3–10 cells away, and none lies more
-than 10 cells away. The prediction that remote large patches are found as
-often as near ones could not be scored at Petén or Mosquitia, because fewer
-than five large patches there lie away from earlier loss. Part of this is
+**Petén is the weak case, and the reason is per cell.** Petén has 138
+large patches holding 65 % of its 2020 clearing, but the watch finds only
+49 % of them, against 94 % at Mosquitia, the other Central American tile.
+The per-cell check shows why it is not a counting effect: a cell inside a
+large Petén patch is flagged 7.1 % of the time, slightly less than a lone
+cleared cell (9.3 %). Riau shows the same reversal (11 % against 15 %).
+At these two tiles, large clearings look no different to the radar than
+small ones. Why is open: candidates are clearing done in the dry season
+before the radar's spring window, burning that leaves standing stems, and
+the tiles' mix of forest types. That is the question for the next study,
+not a result.
+
+**Distance to earlier loss could not be tested.** Of 1,141 large patches
+across all twelve tiles, 1,104 (96.8 %) come within 2 cells (~180 m) of
+loss recorded in 2001–2019, 37 lie more than 2 and up to 10 cells away,
+and none lies more than 10 cells away. The prediction about remote
+patches could not be scored at Petén or Mosquitia, because fewer than
+five large patches there lie away from earlier loss. Part of this is
 geometry: a large patch has a long edge, so its nearest cell is close to
-something. At 90 m and one year, remoteness from earlier loss does not
+something. At 90 m and one year, distance to earlier loss does not
 separate patches.
 
 **Timing: spring, not summer.** The prediction that most found large
 patches in Petén and Mosquitia would first be flagged in summer failed at
-both: spring came first (46 % at Petén, 53 % at Mosquitia), summer second.
+both: spring came first (49 % at Petén, 53 % at Mosquitia), summer second.
 Section 4.8 found Central American clearings most visible in June–August
 cell by cell; a patch is flagged as soon as any of its cells is, which
 favours the earlier season. For a researcher, the useful fact is that the
-watch dates most large patches to a three-month window, which a yearly loss
-map cannot.
+watch dates most large patches it finds to a three-month window, which a
+yearly loss map cannot.
+
+**The committed size prediction says less than it seems.** Prediction (a),
+that large patches are found at least twice as often as single cells,
+held at all eleven testable tiles, including Petén. A code review after
+the run pointed out that the any-cell rule makes this close to certain,
+so it is kept as committed but not used as evidence. The per-cell check
+above is the result to rely on.
 
 ## What this means for patch-based studies
 
-- The watch finds 75 % or more of large patches at nine of the twelve
-  tiles; Riau (58 %) and Petén (44 %) are lower, and the Congo basin has a
-  single large patch. Small-patch counts from radar alone would be biased
-  low everywhere, and large-patch counts would be biased low at Petén.
+- Patch size from radar is usable for large clearings at nine of the
+  twelve tiles, where a cell in a large clearing is flagged 2.6–6.9 times
+  as often as a lone cell. At Petén and Riau it is not: large-patch
+  counts from radar would be biased low there.
 - A season date within the year is available for most large patches the
-  watch finds. That is new information relative to a yearly map, and it is
-  the measure a timing feature would use.
-- Distance to earlier loss, at this grid and over one year, does not split
-  patches into near and remote groups, so it should not be used as a
-  stand-in for remoteness without a finer grid or a longer record.
+  watch finds. That is new information relative to a yearly map, and it
+  is the measure a timing feature would use.
+- Distance to earlier loss, at this grid and over one year, does not
+  split patches into near and remote groups, so it should not stand in
+  for remoteness without a finer grid or a longer record.
 
 ## Use and limits
 
@@ -117,15 +146,20 @@ map cannot.
   evidence that a clearing was illicit, and nothing here identifies who
   cleared any place. No protected-area boundaries were used, so the note
   says nothing about loss inside reserves.
-- Patches are built from cells where Hansen's 2020 loss dominates and the
-  2000 canopy was at least 70 %, with no more than 5 % of the cell lost in
-  2001–2019. Clearing in already broken forest is left out.
+- Patches are built from cells where Hansen's 2020 loss dominates in
+  forest of 2000; detection is measured on their watched cells only (at
+  least 70 % canopy in 2000, no more than 5 % lost in 2001–2019, radar
+  data in every season).
 - On a 90 m grid, neighbouring clearings can merge into one patch and a
   thin clearing can break into several; patch counts are grid-dependent.
-- Large patch counts are small at some sites (33 at Central Kalimantan, 1 at
-  the Congo basin), so their shares move a lot with a few patches.
-- One year (2020) and one watch setting. The pre-registered prediction and
-  its outcome are in `results/public-coherence/clearing-patches.json`.
+- Large patch counts are small at some sites (39 at Central Kalimantan, 1
+  at the Congo basin), so their shares move a lot with a few patches.
+- One year (2020) and one watch setting. The pre-registered prediction,
+  its outcome and the check added after review are in
+  `results/public-coherence/clearing-patches.json`.
+- A first version of this note (merged as #126) built patches only from
+  watched cells and called the size prediction strong evidence; a code
+  review found both problems, and this version fixes them.
 
 ## Reproduce
 
