@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,7 +39,9 @@ import numpy as np
 from shapely.geometry import Point, box, mapping, shape
 from shapely.geometry.base import BaseGeometry
 
-from understory_core.public_coherence import Site
+from understory_core.public_coherence import TILE_PX, Site
+
+logger = logging.getLogger(__name__)
 
 NO_CHANGE = "no change seen in 2020"
 CHANGE = "change seen in 2020"
@@ -77,11 +80,35 @@ def read_plots(path: Path) -> list[Plot]:
         props = feature.get("properties") or {}
         given = [props.get("id"), props.get("plot_id"), feature.get("id")]
         plot_id = next((str(v) for v in given if v not in (None, "")), f"feature-{i}")
-        plots.append(Plot(plot_id, shape(geometry)))
+        plots.append(Plot(plot_id, _repaired(shape(geometry), i)))
     ids = [p.plot_id for p in plots]
     if len(set(ids)) != len(ids):
         raise ValueError("plot ids must be unique")
     return plots
+
+
+def _repaired(geometry: BaseGeometry, index: int) -> BaseGeometry:
+    """A valid geometry: hand-drawn rings that cross themselves are repaired.
+
+    A bow-tie ring's signed lobes cancel, so its area reads as 0 and every
+    loss band would be scaled away. ``make_valid`` splits it into its real
+    parts; a ring that collapses to a line or nothing is refused, by feature.
+    """
+    if geometry.is_valid:
+        return geometry
+    from shapely import make_valid
+    from shapely.geometry import MultiPolygon, Polygon
+
+    fixed = make_valid(geometry)
+    parts = [g for g in getattr(fixed, "geoms", [fixed]) if isinstance(g, Polygon | MultiPolygon)]
+    polygons = [p for g in parts for p in (g.geoms if isinstance(g, MultiPolygon) else [g])]
+    polygons = [p for p in polygons if not p.is_empty and p.area > 0]
+    if not polygons:
+        raise ValueError(f"feature {index}: the polygon encloses no area once repaired")
+    logger.warning(
+        "feature %d: self-intersecting polygon repaired into %d part(s)", index, len(polygons)
+    )
+    return polygons[0] if len(polygons) == 1 else MultiPolygon(polygons)
 
 
 def plot_area_ha(geometry: BaseGeometry) -> float | None:
@@ -107,7 +134,9 @@ def plot_area_ha(geometry: BaseGeometry) -> float | None:
 def site_for(geometry: BaseGeometry, sites: dict[str, Site]) -> Site | None:
     """The study tile that holds the whole plot, if any."""
     for site in sites.values():
-        if box(*site.bounds).contains(geometry):
+        tile = box(*site.bounds)
+        # A point on a tile edge is still on the tile; contains() excludes it.
+        if tile.covers(geometry) if isinstance(geometry, Point) else tile.contains(geometry):
             return site
     return None
 
@@ -117,8 +146,9 @@ def footprint(geometry: BaseGeometry, site: Site) -> BaseGeometry:
     if not isinstance(geometry, Point):
         return geometry
     step = site.transform.a
-    col = int((geometry.x - site.lon_left) / step)
-    row = int((site.lat_top - geometry.y) / step)
+    last = TILE_PX - 1  # a point on the east or south edge maps to the last cell
+    col = min(int((geometry.x - site.lon_left) / step), last)
+    row = min(int((site.lat_top - geometry.y) / step), last)
     west = site.lon_left + col * step
     north = site.lat_top - row * step
     return box(west, north - step, west + step, north)
@@ -195,7 +225,8 @@ def read_loss_years(area: BaseGeometry, src: Any) -> dict[str, float]:
 def cap_to_area(loss: dict[str, float], area_ha: float | None) -> dict[str, float]:
     """Scale the loss bands down if whole touched pixels add up to more than the plot."""
     total = sum(loss.values())
-    if area_ha is None or total <= area_ha or total == 0:
+    # An area of 0 says the geometry is degenerate, not that nothing was lost.
+    if area_ha is None or area_ha <= 0 or total <= area_ha or total == 0:
         return loss
     return {band: round(ha * area_ha / total, 2) for band, ha in loss.items()}
 
@@ -284,25 +315,38 @@ def screen(plots: list[Plot], sites: dict[str, Site]) -> list[dict]:
     from understory_core.public_coherence import _vsicurl
 
     rows: dict[str, dict] = {}
+
+    def unreadable(members: list[Plot], site: Site, reason: str) -> None:
+        for plot in members:
+            rows[plot.plot_id] = {
+                **sheet(plot, site, None, None),
+                "status": UNREADABLE,
+                "reason": reason,
+            }
+
     for name, members in by_site.items():
         site = sites[name]
         data = site_signals(site)
         if "status" in data:  # list the tile's plots with the reason, screen the rest
-            for plot in members:
-                rows[plot.plot_id] = {
-                    **sheet(plot, site, None, None),
-                    "status": UNREADABLE,
-                    "reason": data["status"],
-                }
+            unreadable(members, site, data["status"])
             continue
         forest = data["forest"]
         first = np.where(forest, first_flag_season(data["signals"], forest), -1)
-        wait = months_to_clear(first, site_cloud(site)["clear"])
-        with rasterio.open(_vsicurl(hansen_url(site))) as src:
-            for plot in members:
-                area = footprint(plot.geometry, site)
-                facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
-                rows[plot.plot_id] = sheet(plot, site, facts, read_loss_years(area, src))
+        # One tile's cloud record or loss map failing to load must not lose
+        # every other tile's plots: mark this tile's plots and carry on.
+        try:
+            wait = months_to_clear(first, site_cloud(site)["clear"])
+            with rasterio.open(_vsicurl(hansen_url(site))) as src:
+                screened = {}
+                for plot in members:
+                    area = footprint(plot.geometry, site)
+                    facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
+                    screened[plot.plot_id] = sheet(plot, site, facts, read_loss_years(area, src))
+        except Exception as error:  # network, HTTP or raster read failures
+            logger.warning("%s: tile could not be read: %s", name, error)
+            unreadable(members, site, f"{type(error).__name__}: {error}")
+            continue
+        rows.update(screened)
     return [rows.get(p.plot_id) or sheet(p, None, None, None) for p, _ in placed]
 
 
@@ -312,6 +356,11 @@ def _cell(value: Any) -> str:
     if isinstance(value, bool):
         return "yes" if value else "no"
     return str(value)
+
+
+def _md(value: Any) -> str:
+    """Text from the buyer's file made safe for one Markdown table cell or line."""
+    return " ".join(str(value).replace("|", "\\|").split())
 
 
 def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
@@ -330,15 +379,15 @@ def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
         loss = r.get("Hansen loss ha")
         in_2020 = _cell(loss["2020"] if loss else None)
         after = _cell(r.get("Hansen loss after 2020"))
-        lines.append(f"| {r['plot']} | {r['status']} | {in_2020} | {after} |")
+        lines.append(f"| {_md(r['plot'])} | {r['status']} | {in_2020} | {after} |")
     for r in rows:
-        lines += ["", f"## Plot {r['plot']}", ""]
+        lines += ["", f"## Plot {_md(r['plot'])}", ""]
         for key, value in r.items():
             if key == "plot":
                 continue
             if key == "Hansen loss ha":
                 value = ", ".join(f"{band}: {ha} ha" for band, ha in value.items())
-            lines.append(f"- **{key}:** {_cell(value)}")
+            lines.append(f"- **{key}:** {_md(_cell(value))}")
     lines += ["", "## Sources", ""]
     for source in sources.values():
         parts = [source.get("name", ""), source.get("citation", ""), source.get("url", "")]
@@ -379,8 +428,9 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "Loss map only",
         "#3f6f95",
         (NO_FOREST,),
-        "The radar does not watch this ground (under 70 % canopy in 2000, or cleared before "
-        "2020). The loss map shows no loss in 2020 or later; rely on it and your usual checks.",
+        "The radar does not watch this ground (under 70 % canopy in 2000, cleared before "
+        "2020, or no radar data here). The loss map shows no loss in 2020 or later; rely on "
+        "it and your usual checks.",
     ),
     (
         "Not screened",
@@ -406,7 +456,9 @@ def step_for(row: dict[str, Any]) -> str:
 
 def natural_key(value: Any) -> list[Any]:
     """Sort key that puts feature-2 before feature-10."""
-    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", str(value))]
+    # The split keeps the digit runs at odd positions; isdigit() would also
+    # accept characters like "²" that int() refuses.
+    return [int(part) if i % 2 else part for i, part in enumerate(re.split(r"(\d+)", str(value)))]
 
 
 def group_of(status: str) -> int:
@@ -563,6 +615,7 @@ def write_csv(rows: list[dict], path: Path) -> None:
     columns = [
         "plot",
         "status",
+        "reason",
         "site",
         "geometry",
         "area ha",
@@ -572,6 +625,7 @@ def write_csv(rows: list[dict], path: Path) -> None:
         "first 2020 alert",
         "clear Sentinel-2 look by 31 December 2020",
         *(f"Hansen loss {band} ha" for band in LOSS_BANDS),
+        "Hansen loss after 2020",
     ]
     with Path(path).open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=columns)

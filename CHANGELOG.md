@@ -7,6 +7,19 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Plot screener and pilot report: review fixes.** A self-intersecting
+  (bow-tie) plot ring is repaired instead of reading as 0 ha, which used to
+  scale its Hansen loss to nothing; a ring that encloses no area is refused
+  by feature number. One study tile whose cloud record or loss map fails to
+  load now marks only its own plots unreadable, with the reason, instead
+  of stopping the screen. A point plot on a tile edge is screened. Plot ids
+  with a superscript no longer crash the HTML report, and a "|" in an id
+  no longer breaks the Markdown table. The CSV gains the reason and later
+  loss columns, and the "Loss map only" step names missing radar data as a
+  cause. Shares from 99.5 % up to (not including) 100 % now print as
+  ">99 %"; four cells of the clearing-patch table change from "100 %" to
+  ">99 %" (modelled independent-cell rates), no measured result changes.
+
 - **Detection and plot evidence: review fixes (method 0.1.12).** The
   scene guard's fraction now counts only the pixels a pass scored (with a
   whole-area fallback for thinly scored passes). Masked pixels bridged

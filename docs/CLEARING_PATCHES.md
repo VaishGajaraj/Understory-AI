@@ -58,17 +58,17 @@ coordinates and no list of patches.
 | Site | 2020 patches | 20+ cell patches | Their share of 2020 clearing | 20+ found | 20+ found if cells were independent | Cells flagged: 1-cell patches | Cells flagged: 20+ patches | Found 20+ first seen in spring / summer / fall |
 |---|---|---|---|---|---|---|---|---|
 | Petén, Guatemala | 2,859 | 138 | 65 % | 49 % | 94 % | 9.3 % | 7.1 % | 49 % / 37 % / 15 % |
-| Mosquitia, Honduras | 2,606 | 90 | 33 % | 94 % | 100 % | 8.8 % | 34 % | 53 % / 41 % / 5.9 % |
-| Pará, Brazil | 1,199 | 87 | 88 % | 78 % | 100 % | 7.0 % | 29 % | 41 % / 34 % / 25 % |
+| Mosquitia, Honduras | 2,606 | 90 | 33 % | 94 % | >99 % | 8.8 % | 34 % | 53 % / 41 % / 5.9 % |
+| Pará, Brazil | 1,199 | 87 | 88 % | 78 % | >99 % | 7.0 % | 29 % | 41 % / 34 % / 25 % |
 | Chiquitania, Bolivia | 1,117 | 113 | 68 % | 87 % | 100 % | 21 % | 58 % | 38 % / 43 % / 19 % |
 | Riau, Indonesia | 1,284 | 56 | 77 % | 59 % | 98 % | 15 % | 11 % | 58 % / 18 % / 24 % |
 | Central Kalimantan, Indonesia | 1,566 | 39 | 56 % | 79 % | 100 % | 17 % | 66 % | 71 % / 23 % / 6.5 % |
 | Congo basin, DRC | 1,498 | 1 | 1.0 % | 100 % | 100 % | 51 % | 59 % | – |
 | Oregon, USA | 853 | 171 | 71 % | 95 % | 100 % | 16 % | 42 % | 49 % / 31 % / 20 % |
 | Virginia, USA | 958 | 114 | 58 % | 98 % | 100 % | 14 % | 57 % | 54 % / 34 % / 12 % |
-| Georgia, USA | 1,184 | 76 | 41 % | 79 % | 100 % | 10 % | 27 % | 42 % / 32 % / 27 % |
+| Georgia, USA | 1,184 | 76 | 41 % | 79 % | >99 % | 10 % | 27 % | 42 % / 32 % / 27 % |
 | Alberta, Canada | 406 | 144 | 89 % | 94 % | 100 % | 10 % | 39 % | 59 % / 24 % / 17 % |
-| Boreal Sweden | 1,951 | 112 | 34 % | 75 % | 100 % | 4.5 % | 32 % | 57 % / 24 % / 19 % |
+| Boreal Sweden | 1,951 | 112 | 34 % | 75 % | >99 % | 4.5 % | 32 % | 57 % / 24 % / 19 % |
 <!-- patch-table:end -->
 
 Seasons are shown only where at least 10 large patches were found.

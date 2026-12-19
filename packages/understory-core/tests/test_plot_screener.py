@@ -304,3 +304,100 @@ def test_report_words_match_the_viewer():
         for status in statuses:
             assert f"'{status}'" in flat
     assert UNWATCHED_LOSS_STEP in flat
+
+
+def test_a_bow_tie_polygon_is_repaired_not_screened_as_zero_area(tmp_path):
+    ring = [[-55.5, -7.5], [-55.49, -7.49], [-55.49, -7.5], [-55.5, -7.49], [-55.5, -7.5]]
+    path = _write(
+        tmp_path,
+        [
+            {
+                "type": "Feature",
+                "properties": {"id": "bow"},
+                "geometry": {"type": "Polygon", "coordinates": [ring]},
+            }
+        ],
+    )
+    (plot,) = read_plots(path)
+    assert plot.geometry.is_valid
+    area = plot_area_ha(plot.geometry)
+    assert area is not None and area > 0
+    # Loss must never be scaled to zero by a degenerate area.
+    loss = {**NO_LOSS, "2021": 1.62}
+    assert cap_to_area(loss, 0.0) == loss
+
+
+def test_a_ring_that_encloses_nothing_is_refused(tmp_path):
+    flat = [[-55.5, -7.5], [-55.4, -7.5], [-55.5, -7.5], [-55.5, -7.5]]
+    path = _write(
+        tmp_path,
+        [
+            {
+                "type": "Feature",
+                "properties": {},
+                "geometry": {"type": "Polygon", "coordinates": [flat]},
+            }
+        ],
+    )
+    with pytest.raises(ValueError, match="feature 1"):
+        read_plots(path)
+
+
+def test_a_point_on_the_tile_edge_is_screened_on_the_last_cell():
+    for point in (Point(-55.0, -7.5), Point(-55.5, -8.0)):
+        assert site_for(point, {"p": PARA}) is PARA
+        mask = plot_cells(footprint(point, PARA), PARA, (1200, 1200))
+        assert mask.sum() == 1
+
+
+def test_natural_key_takes_superscripts_as_text():
+    assert natural_key("lot²") == ["lot²"]
+    assert sorted(["a10", "a2", "a1²"], key=natural_key) == ["a1²", "a2", "a10"]
+
+
+def test_markdown_keeps_a_pipe_in_a_plot_id_inside_its_cell():
+    row = sheet(Plot("farm|12", Point(0.0, 0.0)), None, None, None)
+    text = render_sheets([row], {})
+    table_row = next(line for line in text.splitlines() if line.startswith("| farm"))
+    assert table_row.count(" | ") == 3
+
+
+def test_csv_carries_the_reason_and_later_loss(tmp_path):
+    row = {
+        **sheet(Plot("p1", Point(-55.5, -7.5)), PARA, None, None),
+        "status": "study tile could not be read",
+        "reason": "no-coherence-fall",
+    }
+    path = tmp_path / "plots.csv"
+    write_csv([row], path)
+    header, values = path.read_text().splitlines()[:2]
+    assert "reason" in header and "Hansen loss after 2020" in header
+    assert "no-coherence-fall" in values
+
+
+def test_one_tile_failing_to_load_keeps_the_other_plots(monkeypatch):
+    import understory_core.plot_screener as screener
+    import understory_core.s2_cloud as s2_cloud
+    import understory_core.two_signal_sequential as two_signal
+    from understory_core.plot_screener import UNREADABLE, screen
+
+    forest = np.zeros((1200, 1200), bool)
+    monkeypatch.setattr(
+        two_signal, "site_signals", lambda site: {"forest": forest, "signals": None}
+    )
+    monkeypatch.setattr(
+        "understory_core.confirm_watch.first_flag_season",
+        lambda signals, forest: np.full(forest.shape, -1),
+    )
+
+    def no_cloud(site):
+        raise OSError("cloud record unavailable")
+
+    monkeypatch.setattr(s2_cloud, "site_cloud", no_cloud)
+    rows = screen(
+        [Plot("a", Point(-55.5, -7.5)), Plot("far", Point(10.0, 10.0))], {PARA.name: PARA}
+    )
+    by_id = {r["plot"]: r for r in rows}
+    assert by_id["a"]["status"] == UNREADABLE and "cloud record" in by_id["a"]["reason"]
+    assert by_id["far"]["status"] == OUTSIDE
+    assert screener.UNREADABLE == UNREADABLE
