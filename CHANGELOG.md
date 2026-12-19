@@ -10,9 +10,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 - **Plot screener and pilot report: review fixes.** A self-intersecting
   (bow-tie) plot ring is repaired instead of reading as 0 ha, which used to
   scale its Hansen loss to nothing; a ring that encloses no area is refused
-  by feature number. One study tile whose cloud record or loss map fails to
-  load now marks only its own plots unreadable, with the reason, instead
-  of stopping the screen. A point plot on a tile edge is screened. Plot ids
+  by feature number; a repaired outline is marked in every output. One
+  study tile whose data fail to load (radar signals, cloud record or loss
+  map) now marks only its own plots unreadable, with the reason, instead
+  of stopping the screen; a bug still fails loudly. Loss on a plot under
+  about 50 m2 is capped at its unrounded area. Empty CSV cells replace the
+  dash. A point plot on a tile edge is screened. Plot ids
   with a superscript no longer crash the HTML report, and a "|" in an id
   no longer breaks the Markdown table. The CSV gains the reason and later
   loss columns, and the "Loss map only" step names missing radar data as a

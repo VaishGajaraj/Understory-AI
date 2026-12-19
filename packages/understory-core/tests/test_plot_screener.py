@@ -401,3 +401,76 @@ def test_one_tile_failing_to_load_keeps_the_other_plots(monkeypatch):
     assert by_id["a"]["status"] == UNREADABLE and "cloud record" in by_id["a"]["reason"]
     assert by_id["far"]["status"] == OUTSIDE
     assert screener.UNREADABLE == UNREADABLE
+
+
+def test_a_tile_whose_signals_fail_to_load_marks_only_its_plots(monkeypatch):
+    import understory_core.two_signal_sequential as two_signal
+    from understory_core.plot_screener import UNREADABLE, screen
+
+    def timeout(site):
+        raise OSError("read timed out")
+
+    monkeypatch.setattr(two_signal, "site_signals", timeout)
+    rows = screen([Plot("a", Point(-55.5, -7.5))], {PARA.name: PARA})
+    assert rows[0]["status"] == UNREADABLE and "timed out" in rows[0]["reason"]
+
+
+def test_a_bug_in_a_tile_is_not_reported_as_unreadable(monkeypatch):
+    import understory_core.two_signal_sequential as two_signal
+    from understory_core.plot_screener import screen
+
+    def bug(site):
+        raise KeyError("clear")
+
+    monkeypatch.setattr(two_signal, "site_signals", bug)
+    with pytest.raises(KeyError):
+        screen([Plot("a", Point(-55.5, -7.5))], {PARA.name: PARA})
+
+
+def test_a_tiny_plot_caps_its_loss_at_its_unrounded_area():
+    from understory_core.plot_screener import _geodesic_ha
+
+    tiny = box(-55.5, -7.5, -55.49995, -7.49995)  # about 30 m2
+    assert plot_area_ha(tiny) == 0.0
+    raw = _geodesic_ha(tiny)
+    assert raw is not None and 0 < raw < 0.005
+    capped = cap_to_area({**NO_LOSS, "2021": 0.08}, raw)
+    assert sum(capped.values()) <= 0.01
+
+
+def test_a_repaired_outline_is_marked_in_every_output(tmp_path):
+    ring = [[-55.5, -7.5], [-55.49, -7.49], [-55.49, -7.5], [-55.5, -7.49], [-55.5, -7.5]]
+    path = _write(
+        tmp_path,
+        [
+            {
+                "type": "Feature",
+                "properties": {"id": "bow"},
+                "geometry": {"type": "Polygon", "coordinates": [ring]},
+            }
+        ],
+    )
+    (plot,) = read_plots(path)
+    assert plot.repaired
+    row = sheet(plot, None, None, None)
+    assert row["outline repaired"] is True
+    assert "Outline repaired" in render_html([row], {})
+    write_csv([row], tmp_path / "plots.csv")
+    header, values = (tmp_path / "plots.csv").read_text().splitlines()[:2]
+    assert header.endswith("outline repaired") and values.endswith("yes")
+
+
+def test_markdown_escapes_a_backslash_before_a_pipe():
+    row = sheet(Plot("farm\\|12", Point(0.0, 0.0)), None, None, None)
+    table_row = next(
+        line for line in render_sheets([row], {}).splitlines() if line.startswith("| farm")
+    )
+    assert table_row.count(" | ") == 3
+    assert "farm\\\\\\|12" in table_row
+
+
+def test_csv_leaves_missing_values_empty(tmp_path):
+    row = sheet(Plot("far", Point(10.0, 10.0)), None, None, None)
+    write_csv([row], tmp_path / "plots.csv")
+    values = (tmp_path / "plots.csv").read_text().splitlines()[1]
+    assert "–" not in values

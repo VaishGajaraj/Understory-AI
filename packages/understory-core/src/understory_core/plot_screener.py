@@ -65,6 +65,9 @@ class Plot:
 
     plot_id: str
     geometry: BaseGeometry
+    # True when the file's outline crossed itself and was split into valid
+    # parts: the screened shape differs from what the supplier declared.
+    repaired: bool = False
 
 
 def read_plots(path: Path) -> list[Plot]:
@@ -80,7 +83,9 @@ def read_plots(path: Path) -> list[Plot]:
         props = feature.get("properties") or {}
         given = [props.get("id"), props.get("plot_id"), feature.get("id")]
         plot_id = next((str(v) for v in given if v not in (None, "")), f"feature-{i}")
-        plots.append(Plot(plot_id, _repaired(shape(geometry), i)))
+        declared = shape(geometry)
+        fixed = _repaired(declared, i)
+        plots.append(Plot(plot_id, fixed, repaired=fixed is not declared))
     ids = [p.plot_id for p in plots]
     if len(set(ids)) != len(ids):
         raise ValueError("plot ids must be unique")
@@ -112,7 +117,13 @@ def _repaired(geometry: BaseGeometry, index: int) -> BaseGeometry:
 
 
 def plot_area_ha(geometry: BaseGeometry) -> float | None:
-    """Geodesic area of a polygon in hectares; None for a point."""
+    """Geodesic area of a polygon in hectares (2 decimals, for display); None for a point."""
+    raw = _geodesic_ha(geometry)
+    return None if raw is None else round(raw, 2)
+
+
+def _geodesic_ha(geometry: BaseGeometry) -> float | None:
+    """Unrounded geodesic area in hectares; None for a point."""
     if isinstance(geometry, Point):
         return None
     from pyproj import Geod
@@ -128,7 +139,7 @@ def plot_area_ha(geometry: BaseGeometry) -> float | None:
         if isinstance(part, Polygon):
             area, _ = geod.geometry_area_perimeter(orient(part, sign=1.0))
             total += area
-    return round(abs(total) / 1e4, 2)
+    return abs(total) / 1e4
 
 
 def site_for(geometry: BaseGeometry, sites: dict[str, Site]) -> Site | None:
@@ -219,13 +230,15 @@ def read_loss_years(area: BaseGeometry, src: Any) -> dict[str, float]:
             all_touched=True,
         )
     loss = loss_hectares(years, inside, pixel_hectares(area.centroid.y))
-    return cap_to_area(loss, plot_area_ha(area))
+    # The unrounded area: a plot under ~50 m2 rounds to 0.00 ha but must still
+    # cap its loss at its own size.
+    return cap_to_area(loss, _geodesic_ha(area))
 
 
 def cap_to_area(loss: dict[str, float], area_ha: float | None) -> dict[str, float]:
     """Scale the loss bands down if whole touched pixels add up to more than the plot."""
     total = sum(loss.values())
-    # An area of 0 says the geometry is degenerate, not that nothing was lost.
+    # An area of exactly 0 means an empty geometry, not that nothing was lost.
     if area_ha is None or area_ha <= 0 or total <= area_ha or total == 0:
         return loss
     return {band: round(ha * area_ha / total, 2) for band, ha in loss.items()}
@@ -273,6 +286,8 @@ def sheet(plot: Plot, site: Site | None, facts: dict[str, Any] | None, loss: dic
         "area ha": plot_area_ha(plot.geometry),
         "site": site.name if site else None,
     }
+    if plot.repaired:
+        row["outline repaired"] = True
     if site is None or facts is None or loss is None:
         return {**row, "status": OUTSIDE}
     season = facts["season"]
@@ -326,27 +341,32 @@ def screen(plots: list[Plot], sites: dict[str, Site]) -> list[dict]:
 
     for name, members in by_site.items():
         site = sites[name]
-        data = site_signals(site)
-        if "status" in data:  # list the tile's plots with the reason, screen the rest
-            unreadable(members, site, data["status"])
-            continue
-        forest = data["forest"]
-        first = np.where(forest, first_flag_season(data["signals"], forest), -1)
-        # One tile's cloud record or loss map failing to load must not lose
-        # every other tile's plots: mark this tile's plots and carry on.
+        # A tile whose data fail to load (network, HTTP, raster read) marks
+        # only its own plots unreadable; other tiles' plots are still
+        # screened. Only I/O errors are caught, so a bug still fails loudly.
         try:
+            data = site_signals(site)
+            if "status" in data:  # list the tile's plots with the reason
+                unreadable(members, site, data["status"])
+                continue
+            forest = data["forest"]
+            first = np.where(forest, first_flag_season(data["signals"], forest), -1)
             wait = months_to_clear(first, site_cloud(site)["clear"])
-            with rasterio.open(_vsicurl(hansen_url(site))) as src:
-                screened = {}
-                for plot in members:
-                    area = footprint(plot.geometry, site)
-                    facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
-                    screened[plot.plot_id] = sheet(plot, site, facts, read_loss_years(area, src))
-        except Exception as error:  # network, HTTP or raster read failures
+            src = rasterio.open(_vsicurl(hansen_url(site)))
+        except OSError as error:
             logger.warning("%s: tile could not be read: %s", name, error)
             unreadable(members, site, f"{type(error).__name__}: {error}")
             continue
-        rows.update(screened)
+        with src:
+            for plot in members:
+                area = footprint(plot.geometry, site)
+                try:
+                    loss = read_loss_years(area, src)
+                except OSError as error:  # one plot's loss-map read; the rest go on
+                    unreadable([plot], site, f"{type(error).__name__}: {error}")
+                    continue
+                facts = screen_cells(plot_cells(area, site, forest.shape), forest, first, wait)
+                rows[plot.plot_id] = sheet(plot, site, facts, loss)
     return [rows.get(p.plot_id) or sheet(p, None, None, None) for p, _ in placed]
 
 
@@ -359,8 +379,13 @@ def _cell(value: Any) -> str:
 
 
 def _md(value: Any) -> str:
-    """Text from the buyer's file made safe for one Markdown table cell or line."""
-    return " ".join(str(value).replace("|", "\\|").split())
+    """Text from the buyer's file made safe for one Markdown table cell or line.
+
+    Backslashes first, so an id's own backslash cannot un-escape the pipe;
+    line breaks become spaces one for one, so distinct ids stay distinct.
+    """
+    text = str(value).replace("\\", "\\\\").replace("|", "\\|")
+    return text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
 
 
 def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
@@ -512,6 +537,12 @@ def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
             f'</span><div class="status">{e(r["status"])}</div>'
             f'<div class="step">{escape(step)}</div>'
             + (f'<div class="reason">Reason: {e(r["reason"])}</div>' if r.get("reason") else "")
+            + (
+                '<div class="reason">Outline repaired: the ring crossed itself and was '
+                "split into valid parts</div>"
+                if r.get("outline repaired")
+                else ""
+            )
             + f'</td><td>{e(r.get("site"))}</td><td class="num">{shape}</td>'
             f'<td class="num">{cells}</td><td>{e(r.get("first 2020 alert"))}</td>'
             f"<td>{e(r.get('clear Sentinel-2 look by 31 December 2020'))}</td>{loss_cells}</tr>"
@@ -626,16 +657,22 @@ def write_csv(rows: list[dict], path: Path) -> None:
         "clear Sentinel-2 look by 31 December 2020",
         *(f"Hansen loss {band} ha" for band in LOSS_BANDS),
         "Hansen loss after 2020",
+        "outline repaired",
     ]
     with Path(path).open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         for r in rows:
-            flat = {k: _cell(r.get(k)) for k in columns}
+            flat = {k: _csv_cell(r.get(k)) for k in columns}
             for band in LOSS_BANDS:
                 loss = r.get("Hansen loss ha")
-                flat[f"Hansen loss {band} ha"] = _cell(loss[band] if loss else None)
+                flat[f"Hansen loss {band} ha"] = _csv_cell(loss[band] if loss else None)
             writer.writerow(flat)
+
+
+def _csv_cell(value: Any) -> str:
+    """A spreadsheet cell: empty for no value, so a filter on yes/no stays clean."""
+    return "" if value is None else _cell(value)
 
 
 def main(argv: list[str] | None = None) -> int:
