@@ -133,6 +133,9 @@ def site_signals(site: Site) -> dict[str, Any]:
         # for studies that need whole clearings or the distance to earlier loss.
         "cleared-any": masks[CLEARING],
         "prior": prior,
+        # Per-cell share of 30 m pixels Hansen marks lost in 2020, and 2000 tree cover (%).
+        "loss-2020 share": hansen[CLEARING],
+        "treecover2000": hansen["treecover2000"],
     }
 
 

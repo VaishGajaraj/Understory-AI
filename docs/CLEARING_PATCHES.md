@@ -254,6 +254,84 @@ clearings rarely stay bare, they fit clearings that are cut and green up
 again within the year, but the data here cannot say whether that is
 regrowth, crops or something else.
 
+## What did the land look like a year later?
+
+The radar result above says what the watch saw, not what was on the
+ground. ESA WorldCover 2021, a separate 10 m land-cover map made from
+Sentinel-1 and Sentinel-2, gives one public answer for the year after the
+clearing. For each large patch the table takes its watched cells and gives
+the share that WorldCover 2021 maps as tree cover (majority class in each
+90 m cell), the mean share of each cell's 30 m pixels that Hansen marks
+lost in 2020, and the mean Hansen 2000 tree cover. Each pair is the median
+over found and over missed patches (groups under 10 patches shown as "–").
+The last column gives the cell share for all large-patch cells and for
+lone cleared cells.
+
+<!-- cover-table:start -->
+| Site | Large patches found / missed | Tree cover in 2021: found / missed | 2020 loss share: found / missed | 2000 tree cover, %: found / missed | Tree cover in 2021: all large-patch cells / lone cells |
+|---|---|---|---|---|---|
+| Petén, Guatemala | 68 / 70 | 58 % / 99 % | 90 % / 89 % | 94 / 95 | 83 % / 70 % |
+| Mosquitia, Honduras | 85 / 5 | 72 % / – | 91 % / – | 98 / – | 71 % / 75 % |
+| Pará, Brazil | 68 / 19 | 97 % / 100 % | 98 % / 97 % | 100 / 100 | 92 % / 97 % |
+| Chiquitania, Bolivia | 98 / 15 | 38 % / 80 % | 96 % / 96 % | 85 / 86 | 48 % / 76 % |
+| Riau, Indonesia | 33 / 23 | 88 % / 94 % | 98 % / 94 % | 89 / 91 | 86 % / 92 % |
+| Central Kalimantan, Indonesia | 31 / 8 | 72 % / – | 94 % / – | 95 / – | 63 % / 86 % |
+| Congo basin, DRC | 1 / 0 | – / – | – / – | – / – | – / 97 % |
+| Oregon, USA | 162 / 9 | 81 % / – | 94 % / – | 96 / – | 75 % / 89 % |
+| Virginia, USA | 112 / 2 | 57 % / – | 92 % / – | 96 / – | 55 % / 83 % |
+| Georgia, USA | 60 / 16 | 84 % / 98 % | 95 % / 95 % | 91 / 92 | 79 % / 87 % |
+| Alberta, Canada | 135 / 9 | 35 % / – | 92 % / – | 82 / – | 36 % / 65 % |
+| Boreal Sweden | 84 / 28 | 100 % / 100 % | 91 % / 86 % | 86 / 85 | 99 % / 99 % |
+<!-- cover-table:end -->
+
+**Petén's missed large clearings were mapped as tree cover a year
+later.** The median missed large patch at Petén has 99 % of its watched
+cells in WorldCover 2021's tree-cover class, against 58 % for found
+patches. Among these cells, all of which Hansen counts as at least half
+cleared in 2020, the two groups look alike on the other two measures:
+about nine in ten 30 m pixels lost (89 % missed, 90 % found) and closed
+forest in 2000 (95 % and 94 % tree cover).
+
+**Within a tile the split repeats; across tiles the label means
+little.** At the six tiles with at least 10 found and 10 missed large
+patches, missed patches are mapped as tree cover in 2021 at least as
+often as found ones: Petén (99 % against 58 %), Chiquitania (80 % against
+38 %), Georgia (98 % against 84 %), Riau (94 % against 88 %), Pará (100 %
+against 97 %) and Boreal Sweden (100 % in both). But the label keeps
+most cleared cells as tree cover at several tiles, found ones included
+(Pará 97 %, Sweden 100 %), as whitepaper section 4.20 found cell by cell.
+So "tree cover" here sorts finds from misses within a tile; it is weak
+evidence that forest still stands. Petén's large-patch cells are tree
+cover in 2021 more often than Mosquitia's (83 % against 71 %), but Pará,
+Riau and Sweden are higher still.
+
+**Prediction.** Two of the three committed predictions held clearly:
+missed Petén patches are tree cover in 2021 more often than found ones,
+and Petén's large-patch cells more often than Mosquitia's (a
+cell-weighted mean, so the biggest patches count most). The third,
+that missed patches have a lower 2020 loss share, held by about one
+percentage point (89 % against 90 %), too small to count as a
+difference. The comparison only covers cells at least half cleared, so
+it cannot rule out partial clearing in cells below that line.
+
+**What this does and does not say.** WorldCover's tree-cover class
+covers any area dominated by trees with at least 10 % cover, so it does
+not mean the canopy closed again. WorldCover is also built partly from
+Sentinel-1, the radar the watch uses, so it is not an independent check
+on the watch. Two readings fit the Petén result: the cleared ground
+greened up with woody regrowth within the year, or the clearing left
+enough standing trees and slash to look tree-like to both. The data here
+cannot tell those apart, and it does not make Hansen's 2020 loss record
+for these patches any less reliable.
+
+**Why Chiquitania differs from section 4.20.** The whitepaper's cell
+breakdown found Chiquitania the one site where missed loss is less often
+tree cover in 2021. That study counts only cells WorldCover mapped as
+tree cover in 2020 and scores a different watch (a fixed 1 % false-alarm
+rate per site); this one counts every watched cell in large patches and
+the section 4.19 cleaned watch. Chiquitania's result turns on which cells
+are counted, so it should not be read as settled either way.
+
 ## What this means for patch-based studies
 
 - Patch size from radar is usable for large clearings at nine of the
@@ -294,10 +372,12 @@ regrowth, crops or something else.
 uv run understory-clearing-patches --dir results/public-coherence
 uv run understory-clearing-timing --dir results/public-coherence
 uv run understory-radar-contrast --dir results/public-coherence
+uv run understory-patch-cover --dir results/public-coherence
 ```
 
 The runs rewrite `results/public-coherence/clearing-patches.json`,
-`clearing-timing.json`, `radar-contrast.json` and the three tables above;
+`clearing-timing.json`, `radar-contrast.json`, `patch-cover.json` and the
+four tables above;
 each takes `--table-only` to rewrite its table from the last run.
 
 ## Sources
@@ -309,6 +389,8 @@ each takes `--table-only` to rewrite its table from the last run.
   21st-century forest cover change. *Science* 342, 850–853. Global Forest
   Change 2000–2023 v1.11.
   https://doi.org/10.1126/science.1244693
+- Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200.
+  https://doi.org/10.5281/zenodo.7254221
 - Sesnie, S. E., et al. (2017). A spatio-temporal analysis of forest loss
   related to cocaine trafficking in Central America. *Environmental
   Research Letters* 12, 054015. https://doi.org/10.1088/1748-9326/aa6fff

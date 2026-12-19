@@ -1,0 +1,347 @@
+{
+  "large patches": "eight-way patches of 2020-cleared cells with 20+ cells (clearing-patches.json); measures are over each patch's watched cells",
+  "found": "any watched cell flagged by the section 4.19 cleaned watch",
+  "tree cover 2021": "share of watched cells ESA WorldCover 2021 (v200) maps as tree cover, majority class per cell; no-data cells left out",
+  "2020 loss share": "mean share of a cell's 30 m pixels Hansen marks lost in 2020",
+  "2000 tree cover": "mean Hansen 2000 tree cover, %",
+  "medians": "over patches; groups under 10 patches are null",
+  "prediction scoring": "as committed; the gap and a 'too small' flag (under 0.02) were added after review, and (c) is a cell-weighted mean",
+  "cell means": "over cells; groups under 50 cells are null",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "found large patches": 68,
+      "missed large patches": 19,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.9726,
+        "missed patches, median": 1.0,
+        "large-patch cells, mean": 0.9223,
+        "lone cells, mean": 0.9659
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9834,
+        "missed patches, median": 0.9674,
+        "large-patch cells, mean": 0.9849,
+        "lone cells, mean": 0.7614
+      },
+      "2000 tree cover": {
+        "found patches, median": 99.5364,
+        "missed patches, median": 99.6344,
+        "large-patch cells, mean": 99.5189,
+        "lone cells, mean": 97.0448
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "found large patches": 162,
+      "missed large patches": 9,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.8148,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.7515,
+        "lone cells, mean": 0.8909
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9401,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.9358,
+        "lone cells, mean": 0.7423
+      },
+      "2000 tree cover": {
+        "found patches, median": 95.6009,
+        "missed patches, median": null,
+        "large-patch cells, mean": 95.2793,
+        "lone cells, mean": 93.5434
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "found large patches": 112,
+      "missed large patches": 2,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.567,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.5513,
+        "lone cells, mean": 0.8289
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9216,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.9188,
+        "lone cells, mean": 0.7306
+      },
+      "2000 tree cover": {
+        "found patches, median": 96.467,
+        "missed patches, median": null,
+        "large-patch cells, mean": 95.8972,
+        "lone cells, mean": 89.8327
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "found large patches": 33,
+      "missed large patches": 23,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.875,
+        "missed patches, median": 0.9444,
+        "large-patch cells, mean": 0.8629,
+        "lone cells, mean": 0.9171
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9793,
+        "missed patches, median": 0.9361,
+        "large-patch cells, mean": 0.9702,
+        "lone cells, mean": 0.7784
+      },
+      "2000 tree cover": {
+        "found patches, median": 89.0416,
+        "missed patches, median": 91.2267,
+        "large-patch cells, mean": 91.3546,
+        "lone cells, mean": 84.7203
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "found large patches": 31,
+      "missed large patches": 8,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.7222,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.6276,
+        "lone cells, mean": 0.8608
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9439,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.9731,
+        "lone cells, mean": 0.738
+      },
+      "2000 tree cover": {
+        "found patches, median": 94.9012,
+        "missed patches, median": null,
+        "large-patch cells, mean": 96.0117,
+        "lone cells, mean": 90.3532
+      }
+    },
+    {
+      "site": "congo-basin",
+      "found large patches": 1,
+      "missed large patches": 0,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": null,
+        "missed patches, median": null,
+        "large-patch cells, mean": null,
+        "lone cells, mean": 0.9679
+      },
+      "2020 loss share": {
+        "found patches, median": null,
+        "missed patches, median": null,
+        "large-patch cells, mean": null,
+        "lone cells, mean": 0.751
+      },
+      "2000 tree cover": {
+        "found patches, median": null,
+        "missed patches, median": null,
+        "large-patch cells, mean": null,
+        "lone cells, mean": 98.3999
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "found large patches": 98,
+      "missed large patches": 15,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.3808,
+        "missed patches, median": 0.8036,
+        "large-patch cells, mean": 0.4796,
+        "lone cells, mean": 0.7635
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9637,
+        "missed patches, median": 0.958,
+        "large-patch cells, mean": 0.9497,
+        "lone cells, mean": 0.7732
+      },
+      "2000 tree cover": {
+        "found patches, median": 85.0653,
+        "missed patches, median": 86.1797,
+        "large-patch cells, mean": 85.5907,
+        "lone cells, mean": 85.827
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "found large patches": 135,
+      "missed large patches": 9,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.3469,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.3559,
+        "lone cells, mean": 0.6494
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9217,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.9232,
+        "lone cells, mean": 0.7931
+      },
+      "2000 tree cover": {
+        "found patches, median": 82.377,
+        "missed patches, median": null,
+        "large-patch cells, mean": 82.7012,
+        "lone cells, mean": 78.6992
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "found large patches": 84,
+      "missed large patches": 28,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 1.0,
+        "missed patches, median": 1.0,
+        "large-patch cells, mean": 0.9866,
+        "lone cells, mean": 0.9913
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9056,
+        "missed patches, median": 0.8588,
+        "large-patch cells, mean": 0.8931,
+        "lone cells, mean": 0.7111
+      },
+      "2000 tree cover": {
+        "found patches, median": 86.0866,
+        "missed patches, median": 84.9889,
+        "large-patch cells, mean": 85.2721,
+        "lone cells, mean": 82.3458
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "found large patches": 60,
+      "missed large patches": 16,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.8412,
+        "missed patches, median": 0.9808,
+        "large-patch cells, mean": 0.7867,
+        "lone cells, mean": 0.8747
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9494,
+        "missed patches, median": 0.9496,
+        "large-patch cells, mean": 0.9423,
+        "lone cells, mean": 0.7987
+      },
+      "2000 tree cover": {
+        "found patches, median": 91.2873,
+        "missed patches, median": 92.2872,
+        "large-patch cells, mean": 90.8721,
+        "lone cells, mean": 85.103
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "found large patches": 85,
+      "missed large patches": 5,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.72,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.7119,
+        "lone cells, mean": 0.7487
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9139,
+        "missed patches, median": null,
+        "large-patch cells, mean": 0.9129,
+        "lone cells, mean": 0.7172
+      },
+      "2000 tree cover": {
+        "found patches, median": 97.8856,
+        "missed patches, median": null,
+        "large-patch cells, mean": 97.2715,
+        "lone cells, mean": 92.7265
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "found large patches": 68,
+      "missed large patches": 70,
+      "watched cells mapped by WorldCover 2021": 1.0,
+      "tree cover 2021": {
+        "found patches, median": 0.583,
+        "missed patches, median": 0.9853,
+        "large-patch cells, mean": 0.8256,
+        "lone cells, mean": 0.696
+      },
+      "2020 loss share": {
+        "found patches, median": 0.9031,
+        "missed patches, median": 0.8929,
+        "large-patch cells, mean": 0.9057,
+        "lone cells, mean": 0.7341
+      },
+      "2000 tree cover": {
+        "found patches, median": 94.0721,
+        "missed patches, median": 94.9643,
+        "large-patch cells, mean": 95.3368,
+        "lone cells, mean": 90.1937
+      }
+    }
+  ],
+  "prediction": {
+    "(a)": {
+      "held": true,
+      "found": 0.583,
+      "missed": 0.9853,
+      "gap": 0.4023,
+      "too small": false
+    },
+    "(b)": {
+      "held": true,
+      "found": 0.9031,
+      "missed": 0.8929,
+      "gap": 0.0102,
+      "too small": true
+    },
+    "(c)": {
+      "held": true,
+      "Pet\u00e9n": 0.8256,
+      "Mosquitia": 0.7119
+    }
+  },
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "land_cover_2021": {
+      "name": "ESA WorldCover 2021 v200",
+      "citation": "Zanaga et al. 2022, doi:10.5281/zenodo.7254221",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map"
+    }
+  }
+}

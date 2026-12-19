@@ -170,6 +170,7 @@ public-coherence:
 	uv run understory-clearing-patches --dir results/public-coherence
 	uv run understory-clearing-timing --dir results/public-coherence
 	uv run understory-radar-contrast --dir results/public-coherence
+	uv run understory-patch-cover --dir results/public-coherence
 	uv run understory-pilot-report --dir results/public-coherence
 
 paper:
