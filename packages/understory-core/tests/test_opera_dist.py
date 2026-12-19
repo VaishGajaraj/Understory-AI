@@ -178,3 +178,48 @@ def test_catalog_keeps_the_newest_complete_entry_per_tile():
         "S1",
     )
     assert [(n.tile, n.acquired.month) for n, _ in picked] == [("21MXN", 6), ("21MYN", 6)]
+
+
+def test_a_few_confirmed_pixels_do_not_make_a_mostly_first_alert_confirmed():
+    from understory_core.opera_dist import _dominant_status
+
+    # 200 first-detection low-confidence pixels (1) and 3 confirmed high (6).
+    codes = np.array([1] * 200 + [6] * 3)
+    assert _dominant_status(codes) == ("first", "low")
+    # Half or more at confirmed or beyond: confirmed; high needs half high too.
+    assert _dominant_status(np.array([3] * 5 + [1] * 5)) == ("confirmed", "low")
+    assert _dominant_status(np.array([2] * 3 + [6] * 3 + [1] * 2)) == ("provisional", "low")
+    assert _dominant_status(np.array([5] * 3 + [6] * 3 + [1] * 2)) == ("provisional", "high")
+    assert _dominant_status(np.array([8, 8, 7, 1])) == ("finished", "high")
+
+
+def test_a_clip_that_only_touches_the_aoi_leaves_no_alert():
+    from understory_core.opera_dist import _polygon_part
+
+    aoi = box(0, 0, 1, 1)
+    assert _polygon_part(box(1, 0, 2, 1).intersection(aoi)) is None
+    assert _polygon_part(box(0.5, 0, 2, 1).intersection(aoi)) is not None
+    mixed = box(0, 0, 1, 1).union(box(1, 1, 2, 2)).intersection(box(0, 0, 1.0, 1.0))
+    part = _polygon_part(mixed)
+    assert part is not None
+    assert part.area == pytest.approx(1.0)
+
+
+def test_a_clipped_alert_is_size_checked_and_voted_on_inside_the_aoi(tmp_path):
+    status = np.zeros((20, 20), np.uint8)
+    days = np.full((20, 20), -1, np.int16)
+    # Columns 2-6 first-detection high (4), columns 7-11 confirmed high (6).
+    status[2:12, 2:7] = 4
+    status[2:12, 7:12] = 6
+    days[2:12, 2:12] = day(date(2026, 3, 1))
+    raster = read_dist_raster(*write_layers(tmp_path, status, days))
+    policy = AlertPolicy(min_confidence="high", min_stage="first")
+    whole = shape(alert_polygons(raster, policy)[0].geometry)
+    minx, miny, maxx, maxy = whole.bounds
+    west = box(minx, miny, minx + (maxx - minx) * 0.45, maxy)
+    east = box(minx + (maxx - minx) * 0.55, miny, maxx, maxy)
+    assert alert_polygons(raster, policy)[0].stage == "confirmed"  # half are confirmed
+    assert alert_polygons(raster, policy, clip_to=west)[0].stage == "first"
+    assert alert_polygons(raster, policy, clip_to=east)[0].stage == "confirmed"
+    sliver = box(minx, miny, minx + (maxx - minx) * 0.02, maxy)  # about 0.18 ha inside
+    assert alert_polygons(raster, policy, clip_to=sliver) == []

@@ -112,6 +112,10 @@ class AlertPolicy(BaseModel):
     # events even when adjacent: two clearings a season apart are two events.
     date_gap_days: int = Field(default=30, ge=1)
     min_area_ha: float = Field(default=0.5, ge=0)
+    # An alert polygon takes the most advanced stage (and high confidence) only
+    # when at least this share of its pixels reach it, so a few confirmed
+    # pixels cannot promote a polygon of first detections.
+    status_share: float = Field(default=0.5, gt=0, le=1)
 
 
 @dataclass(frozen=True)
@@ -251,6 +255,17 @@ def alert_polygons(
         return []
 
     to_wgs84 = Transformer.from_crs(raster.crs, "EPSG:4326", always_xy=True).transform
+    # Pixels whose centres fall inside the AOI: a clipped alert's stage is voted
+    # by what lies inside, as its area and pixel count are.
+    inside: np.ndarray | None = None
+    if clip_to is not None:
+        to_native = Transformer.from_crs("EPSG:4326", raster.crs, always_xy=True).transform
+        inside = features.geometry_mask(
+            [mapping(shapely_transform(to_native, clip_to))],
+            out_shape=mask.shape,
+            transform=raster.transform,  # type: ignore[arg-type]
+            invert=True,
+        )
     labeled = ndimage.label(mask, structure=np.ones((3, 3), dtype=bool))
     labels, n = np.asarray(labeled[0]), int(labeled[1])  # type: ignore[index]
     out: list[AlertPolygon] = []
@@ -272,16 +287,19 @@ def alert_polygons(
             if clip_to is not None:
                 if not geometry.intersects(clip_to):
                     continue
-                clipped = geometry.intersection(clip_to)
-                if clipped.is_empty:
+                # Only area is an alert: an edge touch clips to a line or point.
+                clipped = _polygon_part(geometry.intersection(clip_to))
+                if clipped is None:
                     continue
                 # Area and pixel count describe what lies inside the AOI.
                 kept = clipped.area / geometry.area
                 area_ha *= kept
+                if area_ha < policy.min_area_ha:
+                    continue
                 n_pixels = max(1, round(n_pixels * kept))
                 geometry = clipped
-            codes = raster.status[pixels]
-            stage, confidence = _dominant_status(codes)
+            voters = pixels & inside if inside is not None and (pixels & inside).any() else pixels
+            stage, confidence = _dominant_status(raster.status[voters], policy.status_share)
             out.append(
                 AlertPolygon(
                     product=raster.product,
@@ -303,13 +321,50 @@ def _stage_order(stage: Stage) -> tuple[int, bool]:
     return (_STAGE_RANK[stage], stage == "finished")
 
 
-def _dominant_status(codes: np.ndarray) -> tuple[Stage, Confidence]:
-    """The most advanced stage present, and high confidence if any pixel is."""
-    present = [STATUS_CODES[int(c)] for c in np.unique(codes) if int(c) in STATUS_CODES]
-    stages: list[Stage] = [s for s, _ in present]
-    stage = max(stages, key=_stage_order)
-    confidence: Confidence = "high" if any(c == "high" for _, c in present) else "low"
+def _dominant_status(codes: np.ndarray, share: float = 0.5) -> tuple[Stage, Confidence]:
+    """The stage and confidence that at least ``share`` of the polygon's pixels reach.
+
+    The most advanced stage such that that share of the pixels are at it or
+    beyond, so a few confirmed pixels cannot make a mostly first-detection
+    polygon confirmed; high confidence likewise needs that share.
+    """
+    counts = np.bincount(codes.ravel().astype(np.int64), minlength=max(STATUS_CODES) + 1)
+    by_code = {code: int(counts[code]) for code in STATUS_CODES if counts[code]}
+    total = sum(by_code.values())
+    if total == 0:
+        raise ValueError("alert polygon has no known status codes")
+    need = share * total
+    stages: list[Stage] = sorted(
+        {STATUS_CODES[c][0] for c in by_code}, key=_stage_order, reverse=True
+    )
+    stage: Stage = stages[-1]
+    for candidate in stages:
+        at_or_beyond = sum(
+            n
+            for c, n in by_code.items()
+            if _stage_order(STATUS_CODES[c][0]) >= _stage_order(candidate)
+        )
+        if at_or_beyond >= need:
+            stage = candidate
+            break
+    high = sum(n for c, n in by_code.items() if STATUS_CODES[c][1] == "high")
+    confidence: Confidence = "high" if high >= need else "low"
     return stage, confidence
+
+
+def _polygon_part(geometry: BaseGeometry) -> BaseGeometry | None:
+    """The polygonal part of a clip result, or None when nothing with area is left."""
+    if geometry.is_empty:
+        return None
+    if geometry.geom_type in ("Polygon", "MultiPolygon"):
+        return geometry if geometry.area > 0 else None
+    if geometry.geom_type == "GeometryCollection":
+        parts = [
+            g for g in getattr(geometry, "geoms", []) if g.geom_type in ("Polygon", "MultiPolygon")
+        ]
+        merged = unary_union(parts) if parts else None
+        return merged if merged is not None and merged.area > 0 else None
+    return None
 
 
 def merge_across_tiles(polygons: list[AlertPolygon], date_gap_days: int) -> list[AlertPolygon]:

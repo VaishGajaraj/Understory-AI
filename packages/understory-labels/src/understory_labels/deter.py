@@ -43,8 +43,9 @@ import argparse
 import json
 import logging
 import sys
+import unicodedata
 from collections.abc import Iterable
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +53,8 @@ from shapely.geometry import mapping, shape
 from shapely.geometry.base import BaseGeometry
 
 from understory_labels import SCHEMA_VERSION
+from understory_labels.geometry import area_ha as polygon_area_ha
+from understory_labels.geometry import polygon_parts
 
 logger = logging.getLogger(__name__)
 
@@ -80,7 +83,8 @@ DETER_CLASS_MAP: dict[str, str] = {
 # TerraBrasilis bulk download, so every field is looked up by alias list.
 _CLASS_KEYS = ("classname", "class_name", "classe", "CLASSNAME", "CLASS_NAME")
 _DATE_KEYS = ("view_date", "viewdate", "date", "data", "VIEW_DATE", "DATE")
-_AREA_KEYS = ("areamunkm", "areauckm", "area_km", "areakm", "AREAMUNKM", "AREAUCKM")
+# Polygon area in km². Not "areauckm": that is the part inside a conservation unit.
+_AREA_KEYS = ("areamunkm", "area_km", "areakm", "AREAMUNKM")
 _ID_KEYS = ("id", "gid", "fid", "objectid", "ID", "GID")
 
 # DETER's revisit under partial cloud. The disturbance is known to have
@@ -104,21 +108,10 @@ def _normalize_key(value: str) -> str:
     Handles the accent and separator drift between releases: 'DEGRADAÇÃO',
     'Degradacao', 'CS_DESORDENADO', 'cs desordenado' all land on one key.
     """
-    folded = value.strip().lower()
-    for accented, plain in (
-        ("ç", "c"),
-        ("ã", "a"),
-        ("á", "a"),
-        ("â", "a"),
-        ("é", "e"),
-        ("ê", "e"),
-        ("í", "i"),
-        ("ó", "o"),
-        ("ô", "o"),
-        ("õ", "o"),
-        ("ú", "u"),
-    ):
-        folded = folded.replace(accented, plain)
+    # Decompose, then drop the combining marks: this folds precomposed and
+    # decomposed (NFD, common in DBF exports) accents alike.
+    decomposed = unicodedata.normalize("NFD", value.strip().lower())
+    folded = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
     for separator in (" ", "-", "/"):
         folded = folded.replace(separator, "_")
     while "__" in folded:
@@ -135,6 +128,8 @@ def _first_present(properties: dict, keys: Iterable[str]) -> Any:
 
 def _parse_view_date(raw: Any) -> date:
     """DETER dates arrive as 'YYYY-MM-DD', sometimes with a time component."""
+    if isinstance(raw, datetime):
+        return raw.date()
     if isinstance(raw, date):
         return raw
     text = str(raw).strip().replace("/", "-")
@@ -190,14 +185,19 @@ def convert_feature(
     view_date = _parse_view_date(raw_date)
 
     area_km2 = _first_present(properties, _AREA_KEYS)
-    area_ha: float | None = None
+    hectares: float | None = None
     if area_km2 is not None:
         try:
-            area_ha = round(float(area_km2) * 100.0, 4)
+            hectares = round(float(area_km2) * 100.0, 4)
         except (TypeError, ValueError):
-            area_ha = None
-    if not area_ha or area_ha <= 0:
-        area_ha = None
+            hectares = None
+    if hectares is None:
+        # No usable area field: measure the polygon itself, when there is one.
+        raw_geometry = feature.get("geometry")
+        polygon = polygon_parts(shape(raw_geometry)) if raw_geometry else None
+        hectares = round(polygon_area_ha(polygon), 4) if polygon is not None else None
+    if not hectares or hectares <= 0:
+        hectares = None
 
     return {
         "type": "Feature",
@@ -216,7 +216,7 @@ def convert_feature(
                 f"INPE DETER ({release}), class {raw_class}, view_date "
                 f"{view_date.isoformat()}; CC-BY-SA 4.0"
             ),
-            **({"area_ha": area_ha} if area_ha is not None else {}),
+            **({"area_ha": hectares} if hectares is not None else {}),
             # DETER *is* an optical alert system, so its detection date is the
             # optical baseline this project measures lead time against.
             "optical_alert_date": view_date.isoformat(),
@@ -258,12 +258,23 @@ def convert_collection(
                 tally["dropped_outside_aoi"] += 1
                 continue
             # Clip rather than keep whole: a polygon straddling the AOI edge
-            # would otherwise credit the detector for area it never saw.
-            clipped = geometry.intersection(clip)
-            if clipped.is_empty:
+            # would otherwise credit the detector for area it never saw. A
+            # polygon that only touches the edge clips to a line: no label.
+            clipped = polygon_parts(geometry.intersection(clip))
+            if clipped is None:
                 tally["dropped_outside_aoi"] += 1
                 continue
-            feature = {**feature, "geometry": mapping(clipped)}
+            # DETER's own area is for the whole polygon; use what lies inside.
+            properties = {
+                k: v for k, v in (feature.get("properties") or {}).items() if k not in _AREA_KEYS
+            }
+            clipped_ha = polygon_area_ha(clipped)
+            # Checked here, before rounding can turn a sliver's area into nothing.
+            if clipped_ha < min_area_ha:
+                tally["dropped_too_small"] += 1
+                continue
+            properties["areamunkm"] = clipped_ha / 100.0
+            feature = {**feature, "geometry": mapping(clipped), "properties": properties}
 
         record = convert_feature(
             feature,

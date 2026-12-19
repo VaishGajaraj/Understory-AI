@@ -7,6 +7,20 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Label importers: review fixes.** DETER and OPERA polygons that only
+  touch the area of interest are dropped instead of becoming line-shaped
+  labels; a clipped DETER polygon's area is the part inside the area (so
+  edge slivers fall under the minimum size), a missing area is measured from
+  the polygon, and the conservation-unit area field is no longer read as the
+  polygon's area. Decomposed accents and datetime view dates are handled.
+  An OPERA alert's stage and confidence are what at least half its pixels
+  reach, so a few confirmed pixels no longer make a mostly first-detection
+  polygon confirmed, and a clipped alert is voted on, and size-checked, by
+  what lies inside the area; OPERA ids are built from tile, date and
+  outline, so adding other alerts no longer renumbers them (an alert that
+  grows still gets a new id); a zero area is left out instead of failing
+  the schema. Label records refuse unknown fields, and the validator reports
+  unreadable files and ids repeated across files instead of crashing.
 - **Alerts page: kept marks and keys.** Confirm and reject marks on the
   viewer's alerts page are now kept in the browser for that report, detector
   and run, so a reload keeps them; a "clear" link removes them after asking,
