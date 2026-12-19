@@ -96,54 +96,54 @@
         {
           "false alarm rate": 0.001,
           "2020 clearings found": 0.7976,
-          "standing forest flagged": 0.00149,
+          "standing forest flagged": 0.00148,
           "cut 2021, flagged in 2020": 0.0047,
           "cut 2022-2023, flagged in 2020": 0.0026,
           "cut 2021": {
-            "flagged cells": 1256,
-            "unflagged cells": 843983,
-            "cut later, flagged": 0.07882,
+            "flagged cells": 1253,
+            "unflagged cells": 843986,
+            "cut later, flagged": 0.07901,
             "cut later, unflagged": 0.0246,
-            "lift": 3.204,
-            "lift matched on distance": 2.489,
+            "lift": 3.212,
+            "lift matched on distance": 2.494,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 934,
-                "cut later, flagged": 0.08565,
+                "flagged cells": 933,
+                "cut later, flagged": 0.08574,
                 "cut later, unflagged": 0.03447
               },
               "over 2 to 10 cells": {
-                "flagged cells": 257,
-                "cut later, flagged": 0.07393,
+                "flagged cells": 256,
+                "cut later, flagged": 0.07422,
                 "cut later, unflagged": 0.02693
               },
               "over 10 cells": {
-                "flagged cells": 65,
+                "flagged cells": 64,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.01002
               }
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 1256,
-            "unflagged cells": 843983,
-            "cut later, flagged": 0.06688,
+            "flagged cells": 1253,
+            "unflagged cells": 843986,
+            "cut later, flagged": 0.06704,
             "cut later, unflagged": 0.03805,
-            "lift": 1.758,
-            "lift matched on distance": 1.058,
+            "lift": 1.762,
+            "lift matched on distance": 1.059,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 934,
-                "cut later, flagged": 0.0803,
+                "flagged cells": 933,
+                "cut later, flagged": 0.08039,
                 "cut later, unflagged": 0.07458
               },
               "over 2 to 10 cells": {
-                "flagged cells": 257,
-                "cut later, flagged": 0.03502,
+                "flagged cells": 256,
+                "cut later, flagged": 0.03516,
                 "cut later, unflagged": 0.03567
               },
               "over 10 cells": {
-                "flagged cells": 65,
+                "flagged cells": 64,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.00919
               }
@@ -169,10 +169,10 @@
               "fall": 0.6667
             },
             "forest not cut by 2023": {
-              "cells": 1073,
-              "spring": 0.4408,
-              "summer": 0.287,
-              "fall": 0.2721
+              "cells": 1070,
+              "spring": 0.4411,
+              "summer": 0.2869,
+              "fall": 0.272
             }
           }
         }
@@ -270,25 +270,25 @@
         {
           "false alarm rate": 0.001,
           "2020 clearings found": 0.1486,
-          "standing forest flagged": 0.00101,
+          "standing forest flagged": 0.001,
           "cut 2021, flagged in 2020": 0.0014,
           "cut 2022-2023, flagged in 2020": 0.0003,
           "cut 2021": {
-            "flagged cells": 585,
-            "unflagged cells": 579602,
-            "cut later, flagged": 0.02393,
+            "flagged cells": 582,
+            "unflagged cells": 579605,
+            "cut later, flagged": 0.02405,
             "cut later, unflagged": 0.01734,
-            "lift": 1.38,
-            "lift matched on distance": 1.302,
+            "lift": 1.387,
+            "lift matched on distance": 1.31,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 269,
-                "cut later, flagged": 0.03717,
+                "flagged cells": 267,
+                "cut later, flagged": 0.03745,
                 "cut later, unflagged": 0.02792
               },
               "over 2 to 10 cells": {
-                "flagged cells": 276,
-                "cut later, flagged": 0.01449,
+                "flagged cells": 275,
+                "cut later, flagged": 0.01455,
                 "cut later, unflagged": 0.01164
               },
               "over 10 cells": {
@@ -299,20 +299,20 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 585,
-            "unflagged cells": 579602,
-            "cut later, flagged": 0.01026,
+            "flagged cells": 582,
+            "unflagged cells": 579605,
+            "cut later, flagged": 0.01031,
             "cut later, unflagged": 0.03488,
-            "lift": 0.294,
-            "lift matched on distance": 0.284,
+            "lift": 0.296,
+            "lift matched on distance": 0.285,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 269,
-                "cut later, flagged": 0.0223,
+                "flagged cells": 267,
+                "cut later, flagged": 0.02247,
                 "cut later, unflagged": 0.04767
               },
               "over 2 to 10 cells": {
-                "flagged cells": 276,
+                "flagged cells": 275,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.02917
               },
@@ -343,10 +343,10 @@
               "fall": 0.6667
             },
             "forest not cut by 2023": {
-              "cells": 565,
-              "spring": 0.5115,
-              "summer": 0.3133,
-              "fall": 0.1752
+              "cells": 562,
+              "spring": 0.5125,
+              "summer": 0.3132,
+              "fall": 0.1744
             }
           }
         }
@@ -709,24 +709,24 @@
         {
           "false alarm rate": 0.01,
           "2020 clearings found": 0.5785,
-          "standing forest flagged": 0.01151,
+          "standing forest flagged": 0.0115,
           "cut 2021, flagged in 2020": 0.0475,
           "cut 2022-2023, flagged in 2020": 0.0153,
           "cut 2021": {
-            "flagged cells": 7272,
-            "unflagged cells": 624596,
-            "cut later, flagged": 0.03025,
+            "flagged cells": 7269,
+            "unflagged cells": 624599,
+            "cut later, flagged": 0.03027,
             "cut later, unflagged": 0.00707,
-            "lift": 4.281,
-            "lift matched on distance": 3.774,
+            "lift": 4.283,
+            "lift matched on distance": 3.775,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 5088,
-                "cut later, flagged": 0.04049,
+                "flagged cells": 5086,
+                "cut later, flagged": 0.0405,
                 "cut later, unflagged": 0.00936
               },
               "over 2 to 10 cells": {
-                "flagged cells": 2072,
+                "flagged cells": 2071,
                 "cut later, flagged": 0.00676,
                 "cut later, unflagged": 0.00508
               },
@@ -738,21 +738,21 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 7272,
-            "unflagged cells": 624596,
-            "cut later, flagged": 0.02888,
+            "flagged cells": 7269,
+            "unflagged cells": 624599,
+            "cut later, flagged": 0.02889,
             "cut later, unflagged": 0.02169,
             "lift": 1.332,
-            "lift matched on distance": 1.186,
+            "lift matched on distance": 1.187,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 5088,
-                "cut later, flagged": 0.03361,
+                "flagged cells": 5086,
+                "cut later, flagged": 0.03362,
                 "cut later, unflagged": 0.02784
               },
               "over 2 to 10 cells": {
-                "flagged cells": 2072,
-                "cut later, flagged": 0.01834,
+                "flagged cells": 2071,
+                "cut later, flagged": 0.01835,
                 "cut later, unflagged": 0.01695
               },
               "over 10 cells": {
@@ -782,9 +782,9 @@
               "fall": 0.2524
             },
             "forest not cut by 2023": {
-              "cells": 6842,
-              "spring": 0.4655,
-              "summer": 0.2922,
+              "cells": 6839,
+              "spring": 0.4656,
+              "summer": 0.2921,
               "fall": 0.2423
             }
           }
@@ -887,8 +887,8 @@
           "cut 2021, flagged in 2020": 0.0195,
           "cut 2022-2023, flagged in 2020": 0.0108,
           "cut 2021": {
-            "flagged cells": 12066,
-            "unflagged cells": 1185022,
+            "flagged cells": 12064,
+            "unflagged cells": 1185024,
             "cut later, flagged": 0.00315,
             "cut later, unflagged": 0.00162,
             "lift": 1.95,
@@ -900,7 +900,7 @@
                 "cut later, unflagged": 0.01469
               },
               "over 2 to 10 cells": {
-                "flagged cells": 5563,
+                "flagged cells": 5561,
                 "cut later, flagged": 0.00072,
                 "cut later, unflagged": 0.00029
               },
@@ -912,12 +912,12 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 12066,
-            "unflagged cells": 1185022,
+            "flagged cells": 12064,
+            "unflagged cells": 1185024,
             "cut later, flagged": 0.00506,
             "cut later, unflagged": 0.00473,
-            "lift": 1.068,
-            "lift matched on distance": 0.967,
+            "lift": 1.069,
+            "lift matched on distance": 0.968,
             "by distance": {
               "up to 2 cells": {
                 "flagged cells": 1369,
@@ -925,7 +925,7 @@
                 "cut later, unflagged": 0.03821
               },
               "over 2 to 10 cells": {
-                "flagged cells": 5563,
+                "flagged cells": 5561,
                 "cut later, flagged": 0.00144,
                 "cut later, unflagged": 0.00187
               },
@@ -956,10 +956,10 @@
               "fall": 0.2459
             },
             "forest not cut by 2023": {
-              "cells": 11967,
-              "spring": 0.4476,
-              "summer": 0.2932,
-              "fall": 0.2591
+              "cells": 11965,
+              "spring": 0.4477,
+              "summer": 0.2931,
+              "fall": 0.2592
             }
           }
         },
@@ -1313,27 +1313,27 @@
         },
         {
           "false alarm rate": 0.001,
-          "2020 clearings found": 0.5312,
+          "2020 clearings found": 0.5308,
           "standing forest flagged": 0.0012,
-          "cut 2021, flagged in 2020": 0.012,
+          "cut 2021, flagged in 2020": 0.0119,
           "cut 2022-2023, flagged in 2020": 0.0011,
           "cut 2021": {
-            "flagged cells": 626,
-            "unflagged cells": 520282,
-            "cut later, flagged": 0.18371,
-            "cut later, unflagged": 0.01825,
-            "lift": 10.064,
-            "lift matched on distance": 9.865,
+            "flagged cells": 623,
+            "unflagged cells": 520285,
+            "cut later, flagged": 0.18299,
+            "cut later, unflagged": 0.01826,
+            "lift": 10.024,
+            "lift matched on distance": 9.821,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 254,
-                "cut later, flagged": 0.36614,
+                "flagged cells": 253,
+                "cut later, flagged": 0.36759,
                 "cut later, unflagged": 0.02031
               },
               "over 2 to 10 cells": {
-                "flagged cells": 331,
-                "cut later, flagged": 0.0574,
-                "cut later, unflagged": 0.01519
+                "flagged cells": 329,
+                "cut later, flagged": 0.05471,
+                "cut later, unflagged": 0.0152
               },
               "over 10 cells": {
                 "flagged cells": 41,
@@ -1343,21 +1343,21 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 626,
-            "unflagged cells": 520282,
-            "cut later, flagged": 0.08466,
+            "flagged cells": 623,
+            "unflagged cells": 520285,
+            "cut later, flagged": 0.08507,
             "cut later, unflagged": 0.08968,
-            "lift": 0.944,
-            "lift matched on distance": 0.943,
+            "lift": 0.949,
+            "lift matched on distance": 0.948,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 254,
-                "cut later, flagged": 0.01969,
+                "flagged cells": 253,
+                "cut later, flagged": 0.01976,
                 "cut later, unflagged": 0.08278
               },
               "over 2 to 10 cells": {
-                "flagged cells": 331,
-                "cut later, flagged": 0.14199,
+                "flagged cells": 329,
+                "cut later, flagged": 0.14286,
                 "cut later, unflagged": 0.09372
               },
               "over 10 cells": {
@@ -1369,16 +1369,16 @@
           },
           "first alert season": {
             "2020 clearings": {
-              "cells": 6477,
-              "spring": 0.4777,
+              "cells": 6472,
+              "spring": 0.4781,
               "summer": 0.2023,
-              "fall": 0.3201
+              "fall": 0.3197
             },
             "forest cut 2021": {
-              "cells": 115,
-              "spring": 0.0261,
-              "summer": 0.0174,
-              "fall": 0.9565
+              "cells": 114,
+              "spring": 0.0263,
+              "summer": 0.0175,
+              "fall": 0.9561
             },
             "forest cut 2022-2023": {
               "cells": 53,
@@ -1387,10 +1387,10 @@
               "fall": 0.0566
             },
             "forest not cut by 2023": {
-              "cells": 458,
-              "spring": 0.476,
-              "summer": 0.286,
-              "fall": 0.238
+              "cells": 456,
+              "spring": 0.4759,
+              "summer": 0.2851,
+              "fall": 0.239
             }
           }
         }
@@ -1409,16 +1409,16 @@
           "cut 2021, flagged in 2020": 0.0228,
           "cut 2022-2023, flagged in 2020": 0.0036,
           "cut 2021": {
-            "flagged cells": 4733,
-            "unflagged cells": 461398,
-            "cut later, flagged": 0.05726,
+            "flagged cells": 4731,
+            "unflagged cells": 461400,
+            "cut later, flagged": 0.05728,
             "cut later, unflagged": 0.02519,
-            "lift": 2.273,
-            "lift matched on distance": 2.298,
+            "lift": 2.274,
+            "lift matched on distance": 2.299,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 2931,
-                "cut later, flagged": 0.07813,
+                "flagged cells": 2929,
+                "cut later, flagged": 0.07818,
                 "cut later, unflagged": 0.0268
               },
               "over 2 to 10 cells": {
@@ -1434,16 +1434,16 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 4733,
-            "unflagged cells": 461398,
-            "cut later, flagged": 0.01944,
+            "flagged cells": 4731,
+            "unflagged cells": 461400,
+            "cut later, flagged": 0.01945,
             "cut later, unflagged": 0.05575,
             "lift": 0.349,
-            "lift matched on distance": 0.352,
+            "lift matched on distance": 0.353,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 2931,
-                "cut later, flagged": 0.02422,
+                "flagged cells": 2929,
+                "cut later, flagged": 0.02424,
                 "cut later, unflagged": 0.05795
               },
               "over 2 to 10 cells": {
@@ -1478,10 +1478,10 @@
               "fall": 0.0652
             },
             "forest not cut by 2023": {
-              "cells": 4370,
-              "spring": 0.5341,
-              "summer": 0.297,
-              "fall": 0.1689
+              "cells": 4368,
+              "spring": 0.5339,
+              "summer": 0.2972,
+              "fall": 0.169
             }
           }
         },
@@ -1579,12 +1579,12 @@
         {
           "false alarm rate": 0.01,
           "2020 clearings found": 0.3881,
-          "standing forest flagged": 0.00914,
+          "standing forest flagged": 0.00913,
           "cut 2021, flagged in 2020": 0.0005,
           "cut 2022-2023, flagged in 2020": 0.0023,
           "cut 2021": {
-            "flagged cells": 1786,
-            "unflagged cells": 193674,
+            "flagged cells": 1785,
+            "unflagged cells": 193675,
             "cut later, flagged": 0.00168,
             "cut later, unflagged": 0.03349,
             "lift": 0.05,
@@ -1596,7 +1596,7 @@
                 "cut later, unflagged": 0.03614
               },
               "over 2 to 10 cells": {
-                "flagged cells": 602,
+                "flagged cells": 601,
                 "cut later, flagged": 0.0,
                 "cut later, unflagged": 0.02688
               },
@@ -1608,10 +1608,10 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 1786,
-            "unflagged cells": 193674,
-            "cut later, flagged": 0.01568,
-            "cut later, unflagged": 0.06324,
+            "flagged cells": 1785,
+            "unflagged cells": 193675,
+            "cut later, flagged": 0.01569,
+            "cut later, unflagged": 0.06323,
             "lift": 0.248,
             "lift matched on distance": 0.252,
             "by distance": {
@@ -1621,8 +1621,8 @@
                 "cut later, unflagged": 0.06881
               },
               "over 2 to 10 cells": {
-                "flagged cells": 602,
-                "cut later, flagged": 0.01495,
+                "flagged cells": 601,
+                "cut later, flagged": 0.01498,
                 "cut later, unflagged": 0.04925
               },
               "over 10 cells": {
@@ -1652,10 +1652,10 @@
               "fall": 0.1786
             },
             "forest not cut by 2023": {
-              "cells": 1755,
-              "spring": 0.4279,
-              "summer": 0.2957,
-              "fall": 0.2764
+              "cells": 1754,
+              "spring": 0.4276,
+              "summer": 0.2953,
+              "fall": 0.2771
             }
           }
         },
@@ -1931,15 +1931,15 @@
           "cut 2021, flagged in 2020": 0.0042,
           "cut 2022-2023, flagged in 2020": 0.0068,
           "cut 2021": {
-            "flagged cells": 6685,
-            "unflagged cells": 552080,
+            "flagged cells": 6684,
+            "unflagged cells": 552081,
             "cut later, flagged": 0.00284,
             "cut later, unflagged": 0.0082,
-            "lift": 0.346,
+            "lift": 0.347,
             "lift matched on distance": 0.143,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 5845,
+                "flagged cells": 5844,
                 "cut later, flagged": 0.00325,
                 "cut later, unflagged": 0.02236
               },
@@ -1956,15 +1956,15 @@
             }
           },
           "cut 2022-2023": {
-            "flagged cells": 6685,
-            "unflagged cells": 552080,
+            "flagged cells": 6684,
+            "unflagged cells": 552081,
             "cut later, flagged": 0.0196,
             "cut later, unflagged": 0.03469,
             "lift": 0.565,
             "lift matched on distance": 0.265,
             "by distance": {
               "up to 2 cells": {
-                "flagged cells": 5845,
+                "flagged cells": 5844,
                 "cut later, flagged": 0.02019,
                 "cut later, unflagged": 0.08219
               },
@@ -2000,7 +2000,7 @@
               "fall": 0.229
             },
             "forest not cut by 2023": {
-              "cells": 6535,
+              "cells": 6534,
               "spring": 0.4728,
               "summer": 0.2834,
               "fall": 0.2438

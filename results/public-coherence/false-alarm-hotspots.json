@@ -34,20 +34,20 @@
           "2020 clearings found": 0.7976,
           "1 km": {
             "blocks": 7288,
-            "false alarms in them": 423,
+            "false alarms in them": 421,
             "blocks holding half the false alarms": 50,
-            "the same, placed at random": 199.9,
+            "the same, placed at random": 198.9,
             "share of blocks holding half": 0.0069,
-            "crowding": 3.999,
-            "blocks with no false alarm": 0.9662
+            "crowding": 3.979,
+            "blocks with no false alarm": 0.9664
           },
           "5 km": {
             "blocks": 321,
-            "false alarms in them": 393,
+            "false alarms in them": 391,
             "blocks holding half the false alarms": 18,
-            "the same, placed at random": 64.6,
+            "the same, placed at random": 64.3,
             "share of blocks holding half": 0.0561,
-            "crowding": 3.589,
+            "crowding": 3.575,
             "blocks with no false alarm": 0.5794
           }
         }
@@ -84,21 +84,21 @@
           "2020 clearings found": 0.1486,
           "1 km": {
             "blocks": 6213,
-            "false alarms in them": 336,
+            "false alarms in them": 334,
             "blocks holding half the false alarms": 60,
-            "the same, placed at random": 158.6,
+            "the same, placed at random": 157.8,
             "share of blocks holding half": 0.0097,
-            "crowding": 2.643,
-            "blocks with no false alarm": 0.9657
+            "crowding": 2.63,
+            "blocks with no false alarm": 0.9659
           },
           "5 km": {
             "blocks": 280,
-            "false alarms in them": 299,
+            "false alarms in them": 297,
             "blocks holding half the false alarms": 20,
-            "the same, placed at random": 55.1,
+            "the same, placed at random": 54.0,
             "share of blocks holding half": 0.0714,
-            "crowding": 2.755,
-            "blocks with no false alarm": 0.6214
+            "crowding": 2.698,
+            "blocks with no false alarm": 0.625
           }
         }
       ]
@@ -212,20 +212,20 @@
           "2020 clearings found": 0.5785,
           "1 km": {
             "blocks": 6540,
-            "false alarms in them": 4135,
-            "blocks holding half the false alarms": 403,
-            "the same, placed at random": 917.3,
-            "share of blocks holding half": 0.0616,
-            "crowding": 2.276,
-            "blocks with no false alarm": 0.6809
+            "false alarms in them": 4132,
+            "blocks holding half the false alarms": 402,
+            "the same, placed at random": 913.5,
+            "share of blocks holding half": 0.0615,
+            "crowding": 2.272,
+            "blocks with no false alarm": 0.681
           },
           "5 km": {
             "blocks": 283,
-            "false alarms in them": 3380,
+            "false alarms in them": 3378,
             "blocks holding half the false alarms": 48,
-            "the same, placed at random": 90.8,
+            "the same, placed at random": 90.4,
             "share of blocks holding half": 0.1696,
-            "crowding": 1.891,
+            "crowding": 1.883,
             "blocks with no false alarm": 0.0106
           }
         },
@@ -236,18 +236,18 @@
             "blocks": 6540,
             "false alarms in them": 332,
             "blocks holding half the false alarms": 23,
-            "the same, placed at random": 156.3,
+            "the same, placed at random": 156.6,
             "share of blocks holding half": 0.0035,
-            "crowding": 6.798,
+            "crowding": 6.809,
             "blocks with no false alarm": 0.9725
           },
           "5 km": {
             "blocks": 283,
             "false alarms in them": 248,
             "blocks holding half the false alarms": 14,
-            "the same, placed at random": 48.2,
+            "the same, placed at random": 48.0,
             "share of blocks holding half": 0.0495,
-            "crowding": 3.446,
+            "crowding": 3.425,
             "blocks with no false alarm": 0.6608
           }
         }
@@ -262,20 +262,20 @@
           "2020 clearings found": 0.6149,
           "1 km": {
             "blocks": 10216,
-            "false alarms in them": 11489,
-            "blocks holding half the false alarms": 1682,
-            "the same, placed at random": 2136.9,
-            "share of blocks holding half": 0.1646,
-            "crowding": 1.27,
+            "false alarms in them": 11487,
+            "blocks holding half the false alarms": 1683,
+            "the same, placed at random": 2133.8,
+            "share of blocks holding half": 0.1647,
+            "crowding": 1.268,
             "blocks with no false alarm": 0.4011
           },
           "5 km": {
             "blocks": 406,
-            "false alarms in them": 10606,
+            "false alarms in them": 10604,
             "blocks holding half the false alarms": 128,
-            "the same, placed at random": 158.9,
+            "the same, placed at random": 159.7,
             "share of blocks holding half": 0.3153,
-            "crowding": 1.242,
+            "crowding": 1.247,
             "blocks with no false alarm": 0.0
           }
         },
@@ -286,7 +286,7 @@
             "blocks": 10216,
             "false alarms in them": 999,
             "blocks holding half the false alarms": 367,
-            "the same, placed at random": 451.3,
+            "the same, placed at random": 451.4,
             "share of blocks holding half": 0.0359,
             "crowding": 1.23,
             "blocks with no false alarm": 0.9152
@@ -295,9 +295,9 @@
             "blocks": 406,
             "false alarms in them": 902,
             "blocks holding half the false alarms": 86,
-            "the same, placed at random": 106.5,
+            "the same, placed at random": 107.3,
             "share of blocks holding half": 0.2118,
-            "crowding": 1.238,
+            "crowding": 1.248,
             "blocks with no false alarm": 0.1773
           }
         }
@@ -381,23 +381,23 @@
         },
         {
           "false alarm rate": 0.001,
-          "2020 clearings found": 0.5312,
+          "2020 clearings found": 0.5308,
           "1 km": {
             "blocks": 5761,
-            "false alarms in them": 334,
+            "false alarms in them": 333,
             "blocks holding half the false alarms": 29,
-            "the same, placed at random": 156.7,
+            "the same, placed at random": 157.2,
             "share of blocks holding half": 0.005,
-            "crowding": 5.403,
-            "blocks with no false alarm": 0.9741
+            "crowding": 5.419,
+            "blocks with no false alarm": 0.9743
           },
           "5 km": {
             "blocks": 245,
-            "false alarms in them": 355,
+            "false alarms in them": 354,
             "blocks holding half the false alarms": 10,
-            "the same, placed at random": 54.7,
+            "the same, placed at random": 53.1,
             "share of blocks holding half": 0.0408,
-            "crowding": 5.47,
+            "crowding": 5.31,
             "blocks with no false alarm": 0.702
           }
         }
@@ -412,11 +412,11 @@
           "2020 clearings found": 0.4203,
           "1 km": {
             "blocks": 5444,
-            "false alarms in them": 1633,
+            "false alarms in them": 1632,
             "blocks holding half the false alarms": 112,
-            "the same, placed at random": 576.8,
+            "the same, placed at random": 574.9,
             "share of blocks holding half": 0.0206,
-            "crowding": 5.15,
+            "crowding": 5.133,
             "blocks with no false alarm": 0.8815
           },
           "5 km": {
@@ -436,18 +436,18 @@
             "blocks": 5444,
             "false alarms in them": 166,
             "blocks holding half the false alarms": 23,
-            "the same, placed at random": 80.0,
+            "the same, placed at random": 80.8,
             "share of blocks holding half": 0.0042,
-            "crowding": 3.478,
+            "crowding": 3.513,
             "blocks with no false alarm": 0.9831
           },
           "5 km": {
             "blocks": 244,
             "false alarms in them": 130,
             "blocks holding half the false alarms": 9,
-            "the same, placed at random": 36.0,
+            "the same, placed at random": 34.1,
             "share of blocks holding half": 0.0369,
-            "crowding": 4.0,
+            "crowding": 3.789,
             "blocks with no false alarm": 0.8156
           }
         }
@@ -462,20 +462,20 @@
           "2020 clearings found": 0.3881,
           "1 km": {
             "blocks": 1471,
-            "false alarms in them": 910,
+            "false alarms in them": 909,
             "blocks holding half the false alarms": 42,
-            "the same, placed at random": 200.9,
+            "the same, placed at random": 203.6,
             "share of blocks holding half": 0.0286,
-            "crowding": 4.785,
+            "crowding": 4.846,
             "blocks with no false alarm": 0.8328
           },
           "5 km": {
             "blocks": 20,
-            "false alarms in them": 347,
+            "false alarms in them": 346,
             "blocks holding half the false alarms": 3,
-            "the same, placed at random": 7.2,
+            "the same, placed at random": 7.3,
             "share of blocks holding half": 0.15,
-            "crowding": 2.417,
+            "crowding": 2.433,
             "blocks with no false alarm": 0.3
           }
         },
@@ -486,18 +486,18 @@
             "blocks": 1471,
             "false alarms in them": 66,
             "blocks holding half the false alarms": 15,
-            "the same, placed at random": 30.8,
+            "the same, placed at random": 31.6,
             "share of blocks holding half": 0.0102,
-            "crowding": 2.053,
+            "crowding": 2.107,
             "blocks with no false alarm": 0.9674
           },
           "5 km": {
             "blocks": 20,
             "false alarms in them": 33,
             "blocks holding half the false alarms": 3,
-            "the same, placed at random": 5.3,
+            "the same, placed at random": 5.5,
             "share of blocks holding half": 0.15,
-            "crowding": 1.767,
+            "crowding": 1.817,
             "blocks with no false alarm": 0.6
           }
         }
@@ -562,20 +562,20 @@
           "2020 clearings found": 0.1978,
           "1 km": {
             "blocks": 4732,
-            "false alarms in them": 1664,
+            "false alarms in them": 1663,
             "blocks holding half the false alarms": 63,
-            "the same, placed at random": 548.5,
+            "the same, placed at random": 549.3,
             "share of blocks holding half": 0.0133,
-            "crowding": 8.706,
+            "crowding": 8.719,
             "blocks with no false alarm": 0.9079
           },
           "5 km": {
             "blocks": 167,
             "false alarms in them": 768,
             "blocks holding half the false alarms": 12,
-            "the same, placed at random": 49.4,
+            "the same, placed at random": 48.9,
             "share of blocks holding half": 0.0719,
-            "crowding": 4.112,
+            "crowding": 4.071,
             "blocks with no false alarm": 0.503
           }
         },
@@ -586,18 +586,18 @@
             "blocks": 4732,
             "false alarms in them": 124,
             "blocks holding half the false alarms": 12,
-            "the same, placed at random": 60.3,
+            "the same, placed at random": 59.8,
             "share of blocks holding half": 0.0025,
-            "crowding": 5.025,
+            "crowding": 4.983,
             "blocks with no false alarm": 0.9886
           },
           "5 km": {
             "blocks": 167,
             "false alarms in them": 46,
             "blocks holding half the false alarms": 4,
-            "the same, placed at random": 16.5,
+            "the same, placed at random": 16.9,
             "share of blocks holding half": 0.024,
-            "crowding": 4.125,
+            "crowding": 4.225,
             "blocks with no false alarm": 0.8862
           }
         }

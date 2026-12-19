@@ -22,14 +22,14 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00444,
-            "mean recall": 0.4398,
+            "median false alarms": 0.00441,
+            "mean recall": 0.4392,
             "cells checked": 160,
             "mean cells dropped": 105.0
           },
           "top 4x checked": {
             "median false alarms": 0.00604,
-            "mean recall": 0.7766,
+            "mean recall": 0.7764,
             "cells checked": 640,
             "mean cells dropped": 311.2
           },
@@ -41,7 +41,7 @@
           },
           "top 64x checked": {
             "median false alarms": 0.00715,
-            "mean recall": 0.8901,
+            "mean recall": 0.8899,
             "cells checked": 10240,
             "mean cells dropped": 536.9
           }
@@ -62,25 +62,25 @@
           },
           "top 1x checked": {
             "median false alarms": 0.00036,
-            "mean recall": 0.0577,
+            "mean recall": 0.0573,
             "cells checked": 16,
             "mean cells dropped": 12.1
           },
           "top 4x checked": {
-            "median false alarms": 0.00052,
-            "mean recall": 0.116,
+            "median false alarms": 0.00051,
+            "mean recall": 0.1153,
             "cells checked": 64,
             "mean cells dropped": 45.1
           },
           "top 16x checked": {
             "median false alarms": 0.0006,
-            "mean recall": 0.3028,
+            "mean recall": 0.3015,
             "cells checked": 256,
             "mean cells dropped": 156.2
           },
           "top 64x checked": {
             "median false alarms": 0.00071,
-            "mean recall": 0.6513,
+            "mean recall": 0.6473,
             "cells checked": 1024,
             "mean cells dropped": 369.5
           }
@@ -107,25 +107,25 @@
           },
           "top 1x checked": {
             "median false alarms": 0.0077,
-            "mean recall": 0.5004,
+            "mean recall": 0.5001,
             "cells checked": 160,
             "mean cells dropped": 89.7
           },
           "top 4x checked": {
             "median false alarms": 0.00991,
-            "mean recall": 0.6033,
+            "mean recall": 0.6031,
             "cells checked": 640,
             "mean cells dropped": 197.0
           },
           "top 16x checked": {
-            "median false alarms": 0.00988,
-            "mean recall": 0.602,
+            "median false alarms": 0.00984,
+            "mean recall": 0.6019,
             "cells checked": 2560,
             "mean cells dropped": 288.2
           },
           "top 64x checked": {
-            "median false alarms": 0.00982,
-            "mean recall": 0.6013,
+            "median false alarms": 0.00981,
+            "mean recall": 0.6012,
             "cells checked": 10240,
             "mean cells dropped": 340.2
           }
@@ -145,26 +145,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00058,
-            "mean recall": 0.0717,
+            "median false alarms": 0.00056,
+            "mean recall": 0.0704,
             "cells checked": 16,
             "mean cells dropped": 9.3
           },
           "top 4x checked": {
-            "median false alarms": 0.00094,
-            "mean recall": 0.1387,
+            "median false alarms": 0.00088,
+            "mean recall": 0.1339,
             "cells checked": 64,
             "mean cells dropped": 40.6
           },
           "top 16x checked": {
-            "median false alarms": 0.00103,
-            "mean recall": 0.162,
+            "median false alarms": 0.00099,
+            "mean recall": 0.1567,
             "cells checked": 256,
             "mean cells dropped": 122.1
           },
           "top 64x checked": {
-            "median false alarms": 0.00103,
-            "mean recall": 0.1619,
+            "median false alarms": 0.00099,
+            "mean recall": 0.1564,
             "cells checked": 1024,
             "mean cells dropped": 234.9
           }
@@ -190,26 +190,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00775,
-            "mean recall": 0.6125,
+            "median false alarms": 0.00764,
+            "mean recall": 0.6122,
             "cells checked": 160,
             "mean cells dropped": 110.1
           },
           "top 4x checked": {
             "median false alarms": 0.01052,
-            "mean recall": 0.67,
+            "mean recall": 0.6698,
             "cells checked": 640,
             "mean cells dropped": 199.6
           },
           "top 16x checked": {
-            "median false alarms": 0.01044,
-            "mean recall": 0.6694,
+            "median false alarms": 0.01037,
+            "mean recall": 0.6692,
             "cells checked": 2560,
             "mean cells dropped": 256.3
           },
           "top 64x checked": {
-            "median false alarms": 0.01039,
-            "mean recall": 0.669,
+            "median false alarms": 0.01036,
+            "mean recall": 0.6689,
             "cells checked": 10240,
             "mean cells dropped": 292.8
           }
@@ -230,25 +230,25 @@
           },
           "top 1x checked": {
             "median false alarms": 0.00038,
-            "mean recall": 0.0968,
+            "mean recall": 0.096,
             "cells checked": 16,
             "mean cells dropped": 10.4
           },
           "top 4x checked": {
-            "median false alarms": 0.00046,
-            "mean recall": 0.2206,
+            "median false alarms": 0.00045,
+            "mean recall": 0.2184,
             "cells checked": 64,
             "mean cells dropped": 48.9
           },
           "top 16x checked": {
-            "median false alarms": 0.00106,
-            "mean recall": 0.4201,
+            "median false alarms": 0.00101,
+            "mean recall": 0.4147,
             "cells checked": 256,
             "mean cells dropped": 143.9
           },
           "top 64x checked": {
-            "median false alarms": 0.00106,
-            "mean recall": 0.4301,
+            "median false alarms": 0.00104,
+            "mean recall": 0.4216,
             "cells checked": 1024,
             "mean cells dropped": 221.3
           }
@@ -275,25 +275,25 @@
           },
           "top 1x checked": {
             "median false alarms": 0.00237,
-            "mean recall": 0.2337,
+            "mean recall": 0.2334,
             "cells checked": 160,
             "mean cells dropped": 132.4
           },
           "top 4x checked": {
             "median false alarms": 0.00863,
-            "mean recall": 0.4348,
+            "mean recall": 0.4345,
             "cells checked": 640,
             "mean cells dropped": 496.5
           },
           "top 16x checked": {
-            "median false alarms": 0.00921,
-            "mean recall": 0.4336,
+            "median false alarms": 0.00915,
+            "mean recall": 0.4334,
             "cells checked": 2560,
             "mean cells dropped": 902.6
           },
           "top 64x checked": {
             "median false alarms": 0.00893,
-            "mean recall": 0.4305,
+            "mean recall": 0.4302,
             "cells checked": 10240,
             "mean cells dropped": 1181.9
           }
@@ -313,26 +313,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00035,
-            "mean recall": 0.0202,
+            "median false alarms": 0.00032,
+            "mean recall": 0.0196,
             "cells checked": 16,
             "mean cells dropped": 10.5
           },
           "top 4x checked": {
-            "median false alarms": 0.00041,
-            "mean recall": 0.0457,
+            "median false alarms": 0.00038,
+            "mean recall": 0.0443,
             "cells checked": 64,
             "mean cells dropped": 49.2
           },
           "top 16x checked": {
-            "median false alarms": 0.00048,
-            "mean recall": 0.1314,
+            "median false alarms": 0.00045,
+            "mean recall": 0.1304,
             "cells checked": 256,
             "mean cells dropped": 215.8
           },
           "top 64x checked": {
             "median false alarms": 0.00066,
-            "mean recall": 0.2111,
+            "mean recall": 0.21,
             "cells checked": 1024,
             "mean cells dropped": 622.8
           }
@@ -370,8 +370,8 @@
             "mean cells dropped": 158.4
           },
           "top 16x checked": {
-            "median false alarms": 0.0081,
-            "mean recall": 0.5611,
+            "median false alarms": 0.00808,
+            "mean recall": 0.561,
             "cells checked": 2560,
             "mean cells dropped": 218.9
           },
@@ -398,25 +398,25 @@
           },
           "top 1x checked": {
             "median false alarms": 0.00019,
-            "mean recall": 0.1097,
+            "mean recall": 0.1088,
             "cells checked": 16,
             "mean cells dropped": 12.6
           },
           "top 4x checked": {
-            "median false alarms": 0.0005,
-            "mean recall": 0.2125,
+            "median false alarms": 0.00049,
+            "mean recall": 0.2108,
             "cells checked": 64,
             "mean cells dropped": 46.8
           },
           "top 16x checked": {
             "median false alarms": 0.00067,
-            "mean recall": 0.3306,
+            "mean recall": 0.3246,
             "cells checked": 256,
             "mean cells dropped": 117.5
           },
           "top 64x checked": {
             "median false alarms": 0.00067,
-            "mean recall": 0.3304,
+            "mean recall": 0.3241,
             "cells checked": 1024,
             "mean cells dropped": 178.0
           }
@@ -443,19 +443,19 @@
           },
           "top 1x checked": {
             "median false alarms": 0.00979,
-            "mean recall": 0.6177,
+            "mean recall": 0.6175,
             "cells checked": 160,
             "mean cells dropped": 22.0
           },
           "top 4x checked": {
-            "median false alarms": 0.00991,
-            "mean recall": 0.6192,
+            "median false alarms": 0.00983,
+            "mean recall": 0.6188,
             "cells checked": 640,
             "mean cells dropped": 30.1
           },
           "top 16x checked": {
-            "median false alarms": 0.00986,
-            "mean recall": 0.6191,
+            "median false alarms": 0.00983,
+            "mean recall": 0.6188,
             "cells checked": 2560,
             "mean cells dropped": 42.9
           },
@@ -481,26 +481,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00074,
-            "mean recall": 0.4052,
+            "median false alarms": 0.00073,
+            "mean recall": 0.4018,
             "cells checked": 16,
             "mean cells dropped": 8.5
           },
           "top 4x checked": {
-            "median false alarms": 0.00107,
-            "mean recall": 0.4652,
+            "median false alarms": 0.00102,
+            "mean recall": 0.4628,
             "cells checked": 64,
             "mean cells dropped": 16.2
           },
           "top 16x checked": {
-            "median false alarms": 0.00108,
-            "mean recall": 0.469,
+            "median false alarms": 0.00104,
+            "mean recall": 0.4662,
             "cells checked": 256,
             "mean cells dropped": 25.0
           },
           "top 64x checked": {
-            "median false alarms": 0.00108,
-            "mean recall": 0.469,
+            "median false alarms": 0.00104,
+            "mean recall": 0.4662,
             "cells checked": 1024,
             "mean cells dropped": 33.8
           }
@@ -538,14 +538,14 @@
             "mean cells dropped": 161.6
           },
           "top 16x checked": {
-            "median false alarms": 0.00982,
-            "mean recall": 0.7789,
+            "median false alarms": 0.00978,
+            "mean recall": 0.7784,
             "cells checked": 2560,
             "mean cells dropped": 210.5
           },
           "top 64x checked": {
-            "median false alarms": 0.0098,
-            "mean recall": 0.7789,
+            "median false alarms": 0.00977,
+            "mean recall": 0.7783,
             "cells checked": 10240,
             "mean cells dropped": 239.6
           }
@@ -565,26 +565,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00051,
-            "mean recall": 0.1463,
+            "median false alarms": 0.00047,
+            "mean recall": 0.1438,
             "cells checked": 16,
             "mean cells dropped": 12.0
           },
           "top 4x checked": {
             "median false alarms": 0.0008,
-            "mean recall": 0.2744,
+            "mean recall": 0.2726,
             "cells checked": 64,
             "mean cells dropped": 40.9
           },
           "top 16x checked": {
-            "median false alarms": 0.00104,
-            "mean recall": 0.5501,
+            "median false alarms": 0.00101,
+            "mean recall": 0.5469,
             "cells checked": 256,
             "mean cells dropped": 105.4
           },
           "top 64x checked": {
             "median false alarms": 0.00114,
-            "mean recall": 0.6077,
+            "mean recall": 0.6033,
             "cells checked": 1024,
             "mean cells dropped": 184.8
           }
@@ -610,26 +610,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00522,
-            "mean recall": 0.573,
+            "median false alarms": 0.00519,
+            "mean recall": 0.5727,
             "cells checked": 160,
             "mean cells dropped": 123.1
           },
           "top 4x checked": {
-            "median false alarms": 0.00886,
+            "median false alarms": 0.00884,
             "mean recall": 0.7329,
             "cells checked": 640,
             "mean cells dropped": 271.1
           },
           "top 16x checked": {
             "median false alarms": 0.00904,
-            "mean recall": 0.7425,
+            "mean recall": 0.7424,
             "cells checked": 2560,
             "mean cells dropped": 367.9
           },
           "top 64x checked": {
             "median false alarms": 0.00904,
-            "mean recall": 0.7423,
+            "mean recall": 0.7422,
             "cells checked": 10240,
             "mean cells dropped": 406.1
           }
@@ -650,25 +650,25 @@
           },
           "top 1x checked": {
             "median false alarms": 0.00028,
-            "mean recall": 0.0852,
+            "mean recall": 0.0825,
             "cells checked": 16,
             "mean cells dropped": 13.7
           },
           "top 4x checked": {
-            "median false alarms": 0.00054,
-            "mean recall": 0.1964,
+            "median false alarms": 0.00052,
+            "mean recall": 0.1958,
             "cells checked": 64,
             "mean cells dropped": 55.8
           },
           "top 16x checked": {
-            "median false alarms": 0.00093,
-            "mean recall": 0.4568,
+            "median false alarms": 0.00092,
+            "mean recall": 0.4552,
             "cells checked": 256,
             "mean cells dropped": 173.5
           },
           "top 64x checked": {
-            "median false alarms": 0.00109,
-            "mean recall": 0.5007,
+            "median false alarms": 0.00108,
+            "mean recall": 0.4997,
             "cells checked": 1024,
             "mean cells dropped": 308.2
           }
@@ -706,14 +706,14 @@
             "mean cells dropped": 187.2
           },
           "top 16x checked": {
-            "median false alarms": 0.01008,
-            "mean recall": 0.3877,
+            "median false alarms": 0.01005,
+            "mean recall": 0.3875,
             "cells checked": 2560,
             "mean cells dropped": 346.1
           },
           "top 64x checked": {
-            "median false alarms": 0.00997,
-            "mean recall": 0.3866,
+            "median false alarms": 0.00996,
+            "mean recall": 0.3864,
             "cells checked": 10240,
             "mean cells dropped": 484.6
           }
@@ -733,26 +733,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00082,
-            "mean recall": 0.0341,
+            "median false alarms": 0.00081,
+            "mean recall": 0.0333,
             "cells checked": 16,
             "mean cells dropped": 6.7
           },
           "top 4x checked": {
-            "median false alarms": 0.00109,
-            "mean recall": 0.0681,
+            "median false alarms": 0.00105,
+            "mean recall": 0.0669,
             "cells checked": 64,
             "mean cells dropped": 31.5
           },
           "top 16x checked": {
-            "median false alarms": 0.00127,
-            "mean recall": 0.1212,
+            "median false alarms": 0.00116,
+            "mean recall": 0.1127,
             "cells checked": 256,
             "mean cells dropped": 105.5
           },
           "top 64x checked": {
-            "median false alarms": 0.00127,
-            "mean recall": 0.1212,
+            "median false alarms": 0.00116,
+            "mean recall": 0.1126,
             "cells checked": 1024,
             "mean cells dropped": 236.1
           }
@@ -778,26 +778,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00821,
-            "mean recall": 0.3046,
+            "median false alarms": 0.00812,
+            "mean recall": 0.3045,
             "cells checked": 160,
             "mean cells dropped": 99.0
           },
           "top 4x checked": {
-            "median false alarms": 0.01139,
-            "mean recall": 0.3918,
+            "median false alarms": 0.01131,
+            "mean recall": 0.3916,
             "cells checked": 640,
             "mean cells dropped": 229.1
           },
           "top 16x checked": {
             "median false alarms": 0.01128,
-            "mean recall": 0.3907,
+            "mean recall": 0.3905,
             "cells checked": 2560,
             "mean cells dropped": 378.7
           },
           "top 64x checked": {
-            "median false alarms": 0.01117,
-            "mean recall": 0.3889,
+            "median false alarms": 0.01115,
+            "mean recall": 0.3888,
             "cells checked": 10240,
             "mean cells dropped": 547.9
           }
@@ -817,26 +817,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00037,
-            "mean recall": 0.0517,
+            "median false alarms": 0.00036,
+            "mean recall": 0.0508,
             "cells checked": 16,
             "mean cells dropped": 12.1
           },
           "top 4x checked": {
             "median false alarms": 0.00083,
-            "mean recall": 0.0976,
+            "mean recall": 0.0961,
             "cells checked": 64,
             "mean cells dropped": 46.5
           },
           "top 16x checked": {
             "median false alarms": 0.00118,
-            "mean recall": 0.1567,
+            "mean recall": 0.1563,
             "cells checked": 256,
             "mean cells dropped": 138.3
           },
           "top 64x checked": {
             "median false alarms": 0.00118,
-            "mean recall": 0.1568,
+            "mean recall": 0.1563,
             "cells checked": 1024,
             "mean cells dropped": 279.6
           }
@@ -874,14 +874,14 @@
             "mean cells dropped": 180.5
           },
           "top 16x checked": {
-            "median false alarms": 0.00936,
-            "mean recall": 0.3804,
+            "median false alarms": 0.00931,
+            "mean recall": 0.3802,
             "cells checked": 2560,
             "mean cells dropped": 304.9
           },
           "top 64x checked": {
             "median false alarms": 0.00926,
-            "mean recall": 0.3796,
+            "mean recall": 0.3791,
             "cells checked": 10240,
             "mean cells dropped": 423.6
           }
@@ -901,26 +901,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00051,
-            "mean recall": 0.0532,
+            "median false alarms": 0.00049,
+            "mean recall": 0.0514,
             "cells checked": 16,
             "mean cells dropped": 9.3
           },
           "top 4x checked": {
-            "median false alarms": 0.00089,
-            "mean recall": 0.1063,
+            "median false alarms": 0.00083,
+            "mean recall": 0.1045,
             "cells checked": 64,
             "mean cells dropped": 36.0
           },
           "top 16x checked": {
-            "median false alarms": 0.00105,
-            "mean recall": 0.1329,
+            "median false alarms": 0.00103,
+            "mean recall": 0.1303,
             "cells checked": 256,
             "mean cells dropped": 110.0
           },
           "top 64x checked": {
-            "median false alarms": 0.00105,
-            "mean recall": 0.1327,
+            "median false alarms": 0.00103,
+            "mean recall": 0.1298,
             "cells checked": 1024,
             "mean cells dropped": 223.8
           }
@@ -964,8 +964,8 @@
             "mean cells dropped": 462.1
           },
           "top 64x checked": {
-            "median false alarms": 0.00809,
-            "mean recall": 0.1656,
+            "median false alarms": 0.00808,
+            "mean recall": 0.1653,
             "cells checked": 10240,
             "mean cells dropped": 767.9
           }
@@ -985,26 +985,26 @@
             "mean cells dropped": 0.0
           },
           "top 1x checked": {
-            "median false alarms": 0.00068,
-            "mean recall": 0.0179,
+            "median false alarms": 0.00067,
+            "mean recall": 0.0174,
             "cells checked": 16,
             "mean cells dropped": 7.1
           },
           "top 4x checked": {
             "median false alarms": 0.00094,
-            "mean recall": 0.0311,
+            "mean recall": 0.0308,
             "cells checked": 64,
             "mean cells dropped": 26.8
           },
           "top 16x checked": {
             "median false alarms": 0.00095,
-            "mean recall": 0.0331,
+            "mean recall": 0.0323,
             "cells checked": 256,
             "mean cells dropped": 88.3
           },
           "top 64x checked": {
             "median false alarms": 0.00095,
-            "mean recall": 0.033,
+            "mean recall": 0.0321,
             "cells checked": 1024,
             "mean cells dropped": 258.0
           }
