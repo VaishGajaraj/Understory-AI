@@ -23,7 +23,7 @@ from typing import Any
 
 import numpy as np
 
-from understory_core.public_coherence import Site
+from understory_core.public_coherence import Site, share
 
 LEVELS = (0.90, 0.95, 0.99)  # rank a later season must reach to confirm
 SET = "both"
@@ -77,9 +77,6 @@ def rates(flags: np.ndarray, stable: np.ndarray, cleared: np.ndarray) -> dict[st
     A mean over no cells is NaN, which json writes as a bare NaN that strict
     JSON readers refuse.
     """
-
-    def share(selection: np.ndarray) -> float | None:
-        return round(float(selection.mean()), 4) if selection.size else None
 
     return {
         "2020 clearings found": share(flags[cleared]),

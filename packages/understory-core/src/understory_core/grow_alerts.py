@@ -33,6 +33,7 @@ from understory_core.alert_anatomy import site_inputs
 from understory_core.loss_area import area_found
 from understory_core.miss_anatomy import FALSE_ALARM_RATE, WATCH
 from understory_core.public_coherence import DETECTION_INTERVAL_DAYS, Site
+from understory_core.public_coherence import share as share_of
 
 GROW_QUANTILES = (0.9, 0.95, 0.97, 0.98)
 MODES = ("connected", "ring")
@@ -95,8 +96,8 @@ def scored(
     partial = (loss > 0) & (loss < 0.5)
     area = area_found(share, flagged, valid)
     return {
-        "false alarms": round(float(flagged[stable].mean()), 4),
-        "2020 clearings found": round(float(flagged[cleared].mean()), 4),
+        "false alarms": share_of(flagged[stable]),
+        "2020 clearings found": share_of(flagged[cleared]),
         "loss area found": area["loss area found"],
         "partly cleared loss flagged": round(
             float(loss[partial & flagged].sum() / loss[partial].sum()), 4

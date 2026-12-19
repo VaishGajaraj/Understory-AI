@@ -163,24 +163,36 @@ def test_recall_by_loss_share_bins_cells_by_how_much_was_cleared():
 
 
 def test_a_missing_layer_is_none_but_a_network_failure_raises(monkeypatch):
+    """GDAL words a timeout like a 404 on open, so the archive is asked directly."""
     import understory_core.public_coherence as pc
     from rasterio.errors import RasterioIOError
 
-    monkeypatch.setattr("time.sleep", lambda _s: None)
+    def gdal_open_failure(path):
+        raise RasterioIOError(f"'{path}' does not exist in the file system")
 
-    def absent(path):
-        raise RasterioIOError("HTTP response code: 404")
-
-    monkeypatch.setattr(pc.rasterio, "open", absent)
+    monkeypatch.setattr(pc.rasterio, "open", gdal_open_failure)
+    monkeypatch.setattr(pc, "_is_absent", lambda url: True)
     assert pc.read_gssic(pc.SITES["amazon-para"], "fall", "COH06") is None
-
-    calls = []
-
-    def timeout(path):
-        calls.append(path)
-        raise RasterioIOError("CURL error: Operation timed out")
-
-    monkeypatch.setattr(pc.rasterio, "open", timeout)
-    with pytest.raises(RasterioIOError, match="timed out"):
+    monkeypatch.setattr(pc, "_is_absent", lambda url: False)
+    with pytest.raises(RasterioIOError):
         pc.read_gssic(pc.SITES["amazon-para"], "fall", "COH12")
-    assert len(calls) == 3, "a network failure is retried before it is raised"
+
+
+def test_absence_is_a_404_answer_not_an_unreachable_server(monkeypatch):
+    import requests
+    import understory_core.public_coherence as pc
+
+    class Answer:
+        def __init__(self, code):
+            self.status_code = code
+
+    monkeypatch.setattr(requests, "head", lambda url, **kw: Answer(404))
+    assert pc._is_absent("https://example.invalid/x.tif")
+    monkeypatch.setattr(requests, "head", lambda url, **kw: Answer(503))
+    assert not pc._is_absent("https://example.invalid/x.tif")
+
+    def unreachable(url, **kw):
+        raise requests.ConnectionError("reset")
+
+    monkeypatch.setattr(requests, "head", unreachable)
+    assert not pc._is_absent("https://example.invalid/x.tif")

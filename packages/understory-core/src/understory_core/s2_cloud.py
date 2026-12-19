@@ -56,12 +56,22 @@ _ROWS = "ABCDEFGHJKLMNPQRSTUV"
 _NAME = re.compile(r"/(S2[AB])_MSIL2A_(\d{8}T\d{6})_N(\d{4})_R\d{3}_T(\w{5})_(\d{8}T\d{6})\.SAFE/")
 
 
+def utm_zones(lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
+    """UTM zone numbers, with the grid's exceptions for south-west Norway and Svalbard."""
+    zones = np.floor((lon + 180.0) / 6.0).astype(int) + 1
+    zones[(lat >= 56) & (lat < 64) & (lon >= 3) & (lon < 12)] = 32
+    svalbard = (lat >= 72) & (lat <= 84)
+    for lo, hi, zone in ((0, 9, 31), (9, 21, 33), (21, 33, 35), (33, 42, 37)):
+        zones[svalbard & (lon >= lo) & (lon < hi)] = zone
+    return zones
+
+
 def mgrs_squares(lat: np.ndarray, lon: np.ndarray) -> list[str]:
     """The MGRS 100 km square names (e.g. ``10TDP``) holding each point."""
     from pyproj import Transformer
 
     out: list[str] = []
-    zones = np.floor((lon + 180.0) / 6.0).astype(int) + 1
+    zones = utm_zones(lat, lon)
     for zone in np.unique(zones):
         for north in (True, False):
             pick = (zones == zone) & ((lat >= 0) if north else (lat < 0))
@@ -76,7 +86,10 @@ def mgrs_squares(lat: np.ndarray, lon: np.ndarray) -> list[str]:
                     raise ValueError(f"latitude {la} is outside the MGRS bands (-80 to 84)")
                 # Band X runs 72-84 N, 12 degrees tall: cap the index at the last band.
                 band = _BANDS[min(int((la + 80.0) // 8.0), len(_BANDS) - 1)]
-                col = _COLUMNS[(int(zone) - 1) % 3][int(e // 100_000) - 1]
+                index = int(e // 100_000) - 1
+                if index < 0:
+                    raise ValueError(f"easting {e:.0f} m is off the zone's 100 km columns")
+                col = _COLUMNS[(int(zone) - 1) % 3][index]
                 row = _ROWS[(int(n // 100_000) + (5 if zone % 2 == 0 else 0)) % 20]
                 out.append(f"{int(zone):02d}{band}{col}{row}")
     return sorted(set(out))
@@ -171,8 +184,10 @@ def read_scl(name: str, site: Site) -> np.ndarray:
     from rasterio.crs import CRS
     from rasterio.warp import Resampling, reproject
 
+    from understory_core.public_coherence import gdal_retry_env
+
     out = np.zeros((TILE_PX, TILE_PX), np.uint8)
-    with rasterio.open(f"/vsicurl/{OBJECT_URL}{name}") as src:
+    with gdal_retry_env(), rasterio.open(f"/vsicurl/{OBJECT_URL}{name}") as src:
         reproject(
             source=src.read(1),
             destination=out,
@@ -203,10 +218,11 @@ def site_days(
     """Each acquisition day's SCL over a site (all squares merged), with its month (0-11).
 
     ``months`` (1-12) keeps only acquisitions in those months of ``year``.
-    ``counter["listed"]`` counts the products the archive lists and
-    ``counter["used"]`` the ones read. A product that will not open is retried;
-    if it still fails the run stops, because a count built without it would
-    be cached and trusted for good.
+    ``counter["listed"]`` counts the products the archive lists (less any in
+    ``EXCLUDED_PRODUCTS``, counted in ``counter["excluded"]``) and
+    ``counter["used"]`` the ones read. A product that will not open after
+    GDAL's retries stops the run, because a count built without it would be
+    cached and trusted for good.
     """
     found = dict(square_products(sq, year) for sq in site_squares(site))
     for square, products in found.items():
@@ -222,9 +238,14 @@ def site_days(
     )
     if months is not None:
         names = [n for n in names if int(sensing_date(n)[4:6]) in months]
+    excluded = [n for n in names if n in EXCLUDED_PRODUCTS]
+    for name in excluded:
+        log.warning("left out %s: %s", name, EXCLUDED_PRODUCTS[name])
+    names = [n for n in names if n not in EXCLUDED_PRODUCTS]
     log.info("%s: %d squares, %d products", site.name, len(found), len(names))
     counter = counter if counter is not None else {}
     counter["listed"] = len(names)
+    counter["excluded"] = len(excluded)
     counter["used"] = 0
     day = np.zeros((TILE_PX, TILE_PX), np.uint8)
     current = ""
@@ -234,7 +255,7 @@ def site_days(
             if current:
                 yield int(current[4:6]) - 1, day
             current, day = date, np.zeros((TILE_PX, TILE_PX), np.uint8)
-        scl = _read_with_retry(name, site)
+        scl = _read_product(name, site)
         counter["used"] += 1
         # Keep a clear reading over a cloudy one where two squares overlap on one day.
         better = (scl > 0) & ((day == 0) | np.isin(scl, CLEAR))
@@ -243,22 +264,31 @@ def site_days(
         yield int(current[4:6]) - 1, day
 
 
-def _read_with_retry(name: str, site: Site, attempts: int = 3, delay_s: float = 2.0) -> np.ndarray:
-    """One product's SCL, retried on a failed read; the last failure is raised."""
-    import time
+class ProductReadError(OSError):
+    """A listed product that would not open after GDAL's own retries.
 
-    for attempt in range(attempts):
-        try:
-            return read_scl(name, site)
-        except Exception as error:  # network or decode failures of one product
-            if attempt == attempts - 1:
-                raise RuntimeError(
-                    f"{name} would not open after {attempts} tries ({error}); a count "
-                    "without it would be cached as complete, so the run stops here"
-                ) from error
-            log.warning("retrying %s: %s", name, error)
-            time.sleep(delay_s * (2**attempt))
-    raise AssertionError("unreachable")
+    An OSError, so the plot screener marks only that tile's plots unreadable.
+    """
+
+
+# Products the archive lists that can never be read (a truncated file, say),
+# by name, with the reason. They are left out of the count and of ``listed``,
+# and the cache records how many were left out. Empty: none found so far.
+EXCLUDED_PRODUCTS: dict[str, str] = {}
+
+
+def _read_product(name: str, site: Site) -> np.ndarray:
+    """One product's SCL. An I/O failure stops the run; any other error propagates."""
+    from rasterio.errors import RasterioIOError
+
+    try:
+        return read_scl(name, site)
+    except (RasterioIOError, OSError) as error:
+        raise ProductReadError(
+            f"{name} would not open ({error}); a count without it would be cached as "
+            "complete, so the run stops. If the file is broken for good, add it to "
+            "EXCLUDED_PRODUCTS with the reason."
+        ) from error
 
 
 def _check_complete(path: Path, data: Any) -> None:
@@ -295,7 +325,14 @@ def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
     counter: dict[str, int] = {}
     for month, day in site_days(site, counter):
         add_day(day, month, clear, seen)
-    _save(path, clear=clear, seen=seen, products=counter["used"], listed=counter["listed"])
+    _save(
+        path,
+        clear=clear,
+        seen=seen,
+        products=counter["used"],
+        listed=counter["listed"],
+        excluded=counter["excluded"],
+    )
     return {"clear": clear, "seen": seen, "products": counter["used"]}
 
 
@@ -339,6 +376,7 @@ def site_scene(
         bare=bare,
         products=counter["used"],
         listed=counter["listed"],
+        excluded=counter["excluded"],
         year=np.int16(year),
         months=wanted,
     )

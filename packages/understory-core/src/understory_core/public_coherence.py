@@ -146,33 +146,46 @@ def coherence_url(site: Site, season: str, layer: str, pol: str = "vv") -> str:
     return f"{GSSIC_BASE}/{tile}/{tile}_{season}_{pol}_{layer}.tif"
 
 
-def _is_absent(error: RasterioIOError) -> bool:
-    """Whether a read failed because the file is absent (HTTP 404), not the network."""
-    text = str(error)
-    return "404" in text or "does not exist" in text
+# GDAL's own HTTP retries, used for every remote raster read. A failed
+# /vsicurl/ lookup is cached by GDAL for the life of the process, so a Python
+# loop around rasterio.open would only replay the cached failure.
+def gdal_retry_env() -> Any:
+    """A rasterio environment with GDAL's HTTP retries on (3 tries, 2 s apart)."""
+    return rasterio.Env(GDAL_HTTP_MAX_RETRY="3", GDAL_HTTP_RETRY_DELAY="2")
 
 
-def _read_or_none(url: str, attempts: int = 3, delay_s: float = 2.0) -> np.ndarray | None:
+def _is_absent(url: str) -> bool:
+    """Whether the archive answers 404 for ``url``: asked directly, not read off an error.
+
+    GDAL reports a timeout, a reset or a 5xx on open with the same "does not
+    exist" wording as a real 404, so the open error cannot tell them apart.
+    """
+    import requests
+
+    try:
+        return requests.head(url, timeout=60, allow_redirects=True).status_code == 404
+    except requests.RequestException:
+        return False
+
+
+def _read_or_none(url: str) -> np.ndarray | None:
     """Band 1 as float, None only when the archive has no such file.
 
-    A timeout, reset or 5xx raises the same RasterioIOError as a 404, so the
-    message decides: a missing layer is None, anything else is retried and
-    then raised. Reading a network failure as "no data" would drop a whole
-    site from every study without a word.
+    Reading a network failure as "no data" would drop a whole site from every
+    study without a word, so a failed open that is not a 404 is raised.
     """
-    import time
+    try:
+        with gdal_retry_env(), rasterio.open(_vsicurl(url)) as src:
+            return src.read(1).astype(np.float64)
+    except RasterioIOError:
+        if _is_absent(url):
+            return None
+        raise
 
-    for attempt in range(attempts):
-        try:
-            with rasterio.open(_vsicurl(url)) as src:
-                return src.read(1).astype(np.float64)
-        except RasterioIOError as error:
-            if _is_absent(error):
-                return None
-            if attempt == attempts - 1:
-                raise
-            time.sleep(delay_s * (2**attempt))
-    raise AssertionError("unreachable")
+
+def share(selection: np.ndarray) -> float | None:
+    """Mean of a boolean selection to 4 places; None (JSON null, not NaN) when it is empty."""
+    return round(float(selection.mean()), 4) if selection.size else None
 
 
 def read_gssic(site: Site, season: str, layer: str, pol: str = "vv") -> np.ndarray | None:

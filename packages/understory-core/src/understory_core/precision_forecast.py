@@ -129,8 +129,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     study = json.loads((args.dir / "two-signal-sequential.json").read_text())["sites"]
-    recall = float(np.mean([s["both cleaned-watch"]["recall"] for s in study]))
-    false_alarm = float(np.mean([s["both cleaned-watch"]["false_alarm"] for s in study]))
+    # A site with an empty class scores null; average the sites that have both.
+    scored = [
+        s["both cleaned-watch"]
+        for s in study
+        if "both cleaned-watch" in s
+        and s["both cleaned-watch"]["recall"] is not None
+        and s["both cleaned-watch"]["false_alarm"] is not None
+    ]
+    if len(scored) < len(study):
+        print(f"{len(study) - len(scored)} site(s) left out of the average: no score")
+    recall = float(np.mean([s["recall"] for s in scored]))
+    false_alarm = float(np.mean([s["false_alarm"] for s in scored]))
     observed = _observed(args.dir)
     order = [s["site"] for s in json.loads((args.dir / "summary.json").read_text())["sites"]]
     tiles = {**{n: SITES[n] for n in order}, **FIRST, **SECOND}

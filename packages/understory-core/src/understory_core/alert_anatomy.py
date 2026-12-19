@@ -49,6 +49,7 @@ from understory_core.public_coherence import (
     read_gssic,
     read_hansen,
     read_worldcover,
+    share,
 )
 from understory_core.two_signal_watch import BASELINE, GROWING, signal_ranks, watch_scores
 
@@ -222,8 +223,8 @@ def site_alerts(site: Site) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, WATCH: round(found, 4)}
     for name, alerts in variants.items():
         out[name] = {
-            "2020 clearings found": round(float(alerts[cleared].mean()), 4),
-            "false alarms on stable forest": round(float(alerts[stable].mean()), 4),
+            "2020 clearings found": share(alerts[cleared]),
+            "false alarms on stable forest": share(alerts[stable]),
             **where_alerts_land(alerts, parts, valid),
         }
     return out

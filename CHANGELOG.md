@@ -8,15 +8,21 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 ## Unreleased
 
 - **Study inputs: network failures are no longer read as missing data.**
-  A coherence layer read returns "absent" only for an HTTP 404; a timeout,
-  reset or 5xx is retried and then raised, instead of dropping the site
-  from every study as "no coherence". A Sentinel-2 product that will not
-  open is retried and then stops the run, and every cloud and scene cache
-  records how many products the archive listed, so a cache that is short
-  is refused rather than trusted. Caches that do not record their year and
-  months are refused (the local caches were stamped after checking). Empty
-  classes give null, not NaN, in result JSON; MGRS band X (72-84 N) is
-  handled. Checked against the published results: all 14 layers reported
+  A coherence layer read returns "absent" only when the archive answers
+  404 to a direct request (GDAL words a timeout like a 404); remote reads
+  use GDAL's own HTTP retries, and any other failure is raised instead of
+  dropping the site from every study as "no coherence". A Sentinel-2
+  product that will not open stops the run as an I/O error (so the plot
+  screener marks only that tile), a product broken for good can be left
+  out by name with its reason, and every cloud and scene cache records
+  how many products the archive listed, so a short cache is refused.
+  Caches that do not record their year and months are refused (the local
+  caches were stamped after checking). The watch scoring, edge threshold
+  and local calibration writers give null, not NaN, for an empty class;
+  three NaN values in the committed edge-threshold and local-calibration
+  files (cells with no clearing) are now null, so the files are strict
+  JSON. The precision forecast averages only scored sites. MGRS band X and
+  the Norway and Svalbard zone exceptions are handled. Checked against the published results: all 14 layers reported
   missing are real 404s on the archive, and every local cloud and scene
   cache holds every product the archive lists for its site, year and
   months, so no published number changes.

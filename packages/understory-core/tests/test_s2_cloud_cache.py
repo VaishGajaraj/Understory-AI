@@ -35,21 +35,31 @@ def test_a_cache_short_of_its_listed_products_is_refused(tmp_path):
     _check_complete(path, np.load(path))
 
 
-def test_a_product_that_will_not_open_stops_the_run_after_retries(monkeypatch):
+def test_a_product_that_will_not_open_stops_the_run_as_an_io_error(monkeypatch):
     import understory_core.s2_cloud as s2
     from understory_core.public_coherence import SITES
 
-    calls = []
-
     def broken(name, site):
-        calls.append(name)
         raise OSError("HTTP 503")
 
     monkeypatch.setattr(s2, "read_scl", broken)
-    monkeypatch.setattr("time.sleep", lambda _s: None)
-    with pytest.raises(RuntimeError, match="would not open after 3 tries"):
-        s2._read_with_retry("S2A_x", SITES["amazon-para"])
-    assert len(calls) == 3
+    with pytest.raises(s2.ProductReadError, match="EXCLUDED_PRODUCTS") as caught:
+        s2._read_product("S2A_x", SITES["amazon-para"])
+    assert isinstance(caught.value, OSError), "the plot screener catches it per tile"
+
+    def bug(name, site):
+        raise KeyError("transform")
+
+    monkeypatch.setattr(s2, "read_scl", bug)
+    with pytest.raises(KeyError):
+        s2._read_product("S2A_x", SITES["amazon-para"])
+
+
+def test_mgrs_zone_exceptions_for_norway_and_svalbard():
+    from understory_core.s2_cloud import utm_zones
+
+    zones = utm_zones(np.array([60.0, 78.0, 78.0, 78.0]), np.array([5.0, 10.0, 25.0, 40.0]))
+    assert zones.tolist() == [32, 33, 35, 37]
 
 
 def test_mgrs_band_x_reaches_84_north():
