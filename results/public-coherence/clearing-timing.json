@@ -1,0 +1,399 @@
+{
+  "large patch": "20+ eight-way connected 2020 clearing cells with watched forest (clearing-patches.json)",
+  "first bare": "first 2020 month whose Sentinel-2 looks are mostly not vegetated (SCL 5 at least as often as SCL 4), median over the patch's cells; never if under 25% of its cells ever look bare",
+  "radar baseline": "December 2019 to February 2020",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "large patches": {
+        "patches": 87,
+        "January-February": 0.023,
+        "March-May": 0.1494,
+        "June-August": 0.4138,
+        "September-November": 0.3908,
+        "December": 0.0,
+        "never seen bare": 0.023
+      },
+      "found": {
+        "patches": 68,
+        "January-February": 0.0294,
+        "March-May": 0.1029,
+        "June-August": 0.5147,
+        "September-November": 0.3382,
+        "December": 0.0,
+        "never seen bare": 0.0147
+      },
+      "missed": {
+        "patches": 19,
+        "January-February": 0.0,
+        "March-May": 0.3158,
+        "June-August": 0.0526,
+        "September-November": 0.5789,
+        "December": 0.0,
+        "never seen bare": 0.0526
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "large patches": {
+        "patches": 171,
+        "January-February": 0.2632,
+        "March-May": 0.3626,
+        "June-August": 0.2105,
+        "September-November": 0.1637,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "found": {
+        "patches": 162,
+        "January-February": 0.2716,
+        "March-May": 0.3765,
+        "June-August": 0.2099,
+        "September-November": 0.142,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 9
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "large patches": {
+        "patches": 114,
+        "January-February": 0.6316,
+        "March-May": 0.1579,
+        "June-August": 0.0965,
+        "September-November": 0.114,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "found": {
+        "patches": 112,
+        "January-February": 0.6339,
+        "March-May": 0.1607,
+        "June-August": 0.0982,
+        "September-November": 0.1071,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 2
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "large patches": {
+        "patches": 56,
+        "January-February": 0.2143,
+        "March-May": 0.2679,
+        "June-August": 0.1964,
+        "September-November": 0.3036,
+        "December": 0.0,
+        "never seen bare": 0.0179
+      },
+      "found": {
+        "patches": 33,
+        "January-February": 0.1818,
+        "March-May": 0.4242,
+        "June-August": 0.2727,
+        "September-November": 0.1212,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 23,
+        "January-February": 0.2609,
+        "March-May": 0.0435,
+        "June-August": 0.087,
+        "September-November": 0.5652,
+        "December": 0.0,
+        "never seen bare": 0.0435
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "large patches": {
+        "patches": 39,
+        "January-February": 0.2051,
+        "March-May": 0.2051,
+        "June-August": 0.4615,
+        "September-November": 0.1282,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "found": {
+        "patches": 31,
+        "January-February": 0.2258,
+        "March-May": 0.2581,
+        "June-August": 0.3871,
+        "September-November": 0.129,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 8
+      }
+    },
+    {
+      "site": "congo-basin",
+      "large patches": {
+        "patches": 1
+      },
+      "found": {
+        "patches": 1
+      },
+      "missed": {
+        "patches": 0
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "large patches": {
+        "patches": 113,
+        "January-February": 0.0354,
+        "March-May": 0.0531,
+        "June-August": 0.5929,
+        "September-November": 0.3186,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "found": {
+        "patches": 98,
+        "January-February": 0.0204,
+        "March-May": 0.0612,
+        "June-August": 0.6735,
+        "September-November": 0.2449,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 15,
+        "January-February": 0.1333,
+        "March-May": 0.0,
+        "June-August": 0.0667,
+        "September-November": 0.8,
+        "December": 0.0,
+        "never seen bare": 0.0
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "large patches": {
+        "patches": 144,
+        "January-February": 0.3125,
+        "March-May": 0.6875,
+        "June-August": 0.0,
+        "September-November": 0.0,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "found": {
+        "patches": 135,
+        "January-February": 0.3259,
+        "March-May": 0.6741,
+        "June-August": 0.0,
+        "September-November": 0.0,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 9
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "large patches": {
+        "patches": 112,
+        "January-February": 0.7589,
+        "March-May": 0.1071,
+        "June-August": 0.0268,
+        "September-November": 0.0982,
+        "December": 0.0,
+        "never seen bare": 0.0089
+      },
+      "found": {
+        "patches": 84,
+        "January-February": 0.7976,
+        "March-May": 0.119,
+        "June-August": 0.0357,
+        "September-November": 0.0476,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 28,
+        "January-February": 0.6429,
+        "March-May": 0.0714,
+        "June-August": 0.0,
+        "September-November": 0.25,
+        "December": 0.0,
+        "never seen bare": 0.0357
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "large patches": {
+        "patches": 76,
+        "January-February": 0.1053,
+        "March-May": 0.25,
+        "June-August": 0.2763,
+        "September-November": 0.3158,
+        "December": 0.0263,
+        "never seen bare": 0.0263
+      },
+      "found": {
+        "patches": 60,
+        "January-February": 0.1333,
+        "March-May": 0.3,
+        "June-August": 0.3333,
+        "September-November": 0.2333,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 16,
+        "January-February": 0.0,
+        "March-May": 0.0625,
+        "June-August": 0.0625,
+        "September-November": 0.625,
+        "December": 0.125,
+        "never seen bare": 0.125
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "large patches": {
+        "patches": 90,
+        "January-February": 0.0111,
+        "March-May": 0.9444,
+        "June-August": 0.0444,
+        "September-November": 0.0,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "found": {
+        "patches": 85,
+        "January-February": 0.0118,
+        "March-May": 0.9412,
+        "June-August": 0.0471,
+        "September-November": 0.0,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 5
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "large patches": {
+        "patches": 138,
+        "January-February": 0.0,
+        "March-May": 0.9565,
+        "June-August": 0.029,
+        "September-November": 0.0072,
+        "December": 0.0,
+        "never seen bare": 0.0072
+      },
+      "found": {
+        "patches": 68,
+        "January-February": 0.0,
+        "March-May": 0.9559,
+        "June-August": 0.0441,
+        "September-November": 0.0,
+        "December": 0.0,
+        "never seen bare": 0.0
+      },
+      "missed": {
+        "patches": 70,
+        "January-February": 0.0,
+        "March-May": 0.9571,
+        "June-August": 0.0143,
+        "September-November": 0.0143,
+        "December": 0.0,
+        "never seen bare": 0.0143
+      }
+    }
+  ],
+  "prediction": {
+    "(a)": [
+      {
+        "site": "guatemala-peten",
+        "held": false,
+        "missed": 0.0,
+        "found": 0.0
+      },
+      {
+        "site": "sumatra-riau",
+        "held": false,
+        "missed": 0.2609,
+        "found": 0.1818
+      }
+    ],
+    "(b)": [
+      {
+        "site": "amazon-para",
+        "held": false
+      },
+      {
+        "site": "oregon-coast-range",
+        "held": false
+      },
+      {
+        "site": "eastern-woodland",
+        "held": false
+      },
+      {
+        "site": "central-kalimantan",
+        "held": false
+      },
+      {
+        "site": "bolivia-chiquitania",
+        "held": false
+      },
+      {
+        "site": "alberta-boreal",
+        "held": false
+      },
+      {
+        "site": "sweden-boreal",
+        "held": false
+      },
+      {
+        "site": "georgia-pine",
+        "held": false
+      },
+      {
+        "site": "honduras-moskitia",
+        "held": false
+      }
+    ]
+  },
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "scene": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

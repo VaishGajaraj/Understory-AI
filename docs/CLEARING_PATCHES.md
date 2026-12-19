@@ -127,6 +127,61 @@ the run pointed out that the any-cell rule makes this close to certain,
 so it is kept as committed but not used as evidence. The per-cell check
 above is the result to rely on.
 
+## Is Petén's miss about timing?
+
+The watch compares each 2020 growing season with the winter before it
+(December 2019 to February 2020). If a clearing were made in that winter,
+the baseline would already hold it and the watch would have no change
+left to see. To test this, the Sentinel-2 scene class gives, for each
+large patch, the first 2020 month in which its cells look mostly bare
+(more not-vegetated than vegetated looks; the median month over the
+patch's cells, or never if under a quarter of its cells ever look bare).
+
+<!-- timing-table:start -->
+| Site | Large patches found / missed | Jan-Feb: found / missed | Mar-May: found / missed | Sep-Nov: found / missed | Never bare: found / missed |
+|---|---|---|---|---|---|
+| Petén, Guatemala | 68 / 70 | 0 % / 0 % | 96 % / 96 % | 0 % / 1.4 % | 0 % / 1.4 % |
+| Mosquitia, Honduras | 85 / 5 | 1.2 % / – | 94 % / – | 0 % / – | 0 % / – |
+| Pará, Brazil | 68 / 19 | 2.9 % / 0 % | 10 % / 32 % | 34 % / 58 % | 1.5 % / 5.3 % |
+| Chiquitania, Bolivia | 98 / 15 | 2.0 % / 13 % | 6.1 % / 0 % | 24 % / 80 % | 0 % / 0 % |
+| Riau, Indonesia | 33 / 23 | 18 % / 26 % | 42 % / 4.3 % | 12 % / 57 % | 0 % / 4.3 % |
+| Central Kalimantan, Indonesia | 31 / 8 | 23 % / – | 26 % / – | 13 % / – | 0 % / – |
+| Congo basin, DRC | 1 / 0 | – / – | – / – | – / – | – / – |
+| Oregon, USA | 162 / 9 | 27 % / – | 38 % / – | 14 % / – | 0 % / – |
+| Virginia, USA | 112 / 2 | 63 % / – | 16 % / – | 11 % / – | 0 % / – |
+| Georgia, USA | 60 / 16 | 13 % / 0 % | 30 % / 6.2 % | 23 % / 62 % | 0 % / 12 % |
+| Alberta, Canada | 135 / 9 | 33 % / – | 67 % / – | 0 % / – | 0 % / – |
+| Boreal Sweden | 84 / 28 | 80 % / 64 % | 12 % / 7.1 % | 4.8 % / 25 % | 0 % / 3.6 % |
+<!-- timing-table:end -->
+
+Groups of fewer than 10 patches are shown as "–".
+At the boreal and temperate tiles a "bare" look in January–February can be
+leaf-off or low winter light rather than clearing, so read that column
+for the tropical tiles.
+
+**Timing does not explain Petén.** Petén's large clearings almost all
+first look bare in March–May (96 % of found and 96 % of missed patches),
+and none in January–February. Found and missed patches have the same
+timing, so a winter clearing hidden in the baseline is not the reason.
+Mosquitia has the same March–May timing and finds 94 %. Both committed
+predictions failed: missed patches at Petén and Riau were not first bare
+in January–February 1.5 times as often as found ones (0 % against 0 % at
+Petén; 26 % against 18 % at Riau), and Petén's share of winter-bare
+patches (0 %) is not higher than at any of the nine strong tiles.
+
+**What the run does show is late clearing.** At four tiles where enough
+large patches are missed to compare, missed patches first look bare in
+September–November far more often than found ones: Pará (58 % against
+34 %), Chiquitania (80 % against 24 %), Riau (57 % against 12 %) and
+Georgia (62 % against 23 %). A clearing that opens in October or November
+has only the end of the last radar season to show up in, which fits a
+miss. This is a pattern in the run, not a tested prediction.
+
+So Petén's gap is still open. With timing ruled out, the next candidates
+are the radar signal itself at Petén (how far coherence and VH backscatter
+move on a cleared cell there compared with Mosquitia) and what is left
+standing after clearing, such as burned stems.
+
 ## What this means for patch-based studies
 
 - Patch size from radar is usable for large clearings at nine of the
@@ -165,10 +220,11 @@ above is the result to rely on.
 
 ```
 uv run understory-clearing-patches --dir results/public-coherence
+uv run understory-clearing-timing --dir results/public-coherence
 ```
 
-The run rewrites `results/public-coherence/clearing-patches.json` and the
-table above. `--table-only` rewrites the table from the last run.
+The runs rewrite `results/public-coherence/clearing-patches.json`,
+`clearing-timing.json` and the two tables above. `--table-only` rewrites the table from the last run.
 
 ## Sources
 

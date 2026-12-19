@@ -148,8 +148,8 @@ def render_table(rows: list[dict[str, Any]]) -> str:
 
     lines = [
         "| Site | Large patches found / missed | Jan-Feb: found / missed "
-        "| Mar-May: found / missed | Never bare: found / missed |",
-        "|---|---|---|---|---|",
+        "| Mar-May: found / missed | Sep-Nov: found / missed | Never bare: found / missed |",
+        "|---|---|---|---|---|---|",
     ]
     ok = {r["site"]: r for r in rows if "status" not in r}
     for name in [n for n in PLACES if n in ok]:
@@ -160,7 +160,7 @@ def render_table(rows: list[dict[str, Any]]) -> str:
 
         lines.append(
             f"| {PLACES[name]} | {f['patches']} / {m['patches']} | {pair('January-February')} "
-            f"| {pair('March-May')} | {pair('never seen bare')} |"
+            f"| {pair('March-May')} | {pair('September-November')} | {pair('never seen bare')} |"
         )
     return "\n".join(lines)
 

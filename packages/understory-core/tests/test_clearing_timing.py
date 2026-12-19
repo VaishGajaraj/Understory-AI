@@ -64,3 +64,16 @@ def test_check_prediction_and_table():
     assert out["(b)"] == [{"site": "amazon-para", "held": True}]
     table = render_table(rows)
     assert "Petén, Guatemala | 20 / 20 | 20 % / 50 %" in table
+
+
+def test_committed_doc_table_matches_committed_results():
+    import json
+    from pathlib import Path
+
+    from understory_core.clearing_timing import TABLE_END, TABLE_START
+
+    root = Path(__file__).resolve().parents[3]
+    rows = json.loads((root / "results/public-coherence/clearing-timing.json").read_text())["sites"]
+    doc = (root / "docs/CLEARING_PATCHES.md").read_text()
+    inside = doc[doc.index(TABLE_START) + len(TABLE_START) : doc.index(TABLE_END)].strip()
+    assert inside == render_table(rows)
