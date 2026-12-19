@@ -223,8 +223,10 @@ def floor_quantile(looks: float, q: float = 0.95) -> float:
 
     At gamma = 0, |g_hat|^2 ~ Beta(1, L - 1), so the quantile is closed-form.
     """
-    if looks <= 1:
-        raise ValueError("looks must exceed 1")
+    if looks < 2:
+        # Same bound as the estimator model, so fit_priors fails here, with a
+        # clear message, rather than deep inside the debias curve.
+        raise ValueError("looks must be at least 2")
     return float(math.sqrt(1.0 - (1.0 - q) ** (1.0 / (looks - 1.0))))
 
 
@@ -266,15 +268,29 @@ def pair_stats(
 def _fit_decay(
     stats: list[PairStats], prior: ClassPrior, *, at_floor: bool = False
 ) -> tuple[ClassPrior, bool, str, float | None]:
+    # The level at each baseline is the median over every pair, floor pairs
+    # included: dropping them first would take the median of the survivors
+    # and make a mostly decorrelated class look well correlated.
     by_dt: dict[float, list[float]] = {}
     for s in stats:
-        if s.debiased_median > 0:
-            by_dt.setdefault(s.temporal_baseline_days, []).append(s.debiased_median)
-    if not by_dt:
+        by_dt.setdefault(s.temporal_baseline_days, []).append(max(s.debiased_median, 0.0))
+    medians = {d: float(np.median(v)) for d, v in by_dt.items()}
+    kept = sorted(d for d, m in medians.items() if m > 0)
+    if not kept:
         return prior, False, "every pair sits at the estimator floor; prior kept", None
-    dts = np.array(sorted(by_dt))
-    level = np.array([float(np.median(by_dt[d])) for d in dts])
-    weight = np.array([len(by_dt[d]) for d in dts], dtype=float)
+    # A baseline whose median sits at the floor has no measurable level (its
+    # log is undefined), so it cannot enter the fit; say so in the note,
+    # because those are the baselines that show the strongest decay.
+    floored = sorted(d for d, m in medians.items() if m <= 0)
+    floored_note = (
+        f"; {', '.join(f'{d:g}' for d in floored)}-day pairs left out, their median at "
+        "the estimator floor"
+        if floored
+        else ""
+    )
+    dts = np.array(kept)
+    level = np.array([medians[d] for d in kept])
+    weight = np.array([len(by_dt[d]) for d in kept], dtype=float)
     log_level = np.log(level)
     if at_floor:
         note = (
@@ -286,13 +302,25 @@ def _fit_decay(
         if slope < 0:
             tau = float(np.clip(-1.0 / slope, *TAU_BOUNDS_DAYS))
             ceiling = float(np.clip(math.exp(intercept), 1e-3, 1.0))
+            note = f"fitted across temporal baselines {', '.join(f'{d:g}' for d in dts)} days"
+            if intercept > 0:
+                # The free fit wants a ceiling above 1. Clipping the ceiling
+                # alone would leave tau from the free slope and bias every
+                # prediction low, so re-fit tau with the ceiling held at 1:
+                # log(level) = -dt / tau, weighted least squares through 0.
+                rate = -float(np.sum(weight * dts * log_level)) / float(np.sum(weight * dts**2))
+                if rate <= 0:
+                    tau = TAU_BOUNDS_DAYS[1]
+                else:
+                    tau = float(np.clip(1.0 / rate, *TAU_BOUNDS_DAYS))
+                ceiling = 1.0
+                note += "; the free fit implied a ceiling above 1, so tau re-fitted at ceiling 1"
             residual = log_level - (math.log(ceiling) - dts / tau)
             rmse = float(np.sqrt(np.average(residual**2, weights=weight)))
-            note = f"fitted across temporal baselines {', '.join(f'{d:g}' for d in dts)} days"
             return (
                 ClassPrior(tau_days=round(tau, 2), ceiling=round(ceiling, 4)),
                 True,
-                note,
+                note + floored_note,
                 round(rmse, 4),
             )
         note = "no decay across temporal baselines; prior tau kept, ceiling fitted"
@@ -326,7 +354,7 @@ def _fit_decay(
     return (
         ClassPrior(tau_days=round(tau, 2), ceiling=round(ceiling, 4)),
         False,
-        note,
+        note + floored_note,
         round(rmse, 4),
     )
 

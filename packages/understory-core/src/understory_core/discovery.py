@@ -138,8 +138,10 @@ def _h5_size_bytes(properties: dict) -> int | None:
     if isinstance(raw, int):
         return raw
     if isinstance(raw, dict):
+        # Only the HDF5's own size will do: a browse PNG's or an XML's size
+        # would fail a correct download's length check, so no fallback.
         h5 = [v for name, v in raw.items() if name.endswith(".h5")]
-        entry = (h5 or list(raw.values()))[0] if raw else None
+        entry = h5[0] if h5 else None
         if isinstance(entry, dict) and isinstance(entry.get("bytes"), int):
             return entry["bytes"]
     return None
@@ -225,15 +227,23 @@ def search_gunw_pairs(
     # asf_search.search is a function shadowing a submodule of the same name,
     # which the type checker resolves to the module; getattr sidesteps that.
     search_fn = getattr(asf, "search")  # noqa: B009
-    results = _with_retry(
-        lambda: search_fn(
+
+    def run_search():
+        found = search_fn(
             shortName=GUNW_COLLECTIONS[tier],
             intersectsWith=aoi.wkt,
             start=start.isoformat(),
-            end=end.isoformat(),
+            # A bare date parses as that day's midnight, which would leave out
+            # every granule acquired on the end date itself.
+            end=f"{_as_date(end).isoformat()}T23:59:59Z",
             maxResults=max_results,
         )
-    )
+        # asf_search logs a failed CMR page and returns what it has; a short
+        # list would then read as gaps in the frame. Raise so it is retried.
+        found.raise_if_incomplete()
+        return found
+
+    results = _with_retry(run_search)
     pairs = [pair_from_asf_properties(r.properties, tier) for r in results]
     if not pairs:
         logger.warning(
@@ -248,6 +258,11 @@ def search_gunw_pairs(
     return sorted(pairs, key=lambda p: (p.frame_key, p.reference_start))
 
 
+def _as_date(value: date) -> date:
+    """A datetime is a date too; keep only its calendar day for the bound."""
+    return value.date() if isinstance(value, datetime) else value
+
+
 def _with_retry(op, attempts: int = 3, base_delay_s: float = 2.0):
     """Retry a CMR/ASF call on transient failures with exponential backoff.
 
@@ -260,10 +275,18 @@ def _with_retry(op, attempts: int = 3, base_delay_s: float = 2.0):
     import asf_search as asf
     import requests
 
-    transient = (asf.exceptions.ASFSearchError, requests.RequestException, ConnectionError)
+    transient = (
+        asf.exceptions.ASFSearchError,
+        asf.exceptions.CMRIncompleteError,
+        requests.RequestException,
+        ConnectionError,
+    )
     for attempt in range(attempts):
         try:
             return op()
+        except asf.exceptions.ASFSearch4xxError:
+            # A 4xx is a bad request, not a blip: the same call fails again.
+            raise
         except transient as e:
             if attempt == attempts - 1:
                 raise

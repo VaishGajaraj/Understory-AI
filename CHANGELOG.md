@@ -7,6 +7,26 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Core review fixes: stack builder, data search, priors fit.** A build
+  whose final geometry screen finds a defect now marks the store poisoned,
+  so opening or resuming it fails with "delete it and rebuild" instead of a
+  store that looks finished. A build killed after its last append is
+  finished on re-run (final screen, provenance), and a reprocessed granule
+  at the same midpoint is refused, on a partial resume too. Screening that
+  drops a pair from inside a 12-day run now keeps one unbroken run (the one
+  a resumed store already started, else the longest), so no 24-day hole
+  reaches the rolling baseline; the good pairs left out are listed as
+  `excluded_pairs`, not as defects. Effective looks are measured one
+  timestep at a time, with the water mask put in the stack's own order. The ASF search now
+  retries an incomplete result instead of returning a short list, does not
+  retry bad requests, and includes granules acquired on the end date; the
+  expected file size comes only from the HDF5 entry. The priors fit takes
+  each baseline's median over every pair, floor pairs included, and re-fits
+  tau with the ceiling held at 1 when the free fit wants a ceiling above 1;
+  a baseline whose median sits at the floor is named in the fit note.
+  `residual_z` builds its sigma from the prediction, so an observed 1.0 is
+  finite. No committed result changes.
+
 - **Benchmark scoring: review fixes.** Median latency and lead now average
   the two middle values for an even count (the code took the upper one,
   which could turn a 21-day lead FAIL into a PASS). A run scores only the
