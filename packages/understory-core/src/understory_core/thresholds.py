@@ -6,7 +6,7 @@ quantile), cells above it are flagged, and cells tied at it are flagged in
 the share that makes the sample's own false-alarm rate exactly the target.
 Coherence is stored in 0.01 steps, so whole runs of cells can tie at the
 threshold; flagging none of them, as a plain ``score > threshold`` does, runs
-the detector at a lower rate than stated (as low as a fifth of it at 0.1 %
+the detector at a lower rate than stated (as low as a sixth of it at 0.1 %
 in the Congo basin) and understates its recall.
 """
 

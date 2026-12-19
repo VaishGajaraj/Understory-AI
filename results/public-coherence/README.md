@@ -235,12 +235,12 @@ to `summary.json`; section 4.8 of the whitepaper prints it.
     (coherence 0.09 against 0.04 for stable forest), so its year-of-loss
     label is likely late for many cells.
 20. **The Congo basin site is a failure case.** Cells Hansen records as
-    75–100 % cleared in 2020 are found 7 % of the time at 1 % false alarms;
+    75–100 % cleared in 2020 are found 8 % of the time at 1 % false alarms;
     the best season reaches AUC 0.73.
 21. **Pooling forests helps calibration but does not replace it.** Fitted
     on the other eleven sites, a coherence threshold set for 1 % false
     alarms gives 0–13 % at a new site in Sep–Nov; fitted on one other
-    site, 0–92 % (`transfer-all-fall.json`).
+    site, 0–93 % (`transfer-all-fall.json`).
 
 ### Reading along lines
 

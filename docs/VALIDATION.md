@@ -12,10 +12,11 @@ helpers. The base coherence study (sections 4.3–4.8), the backscatter
 fusion and transfer studies, and the block bootstrap flagged only cells
 strictly above the threshold. Coherence is stored in 0.01 steps, so many
 stable-forest cells tie at the threshold, and those cells were never
-flagged: the base study ran at 0.14–0.99 times its stated rate (Pará,
+flagged: the base study ran at as little as a sixth of its stated rate
+against stable forest (0.17 times in the Congo basin at 0.1 %; Pará,
 September–November at 1 %: 0.39 %), which understated coherence's recall
-and overstated what the watches gain over it. All threshold-at-a-rate
-code now goes through one module, `understory_core.thresholds`: the
+and overstated what the watches gain over it. Every threshold set at a rate
+is now set by one module, `understory_core.thresholds`: the
 threshold is the inverted-CDF quantile of the stable-forest sample, and
 cells tied at it are counted in the share that makes the rate exactly
 the target. A test checks that quantised scores run at the stated rate.
@@ -36,7 +37,7 @@ finding ranges.
 - **Fusion and transfer (sections 4.5, 4.6).** Pará's held-out coherence
   recall, east half, 77 % → 79 %; the threshold carried from Pará flags
   24 % of Oregon's stable forest (was 22 %). Other cells unchanged.
-- **Twelve forests (section 4.8, abstract findings 3 and 4).** Year-end
+- **Twelve forests (section 4.8, abstract findings 3 and 4, results README).** Year-end
   recall moves up 0–5 points (Pará 81 % → 86 %, Alberta 70 % → 74 %,
   Congo basin 5 % → 6 %, Sweden unchanged at 53 %). Finding 3 reads
   66–86 % (was 62–81 %), and "half to four-fifths" where clearing is
@@ -68,10 +69,15 @@ finding ranges.
   signal costs 6–46 points (was 7–47).
 - **Still on a strict threshold.** Five map-making studies compare a
   near-continuous watch score with a linear quantile (alert sorting,
-  loss area, clean-up choice's ring, alert growing, the patch filter).
-  Measured on their scores the rate falls short by at most 4 % of the
-  target and recall by at most 0.04 points, so they are left for a
-  later pass. The previous entry's list of eight is otherwise done.
+  loss area, clean-up choice's ring, alert growing, the patch filter),
+  and seven take the shared threshold but draw their alert maps with a
+  strict `>` (alert anatomy, dating lag, later clearing, false-alarm
+  hotspots, hotspot cover, tile alert rates, miss anatomy), so their
+  maps and false-alarm counts drop the tied share that their recall
+  includes. Measured on these watch scores the rate falls short by at
+  most 4 % of the target and recall by at most 0.04 points; they move
+  onto the shared rule in the next pass. The previous entry's list of
+  eight is otherwise done.
 
 ## December 19, 2026, threshold review
 

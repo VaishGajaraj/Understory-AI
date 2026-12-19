@@ -492,7 +492,7 @@ def roc_summary(
     threshold is set on the negatives by ``thresholds.calibrate``: cells
     above it are flagged, and cells tied at it in the share that makes the
     negatives' rate exactly the target. Scores here are quantised to 0.01,
-    so flagging no tied cells would run well under the target (a fifth of it
+    so flagging no tied cells would run well under the target (a sixth of it
     in places) and understate recall. The rate is computed, not assumed.
     """
     pos = positives[np.isfinite(positives)]

@@ -11,8 +11,8 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   coherence study, the fusion and transfer studies and the block
   bootstrap flagged only cells strictly above the threshold, so cells
   tied at it (coherence is stored in 0.01 steps) were never flagged and
-  the base study ran at 0.14–0.99 times its stated rate. Every
-  threshold-at-a-rate now goes through `understory_core.thresholds`,
+  the base study ran at as little as a sixth of its stated rate. Every
+  threshold set at a rate now comes from `understory_core.thresholds`,
   which counts tied cells in the share that makes the rate exact, with a
   test on quantised scores. Rerun on the public data: year-end recall at
   1 % rises 0–5 points (Pará 81 % → 86 %), the partial-clearing table
