@@ -28,6 +28,8 @@ from understory_core.loss_area import area_found
 from understory_core.miss_anatomy import FALSE_ALARM_RATE, WATCH
 from understory_core.patch_filter import keep_groups, threshold_for_rate
 from understory_core.public_coherence import DETECTION_INTERVAL_DAYS, Site
+from understory_core.thresholds import calibrate
+from understory_core.thresholds import flag as tie_flag
 
 STEPS = ("none", "patch of 4", "ring at 95 %")
 PATCH_CELLS = 4
@@ -38,7 +40,7 @@ def flag(step: str, score: np.ndarray, stable: np.ndarray, valid: np.ndarray) ->
     """The watch's alerts after ``step``, held at 1 % false alarms on ``stable``."""
     with np.errstate(invalid="ignore"):
         if step == "none":
-            return valid & (score > np.quantile(score[stable], 1 - FALSE_ALARM_RATE))
+            return valid & tie_flag(score, *calibrate(score[stable], FALSE_ALARM_RATE))
         if step == "patch of 4":
             threshold = threshold_for_rate(score, stable, PATCH_CELLS, FALSE_ALARM_RATE)
             return valid & keep_groups(score > threshold, PATCH_CELLS)

@@ -35,6 +35,7 @@ from understory_core.public_coherence import (
     _resample_to_site,
     hansen_tile,
 )
+from understory_core.thresholds import calibrate, flag, tie_draw
 
 RATES = (0.01, 0.001)
 PRIOR_LOSS_SHARE = 0.05
@@ -137,11 +138,15 @@ def lift(
     return out
 
 
-def first_alert_season(ranks: dict[str, np.ndarray], threshold: float) -> np.ndarray:
+def first_alert_season(
+    ranks: dict[str, np.ndarray], threshold: float, draw: np.ndarray | None = None
+) -> np.ndarray:
     """Index into ``GROWING`` of the first season a cell's watch score passes ``threshold``.
 
     Each season's score is the higher of its coherence and VH-drop ranks,
-    as in the two-signal watch; cells that never pass get -1.
+    as in the two-signal watch; cells that never pass get -1. A season tied
+    at the threshold passes where ``draw`` (the map's tie draw) is true, so
+    the seasons agree with the map flagged at the same threshold.
     """
     import warnings
 
@@ -150,7 +155,9 @@ def first_alert_season(ranks: dict[str, np.ndarray], threshold: float) -> np.nda
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", category=RuntimeWarning)
             season = np.nanmax(np.stack([ranks[f"coherence {s}"], ranks[f"vh-drop {s}"]]), axis=0)
-        passed.append(np.nan_to_num(season, nan=-np.inf) > threshold)
+        season = np.nan_to_num(season, nan=-np.inf)
+        tied = (season == threshold) & draw if draw is not None else False
+        passed.append((season > threshold) | tied)
     stack = np.stack(passed)
     return np.where(stack.any(axis=0), stack.argmax(axis=0), -1)
 
@@ -200,8 +207,10 @@ def site_later_clearing(site: Site) -> dict[str, Any]:
     }
     for rate in RATES:
         threshold, found = recall_at_rate(score[cleared], score[stable], rate)
-        flagged = score > threshold
-        first = first_alert_season(ranks, threshold)
+        _, share = calibrate(score[stable], rate)
+        draw = tie_draw(score.shape, share)
+        flagged = flag(score, threshold, share, draw)
+        first = first_alert_season(ranks, threshold, draw)
         never_cut = standing & ~np.logical_or.reduce(list(cut.values()))
         out["rates"].append(
             {

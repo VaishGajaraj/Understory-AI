@@ -50,3 +50,20 @@ def test_weighted_scores_count_ties_like_calibrate():
 def test_an_empty_reference_is_refused():
     with pytest.raises(ValueError, match="empty"):
         calibrate(np.array([]), 0.01)
+
+
+def test_flag_draws_tied_cells_to_hold_the_rate_on_a_map():
+    """A map is yes/no per cell: the tied share is drawn, seeded, and never NaN."""
+    from understory_core.thresholds import flag, tie_draw
+
+    rng = np.random.default_rng(3)
+    neg = np.round(rng.beta(8, 4, 200_000), 2)
+    threshold, share = calibrate(neg, 0.012)
+    assert 0 < share < 1
+    flagged = flag(neg, threshold, share)
+    assert flagged.mean() == pytest.approx(0.012, abs=0.001)
+    assert (flagged == flag(neg, threshold, share)).all()  # same map every run
+    assert not flag(np.array([np.nan]), threshold, 1.0).any()
+    draw = tie_draw(neg.shape, share)
+    assert (flag(neg, threshold, share, draw) == flagged).all()
+    assert (flag(neg, threshold, 0.0) == (neg > threshold)).all()
