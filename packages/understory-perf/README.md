@@ -70,14 +70,15 @@ Two things follow, both now pinned by tests:
 
 Likewise, end-to-end latency measured under compressed arrivals is a stress
 result. The `alert-latency-p95` objective instead replays the measured service
-times through a first-come, first-served queue at the real arrival times
+times (failed items' too) through a first-come, first-served queue at the real
+scheduled arrival times
 (`RunResult.real_latencies`): at a steady cadence that is the service time, and a
 backlog offered all at once, or a burst, waits in the queue and the wait counts.
 The compressed figure is carried in the objective's note rather than mistaken for
 a prediction.
 
-`timeout_seconds` bounds a run from its start, submission included. When it
-passes, running workers are stopped and every item not finished is recorded as a
+`timeout_seconds` is how long a run may go on after its last item is due. When
+it passes, running workers are stopped and every item not finished is recorded as a
 failure under its own AOI and frame group; a worker the OS kills is recorded the
 same way instead of ending the run.
 

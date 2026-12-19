@@ -93,6 +93,10 @@ def shape_kwargs(config: ScenarioConfig) -> dict:
     A setting silently dropped would leave a report describing a run that was
     not the one asked for.
     """
+    if config.shape not in workload.BUILDERS:
+        raise ValueError(
+            f"unknown workload shape '{config.shape}' (known: {sorted(workload.BUILDERS)})"
+        )
     kwargs: dict = {"compression": config.compression}
     given = config.model_fields_set
     if config.shape in CYCLE_SHAPES:

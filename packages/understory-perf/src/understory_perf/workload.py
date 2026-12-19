@@ -179,6 +179,10 @@ def reprocess_backlog(
     ``deadline_days``, during which the steady cycle keeps running underneath.
     """
     depth = int(pairs_per_year() * history_years)
+    if depth < 1:
+        raise ValueError(
+            f"history_years={history_years:g} gives no pairs; use at least one pair's worth"
+        )
     items = [
         WorkItem(aoi=f"aoi-{a:04d}", frame_group=g, n_pairs=depth, seed=a * 31 + g)
         for a in range(n_aoi)
@@ -211,6 +215,10 @@ def aoi_backfill(
 ) -> Workload:
     """Onboarding: new AOIs need full history before they emit a first alert."""
     depth = int(pairs_per_year() * history_years)
+    if depth < 1:
+        raise ValueError(
+            f"history_years={history_years:g} gives no pairs; use at least one pair's worth"
+        )
     items = [
         WorkItem(aoi=f"new-aoi-{a:04d}", frame_group=g, n_pairs=depth, seed=a * 17 + g)
         for a in range(n_aoi)

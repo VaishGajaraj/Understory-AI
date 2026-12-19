@@ -23,6 +23,7 @@ import threading
 import time
 from concurrent.futures import Future, ProcessPoolExecutor, as_completed
 from concurrent.futures import TimeoutError as FuturesTimeout
+from concurrent.futures.process import BrokenProcessPool
 from dataclasses import asdict, dataclass, field
 
 from understory_core.tiling import DEFAULT_TILE_BUDGET_BYTES
@@ -84,32 +85,51 @@ class RunResult:
             (t["service_start"] - t["available_at"]) + t["service_seconds"] for t in self.ok_timings
         )
 
+    def _replay(self) -> list[tuple[float, float]]:
+        """(latency, wait) per successful item, replayed at the real arrival rate.
+
+        Every item that used a worker (failed ones too) is put through a
+        first-come, first-served queue with the run's worker count, so worker
+        time spent on failures is still charged. Each item arrives at its real
+        time: its scheduled model time when the run recorded it, otherwise its
+        offset in the run, undone by the compression. Scheduled times are
+        preferred because a wall-clock stamp carries any stall in the parent
+        process, which undoing the compression would magnify 10,000 times.
+        """
+        compression = self.compression if self.compression > 0 else 1.0
+        used = [t for t in self.timings if t["ok"] or t["service_seconds"] > 0]
+        if not any(t["ok"] for t in used):
+            return []
+        scheduled = all("scheduled_at" in (t.get("extra") or {}) for t in used)
+        if scheduled:
+            arrivals = [t["extra"]["scheduled_at"] / compression for t in used]
+        else:
+            start = min(t["available_at"] for t in used)
+            arrivals = [(t["available_at"] - start) / compression for t in used]
+        free = [0.0] * max(1, int(self.config["workers"]))
+        out: list[tuple[float, float]] = []
+        for arrival, timing in sorted(zip(arrivals, used, strict=True), key=lambda p: p[0]):
+            begin = max(arrival, heapq.heappop(free))
+            finish = begin + timing["service_seconds"]
+            heapq.heappush(free, finish)
+            if timing["ok"]:
+                out.append((finish - arrival, begin - arrival))
+        return out
+
     @property
     def real_latencies(self) -> list[float]:
         """Available-to-complete at the real arrival rate, in real seconds.
 
-        Replays the successful items through a first-come, first-served queue
-        with the run's worker count: each item arrives at its real time (its
-        offset in the run, undone by the compression) and takes the service
-        time it was measured to take. At a steady real cadence the queue is
-        empty and this is the service time; when the real arrivals bunch up (a
-        backlog offered all at once, a burst), the wait is in it too.
+        At a steady real cadence the queue is empty and this is the service
+        time; when the real arrivals bunch up (a backlog offered all at once, a
+        burst), the wait is in it too. See ``_replay``.
         """
-        ok = sorted(self.ok_timings, key=lambda t: t["available_at"])
-        if not ok:
-            return []
-        compression = self.compression if self.compression > 0 else 1.0
-        start = ok[0]["available_at"]
-        free = [0.0] * max(1, int(self.config["workers"]))
-        heapq.heapify(free)
-        out = []
-        for timing in ok:
-            arrival = (timing["available_at"] - start) / compression
-            begin = max(arrival, heapq.heappop(free))
-            finish = begin + timing["service_seconds"]
-            heapq.heappush(free, finish)
-            out.append(finish - arrival)
-        return sorted(out)
+        return sorted(latency for latency, _ in self._replay())
+
+    @property
+    def real_queue_waits(self) -> list[float]:
+        """Each successful item's wait in the queue at the real arrival rate."""
+        return sorted(wait for _, wait in self._replay())
 
     @property
     def queue_waits(self) -> list[float]:
@@ -414,10 +434,17 @@ def run(workload: Workload, config: RunConfig | None = None) -> RunResult:
     sampler.start()
     timings: list[StageTiming] = []
     started = time.perf_counter()
-    deadline = started + config.timeout_seconds
-
+    started_wall = time.time()
     arrivals = sorted(workload.arrivals, key=lambda a: a.at_seconds)
+    # The timeout is how long the run may go on after the last item is due,
+    # so a spread-out arrival schedule is never cut short by its own length.
+    span = arrivals[-1].at_seconds if arrivals else 0.0
+    deadline = started + span + config.timeout_seconds
+
     submitted: dict[Future, tuple[WorkItem, float]] = {}
+    scheduled_at: dict[Future, float] = {}
+    pool_broken = ""
+
     harvested: set[Future] = set()
     timed_out = False
     pool = ProcessPoolExecutor(max_workers=config.workers)
@@ -426,28 +453,33 @@ def run(workload: Workload, config: RunConfig | None = None) -> RunResult:
             # Hold submission until the item's model arrival time, so a burst
             # really is a burst and the queue really does build.
             due = started + arrival.at_seconds
-            if due > deadline:
-                timed_out = True
-                break
             delay = due - time.perf_counter()
             if delay > 0:
                 time.sleep(delay)
             available_at = time.time()
-            future = pool.submit(
-                detect_task,
-                arrival.item,
-                height_px,
-                width_px,
-                config.max_working_bytes,
-                available_at,
-            )
+            try:
+                future = pool.submit(
+                    detect_task,
+                    arrival.item,
+                    height_px,
+                    width_px,
+                    config.max_working_bytes,
+                    available_at,
+                )
+            except BrokenProcessPool as exc:
+                # A worker died (killed by the OS, most often): nothing more can
+                # run, so this item and every later one are failures, not a crash.
+                pool_broken = f"BrokenProcessPool: {exc}"
+                break
             submitted[future] = (arrival.item, available_at)
+            scheduled_at[future] = arrival.at_seconds
         try:
             remaining = max(0.0, deadline - time.perf_counter())
             for future in as_completed(list(submitted), timeout=remaining):
                 harvested.add(future)
                 item, available_at = submitted[future]
                 timing = _harvest(future, item, available_at, config)
+                timing.extra["scheduled_at"] = scheduled_at[future]
                 timings.append(timing)
                 if config.progress:
                     _log_progress(timing, len(timings), len(arrivals))
@@ -465,7 +497,9 @@ def run(workload: Workload, config: RunConfig | None = None) -> RunResult:
                     continue
                 if future.done() and not future.cancelled():
                     harvested.add(future)
-                    timings.append(_harvest(future, item, available_at, config))
+                    timing = _harvest(future, item, available_at, config)
+                    timing.extra["scheduled_at"] = scheduled_at[future]
+                    timings.append(timing)
     finally:
         makespan = time.perf_counter() - started
         if timed_out:
@@ -473,10 +507,12 @@ def run(workload: Workload, config: RunConfig | None = None) -> RunResult:
         pool.shutdown(wait=not timed_out, cancel_futures=True)
         sampler.stop()
 
-    reason = f"timed out after {config.timeout_seconds:.0f}s"
+    reason = f"timed out {config.timeout_seconds:.0f}s after the last arrival"
     pending = [value for future, value in submitted.items() if future not in harvested]
-    never_sent = [(a.item, 0.0) for a in arrivals[len(submitted) :]]
-    timings.extend(_unfinished(pending + never_sent, config, reason))
+    timings.extend(_unfinished(pending, config, reason))
+    # Never submitted because the pool broke: stamped when they were due.
+    never_sent = [(a.item, started_wall + a.at_seconds) for a in arrivals[len(submitted) :]]
+    timings.extend(_unfinished(never_sent, config, pool_broken or reason))
 
     return RunResult(
         workload=workload.name,

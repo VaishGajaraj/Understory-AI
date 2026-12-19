@@ -10,7 +10,7 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 - **Load-test harness: review fixes.** A timed-out run no longer counts
   finished items twice (which could hide every timed-out item and read as
   a pass); a worker the OS kills is recorded as a failure for its item
-  instead of losing the run; the timeout bounds the run from its start and
+  instead of losing the run; the timeout counts from the last arrival and
   stops running workers; timed-out items keep their frame group, so the
   capacity figure divides by every item offered. The alert-latency
   objective now replays measured service times at the real arrival times,

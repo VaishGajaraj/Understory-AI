@@ -153,9 +153,9 @@ def _latency(result) -> Objective:
             f"; under a {1 / result.compression:.0f}x compressed arrival rate the measured "
             f"end-to-end p95 was {burst_p95 / 60:.1f} min"
         )
-    service_p95 = result.percentile(result.service_times, 0.95)
-    if service_p95 is not None and p95_service > service_p95 * 1.01:
-        note += f"; {(p95_service - service_p95) / 3600:.2f} h of it is queue wait at the real rate"
+    wait_p95 = result.percentile(result.real_queue_waits, 0.95)
+    if wait_p95 is not None and wait_p95 > 0:
+        note += f"; p95 queue wait at the real rate {wait_p95 / 3600:.2f} h"
     if utilization is not None and utilization >= 1.0:
         note += "; queue is unstable at this utilization, so this is a floor, not a bound"
     return Objective(

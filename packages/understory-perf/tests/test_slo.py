@@ -367,7 +367,7 @@ def test_latency_replays_a_backlog_offered_all_at_once():
     result = compressed(1e-4, n_items=20, service_seconds=9 * 3600.0, workers=2, arrival_gap=0.0)
     objective = next(o for o in slo.evaluate(result).objectives if o.name == "alert-latency-p95")
     assert objective.status == "FAIL"
-    assert "queue wait at the real rate" in objective.note
+    assert "p95 queue wait at the real rate" in objective.note
     # Spread across the cycle, the same items never queue.
     steady = compressed(1e-4, n_items=20, service_seconds=9 * 3600.0, workers=2)
     assert max(steady.real_latencies) == pytest.approx(9 * 3600.0)
@@ -421,3 +421,30 @@ def test_a_setting_the_shape_does_not_use_is_refused():
     assert shape_kwargs(kept)["history_years"] == 2.0
     with pytest.raises(ValueError):
         ScenarioConfig(name="x", shape="steady-cycle", n_aoi=0)
+
+
+def test_the_replay_uses_scheduled_times_so_a_parent_stall_cannot_fake_a_queue():
+    """Wall stamps bunched by a 0.3 s stall would read as hours apart collapsing
+    to seconds once the 1e-4 compression is undone."""
+    result = compressed(1e-4, n_items=6, service_seconds=3600.0, workers=1)
+    for i, timing in enumerate(result.timings):
+        timing["available_at"] = 1000.0 + i * 0.001  # all stamped in one stall
+        timing["extra"] = {"scheduled_at": i * 2 * SECONDS_PER_DAY * 1e-4}
+    assert max(result.real_latencies) == pytest.approx(3600.0)
+    assert max(result.real_queue_waits) == 0.0
+
+
+def test_worker_time_spent_on_failures_is_still_charged_in_the_queue():
+    result = make_result(n_items=3, service_seconds=10.0, workers=1, arrival_gap=0.0, n_failed=2)
+    # Two failed items ran 10 s each before the one that succeeded.
+    assert result.real_latencies == [30.0]
+
+
+def test_unknown_shapes_and_empty_histories_are_named():
+    from understory_perf import workload
+    from understory_perf.cli import ScenarioConfig, shape_kwargs
+
+    with pytest.raises(ValueError, match="unknown workload shape 'steady_cycle'"):
+        shape_kwargs(ScenarioConfig(name="x", shape="steady_cycle", n_aoi=1, stack_depth=24))
+    with pytest.raises(ValueError, match="gives no pairs"):
+        workload.build("aoi-backfill", 1, history_years=0.001)
