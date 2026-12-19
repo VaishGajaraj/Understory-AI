@@ -7,6 +7,16 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Code review fixes (pilot report and shared watch code).** The pilot
+  report now leaves out any share drawn from fewer than 50 alerts, not
+  just the 2021 column: the Congo basin's fall "no clear image" share came
+  from 26 alerts and now reads "–" instead of "0 %". It no longer crashes
+  on a site a study could not read or a group with no alerts, picks the
+  1 % rate by value rather than by position, and rounds before choosing
+  how many decimals to show. `confirm-watch` no longer writes NaN for a
+  site with no alerts, and `confirm-watch` and `optical-wait` refuse a
+  `--sites` run that would drop other sites from their result file.
+
 - **Code review fixes (plot screener and clearing-patch study).** A code
   review of #125 and #126 found real bugs, now fixed and rerun on real
   data. Screener: the Hansen read window dropped the last row and column

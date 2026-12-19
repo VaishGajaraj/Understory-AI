@@ -104,8 +104,16 @@ def main(argv: list[str] | None = None) -> int:
     order = [s["site"] for s in json.loads((args.dir / "summary.json").read_text())["sites"]]
     out = args.dir / "optical-wait.json"
     kept = {}
-    if args.sites and out.exists():
-        kept = {s["site"]: s for s in json.loads(out.read_text())["sites"]}
+    if args.sites:
+        known = order
+        unknown = sorted(set(args.sites) - set(known))
+        if unknown:
+            parser.error(f"unknown sites: {', '.join(unknown)}")
+        if out.exists():
+            kept = {s["site"]: s for s in json.loads(out.read_text())["sites"]}
+        missing = [n for n in known if n not in args.sites and n not in kept]
+        if missing:
+            parser.error(f"--sites would drop {', '.join(missing)}; run every site first")
     rows = []
     for name in order:
         if args.sites and name not in args.sites:

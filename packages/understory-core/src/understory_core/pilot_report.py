@@ -11,7 +11,7 @@ directly to the hardest plots: those cleared close to the cut-off, and those
 the sky hid from optical satellites before it.
 
 This module runs no new analysis and reads no remote data. It gathers the
-per-site numbers a plot-screening team would ask about from six result
+per-site numbers a plot-screening team would ask about from five result
 files that earlier studies wrote from real public data, tags each site with
 its EU country risk class, and writes them to ``pilot-eudr.json`` and to a
 marked table in ``docs/PILOT_EUDR.md``. ``--check`` fails if the table in
@@ -85,32 +85,59 @@ def _site(result: dict[str, Any], name: str) -> dict[str, Any]:
     raise KeyError(f"{name} missing from a result file")
 
 
+REPORT_RATE = 0.01  # the later-clearing rate the 2021 columns report
+
+
+def _wait_share(group: dict[str, Any] | None) -> float | None:
+    """An optical-wait share, or None when its group has too few alerts to report."""
+    if not group or group.get("alerts", 0) < MIN_CELLS:
+        return None
+    return group.get("share with no clear look by 31 December")
+
+
+def _at_rate(rates: list[dict[str, Any]], rate: float) -> dict[str, Any]:
+    for row in rates:
+        if row["false alarm rate"] == rate:
+            return row
+    raise KeyError(f"later-clearing has no result at a {rate:.1%} false-alarm rate")
+
+
 def site_evidence(name: str, results: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Collect one site's screening numbers from the loaded result files."""
+    """Collect one site's screening numbers from the loaded result files.
+
+    A site a study could not read (a ``status`` row) gives no numbers from
+    that study, and a share drawn from fewer than ``MIN_CELLS`` cells or
+    alerts is left out rather than shown.
+    """
     place, country, risk = SITE_INFO[name]
-    watch = _site(results["confirm-watch"], name)["all alerts"]
-    alerts = _site(results["hidden-alerts"], name)["all alerts"]
-    wait = _site(results["optical-wait"], name)
-    later = _site(results["later-clearing"], name)["rates"][0]
-    looks = _site(results["false-alarm-looks"], name)
-    cut_2021 = later["first alert season"]["forest cut 2021"]
-    fall_share = cut_2021["fall"] if cut_2021["cells"] >= MIN_CELLS else None
+    rows = {study: _site(results[study], name) for study in RESULT_FILES}
+    ok = {study: row for study, row in rows.items() if "status" not in row}
+    watch = ok.get("confirm-watch", {}).get("all alerts", {})
+    alerts = ok.get("hidden-alerts", {}).get("all alerts", {})
+    wait = ok.get("optical-wait", {})
+    looks = ok.get("false-alarm-looks", {})
+    later = _at_rate(ok["later-clearing"]["rates"], REPORT_RATE) if "later-clearing" in ok else {}
+    cut_2021 = later.get("first alert season", {}).get("forest cut 2021", {"cells": 0})
+    fall_share = cut_2021.get("fall") if cut_2021["cells"] >= MIN_CELLS else None
+    by_season = wait.get("alerts on 2020 clearing, by season", {})
     return {
         "site": name,
         "place": place,
         "country": country,
         "EU risk class": risk,
-        "2020 clearing found": watch["2020 clearings found"],
-        "stable forest flagged": watch["false alarms on stable forest"],
-        "alerts that are 2020 clearing": alerts["share on 2020 clearing"],
-        "found clearing with no clear image by 31 December 2020": wait["alerts on 2020 clearing"][
-            "share with no clear look by 31 December"
-        ],
-        "found fall clearing with no clear image by 31 December 2020": wait[
-            "alerts on 2020 clearing, by season"
-        ]["fall"]["share with no clear look by 31 December"],
-        "false alarms that read open in 2020 images": looks["false alarms reading open in 2020"],
-        "forest loss dated 2021 flagged in 2020": later["cut 2021, flagged in 2020"],
+        "2020 clearing found": watch.get("2020 clearings found"),
+        "stable forest flagged": watch.get("false alarms on stable forest"),
+        "alerts that are 2020 clearing": alerts.get("share on 2020 clearing"),
+        "found clearing with no clear image by 31 December 2020": _wait_share(
+            wait.get("alerts on 2020 clearing")
+        ),
+        "found fall clearing with no clear image by 31 December 2020": _wait_share(
+            by_season.get("fall")
+        ),
+        "false alarms that read open in 2020 images": looks.get(
+            "false alarms reading open in 2020"
+        ),
+        "forest loss dated 2021 flagged in 2020": later.get("cut 2021, flagged in 2020"),
         "forest loss dated 2021 flagged in 2020: cells": cut_2021["cells"],
         "forest loss dated 2021 flagged in 2020: first flagged September-November": fall_share,
     }
@@ -132,8 +159,8 @@ def evidence(directory: Path) -> dict[str, Any]:
     return {
         "buyer": "EU operators and traders screening plots under the EUDR",
         "watch": results["confirm-watch"]["watch"],
-        "2021 columns": "two-signal watch at a 1 % rate, set on stable forest (sections 4.17 "
-        "and 4.48)",
+        "2021 columns": f"two-signal watch at a {REPORT_RATE * 100:g} % rate, set on stable forest "
+        "(sections 4.17 and 4.48)",
         "sites": [site_evidence(name, results) for name in order],
         "result files": [f"{name}.json" for name in RESULT_FILES],
         "sources": {**sources, **LEGAL_SOURCES},
@@ -147,7 +174,7 @@ def _pct(value: float | None) -> str:
         return "0 %"
     if 0 < value < 0.001:
         return "<0.1 %"
-    if value < 0.1:
+    if round(value * 100, 1) < 10:
         return f"{value * 100:.1f} %"
     return f"{value * 100:.0f} %"
 

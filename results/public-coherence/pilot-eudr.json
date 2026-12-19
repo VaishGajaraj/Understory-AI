@@ -57,7 +57,7 @@
       "stable forest flagged": 0.0085,
       "alerts that are 2020 clearing": 0.1,
       "found clearing with no clear image by 31 December 2020": 0.0,
-      "found fall clearing with no clear image by 31 December 2020": 0.0,
+      "found fall clearing with no clear image by 31 December 2020": null,
       "false alarms that read open in 2020 images": 0.0,
       "forest loss dated 2021 flagged in 2020": 0.0195,
       "forest loss dated 2021 flagged in 2020: cells": 38,
