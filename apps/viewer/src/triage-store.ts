@@ -128,3 +128,16 @@ export function browserStorage(): MarkStorage | null {
     return null
   }
 }
+
+/**
+ * The mark a press of ``status`` leaves on a detection: none when the press
+ * repeats its own mark, or names the status the detection already inherits
+ * from its label (that mark would add nothing); otherwise ``status``.
+ */
+export function nextMark(
+  current: TriageStatus | undefined,
+  status: TriageStatus,
+  inherited: TriageStatus,
+): TriageStatus | null {
+  return current === status || status === inherited ? null : status
+}
