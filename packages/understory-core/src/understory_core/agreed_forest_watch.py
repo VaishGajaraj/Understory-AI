@@ -24,7 +24,7 @@ from typing import Any
 
 import numpy as np
 
-from understory_core.public_coherence import Site
+from understory_core.public_coherence import Site, share
 
 TREE_COVER = 10  # WorldCover class code
 WATCH = "both cleaned-watch"
@@ -35,9 +35,9 @@ def scored(
 ) -> dict[str, Any]:
     """Recall on every clearing, and false alarms on all and on agreed stable forest."""
     return {
-        "2020 clearings found": round(float(flagged[cleared].mean()), 4),
-        "false alarms on stable forest": round(float(flagged[stable].mean()), 4),
-        "false alarms on agreed stable forest": round(float(flagged[stable & agreed].mean()), 4),
+        "2020 clearings found": share(flagged[cleared]),
+        "false alarms on stable forest": share(flagged[stable]),
+        "false alarms on agreed stable forest": share(flagged[stable & agreed]),
     }
 
 

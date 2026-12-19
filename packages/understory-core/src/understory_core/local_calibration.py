@@ -56,6 +56,11 @@ def calibrate(reference: np.ndarray, rate: float = TARGET_FALSE_ALARM_RATE) -> t
     return threshold, share
 
 
+def rounded(value: float, places: int) -> float | None:
+    """Rounded for a result file; None (JSON null) where the value is NaN, as over no cells."""
+    return None if np.isnan(value) else round(value, places)
+
+
 def flagged_share(values: np.ndarray, threshold: float, share: float) -> float:
     """Expected share of ``values`` flagged by a threshold with ties counted in proportion."""
     if values.size == 0:
@@ -184,7 +189,7 @@ def false_alarms_by_distance(
                 "cells_from": lo,
                 "cells_to": hi,
                 "n": int(band.sum()),
-                "false_alarm": round(flagged_share(layer[band], threshold, share), 5),
+                "false_alarm": rounded(flagged_share(layer[band], threshold, share), 5),
             }
         )
     return rows

@@ -37,6 +37,7 @@ from understory_core.public_coherence import (
     loss_history_masks,
     read_gssic,
     read_hansen,
+    share,
 )
 
 YEAR_RATE = 0.01
@@ -80,11 +81,9 @@ def sequential_flags(
 
 def score(flags: dict[str, np.ndarray], stable: np.ndarray, cleared: np.ndarray) -> dict[str, Any]:
     """False alarms on stable forest and recall on cleared cells, per detector."""
+
     return {
-        name: {
-            "false_alarm": round(float(np.mean(f[stable])), 4),
-            "recall": round(float(np.mean(f[cleared])), 4),
-        }
+        name: {"false_alarm": share(f[stable]), "recall": share(f[cleared])}
         for name, f in flags.items()
     }
 

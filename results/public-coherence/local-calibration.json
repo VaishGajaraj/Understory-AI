@@ -2322,7 +2322,7 @@
           "cells_from": 20,
           "cells_to": null,
           "n": 0,
-          "false_alarm": NaN
+          "false_alarm": null
         }
       ]
     },

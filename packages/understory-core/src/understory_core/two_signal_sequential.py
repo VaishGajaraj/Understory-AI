@@ -88,7 +88,9 @@ def site_two_signal_sequential(site: Site) -> dict[str, Any]:
     return {
         "site": site.name,
         "forest_cells": int(forest.sum()),
-        "forest_cleared_2020_share": round(float(np.mean(cleared[forest])), 4),
+        "forest_cleared_2020_share": (
+            round(float(np.mean(cleared[forest])), 4) if forest.any() else None
+        ),
         **score(sequential_flags(inputs["signals"], forest), stable, cleared),
     }
 

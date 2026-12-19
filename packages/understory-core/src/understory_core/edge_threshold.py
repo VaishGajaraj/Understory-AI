@@ -32,7 +32,7 @@ import numpy as np
 from rasterio.enums import Resampling
 
 from understory_core.line_reading import recall_at_rate
-from understory_core.local_calibration import calibrate, flagged_share
+from understory_core.local_calibration import calibrate, flagged_share, rounded
 from understory_core.public_coherence import (
     CLEARING,
     DETECTION_INTERVAL_DAYS,
@@ -104,8 +104,8 @@ def compare_thresholds(
             "stable_cells": int(neg.size),
             "cleared_cells": int(pos.size),
             "share_of_clearings": round(pos.size / max(pos_all.size, 1), 4),
-            "one_threshold_false_alarm": round(flagged_share(neg, one_t, one_share), 5),
-            "one_threshold_recall": round(flagged_share(pos, one_t, one_share), 4),
+            "one_threshold_false_alarm": rounded(flagged_share(neg, one_t, one_share), 5),
+            "one_threshold_recall": rounded(flagged_share(pos, one_t, one_share), 4),
         }
         if neg.size >= MIN_DETECTION_CELLS:
             t, share = calibrate(neg, false_alarm_rate)

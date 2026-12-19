@@ -23,7 +23,7 @@ from typing import Any
 
 import numpy as np
 
-from understory_core.public_coherence import Site
+from understory_core.public_coherence import Site, share
 
 LEVELS = (0.90, 0.95, 0.99)  # rank a later season must reach to confirm
 SET = "both"
@@ -71,10 +71,16 @@ def confirmed(first: np.ndarray, later_ranks: list[np.ndarray], level: float) ->
     return out
 
 
-def rates(flags: np.ndarray, stable: np.ndarray, cleared: np.ndarray) -> dict[str, float]:
+def rates(flags: np.ndarray, stable: np.ndarray, cleared: np.ndarray) -> dict[str, float | None]:
+    """Shares of clearing found and stable forest flagged; None where a class is empty.
+
+    A mean over no cells is NaN, which json writes as a bare NaN that strict
+    JSON readers refuse.
+    """
+
     return {
-        "2020 clearings found": round(float(flags[cleared].mean()), 4),
-        "false alarms on stable forest": round(float(flags[stable].mean()), 4),
+        "2020 clearings found": share(flags[cleared]),
+        "false alarms on stable forest": share(flags[stable]),
     }
 
 
@@ -103,6 +109,8 @@ def site_confirm_watch(site: Site) -> dict[str, Any]:
     by_season = {
         s: {
             "share of alerts": round(float((first == i).sum() / max(1, flagged.sum())), 4),
+            # Among alerts on labelled ground (2020 clearing or stable forest),
+            # the project-wide convention; alerts on other forest are left out.
             "share of alerts on 2020 clearing": round(
                 float((first == i)[cleared].sum() / max(1, (first == i)[stable | cleared].sum())),
                 4,
