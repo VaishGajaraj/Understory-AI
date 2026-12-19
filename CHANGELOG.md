@@ -7,6 +7,18 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Is Petén's miss about timing? No.** `understory-clearing-timing` uses
+  the Sentinel-2 scene class to find when each large 2020 clearing first
+  turns bare and stays bare, for found and missed patches. Hardly any large
+  Petén clearing turns bare in the radar's winter baseline, and clouds were
+  not hiding winter clearing, so that explanation is ruled out; both
+  committed predictions failed. Central American clearings mostly do not
+  stay bare (82-93 % at Petén); elsewhere, missed large patches are late
+  clearings (first bare in September-November at five tiles). A code review
+  before merge tightened the method: stray one-look "bare" months, cells
+  outside the watch, cloudy winters and median rounding no longer bias the
+  dates. Added to `docs/CLEARING_PATCHES.md`.
+
 - **Plot-screen review in the viewer.** `understory-screen-plots` now also
   writes `plots.geojson` (each plot's outline with its sheet), and the
   viewer opens it with `?screen=`: plots on the map coloured by what a
