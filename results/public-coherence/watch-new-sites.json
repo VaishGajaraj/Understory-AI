@@ -4,7 +4,7 @@
   "prediction 1": "false alarms at most 1% at every read tile",
   "prediction 1 held": true,
   "prediction 2": "mean recall within 12% of 33%",
-  "mean recall": 0.3093,
+  "mean recall": 0.3091,
   "prediction 2 held": true,
   "sites": [
     {
@@ -14,12 +14,12 @@
       "forest_cleared_2020_share": 0.0205,
       "watch, both signals, cleaned": {
         "false_alarm": 0.0054,
-        "recall": 0.1957
+        "recall": 0.1956
       },
       "kept false-alarm promise": true,
       "decay grade": {
-        "alerts on 2020 clearing": 2214,
-        "false alarms": 2568,
+        "alerts on 2020 clearing": 2213,
+        "false alarms": 2567,
         "share of alerts on 2020 clearing": 0.463,
         "AUC, clearing above false alarm": {
           "tau": 0.57,
@@ -27,11 +27,11 @@
           "rmse": 0.577
         },
         "grade by tau": {
-          "median": 5.235,
-          "share of alerts on 2020 clearing, high grade": 0.4915,
-          "share of alerts on 2020 clearing, low grade": 0.4277,
-          "share of found clearings in the high grade": 0.5872,
-          "share of false alarms in the high grade": 0.5238
+          "median": 5.2375,
+          "share of alerts on 2020 clearing, high grade": 0.4917,
+          "share of alerts on 2020 clearing, low grade": 0.4274,
+          "share of found clearings in the high grade": 0.5874,
+          "share of false alarms in the high grade": 0.5236
         }
       },
       "grade prediction": "works",
@@ -49,8 +49,8 @@
       "kept false-alarm promise": true,
       "decay grade": {
         "alerts on 2020 clearing": 2058,
-        "false alarms": 5053,
-        "share of alerts on 2020 clearing": 0.2894,
+        "false alarms": 5052,
+        "share of alerts on 2020 clearing": 0.2895,
         "AUC, clearing above false alarm": {
           "tau": 0.825,
           "rho": 0.439,
@@ -61,7 +61,7 @@
           "share of alerts on 2020 clearing, high grade": 0.4572,
           "share of alerts on 2020 clearing, low grade": 0.1205,
           "share of found clearings in the high grade": 0.7925,
-          "share of false alarms in the high grade": 0.3831
+          "share of false alarms in the high grade": 0.3832
         }
       },
       "grade prediction": "works",
@@ -109,8 +109,8 @@
       "kept false-alarm promise": true,
       "decay grade": {
         "alerts on 2020 clearing": 1822,
-        "false alarms": 3711,
-        "share of alerts on 2020 clearing": 0.3293,
+        "false alarms": 3710,
+        "share of alerts on 2020 clearing": 0.3294,
         "AUC, clearing above false alarm": {
           "tau": 0.815,
           "rho": 0.664,
@@ -119,9 +119,9 @@
         "grade by tau": {
           "median": 4.685,
           "share of alerts on 2020 clearing, high grade": 0.52,
-          "share of alerts on 2020 clearing, low grade": 0.1366,
+          "share of alerts on 2020 clearing, low grade": 0.1367,
           "share of found clearings in the high grade": 0.7936,
-          "share of false alarms in the high grade": 0.3597
+          "share of false alarms in the high grade": 0.3598
         }
       },
       "grade prediction": "works",
@@ -164,23 +164,23 @@
       "forest_cleared_2020_share": 0.0031,
       "watch, both signals, cleaned": {
         "false_alarm": 0.0089,
-        "recall": 0.0751
+        "recall": 0.0745
       },
       "kept false-alarm promise": true,
       "decay grade": {
-        "alerts on 2020 clearing": 127,
+        "alerts on 2020 clearing": 126,
         "false alarms": 4256,
-        "share of alerts on 2020 clearing": 0.029,
+        "share of alerts on 2020 clearing": 0.0288,
         "AUC, clearing above false alarm": {
-          "tau": 0.477,
+          "tau": 0.479,
           "rho": 0.406,
           "rmse": 0.443
         },
         "grade by tau": {
-          "median": 3.9225,
+          "median": 3.923,
           "share of alerts on 2020 clearing, high grade": 0.0242,
-          "share of alerts on 2020 clearing, low grade": 0.0336,
-          "share of found clearings in the high grade": 0.4094,
+          "share of alerts on 2020 clearing, low grade": 0.0332,
+          "share of found clearings in the high grade": 0.4127,
           "share of false alarms in the high grade": 0.493
         }
       },

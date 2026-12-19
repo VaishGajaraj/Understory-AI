@@ -204,14 +204,14 @@
       "patches": 1284,
       "cleared cells": 13402,
       "watched cleared cells": 12746,
-      "share of watched cleared cells flagged": 0.1209,
+      "share of watched cleared cells flagged": 0.1208,
       "by size": {
         "1 cell": {
           "patches": 670,
           "patches the watch covers": 519,
           "share found": 0.1464,
           "share of watched cells flagged": 0.1464,
-          "share found if cells were independent": 0.1209,
+          "share found if cells were independent": 0.1208,
           "share of cleared cells": 0.05
         },
         "2-4 cells": {
@@ -219,7 +219,7 @@
           "patches the watch covers": 392,
           "share found": 0.2245,
           "share of watched cells flagged": 0.1548,
-          "share found if cells were independent": 0.2542,
+          "share found if cells were independent": 0.254,
           "share of cleared cells": 0.0791
         },
         "5-19 cells": {
@@ -227,14 +227,14 @@
           "patches the watch covers": 153,
           "share found": 0.3922,
           "share of watched cells flagged": 0.1921,
-          "share found if cells were independent": 0.6016,
+          "share found if cells were independent": 0.6014,
           "share of cleared cells": 0.0993
         },
         "20+ cells": {
           "patches": 56,
           "patches the watch covers": 56,
           "share found": 0.5893,
-          "share of watched cells flagged": 0.1079,
+          "share of watched cells flagged": 0.1078,
           "share found if cells were independent": 0.975,
           "share of cleared cells": 0.7716
         }
@@ -244,7 +244,7 @@
           "patches": 54,
           "patches the watch covers": 54,
           "share found": 0.5926,
-          "share of watched cells flagged": 0.1083
+          "share of watched cells flagged": 0.1082
         },
         "over 2 to 10 cells": {
           "patches": 2,
@@ -269,14 +269,14 @@
       "patches": 1566,
       "cleared cells": 8277,
       "watched cleared cells": 7749,
-      "share of watched cleared cells flagged": 0.4843,
+      "share of watched cleared cells flagged": 0.4842,
       "by size": {
         "1 cell": {
           "patches": 857,
           "patches the watch covers": 704,
-          "share found": 0.1747,
-          "share of watched cells flagged": 0.1747,
-          "share found if cells were independent": 0.4843,
+          "share found": 0.1733,
+          "share of watched cells flagged": 0.1733,
+          "share found if cells were independent": 0.4842,
           "share of cleared cells": 0.1035
         },
         "2-4 cells": {
@@ -284,7 +284,7 @@
           "patches the watch covers": 472,
           "share found": 0.3263,
           "share of watched cells flagged": 0.2194,
-          "share found if cells were independent": 0.7506,
+          "share found if cells were independent": 0.7504,
           "share of cleared cells": 0.1513
         },
         "5-19 cells": {
@@ -735,7 +735,7 @@
           "patches the watch covers": 871,
           "share found": 0.186,
           "share of watched cells flagged": 0.1257,
-          "share found if cells were independent": 0.2052,
+          "share found if cells were independent": 0.2051,
           "share of cleared cells": 0.1021
         },
         "5-19 cells": {
@@ -743,15 +743,15 @@
           "patches the watch covers": 502,
           "share found": 0.3426,
           "share of watched cells flagged": 0.1594,
-          "share found if cells were independent": 0.5249,
+          "share found if cells were independent": 0.5247,
           "share of cleared cells": 0.192
         },
         "20+ cells": {
           "patches": 138,
           "patches the watch covers": 138,
           "share found": 0.4928,
-          "share of watched cells flagged": 0.0712,
-          "share found if cells were independent": 0.9395,
+          "share of watched cells flagged": 0.0711,
+          "share found if cells were independent": 0.9394,
           "share of cleared cells": 0.6488
         }
       },
@@ -760,7 +760,7 @@
           "patches": 133,
           "patches the watch covers": 133,
           "share found": 0.5038,
-          "share of watched cells flagged": 0.072
+          "share of watched cells flagged": 0.0719
         },
         "over 2 to 10 cells": {
           "patches": 5,
@@ -904,7 +904,7 @@
       {
         "site": "guatemala-peten",
         "found": 0.4928,
-        "if cells were independent": 0.9395
+        "if cells were independent": 0.9394
       }
     ]
   },

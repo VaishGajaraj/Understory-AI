@@ -1,26 +1,6 @@
 {
   "mask": "drop the 3 % of forest that looked most open in the winter radar (section 4.53)",
   "warning": "share of dropped cells within 2 cells of a no-label watch flag, over the same share for kept forest",
-  "sources": {
-    "coherence": {
-      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
-      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
-      "license": "CC BY 4.0",
-      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
-    },
-    "land_cover": {
-      "name": "ESA WorldCover 2020 v100",
-      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
-      "license": "CC BY 4.0",
-      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
-    },
-    "forest_loss": {
-      "name": "Global Forest Change 2000-2023 v1.11",
-      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
-      "license": "CC BY 4.0",
-      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
-    }
-  },
   "sites": [
     {
       "site": "amazon-para",
@@ -32,8 +12,8 @@
     },
     {
       "site": "oregon-coast-range",
-      "dropped cells near an alert": 0.0857,
-      "kept forest near an alert": 0.0364,
+      "dropped cells near an alert": 0.0856,
+      "kept forest near an alert": 0.0363,
       "warning ratio": 2.36,
       "share of 2020 clearings dropped": 0.0709,
       "clearings in dropped cells, times the forest rate": 2.36
@@ -97,7 +77,7 @@
     {
       "site": "georgia-pine",
       "dropped cells near an alert": 0.0545,
-      "kept forest near an alert": 0.0339,
+      "kept forest near an alert": 0.0338,
       "warning ratio": 1.61,
       "share of 2020 clearings dropped": 0.0612,
       "clearings in dropped cells, times the forest rate": 2.04
@@ -118,5 +98,25 @@
       "share of 2020 clearings dropped": 0.0073,
       "clearings in dropped cells, times the forest rate": 0.24
     }
-  ]
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
 }

@@ -68,15 +68,54 @@ move onto the shared rule, and are rerun, in the next pass.
   only the 16 cells above the threshold, 10 % → 9 %. Separately, the
   text gave clean-label recall at 1 % as 57 %; the file says 56 % before
   and after the rerun, as section 4.45 does, and it now reads 56 %.
-- **Figures.** Five embedded figures move by under a pixel and are
+- **EU pilot report.** Regenerated from the results: Riau's found
+  clearing with no clear image by 31 December, 23 % → 22 % (also in the
+  report's text).
+- **Figures.** Six embedded figures move by under a pixel and are
   redrawn from the results (`real-alert-share`, `real-operating-points`,
-  `real-label-timing`, `real-dating-lag`, `real-label-audit`).
+  `real-label-timing`, `real-dating-lag`, `real-label-audit`,
+  `real-two-signal`).
+- **Studies that reach the helpers through the season watch.** A call
+  trace found 30 more studies that use the shared threshold helpers,
+  most through section 4.19's no-label watch; all were rerun. Cells that
+  move: forecast budget (section 4.40), Sweden 46 % → 45 %; woodland
+  watch (section 4.56), the Mosquitia's woodland recall 9 % → 8 %, the
+  Congo basin's woodland false alarms 1.1 % → 0.7 % (1,003 woodland
+  cells), and mean woodland recall 17 % → 16 % (also in the design-rules
+  table); optical wait (section 4.66), alert counts in Riau, Central
+  Kalimantan and Petén each one lower; false-alarm looks (section 4.76),
+  six false-alarm counts one or two lower and Central Kalimantan's tree-
+  cover share reading open 1.2 % → 1.1 %; next-year look, Riau's hidden
+  alerts 472 → 471 (section 4.71); mask label check (section 4.55), Virginia with 50
+  clearings 82 % → 83 %; terrain watch (section 4.57), Riau's recall
+  change −0.1 → 0.0 points and the Congo basin's per-class ratio away
+  from the radar 1.1× → 1.2×; decay grade at new sites (section 4.60), Mississippi's
+  alerts on clearing 2,109 → 2,108, the Chaco's false alarms 275 → 274
+  and Côte d'Ivoire's alerts 8 → 7 (also in the text).
+  New-sites watch (section 4.61) and edge watch (section 4.63): eastern
+  Madagascar's recall 8 % → 7 % (7.5 % → 7.45 %), also in the text; the
+  Congo basin's recall with as few alerts as the zone, 29 % → 28 %.
+  Later clearing (section 4.48): Alberta's distance-matched ratio at
+  0.1 %, 9.9× → 9.8× (and in the text), flagged-forest ranges 1,786–12,066
+  → 1,785–12,064 and 177–1,256 → 177–1,253 (also in the dating-lag
+  section's text). The checked-alerts study (section 4.70)
+  resamples the alerts, so one alert more or fewer redraws its samples:
+  Oregon, Central Kalimantan, the Congo basin, Georgia, the Mosquitia and
+  Petén move by up to 5 points, the largest loss with 100 checks is
+  0.009 (was 0.010), and prediction (b) now holds at all twelve sites
+  (the Congo basin was 0.0103, now 0.009). Prediction (a) still holds at
+  four of seven sites.
 - **Unchanged or below the published precision.** Two-signal watch (8
   values at the 4th decimal), line reading (1), sequential calibration,
   held-out, two-signal held-out, standing labels, distant labels,
   self-set rates, season watch, signal choice, operating points, alert
   anatomy, miss anatomy, clean-up choice, later clearing and dating lag
-  (section 4.49's generated table is still in sync).
+  (section 4.49's generated table is still in sync), matched calibration,
+  two-signal sequential, confirm watch, edge watch, grade versus budget,
+  agreed-forest watch, radar forest mask, mask warning, hidden alerts,
+  scene check, combined grade, optical labels, disputed clearing,
+  optical-label sensitivity, season window, clearing patches, clearing
+  timing, radar contrast and patch cover.
 - **Flag maps and ties.** Studies that map flags use `score > threshold`,
   which leaves out cells tied at the threshold, while recall counts a
   share of them. Measured on the real scores, the gap is at most 4 % of

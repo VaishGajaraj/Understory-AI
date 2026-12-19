@@ -78,7 +78,7 @@
     },
     {
       "site": "oregon-coast-range",
-      "Hansen precision": 0.647,
+      "Hansen precision": 0.6471,
       "settings": [
         {
           "threshold": 0.02,
@@ -218,7 +218,7 @@
     },
     {
       "site": "sumatra-riau",
-      "Hansen precision": 0.8736,
+      "Hansen precision": 0.8735,
       "settings": [
         {
           "threshold": 0.02,
@@ -240,25 +240,25 @@
           "threshold": 0.05,
           "rule": "majority",
           "months": 9,
-          "optical precision": 0.4673,
-          "gap, points": 40.6,
-          "alerts on optical clearing": 694
+          "optical precision": 0.467,
+          "gap, points": 40.7,
+          "alerts on optical clearing": 693
         },
         {
           "threshold": 0.05,
           "rule": "strict",
           "months": 9,
-          "optical precision": 0.1674,
-          "gap, points": 70.6,
-          "alerts on optical clearing": 159
+          "optical precision": 0.1665,
+          "gap, points": 70.7,
+          "alerts on optical clearing": 158
         },
         {
           "threshold": 0.1,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.459,
+          "optical precision": 0.4586,
           "gap, points": 41.5,
-          "alerts on optical clearing": 677
+          "alerts on optical clearing": 676
         },
         {
           "threshold": 0.1,
@@ -272,9 +272,9 @@
           "threshold": 1.0,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.459,
+          "optical precision": 0.4586,
           "gap, points": 41.5,
-          "alerts on optical clearing": 677
+          "alerts on optical clearing": 676
         },
         {
           "threshold": 1.0,
@@ -288,7 +288,7 @@
     },
     {
       "site": "central-kalimantan",
-      "Hansen precision": 0.7347,
+      "Hansen precision": 0.7348,
       "settings": [
         {
           "threshold": 0.02,
@@ -326,7 +326,7 @@
           "threshold": 0.1,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.5247,
+          "optical precision": 0.5248,
           "gap, points": 21.0,
           "alerts on optical clearing": 2263
         },
@@ -334,7 +334,7 @@
           "threshold": 0.1,
           "rule": "strict",
           "months": 12,
-          "optical precision": 0.381,
+          "optical precision": 0.3812,
           "gap, points": 35.4,
           "alerts on optical clearing": 1262
         },
@@ -342,7 +342,7 @@
           "threshold": 1.0,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.5247,
+          "optical precision": 0.5248,
           "gap, points": 21.0,
           "alerts on optical clearing": 2263
         },
@@ -350,7 +350,7 @@
           "threshold": 1.0,
           "rule": "strict",
           "months": 12,
-          "optical precision": 0.381,
+          "optical precision": 0.3812,
           "gap, points": 35.4,
           "alerts on optical clearing": 1262
         }
@@ -428,7 +428,7 @@
     },
     {
       "site": "bolivia-chiquitania",
-      "Hansen precision": 0.5966,
+      "Hansen precision": 0.5967,
       "settings": [
         {
           "threshold": 0.02,
@@ -482,7 +482,7 @@
           "threshold": 1.0,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.7438,
+          "optical precision": 0.7439,
           "gap, points": -14.7,
           "alerts on optical clearing": 6744
         },
@@ -490,7 +490,7 @@
           "threshold": 1.0,
           "rule": "strict",
           "months": 12,
-          "optical precision": 0.2411,
+          "optical precision": 0.2412,
           "gap, points": 35.6,
           "alerts on optical clearing": 738
         }
@@ -638,7 +638,7 @@
     },
     {
       "site": "georgia-pine",
-      "Hansen precision": 0.675,
+      "Hansen precision": 0.6757,
       "settings": [
         {
           "threshold": 0.02,
@@ -660,7 +660,7 @@
           "threshold": 0.05,
           "rule": "majority",
           "months": 9,
-          "optical precision": 0.3254,
+          "optical precision": 0.3259,
           "gap, points": 35.0,
           "alerts on optical clearing": 480
         },
@@ -668,15 +668,15 @@
           "threshold": 0.05,
           "rule": "strict",
           "months": 9,
-          "optical precision": 0.1187,
-          "gap, points": 55.6,
+          "optical precision": 0.1189,
+          "gap, points": 55.7,
           "alerts on optical clearing": 134
         },
         {
           "threshold": 0.1,
           "rule": "majority",
           "months": 10,
-          "optical precision": 0.4068,
+          "optical precision": 0.4073,
           "gap, points": 26.8,
           "alerts on optical clearing": 600
         },
@@ -684,15 +684,15 @@
           "threshold": 0.1,
           "rule": "strict",
           "months": 10,
-          "optical precision": 0.1328,
-          "gap, points": 54.2,
+          "optical precision": 0.1331,
+          "gap, points": 54.3,
           "alerts on optical clearing": 134
         },
         {
           "threshold": 1.0,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.4104,
+          "optical precision": 0.4109,
           "gap, points": 26.5,
           "alerts on optical clearing": 634
         },
@@ -700,15 +700,15 @@
           "threshold": 1.0,
           "rule": "strict",
           "months": 12,
-          "optical precision": 0.1365,
-          "gap, points": 53.8,
+          "optical precision": 0.1368,
+          "gap, points": 53.9,
           "alerts on optical clearing": 144
         }
       ]
     },
     {
       "site": "honduras-moskitia",
-      "Hansen precision": 0.5308,
+      "Hansen precision": 0.5309,
       "settings": [
         {
           "threshold": 0.02,
@@ -763,7 +763,7 @@
           "rule": "majority",
           "months": 12,
           "optical precision": 0.0454,
-          "gap, points": 48.5,
+          "gap, points": 48.6,
           "alerts on optical clearing": 202
         },
         {
@@ -778,7 +778,7 @@
     },
     {
       "site": "guatemala-peten",
-      "Hansen precision": 0.434,
+      "Hansen precision": 0.4339,
       "settings": [
         {
           "threshold": 0.02,
@@ -825,15 +825,15 @@
           "rule": "strict",
           "months": 11,
           "optical precision": 0.0184,
-          "gap, points": 41.6,
+          "gap, points": 41.5,
           "alerts on optical clearing": 94
         },
         {
           "threshold": 1.0,
           "rule": "majority",
           "months": 12,
-          "optical precision": 0.0573,
-          "gap, points": 37.7,
+          "optical precision": 0.0574,
+          "gap, points": 37.6,
           "alerts on optical clearing": 263
         },
         {

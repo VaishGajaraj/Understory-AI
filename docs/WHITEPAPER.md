@@ -3114,7 +3114,7 @@ share, which nobody knows in advance [REAL]:
 | Congo basin, DR Congo | 0.2 % | 0.2 % | 57 % → 58 % | 1.06 % | 61 % | 45 % | 0.22 % | 46 % |
 | Chiquitania, Bolivia | 1.2 % | 1.0 % | 52 % → 73 % | 1.27 % | 80 % | 59 % | 0.62 % | 63 % |
 | Alberta, boreal | 1.6 % | 2.2 % | 37 % → 71 % | 0.89 % | 75 % | 55 % | 0.41 % | 53 % |
-| Sweden, boreal | 2.2 % | 2.2 % | 20 % → 46 % | 2.05 % | 42 % | 37 % | 1.39 % | 10 % |
+| Sweden, boreal | 2.2 % | 2.2 % | 20 % → 45 % | 2.05 % | 42 % | 37 % | 1.39 % | 10 % |
 | Georgia, pine | 4.0 % | 2.9 % | 22 % → 54 % | 3.64 % | 39 % | 50 % | 2.85 % | 15 % |
 | Mosquitia, Honduras | 1.8 % | 1.8 % | 25 % → 45 % | 1.77 % | 40 % | 38 % | 1.09 % | 12 % |
 | Petén, Guatemala | 1.8 % | 3.6 % | 9 % → 20 % | 1.63 % | 20 % | 16 % | 1.07 % | 3 % |
@@ -3507,21 +3507,21 @@ lost in the period. The watch is section 4.17's, set on stable forest
 | Central Kalimantan | 3.0 % / 0.7 % | 3.8× | 6.9× | 1.2× | 4.8 % |
 | Congo basin, DR Congo | 0.3 % / 0.2 % | 1.7× | 2.5× | 1.0× | 1.9 % |
 | Chiquitania, Bolivia | 2.6 % / 2.6 % | 0.8× | 1.4× | 1.1× | 1.0 % |
-| Alberta, boreal | 8.4 % / 1.8 % | 4.7× | 9.9× | 1.5× | 5.2 % |
+| Alberta, boreal | 8.4 % / 1.8 % | 4.7× | 9.8× | 1.5× | 5.2 % |
 | Sweden, boreal | 5.7 % / 2.5 % | 2.3× | 1.1× | 0.4× | 2.3 % |
 | Georgia, pine | 0.2 % / 3.3 % | 0.1× | 0.0× | 0.3× | 0.1 % |
 | Mosquitia, Honduras | 0.4 % / 1.6 % | 0.2× | 0.2× | 0.4× | 0.2 % |
 | Petén, Guatemala | 0.3 % / 0.8 % | 0.1× | 0.2× | 0.3× | 0.4 % |
 
-Flagged forest at 1 % is 1,786–12,066 cells per site; at 0.1 %,
-177–1,256.
+Flagged forest at 1 % is 1,785–12,064 cells per site; at 0.1 %,
+177–1,253.
 
 What this shows:
 
 - **At six sites a false alarm is a weak sign of clearing next year.**
   Flagged forest is cleared in 2021 1.5–4.7 times as often as unflagged
   forest at the same distance from old clearing in Pará, Riau, Central
-  Kalimantan, the Congo basin, Alberta and Sweden, and 2.5–9.9 times at
+  Kalimantan, the Congo basin, Alberta and Sweden, and 2.5–9.8 times at
   the stricter 0.1 % rate, except in Sweden. Matching on distance
   lowers the ratio by at most a fifth at these six sites, so the alerts
   are not just sitting on frontiers.
@@ -3622,7 +3622,7 @@ together (at most 1.7 % of a site's false alarms), or with over 5 % but
 under half of the cell lost in 2021–2023. Under the rule, the alerts it
 counts as hits leave the year-end negatives too. Year-end negatives also keep cells with up to 5 %
 lost before 2021, which the stable-forest benchmark drops, so a rate
-can sit a little under 1×. False alarms at 0.1 % are 177–1,256 cells
+can sit a little under 1×. False alarms at 0.1 % are 177–1,253 cells
 per site.
 
 ![For each site, year-end false alarms at a 0.1 % target, split into fall alerts on 2021 loss, other later loss, and forest with no loss through 2023](figures/real-dating-lag.svg)
@@ -3973,7 +3973,7 @@ right call [REAL]:
 |---|---|---|---|---|---|---|---|
 | Pará, Brazil | +1.1 | mask | 18 % | 35 % | 51 % | 59 % | 77 % |
 | Oregon Coast Range | 0.0 | either | 100 % | 100 % | 100 % | 100 % | 100 % |
-| Virginia | −2.5 | no mask | 84 % | 75 % | 82 % | 87 % | 90 % |
+| Virginia | −2.5 | no mask | 84 % | 75 % | 83 % | 87 % | 90 % |
 | Riau, Sumatra | −0.4 | either | 100 % | 100 % | 100 % | 100 % | 100 % |
 | Central Kalimantan | −0.7 | no mask | 80 % | 70 % | 67 % | 68 % | 68 % |
 | Congo basin, DR Congo | −3.4 | no mask | 98 % | 98 % | 98 % | 99 % | 100 % |
@@ -4032,11 +4032,11 @@ cleared cells [REAL]:
 | Chiquitania, Bolivia | 12 % | 11 % | 52 % | 32 % | 0.7 % | 41 % | 4.5 % |
 | Alberta, boreal | 35 % | 9 % | 37 % | 22 % | 0.9 % | 31 % | 1.3 % |
 | Central Kalimantan | 9 % | 6 % | 48 % | 17 % | 0.8 % | 42 % | 2.8 % |
-| Mosquitia, Honduras | 18 % | 6 % | 25 % | 9 % | 1.0 % | 20 % | 2.7 % |
+| Mosquitia, Honduras | 18 % | 6 % | 25 % | 8 % | 1.0 % | 20 % | 2.7 % |
 | Petén, Guatemala | 14 % | 6 % | 9 % | 2 % | 1.1 % | 3 % | 5.8 % |
 | Oregon Coast Range | 11 % | 2 % | 38 % | 15 % | 0.9 % | 27 % | 3.7 % |
 | Pará, Brazil | 1 % | 1 % | 28 % | 16 % | 0.8 % | 23 % | 18.0 % |
-| Congo basin, DR Congo | 0 % | 0 % | 57 % | — (6 cells) | 1.1 % | 57 % | 12.2 % |
+| Congo basin, DR Congo | 0 % | 0 % | 57 % | — (6 cells) | 0.7 % | 57 % | 12.2 % |
 
 Sites are ordered by woodland's share of the 2020 clearings.
 
@@ -4050,7 +4050,7 @@ What this shows:
 - **On its own budget, woodland can be watched, at about half the
   recall.** Woodland false alarms stay at 0.6–1.1 % against the 1 %
   budget. Mean recall over the eleven sites with enough woodland
-  clearings is 17 %, against 31 % for forest at the same sites, and lower
+  clearings is 16 %, against 31 % for forest at the same sites, and lower
   than forest at ten of them. Riau is the exception (18 % against 12 %).
   Sweden (4 %) and Petén (2 %) are close to chance.
 - **Pooling the two bands is a mistake.** One watch over both spends the
@@ -4098,10 +4098,10 @@ threshold's figure in brackets [REAL]:
 | Sweden, boreal | 31–46° | 89 % | 3 % | 0.7× (1.0×) | 8 % | 1.1× (1.0×) | 0.0 |
 | Central Kalimantan | 34–46° | 92 % | under 1 % | — | 7 % | 1.1× (2.1×) | −0.8 |
 | Alberta, boreal | 31–44° | 92 % | 3 % | 0.3× (1.4×) | 5 % | 2.8× (0.9×) | +0.2 |
-| Congo basin, DR Congo | 33–45° | 93 % | under 1 % | — | 6 % | 1.3× (1.1×) | +0.2 |
+| Congo basin, DR Congo | 33–45° | 93 % | under 1 % | — | 6 % | 1.3× (1.2×) | +0.2 |
 | Chiquitania, Bolivia | 32–45° | 93 % | 1 % | 2.7× (1.9×) | 6 % | 1.2× (1.0×) | −0.1 |
 | Petén, Guatemala | 32–43° | 96 % | 1 % | 5.8× (1.4×) | 2 % | 2.8× (1.2×) | +0.1 |
-| Riau, Sumatra | 38–41° | 99 % | under 1 % | — | under 1 % | — | −0.1 |
+| Riau, Sumatra | 38–41° | 99 % | under 1 % | — | under 1 % | — | 0.0 |
 | Georgia, pine | 34–42° | 99 % | under 1 % | — | under 1 % | — | +0.2 |
 
 Sites are ordered by level ground's share. In Riau the two passes look
@@ -4274,11 +4274,11 @@ than the low grade, and as failing when the AUC is below 0.60 [REAL]:
 | Site | Predicted | AUC for τ | Alerts on 2020 clearing: high grade / low grade | Alerts on clearing, and false alarms | Outcome |
 |---|---|---|---|---|---|
 | Finland, boreal | works | 0.71 | 71 % / 46 % | 2,090 and 1,442 | works |
-| Mississippi, pine | works | 0.73 | 83 % / 55 % | 2,109 and 949 | works |
+| Mississippi, pine | works | 0.73 | 83 % / 55 % | 2,108 and 949 | works |
 | Liberia | fails | 0.48 | 92 % / 92 % | 2,320 and 201 | fails |
 | Rondônia, Brazil | works | 0.69 | 76 % / 51 % | 2,895 and 1,616 | just short of the bar |
-| Paraguayan Chaco | works | 0.86 | 7 % / 1 % | 12 and 275 | too few clearings to test |
-| Côte d'Ivoire | fails | none | none | 0 and 8 | no forest left to watch |
+| Paraguayan Chaco | works | 0.86 | 7 % / 1 % | 12 and 274 | too few clearings to test |
+| Côte d'Ivoire | fails | none | none | 0 and 7 | no forest left to watch |
 
 What this shows:
 
@@ -4288,8 +4288,8 @@ What this shows:
   frontier came within 0.01 of the bar with a 25-point gap between the
   grades; by the rule written down first, it does not count.
 - **Two tiles could not test anything.** In the Chaco tile the watch
-  raised only 12 alerts on 2020 clearing, against 275 false alarms. In
-  the Côte d'Ivoire tile it raised 8 alerts in all, none on clearing:
+  raised only 12 alerts on 2020 clearing, against 274 false alarms. In
+  the Côte d'Ivoire tile it raised 7 alerts in all, none on clearing:
   the tile holds almost no closed forest that was intact before 2020.
   We report both rather than swap them for tiles that would work.
 - **The decay-fit's other two layers stayed unreliable.** ρ scored
@@ -4322,7 +4322,7 @@ smallholder tiles [REAL]:
 | Chile, Biobío plantations | 2.62 % | 0.47 % | 23 % | 65 % | works → works (0.72) |
 | Mato Grosso, Brazil | 2.05 % | 0.54 % | 20 % | 46 % | works → fails (0.57) |
 | New Brunswick, Canada | 1.60 % | 0.78 % | 17 % | 29 % | works → works (0.83) |
-| Madagascar, east | 0.31 % | 0.89 % | 8 % | 3 % | fails → fails (0.48) |
+| Madagascar, east | 0.31 % | 0.89 % | 7 % | 3 % | fails → fails (0.48) |
 
 What this shows:
 
@@ -4332,7 +4332,7 @@ What this shows:
   most).
 - **Recall carried over.** Mean recall was 31 %, against 33 % at the
   study sites, with the same wide spread between forests: 72 % in Sabah,
-  8 % in eastern Madagascar.
+  7 % in eastern Madagascar.
 - **Where clearing is rare, almost every alert is false.** In the
   Cameroon and Madagascar tiles under a third of a percent of the forest
   was cleared in 2020, so even a 1 % false-alarm rate buries the real
@@ -4448,14 +4448,14 @@ the tiles where anything changed:
 
 | Site | Clearing inside the 2-cell zone, in this share of forest | All forest, 1 % | 2-cell zone, 1 % of it | All forest, as few alerts as the zone | 2-cell zone, as many alerts as all forest |
 |---|---|---|---|---|---|
-| Congo basin, DR Congo | 91 % in 10 % | 57 % / 10 % | 31 % / 70 % | 29 % / 53 % | 67 % / 16 % |
+| Congo basin, DR Congo | 91 % in 10 % | 57 % / 10 % | 31 % / 70 % | 28 % / 53 % | 67 % / 16 % |
 | Sabah, Malaysia* | 71 % in 34 % | 72 % / 33 % | 44 % / 63 % | 55 % / 76 % | 55 % / 28 % |
 | Mato Grosso, Brazil* | 51 % in 37 % | 20 % / 46 % | 11 % / 68 % | 12 % / 71 % | 17 % / 44 % |
 | Chiquitania, Bolivia | 57 % in 26 % | 52 % / 60 % | 17 % / 71 % | 19 % / 76 % | 39 % / 48 % |
 | Oregon Coast Range | 62 % in 39 % | 38 % / 65 % | 18 % / 79 % | 17 % / 73 % | 36 % / 63 % |
 | Central Kalimantan | 52 % in 51 % | 48 % / 73 % | 18 % / 62 % | 28 % / 83 % | 24 % / 43 % |
 | Cameroon, east* | 83 % in 29 % | 47 % / 3 % | 37 % / 8 % | 36 % / 7 % | 52 % / 3 % |
-| Madagascar, east* | 89 % in 45 % | 8 % / 3 % | 5 % / 5 % | 5 % / 4 % | 8 % / 3 % |
+| Madagascar, east* | 89 % in 45 % | 7 % / 3 % | 5 % / 5 % | 5 % / 4 % | 8 % / 3 % |
 | Paraguayan Chaco* | 21 % in 18 % | 86 % / 4 % | 14 % / 4 % | 86 % / 22 % | 14 % / 1 % |
 
 Tiles marked * are new tiles from sections 4.60 and 4.61. At the other
@@ -4682,13 +4682,13 @@ and under a tenth at Virginia, Georgia, Petén and the Chiquitania.
 |---|---|---|---|---|---|
 | Alberta, boreal | 4,343 | 48 % | 100 % | 10 % | 49 % |
 | Sweden, boreal | 2,148 | 100 % | 100 % | 2 % | 61 % |
-| Riau, Sumatra | 1,541 | 83 % | 85 % | 27 % | 67 % |
+| Riau, Sumatra | 1,540 | 83 % | 85 % | 27 % | 67 % |
 | Pará, Brazil | 6,291 | 100 % | 100 % | 53 % | 79 % |
-| Central Kalimantan | 3,753 | 96 % | 97 % | 61 % | 84 % |
+| Central Kalimantan | 3,752 | 96 % | 97 % | 61 % | 84 % |
 | Mosquitia, Honduras | 2,439 | 85 % | 99 % | 70 % | 89 % |
 | Oregon Coast Range | 3,561 | 92 % | 100 % | 75 % | 89 % |
 | Congo basin, DR Congo | 1,096 | 92 % | 95 % | 100 % | 93 % |
-| Petén, Guatemala | 2,031 | 99 % | 97 % | 78 % | 95 % |
+| Petén, Guatemala | 2,030 | 99 % | 97 % | 78 % | 95 % |
 | Georgia, pine | 1,302 | 100 % | 99 % | 100 % | 100 % |
 | Virginia | 3,664 | 100 % | 100 % | 100 % | 100 % |
 | Chiquitania, Bolivia | 4,959 | 100 % | 100 % | 100 % | 100 % |
@@ -4976,16 +4976,16 @@ site.
 |---|---|---|---|
 | Chiquitania, Bolivia | scene class (0.15) | 98 % / 100 % / 100 % | 0.003 / 0.000 |
 | Riau, Sumatra | combined (0.08) | 80 % / 97 % / 99 % | 0.015 / 0.003 |
-| Georgia, pine | combined (0.07) | 81 % / 98 % / 100 % | 0.013 / 0.001 |
-| Mosquitia, Honduras | scene class (0.05) | 72 % / 88 % / 93 % | 0.013 / 0.006 |
+| Georgia, pine | combined (0.07) | 81 % / 98 % / 100 % | 0.013 / 0.002 |
+| Mosquitia, Honduras | scene class (0.05) | 72 % / 88 % / 94 % | 0.013 / 0.006 |
 | Pará, Brazil | combined (0.04) | 79 % / 97 % / 99 % | 0.009 / 0.001 |
-| Oregon Coast Range | combined (0.03) | 67 % / 86 % / 94 % | 0.010 / 0.004 |
-| Congo basin, DR Congo | scene class (0.03) | 64 % / 68 % / 75 % | 0.012 / 0.010 |
+| Oregon Coast Range | combined (0.03) | 66 % / 89 % / 96 % | 0.011 / 0.004 |
+| Congo basin, DR Congo | scene class (0.03) | 62 % / 72 % / 75 % | 0.012 / 0.009 |
 | Virginia | scene class (0.02) | 64 % / 74 % / 85 % | 0.008 / 0.006 |
-| Petén, Guatemala | scene class (0.02) | 65 % / 72 % / 77 % | 0.007 / 0.005 |
+| Petén, Guatemala | scene class (0.02) | 62 % / 69 % / 78 % | 0.007 / 0.006 |
 | Sweden, boreal | combined (0.02) | 58 % / 68 % / 78 % | 0.007 / 0.005 |
 | Alberta, boreal | combined (0.01) | 51 % / 55 % / 61 % | 0.004 / 0.004 |
-| Central Kalimantan | combined (0.01) | 52 % / 56 % / 58 % | 0.003 / 0.003 |
+| Central Kalimantan | combined (0.01) | 50 % / 57 % / 63 % | 0.003 / 0.003 |
 
 The gap is the difference in area under the curve between the two
 grades over all of a site's scored alerts. The mean loss is that gap
@@ -4999,15 +4999,15 @@ What this shows:
 - **Twenty-five checks cap the damage.** With 25 checked alerts the
   mean loss was at most 0.015 at any site, against up to 0.15 for
   always combining and up to 0.08 (Riau) for never combining. With
-  100 it was at most 0.010.
+  100 it was at most 0.009.
 - **Hard choices are cheap ones.** In Alberta and Kalimantan the pick
   is close to a coin flip even with 200 checks, but the two grades
   differ by under 0.01 there, so it hardly matters.
 - **The prediction held for the loss and partly for the pick.** Part
-  (b) held at eleven of twelve sites; the Congo basin's loss was
-  0.0103, at the line. Part (a) held at four of seven sites (the
-  Chiquitania, Riau, Georgia and Pará). It failed in Oregon (86 %),
-  Mosquitia (88 %) and the Congo basin (68 %). The Congo basin is the
+  (b) held at all twelve sites; the Congo basin's loss, 0.009, was the
+  closest to the line. Part (a) held at four of seven sites (the
+  Chiquitania, Riau, Georgia and Pará). It failed in Oregon (89 %),
+  Mosquitia (88 %) and the Congo basin (72 %). The Congo basin is the
   hard case: only 10 % of its alerts are on clearing, so 100 checked
   alerts hold about ten clearings.
 
@@ -5049,7 +5049,7 @@ elsewhere.
 | Central Kalimantan | 893 | 92 % | 90 % / 48 % | 0.70 | 90 % → 74 % | 14 % → 10 % |
 | Alberta, boreal | 1,576 | 20 % | 94 % / (2 alerts) | — | 72 % → 85 % | 22 % → 19 % |
 | Pará, Brazil | 1,367 | 98 % | 0.07 % / (12 alerts) | — | 72 % → 2 % | 4 % → 0 % |
-| Riau, Sumatra | 472 | 97 % | 3 % / (29 alerts) | — | 33 % → 7 % | 4 % → 1 % |
+| Riau, Sumatra | 471 | 97 % | 3 % / (29 alerts) | — | 33 % → 7 % | 4 % → 1 % |
 | Petén, Guatemala | 313 | 81 % | 42 % / 25 % | 0.59 | 6 % → 5 % | 7 % → 6 % |
 | Mosquitia, Honduras | 456 | 99 % | 3 % / 8 % | 0.46 | 6 % → 0 % | 3 % → 2 % |
 | Congo basin, DR Congo | 159 | 100 % | (no alerts on clearing) / 0 % | — | 1 % → 0 % | 1 % → 0 % |
@@ -5436,16 +5436,16 @@ tree cover would read open more often than those it does.
 | Site | False alarms | Read open in 2020: all false alarms | On WorldCover tree cover | False alarms off tree cover (share) | Of those, read open | Found clearings read open | Standing forest, no alert, read open | 2021 looks not vegetated: false alarms on tree cover / standing forest |
 |---|---|---|---|---|---|---|---|---|
 | Pará, Brazil | 1,808 | 1.6 % | 0.5 % | 87 (5 %) | 22 % | 13 % | 0.01 % | 4 % / 3 % |
-| Oregon Coast Range | 1,943 | 2.6 % | 0.4 % | 113 (6 %) | 37 % | 46 % | 0.01 % | 9 % / 5 % |
+| Oregon Coast Range | 1,942 | 2.6 % | 0.4 % | 113 (6 %) | 37 % | 46 % | 0.01 % | 9 % / 5 % |
 | Virginia | 1,024 | 0.2 % | 0.1 % | 10 (1 %) | too few | 46 % | 0.02 % | 27 % / 24 % |
 | Riau, Sumatra | 223 | 2.7 % | 1.4 % | 9 (4 %) | too few | 25 % | 0.02 % | 4 % / 3 % |
-| Central Kalimantan | 1,355 | 6.0 % | 1.2 % | 377 (28 %) | 19 % | 41 % | 0.10 % | 9 % / 5 % |
-| Congo basin, DR Congo | 9,866 | 0 % | 0 % | 1 (0 %) | too few | 0 % | 0 % | 2 % / 2 % |
-| Chiquitania, Bolivia | 3,353 | 0.1 % | 0 % | 1,793 (53 %) | 0.2 % | 12 % | under 0.01 % | 21 % / 17 % |
+| Central Kalimantan | 1,354 | 6.0 % | 1.1 % | 377 (28 %) | 19 % | 41 % | 0.10 % | 9 % / 5 % |
+| Congo basin, DR Congo | 9,865 | 0 % | 0 % | 1 (0 %) | too few | 0 % | 0 % | 2 % / 2 % |
+| Chiquitania, Bolivia | 3,352 | 0.1 % | 0 % | 1,793 (53 %) | 0.2 % | 12 % | under 0.01 % | 21 % / 17 % |
 | Alberta, boreal | 785 | 1.3 % | 0.3 % | 35 (4 %) | 23 % | 57 % | under 0.01 % | 25 % / 20 % |
 | Sweden, boreal | 1,994 | 1.9 % | 0.2 % | 113 (6 %) | 29 % | 51 % | 0.02 % | 17 % / 7 % |
-| Georgia, pine | 627 | 1.9 % | 1.0 % | 30 (5 %) | 20 % | 42 % | 0.07 % | 15 % / 4 % |
-| Mosquitia, Honduras | 2,156 | 2.9 % | 0.3 % | 1,062 (49 %) | 5.7 % | 8 % | 0.02 % | 5 % / 3 % |
+| Georgia, pine | 625 | 1.9 % | 1.0 % | 30 (5 %) | 20 % | 42 % | 0.07 % | 15 % / 4 % |
+| Mosquitia, Honduras | 2,155 | 2.9 % | 0.3 % | 1,061 (49 %) | 5.7 % | 8 % | 0.02 % | 5 % / 3 % |
 | Petén, Guatemala | 2,649 | 1.1 % | 0.1 % | 1,918 (72 %) | 1.4 % | 4 % | 0.01 % | 6 % / 4 % |
 
 What this shows:
@@ -5540,7 +5540,7 @@ step measured on the twelve sites [REAL]:
 | Checking false alarms | Rank 1 km blocks by false alarms and check the busiest first | Half the false alarms in 1.3–6.2 % of blocks at 1 %, 8–74 km² at 0.1 %, at eleven sites | None in rotating smallholder farmland: the Congo basin's are spread as chance would spread them | 4.50 |
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
 | Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies; about 200 labelled clearings can, and without labels keep it off | 4.53–4.55 |
-| Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (17 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
+| Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (16 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
 | Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
 | Grading alerts | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
 | Ordering alerts for review | Rank each alert by the decay time τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in smallholder and fire frontiers (seven tiles) and unreliable in ranching and soy (Mato Grosso, Rondônia); held at all five new timber, plantation, boreal and oil-palm tiles | 4.59–4.61 |

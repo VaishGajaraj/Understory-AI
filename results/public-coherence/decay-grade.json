@@ -24,19 +24,19 @@
     {
       "site": "oregon-coast-range",
       "alerts on 2020 clearing": 3561,
-      "false alarms": 1943,
-      "share of alerts on 2020 clearing": 0.647,
+      "false alarms": 1942,
+      "share of alerts on 2020 clearing": 0.6471,
       "AUC, clearing above false alarm": {
         "tau": 0.847,
         "rho": 0.618,
         "rmse": 0.749
       },
       "grade by tau": {
-        "median": 5.5845,
+        "median": 5.585,
         "share of alerts on 2020 clearing, high grade": 0.8786,
-        "share of alerts on 2020 clearing, low grade": 0.3997,
+        "share of alerts on 2020 clearing, low grade": 0.3998,
         "share of found clearings in the high grade": 0.7012,
-        "share of false alarms in the high grade": 0.1776
+        "share of false alarms in the high grade": 0.1777
       }
     },
     {
@@ -59,44 +59,44 @@
     },
     {
       "site": "sumatra-riau",
-      "alerts on 2020 clearing": 1541,
+      "alerts on 2020 clearing": 1540,
       "false alarms": 223,
-      "share of alerts on 2020 clearing": 0.8736,
+      "share of alerts on 2020 clearing": 0.8735,
       "AUC, clearing above false alarm": {
         "tau": 0.831,
         "rho": 0.069,
         "rmse": 0.219
       },
       "grade by tau": {
-        "median": 6.9795,
+        "median": 6.981,
         "share of alerts on 2020 clearing, high grade": 0.9715,
-        "share of alerts on 2020 clearing, low grade": 0.7506,
-        "share of found clearings in the high grade": 0.6191,
+        "share of alerts on 2020 clearing, low grade": 0.7503,
+        "share of found clearings in the high grade": 0.6195,
         "share of false alarms in the high grade": 0.1256
       }
     },
     {
       "site": "central-kalimantan",
-      "alerts on 2020 clearing": 3753,
-      "false alarms": 1355,
-      "share of alerts on 2020 clearing": 0.7347,
+      "alerts on 2020 clearing": 3752,
+      "false alarms": 1354,
+      "share of alerts on 2020 clearing": 0.7348,
       "AUC, clearing above false alarm": {
         "tau": 0.767,
         "rho": 0.611,
         "rmse": 0.811
       },
       "grade by tau": {
-        "median": 7.172,
+        "median": 7.174,
         "share of alerts on 2020 clearing, high grade": 0.8357,
-        "share of alerts on 2020 clearing, low grade": 0.6055,
-        "share of found clearings in the high grade": 0.6384,
-        "share of false alarms in the high grade": 0.3476
+        "share of alerts on 2020 clearing, low grade": 0.6056,
+        "share of found clearings in the high grade": 0.6386,
+        "share of false alarms in the high grade": 0.3479
       }
     },
     {
       "site": "congo-basin",
       "alerts on 2020 clearing": 1096,
-      "false alarms": 9866,
+      "false alarms": 9865,
       "share of alerts on 2020 clearing": 0.1,
       "AUC, clearing above false alarm": {
         "tau": 0.51,
@@ -106,27 +106,27 @@
       "grade by tau": {
         "median": 3.098,
         "share of alerts on 2020 clearing, high grade": 0.097,
-        "share of alerts on 2020 clearing, low grade": 0.103,
+        "share of alerts on 2020 clearing, low grade": 0.1031,
         "share of found clearings in the high grade": 0.4909,
-        "share of false alarms in the high grade": 0.5077
+        "share of false alarms in the high grade": 0.5078
       }
     },
     {
       "site": "bolivia-chiquitania",
       "alerts on 2020 clearing": 4959,
-      "false alarms": 3353,
-      "share of alerts on 2020 clearing": 0.5966,
+      "false alarms": 3352,
+      "share of alerts on 2020 clearing": 0.5967,
       "AUC, clearing above false alarm": {
         "tau": 0.416,
-        "rho": 0.256,
+        "rho": 0.255,
         "rmse": 0.651
       },
       "grade by tau": {
         "median": 4.737,
         "share of alerts on 2020 clearing, high grade": 0.5347,
-        "share of alerts on 2020 clearing, low grade": 0.6608,
+        "share of alerts on 2020 clearing, low grade": 0.6609,
         "share of found clearings in the high grade": 0.4563,
-        "share of false alarms in the high grade": 0.5872
+        "share of false alarms in the high grade": 0.5874
       }
     },
     {
@@ -168,26 +168,26 @@
     {
       "site": "georgia-pine",
       "alerts on 2020 clearing": 1302,
-      "false alarms": 627,
-      "share of alerts on 2020 clearing": 0.675,
+      "false alarms": 625,
+      "share of alerts on 2020 clearing": 0.6757,
       "AUC, clearing above false alarm": {
         "tau": 0.843,
-        "rho": 0.529,
-        "rmse": 0.798
+        "rho": 0.528,
+        "rmse": 0.797
       },
       "grade by tau": {
-        "median": 7.2365,
-        "share of alerts on 2020 clearing, high grade": 0.8918,
-        "share of alerts on 2020 clearing, low grade": 0.4468,
-        "share of found clearings in the high grade": 0.6774,
-        "share of false alarms in the high grade": 0.1707
+        "median": 7.243,
+        "share of alerts on 2020 clearing, high grade": 0.8917,
+        "share of alerts on 2020 clearing, low grade": 0.4483,
+        "share of found clearings in the high grade": 0.6767,
+        "share of false alarms in the high grade": 0.1712
       }
     },
     {
       "site": "honduras-moskitia",
       "alerts on 2020 clearing": 2439,
-      "false alarms": 2156,
-      "share of alerts on 2020 clearing": 0.5308,
+      "false alarms": 2155,
+      "share of alerts on 2020 clearing": 0.5309,
       "AUC, clearing above false alarm": {
         "tau": 0.482,
         "rho": 0.421,
@@ -196,16 +196,16 @@
       "grade by tau": {
         "median": 6.444,
         "share of alerts on 2020 clearing, high grade": 0.4886,
-        "share of alerts on 2020 clearing, low grade": 0.576,
+        "share of alerts on 2020 clearing, low grade": 0.5763,
         "share of found clearings in the high grade": 0.4764,
-        "share of false alarms in the high grade": 0.564
+        "share of false alarms in the high grade": 0.5643
       }
     },
     {
       "site": "guatemala-peten",
-      "alerts on 2020 clearing": 2031,
+      "alerts on 2020 clearing": 2030,
       "false alarms": 2649,
-      "share of alerts on 2020 clearing": 0.434,
+      "share of alerts on 2020 clearing": 0.4339,
       "AUC, clearing above false alarm": {
         "tau": 0.55,
         "rho": 0.431,
@@ -214,8 +214,8 @@
       "grade by tau": {
         "median": 3.381,
         "share of alerts on 2020 clearing, high grade": 0.4832,
-        "share of alerts on 2020 clearing, low grade": 0.3817,
-        "share of found clearings in the high grade": 0.5736,
+        "share of alerts on 2020 clearing, low grade": 0.3814,
+        "share of found clearings in the high grade": 0.5739,
         "share of false alarms in the high grade": 0.4704
       }
     }

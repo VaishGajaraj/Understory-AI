@@ -31,19 +31,19 @@
       "biome": "dry Chaco forest and ranch clearing, Boqueron, Paraguay",
       "site": "paraguay-chaco",
       "alerts on 2020 clearing": 12,
-      "false alarms": 275,
-      "share of alerts on 2020 clearing": 0.0418,
+      "false alarms": 274,
+      "share of alerts on 2020 clearing": 0.042,
       "AUC, clearing above false alarm": {
-        "tau": 0.86,
-        "rho": 0.459,
-        "rmse": 0.78
+        "tau": 0.859,
+        "rho": 0.458,
+        "rmse": 0.779
       },
       "grade by tau": {
-        "median": 5.5045,
+        "median": 5.523,
         "share of alerts on 2020 clearing, high grade": 0.0685,
-        "share of alerts on 2020 clearing, low grade": 0.0142,
+        "share of alerts on 2020 clearing, low grade": 0.0143,
         "share of found clearings in the high grade": 0.8333,
-        "share of false alarms in the high grade": 0.4945
+        "share of false alarms in the high grade": 0.4964
       },
       "prediction": "works",
       "outcome": "unclear"
@@ -72,9 +72,9 @@
     {
       "biome": "southern pine plantation forest, Mississippi, USA",
       "site": "mississippi-pine",
-      "alerts on 2020 clearing": 2109,
+      "alerts on 2020 clearing": 2108,
       "false alarms": 949,
-      "share of alerts on 2020 clearing": 0.6897,
+      "share of alerts on 2020 clearing": 0.6896,
       "AUC, clearing above false alarm": {
         "tau": 0.727,
         "rho": 0.563,
@@ -83,8 +83,8 @@
       "grade by tau": {
         "median": 6.657,
         "share of alerts on 2020 clearing, high grade": 0.8256,
-        "share of alerts on 2020 clearing, low grade": 0.5472,
-        "share of found clearings in the high grade": 0.6126,
+        "share of alerts on 2020 clearing, low grade": 0.5469,
+        "share of found clearings in the high grade": 0.6129,
         "share of false alarms in the high grade": 0.2877
       },
       "prediction": "works",
@@ -94,7 +94,7 @@
       "biome": "tropical forest and smallholder cocoa, west-central Cote d'Ivoire",
       "site": "cote-divoire",
       "alerts on 2020 clearing": 0,
-      "false alarms": 8,
+      "false alarms": 7,
       "share of alerts on 2020 clearing": 0.0,
       "AUC, clearing above false alarm": {
         "tau": null,
@@ -106,7 +106,7 @@
         "share of alerts on 2020 clearing, high grade": 0.0,
         "share of alerts on 2020 clearing, low grade": 0.0,
         "share of found clearings in the high grade": 0.0,
-        "share of false alarms in the high grade": 0.25
+        "share of false alarms in the high grade": 0.2857
       },
       "prediction": "fails",
       "outcome": "unread"

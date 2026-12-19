@@ -77,19 +77,19 @@
           "share of alerts on 2020 clearing": 0.4857
         },
         "summer": {
-          "share of alerts": 0.3338,
-          "share of alerts on 2020 clearing": 0.7503
+          "share of alerts": 0.3337,
+          "share of alerts on 2020 clearing": 0.7507
         },
         "fall": {
-          "share of alerts": 0.3319,
+          "share of alerts": 0.332,
           "share of alerts on 2020 clearing": 0.7048
         }
       },
       "confirmation": {
         "top 10 %": {
-          "share of spring and summer alerts confirmed": 0.9952,
+          "share of spring and summer alerts confirmed": 0.9955,
           "share of spring and summer alerts on 2020 clearing confirmed": 1.0,
-          "share of spring and summer false alarms confirmed": 0.9867,
+          "share of spring and summer false alarms confirmed": 0.9874,
           "confirmed alone": {
             "2020 clearings found": 0.2523,
             "false alarms on stable forest": 0.0027
@@ -100,9 +100,9 @@
           }
         },
         "top 5 %": {
-          "share of spring and summer alerts confirmed": 0.9839,
+          "share of spring and summer alerts confirmed": 0.9841,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9991,
-          "share of spring and summer false alarms confirmed": 0.9608,
+          "share of spring and summer false alarms confirmed": 0.9615,
           "confirmed alone": {
             "2020 clearings found": 0.2521,
             "false alarms on stable forest": 0.0026
@@ -113,9 +113,9 @@
           }
         },
         "top 1 %": {
-          "share of spring and summer alerts confirmed": 0.9095,
+          "share of spring and summer alerts confirmed": 0.9097,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.973,
-          "share of spring and summer false alarms confirmed": 0.8097,
+          "share of spring and summer false alarms confirmed": 0.8102,
           "confirmed alone": {
             "2020 clearings found": 0.2455,
             "false alarms on stable forest": 0.0022
@@ -192,21 +192,21 @@
     {
       "site": "sumatra-riau",
       "all alerts": {
-        "2020 clearings found": 0.1209,
+        "2020 clearings found": 0.1208,
         "false alarms on stable forest": 0.0016
       },
       "by first season": {
         "spring": {
-          "share of alerts": 0.3343,
+          "share of alerts": 0.3345,
           "share of alerts on 2020 clearing": 0.7412
         },
         "summer": {
-          "share of alerts": 0.3333,
+          "share of alerts": 0.3335,
           "share of alerts on 2020 clearing": 0.973
         },
         "fall": {
-          "share of alerts": 0.3324,
-          "share of alerts on 2020 clearing": 0.9123
+          "share of alerts": 0.332,
+          "share of alerts on 2020 clearing": 0.9121
         }
       },
       "confirmation": {
@@ -219,7 +219,7 @@
             "false alarms on stable forest": 0.0013
           },
           "confirmed and pending": {
-            "2020 clearings found": 0.1202,
+            "2020 clearings found": 0.1201,
             "false alarms on stable forest": 0.0016
           }
         },
@@ -232,7 +232,7 @@
             "false alarms on stable forest": 0.0013
           },
           "confirmed and pending": {
-            "2020 clearings found": 0.117,
+            "2020 clearings found": 0.1169,
             "false alarms on stable forest": 0.0016
           }
         },
@@ -254,21 +254,21 @@
     {
       "site": "central-kalimantan",
       "all alerts": {
-        "2020 clearings found": 0.4843,
+        "2020 clearings found": 0.4842,
         "false alarms on stable forest": 0.0024
       },
       "by first season": {
         "spring": {
-          "share of alerts": 0.3344,
+          "share of alerts": 0.3345,
           "share of alerts on 2020 clearing": 0.4873
         },
         "summer": {
           "share of alerts": 0.3333,
-          "share of alerts on 2020 clearing": 0.8529
+          "share of alerts on 2020 clearing": 0.8528
         },
         "fall": {
-          "share of alerts": 0.3323,
-          "share of alerts on 2020 clearing": 0.882
+          "share of alerts": 0.3322,
+          "share of alerts on 2020 clearing": 0.8825
         }
       },
       "confirmation": {
@@ -277,11 +277,11 @@
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9983,
           "share of spring and summer false alarms confirmed": 0.9184,
           "confirmed alone": {
-            "2020 clearings found": 0.3122,
+            "2020 clearings found": 0.312,
             "false alarms on stable forest": 0.0019
           },
           "confirmed and pending": {
-            "2020 clearings found": 0.4838,
+            "2020 clearings found": 0.4837,
             "false alarms on stable forest": 0.0023
           }
         },
@@ -290,11 +290,11 @@
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9975,
           "share of spring and summer false alarms confirmed": 0.8403,
           "confirmed alone": {
-            "2020 clearings found": 0.3119,
+            "2020 clearings found": 0.3118,
             "false alarms on stable forest": 0.0018
           },
           "confirmed and pending": {
-            "2020 clearings found": 0.4835,
+            "2020 clearings found": 0.4834,
             "false alarms on stable forest": 0.0021
           }
         },
@@ -303,11 +303,11 @@
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9839,
           "share of spring and summer false alarms confirmed": 0.6041,
           "confirmed alone": {
-            "2020 clearings found": 0.3077,
+            "2020 clearings found": 0.3075,
             "false alarms on stable forest": 0.0013
           },
           "confirmed and pending": {
-            "2020 clearings found": 0.4793,
+            "2020 clearings found": 0.4792,
             "false alarms on stable forest": 0.0016
           }
         }
@@ -325,11 +325,11 @@
           "share of alerts on 2020 clearing": 0.2512
         },
         "summer": {
-          "share of alerts": 0.3341,
+          "share of alerts": 0.3342,
           "share of alerts on 2020 clearing": 0.0528
         },
         "fall": {
-          "share of alerts": 0.3331,
+          "share of alerts": 0.333,
           "share of alerts on 2020 clearing": 0.0069
         }
       },
@@ -383,8 +383,8 @@
       },
       "by first season": {
         "spring": {
-          "share of alerts": 0.3346,
-          "share of alerts on 2020 clearing": 0.4058
+          "share of alerts": 0.3345,
+          "share of alerts on 2020 clearing": 0.406
         },
         "summer": {
           "share of alerts": 0.333,
@@ -423,9 +423,9 @@
           }
         },
         "top 1 %": {
-          "share of spring and summer alerts confirmed": 0.8594,
+          "share of spring and summer alerts confirmed": 0.8595,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9542,
-          "share of spring and summer false alarms confirmed": 0.7561,
+          "share of spring and summer false alarms confirmed": 0.7565,
           "confirmed alone": {
             "2020 clearings found": 0.3403,
             "false alarms on stable forest": 0.0019
@@ -569,23 +569,23 @@
       },
       "by first season": {
         "spring": {
-          "share of alerts": 0.3346,
-          "share of alerts on 2020 clearing": 0.4867
+          "share of alerts": 0.3345,
+          "share of alerts on 2020 clearing": 0.4875
         },
         "summer": {
-          "share of alerts": 0.3332,
-          "share of alerts on 2020 clearing": 0.6351
+          "share of alerts": 0.333,
+          "share of alerts on 2020 clearing": 0.6361
         },
         "fall": {
-          "share of alerts": 0.3322,
+          "share of alerts": 0.3325,
           "share of alerts on 2020 clearing": 0.9022
         }
       },
       "confirmation": {
         "top 10 %": {
-          "share of spring and summer alerts confirmed": 0.9788,
+          "share of spring and summer alerts confirmed": 0.9787,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9931,
-          "share of spring and summer false alarms confirmed": 0.9628,
+          "share of spring and summer false alarms confirmed": 0.9626,
           "confirmed alone": {
             "2020 clearings found": 0.1211,
             "false alarms on stable forest": 0.0035
@@ -596,9 +596,9 @@
           }
         },
         "top 5 %": {
-          "share of spring and summer alerts confirmed": 0.9436,
+          "share of spring and summer alerts confirmed": 0.9435,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9681,
-          "share of spring and summer false alarms confirmed": 0.9184,
+          "share of spring and summer false alarms confirmed": 0.9181,
           "confirmed alone": {
             "2020 clearings found": 0.1181,
             "false alarms on stable forest": 0.0033
@@ -609,9 +609,9 @@
           }
         },
         "top 1 %": {
-          "share of spring and summer alerts confirmed": 0.7216,
+          "share of spring and summer alerts confirmed": 0.7219,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.835,
-          "share of spring and summer false alarms confirmed": 0.5833,
+          "share of spring and summer false alarms confirmed": 0.5836,
           "confirmed alone": {
             "2020 clearings found": 0.1018,
             "false alarms on stable forest": 0.0021
@@ -631,12 +631,12 @@
       },
       "by first season": {
         "spring": {
-          "share of alerts": 0.3346,
-          "share of alerts on 2020 clearing": 0.3936
+          "share of alerts": 0.3344,
+          "share of alerts on 2020 clearing": 0.3932
         },
         "summer": {
           "share of alerts": 0.3333,
-          "share of alerts on 2020 clearing": 0.7963
+          "share of alerts on 2020 clearing": 0.7969
         },
         "fall": {
           "share of alerts": 0.3322,
@@ -645,9 +645,9 @@
       },
       "confirmation": {
         "top 10 %": {
-          "share of spring and summer alerts confirmed": 0.9468,
+          "share of spring and summer alerts confirmed": 0.9467,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9551,
-          "share of spring and summer false alarms confirmed": 0.9353,
+          "share of spring and summer false alarms confirmed": 0.9352,
           "confirmed alone": {
             "2020 clearings found": 0.1864,
             "false alarms on stable forest": 0.0027
@@ -660,7 +660,7 @@
         "top 5 %": {
           "share of spring and summer alerts confirmed": 0.8927,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.9123,
-          "share of spring and summer false alarms confirmed": 0.8744,
+          "share of spring and summer false alarms confirmed": 0.8743,
           "confirmed alone": {
             "2020 clearings found": 0.178,
             "false alarms on stable forest": 0.0025
@@ -671,9 +671,9 @@
           }
         },
         "top 1 %": {
-          "share of spring and summer alerts confirmed": 0.6359,
+          "share of spring and summer alerts confirmed": 0.636,
           "share of spring and summer alerts on 2020 clearing confirmed": 0.7201,
-          "share of spring and summer false alarms confirmed": 0.5293,
+          "share of spring and summer false alarms confirmed": 0.5297,
           "confirmed alone": {
             "2020 clearings found": 0.1405,
             "false alarms on stable forest": 0.0015
@@ -697,11 +697,11 @@
           "share of alerts on 2020 clearing": 0.427
         },
         "summer": {
-          "share of alerts": 0.3334,
-          "share of alerts on 2020 clearing": 0.6339
+          "share of alerts": 0.3333,
+          "share of alerts on 2020 clearing": 0.6337
         },
         "fall": {
-          "share of alerts": 0.3322,
+          "share of alerts": 0.3323,
           "share of alerts on 2020 clearing": 0.2186
         }
       },
@@ -715,7 +715,7 @@
             "false alarms on stable forest": 0.0029
           },
           "confirmed and pending": {
-            "2020 clearings found": 0.0864,
+            "2020 clearings found": 0.0863,
             "false alarms on stable forest": 0.0052
           }
         },
@@ -724,7 +724,7 @@
           "share of spring and summer alerts on 2020 clearing confirmed": 0.8822,
           "share of spring and summer false alarms confirmed": 0.9631,
           "confirmed alone": {
-            "2020 clearings found": 0.0699,
+            "2020 clearings found": 0.0698,
             "false alarms on stable forest": 0.0029
           },
           "confirmed and pending": {
@@ -733,11 +733,11 @@
           }
         },
         "top 1 %": {
-          "share of spring and summer alerts confirmed": 0.7425,
-          "share of spring and summer alerts on 2020 clearing confirmed": 0.717,
+          "share of spring and summer alerts confirmed": 0.7424,
+          "share of spring and summer alerts on 2020 clearing confirmed": 0.7169,
           "share of spring and summer false alarms confirmed": 0.7592,
           "confirmed alone": {
-            "2020 clearings found": 0.0568,
+            "2020 clearings found": 0.0567,
             "false alarms on stable forest": 0.0023
           },
           "confirmed and pending": {
