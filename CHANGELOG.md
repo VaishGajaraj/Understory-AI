@@ -7,6 +7,20 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Study inputs: network failures are no longer read as missing data.**
+  A coherence layer read returns "absent" only for an HTTP 404; a timeout,
+  reset or 5xx is retried and then raised, instead of dropping the site
+  from every study as "no coherence". A Sentinel-2 product that will not
+  open is retried and then stops the run, and every cloud and scene cache
+  records how many products the archive listed, so a cache that is short
+  is refused rather than trusted. Caches that do not record their year and
+  months are refused (the local caches were stamped after checking). Empty
+  classes give null, not NaN, in result JSON; MGRS band X (72-84 N) is
+  handled. Checked against the published results: all 14 layers reported
+  missing are real 404s on the archive, and every local cloud and scene
+  cache holds every product the archive lists for its site, year and
+  months, so no published number changes.
+
 - **Plot screener and pilot report: review fixes.** A self-intersecting
   (bow-tie) plot ring is repaired instead of reading as 0 ha, which used to
   scale its Hansen loss to nothing; a ring that encloses no area is refused

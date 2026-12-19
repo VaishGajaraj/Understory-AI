@@ -146,18 +146,45 @@ def coherence_url(site: Site, season: str, layer: str, pol: str = "vv") -> str:
     return f"{GSSIC_BASE}/{tile}/{tile}_{season}_{pol}_{layer}.tif"
 
 
+def _is_absent(error: RasterioIOError) -> bool:
+    """Whether a read failed because the file is absent (HTTP 404), not the network."""
+    text = str(error)
+    return "404" in text or "does not exist" in text
+
+
+def _read_or_none(url: str, attempts: int = 3, delay_s: float = 2.0) -> np.ndarray | None:
+    """Band 1 as float, None only when the archive has no such file.
+
+    A timeout, reset or 5xx raises the same RasterioIOError as a 404, so the
+    message decides: a missing layer is None, anything else is retried and
+    then raised. Reading a network failure as "no data" would drop a whole
+    site from every study without a word.
+    """
+    import time
+
+    for attempt in range(attempts):
+        try:
+            with rasterio.open(_vsicurl(url)) as src:
+                return src.read(1).astype(np.float64)
+        except RasterioIOError as error:
+            if _is_absent(error):
+                return None
+            if attempt == attempts - 1:
+                raise
+            time.sleep(delay_s * (2**attempt))
+    raise AssertionError("unreachable")
+
+
 def read_gssic(site: Site, season: str, layer: str, pol: str = "vv") -> np.ndarray | None:
-    """One layer as float on the site grid; None if absent.
+    """One layer as float on the site grid; None if the archive has no such layer.
 
     Coherence comes back as 0-1 and tau in days. ``AMP`` (seasonal mean
     backscatter, terrain-flattened gamma0) comes back in dB, using the data
     set's encoding ``DN = 10 ** ((dB + 83) / 20)`` (Kellndorfer et al. 2022,
     table 3).
     """
-    try:
-        with rasterio.open(_vsicurl(coherence_url(site, season, layer, pol))) as src:
-            dn = src.read(1).astype(np.float64)
-    except RasterioIOError:
+    dn = _read_or_none(coherence_url(site, season, layer, pol))
+    if dn is None:
         return None
     if dn.shape != (TILE_PX, TILE_PX):
         raise ValueError(f"unexpected tile shape {dn.shape} for {site.name}")

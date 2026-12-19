@@ -160,3 +160,27 @@ def test_recall_by_loss_share_bins_cells_by_how_much_was_cleared():
     assert by_bin[(0.75, 1.0)]["recall"] == 1.0
     assert by_bin[(0.75, 1.0)]["median_cleared_ha"] == pytest.approx(0.72)
     assert "recall" not in by_bin[(0.3, 0.5)]  # no cells in that bin
+
+
+def test_a_missing_layer_is_none_but_a_network_failure_raises(monkeypatch):
+    import understory_core.public_coherence as pc
+    from rasterio.errors import RasterioIOError
+
+    monkeypatch.setattr("time.sleep", lambda _s: None)
+
+    def absent(path):
+        raise RasterioIOError("HTTP response code: 404")
+
+    monkeypatch.setattr(pc.rasterio, "open", absent)
+    assert pc.read_gssic(pc.SITES["amazon-para"], "fall", "COH06") is None
+
+    calls = []
+
+    def timeout(path):
+        calls.append(path)
+        raise RasterioIOError("CURL error: Operation timed out")
+
+    monkeypatch.setattr(pc.rasterio, "open", timeout)
+    with pytest.raises(RasterioIOError, match="timed out"):
+        pc.read_gssic(pc.SITES["amazon-para"], "fall", "COH12")
+    assert len(calls) == 3, "a network failure is retried before it is raised"

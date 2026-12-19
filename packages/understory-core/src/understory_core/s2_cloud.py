@@ -72,7 +72,10 @@ def mgrs_squares(lat: np.ndarray, lon: np.ndarray) -> list[str]:
                 lon[pick], lat[pick]
             )
             for la, e, n in zip(lat[pick], east, northing, strict=True):
-                band = _BANDS[int((la + 80.0) // 8.0)]
+                if not -80.0 <= la <= 84.0:
+                    raise ValueError(f"latitude {la} is outside the MGRS bands (-80 to 84)")
+                # Band X runs 72-84 N, 12 degrees tall: cap the index at the last band.
+                band = _BANDS[min(int((la + 80.0) // 8.0), len(_BANDS) - 1)]
                 col = _COLUMNS[(int(zone) - 1) % 3][int(e // 100_000) - 1]
                 row = _ROWS[(int(n // 100_000) + (5 if zone % 2 == 0 else 0)) % 20]
                 out.append(f"{int(zone):02d}{band}{col}{row}")
@@ -200,8 +203,10 @@ def site_days(
     """Each acquisition day's SCL over a site (all squares merged), with its month (0-11).
 
     ``months`` (1-12) keeps only acquisitions in those months of ``year``.
-    ``counter["used"]`` counts the products that opened; a product that will
-    not open is skipped and logged.
+    ``counter["listed"]`` counts the products the archive lists and
+    ``counter["used"]`` the ones read. A product that will not open is retried;
+    if it still fails the run stops, because a count built without it would
+    be cached and trusted for good.
     """
     found = dict(square_products(sq, year) for sq in site_squares(site))
     for square, products in found.items():
@@ -219,6 +224,7 @@ def site_days(
         names = [n for n in names if int(sensing_date(n)[4:6]) in months]
     log.info("%s: %d squares, %d products", site.name, len(found), len(names))
     counter = counter if counter is not None else {}
+    counter["listed"] = len(names)
     counter["used"] = 0
     day = np.zeros((TILE_PX, TILE_PX), np.uint8)
     current = ""
@@ -228,17 +234,45 @@ def site_days(
             if current:
                 yield int(current[4:6]) - 1, day
             current, day = date, np.zeros((TILE_PX, TILE_PX), np.uint8)
-        try:
-            scl = read_scl(name, site)
-        except Exception as error:  # a product that will not open is skipped, and counted
-            log.warning("skipped %s: %s", name, error)
-            continue
+        scl = _read_with_retry(name, site)
         counter["used"] += 1
         # Keep a clear reading over a cloudy one where two squares overlap on one day.
         better = (scl > 0) & ((day == 0) | np.isin(scl, CLEAR))
         day[better] = scl[better]
     if current:
         yield int(current[4:6]) - 1, day
+
+
+def _read_with_retry(name: str, site: Site, attempts: int = 3, delay_s: float = 2.0) -> np.ndarray:
+    """One product's SCL, retried on a failed read; the last failure is raised."""
+    import time
+
+    for attempt in range(attempts):
+        try:
+            return read_scl(name, site)
+        except Exception as error:  # network or decode failures of one product
+            if attempt == attempts - 1:
+                raise RuntimeError(
+                    f"{name} would not open after {attempts} tries ({error}); a count "
+                    "without it would be cached as complete, so the run stops here"
+                ) from error
+            log.warning("retrying %s: %s", name, error)
+            time.sleep(delay_s * (2**attempt))
+    raise AssertionError("unreachable")
+
+
+def _check_complete(path: Path, data: Any) -> None:
+    """Refuse a cache that holds fewer products than the archive listed when it was built."""
+    if "listed" not in data:
+        raise ValueError(
+            f"{path} does not record how many products were listed; rebuild it "
+            "(or stamp it after checking its count against the archive listing)"
+        )
+    if int(data["products"]) < int(data["listed"]):
+        raise ValueError(
+            f"{path} holds {int(data['products'])} of {int(data['listed'])} listed products; "
+            "delete it and rebuild"
+        )
 
 
 def _save(path: Path, **arrays: Any) -> None:
@@ -254,13 +288,14 @@ def site_cloud(site: Site, cache: Path = CACHE) -> dict[str, Any]:
     path = cache / f"{site.name}.npz"
     if path.exists():
         data = np.load(path)
+        _check_complete(path, data)
         return {"clear": data["clear"], "seen": data["seen"], "products": int(data["products"])}
     clear = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
     seen = np.zeros((12, TILE_PX, TILE_PX), np.uint8)
     counter: dict[str, int] = {}
     for month, day in site_days(site, counter):
         add_day(day, month, clear, seen)
-    _save(path, clear=clear, seen=seen, products=counter["used"])
+    _save(path, clear=clear, seen=seen, products=counter["used"], listed=counter["listed"])
     return {"clear": clear, "seen": seen, "products": counter["used"]}
 
 
@@ -287,6 +322,7 @@ def site_scene(
     if path.exists():
         data = np.load(path)
         check_cache(path, data, year, wanted)
+        _check_complete(path, data)
         return {
             "vegetated": data["vegetated"],
             "bare": data["bare"],
@@ -302,6 +338,7 @@ def site_scene(
         vegetated=vegetated,
         bare=bare,
         products=counter["used"],
+        listed=counter["listed"],
         year=np.int16(year),
         months=wanted,
     )
@@ -309,14 +346,12 @@ def site_scene(
 
 
 def check_cache(path: Path, data: Any, year: int, months: np.ndarray) -> None:
-    """Refuse a cache built for another year or month set.
-
-    Caches written before the year and months were stored carry neither and
-    are trusted as before; every new cache records both.
-    """
-    if "year" in data and int(data["year"]) != year:
+    """Refuse a cache built for another year or month set, or one that does not say."""
+    if "year" not in data or "months" not in data:
+        raise ValueError(f"{path} does not record its year and months; rebuild it")
+    if int(data["year"]) != year:
         raise ValueError(f"{path} holds {int(data['year'])}, not {year}; use another cache")
-    if "months" in data and not np.array_equal(data["months"], months):
+    if not np.array_equal(data["months"], months):
         held = data["months"].tolist()
         raise ValueError(f"{path} holds months {held}, not {months.tolist()}; use another cache")
 
