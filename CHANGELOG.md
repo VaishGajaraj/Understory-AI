@@ -7,6 +7,13 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The map viewer no longer refuses the right label file.** A benchmark
+  run scores only the labels inside its area and dates, but the viewer
+  counted every label in the file. A label file covering a wider area or
+  period than one run was refused as "not the label collection" even when
+  it was the exact file the run used. The viewer now compares the file's
+  fingerprint (SHA-256) with the one the run recorded, and, when it cannot,
+  compares counts only for the labels the run used.
 - **Alert maps flag the stated share of forest.** Maps used to skip
   cells sitting exactly at the cut-off score, so they flagged slightly less
   forest than stated. A fixed random share of those cells is now flagged

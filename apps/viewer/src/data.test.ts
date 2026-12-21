@@ -10,6 +10,7 @@ import {
   parseLabels,
   parseReport,
   sameOriginPath,
+  sha256Hex,
   siblingPath,
   sourcesFromQuery,
 } from './data'
@@ -339,6 +340,125 @@ describe('crossCheckLabels', () => {
       { ...labels[0], id: 'toy-rain-001', status: 'rejected' as const, areaHa: undefined },
     ].filter((label): label is (typeof labels)[number] => label !== undefined)
     expect(() => crossCheckLabels(report, withRejected, 'toy.json', 'labels.geojson')).not.toThrow()
+  })
+})
+
+describe('crossCheckLabels with the run record', () => {
+  const sha = async (json: unknown) => sha256Hex(new TextEncoder().encode(JSON.stringify(json)))
+  const withRun = (run: Record<string, unknown>) =>
+    parseReport({ ...toyReport(), run: { report_schema_version: '2', ...run } }, 'toy.json')
+  const lateLabel = {
+    type: 'Feature',
+    geometry: TOY_GEOMETRY,
+    properties: {
+      id: 'toy-road-1999',
+      schema_version: '0.1.0',
+      date_window: { start: '2019-01-01', end: '2019-02-01' },
+      event_class: 'clearing',
+      status: 'confirmed',
+      biome: 'toy',
+      evidence_source: 'test case: a label from before the run',
+      area_ha: 3.0,
+    },
+  }
+  const widerLabels = () => ({
+    ...toyLabels(),
+    features: [...(toyLabels().features as unknown[]), lateLabel],
+  })
+  const scope = {
+    in_file: 2,
+    outside_area: 0,
+    outside_dates: 1,
+    in_scope: 1,
+    confirmed_in_scope: 1,
+  }
+
+  test('a file whose SHA-256 matches the run record passes on that alone', async () => {
+    const files = {
+      '/reports/toy.json': {
+        ...toyReport(),
+        run: {
+          report_schema_version: '2',
+          input_sha256: { labels: await sha(widerLabels()) },
+          labels_in_scope: scope,
+        },
+      },
+      '/reports/toy-alerts.geojson': toyAlerts(),
+      '/labels.geojson': widerLabels(),
+    }
+    const loaded = await loadBenchmark(
+      { report: '/reports/toy.json', labels: '/labels.geojson' },
+      fetcherFor(files),
+    )
+    expect(loaded.labelCheck.agreed).toEqual([
+      'the exact file the run read (its SHA-256 matches)',
+      'the run left out 1 label(s) outside its area or dates (0 by area, 1 by date)',
+    ])
+    expect(loaded.labelCheck.limits).toBe('')
+  })
+
+  test('a file whose SHA-256 differs from the run record is refused', async () => {
+    const files = {
+      '/reports/toy.json': {
+        ...toyReport(),
+        run: { report_schema_version: '2', input_sha256: { labels: await sha(toyLabels()) } },
+      },
+      '/reports/toy-alerts.geojson': toyAlerts(),
+      '/labels.geojson': widerLabels(),
+    }
+    await expect(
+      loadBenchmark({ report: '/reports/toy.json', labels: '/labels.geojson' }, fetcherFor(files)),
+    ).rejects.toThrow(/its SHA-256 differs from the one the run recorded/)
+  })
+
+  test('without a hash, labels the run left out do not count against the file', () => {
+    const report = withRun({ labels_in_scope: scope })
+    const labels = parseLabels(widerLabels(), 'labels.geojson')
+    const check = crossCheckLabels(report, labels, 'toy.json', 'labels.geojson')
+    expect(check.agreed[0]).toBe('2 label(s) in the file')
+    expect(check.limits).toContain('report records no fingerprint')
+  })
+
+  test('without a hash, a file with a different total than the run read is refused', () => {
+    const report = withRun({ labels_in_scope: { ...scope, in_file: 3, outside_dates: 2 } })
+    const labels = parseLabels(widerLabels(), 'labels.geojson')
+    expect(() => crossCheckLabels(report, labels, 'toy.json', 'labels.geojson')).toThrow(
+      /the run read 3 label\(s\) from its file, this collection has 2/,
+    )
+  })
+
+  test('with a hash the browser could not compute, the count check still runs', () => {
+    const report = withRun({ input_sha256: { labels: '0'.repeat(64) } })
+    const labels = parseLabels(toyLabels(), 'labels.geojson')
+    const check = crossCheckLabels(report, labels, 'toy.json', 'labels.geojson', null)
+    expect(check.agreed).toContain('1 confirmed event(s)')
+    expect(check.limits).toContain('could not hash the file')
+  })
+
+  test('a scope tally that does not add up is refused', () => {
+    expect(() => withRun({ labels_in_scope: { ...scope, in_file: 5 } })).toThrow(
+      /run\.labels_in_scope does not add up/,
+    )
+  })
+
+  test('the real toy report and label file in the repo match by SHA-256', async () => {
+    const root = new URL('../../../', import.meta.url)
+    const read = (path: string) => Bun.file(new URL(path, root)).bytes()
+    const reportBytes = await read('benchmarks/toy/reports/toy.json')
+    const labelBytes = await read('packages/understory-labels/data/events/toy-fixtures.geojson')
+    const report = parseReport(JSON.parse(new TextDecoder().decode(reportBytes)), 'toy.json')
+    const labels = parseLabels(
+      JSON.parse(new TextDecoder().decode(labelBytes)),
+      'toy-fixtures.geojson',
+    )
+    const check = crossCheckLabels(
+      report,
+      labels,
+      'toy.json',
+      'toy-fixtures.geojson',
+      await sha256Hex(new Uint8Array(labelBytes)),
+    )
+    expect(check.agreed[0]).toBe('the exact file the run read (its SHA-256 matches)')
   })
 })
 

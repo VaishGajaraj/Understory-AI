@@ -179,11 +179,30 @@ export interface PredictedCoherenceBand {
 }
 
 /** A machine-generated benchmark report (never hand-assembled). */
+/**
+ * cli.labels_in_scope's tally. The run scores only labels its area and dates
+ * could match, so a label file may hold more labels than the report counts.
+ */
+export interface LabelScope {
+  inFile: number
+  outsideArea: number
+  outsideDates: number
+  inScope: number
+  confirmedInScope: number
+}
+
 export interface BenchmarkReport {
   /** run.generated_at: when the run wrote the report. Null for older reports. */
   generatedAt: string | null
   /** run.report_schema_version. Null for reports written before it existed. */
   reportSchemaVersion: string | null
+  /**
+   * run.input_sha256.labels: the SHA-256 of the label file the run read. Null
+   * for reports written before it existed.
+   */
+  labelsSha256: string | null
+  /** run.labels_in_scope: how many labels the run kept and dropped. Null when absent. */
+  labelsInScope: LabelScope | null
   benchmark: string
   detector: string
   detectorVersion: string
