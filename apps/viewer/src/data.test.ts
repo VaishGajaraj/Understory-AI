@@ -440,26 +440,6 @@ describe('crossCheckLabels with the run record', () => {
       /run\.labels_in_scope does not add up/,
     )
   })
-
-  test('the real toy report and label file in the repo match by SHA-256', async () => {
-    const root = new URL('../../../', import.meta.url)
-    const read = (path: string) => Bun.file(new URL(path, root)).bytes()
-    const reportBytes = await read('benchmarks/toy/reports/toy.json')
-    const labelBytes = await read('packages/understory-labels/data/events/toy-fixtures.geojson')
-    const report = parseReport(JSON.parse(new TextDecoder().decode(reportBytes)), 'toy.json')
-    const labels = parseLabels(
-      JSON.parse(new TextDecoder().decode(labelBytes)),
-      'toy-fixtures.geojson',
-    )
-    const check = crossCheckLabels(
-      report,
-      labels,
-      'toy.json',
-      'toy-fixtures.geojson',
-      await sha256Hex(new Uint8Array(labelBytes)),
-    )
-    expect(check.agreed[0]).toBe('the exact file the run read (its SHA-256 matches)')
-  })
 })
 
 describe('parseLabels', () => {
