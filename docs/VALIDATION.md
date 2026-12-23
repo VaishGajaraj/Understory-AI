@@ -8,14 +8,14 @@ here.
 ## December 23, 2026, second full review
 
 Scope: the whole repo, read again from scratch: open pull requests, core code,
-studies, write-up, map pages. 21 studies were rerun from the public files, and
+studies, write-up, map pages. 29 studies were rerun from the public files, and
 the headline numbers for all twelve sites (cells counted, how well coherence
 separates clearing from forest, and the share of clearing found at 1 % false
 alarms) were worked out again in new code that shares nothing with this repo.
 
 - **The new code gave the same headline numbers** at all twelve sites, to four
   decimals.
-- **18 of the 21 reruns gave the same file, byte for byte.** Three did not:
+- **26 of the 29 reruns gave the same file, byte for byte.** Three did not:
   `decay-signal`, `signal-choice` and `operating-points` had missed a rerun when
   the cut-off rule changed on December 19. They are now rerun. Most numbers move by
   under a point; the largest is 3.75. In section 4.34 the two halves now agree at

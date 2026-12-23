@@ -41,6 +41,19 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   the page used to write the first listed plot into the address, so a
   reload or a shared link zoomed in on that plot. The address now names a
   plot only once someone picks one.
+- **Real NISAR files can now get through the pipeline (method 0.1.13).** An
+  independent review found four faults that only real files would have shown.
+  The test files were laid out differently from the ones the NISAR processor
+  (ISCE3) writes, so the tests passed.
+  - Every real pair would have been rejected. The code took the name of the
+    map-resampling method, "biquintic", for a second elevation model.
+  - A stack whose build stopped partway opened as if it were whole.
+  - Of two copies of one pair, the partial or older one could be kept.
+  - The number of looks was never found, so `understory-detect`'s physics
+    detector had nothing to check its measured value against.
+  - A fifth fault is in the detector: rain passes stayed in the baseline and
+    hid clearings. They are now treated as passes the satellite missed.
+
 - **Alert maps flag the stated share of forest.** Maps used to skip
   cells sitting exactly at the cut-off score, so they flagged slightly less
   forest than stated. A fixed random share of those cells is now flagged

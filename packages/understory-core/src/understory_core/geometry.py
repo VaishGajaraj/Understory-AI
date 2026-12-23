@@ -185,30 +185,34 @@ def read_orbit(h5: h5py.File, role: str) -> OrbitEphemeris | None:
     return OrbitEphemeris(times=times, positions=positions, velocities=velocities)
 
 
+# Dataset names that say *which* DEM was used. An explicit list, not "any name
+# holding 'dem'": real GUNW products also carry "demInterpolation" (the
+# resampling method, "biquintic"), and reading that as a second DEM threw out
+# every pair as ambiguous.
+DEM_SOURCE_NAMES = frozenset({"demsource", "demdescription", "demfiles"})
+DEM_NOT_SPECIFIED = "(NOT SPECIFIED)"  # what the ISCE3 writer records when it was not told
+
+
 def read_dem_ids(h5: h5py.File) -> dict[str, str]:
     """Every DEM identifier the product carries, keyed by tree path.
 
-    Search-based for the same reason as ``read_orbit``: the DEM source travels
-    under different names across product versions ("demSource",
-    "demDescription", ...). String datasets and attributes whose leaf name
-    contains "dem" all count.
+    Search-based for the same reason as ``read_orbit``: the DEM source sits at
+    different paths across product versions. Only datasets named in
+    ``DEM_SOURCE_NAMES`` count.
     """
     found: dict[str, str] = {}
 
     def record(path: str, value) -> None:
         if isinstance(value, bytes):
             value = value.decode(errors="replace")
-        if isinstance(value, str) and value.strip():
+        if isinstance(value, str) and value.strip() not in ("", DEM_NOT_SPECIFIED):
             found[path] = value.strip()
 
     def visit(name: str, obj) -> None:
         leaf = name.rsplit("/", 1)[-1].lower()
-        if isinstance(obj, h5py.Dataset) and "dem" in leaf:
+        if isinstance(obj, h5py.Dataset) and leaf in DEM_SOURCE_NAMES:
             with contextlib.suppress(OSError, TypeError):
                 record(name, obj[()])
-        for key, value in obj.attrs.items():
-            if "dem" in str(key).lower():
-                record(f"{name}@{key}", value)
 
     h5.visititems(visit)
     return found

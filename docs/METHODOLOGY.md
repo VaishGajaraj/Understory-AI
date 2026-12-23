@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.12 (draft)**. How Understory tests its forest-clearing detectors. A benchmark is a fixed, repeatable test, and its method is what others cite, so this file is versioned with the code. Reviewers can point at a frozen version, and every results report records the version that produced it.
+**Version 0.1.13 (draft)**. How Understory tests its forest-clearing detectors. A benchmark is a fixed, repeatable test, and its method is what others cite, so this file is versioned with the code. Reviewers can point at a frozen version, and every results report records the version that produced it.
 
 A radar satellite sends microwaves down and records what bounces back, so it sees through cloud. NISAR is a NASA and Indian (ISRO) radar satellite that uses long L-band waves (about 24 cm), which reach further through tree leaves. It passes over the same spot every 12 days. "Coherence" is how alike two radar images of the same spot, taken days apart, are (0 = nothing alike, 1 = identical). A pixel is one square of the map.
 
@@ -29,7 +29,7 @@ uses it; the v0 detector below stays the plain-coherence baseline v1 is compared
 2. **Persistence filter**: a candidate must show up in ≥ 2 back-to-back pairs.
 3. **Spatial clustering**: touching candidate pixels are grouped, and only groups of ≥ 12 pixels are kept.
 4. **Geometry**: each event gets a score for how long and thin (line-like) it is. In v0 this is reported only; no cut-off is applied by default.
-5. **Scene guard**: if more than `max_scene_fraction` (default 10%) of the scored pixels look unusual in one pass, the whole pass is thrown out as weather or environment (rain, soil moisture, the ionosphere, which is the charged upper atmosphere) before the persistence filter runs. This separates widespread change from local change without weather data. A real disturbance that continues into later clean passes is still confirmed there.
+5. **Scene guard**: if more than `max_scene_fraction` (default 10%) of the scored pixels look unusual in one pass, the whole pass is thrown out as weather or environment (rain, soil moisture, the ionosphere, which is the charged upper atmosphere) before the persistence filter runs. This separates widespread change from local change without weather data. A thrown-out pass counts as a pass the satellite missed: it leaves the rolling baseline and the persistence count, so rain before or after a clearing does not hide it. If more than `max_weather_run_pairs` (default 2) passes in a row look unusual, that is a change of season, and those passes stay in the baseline so it can follow. A real disturbance that continues into later clean passes is still confirmed there.
 
 All thresholds are written into benchmark config files and copied into reports. Defaults in the code
 exist only to make detectors easy to set up; a publishable benchmark uses the frozen config.
@@ -296,6 +296,15 @@ Known v0 synthetic limits (`scripts/size_sweep.py`, now swept by width and parti
 
 ## Changelog
 
+- **0.1.13** (2026-12): a pass the scene guard throws out no longer stays in
+  the rolling baseline or restarts the persistence count (stage 5). Before,
+  rain on two passes ahead of a clearing hid most of it, and rain on
+  alternate passes hid all of it. Three more fixes in the code that reads real
+  NISAR files: the name of the map-resampling method is no longer read as a
+  second elevation model (that would have rejected every real pair), an
+  unfinished stack can no longer be opened and scored, and the choice between
+  two copies of one pair reads the file name's fields by position. No result
+  on real data exists yet, so none changes.
 - **0.1.12** (2026-12): the scene guard now divides each pass's unusual
   pixels by the pixels that pass actually scored, not by every pixel in the
   area, so a weather pass over part of the area is not diluted. A pass that

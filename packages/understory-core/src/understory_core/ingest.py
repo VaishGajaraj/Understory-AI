@@ -292,16 +292,19 @@ def _find_coherence_dataset(
 def read_nominal_looks(h5: h5py.File, dataset_path: str) -> dict[str, int | None]:
     """Azimuth/range multilook factors the processor recorded, if it did.
 
-    Walked up from the coherence layer like the coordinates are, because the
-    factors live in the processing-information tree whose exact path differs
-    across maturity tiers. Returns None entries rather than raising: nominal
+    GUNW products keep the factors in the processing-information tree, per
+    interferogram group and frequency (``_looks_group``), so that is read
+    first. Failing that, the groups above the coherence layer are walked, like
+    the coordinates are. Returns None entries rather than raising: nominal
     looks are provenance, and their absence is itself worth recording. The
     product of the two is the nominal look count — which
     ``understory_core.radiometry`` exists to correct, never to trust.
     """
     looks: dict[str, int | None] = {"azimuth": None, "range": None}
     for name, key in ((AZIMUTH_LOOKS, "azimuth"), (RANGE_LOOKS, "range")):
-        for group_path in _ancestor_groups(dataset_path):
+        for group_path in [_looks_group(dataset_path), *_ancestor_groups(dataset_path)]:
+            if group_path is None or (group_path and group_path not in h5):
+                continue
             group = _as_group(h5[group_path]) if group_path else h5
             if name in group:
                 try:
@@ -311,6 +314,22 @@ def read_nominal_looks(h5: h5py.File, dataset_path: str) -> dict[str, int | None
                     looks[key] = None
                 break
     return looks
+
+
+def _looks_group(dataset_path: str) -> str | None:
+    """Where a GUNW records the looks behind one layer; None for a path of another shape.
+
+    ``.../GUNW/grids/<frequency>/<interferogram>/<pol>/coherenceMagnitude`` maps to
+    ``.../GUNW/metadata/processingInformation/parameters/<interferogram>/<frequency>``.
+    """
+    root, grids, rest = f"/{dataset_path}".partition("/grids/")
+    parts = rest.split("/")
+    if not grids or len(parts) < 3:
+        return None
+    frequency, interferogram = parts[0], parts[1]
+    return (f"{root}/metadata/processingInformation/parameters/{interferogram}/{frequency}").lstrip(
+        "/"
+    )
 
 
 def read_layer_grid(
