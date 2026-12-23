@@ -1,0 +1,573 @@
+{
+  "watch": "two-signal season watch, cut-off set so that 1% of Hansen stable forest is flagged over 2020 (sections 4.17 and 4.48)",
+  "clear": "a Sentinel-2 look with SCL 4, 5 or 6 in a calendar month (section 4.65)",
+  "wrong flag": "at least one flagged cell in a square block of only stable forest",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "watched forest cells": 882315,
+      "share of watched forest cleared in 2020": 0.0256,
+      "2020 clearing found": 0.9164,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.7353,
+      "alerts on neither": 0.2155,
+      "found clearing, wait for a clear image": {
+        "alerts": 20734,
+        "share clear in the first month after the season": 0.8762,
+        "share with no clear look by 31 December": 0.1226
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 2364,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 9074,
+          "share clear in the first month after the season": 0.9974,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 9296,
+          "share clear in the first month after the season": 0.7264,
+          "share with no clear look by 31 December": 0.2736
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 746400,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 166392,
+          "share with a wrong flag": 0.0228
+        },
+        "5 x 5 cells": {
+          "plots": 19999,
+          "share with a wrong flag": 0.0941
+        }
+      }
+    },
+    {
+      "site": "oregon-coast-range",
+      "watched forest cells": 596353,
+      "share of watched forest cleared in 2020": 0.0155,
+      "2020 clearing found": 0.6143,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.5211,
+      "alerts on neither": 0.1022,
+      "found clearing, wait for a clear image": {
+        "alerts": 5683,
+        "share clear in the first month after the season": 0.88,
+        "share with no clear look by 31 December": 0.0899
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 2154,
+          "share clear in the first month after the season": 0.9206,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1730,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1799,
+          "share clear in the first month after the season": 0.716,
+          "share with no clear look by 31 December": 0.284
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 521420,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 96126,
+          "share with a wrong flag": 0.0197
+        },
+        "5 x 5 cells": {
+          "plots": 7445,
+          "share with a wrong flag": 0.0932
+        }
+      }
+    },
+    {
+      "site": "eastern-woodland",
+      "watched forest cells": 507510,
+      "share of watched forest cleared in 2020": 0.0147,
+      "2020 clearing found": 0.6735,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.5308,
+      "alerts on neither": 0.1043,
+      "found clearing, wait for a clear image": {
+        "alerts": 5021,
+        "share clear in the first month after the season": 0.9992,
+        "share with no clear look by 31 December": 0.0008
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 1996,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 1465,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1560,
+          "share clear in the first month after the season": 0.9974,
+          "share with no clear look by 31 December": 0.0026
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 443776,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 63455,
+          "share with a wrong flag": 0.0288
+        },
+        "5 x 5 cells": {
+          "plots": 2476,
+          "share with a wrong flag": 0.1854
+        }
+      }
+    },
+    {
+      "site": "sumatra-riau",
+      "watched forest cells": 204603,
+      "share of watched forest cleared in 2020": 0.0623,
+      "2020 clearing found": 0.428,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.7981,
+      "alerts on neither": 0.1713,
+      "found clearing, wait for a clear image": {
+        "alerts": 5455,
+        "share clear in the first month after the season": 0.694,
+        "share with no clear look by 31 December": 0.1745
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 2670,
+          "share clear in the first month after the season": 0.8217,
+          "share with no clear look by 31 December": 0.0004
+        },
+        "summer": {
+          "alerts": 1649,
+          "share clear in the first month after the season": 0.849,
+          "share with no clear look by 31 December": 0.0042
+        },
+        "fall": {
+          "alerts": 1136,
+          "share clear in the first month after the season": 0.169,
+          "share with no clear look by 31 December": 0.831
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 138295,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 19342,
+          "share with a wrong flag": 0.0232
+        },
+        "5 x 5 cells": {
+          "plots": 1039,
+          "share with a wrong flag": 0.1193
+        }
+      }
+    },
+    {
+      "site": "central-kalimantan",
+      "watched forest cells": 649687,
+      "share of watched forest cleared in 2020": 0.0119,
+      "2020 clearing found": 0.5887,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.4501,
+      "alerts on neither": 0.256,
+      "found clearing, wait for a clear image": {
+        "alerts": 4562,
+        "share clear in the first month after the season": 0.8932,
+        "share with no clear look by 31 December": 0.0866
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 1139,
+          "share clear in the first month after the season": 0.9658,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 2434,
+          "share clear in the first month after the season": 0.9708,
+          "share with no clear look by 31 December": 0.0074
+        },
+        "fall": {
+          "alerts": 989,
+          "share clear in the first month after the season": 0.6188,
+          "share with no clear look by 31 December": 0.3812
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 557214,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 97745,
+          "share with a wrong flag": 0.0242
+        },
+        "5 x 5 cells": {
+          "plots": 7218,
+          "share with a wrong flag": 0.1068
+        }
+      }
+    },
+    {
+      "site": "congo-basin",
+      "watched forest cells": 1205382,
+      "share of watched forest cleared in 2020": 0.0016,
+      "2020 clearing found": 0.602,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.0904,
+      "alerts on neither": 0.0843,
+      "found clearing, wait for a clear image": {
+        "alerts": 1160,
+        "share clear in the first month after the season": 0.925,
+        "share with no clear look by 31 December": 0.0
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 973,
+          "share clear in the first month after the season": 0.9188,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 167,
+          "share clear in the first month after the season": 0.9521,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 20,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 1167177,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 280112,
+          "share with a wrong flag": 0.0374
+        },
+        "5 x 5 cells": {
+          "plots": 40019,
+          "share with a wrong flag": 0.2026
+        }
+      }
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "watched forest cells": 943995,
+      "share of watched forest cleared in 2020": 0.01,
+      "2020 clearing found": 0.7936,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.4816,
+      "alerts on neither": 0.2075,
+      "found clearing, wait for a clear image": {
+        "alerts": 7523,
+        "share clear in the first month after the season": 0.9996,
+        "share with no clear look by 31 December": 0.0004
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 1300,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 3334,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 2889,
+          "share clear in the first month after the season": 0.999,
+          "share with no clear look by 31 December": 0.001
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 808317,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 168805,
+          "share with a wrong flag": 0.0142
+        },
+        "5 x 5 cells": {
+          "plots": 16920,
+          "share with a wrong flag": 0.0291
+        }
+      }
+    },
+    {
+      "site": "alberta-boreal",
+      "watched forest cells": 536616,
+      "share of watched forest cleared in 2020": 0.0219,
+      "2020 clearing found": 0.7536,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.6693,
+      "alerts on neither": 0.1483,
+      "found clearing, wait for a clear image": {
+        "alerts": 8867,
+        "share clear in the first month after the season": 0.5539,
+        "share with no clear look by 31 December": 0.1951
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 4408,
+          "share clear in the first month after the season": 0.4968,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 2365,
+          "share clear in the first month after the season": 0.9966,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 2094,
+          "share clear in the first month after the season": 0.1738,
+          "share with no clear look by 31 December": 0.8262
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 437781,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 65534,
+          "share with a wrong flag": 0.0205
+        },
+        "5 x 5 cells": {
+          "plots": 2489,
+          "share with a wrong flag": 0.082
+        }
+      }
+    },
+    {
+      "site": "sweden-boreal",
+      "watched forest cells": 486964,
+      "share of watched forest cleared in 2020": 0.0216,
+      "2020 clearing found": 0.4193,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.5353,
+      "alerts on neither": 0.1703,
+      "found clearing, wait for a clear image": {
+        "alerts": 4403,
+        "share clear in the first month after the season": 0.6598,
+        "share with no clear look by 31 December": 0.3402
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 2466,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 387,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1550,
+          "share clear in the first month after the season": 0.0335,
+          "share with no clear look by 31 December": 0.9665
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 382274,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 45981,
+          "share with a wrong flag": 0.0095
+        },
+        "5 x 5 cells": {
+          "plots": 795,
+          "share with a wrong flag": 0.0176
+        }
+      }
+    },
+    {
+      "site": "georgia-pine",
+      "watched forest cells": 204904,
+      "share of watched forest cleared in 2020": 0.0288,
+      "2020 clearing found": 0.3861,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.5952,
+      "alerts on neither": 0.0815,
+      "found clearing, wait for a clear image": {
+        "alerts": 2282,
+        "share clear in the first month after the season": 0.9926,
+        "share with no clear look by 31 December": 0.0
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 523,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 603,
+          "share clear in the first month after the season": 0.9718,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 1156,
+          "share clear in the first month after the season": 1.0,
+          "share with no clear look by 31 December": 0.0
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 155141,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 16564,
+          "share with a wrong flag": 0.0287
+        },
+        "5 x 5 cells": {
+          "plots": 471,
+          "share with a wrong flag": 0.138
+        }
+      }
+    },
+    {
+      "site": "honduras-moskitia",
+      "watched forest cells": 544512,
+      "share of watched forest cleared in 2020": 0.018,
+      "2020 clearing found": 0.3985,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.4648,
+      "alerts on neither": 0.1867,
+      "found clearing, wait for a clear image": {
+        "alerts": 3911,
+        "share clear in the first month after the season": 0.9039,
+        "share with no clear look by 31 December": 0.0376
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 1344,
+          "share clear in the first month after the season": 0.8423,
+          "share with no clear look by 31 December": 0.0
+        },
+        "summer": {
+          "alerts": 2046,
+          "share clear in the first month after the season": 0.9917,
+          "share with no clear look by 31 December": 0.0
+        },
+        "fall": {
+          "alerts": 521,
+          "share clear in the first month after the season": 0.7179,
+          "share with no clear look by 31 December": 0.2821
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 450356,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 77944,
+          "share with a wrong flag": 0.0081
+        },
+        "5 x 5 cells": {
+          "plots": 7243,
+          "share with a wrong flag": 0.0144
+        }
+      }
+    },
+    {
+      "site": "guatemala-peten",
+      "watched forest cells": 599603,
+      "share of watched forest cleared in 2020": 0.0359,
+      "2020 clearing found": 0.1926,
+      "standing forest flagged": 0.01,
+      "alerts on 2020 clearing": 0.4521,
+      "alerts on neither": 0.2438,
+      "found clearing, wait for a clear image": {
+        "alerts": 4150,
+        "share clear in the first month after the season": 0.9571,
+        "share with no clear look by 31 December": 0.0183
+      },
+      "found clearing, wait for a clear image, by season": {
+        "spring": {
+          "alerts": 1509,
+          "share clear in the first month after the season": 0.9722,
+          "share with no clear look by 31 December": 0.0007
+        },
+        "summer": {
+          "alerts": 2449,
+          "share clear in the first month after the season": 0.9665,
+          "share with no clear look by 31 December": 0.0086
+        },
+        "fall": {
+          "alerts": 192,
+          "share clear in the first month after the season": 0.7188,
+          "share with no clear look by 31 December": 0.2812
+        }
+      },
+      "standing plots with a wrong flag": {
+        "1 x 1 cells": {
+          "plots": 502943,
+          "share with a wrong flag": 0.01
+        },
+        "2 x 2 cells": {
+          "plots": 102673,
+          "share with a wrong flag": 0.0046
+        },
+        "5 x 5 cells": {
+          "plots": 12183,
+          "share with a wrong flag": 0.0057
+        }
+      }
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    },
+    "cloud": {
+      "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+      "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+      "license": "Copernicus Sentinel data legal notice (free and open)",
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+    }
+  }
+}

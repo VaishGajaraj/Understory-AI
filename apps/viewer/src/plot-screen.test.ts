@@ -42,7 +42,7 @@ function feature(id: string, status: string, extra: Record<string, unknown> = {}
       'Hansen loss 2001-2019 ha': 0,
       'Hansen loss 2020 ha': 0,
       'Hansen loss 2021 ha': 0,
-      'Hansen loss 2022-2023 ha': 0,
+      'Hansen loss 2022-2025 ha': 0,
       ...extra,
     },
   }
@@ -62,7 +62,7 @@ function outside(id: string) {
       'Hansen loss 2001-2019 ha': null,
       'Hansen loss 2020 ha': null,
       'Hansen loss 2021 ha': null,
-      'Hansen loss 2022-2023 ha': null,
+      'Hansen loss 2022-2025 ha': null,
     },
   }
 }

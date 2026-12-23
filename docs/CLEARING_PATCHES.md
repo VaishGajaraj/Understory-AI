@@ -20,7 +20,7 @@ pixels. Sesnie et al. (2017) grouped Hansen loss into patches in Honduras,
 Guatemala and Nicaragua and sorted them on 15 measures of place and time.
 The patches they tied to cocaine trafficking differed from the rest in
 size, in when the loss happened and in how fast it went. They estimate
-that trafficking caused 15–30 % of yearly national forest loss in those
+that trafficking could account for 15–30 % of yearly national forest loss in those
 three countries in the decade before the study, and 30–60 % of the loss
 inside protected areas. Tellman et al. (2020) link trafficking measures to
 forest loss across 50 regions within countries. McSweeney et al. (2014)

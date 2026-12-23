@@ -7,6 +7,20 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The plot screener finds far more of the 2020 clearing.** It used a radar
+  check that may flag only 1 % of all forest, so it ran out of flags where more was
+  cleared. It now sets its cut-off on forest known to have stood through 2020
+  (`plot_watch`): 28 % → 92 % of 2020 clearing found in Pará, 9 % → 19 % in Petén.
+  Wrong flags go up to 1 % of standing cells. The EUDR pilot table was rebuilt.
+- **The plot screener reads loss through 2025.** It used the loss map's 2023
+  release, so a plot cleared in 2024 or 2025 came back as "no change". The loss
+  band "2022-2023" is now "2022-2025" in every output and in the viewer.
+- **Gate 4 uses the right number of radar samples.** C-band forest fails it at 7
+  of 12 sites, not 10 (whitepaper section 4.35). The fitted decay times in
+  `priors/c-band-gssic-2020/` were rebuilt.
+- **Three result files that had missed a rerun were rebuilt**, and sentences that
+  did not match their own tables were corrected. All listed in
+  `docs/VALIDATION.md`.
 - **The map viewer no longer refuses the right label file.** A benchmark
   run scores only the labels inside its area and dates, but the viewer
   counted every label in the file. A label file covering a wider area or

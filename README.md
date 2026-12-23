@@ -26,7 +26,7 @@ L-band waves (about 24 cm) reach further through leaves than older radars, so it
 may also see logging roads and skid trails under the canopy. That is an idea being
 tested, not a result. Nothing has been measured on NISAR data yet.
 
-What has been measured: 74 studies on real, free data from the European
+What has been measured: 75 studies on real, free data from the European
 Sentinel-1 radar (shorter C-band waves) over twelve forests, checked against the
 University of Maryland's yearly map of where trees were lost. The write-up is
 [docs/WHITEPAPER.md](docs/WHITEPAPER.md) section 4, and every number comes from a

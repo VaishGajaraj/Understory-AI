@@ -157,6 +157,7 @@ public-coherence:
 	uv run understory-grade-vs-budget --dir results/public-coherence
 	uv run understory-cloud-audit --dir results/public-coherence
 	uv run understory-optical-wait --dir results/public-coherence
+	uv run understory-plot-watch --dir results/public-coherence
 	uv run understory-hidden-alerts --dir results/public-coherence
 	uv run understory-scene-check --dir results/public-coherence
 	uv run understory-combined-grade --dir results/public-coherence

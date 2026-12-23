@@ -296,14 +296,14 @@ Oregon Coast Range; and broadleaf forest in Virginia. We find **[REAL]**:
     average recall rises from 56 % to 59 %. Most of the gain comes from τ
     fitted to 12–48-day pairs alone (section 4.33).
 35. Half a tile of labels cannot choose which signals to watch. The halves
-    agreed at three of twelve sites, and the chosen set found 59 % on the
-    other half against 60 % for all three signals, losing up to 13 points.
+    agreed at four of twelve sites, and the chosen set found 60 % on the
+    other half, no better than all three signals, losing up to 12 points.
     All three is the safer default (section 4.34).
 36. On real C-band image stacks, the project's gate 4, a pass/fail test
-    fixed before any data was read, fails at ten of twelve sites: 90–100 %
+    fixed before any data was read, fails at seven of twelve sites: 83–99 %
     of tropical moist forest is at the coherence floor on the shortest pair.
-    Forest decay can be measured only in northern (boreal) forest and
-    leaf-off seasons, at 6–14 or 38–48 days. The fit now refuses a decay
+    Forest decay can be measured in northern (boreal) forest, in dry forest
+    in the dry season and in leaf-off seasons, at 18–56 days. The fit now refuses a decay
     time where a forest class is at the floor; at first it gave meaningless
     values there (section 4.35).
 37. With 9 km ranges on each design choice, adding 12-day coherence to a VH
@@ -378,7 +378,7 @@ Oregon Coast Range; and broadleaf forest in Virginia. We find **[REAL]**:
     the 1 km forest blocks at 1 %, 2.3–8.7 times fewer than chance would
     give, and at 0.1 % in 8–75 square kilometres per site. Only in the Congo
     basin are they spread about as chance would spread them (section 4.50).
-52. In Petén, Mosquitia, Chiquitania and Central Kalimantan, most
+52. In Petén, Mosquitia, Chiquitania and Central Kalimantan, 38–87 % of
     strict false alarms sit on cells WorldCover 2020 maps as open land and
     Hansen as unbroken forest. Setting the threshold only on forest both
     maps agree on lifts recall at 1 % in Petén from 20 % to 33 % and in the
@@ -556,8 +556,9 @@ Most forest loss happens in places that are hard to watch: under cloud for
 half the year, far from roads, and often outside the law. Camera (optical)
 satellites made the world map of forest loss, but they see only the
 treetops, and only on clear days. Radar works through cloud and at night.
-NISAR is the first free radar mission that will see almost every forest
-every 12 days in any weather, and its L-band waves reach into the canopy.
+NISAR is the first free L-band radar mission that will see almost every
+forest every 12 days in any weather, and its long waves reach into the
+canopy.
 Whether this becomes a working forest-damage alert depends on details nobody
 has yet measured in public. Understory measures them openly, with code
 anyone can rerun, before people rely on the product.
@@ -623,7 +624,7 @@ Most of what the real data shows is not obvious:
 7. **What looked like a place radar cannot see was a place coherence cannot
    see.** In the Congo basin no season of coherence separates 2020 loss
    from standing forest better than AUC 0.73, and fully cleared cells are
-   found 7 % of the time. Watching the VH drop every season finds 59 % of
+   found 8 % of the time in autumn and 27 % in spring. Watching the VH drop every season finds 59 % of
    its 2020 clearings with nothing fitted, and flags forest cleared later
    about as rarely as stable forest. Both signals together raise average
    recall over twelve forests from 48 % to 56 % (section 4.17).
@@ -707,8 +708,8 @@ Most of what the real data shows is not obvious:
     points when the choice went wrong. With a few close options and wide
     ranges, the choice is mostly noise (section 4.34).
 21. **A pass/fail rule written before seeing the data is worth having.**
-    Gate 4, fixed before any real data, fails C-band forest at ten of twelve
-    sites. The first real fit showed why: at the floor it returned forest
+    Gate 4, fixed before any real data, fails C-band forest at seven of
+    twelve sites. The first real fit showed why: at the floor it returned forest
     decay times of 5,000 days until made to respect the gate. On the first
     NISAR data, the same rule says where an L-band detector that looks for
     coherence drops can work at all (section 4.35).
@@ -781,14 +782,16 @@ Most of what the real data shows is not obvious:
     forest's alarms (section 4.56).
 33. **Tag alerts with the slope the radar saw.** The coherence data give
     each pass's local incidence angle (the angle at which the radar hits the
-    ground). Alerts on slopes, above all those tilted toward the radar, are
-    false two to six times as often at half the sites; a separate threshold
-    for them finds no more (section 4.57).
+    ground). At half the sites, standing forest on slopes, above all those
+    tilted toward the radar, is flagged by mistake two to six times as often
+    as level ground; a separate threshold for slopes finds no more (section
+    4.57).
 34. **Grade alerts, but don't wait for confirmation.** A later season
     confirms clearings and most false alarms alike, because C-band false
     alarms sit on land that looks open all year. Confirmation is a useful
-    grade in pasture and plantation frontiers; in small-farm land an
-    unconfirmed alert is still likely real (section 4.58).
+    grade in pasture and plantation frontiers; in Riau and Central
+    America about half or more of unconfirmed alerts are still real, but in
+    the Congo basin only 7 % are (section 4.58).
 35. **Sort alerts by how slowly they lose coherence.** The decay time τ,
     which the coherence fit already gives, puts most real clearings in the
     top half of the alert list in timber, plantation, boreal and oil-palm
@@ -983,9 +986,10 @@ Over trees, mean 12-day coherence is 0.04–0.05 in Pará all year and
 0.07–0.08 in Oregon and Virginia in summer. The data set's own per-pixel τ
 has a median of 1.3–2.1 days in Pará, about 3 days in Oregon and 2.9–5.7
 days in Virginia. (Values below the 6-day shortest repeat are extended from
-the fit, not measured.) With at least 324 looks, the estimate's lowest
-value, for ground with nothing in common, is about 0.04–0.05. So after 12
-days most C-band forest cells have nothing left to lose.
+the fit, not measured.) The estimate's lowest value, for ground with
+nothing in common, is about 0.03–0.04 in these data (section 4.35). So after
+12 days most C-band forest cells in the wet tropics have almost nothing left
+to lose.
 
 ### 4.3 Detection: how well one value separates clearings from forest
 
@@ -1039,7 +1043,7 @@ Recall more than halves from cells 75–100 % cleared to cells 50–75 %
 cleared. Below half, a cell is found 3 to 29 times more often than a
 stable-forest cell is falsely flagged: a real but weak signal. Part may come
 from cleared neighbours, since coherence was estimated over windows of up to
-7 × 7 cells. This is where L-band has the most to prove. NISAR's disturbance
+about 3 × 3 cells (7 × 7 of the data set's 40 m pixels). This is where L-band has the most to prove. NISAR's disturbance
 requirement is set at more than 50 % canopy change, where even C-band works;
 selective logging is below it.
 
@@ -1152,8 +1156,9 @@ halves):
   were likely disturbed before 2020 and the year-of-loss label is late;
   section 4.20 measures the cost.
 - **Some loss is not seen at all.** In the Congo basin, cells Hansen
-  records as 75–100 % cleared in 2020 are found 8 % of the time at 1 % false
-  alarms, and no season or set of inputs does much better. The reason is
+  records as 75–100 % cleared in 2020 are found 8 % of the time in
+  September–November at 1 % false alarms, and 25–27 % of the time in the two
+  seasons before it. The reason is
   unknown: perhaps small rotating plots inside 90 m cells, cut trees left
   where they fell, or loss after the last season in the data. Section 4.17
   later finds that a season watch on the VH drop finds 59 % of the site's
@@ -1312,7 +1317,7 @@ will watch, edges included. The inside of an untouched reserve, the natural
 thing to mark as "known stable", is the wrong reference for a landscape
 being cleared. These data do not settle why forest next to old clearings
 looks more coherent: edge effects, damage Hansen does not record, or
-coherence windows of up to 7 × 7 cells that mix in nearby cleared ground.
+coherence windows of up to about 3 × 3 cells that mix in nearby cleared ground.
 The result is `results/public-coherence/local-calibration.json`, written by
 `understory-local-calibration`.
 
@@ -1633,10 +1638,12 @@ Recall is for closed-forest cells cleared only in 2020, at 1 % false alarms.
   both signals at the year's end. Picking the better single-signal watch per
   site after the fact gives 58 %, so the combined watch gets nearly all that
   knowing the forest in advance would.
-- **It costs most in managed conifer forest.** In Sweden and Oregon, where
-  clear-cuts show in coherence and VH adds noise, it finds 42 % and 62 %,
-  against 53 % and 72 % for year-end coherence. At the other ten sites it is
-  within 1.5 points of year-end coherence or better.
+- **It costs something in managed conifer forest.** In Sweden and Oregon,
+  where clear-cuts show in coherence and VH adds noise, it finds 42 % and
+  62 %, against 53 % and 72 % for year-end coherence. At the other ten
+  sites it is within 1.5 points of year-end coherence or better. Against
+  the coherence watch that reads every season, the biggest cost is in Riau
+  (57 % to 43 %).
 - **Forest cut later is flagged more often in Pará, at 3.1 %.** Some forest
   cut there in 2021–2023 may already have been damaged or burned in 2020,
   which neither signal can tell from clearing. At the other eleven sites the
@@ -1656,7 +1663,7 @@ far up in Chiquitania and the Congo basin, a little down in managed conifer.
 
 The second signal does what the season watch did for timing: it turns the
 method's failures (the Congo basin, Mosquitia, Petén and Chiquitania) into
-partial successes, at a cost only in managed conifer. NISAR measures both at
+partial successes, at a cost in managed conifer and in Riau. NISAR measures both at
 L-band. Over most land its polarisations are HH and HV, so the
 cross-polarised drop is in HV, which at L-band responds more to woody
 biomass (the amount of wood) than at C-band. The combined watch, with HV in
@@ -1879,10 +1886,9 @@ mid-April to mid-May (CONAP 2021). The tile's 2020 loss cells cover
 about 19,000 ha. Hansen does not record why tree cover was lost, so this
 is a likely explanation, not a measured one. The direct test is GLAD's
 map of forest loss due to fire (Tyukavina et al. 2022), which labels the
-same Hansen loss pixels by cause; it covers 2001–2019, so 2020 needs a
-later update. A burned-area map over the tile is another test. GLAD's
-server could not be reached from here (section 8), and no other
-burned-area source was tried.
+same Hansen loss pixels by cause; it first covered 2001–2019 and
+now runs to 2025 (https://glad.umd.edu/dataset/Fire_GFL), so the test can be
+run. We have not run it yet.
 
 If it holds, it changes what Petén's low recall means. A clearing
 detector that misses forest dying where it stands is measuring the right
@@ -2288,9 +2294,10 @@ half lost, a tenth to a quarter lost, and under a tenth lost.
 - **By area the watch finds 5–14 points less at ten sites.** The gap is
   largest in the Congo basin (61 % of cleared cells, 47 % of loss area),
   Kalimantan and Virginia, and smallest in Alberta and Sweden.
-- **The missed area is mostly in partly cleared cells.** At eleven
-  sites, 12–37 % of the loss lies in cells less than half lost, and at
-  nine the watch flags 10–33 % of it. Pará (51–58 %) and Chiquitania
+- **Partly cleared cells hold a third to a half of what is missed.** At
+  eleven sites they hold only 12–37 % of the loss, but 28–51 % of the
+  missed area, because at nine of those sites the watch flags just 10–33 %
+  of them. The rest of the missed area is in cells at least half lost. Pará (51–58 %) and Chiquitania
   (32–49 %) do better, most likely because their partly cleared cells
   edge large pasture clearings. In the Congo basin two-thirds of the
   loss is in such cells (section 4.26).
@@ -2308,8 +2315,7 @@ cells, averaged over the twelve sites. The cell figure says how good the
 detector is where a cell can show the clearing; the area figure, how
 much of the year's clearing a user would see, and the one to compare
 with a product's own accuracy report. The difference
-is the partly cleared cell, exactly what NISAR's finer cells should help
-with [PREDICTION, untested]. The result is
+is the partly cleared cell, which NISAR's finer cells should help with [PREDICTION, untested]. The result is
 `results/public-coherence/loss-area.json`, written by
 `understory-loss-area`.
 
@@ -2542,7 +2548,7 @@ levels are optimistic, as in section 4.3. The result is
 
 Every recall here is a share of thousands of cells, so it looks more
 precise than it is. Coherence is worked out over windows of
-up to 7 × 7 cells, and clearings come in patches, so neighbouring cells
+up to about 3 × 3 cells, and clearings come in patches, so neighbouring cells
 are not independent (section 7). We measured how much this matters with
 a block bootstrap: 200 random draws of square blocks, with the 1 %
 threshold set on each draw's stable forest and its clearings scored.
@@ -2618,16 +2624,16 @@ both watches scored on the same draw [REAL]:
 | Site | Two-signal watch | τ alone | Watch with τ | Gain, 9 km range (points) |
 |---|---|---|---|---|
 | Pará, Brazil | 92 % | 90 % | 94 % | +2 to +5 |
-| Oregon Coast Range | 60 % | 68 % | 65 % | +2 to +6 |
+| Oregon Coast Range | 62 % | 68 % | 65 % | +2 to +6 |
 | Virginia | 67 % | 66 % | 72 % | +4 to +6 |
 | Riau, Sumatra | 43 % | 72 % | 68 % | +17 to +31 |
 | Central Kalimantan | 58 % | 56 % | 59 % | +0.3 to +2 |
-| Congo basin, DR Congo | 61 % | 18 % | 60 % | −3 to +0.2 |
+| Congo basin, DR Congo | 61 % | 18 % | 60 % | −3 to −1 |
 | Chiquitania, Bolivia | 80 % | 25 % | 78 % | −2 to −0.5 |
-| Alberta, boreal | 75 % | 50 % | 74 % | −3 to −0.1 |
-| Sweden, boreal | 42 % | 41 % | 43 % | −0.5 to +3 |
+| Alberta, boreal | 75 % | 50 % | 74 % | −3 to −0.3 |
+| Sweden, boreal | 42 % | 41 % | 43 % | −0.4 to +3 |
 | Georgia, pine | 39 % | 37 % | 41 % | +1 to +5 |
-| Mosquitia, Honduras | 40 % | 23 % | 39 % | −2 to −0.3 |
+| Mosquitia, Honduras | 40 % | 23 % | 39 % | −2 to −0.4 |
 | Petén, Guatemala | 20 % | 6 % | 17 % | −5 to −1 |
 
 - **τ is worth adding at half the sites.** The gain's range lies above
@@ -2639,8 +2645,7 @@ both watches scored on the same draw [REAL]:
   Chiquitania, Mosquitia and Petén, τ alone finds 6–25 % of clearings,
   and adding it spends part of the 1 % budget on non-clearings. Recall
   falls by 1–3 points there and in Alberta, where τ
-  finds half the clearings but few that the other two signals miss. The
-  range is below zero at all of these except the Congo basin. As with
+  finds half the clearings but few that the other two signals miss. The range is below zero at all five. As with
   the VV drop in section 4.17, a third signal only pays where it sees
   something the other two miss.
 - **In Riau and Oregon, τ alone beats the combined watch.** Riau's τ
@@ -2683,28 +2688,28 @@ averaged over the two trials [REAL]:
 | Site | Two-signal watch | All three | Chosen on the other half | Best possible | Sets chosen |
 |---|---|---|---|---|---|
 | Pará, Brazil | 90 % | 93 % | 93 % | 93 % | all three; VH drop + τ |
-| Oregon Coast Range | 62 % | 67 % | 65 % | 69 % | coherence; VH drop + τ |
+| Oregon Coast Range | 62 % | 67 % | 65 % | 71 % | coherence; VH drop + τ |
 | Virginia | 70 % | 75 % | 75 % | 75 % | VH drop + τ, both |
 | Riau, Sumatra | 48 % | 69 % | 69 % | 72 % | τ; VH drop + τ |
 | Central Kalimantan | 53 % | 54 % | 48 % | 55 % | VH drop + τ; coherence |
-| Congo basin, DR Congo | 62 % | 61 % | 60 % | 63 % | VH drop; two-signal |
+| Congo basin, DR Congo | 63 % | 61 % | 63 % | 63 % | two-signal, both |
 | Chiquitania, Bolivia | 82 % | 80 % | 81 % | 84 % | VH drop; two-signal |
 | Alberta, boreal | 78 % | 76 % | 78 % | 78 % | two-signal, both |
-| Sweden, boreal | 41 % | 43 % | 41 % | 45 % | all three; coherence |
-| Georgia, pine | 39 % | 43 % | 40 % | 44 % | all three; coherence + τ |
+| Sweden, boreal | 41 % | 43 % | 43 % | 45 % | all three; coherence |
+| Georgia, pine | 40 % | 43 % | 40 % | 44 % | all three; coherence |
 | Mosquitia, Honduras | 42 % | 41 % | 37 % | 43 % | VH drop; two-signal |
 | Petén, Guatemala | 20 % | 17 % | 24 % | 24 % | VH drop, both |
-| Mean of 24 trials | 57 % | 60 % | 59 % | 62 % | |
+| Mean of 24 trials | 57 % | 60 % | 60 % | 62 % | |
 
-- **Half a tile cannot pick the signals.** The halves agreed on a set at
-  only three sites, and on average the chosen set did no better than all
-  three signals (59 % against 60 %). It beat all three in 10 of 24
-  trials and lost in 7, and in the worst trials it cost 9–13 points: in
+- **Half a tile cannot pick the signals.** The halves agreed
+  on a set at only four sites, and on average the chosen set did no better
+  than all three signals (both 60 %). It beat all three in 13 of 24 trials
+  and lost in 8, and in the worst trials it cost 9–12 points: in
   Central Kalimantan, where one half chose coherence alone, and in
   Mosquitia.
 - **Using all three signals is the safer default.** Against the
-  two-signal watch it gained in 12 trials, by up to 27 points, and lost
-  in 8, by at most 5. On average it is 2 points short of the best
+  two-signal watch it gained in 14 trials, by up to 27 points, and lost
+  in 10, by at most 5. On average it is 2 points short of the best
   possible set.
 - **One exception holds up.** In Petén both halves chose the VH drop
   alone, and there it beats the other fixed choices by 4–7 points. The
@@ -2736,8 +2741,7 @@ also set gate 4, a test of whether an area can support a benchmark built
 on coherence dropping at all. It fails when half or more of the stable
 forest cannot be told apart from ground with no coherence left ("fully decorrelated", or
 "at the floor") on the shortest pairs, and passes when that share is a
-quarter or less. We ran the project's own fit, unchanged, on the public
-C-band coherence. Each season's median coherence at gaps of 6–48 days
+quarter or less. We ran the project's own fit on the public C-band coherence. Each season's median coherence at gaps of 6–48 days
 forms a stack of pairs with known time gaps, land-cover classes come
 from WorldCover, and forest is limited to Hansen's stable forest [REAL].
 Forest results for the whole year, and the seasons that pass or come
@@ -2745,43 +2749,51 @@ close:
 
 | Site | Forest at the floor, shortest pair | Gate 4, year | Seasons that pass or are marginal | Decay time, those seasons (days) |
 |---|---|---|---|---|
-| Pará, Brazil | 100 % | Fail | none | — |
-| Oregon Coast Range | 93 % | Fail | none | — |
-| Virginia | 66 % | Fail | Dec–Feb pass, Sep–Nov marginal | 44; 14 |
-| Riau, Sumatra | 99 % | Fail | none | — |
-| Central Kalimantan | 98 % | Fail | none | — |
-| Congo basin, DR Congo | 100 % | Fail | none | — |
-| Chiquitania, Bolivia | 56 % | Fail | Jun–Nov marginal | 8–8.5 |
-| Alberta, boreal | 17 % | Pass | Dec–May and Sep–Nov pass | 6–14 |
-| Sweden, boreal | 31 % | Marginal | Jun–Nov marginal | 38–41 |
-| Georgia, pine | 59 % | Fail | Dec–Feb and Sep–Nov marginal | 48; 14 |
-| Mosquitia, Honduras | 90 % | Fail | none | — |
-| Petén, Guatemala | 98 % | Fail | none | — |
+| Pará, Brazil | 99 % | Fail | Jun–Aug marginal | 42 |
+| Oregon Coast Range | 79 % | Fail | none | — |
+| Virginia | 45 % | Marginal | Dec–Feb and Sep–Nov pass | 46; 18 |
+| Riau, Sumatra | 97 % | Fail | none | — |
+| Central Kalimantan | 92 % | Fail | none | — |
+| Congo basin, DR Congo | 99 % | Fail | none | — |
+| Chiquitania, Bolivia | 27 % | Marginal | Jun–Nov pass, Mar–May marginal | 20–27 |
+| Alberta, boreal | 5 % | Pass | Dec–May and Sep–Nov pass, Jun–Aug marginal | 19–29 |
+| Sweden, boreal | 11 % | Pass | Jun–Nov pass, Dec–May marginal | 52–53; 55–103 |
+| Georgia, pine | 44 % | Marginal | Dec–Feb and Sep–Nov pass | 56; 33 |
+| Mosquitia, Honduras | 83 % | Fail | none | — |
+| Petén, Guatemala | 96 % | Fail | none | — |
+
+**Correction, December 2026.** This table used to say that ten of the twelve
+sites fail. The floor depends on how many radar samples ("looks") were
+averaged: more looks, lower floor. We had used 324, the lowest number the data
+paper gives. But that number is for ground with high coherence. For ground with
+low coherence, like forest, the paper averaged up to 1,764. With 324 looks the
+floor would be about 0.049, yet Pará's standing forest averages 0.037 on 48-day
+pairs, open sea off Mosquitia 0.031, and the paper gives about 0.03 for water.
+Values that low need about 550 to 870 looks. We now use 550, the cautious end.
+At 800 looks the same seven sites fail, and the Chiquitania passes.
 
 - **The gate, written before the data, works, and in most forests it
-  says no.** At ten of twelve sites, C-band coherence cannot support a
-  drop-based benchmark. On the shortest pair, 90–100 %
-  of tropical moist forest, and most temperate forest in the growing
-  season, already reads as having no coherence left: finding 1 as the
+  says no.** At seven of twelve sites, C-band coherence cannot support a
+  drop-based benchmark. On the shortest pair, 83–99 % of tropical moist
+  forest, and most temperate forest in the growing season, already reads as having no coherence left: finding 1 as the
   project's own pass/fail rule, and why the watch looks for a rise in
   coherence instead.
-- **Where forest decay can be measured, it is short or seasonal.** In
-  Alberta and Chiquitania, forest decays in 6–14 days; in Sweden's
-  summer and autumn, and in Virginia's and Georgia's leaf-off winter,
-  in 38–48 days. The placeholder's 18 days sits between and matches
-  neither.
+- **Where forest decay can be measured, it depends on the season.** In
+  Alberta and in the Chiquitania's dry season, forest decays in 19–29 days;
+  in Sweden's summer and autumn, and in Virginia's and Georgia's leaf-off
+  winter, in 46–56 days. The placeholder's 18 days is at the low end.
 - **A decay time fitted at the floor is noise, so the fit now rejects
   it.** When first run, the fit gave meaningless numbers where forest
   sits at the floor, such as 5,000 days in Mosquitia and 534 days for
   Virginia's whole year, each with a failed gate. So the fit now keeps
   the prior decay time for any class with half or more of its cells at
   the floor on the shortest pairs (the gate's own failure line), and
-  says so in its record. The decay times above are unchanged. Use a
+  says so in its record. Use a
   prior set's forest value only where its gate passes.
 - **Other land covers fit cleanly.** Over the whole year, outside the
-  Congo basin (where they are rare), built-up land decays over 66–346
-  days, bare ground over 18–62, and cropland and grassland over 11–46,
-  with ceilings of 0.05–0.6, not the placeholders' 0.7–0.95. These
+  Congo basin (where they are rare), built-up land decays over 68–347
+  days, bare ground over 24–63, and cropland and grassland over 12–48,
+  with ceilings of 0.1–0.6, not the placeholders' 0.7–0.95. These
   short C-band numbers set a floor at L-band, not a value.
 
 **What it means.** The decay model and its gate are ready. NISAR's
@@ -2790,7 +2802,7 @@ forest off the floor on 12-day pairs, as section 6 expects, so that
 gate 4 passes where C-band fails [PREDICTION, untested]. Until then, the
 C-band prior sets (the typical values fitted for each kind of land,
 saved per site) are a reference for non-forest classes and for boreal
-forest, not for the tropics. The prior sets are
+forest, not for the wet tropics. The prior sets are
 in `priors/c-band-gssic-2020/`, one per site, and the summary is
 `results/public-coherence/cband-priors.json`, written by
 `understory-cband-priors`.
@@ -2881,12 +2893,12 @@ what a user sees; section 4.22 gives the whole-tile share at 1 % [REAL]:
 |---|---|---|---|---|---|
 | Pará, Brazil | 92 % (88–94) | 80 % (73–85) | 74 % | 96 % | 64 km² |
 | Chiquitania, Bolivia | 80 % (72–86) | 63 % (55–72) | 50 % | 89 % | 67 km² |
-| Alberta, boreal | 75 % (70–80) | 53 % (45–61) | 68 % | 94 % | 22 km² |
-| Congo basin, DR Congo | 61 % (58–65) | 46 % (42–48) | 11 % | 48 % | 100 km² |
+| Alberta, boreal | 75 % (71–80) | 53 % (45–61) | 68 % | 94 % | 22 km² |
+| Congo basin, DR Congo | 61 % (58–65) | 46 % (43–48) | 11 % | 48 % | 100 km² |
 | Central Kalimantan | 58 % (36–72) | 40 % (22–54) | 46 % | 86 % | 48 km² |
 | Virginia | 67 % (63–71) | 44 % (40–48) | 55 % | 89 % | 30 km² |
 | Riau, Sumatra | 43 % (30–56) | 25 % (18–35) | 81 % | 96 % | 12 km² |
-| Georgia, pine | 39 % (31–44) | 15 % (12–18) | 62 % | 87 % | 11 km² |
+| Georgia, pine | 39 % (32–44) | 15 % (13–18) | 62 % | 87 % | 11 km² |
 | Oregon Coast Range | 62 % (55–66) | 15 % (11–21) | 53 % | 73 % | 31 km² |
 | Mosquitia, Honduras | 40 % (34–46) | 12 % (10–17) | 49 % | 75 % | 37 km² |
 | Sweden, boreal | 42 % (37–46) | 10 % (8–14) | 55 % | 75 % | 16 km² |
@@ -3135,8 +3147,7 @@ on one half of the sample and setting the threshold on the other half
 | 0.03 % | 4,000 | 9–25 % | 3.1–4.2 | 69–85 % | 1.0–1.2 | 31 % / 9 % |
 | 0.03 % | 16,000 | 75–88 % | 1.3–1.5 | 79–91 % | 0.9–1.1 | 25 % / 17 % |
 
-Ranges are across the twelve sites. With every stable cell labelled, the
-watch's mean recall is 57 % at 1 %, 34 % at 0.1 % and 24 % at 0.03 %
+Ranges are across the twelve sites. With every stable cell labelled, the watch's mean recall is 56 % at 1 %, 34 % at 0.1 % and 24 % at 0.03 %
 (section 4.37).
 
 - **The labels needed grow as the rate gets stricter.** About 1,000
@@ -3838,7 +3849,7 @@ user with no labels needs to know which applies.
 One warning sign needs no labels. If the mask removes the places where
 cutting spreads that year, its dropped cells should sit next to cells
 the unmasked watch flags later more often than the kept forest does. For the same 3 % mask, the table gives the share of dropped
-and of kept forest within two cells (about 80 m) of a flag, and their
+and of kept forest within two cells (about 180 m) of a flag, and their
 ratio. From the labels, it also gives how many times more 2020
 clearings the dropped cells hold than the forest as a whole, and the
 change in recall with the mask [REAL]:
@@ -4047,9 +4058,9 @@ What this shows:
 
 **What it means.** At ~90 m, terrain does not limit how much a C-band
 watch finds here; it changes where false alarms fall. At half the
-sites, an alert on a slope, above all one tilted toward the radar, is
-two to six times as likely to be false. A field team should check those
-last or give them a second look. A threshold per slope class is not
+sites, standing forest on a slope, above all one tilted toward the radar, is two
+to six times as likely to be flagged by mistake. A field team should give
+alerts there a second look. A threshold per slope class is not
 worth the extra complexity. The local incidence layers come
 with the coherence data and cost nothing to add to an alert. How
 NISAR's one-sided L-band view and smaller cells change this is untested
@@ -4105,8 +4116,11 @@ What this shows:
 **What it means.** Grading by a later season is cheap and worth doing
 where clearing leaves land open, as in pasture and plantation
 frontiers. It does not cure C-band false alarms: most sit on land open
-all year, which needs a mask (sections 4.51–4.53), not waiting. In small-farm areas, an unconfirmed alert is still likely
-a real clearing. Fall alerts need the next year's first season to be
+all year, which needs a mask (sections 4.51–4.53), not waiting. An unconfirmed
+alert is worth less, but not the same everywhere. Of spring and summer
+alerts that no later season confirmed at top 1 %, about half were real
+clearing in the Mosquitia and Petén and nearly all in Riau, but only 7 % in
+the Congo basin and 8–33 % at the other sites. Fall alerts need the next year's first season to be
 confirmed, which these data lack. The
 result is `results/public-coherence/confirm-watch.json`, written by
 `understory-confirm-watch`.
@@ -4307,7 +4321,8 @@ What this shows:
 
 - **The forecast gets the key question right.** It says whether most
   alerts will be real or false correctly at 19 of 23 tiles: 10 of the
-  12 study tiles and 9 of the 11 new ones. Central Kalimantan's forecast
+  12 study tiles and 9 of the 11 new ones. Always guessing "mostly real"
+  would be right at 15. Central Kalimantan's forecast
   fell just under half, so it counts as a miss.
 - **It is right at the extremes.** At the four tiles where under half a
   percent of closed forest was cleared in 2019 (the Congo basin, the
@@ -4555,10 +4570,11 @@ What this shows:
 rate, cloud is not the limit. With both Sentinel-2 satellites flying in
 2020, nearly every forest cell here, even the wettest, had a clear look
 before and after mid-year. So sections 4.46 and 4.47 have no
-cloud error to correct. Cloud limits speed instead: a check needing an
-optical image within a month of an alert gets one at only a tenth to a
-fifth of cells in the wet tropics. That is the gap a 12-day radar watch
-fills. Two caveats. "Clear" is the scene classification's word, and it
+cloud error to correct. Cloud limits speed instead: a
+clear image came in every single month for only 10–23 % of cells in Riau,
+Central Kalimantan, Pará and the Congo basin, so a month with no image is
+normal there. A 12-day radar watch fills that gap. (How long one alert waits for
+a clear image is section 4.66.) Two caveats. "Clear" is the scene classification's word, and it
 misses some thin cloud and haze. And a look in each half-year does not
 promise a look after a December clearing, though at every site 97 % or
 more of the tile had a clear look in October to December. The result is
@@ -5382,8 +5398,8 @@ forest. "Points" means percentage points.
 | When to look | Use the season watch | Finds twice as much where loss is seasonal or small (Mosquitia, Petén, Riau, the Congo basin) | 0–8 points where clearing is wholesale | 4.10 |
 | Which forest to set the threshold on | About 1,000 stable cells scattered across the watched area, edges included | False alarms within a factor of two of the target in 96–100 % of draws | A block of intact forest gives 3–11 times the target | 4.11 |
 | Where to set the threshold | Inside the area being watched | Keeps false alarms at the promised rate | A threshold set 50 km away gives 2.5–8 times the target at half the sites | 4.14 |
-| With no labels for the watched area | Set each season's threshold on the watched forest itself, with both signals, leaving out flagged cells | At or under 1 % false alarms at all twelve sites; 33 % mean recall, against 20 % for a plain self-set coherence watch | 57 % with labelled stable forest | 4.15, 4.16, 4.18, 4.19 |
-| Which signal | Use the two-signal watch (VV coherence and VH drop) every season | Mean recall 48 % to 57 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
+| With no labels for the watched area | Set each season's threshold on the watched forest itself, with both signals, leaving out flagged cells | At or under 1 % false alarms at all twelve sites; 33 % mean recall, against 20 % for a plain self-set coherence watch | 56 % with labelled stable forest | 4.15, 4.16, 4.18, 4.19 |
+| Which signal | Use the two-signal watch (VV coherence and VH drop) every season | Mean recall 48 % to 56 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
 | Before scoring | Count how much labelled loss already looks open in the baseline season | Separates detector misses from label timing: Riau's 43 % is about 61 % on loss that opened during the year | Nothing extra; uses the same winter data | 4.20 |
@@ -5402,7 +5418,7 @@ forest. "Points" means percentage points.
 | How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–36 points less at eight sites | 4.31 |
 | Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal, everywhere unless the region has a known reason to differ, such as burned forest | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
 | Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
-| Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, ten of twelve sites fail; only Alberta passes for the whole year | 4.35 |
+| Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, seven of twelve sites fail; only Alberta passes for the whole year | 4.35 |
 | Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at nine sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
 | Which false-alarm rate | Choose it per region from the recall curve, by what an alert costs to act on | At 0.1 %, 59–87 % of the 1 % recall kept at seven sites, and 86 % of alerts on clearing (median) | Oregon, Sweden, Mosquitia and Petén keep 17–32 %; at 1 % about half of alerts are false | 4.37 |
 | Forest mask first, then false-alarm rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 55 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
@@ -5484,7 +5500,7 @@ woodland its own line.
 **Forest loss nobody reports: drug trafficking, storms and hidden roads.**
 Published studies show why frequent, cloud-proof watching matters beyond
 legal clearing. In Honduras, Guatemala and Nicaragua, cocaine trafficking
-may account for 15–30 % of each year's national forest loss over the
+could account for 15–30 % of each year's national forest loss over the
 decade before the study, and 30–60 % of that loss was inside protected
 areas (Sesnie et al. 2017). A statistical comparison across 50 regions
 within countries links trafficking measures to forest loss beyond what
@@ -5576,7 +5592,9 @@ L-band forest coherence would sit far above the lowest value the
 measurement can report. A loss detector would then work at L-band,
 unlike at C-band. Wind-driven sway is not purely random, and L-band
 bounces off different parts of the tree, so treat the factor of 18 as an
-upper limit to test. The first NISAR GUNW stacks (NISAR's standard
+upper limit to test. One early test points lower: Zebker and Villasenor (1992)
+measured L-band coherence of about 0.5 after 18 days over Oregon forest, a
+decay time of roughly 26 days. The first NISAR GUNW stacks (NISAR's standard
 processed image pairs) over these three tiles, put through the same
 analysis, would confirm or reject it. Pairs from the Japanese L-band
 satellite ALOS-2 could do it sooner.
@@ -5696,7 +5714,7 @@ coherence. Whether L-band's slower fading makes the fit steadier is a
 test for the first NISAR stacks [PREDICTION, untested].
 
 **Run gate 4 on the first NISAR stacks.** At C-band, on the shortest pair,
-90–100 % of tropical moist forest cannot be told apart from ground whose
+83–99 % of tropical moist forest cannot be told apart from ground whose
 coherence has fully faded, so a detector that waits for coherence to drop
 cannot work there (section 4.35). `understory-priors fit` on a NISAR GUNW
 stack gives the same verdict at L-band in one command, and the C-band
@@ -5796,7 +5814,7 @@ and where it breaks, before anyone buys hardware.
   loss, so the 2020 class mixes cells cleared before, during and after any
   one season.
 - **Cells are not independent.** Coherence was estimated with windows of
-  up to 7 × 7 cells, and clearings come in patches, so cell counts
+  up to about 3 × 3 cells, and clearings come in patches, so cell counts
   overstate the number of independent samples. Section 4.32 measures the
   effect for the headline recalls and section 4.36 for the watch's four
   main design choices. Other sections give estimates without ranges; a
@@ -5812,7 +5830,7 @@ and where it breaks, before anyone buys hardware.
   ceilings in `decorrelation.py` are placeholders with no source, and so
   is the critical baseline value. Section 4.35 fits C-band replacements
   from the public data, but they hold only where gate 4 passes, which for
-  forest is boreal forest and leaf-off seasons. L-band values need NISAR
+  forest is boreal forest, dry forest in the dry season and leaf-off seasons. L-band values need NISAR
   stacks.
 
 ## 8. What is blocked, and what would unblock it

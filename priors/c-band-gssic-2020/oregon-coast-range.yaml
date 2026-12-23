@@ -5,28 +5,28 @@ source: Sentinel-1 seasonal median VV coherence 2019-2020 (Kellndorfer et al. 20
 classes:
   tree-cover:
     tau_days: 18.0
-    ceiling: 0.0472
+    ceiling: 0.1537
   shrubland:
     tau_days: 30.0
     ceiling: 0.8
   grassland:
-    tau_days: 38.5
-    ceiling: 0.2099
+    tau_days: 42.54
+    ceiling: 0.2059
   cropland:
-    tau_days: 25.42
-    ceiling: 0.3099
+    tau_days: 28.58
+    ceiling: 0.2923
   built-up:
-    tau_days: 149.36
-    ceiling: 0.5281
+    tau_days: 149.78
+    ceiling: 0.5284
   bare-sparse:
-    tau_days: 48.07
-    ceiling: 0.3509
+    tau_days: 49.16
+    ceiling: 0.3499
   water:
-    tau_days: 7.93
+    tau_days: 6.5
     ceiling: 1.0
   herbaceous-wetland:
-    tau_days: 18.67
-    ceiling: 0.1874
+    tau_days: 39.15
+    ceiling: 0.1187
   mangroves:
     tau_days: 16.0
     ceiling: 0.68
@@ -37,7 +37,7 @@ classes:
     tau_days: 2.0
     ceiling: 0.2
 environmental_sigma: 0.0
-looks_effective: 324.0
+looks_effective: 550.0
 gate4: FAIL
 fits:
 - land_cover_class: tree-cover
@@ -51,9 +51,9 @@ fits:
   tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
     a decay fitted to medians there measures noise; prior tau kept, ceiling fitted'
   ceiling_fitted: true
-  rmse_log: 0.2456
+  rmse_log: 0.362
   environmental_sigma: 0.0
-  fraction_near_floor_shortest: 0.9272
+  fraction_near_floor_shortest: 0.794
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -61,128 +61,128 @@ fits:
     n_pixels: 395305
     median: 0.06
     iqr: 0.04
-    fraction_near_floor: 0.8393
-    debiased_median: 0.0377
+    fraction_near_floor: 0.7084
+    debiased_median: 0.0499
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 395305
     median: 0.05
     iqr: 0.02
-    fraction_near_floor: 0.9319
-    debiased_median: 0.0096
+    fraction_near_floor: 0.8552
+    debiased_median: 0.0357
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.02
-    fraction_near_floor: 0.9397
-    debiased_median: 0.0096
+    fraction_near_floor: 0.8639
+    debiased_median: 0.0357
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.04
     iqr: 0.03
-    fraction_near_floor: 0.9618
-    debiased_median: 0.0
+    fraction_near_floor: 0.9019
+    debiased_median: 0.0146
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.06
     iqr: 0.03
-    fraction_near_floor: 0.9018
-    debiased_median: 0.0377
+    fraction_near_floor: 0.7417
+    debiased_median: 0.0499
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.03
-    fraction_near_floor: 0.9567
-    debiased_median: 0.0096
+    fraction_near_floor: 0.8621
+    debiased_median: 0.0357
   - pair: 6
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.02
-    fraction_near_floor: 0.981
-    debiased_median: 0.0096
+    fraction_near_floor: 0.9335
+    debiased_median: 0.0357
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.04
     iqr: 0.01
-    fraction_near_floor: 0.9848
-    debiased_median: 0.0
+    fraction_near_floor: 0.949
+    debiased_median: 0.0146
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.03
-    fraction_near_floor: 0.9525
-    debiased_median: 0.0096
+    fraction_near_floor: 0.8463
+    debiased_median: 0.0357
   - pair: 9
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.01
-    fraction_near_floor: 0.9866
-    debiased_median: 0.0096
+    fraction_near_floor: 0.955
+    debiased_median: 0.0357
   - pair: 10
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.04
     iqr: 0.01
-    fraction_near_floor: 0.9929
-    debiased_median: 0.0
+    fraction_near_floor: 0.9713
+    debiased_median: 0.0146
   - pair: 11
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9943
-    debiased_median: 0.0
+    fraction_near_floor: 0.9796
+    debiased_median: 0.0146
   - pair: 12
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.02
-    fraction_near_floor: 0.9592
-    debiased_median: 0.0096
+    fraction_near_floor: 0.867
+    debiased_median: 0.0357
   - pair: 13
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.05
     iqr: 0.02
-    fraction_near_floor: 0.9872
-    debiased_median: 0.0096
+    fraction_near_floor: 0.9501
+    debiased_median: 0.0357
   - pair: 14
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9945
-    debiased_median: 0.0
+    fraction_near_floor: 0.9793
+    debiased_median: 0.0146
   - pair: 15
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 521062
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9937
-    debiased_median: 0.0
+    fraction_near_floor: 0.9751
+    debiased_median: 0.0146
 - land_cover_class: grassland
   n_pixels: 107261
   temporal_baselines_days:
@@ -193,9 +193,9 @@ fits:
   tau_fitted: true
   tau_note: fitted across temporal baselines 12, 24, 36, 48 days
   ceiling_fitted: true
-  rmse_log: 0.0925
-  environmental_sigma: 0.0838
-  fraction_near_floor_shortest: 0.1802
+  rmse_log: 0.0884
+  environmental_sigma: 0.0869
+  fraction_near_floor_shortest: 0.1026
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -203,128 +203,128 @@ fits:
     n_pixels: 84512
     median: 0.34
     iqr: 0.21
-    fraction_near_floor: 0.018
-    debiased_median: 0.3382
+    fraction_near_floor: 0.009
+    debiased_median: 0.3389
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 84512
     median: 0.23
     iqr: 0.18
-    fraction_near_floor: 0.0875
-    debiased_median: 0.2269
+    fraction_near_floor: 0.0446
+    debiased_median: 0.2282
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.16
     iqr: 0.16
-    fraction_near_floor: 0.2593
-    debiased_median: 0.1552
+    fraction_near_floor: 0.176
+    debiased_median: 0.1572
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.13
     iqr: 0.14
-    fraction_near_floor: 0.3558
-    debiased_median: 0.1237
+    fraction_near_floor: 0.2553
+    debiased_median: 0.1265
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.18
     iqr: 0.15
-    fraction_near_floor: 0.1691
-    debiased_median: 0.1758
+    fraction_near_floor: 0.1014
+    debiased_median: 0.1776
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.13
     iqr: 0.12
-    fraction_near_floor: 0.3217
-    debiased_median: 0.1237
+    fraction_near_floor: 0.2113
+    debiased_median: 0.1265
   - pair: 6
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.1
     iqr: 0.09
-    fraction_near_floor: 0.4681
-    debiased_median: 0.0911
+    fraction_near_floor: 0.322
+    debiased_median: 0.0952
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.09
     iqr: 0.08
-    fraction_near_floor: 0.5321
-    debiased_median: 0.0796
+    fraction_near_floor: 0.3936
+    debiased_median: 0.0845
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.15
     iqr: 0.13
-    fraction_near_floor: 0.2501
-    debiased_median: 0.1448
+    fraction_near_floor: 0.15
+    debiased_median: 0.147
   - pair: 9
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.1
     iqr: 0.09
-    fraction_near_floor: 0.4574
-    debiased_median: 0.0911
+    fraction_near_floor: 0.3133
+    debiased_median: 0.0952
   - pair: 10
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.07
     iqr: 0.06
-    fraction_near_floor: 0.6752
-    debiased_median: 0.0539
+    fraction_near_floor: 0.5317
+    debiased_median: 0.0621
   - pair: 11
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.06
     iqr: 0.05
-    fraction_near_floor: 0.7612
-    debiased_median: 0.0377
+    fraction_near_floor: 0.6538
+    debiased_median: 0.0499
   - pair: 12
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.16
     iqr: 0.13
-    fraction_near_floor: 0.1912
-    debiased_median: 0.1552
+    fraction_near_floor: 0.1037
+    debiased_median: 0.1572
   - pair: 13
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.1
     iqr: 0.09
-    fraction_near_floor: 0.4397
-    debiased_median: 0.0911
+    fraction_near_floor: 0.297
+    debiased_median: 0.0952
   - pair: 14
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.07
     iqr: 0.06
-    fraction_near_floor: 0.6912
-    debiased_median: 0.0539
+    fraction_near_floor: 0.5502
+    debiased_median: 0.0621
   - pair: 15
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 107261
     median: 0.07
     iqr: 0.07
-    fraction_near_floor: 0.6565
-    debiased_median: 0.0539
+    fraction_near_floor: 0.5145
+    debiased_median: 0.0621
 - land_cover_class: cropland
   n_pixels: 97187
   temporal_baselines_days:
@@ -335,9 +335,9 @@ fits:
   tau_fitted: true
   tau_note: fitted across temporal baselines 12, 24, 36, 48 days
   ceiling_fitted: true
-  rmse_log: 0.1134
-  environmental_sigma: 0.1667
-  fraction_near_floor_shortest: 0.1194
+  rmse_log: 0.1254
+  environmental_sigma: 0.1683
+  fraction_near_floor_shortest: 0.0683
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -345,128 +345,128 @@ fits:
     n_pixels: 96364
     median: 0.48
     iqr: 0.24
-    fraction_near_floor: 0.005
-    debiased_median: 0.479
+    fraction_near_floor: 0.0026
+    debiased_median: 0.4794
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 96364
     median: 0.34
     iqr: 0.22
-    fraction_near_floor: 0.0269
-    debiased_median: 0.3382
+    fraction_near_floor: 0.015
+    debiased_median: 0.3389
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.25
     iqr: 0.19
-    fraction_near_floor: 0.0851
-    debiased_median: 0.2472
+    fraction_near_floor: 0.0503
+    debiased_median: 0.2484
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.2
     iqr: 0.15
-    fraction_near_floor: 0.1366
-    debiased_median: 0.1963
+    fraction_near_floor: 0.0835
+    debiased_median: 0.1979
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.19
     iqr: 0.18
-    fraction_near_floor: 0.1849
-    debiased_median: 0.1861
+    fraction_near_floor: 0.1124
+    debiased_median: 0.1877
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.1
     iqr: 0.1
-    fraction_near_floor: 0.4543
-    debiased_median: 0.0911
+    fraction_near_floor: 0.311
+    debiased_median: 0.0952
   - pair: 6
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.08
     iqr: 0.07
-    fraction_near_floor: 0.6287
-    debiased_median: 0.0673
+    fraction_near_floor: 0.4827
+    debiased_median: 0.0735
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.06
     iqr: 0.05
-    fraction_near_floor: 0.7542
-    debiased_median: 0.0377
+    fraction_near_floor: 0.6456
+    debiased_median: 0.0499
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.13
     iqr: 0.14
-    fraction_near_floor: 0.324
-    debiased_median: 0.1237
+    fraction_near_floor: 0.1988
+    debiased_median: 0.1265
   - pair: 9
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.08
     iqr: 0.07
-    fraction_near_floor: 0.5879
-    debiased_median: 0.0673
+    fraction_near_floor: 0.4415
+    debiased_median: 0.0735
   - pair: 10
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.06
     iqr: 0.04
-    fraction_near_floor: 0.78
-    debiased_median: 0.0377
+    fraction_near_floor: 0.6715
+    debiased_median: 0.0499
   - pair: 11
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.05
     iqr: 0.03
-    fraction_near_floor: 0.8446
-    debiased_median: 0.0096
+    fraction_near_floor: 0.7821
+    debiased_median: 0.0357
   - pair: 12
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.25
     iqr: 0.17
-    fraction_near_floor: 0.0538
-    debiased_median: 0.2472
+    fraction_near_floor: 0.0242
+    debiased_median: 0.2484
   - pair: 13
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.13
     iqr: 0.11
-    fraction_near_floor: 0.2972
-    debiased_median: 0.1237
+    fraction_near_floor: 0.1838
+    debiased_median: 0.1265
   - pair: 14
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.08
     iqr: 0.07
-    fraction_near_floor: 0.6317
-    debiased_median: 0.0673
+    fraction_near_floor: 0.4836
+    debiased_median: 0.0735
   - pair: 15
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 97187
     median: 0.08
     iqr: 0.09
-    fraction_near_floor: 0.5772
-    debiased_median: 0.0673
+    fraction_near_floor: 0.4656
+    debiased_median: 0.0735
 - land_cover_class: built-up
   n_pixels: 7478
   temporal_baselines_days:
@@ -478,8 +478,8 @@ fits:
   tau_note: fitted across temporal baselines 12, 24, 36, 48 days
   ceiling_fitted: true
   rmse_log: 0.0142
-  environmental_sigma: 0.056
-  fraction_near_floor_shortest: 0.0024
+  environmental_sigma: 0.0589
+  fraction_near_floor_shortest: 0.0007
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -488,127 +488,127 @@ fits:
     median: 0.56
     iqr: 0.18
     fraction_near_floor: 0.0
-    debiased_median: 0.5593
+    debiased_median: 0.5596
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 6035
     median: 0.48
     iqr: 0.19
-    fraction_near_floor: 0.0012
-    debiased_median: 0.479
+    fraction_near_floor: 0.0002
+    debiased_median: 0.4794
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.44
     iqr: 0.21
-    fraction_near_floor: 0.0058
-    debiased_median: 0.4388
+    fraction_near_floor: 0.0031
+    debiased_median: 0.4393
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.42
     iqr: 0.22
-    fraction_near_floor: 0.0136
-    debiased_median: 0.4187
+    fraction_near_floor: 0.0082
+    debiased_median: 0.4193
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.49
     iqr: 0.21
-    fraction_near_floor: 0.0023
-    debiased_median: 0.4891
+    fraction_near_floor: 0.0008
+    debiased_median: 0.4895
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.44
     iqr: 0.22
-    fraction_near_floor: 0.0053
-    debiased_median: 0.4388
+    fraction_near_floor: 0.0023
+    debiased_median: 0.4393
   - pair: 6
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.41
     iqr: 0.22
-    fraction_near_floor: 0.0079
-    debiased_median: 0.4087
+    fraction_near_floor: 0.004
+    debiased_median: 0.4092
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.4
     iqr: 0.22
-    fraction_near_floor: 0.0159
-    debiased_median: 0.3986
+    fraction_near_floor: 0.0068
+    debiased_median: 0.3992
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.5
     iqr: 0.21
-    fraction_near_floor: 0.0028
-    debiased_median: 0.4991
+    fraction_near_floor: 0.0007
+    debiased_median: 0.4995
   - pair: 9
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.45
     iqr: 0.21
-    fraction_near_floor: 0.0082
-    debiased_median: 0.4489
+    fraction_near_floor: 0.0029
+    debiased_median: 0.4494
   - pair: 10
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.41
     iqr: 0.22
-    fraction_near_floor: 0.0181
-    debiased_median: 0.4087
+    fraction_near_floor: 0.008
+    debiased_median: 0.4092
   - pair: 11
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.38
     iqr: 0.22
-    fraction_near_floor: 0.027
-    debiased_median: 0.3785
+    fraction_near_floor: 0.0146
+    debiased_median: 0.3791
   - pair: 12
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.47
     iqr: 0.2
-    fraction_near_floor: 0.0025
-    debiased_median: 0.469
+    fraction_near_floor: 0.0007
+    debiased_median: 0.4694
   - pair: 13
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.4
     iqr: 0.19
-    fraction_near_floor: 0.0091
-    debiased_median: 0.3986
+    fraction_near_floor: 0.0028
+    debiased_median: 0.3992
   - pair: 14
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.34
     iqr: 0.19
-    fraction_near_floor: 0.0261
-    debiased_median: 0.3382
+    fraction_near_floor: 0.013
+    debiased_median: 0.3389
   - pair: 15
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 7478
     median: 0.36
     iqr: 0.21
-    fraction_near_floor: 0.0222
-    debiased_median: 0.3584
+    fraction_near_floor: 0.0132
+    debiased_median: 0.359
 - land_cover_class: bare-sparse
   n_pixels: 6722
   temporal_baselines_days:
@@ -619,9 +619,9 @@ fits:
   tau_fitted: true
   tau_note: fitted across temporal baselines 12, 24, 36, 48 days
   ceiling_fitted: true
-  rmse_log: 0.034
-  environmental_sigma: 0.1269
-  fraction_near_floor_shortest: 0.0814
+  rmse_log: 0.0346
+  environmental_sigma: 0.1286
+  fraction_near_floor_shortest: 0.0458
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -629,128 +629,128 @@ fits:
     n_pixels: 4516
     median: 0.56
     iqr: 0.22
-    fraction_near_floor: 0.002
-    debiased_median: 0.5593
+    fraction_near_floor: 0.0011
+    debiased_median: 0.5596
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 4516
     median: 0.43
     iqr: 0.21
-    fraction_near_floor: 0.012
-    debiased_median: 0.4288
+    fraction_near_floor: 0.0064
+    debiased_median: 0.4293
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.3
     iqr: 0.23
-    fraction_near_floor: 0.1128
-    debiased_median: 0.2978
+    fraction_near_floor: 0.0879
+    debiased_median: 0.2987
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.24
     iqr: 0.22
-    fraction_near_floor: 0.1816
-    debiased_median: 0.2371
+    fraction_near_floor: 0.1366
+    debiased_median: 0.2383
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.32
     iqr: 0.26
-    fraction_near_floor: 0.0696
-    debiased_median: 0.318
+    fraction_near_floor: 0.0394
+    debiased_median: 0.3188
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.25
     iqr: 0.23
-    fraction_near_floor: 0.1324
-    debiased_median: 0.2472
+    fraction_near_floor: 0.0839
+    debiased_median: 0.2484
   - pair: 6
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.2
     iqr: 0.19
-    fraction_near_floor: 0.1805
-    debiased_median: 0.1963
+    fraction_near_floor: 0.1187
+    debiased_median: 0.1979
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.17
     iqr: 0.19
-    fraction_near_floor: 0.2535
-    debiased_median: 0.1655
+    fraction_near_floor: 0.1751
+    debiased_median: 0.1674
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.23
     iqr: 0.25
-    fraction_near_floor: 0.0931
-    debiased_median: 0.2269
+    fraction_near_floor: 0.0522
+    debiased_median: 0.2282
   - pair: 9
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.17
     iqr: 0.21
-    fraction_near_floor: 0.2237
-    debiased_median: 0.1655
+    fraction_near_floor: 0.129
+    debiased_median: 0.1674
   - pair: 10
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.13
     iqr: 0.17
-    fraction_near_floor: 0.3633
-    debiased_median: 0.1237
+    fraction_near_floor: 0.2499
+    debiased_median: 0.1265
   - pair: 11
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.11
     iqr: 0.16
-    fraction_near_floor: 0.4505
-    debiased_median: 0.1022
+    fraction_near_floor: 0.3417
+    debiased_median: 0.1057
   - pair: 12
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.25
     iqr: 0.26
-    fraction_near_floor: 0.098
-    debiased_median: 0.2472
+    fraction_near_floor: 0.06
+    debiased_median: 0.2484
   - pair: 13
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.17
     iqr: 0.21
-    fraction_near_floor: 0.2212
-    debiased_median: 0.1655
+    fraction_near_floor: 0.1352
+    debiased_median: 0.1674
   - pair: 14
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.12
     iqr: 0.16
-    fraction_near_floor: 0.4151
-    debiased_median: 0.1131
+    fraction_near_floor: 0.3001
+    debiased_median: 0.1161
   - pair: 15
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 6722
     median: 0.11
     iqr: 0.16
-    fraction_near_floor: 0.4345
-    debiased_median: 0.1022
+    fraction_near_floor: 0.3398
+    debiased_median: 0.1057
 - land_cover_class: water
   n_pixels: 61329
   temporal_baselines_days:
@@ -761,11 +761,12 @@ fits:
   tau_fitted: false
   tau_note: 'half or more of the class is at the estimator floor on the shortest pairs:
     a decay fitted to medians there measures noise; prior tau kept, ceiling fitted;
-    prior tau implied a ceiling above 1, so tau raised to 7.9 days at ceiling 1'
+    prior tau implied a ceiling above 1, so tau raised to 6.5 days at ceiling 1; 24-day
+    pairs left out, their median at the estimator floor'
   ceiling_fitted: true
-  rmse_log: 0.4949
-  environmental_sigma: 0.0412
-  fraction_near_floor_shortest: 0.9119
+  rmse_log: 2.3011
+  environmental_sigma: 0.0461
+  fraction_near_floor_shortest: 0.8904
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -773,47 +774,47 @@ fits:
     n_pixels: 3414
     median: 0.14
     iqr: 0.16
-    fraction_near_floor: 0.3014
-    debiased_median: 0.1343
+    fraction_near_floor: 0.2138
+    debiased_median: 0.1368
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 3414
     median: 0.09
     iqr: 0.11
-    fraction_near_floor: 0.5135
-    debiased_median: 0.0796
+    fraction_near_floor: 0.3738
+    debiased_median: 0.0845
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 61329
     median: 0.04
     iqr: 0.04
-    fraction_near_floor: 0.9175
-    debiased_median: 0.0
+    fraction_near_floor: 0.862
+    debiased_median: 0.0146
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 61329
     median: 0.04
     iqr: 0.04
-    fraction_near_floor: 0.9338
-    debiased_median: 0.0
+    fraction_near_floor: 0.879
+    debiased_median: 0.0146
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 61329
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9068
-    debiased_median: 0.0
+    fraction_near_floor: 0.8855
+    debiased_median: 0.0146
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 61329
     median: 0.03
     iqr: 0.01
-    fraction_near_floor: 0.924
+    fraction_near_floor: 0.9021
     debiased_median: 0.0
   - pair: 6
     temporal_baseline_days: 36.0
@@ -821,23 +822,23 @@ fits:
     n_pixels: 61329
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9336
-    debiased_median: 0.0
+    fraction_near_floor: 0.9099
+    debiased_median: 0.0146
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 61329
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9403
-    debiased_median: 0.0
+    fraction_near_floor: 0.9186
+    debiased_median: 0.0146
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 61329
     median: 0.03
     iqr: 0.01
-    fraction_near_floor: 0.9209
+    fraction_near_floor: 0.8987
     debiased_median: 0.0
   - pair: 9
     temporal_baseline_days: 24.0
@@ -845,7 +846,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.01
-    fraction_near_floor: 0.9391
+    fraction_near_floor: 0.919
     debiased_median: 0.0
   - pair: 10
     temporal_baseline_days: 36.0
@@ -853,7 +854,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.01
-    fraction_near_floor: 0.9477
+    fraction_near_floor: 0.9283
     debiased_median: 0.0
   - pair: 11
     temporal_baseline_days: 48.0
@@ -861,7 +862,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.01
-    fraction_near_floor: 0.952
+    fraction_near_floor: 0.9344
     debiased_median: 0.0
   - pair: 12
     temporal_baseline_days: 12.0
@@ -869,7 +870,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.01
-    fraction_near_floor: 0.9169
+    fraction_near_floor: 0.8953
     debiased_median: 0.0
   - pair: 13
     temporal_baseline_days: 24.0
@@ -877,7 +878,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.02
-    fraction_near_floor: 0.9368
+    fraction_near_floor: 0.9164
     debiased_median: 0.0
   - pair: 14
     temporal_baseline_days: 36.0
@@ -885,7 +886,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.02
-    fraction_near_floor: 0.9501
+    fraction_near_floor: 0.9298
     debiased_median: 0.0
   - pair: 15
     temporal_baseline_days: 48.0
@@ -893,7 +894,7 @@ fits:
     n_pixels: 61329
     median: 0.03
     iqr: 0.02
-    fraction_near_floor: 0.9483
+    fraction_near_floor: 0.9268
     debiased_median: 0.0
 - land_cover_class: herbaceous-wetland
   n_pixels: 1890
@@ -905,9 +906,9 @@ fits:
   tau_fitted: true
   tau_note: fitted across temporal baselines 12, 24, 36, 48 days
   ceiling_fitted: true
-  rmse_log: 0.3751
-  environmental_sigma: 0.0577
-  fraction_near_floor_shortest: 0.4971
+  rmse_log: 0.0828
+  environmental_sigma: 0.0616
+  fraction_near_floor_shortest: 0.3499
   pairs:
   - pair: 0
     temporal_baseline_days: 12.0
@@ -915,125 +916,125 @@ fits:
     n_pixels: 482
     median: 0.12
     iqr: 0.11
-    fraction_near_floor: 0.3921
-    debiased_median: 0.1131
+    fraction_near_floor: 0.2676
+    debiased_median: 0.1161
   - pair: 1
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 482
     median: 0.07
     iqr: 0.07
-    fraction_near_floor: 0.6307
-    debiased_median: 0.0539
+    fraction_near_floor: 0.5104
+    debiased_median: 0.0621
   - pair: 2
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.07
     iqr: 0.07
-    fraction_near_floor: 0.6857
-    debiased_median: 0.0539
+    fraction_near_floor: 0.555
+    debiased_median: 0.0621
   - pair: 3
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.05
     iqr: 0.04
-    fraction_near_floor: 0.8905
-    debiased_median: 0.0096
+    fraction_near_floor: 0.8016
+    debiased_median: 0.0357
   - pair: 4
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.12
     iqr: 0.08
-    fraction_near_floor: 0.3011
-    debiased_median: 0.1131
+    fraction_near_floor: 0.1598
+    debiased_median: 0.1161
   - pair: 5
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.07
     iqr: 0.04
-    fraction_near_floor: 0.7037
-    debiased_median: 0.0539
+    fraction_near_floor: 0.5074
+    debiased_median: 0.0621
   - pair: 6
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.07
     iqr: 0.04
-    fraction_near_floor: 0.7614
-    debiased_median: 0.0539
+    fraction_near_floor: 0.5989
+    debiased_median: 0.0621
   - pair: 7
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.05
     iqr: 0.03
-    fraction_near_floor: 0.8799
-    debiased_median: 0.0096
+    fraction_near_floor: 0.7788
+    debiased_median: 0.0357
   - pair: 8
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.08
     iqr: 0.07
-    fraction_near_floor: 0.6021
-    debiased_median: 0.0673
+    fraction_near_floor: 0.4392
+    debiased_median: 0.0735
   - pair: 9
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.05
     iqr: 0.0375
-    fraction_near_floor: 0.8635
-    debiased_median: 0.0096
+    fraction_near_floor: 0.7497
+    debiased_median: 0.0357
   - pair: 10
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.05
     iqr: 0.02
-    fraction_near_floor: 0.9571
-    debiased_median: 0.0096
+    fraction_near_floor: 0.9058
+    debiased_median: 0.0357
   - pair: 11
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9688
-    debiased_median: 0.0
+    fraction_near_floor: 0.9471
+    debiased_median: 0.0146
   - pair: 12
     temporal_baseline_days: 12.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.08
     iqr: 0.05
-    fraction_near_floor: 0.6217
-    debiased_median: 0.0673
+    fraction_near_floor: 0.4323
+    debiased_median: 0.0735
   - pair: 13
     temporal_baseline_days: 24.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.06
     iqr: 0.03
-    fraction_near_floor: 0.8989
-    debiased_median: 0.0377
+    fraction_near_floor: 0.7693
+    debiased_median: 0.0499
   - pair: 14
     temporal_baseline_days: 36.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.04
     iqr: 0.02
-    fraction_near_floor: 0.9725
-    debiased_median: 0.0
+    fraction_near_floor: 0.9291
+    debiased_median: 0.0146
   - pair: 15
     temporal_baseline_days: 48.0
     b_perp_m: 0.0
     n_pixels: 1890
     median: 0.05
     iqr: 0.03
-    fraction_near_floor: 0.955
-    debiased_median: 0.0096
+    fraction_near_floor: 0.8757
+    debiased_median: 0.0357

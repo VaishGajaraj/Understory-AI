@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 from understory_core import cband_priors as cp
-from understory_core.priors import fit_priors
+from understory_core.priors import expected_estimate, fit_priors
 
 
 def test_tree_cover_is_limited_to_stable_forest():
@@ -21,7 +21,7 @@ def test_forest_at_the_floor_fails_gate_4_and_keeps_the_prior():
     # Incoherent ground read with 324 looks sits near 0.05 at every interval.
     stack = np.abs(rng.normal(0.0, 0.035, (4, 60, 60))) + 0.02
     masks = {"tree-cover": np.ones((60, 60), bool)}
-    priors = cp.fit(stack, days, masks, "test")
+    priors = cp.fit(stack, days, masks, "test", looks=324)
     summary = cp.forest_summary(priors)
     assert summary["gate 4"] == "FAIL"
     assert summary["tau fitted"] is False
@@ -59,3 +59,10 @@ def test_a_slope_at_the_floor_is_not_reported_as_a_decay_time():
     assert summary["tau fitted"] is False
     assert summary["tau (days)"] == 18.0
     assert "measures noise" in summary["note"]
+
+
+def test_the_floor_is_no_higher_than_the_darkest_forest_measured():
+    # Pará's stable forest averages 0.037 on 48-day pairs. A number of looks whose
+    # zero-coherence reading is above that would call real readings impossible.
+    assert expected_estimate(0.0, cp.LOOKS) < 0.0385
+    assert expected_estimate(0.0, 324) > 0.049
