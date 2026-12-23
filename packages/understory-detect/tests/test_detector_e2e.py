@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 
 import numpy as np
 import pandas as pd
+import pytest
 import xarray as xr
 from pyproj import Transformer
 from shapely.geometry import shape
@@ -151,3 +152,52 @@ def test_scene_wide_rain_pass_is_suppressed_but_road_survives():
     detections = V0FilterDetector().detect(stack)
     assert len(detections) == 1  # the road, nothing from the rain pass
     assert detections[0].persistence_passes >= 2
+
+
+def clearing_scene(rain: tuple[int, ...], n_passes: int = 16) -> CoherenceStack:
+    """Forest with a 10 x 10-pixel clearing from pass 9, and rain over the whole scene."""
+    rng = np.random.default_rng(3)
+    n = 60
+    values = 0.6 + rng.normal(0, 0.04, size=(n_passes, n, n)).astype(np.float32)
+    values[9:, 20:30, 20:30] -= 0.3
+    for t in rain:
+        values[t] = 0.2 + rng.normal(0, 0.04, size=(n, n))
+    dataset = xr.Dataset(
+        {"coherence": (("time", "y", "x"), values)},
+        coords={
+            "time": pd.date_range("2026-01-01", periods=n_passes, freq="12D"),
+            "y": np.linspace(-6.99, -7.01, n),
+            "x": np.linspace(-55.01, -54.99, n),
+        },
+    )
+    return CoherenceStack(dataset, synthetic_stack().aoi)
+
+
+@pytest.mark.parametrize("rain", [(5, 7), (4, 6, 8), (10, 12)])
+def test_rain_passes_do_not_hide_a_clearing(rain):
+    """Rain before a clearing must not widen its baseline, nor rain after it reset the count."""
+    dry = V0FilterDetector()
+    expected = dry.detect(clearing_scene(()))
+    wet = V0FilterDetector()
+    found = wet.detect(clearing_scene(rain))
+    assert len(expected) == len(found) == 1
+    assert (found[0].area_ha or 0.0) >= 0.8 * (expected[0].area_ha or 1e9)
+    assert wet.diagnostics is not None
+    dates = [str(t)[:10] for t in clearing_scene(rain).coherence["time"].values]
+    assert wet.diagnostics.suppressed_passes == [dates[t] for t in rain]
+    assert wet.diagnostics.n_passes == len(wet.diagnostics.candidate_fraction_by_pass) == 16
+    assert all(wet.diagnostics.candidate_fraction_by_pass[t] > 0.10 for t in rain)
+
+
+def test_a_lasting_scene_wide_change_enters_the_baseline():
+    """Leaf fall is not weather: after it, the baseline follows and clearings still show."""
+    scene = clearing_scene((), n_passes=22)
+    values = scene.dataset["coherence"].values
+    values[9:, 20:30, 20:30] += 0.3  # move the clearing to the new season
+    values[6:] -= 0.25
+    values[16:, 20:30, 20:30] -= 0.3
+    detector = V0FilterDetector()
+    found = detector.detect(scene)
+    assert detector.diagnostics is not None
+    assert len(detector.diagnostics.suppressed_passes) >= 3
+    assert len(found) == 1 and str(found[0].first_seen)[:10] >= "2026-07-11"

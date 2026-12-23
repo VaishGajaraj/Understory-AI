@@ -376,6 +376,32 @@ def test_dedupe_prefers_full_coverage_then_latest():
     assert kept[1] == other_pair
 
 
+@pytest.mark.parametrize(
+    ("better", "worse"),
+    [
+        # A precise-orbit full frame against a partial one, in either orbit class.
+        ("X05010_P_F_J_001", "X05010_P_P_J_002"),
+        ("X05010_M_F_J_001", "X05010_N_P_J_009"),
+        # A newer processing version wins whatever its orbit code or environment letter.
+        ("P05040_P_F_J_001", "P05023_N_F_J_001"),
+        ("P05040_N_F_J_001", "X05023_N_F_J_001"),
+        ("P05040_P_F_J_001", "P05040_N_F_J_001"),
+        ("P05040_P_F_J_002", "P05040_P_F_J_001"),
+    ],
+)
+def test_dedupe_reads_the_name_fields_by_position(better, worse):
+    from understory_core.discovery import dedupe_pairs
+
+    def variant(tail: str):
+        p = make_pair(89, 175, "2026-06-20T09:00", "2026-07-02T09:00")
+        object.__setattr__(p, "granule_id", f"NISAR_L2_PR_GUNW_x_{tail}")
+        return p
+
+    for order in ([better, worse], [worse, better]):
+        kept = dedupe_pairs([variant(tail) for tail in order])
+        assert [p.granule_id for p in kept] == [f"NISAR_L2_PR_GUNW_x_{better}"]
+
+
 def test_size_comes_only_from_the_hdf5_entry():
     from understory_core.discovery import _h5_size_bytes
 

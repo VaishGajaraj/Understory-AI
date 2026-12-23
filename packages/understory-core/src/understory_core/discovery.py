@@ -329,9 +329,8 @@ def dedupe_pairs(pairs: list[GunwPair]) -> list[GunwPair]:
     The archive publishes the same pair more than once — full- vs
     partial-frame coverage variants and reprocessed production counters.
     Stacking both would insert duplicate timesteps. Preference: full-frame
-    coverage (scene-name coverage flag 'F' over 'P'), then the
-    lexicographically latest granule id (production counter and CRID sort
-    upward).
+    coverage, then the newest processing version, the better orbit and the
+    highest production counter (see ``_dedupe_rank``).
     """
     best: dict[tuple, GunwPair] = {}
     for pair in pairs:
@@ -344,9 +343,31 @@ def dedupe_pairs(pairs: list[GunwPair]) -> list[GunwPair]:
     return sorted(best.values(), key=lambda p: (p.frame_key, p.reference_start))
 
 
-def _dedupe_rank(pair: GunwPair) -> tuple[int, str]:
-    full_coverage = 1 if "_N_F_" in pair.granule_id else 0
-    return (full_coverage, pair.granule_id)
+# The orbit-accuracy code in a scene name, best last: forecast, near-real-time,
+# medium and precise orbit.
+ORBIT_ACCURACY = "FNMP"
+
+
+def _dedupe_rank(pair: GunwPair) -> tuple[int, str, int, str, str]:
+    """(full coverage, processing version, orbit accuracy, counter, id), read off the name.
+
+    A scene name ends ``..._<CRID>_<accuracy>_<coverage>_<centre>_<counter>``.
+    Coverage is ``F`` (full frame) or ``P`` (partial), but accuracy uses the
+    same letters, so the fields are taken by position: matching ``_N_F_`` read
+    a full frame with any orbit but near-real-time as partial.
+    """
+    fields = pair.granule_id.split("_")
+    if len(fields) < 5:
+        return (0, "", -1, "", pair.granule_id)
+    crid, accuracy, coverage, _, counter = fields[-5:]
+    # The CRID's first letter names the processing environment, not its age.
+    return (
+        int(coverage == "F"),
+        crid[1:],
+        ORBIT_ACCURACY.find(accuracy),
+        counter,
+        pair.granule_id,
+    )
 
 
 def consecutive_runs(pairs: list[GunwPair]) -> list[list[GunwPair]]:

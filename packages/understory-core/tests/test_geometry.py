@@ -229,3 +229,35 @@ def test_read_orbit_returns_none_when_the_tree_lacks_state_vectors(tmp_path):
     write_granule(path, with_orbits=False)
     with h5py.File(path, "r") as h5:
         assert read_orbit(h5, "reference") is None
+
+
+def test_a_product_laid_out_as_isce3_writes_it_is_kept_with_its_looks(tmp_path):
+    """The DEM and look records sit where the ISCE3 GUNW writer puts them.
+
+    ``demInterpolation`` names a resampling method. Read as a second DEM, it
+    disqualified every real pair.
+    """
+    from understory_core.ingest import read_layer_grid
+
+    path = tmp_path / "isce3.h5"
+    write_granule(path, dem_reference=None, dem_secondary=None)
+    info = "science/LSAR/GUNW/metadata/processingInformation"
+    with h5py.File(path, "r+") as h5:
+        h5.create_dataset(f"{info}/inputs/demSource", data=np.bytes_("COP30_v1"))
+        h5.create_dataset(
+            f"{info}/algorithms/geocoding/demInterpolation", data=np.bytes_("biquintic")
+        )
+        for group, azimuth, slant in (
+            ("wrappedInterferogram", 6, 3),
+            ("unwrappedInterferogram", 24, 12),
+        ):
+            looks = h5.require_group(f"{info}/parameters/{group}/frequencyA")
+            looks.create_dataset("numberOfAzimuthLooks", data=azimuth)
+            looks.create_dataset("numberOfRangeLooks", data=slant)
+    x, y, crs, looks = read_layer_grid(path)
+    geometry, reason = pair_geometry_from_granule(
+        path, granule_id="g", temporal_baseline_days=12, grid_x=x, grid_y=y, crs=crs
+    )
+    assert reason is None
+    assert geometry is not None and geometry.dem_id == "COP30_v1"
+    assert looks == {"azimuth": 6, "range": 3}, "the 20 m layer's looks, not the 80 m layer's"

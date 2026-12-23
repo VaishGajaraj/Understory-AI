@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import warnings
+from collections.abc import Callable
 from typing import Literal
 
 import numpy as np
@@ -28,6 +29,7 @@ from understory_detect.filters import (
     persistence_filter,
     scene_guard,
     scored_per_pass,
+    weather_passes,
 )
 from understory_detect.interface import Detection
 from understory_detect.physics import pair_factors_from_attrs, physics_parts, resolve_looks
@@ -59,13 +61,25 @@ class V0FilterDetector:
         # and eager numpy keeps the early-history all-NaN median warnings
         # suppressible here instead of leaking from a lazy dask graph.
         coherence = stack.coherence.load()
-        with warnings.catch_warnings():
-            warnings.filterwarnings("ignore", message="All-NaN slice encountered")
-            deficit = anomaly_deficit(coherence, cfg.baseline)
+
+        def deficit_of(series: xr.DataArray) -> xr.DataArray:
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", message="All-NaN slice encountered")
+                return anomaly_deficit(series, cfg.baseline)
+
+        deficit, weather = set_weather_aside(
+            coherence,
+            deficit_of,
+            lambda depth: anomaly_candidates(depth, cfg.baseline),
+            stack,
+            cfg.filters,
+        )
+        stack, deficit = without_passes(stack, deficit, weather)
         candidates = anomaly_candidates(deficit, cfg.baseline)
-        detections, self.diagnostics = filter_and_extract(
+        detections, diagnostics = filter_and_extract(
             stack, candidates, deficit, cfg.filters, name=self.name
         )
+        self.diagnostics = with_weather(diagnostics, weather, coherence)
         return detections
 
 
@@ -131,10 +145,20 @@ class V1PhysicsDetector:
             return self.priors.environmental_sigma
         return DEFAULT_ENVIRONMENTAL_SIGMA
 
-    def residual(self, stack: CoherenceStack, *, keep_predicted: bool = False) -> xr.Dataset:
-        """The residual ``z`` (and optionally ``predicted``) this detector scores."""
+    def residual(
+        self,
+        stack: CoherenceStack,
+        *,
+        keep_predicted: bool = False,
+        coherence: xr.DataArray | None = None,
+    ) -> xr.Dataset:
+        """The residual ``z`` (and optionally ``predicted``) this detector scores.
+
+        ``coherence`` replaces the stack's own series, on the same grid and
+        passes (used to blank out weather passes).
+        """
         cfg = self.config
-        coherence = stack.coherence.load()
+        coherence = stack.coherence.load() if coherence is None else coherence
         factors = pair_factors_from_attrs(
             stack.dataset.attrs,
             coherence.sizes["time"],
@@ -155,7 +179,19 @@ class V1PhysicsDetector:
 
     def detect(self, stack: CoherenceStack) -> list[Detection]:
         cfg = self.config
-        z = self.residual(stack)["z"]
+        coherence = stack.coherence.load()
+
+        def candidates_of(residual: xr.DataArray) -> xr.DataArray:
+            depth = signed_depth(residual, cfg.direction)
+            return (depth > cfg.baseline.anomaly_sigma).fillna(False)
+
+        z, weather = set_weather_aside(
+            coherence,
+            lambda series: self.residual(stack, coherence=series)["z"],
+            candidates_of,
+            stack,
+            cfg.filters,
+        )
         skipped = list(z.attrs.get("skipped_passes", []))
         if skipped:
             # A pass that could not be scored is no observation, not a clean
@@ -164,12 +200,13 @@ class V1PhysicsDetector:
             keep = [str(t)[:10] not in skipped for t in z["time"].values]
             z = z.isel(time=np.flatnonzero(keep))
             stack = CoherenceStack(stack.dataset.isel(time=np.flatnonzero(keep)), stack.aoi)
+            coherence = coherence.isel(time=np.flatnonzero(keep))
+        stack, z = without_passes(stack, z, weather)
         depth = signed_depth(z, cfg.direction)
-        candidates = (depth > cfg.baseline.anomaly_sigma).fillna(False)
         detections, diagnostics = filter_and_extract(
-            stack, candidates, depth, cfg.filters, name=self.name
+            stack, candidates_of(z), depth, cfg.filters, name=self.name
         )
-        self.diagnostics = diagnostics.model_copy(
+        self.diagnostics = with_weather(diagnostics, weather, coherence).model_copy(
             update={
                 "priors_version": self.priors.version,
                 "environmental_sigma": self.environmental_sigma,
@@ -178,6 +215,83 @@ class V1PhysicsDetector:
             }
         )
         return detections
+
+
+def set_weather_aside(
+    coherence: xr.DataArray,
+    statistic: Callable[[xr.DataArray], xr.DataArray],
+    candidates_of: Callable[[xr.DataArray], xr.DataArray],
+    stack: CoherenceStack,
+    filters: FilterConfig,
+) -> tuple[xr.DataArray, dict[str, float]]:
+    """The detector's statistic with weather passes blanked, and those passes' flagged share.
+
+    The scene guard clears a weather pass's candidates, but its low coherence
+    would stay in the rolling baseline and widen it, hiding a clearing in the
+    clean passes that follow. So a pass the guard suppresses is set to
+    no-data and the statistic is worked out again, until no new one turns up.
+    Runs longer than ``max_weather_run_pairs`` are kept: a whole scene that
+    stays different has changed season, and the baseline must follow it.
+    """
+    valid = stack.valid.load() if stack.valid is not None else None
+    dates = [str(t)[:10] for t in coherence["time"].values]
+    suppressed = np.zeros(len(dates), dtype=bool)
+    weather: dict[str, float] = {}
+    depth = statistic(coherence)
+    while True:
+        candidates = candidates_of(depth)
+        if valid is not None:
+            candidates = candidates.where(valid, other=False)
+        scored = depth.notnull()
+        share = filters.guard_min_scored_share
+        _, hits = scene_guard(
+            candidates, filters.max_scene_fraction, valid, scored, min_scored_share=share
+        )
+        suppressed |= np.isin(dates, hits)
+        aside = weather_passes(suppressed, filters.max_weather_run_pairs)
+        new = [d for d, w in zip(dates, aside, strict=True) if w and d not in weather]
+        if not new:
+            return depth, weather
+        n_scored = scored_per_pass(candidates, valid, scored, min_scored_share=share)
+        flagged = candidates.sum(("y", "x")).values / np.maximum(n_scored.values, 1)
+        weather.update({d: round(float(flagged[dates.index(d)]), 4) for d in new})
+        keep = ~np.isin(dates, list(weather))
+        depth = statistic(
+            coherence.where(xr.DataArray(keep, dims="time", coords={"time": coherence["time"]}))
+        )
+
+
+def without_passes(
+    stack: CoherenceStack, depth: xr.DataArray, passes: dict[str, float]
+) -> tuple[CoherenceStack, xr.DataArray]:
+    """The stack and statistic with ``passes`` (ISO dates) taken out of the series.
+
+    No observation is not a clean one: persistence steps over it rather than
+    starting its count again.
+    """
+    if not passes:
+        return stack, depth
+    keep = np.flatnonzero([str(t)[:10] not in passes for t in depth["time"].values])
+    return CoherenceStack(stack.dataset.isel(time=keep), stack.aoi), depth.isel(time=keep)
+
+
+def with_weather(
+    diagnostics: DetectionDiagnostics, weather: dict[str, float], coherence: xr.DataArray
+) -> DetectionDiagnostics:
+    """Put the weather passes back into the run's record, each in its place."""
+    if not weather:
+        return diagnostics
+    rest = iter(diagnostics.candidate_fraction_by_pass)
+    dates = [str(t)[:10] for t in coherence["time"].values]
+    return diagnostics.model_copy(
+        update={
+            "n_passes": len(dates),
+            "suppressed_passes": sorted({*diagnostics.suppressed_passes, *weather}),
+            "candidate_fraction_by_pass": [
+                weather[d] if d in weather else next(rest) for d in dates
+            ],
+        }
+    )
 
 
 def signed_depth(z: xr.DataArray, direction: str) -> xr.DataArray:
