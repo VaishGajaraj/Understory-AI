@@ -1,0 +1,3 @@
+# Downloaded files and everything built from them. The recipe is committed,
+# the data is not: raw/MANIFEST.csv records what was pulled, when, and its hash.
+data/
