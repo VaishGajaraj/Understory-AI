@@ -177,7 +177,12 @@ async function fetchJson(url: string, fetcher: Fetcher): Promise<FetchedJson> {
       ].join(' '),
     )
   }
-  const bytes = new Uint8Array(await response.arrayBuffer())
+  let bytes: Uint8Array<ArrayBuffer>
+  try {
+    bytes = new Uint8Array(await response.arrayBuffer())
+  } catch (cause) {
+    throw new DataError(`${url}: the download broke off (${String(cause)})`)
+  }
   try {
     return {
       json: JSON.parse(new TextDecoder().decode(bytes)),
@@ -585,7 +590,8 @@ export interface LabelCrossCheck {
  * The run scores only labels its area and dates could match
  * (cli.labels_in_scope) and records how many it dropped. A file with dropped
  * labels holds more labels than the report counts, so the counts are only
- * compared when the run dropped none; otherwise only the file's total is.
+ * compared exactly when the run dropped none. Otherwise the file must hold at
+ * least what the report counts, and exactly the total the run read.
  */
 export function crossCheckLabels(
   report: BenchmarkReport,
@@ -615,7 +621,15 @@ export function crossCheckLabels(
 
   if (report.labelsSha256 !== null && labelsSha256 !== null) {
     if (labelsSha256 !== report.labelsSha256) {
-      throw refuse(['its SHA-256 differs from the one the run recorded for its label file'], fix)
+      // Different bytes, not necessarily different labels: a re-saved file or a
+      // fixed typo changes the hash too, so do not claim every metric is off.
+      throw new DataError(
+        [
+          `${labelsSource} has changed since ${reportSource} was written, or is another file:`,
+          'its SHA-256 differs from the one the run recorded for its label file.',
+          `The report may not describe these labels. ${fix}`,
+        ].join(' '),
+      )
     }
     return {
       agreed: ['the exact file the run read (its SHA-256 matches)', ...droppedNote],
@@ -632,9 +646,15 @@ export function crossCheckLabels(
   ).map(([name]) => name)
   const reportedBins = report.recallByAreaHa.map((entry) => entry.bin)
 
+  const total =
+    scope === null || scope.inFile === labels.length
+      ? null
+      : `the run read ${scope.inFile} label(s) from its file, this collection has ${labels.length}`
+  const missingBins = reportedBins.filter((bin) => !bins.includes(bin))
   const disagreements =
     dropped === 0
       ? [
+          total,
           report.nEvents === confirmed.length
             ? null
             : `the report scored ${report.nEvents} confirmed event(s), this collection has ${confirmed.length}`,
@@ -646,12 +666,16 @@ export function crossCheckLabels(
             : `the report has recall for area bin(s) [${reportedBins.join(', ')}], this collection populates [${bins.join(', ')}]`,
         ]
       : [
-          scope?.inFile === labels.length
-            ? null
-            : `the run read ${scope?.inFile} label(s) from its file, this collection has ${labels.length}`,
+          total,
           confirmed.length >= report.nEvents
             ? null
             : `the report scored ${report.nEvents} confirmed event(s), this collection has only ${confirmed.length}`,
+          withOptical.length >= report.nEventsWithOpticalRecord
+            ? null
+            : `the report scored ${report.nEventsWithOpticalRecord} confirmed event(s) with an optical alert date, this collection has only ${withOptical.length}`,
+          missingBins.length === 0
+            ? null
+            : `the report has recall for area bin(s) [${missingBins.join(', ')}], which this collection does not populate`,
         ]
   const found = disagreements.filter((line): line is string => line !== null)
   if (found.length > 0) throw refuse(found, fix)

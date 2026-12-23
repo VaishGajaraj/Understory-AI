@@ -178,7 +178,6 @@ export interface PredictedCoherenceBand {
   priors_version: string
 }
 
-/** A machine-generated benchmark report (never hand-assembled). */
 /**
  * cli.labels_in_scope's tally. The run scores only labels its area and dates
  * could match, so a label file may hold more labels than the report counts.
@@ -191,6 +190,7 @@ export interface LabelScope {
   confirmedInScope: number
 }
 
+/** A machine-generated benchmark report (never hand-assembled). */
 export interface BenchmarkReport {
   /** run.generated_at: when the run wrote the report. Null for older reports. */
   generatedAt: string | null

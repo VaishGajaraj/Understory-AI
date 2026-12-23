@@ -343,6 +343,12 @@ describe('plotSearch', () => {
     expect(params.get('screen')).toBe('/data/scratch/screen/plots.geojson')
   })
 
+  test('a plot the file does not have is dropped from the address', () => {
+    const search = plotSearch(`${opened}&plot=OLD-ID`, 'P-001', false)
+    expect(new URLSearchParams(search).has('plot')).toBe(false)
+    expect(new URLSearchParams(search).get('screen')).toBe('/data/scratch/screen/plots.geojson')
+  })
+
   test('a later choice replaces the plot, and no selection removes it', () => {
     expect(new URLSearchParams(plotSearch(`${opened}&plot=P-001`, 'P-003', true)).get('plot')).toBe(
       'P-003',

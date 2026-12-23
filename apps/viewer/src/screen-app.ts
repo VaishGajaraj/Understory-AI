@@ -193,7 +193,14 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   function keepSelectionInQueue(keepWhenEmpty = false): void {
     const queue = plotQueue(screen.plots, filter, query)
     if (keepWhenEmpty && queue.length === 0) return
-    if (!queue.some((p) => p.id === selectedId)) selectedId = queue[0]?.id ?? null
+    if (queue.some((p) => p.id === selectedId)) {
+      // Searching down to one plot is picking it, even if it was already open.
+      if (query && queue.length === 1) chosen = true
+      return
+    }
+    // The page moves to another plot, so the address has to follow it.
+    selectedId = queue[0]?.id ?? null
+    chosen = true
   }
 
   const searchEl = root.querySelector<HTMLInputElement>('[data-plot-search]')
@@ -278,13 +285,13 @@ function rememberPlot(id: string | null, chosen: boolean): void {
 
 /**
  * The query string with `plot=` set to the selected plot, but only once a plot
- * has been chosen; before that the address is left as it came, so it still
- * opens on all plots.
+ * has been chosen. Before that the address opens on all plots, so a `plot=`
+ * still in it names a plot this file does not have, and is dropped.
  */
 export function plotSearch(search: string, id: string | null, chosen: boolean): string {
-  if (!chosen) return search
   const params = new URLSearchParams(search)
-  if (id === null) params.delete('plot')
+  if (!chosen && !params.has('plot')) return search
+  if (!chosen || id === null) params.delete('plot')
   else params.set('plot', id)
   const out = params.toString()
   return out ? `?${out}` : ''

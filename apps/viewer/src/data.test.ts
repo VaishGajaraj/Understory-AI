@@ -427,6 +427,48 @@ describe('crossCheckLabels with the run record', () => {
     )
   })
 
+  test('without a hash, a file that cannot hold what the run scored is refused', () => {
+    // Same total and enough confirmed labels, but not the dated 5-20 ha one the run scored.
+    const report = withRun({ labels_in_scope: scope })
+    const swapped = widerLabels() as { features: { properties: Record<string, unknown> }[] }
+    const first = swapped.features[0]
+    if (first) {
+      first.properties = { ...first.properties, area_ha: 3.0 }
+      // biome-ignore lint/performance/noDelete: the field has to be absent, not undefined
+      delete first.properties.optical_alert_date
+    }
+    const labels = parseLabels(swapped, 'other.geojson')
+    expect(() => crossCheckLabels(report, labels, 'toy.json', 'other.geojson')).toThrow(
+      /optical alert date, this collection has only 0; the report has recall for area bin/,
+    )
+  })
+
+  test('without a hash, an extra unscored label is refused when the run left none out', () => {
+    const report = withRun({
+      labels_in_scope: { ...scope, in_file: 1, outside_dates: 0 },
+    })
+    const extra = widerLabels() as { features: { properties: Record<string, unknown> }[] }
+    const last = extra.features[1]
+    if (last) last.properties = { ...last.properties, status: 'rejected' }
+    const labels = parseLabels(extra, 'other.geojson')
+    expect(() => crossCheckLabels(report, labels, 'toy.json', 'other.geojson')).toThrow(
+      /the run read 1 label\(s\) from its file, this collection has 2/,
+    )
+  })
+
+  test('a download that breaks off names the file', async () => {
+    const broken = async (url: string) =>
+      new Response(
+        new ReadableStream({
+          start: (controller) => controller.error(new TypeError('network error')),
+        }),
+        { headers: { 'x-url': url } },
+      )
+    await expect(
+      loadBenchmark({ report: '/reports/toy.json', labels: '/labels.geojson' }, broken),
+    ).rejects.toThrow(/\/reports\/toy\.json: the download broke off/)
+  })
+
   test('with a hash the browser could not compute, the count check still runs', () => {
     const report = withRun({ input_sha256: { labels: '0'.repeat(64) } })
     const labels = parseLabels(toyLabels(), 'labels.geojson')

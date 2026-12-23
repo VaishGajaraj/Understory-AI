@@ -14,7 +14,15 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   it was the exact file the run used. The viewer now compares the file's
   fingerprint (SHA-256) with the one the run recorded, and, when it cannot,
   compares counts only for the labels the run used.
-
+- **Fixes from a second review of the viewer and the cut-off guard.** The map
+  opens on the detections, not on every label in a file that may span
+  continents. A download that breaks off names its file. When the browser
+  cannot compute a fingerprint, the label count is still checked against the
+  whole file, so an extra label is caught. On the plot page, a search or
+  filter that changes the selected plot now updates the address, and an
+  address naming a plot the file does not have no longer keeps that name. The
+  cut-off guard reads the code's structure instead of matching text, so it
+  catches the old bug however it is spelled. No result changes.
 - **The plot screen page keeps the all-plots view in its address.** Opening
   the page used to write the first listed plot into the address, so a
   reload or a shared link zoomed in on that plot. The address now names a
