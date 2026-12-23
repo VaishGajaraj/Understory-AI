@@ -52,6 +52,9 @@ alarms) were worked out again in new code that shares nothing with this repo.
     "mostly real" is right at 15.
   - Section 4.8: the Congo basin's fully cleared cells are found 25–27 % of the
     time from March to August, not 8 % in every season.
+  - Section 4.3: subtracting each cell's winter value helps at none of the three
+    sites, not "only in Pará" (AUC 0.94 against 0.97 without it).
+  - Section 4.15: one of the three fixes does use known stable forest.
   - Finding 52: 38–87 % of strict false alarms, not always "most".
 - **Sources that had moved on:** the fire-loss map now runs to 2025, so the Petén
   question in section 4.20 can be tested; the coherence windows are at most 7 × 7

@@ -1010,9 +1010,9 @@ September–November, coherence level as the score:
 - **Earlier in the year it is weaker.** In June–August, AUC is 0.85–0.87 and
   recall at 1 % false alarms is 45–54 %. Some cells labelled cleared in 2020
   were likely not yet cleared.
-- **Subtracting each cell's own winter value helps only in Pará** (AUC
-  0.94). It hurts in Oregon (0.77) and Virginia (0.85), where winter
-  coherence varies a lot between cells. A same-season value from the year
+- **Subtracting each cell's own winter value does not help.** It costs a
+  little in Pará (AUC 0.94 against 0.97) and a lot in Oregon (0.77) and
+  Virginia (0.85), where winter coherence varies a lot between cells. A same-season value from the year
   before would be better; this one-year data set lacks it.
 - **One percent is still a lot of forest.** It means about 10 km² of false
   alarms for every 1,000 km² of standing forest per season. A working alert
@@ -1477,7 +1477,8 @@ before using them anywhere else. The medians pool both directions and all
 
 Section 4.14 found that a threshold set on forest 50 km away gives too many
 false alarms at half the sites. We tried three fixes on the same east–west
-splits of each site. None uses labels for 2020.
+splits of each site. The first still needs known stable forest to draw from;
+the other two use no labels for 2020.
 
 - Matching: pick the 1,000 cells so that their share near earlier loss
   equals the watched half's.
@@ -3485,8 +3486,8 @@ What this shows:
   matched ratio at 1 % is 0.3–1.6, and above 1.2 only in Pará and
   Alberta.
 - **At three sites flagged forest is cut less often.** In Georgia, the
-  Mosquitia and Petén, it is cut in 2021 at 0.1–0.2 times the unflagged
-  rate. Those alerts are not on forest about to be cut.
+  Mosquitia and Petén, it is cut in 2021 at 0.1–0.2 times the rate of
+  unflagged forest at the same distance from old loss. Those alerts are not on forest about to be cut.
 
 Two explanations fit the fast fade. One: clearing began late in 2020,
 but Landsat (the source of Hansen's map) first saw it in 2021, so
