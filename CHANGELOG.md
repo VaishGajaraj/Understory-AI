@@ -14,6 +14,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
   it was the exact file the run used. The viewer now compares the file's
   fingerprint (SHA-256) with the one the run recorded, and, when it cannot,
   compares counts only for the labels the run used.
+
+- **The plot screen page keeps the all-plots view in its address.** Opening
+  the page used to write the first listed plot into the address, so a
+  reload or a shared link zoomed in on that plot. The address now names a
+  plot only once someone picks one.
 - **Alert maps flag the stated share of forest.** Maps used to skip
   cells sitting exactly at the cut-off score, so they flagged slightly less
   forest than stated. A fixed random share of those cells is now flagged

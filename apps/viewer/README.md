@@ -66,8 +66,9 @@ where trees were lost. A missing field in the file is an error naming the plot
 and the field.
 
 For a long list, type part of a plot id in the search box, and use the up and
-down arrow keys (or `j` and `k`) to move between plots. The address bar keeps
-`&plot=<id>`, so a link opens on the same plot. If the server has them, the
+down arrow keys (or `j` and `k`) to move between plots. Once you pick a plot, the
+address bar keeps `&plot=<id>`, so a link opens on the same plot. Until then the
+address has no plot, so a reload or a shared link still opens on all plots. If the server has them, the
 header links to the screener's printable report (`plots.html`) and CSV
 (`plots.csv`) next to the file. The dev server serves those two names and no
 other CSV or HTML, and sends the report with a sandbox rule so no script in it
