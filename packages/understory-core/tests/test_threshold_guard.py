@@ -65,9 +65,12 @@ def strict_cuts(tree: ast.AST) -> list[int]:
             for side in (c.left, *c.comparators)
         }
         for c in compares:
-            above = c.comparators[0] if isinstance(c.ops[0], ast.Gt) else None
-            below = c.left if isinstance(c.ops[0], ast.Lt) else None
-            cut = _name(above or below) if (above or below) is not None else ""
+            if isinstance(c.ops[0], ast.Gt):
+                cut = _name(c.comparators[0])
+            elif isinstance(c.ops[0], ast.Lt):
+                cut = _name(c.left)
+            else:
+                continue
             if cut in thresholds and cut not in tied:
                 hits.append(c.lineno)
     return hits
