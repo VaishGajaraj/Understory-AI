@@ -39,7 +39,17 @@ from understory_core.public_coherence import (
     read_worldcover,
 )
 
-LOOKS = 324  # the data set's minimum (Kellndorfer et al. 2022)
+# Independent samples averaged in each coherence value. The data paper gives a
+# nominal 324 to 1,764: it used its smallest window, and so 324, only where
+# coherence is high, and larger ones where it is low. Neighbouring samples
+# overlap, so the effective number is below nominal, and it can be read from the
+# data. Ground with nothing in common still reads a little above zero, and lower
+# the more looks there are. Pará's stable forest averages 0.037 on 48-day pairs,
+# open sea off Mosquitia 0.031, and the paper gives about 0.03 for water, which
+# takes about 550, 800 and 870 looks. 324 would put the floor at 0.049 and count
+# forest that still has some coherence as having none. 550 is the cautious end.
+LOOKS = 550
+OTHER_LOOKS = (324, 800)  # gate 4 is also reported at these, to show what rides on the choice
 FOREST = "tree-cover"
 FOREST_CODE = 10
 
@@ -70,7 +80,11 @@ def season_stack(site: Site, season: str) -> tuple[np.ndarray, list[float]] | No
 
 
 def fit(
-    stack: np.ndarray, days: list[float], masks: dict[str, np.ndarray], version: str
+    stack: np.ndarray,
+    days: list[float],
+    masks: dict[str, np.ndarray],
+    version: str,
+    looks: float = LOOKS,
 ) -> PriorSet:
     """Run the project's own prior fit on one stack."""
     return fit_priors(
@@ -78,7 +92,7 @@ def fit(
         masks,
         temporal_baseline_days=days,
         b_perp_m=[0.0] * len(days),
-        looks=LOOKS,
+        looks=looks,
         version=version,
         source=(
             "Sentinel-1 seasonal median VV coherence 2019-2020 (Kellndorfer et al. 2022, "
@@ -133,7 +147,14 @@ def site_priors(site: Site) -> tuple[dict[str, Any], PriorSet | None]:
         year_days.extend(days)
     if not year_layers:
         return {"site": site.name, "status": "no-coherence"}, None
-    year = fit(np.stack(year_layers), year_days, masks, f"c-band-gssic-2020-{site.name}")
+    year_stack = np.stack(year_layers)
+    year = fit(year_stack, year_days, masks, f"c-band-gssic-2020-{site.name}")
+    other = {}
+    if FOREST in masks:
+        forest_only = {FOREST: masks[FOREST]}
+        for looks in OTHER_LOOKS:
+            fitted = fit(year_stack, year_days, forest_only, site.name, looks)
+            other[f"{looks} looks"] = forest_summary(fitted)["gate 4"]
     classes = {
         name: {"tau (days)": prior.tau_days, "ceiling": prior.ceiling}
         for name, prior in year.classes.items()
@@ -143,6 +164,7 @@ def site_priors(site: Site) -> tuple[dict[str, Any], PriorSet | None]:
         "site": site.name,
         "by season, forest": seasons,
         "whole year, forest": forest_summary(year),
+        "gate 4 at other looks, whole year": other,
         "whole year, every class fitted": classes,
     }, year
 

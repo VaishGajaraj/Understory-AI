@@ -84,6 +84,10 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   let selectedId: string | null = initialPlot(screen, window.location.search)
   // Read before the first render writes the selection into the address.
   const linked = new URLSearchParams(window.location.search).get('plot') === selectedId
+  // The address names a plot only once someone has picked one (or the link
+  // already did). Opening the page shows every plot, and a reload or a shared
+  // link should too, not zoom to whichever plot happened to be listed first.
+  let chosen = linked
   const outputs = siblingOutputs(source)
 
   setHtml(
@@ -151,7 +155,7 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
     clearTimeout(settling)
     settling = setTimeout(() => {
       map?.update(selectedId)
-      rememberPlot(selectedId)
+      rememberPlot(selectedId, chosen)
     }, 150)
   }
 
@@ -177,6 +181,7 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
 
   function select(id: string | null): void {
     selectedId = id
+    chosen = true
     renderKeepingFocus(true)
   }
 
@@ -188,7 +193,14 @@ function mountScreen(root: HTMLElement, screen: PlotScreen, source: string): voi
   function keepSelectionInQueue(keepWhenEmpty = false): void {
     const queue = plotQueue(screen.plots, filter, query)
     if (keepWhenEmpty && queue.length === 0) return
-    if (!queue.some((p) => p.id === selectedId)) selectedId = queue[0]?.id ?? null
+    if (queue.some((p) => p.id === selectedId)) {
+      // Searching down to one plot is picking it, even if it was already open.
+      if (query && queue.length === 1) chosen = true
+      return
+    }
+    // The page moves to another plot, so the address has to follow it.
+    selectedId = queue[0]?.id ?? null
+    chosen = true
   }
 
   const searchEl = root.querySelector<HTMLInputElement>('[data-plot-search]')
@@ -263,9 +275,24 @@ function showOutputsThatExist(root: HTMLElement): void {
 }
 
 /** Put the selected plot in the address bar, so the page can be shared open on it. */
-function rememberPlot(id: string | null): void {
+function rememberPlot(id: string | null, chosen: boolean): void {
+  const search = plotSearch(window.location.search, id, chosen)
+  if (search === window.location.search) return
   const url = new URL(window.location.href)
-  if (id === null) url.searchParams.delete('plot')
-  else url.searchParams.set('plot', id)
-  if (url.href !== window.location.href) window.history.replaceState(null, '', url)
+  url.search = search
+  window.history.replaceState(null, '', url)
+}
+
+/**
+ * The query string with `plot=` set to the selected plot, but only once a plot
+ * has been chosen. Before that the address opens on all plots, so a `plot=`
+ * still in it names a plot this file does not have, and is dropped.
+ */
+export function plotSearch(search: string, id: string | null, chosen: boolean): string {
+  const params = new URLSearchParams(search)
+  if (!chosen && !params.has('plot')) return search
+  if (!chosen || id === null) params.delete('plot')
+  else params.set('plot', id)
+  const out = params.toString()
+  return out ? `?${out}` : ''
 }

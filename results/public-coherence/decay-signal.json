@@ -19,7 +19,7 @@
         },
         "tau watch": {
           "auc": 0.97,
-          "recall at 1 %": 0.9036
+          "recall at 1 %": 0.9037
         },
         "two-signal watch with tau": {
           "auc": 0.9911,
@@ -35,8 +35,8 @@
             0.992
           ],
           "recall at 1 %": [
-            0.878,
-            0.9372
+            0.8783,
+            0.9373
           ]
         },
         "two-signal watch with tau": {
@@ -45,7 +45,7 @@
             0.9939
           ],
           "recall at 1 %": [
-            0.9103,
+            0.911,
             0.9607
           ]
         },
@@ -62,7 +62,7 @@
       "estimate": {
         "two-signal watch": {
           "auc": 0.9621,
-          "recall at 1 %": 0.6027
+          "recall at 1 %": 0.6179
         },
         "tau watch": {
           "auc": 0.9563,
@@ -82,8 +82,8 @@
             0.9685
           ],
           "recall at 1 %": [
-            0.547,
-            0.6635
+            0.5511,
+            0.6648
           ]
         },
         "two-signal watch with tau": {
@@ -92,13 +92,13 @@
             0.9689
           ],
           "recall at 1 %": [
-            0.6046,
+            0.6048,
             0.6955
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          0.024,
-          0.0637
+          0.0216,
+          0.0598
         ]
       }
     },
@@ -140,12 +140,12 @@
           ],
           "recall at 1 %": [
             0.6868,
-            0.7485
+            0.7501
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          0.0396,
-          0.0638
+          0.0384,
+          0.062
         ]
       }
     },
@@ -156,7 +156,7 @@
       "estimate": {
         "two-signal watch": {
           "auc": 0.9222,
-          "recall at 1 %": 0.4287
+          "recall at 1 %": 0.4296
         },
         "tau watch": {
           "auc": 0.9475,
@@ -177,7 +177,7 @@
           ],
           "recall at 1 %": [
             0.3035,
-            0.5564
+            0.564
           ]
         },
         "two-signal watch with tau": {
@@ -186,12 +186,12 @@
             0.9556
           ],
           "recall at 1 %": [
-            0.5686,
+            0.5688,
             0.7681
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          0.1701,
+          0.1702,
           0.3089
         ]
       }
@@ -224,7 +224,7 @@
           ],
           "recall at 1 %": [
             0.3601,
-            0.7176
+            0.7197
           ]
         },
         "two-signal watch with tau": {
@@ -239,7 +239,7 @@
         },
         "two-signal watch with tau minus two-signal watch, recall": [
           0.0033,
-          0.0168
+          0.0158
         ]
       }
     },
@@ -270,7 +270,7 @@
             0.936
           ],
           "recall at 1 %": [
-            0.5755,
+            0.5843,
             0.6488
           ]
         },
@@ -280,13 +280,13 @@
             0.9313
           ],
           "recall at 1 %": [
-            0.5654,
-            0.6243
+            0.5655,
+            0.6255
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          -0.0284,
-          0.0018
+          -0.0257,
+          -0.0116
         ]
       }
     },
@@ -297,7 +297,7 @@
       "estimate": {
         "two-signal watch": {
           "auc": 0.9697,
-          "recall at 1 %": 0.7952
+          "recall at 1 %": 0.7956
         },
         "tau watch": {
           "auc": 0.7958,
@@ -317,7 +317,7 @@
             0.9795
           ],
           "recall at 1 %": [
-            0.7231,
+            0.7246,
             0.8607
           ]
         },
@@ -344,15 +344,15 @@
       "estimate": {
         "two-signal watch": {
           "auc": 0.9809,
-          "recall at 1 %": 0.7515
+          "recall at 1 %": 0.7527
         },
         "tau watch": {
           "auc": 0.9511,
-          "recall at 1 %": 0.4977
+          "recall at 1 %": 0.4979
         },
         "two-signal watch with tau": {
           "auc": 0.9786,
-          "recall at 1 %": 0.7372
+          "recall at 1 %": 0.7383
         }
       },
       "9 km block ranges": {
@@ -364,8 +364,8 @@
             0.9858
           ],
           "recall at 1 %": [
-            0.703,
-            0.8024
+            0.7072,
+            0.8033
           ]
         },
         "two-signal watch with tau": {
@@ -374,13 +374,13 @@
             0.9841
           ],
           "recall at 1 %": [
-            0.685,
-            0.7906
+            0.693,
+            0.7907
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          -0.026,
-          -0.001
+          -0.0265,
+          -0.0026
         ]
       }
     },
@@ -395,11 +395,11 @@
         },
         "tau watch": {
           "auc": 0.8941,
-          "recall at 1 %": 0.4058
+          "recall at 1 %": 0.406
         },
         "two-signal watch with tau": {
           "auc": 0.9231,
-          "recall at 1 %": 0.4262
+          "recall at 1 %": 0.4263
         }
       },
       "9 km block ranges": {
@@ -411,7 +411,7 @@
             0.9339
           ],
           "recall at 1 %": [
-            0.3658,
+            0.3659,
             0.4601
           ]
         },
@@ -426,8 +426,8 @@
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          -0.0046,
-          0.0305
+          -0.0044,
+          0.0303
         ]
       }
     },
@@ -446,7 +446,7 @@
         },
         "two-signal watch with tau": {
           "auc": 0.8647,
-          "recall at 1 %": 0.4142
+          "recall at 1 %": 0.4143
         }
       },
       "9 km block ranges": {
@@ -458,8 +458,8 @@
             0.8846
           ],
           "recall at 1 %": [
-            0.3142,
-            0.4377
+            0.3201,
+            0.4378
           ]
         },
         "two-signal watch with tau": {
@@ -473,8 +473,8 @@
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          0.0098,
-          0.0484
+          0.009,
+          0.0449
         ]
       }
     },
@@ -506,7 +506,7 @@
           ],
           "recall at 1 %": [
             0.3434,
-            0.456
+            0.4561
           ]
         },
         "two-signal watch with tau": {
@@ -520,8 +520,8 @@
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [
-          -0.0177,
-          -0.0028
+          -0.0166,
+          -0.004
         ]
       }
     },
@@ -553,7 +553,7 @@
           ],
           "recall at 1 %": [
             0.1358,
-            0.2942
+            0.2945
           ]
         },
         "two-signal watch with tau": {
@@ -563,7 +563,7 @@
           ],
           "recall at 1 %": [
             0.1214,
-            0.2522
+            0.2524
           ]
         },
         "two-signal watch with tau minus two-signal watch, recall": [

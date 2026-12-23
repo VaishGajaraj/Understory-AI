@@ -18,30 +18,23 @@ RESULTS = ROOT / "results" / "public-coherence"
 DOC = ROOT / "docs" / "PILOT_EUDR.md"
 
 
-def _results(cells: int, alerts: int = MIN_CELLS) -> dict:
+def _results(cells: int, alerts: int = MIN_CELLS, plots: int = MIN_CELLS) -> dict:
     site = "amazon-para"
     return {
-        "confirm-watch": {
+        "plot-watch": {
             "sites": [
                 {
                     "site": site,
-                    "all alerts": {
-                        "2020 clearings found": 0.3,
-                        "false alarms on stable forest": 0.002,
+                    "2020 clearing found": 0.3,
+                    "alerts on 2020 clearing": 0.8,
+                    "standing plots with a wrong flag": {
+                        "5 x 5 cells": {"plots": plots, "share with a wrong flag": 0.1}
                     },
-                }
-            ]
-        },
-        "hidden-alerts": {"sites": [{"site": site, "all alerts": {"share on 2020 clearing": 0.8}}]},
-        "optical-wait": {
-            "sites": [
-                {
-                    "site": site,
-                    "alerts on 2020 clearing": {
+                    "found clearing, wait for a clear image": {
                         "alerts": 1000,
                         "share with no clear look by 31 December": 0.2,
                     },
-                    "alerts on 2020 clearing, by season": {
+                    "found clearing, wait for a clear image, by season": {
                         "fall": {"alerts": alerts, "share with no clear look by 31 December": 0.5}
                     },
                 }
@@ -59,6 +52,7 @@ def _results(cells: int, alerts: int = MIN_CELLS) -> dict:
                         },
                         {
                             "false alarm rate": 0.01,
+                            "standing forest flagged": 0.013,
                             "cut 2021, flagged in 2020": 0.02,
                             "first alert season": {
                                 "forest cut 2021": {"cells": cells, "fall": 0.6}
@@ -68,7 +62,6 @@ def _results(cells: int, alerts: int = MIN_CELLS) -> dict:
                 }
             ]
         },
-        "false-alarm-looks": {"sites": [{"site": site, "false alarms reading open in 2020": 0.01}]},
     }
 
 
@@ -76,6 +69,9 @@ def test_site_evidence_reads_each_file():
     row = site_evidence("amazon-para", _results(MIN_CELLS))
     assert row["EU risk class"] == "standard"
     assert row["2020 clearing found"] == 0.3
+    assert row["alerts that are 2020 clearing"] == 0.8
+    assert row["standing 25-cell plots with a wrong flag"] == 0.1
+    assert row["forest standing at the end of 2020 flagged in 2020"] == 0.013
     assert row["found fall clearing with no clear image by 31 December 2020"] == 0.5
     assert row["forest loss dated 2021 flagged in 2020: first flagged September-November"] == 0.6
 
@@ -84,6 +80,8 @@ def test_small_groups_are_not_reported():
     row = site_evidence("amazon-para", _results(MIN_CELLS - 1))
     assert row["forest loss dated 2021 flagged in 2020: first flagged September-November"] is None
     assert "(–)" in render_table([row])
+    few_plots = site_evidence("amazon-para", _results(MIN_CELLS, plots=MIN_CELLS - 1))
+    assert few_plots["standing 25-cell plots with a wrong flag"] is None
 
 
 def test_missing_site_raises():
@@ -130,10 +128,10 @@ def test_wait_share_from_too_few_alerts_is_not_reported():
 
 def test_no_alerts_or_unreadable_site_gives_blanks_not_errors():
     results = _results(MIN_CELLS)
-    results["optical-wait"]["sites"][0]["alerts on 2020 clearing, by season"]["fall"] = {
-        "alerts": 0
-    }
-    results["confirm-watch"]["sites"][0] = {"site": "amazon-para", "status": "no-vh-fall"}
+    results["plot-watch"]["sites"][0]["found clearing, wait for a clear image, by season"][
+        "fall"
+    ] = {"alerts": 0}
+    results["plot-watch"]["sites"][0] = {"site": "amazon-para", "status": "no-vh-fall"}
     row = site_evidence("amazon-para", results)
     assert row["found fall clearing with no clear image by 31 December 2020"] is None
     assert row["2020 clearing found"] is None

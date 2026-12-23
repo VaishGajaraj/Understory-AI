@@ -266,10 +266,18 @@ function labelFeatures(labels: DisturbanceEvent[]): FeatureCollection {
   }
 }
 
-function fitBounds(aoi: Geometry | null, data: MapData): [number, number, number, number] {
+/**
+ * The first view: the area when it is known, else the detections. A label file
+ * may cover far more ground than the run did, so labels set the view only when
+ * there is nothing else to show.
+ */
+export function fitBounds(aoi: Geometry | null, data: MapData): [number, number, number, number] {
+  const detections = data.rows.map((row) => row.detection.geometry)
   const geometries = aoi
     ? [aoi]
-    : [...data.rows.map((row) => row.detection.geometry), ...data.labels.map((l) => l.geometry)]
+    : detections.length > 0
+      ? detections
+      : data.labels.map((label) => label.geometry)
   const box = bboxOf(geometries)
   if (!box) return [-180, -60, 180, 70]
   const [west, south, east, north] = box

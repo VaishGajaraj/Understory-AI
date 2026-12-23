@@ -11,7 +11,7 @@ directly to the hardest plots: those cleared close to the cut-off, and those
 the sky hid from optical satellites before it.
 
 This module runs no new analysis and reads no remote data. It gathers the
-per-site numbers a plot-screening team would ask about from five result
+per-site numbers a plot-screening team would ask about from two result
 files that earlier studies wrote from real public data, tags each site with
 its EU country risk class, and writes them to ``pilot-eudr.json`` and to a
 marked table in ``docs/PILOT_EUDR.md``. ``--check`` fails if the table in
@@ -51,13 +51,8 @@ SITE_INFO: dict[str, tuple[str, str, str]] = {
     "sweden-boreal": ("Boreal Sweden", "Sweden", "low"),
 }
 
-RESULT_FILES = (
-    "confirm-watch",
-    "hidden-alerts",
-    "optical-wait",
-    "later-clearing",
-    "false-alarm-looks",
-)
+RESULT_FILES = ("plot-watch", "later-clearing")
+PLOT_25_CELLS = "5 x 5 cells"  # about 20 ha in the tropics, 11 ha in Sweden
 
 LEGAL_SOURCES = {
     "eudr": {
@@ -69,7 +64,8 @@ LEGAL_SOURCES = {
     "eudr_amendment": {
         "name": "Regulation (EU) 2025/2650 amending Regulation (EU) 2023/1115",
         "note": "applies from 30 December 2026 (large and medium operators) and "
-        "30 June 2027 (micro and small)",
+        "30 June 2027 (micro and small ones, except those already covered by the EU Timber "
+        "Regulation, who start on 30 December 2026)",
         "url": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj",
     },
     "country_risk": {
@@ -114,31 +110,29 @@ def site_evidence(name: str, results: dict[str, dict[str, Any]]) -> dict[str, An
     place, country, risk = SITE_INFO[name]
     rows = {study: _site(results[study], name) for study in RESULT_FILES}
     ok = {study: row for study, row in rows.items() if "status" not in row}
-    watch = ok.get("confirm-watch", {}).get("all alerts", {})
-    alerts = ok.get("hidden-alerts", {}).get("all alerts", {})
-    wait = ok.get("optical-wait", {})
-    looks = ok.get("false-alarm-looks", {})
+    watch = ok.get("plot-watch", {})
+    plots = watch.get("standing plots with a wrong flag", {}).get(PLOT_25_CELLS, {"plots": 0})
     later = _at_rate(ok["later-clearing"]["rates"], REPORT_RATE) if "later-clearing" in ok else {}
     cut_2021 = later.get("first alert season", {}).get("forest cut 2021", {"cells": 0})
     fall_share = cut_2021.get("fall") if cut_2021["cells"] >= MIN_CELLS else None
-    by_season = wait.get("alerts on 2020 clearing, by season", {})
+    by_season = watch.get("found clearing, wait for a clear image, by season", {})
     return {
         "site": name,
         "place": place,
         "country": country,
         "EU risk class": risk,
-        "2020 clearing found": watch.get("2020 clearings found"),
-        "stable forest flagged": watch.get("false alarms on stable forest"),
-        "alerts that are 2020 clearing": alerts.get("share on 2020 clearing"),
+        "2020 clearing found": watch.get("2020 clearing found"),
+        "standing 25-cell plots with a wrong flag": (
+            plots["share with a wrong flag"] if plots["plots"] >= MIN_CELLS else None
+        ),
+        "alerts that are 2020 clearing": watch.get("alerts on 2020 clearing"),
         "found clearing with no clear image by 31 December 2020": _wait_share(
-            wait.get("alerts on 2020 clearing")
+            watch.get("found clearing, wait for a clear image")
         ),
         "found fall clearing with no clear image by 31 December 2020": _wait_share(
             by_season.get("fall")
         ),
-        "false alarms that read open in 2020 images": looks.get(
-            "false alarms reading open in 2020"
-        ),
+        "forest standing at the end of 2020 flagged in 2020": later.get("standing forest flagged"),
         "forest loss dated 2021 flagged in 2020": later.get("cut 2021, flagged in 2020"),
         "forest loss dated 2021 flagged in 2020: cells": cut_2021["cells"],
         "forest loss dated 2021 flagged in 2020: first flagged September-November": fall_share,
@@ -160,9 +154,7 @@ def evidence(directory: Path) -> dict[str, Any]:
         sources.update(result["sources"])
     return {
         "buyer": "EU operators and traders screening plots under the EUDR",
-        "watch": results["confirm-watch"]["watch"],
-        "2021 columns": f"two-signal watch at a {REPORT_RATE * 100:g} % rate, set on stable forest "
-        "(sections 4.17 and 4.48)",
+        "watch": results["plot-watch"]["watch"],
         "sites": [site_evidence(name, results) for name in order],
         "result files": [f"{name}.json" for name in RESULT_FILES],
         "sources": {**sources, **LEGAL_SOURCES},
@@ -187,10 +179,12 @@ def _pct(value: float | None) -> str:
 def render_table(rows: list[dict[str, Any]]) -> str:
     """The report's evidence table, one line per site."""
     head = (
-        "| Site | EU risk class | 2020 clearing the watch finds | Forest it flags wrongly "
-        "| Alerts that are real clearing | Found clearing with no clear image by 31 Dec 2020 "
-        "| The same, fall alerts | 2021-dated loss flagged in 2020 (first flagged Sep–Nov) |\n"
-        "|---|---|---|---|---|---|---|---|"
+        "| Site | EU risk class | 2020 clearing the watch finds "
+        "| Alerts that are real clearing | Standing 25-cell plots with a wrong flag "
+        "| Found clearing with no clear image by 31 Dec 2020 | The same, fall alerts "
+        "| Loss dated 2021, flagged in 2020 (first flagged Sep–Nov) "
+        "| All forest standing at the end of 2020, flagged |\n"
+        "|---|---|---|---|---|---|---|---|---|"
     )
     lines = [head]
     for r in rows:
@@ -199,11 +193,12 @@ def render_table(rows: list[dict[str, Any]]) -> str:
         lines.append(
             f"| {where} | {r['EU risk class']} "
             f"| {_pct(r['2020 clearing found'])} "
-            f"| {_pct(r['stable forest flagged'])} "
             f"| {_pct(r['alerts that are 2020 clearing'])} "
+            f"| {_pct(r['standing 25-cell plots with a wrong flag'])} "
             f"| {_pct(r['found clearing with no clear image by 31 December 2020'])} "
             f"| {_pct(r['found fall clearing with no clear image by 31 December 2020'])} "
-            f"| {_pct(r['forest loss dated 2021 flagged in 2020'])} ({_pct(fall)}) |"
+            f"| {_pct(r['forest loss dated 2021 flagged in 2020'])} ({_pct(fall)}) "
+            f"| {_pct(r['forest standing at the end of 2020 flagged in 2020'])} |"
         )
     return "\n".join(lines)
 

@@ -41,6 +41,10 @@ class FilterConfig(BaseModel):
     # empty pass) falls back to the whole valid area as denominator, so a few
     # dozen scored pixels holding one real clearing cannot read as weather.
     guard_min_scored_share: float = Field(default=0.5, ge=0.0, le=1.0)
+    # Suppressed passes in runs up to this long are weather: they leave the
+    # baseline and the persistence count, as if the satellite had missed them.
+    # A longer run is a change of season, which the baseline has to learn.
+    max_weather_run_pairs: int = Field(default=2, ge=0)
     # Morphological closing radius (pixels) applied before clustering. Speckle
     # punches single-pixel holes in thin features, so one road can survive
     # clustering as two "events" — one match and one false positive. 0
@@ -95,7 +99,9 @@ def scene_guard(
     covered.
 
     Returns (guarded candidates, ISO dates of suppressed passes). A genuine
-    disturbance persisting into clean later passes still confirms there.
+    disturbance persisting into clean later passes still confirms there,
+    because the detectors take weather passes out of the baseline and the
+    persistence count (``detectors.set_weather_aside``).
     """
     masked = candidates.where(valid, other=False) if valid is not None else candidates
     counts = masked.sum(("y", "x"))
@@ -107,6 +113,15 @@ def scene_guard(
         str(t)[:10] for t, k in zip(candidates["time"].values, keep.values, strict=True) if not k
     ]
     return candidates.where(keep, other=False), suppressed
+
+
+def weather_passes(suppressed: np.ndarray, max_run: int) -> np.ndarray:
+    """The suppressed passes (boolean, by pass) that sit in runs of at most ``max_run``."""
+    from typing import cast
+
+    labels = cast(tuple[np.ndarray, int], ndimage.label(suppressed))[0].astype(np.int64)
+    lengths = np.bincount(labels)
+    return suppressed & (lengths[labels] <= max_run)
 
 
 def persistence_filter(candidates: xr.DataArray, min_pairs: int) -> xr.DataArray:

@@ -8,8 +8,9 @@ writes, for each plot,
 
 - the area of each Hansen loss year inside the plot, read at the map's own
   30 m resolution;
-- whether the cleaned 2020 radar watch (section 4.19) flagged any of the
-  plot's watched forest, and in which season;
+- whether the 2020 radar watch flagged any of the plot's watched forest, and
+  in which season (``plot_watch``: cut-off set so 1 % of the forest that
+  stood through 2020 is flagged);
 - whether Sentinel-2 had a clear look over a flagged cell between the end of
   that season and 31 December 2020 (``optical_wait``);
 - one of four plain statuses, as named in the pilot report.
@@ -54,7 +55,17 @@ OUTSIDE = "outside the screened tiles"
 STATUSES = (NO_CHANGE, CHANGE, CHECK, RADAR_ONLY, LOSS_NO_RADAR, NO_FOREST, UNREADABLE, OUTSIDE)
 
 SEASONS = ("spring", "summer", "fall")
-LOSS_BANDS = {"2001-2019": (1, 19), "2020": (20, 20), "2021": (21, 21), "2022-2023": (22, 23)}
+LOSS_BANDS = {"2001-2019": (1, 19), "2020": (20, 20), "2021": (21, 21), "2022-2025": (22, 25)}
+AFTER_CUTOFF = ("2021", "2022-2025")  # loss after the EUDR cut-off of 31 December 2020
+# The study tiles' 2020 answer key stays on v1.11, which every published result
+# used. Screening a plot needs the years since, so it reads the newest release.
+LOSS_VERSION = "GFC-2025-v1.13"
+LOSS_SOURCE = {
+    "name": "Global Forest Change 2000-2025 v1.13, loss year (read inside each plot)",
+    "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+    "license": "CC BY 4.0",
+    "url": f"https://storage.googleapis.com/earthenginepartners-hansen/{LOSS_VERSION}",
+}
 HANSEN_PIXEL_DEG = 0.00025  # 1/4000 degree (about 0.9 arcsecond) Hansen grid
 GEOMETRY_TYPES = ("Point", "Polygon", "MultiPolygon")
 
@@ -206,11 +217,11 @@ def covering_window(bounds: tuple[float, float, float, float], transform: Any) -
 
 def hansen_url(site: Site) -> str:
     """The Hansen lossyear tile that holds a study site."""
-    from understory_core.public_coherence import HANSEN_BASE, hansen_tile
+    from understory_core.public_coherence import hansen_tile
 
     west, _, _, north = site.bounds
     tile = hansen_tile(north - 1e-6, west + 1e-6)
-    return f"{HANSEN_BASE}/Hansen_GFC-2023-v1.11_lossyear_{tile}.tif"
+    return f"{LOSS_SOURCE['url']}/Hansen_{LOSS_VERSION}_lossyear_{tile}.tif"
 
 
 def read_loss_years(area: BaseGeometry, src: Any) -> dict[str, float]:
@@ -244,13 +255,16 @@ def cap_to_area(loss: dict[str, float], area_ha: float | None) -> dict[str, floa
     return {band: round(ha * area_ha / total, 2) for band, ha in loss.items()}
 
 
+def loss_after_cutoff(loss: dict[str, float]) -> float:
+    """Hectares of Hansen loss after 31 December 2020."""
+    return sum(loss[band] for band in AFTER_CUTOFF)
+
+
 def classify(season: int, clear_look: bool, loss: dict[str, float]) -> str:
     """The plot's status from its first 2020 alert season (-1 if none) and what followed."""
     if season < 0:
-        if loss.get("2020", 0.0) + loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
-            return LOSS_NO_RADAR
-        return NO_CHANGE
-    if loss.get("2021", 0.0) + loss.get("2022-2023", 0.0) > 0:
+        return LOSS_NO_RADAR if loss["2020"] + loss_after_cutoff(loss) > 0 else NO_CHANGE
+    if loss_after_cutoff(loss) > 0:
         return CHECK
     if not clear_look:
         return RADAR_ONLY
@@ -301,12 +315,12 @@ def sheet(plot: Plot, site: Site | None, facts: dict[str, Any] | None, loss: dic
                 facts["clear look"] if season >= 0 else None
             ),
             "Hansen loss ha": loss,
-            "Hansen loss after 2020": loss["2021"] + loss["2022-2023"] > 0,
+            "Hansen loss after 2020": loss_after_cutoff(loss) > 0,
         }
     )
     if facts["watched forest cells"] == 0:
         # No radar here, so the loss map alone decides whether it needs a look.
-        later = loss["2020"] + loss["2021"] + loss["2022-2023"]
+        later = loss["2020"] + loss_after_cutoff(loss)
         row["status"] = LOSS_NO_RADAR if later > 0 else NO_FOREST
     else:
         row["status"] = classify(season, facts["clear look"], loss)
@@ -315,8 +329,8 @@ def sheet(plot: Plot, site: Site | None, facts: dict[str, Any] | None, loss: dic
 
 def screen(plots: list[Plot], sites: dict[str, Site]) -> list[dict]:
     """Sheets for every plot, reading each study tile once."""
-    from understory_core.confirm_watch import first_flag_season
     from understory_core.optical_wait import months_to_clear
+    from understory_core.plot_watch import first_flags
     from understory_core.s2_cloud import site_cloud
     from understory_core.two_signal_sequential import site_signals
 
@@ -350,7 +364,10 @@ def screen(plots: list[Plot], sites: dict[str, Site]) -> list[dict]:
                 unreadable(members, site, data["status"])
                 continue
             forest = data["forest"]
-            first = np.where(forest, first_flag_season(data["signals"], forest), -1)
+            if not data["stable"].any():
+                unreadable(members, site, "no standing forest to set the radar cut-off on")
+                continue
+            first = first_flags(data["signals"], forest, data["stable"])
             wait = months_to_clear(first, site_cloud(site)["clear"])
             src = rasterio.open(_vsicurl(hansen_url(site)))
         except OSError as error:
@@ -393,8 +410,8 @@ def render_sheets(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
     lines = [
         "# Plot screen",
         "",
-        "Each plot was checked against the 2020 radar watch, the Hansen loss year map and "
-        "Sentinel-2 cloud-free looks. Statuses are a second opinion for a reviewer, not a "
+        "Each plot was checked against the 2020 radar watch, the Hansen loss year map (to 2025) "
+        "and Sentinel-2 cloud-free looks. Statuses are a second opinion for a reviewer, not a "
         "compliance decision.",
         "",
         "| Plot | Status | Hansen loss 2020 ha | Hansen loss after 2020 |",
@@ -447,14 +464,15 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "No change",
         "#2f7d4f",
         (NO_CHANGE,),
-        "No change seen in 2020 and no Hansen loss in 2020 or later.",
+        "The radar saw no change in 2020 and the loss map shows no loss from 2020 to 2025. "
+        "Both miss some clearing, so this lowers the risk but does not prove the plot is clean.",
     ),
     (
         "Loss map only",
         "#3f6f95",
         (NO_FOREST,),
         "The radar does not watch this ground (under 70 % canopy in 2000, cleared before "
-        "2020, or no radar data here). The loss map shows no loss in 2020 or later; rely on "
+        "2020, or no radar data here). The loss map shows no loss from 2020 to 2025; rely on "
         "it and your usual checks.",
     ),
     (
@@ -519,7 +537,7 @@ def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
         step = step_for(r)
         loss = r.get("Hansen loss ha")
         # Red marks the loss behind a check: after 2020, and 2020 too when no radar saw it.
-        red = ("2021", "2022-2023") + (("2020",) if r["status"] == LOSS_NO_RADAR else ())
+        red = AFTER_CUTOFF + (("2020",) if r["status"] == LOSS_NO_RADAR else ())
         shape = "point" if r.get("geometry") == "Point" else e(r.get("area ha")) + " ha"
         cells = (
             f"{e(r.get('flagged cells'))} of {e(r.get('watched forest cells'))}"
@@ -589,9 +607,9 @@ def render_html(rows: list[dict], sources: dict[str, dict[str, str]]) -> str:
 <body>
 <h1>Plot screen</h1>
 <p class="lede">{len(rows)} {"plot" if len(rows) == 1 else "plots"}, checked against the 2020
-Sentinel-1 radar watch, the Hansen loss year map and cloud-free Sentinel-2 images. Plots are
-listed most urgent first. Statuses are a second opinion for a reviewer, not a compliance
-decision. EUDR cut-off: 31 December 2020.</p>
+Sentinel-1 radar watch, the Hansen loss year map (to 2025) and cloud-free Sentinel-2
+images. Plots are listed most urgent first. Statuses are a second opinion for a reviewer, not a
+compliance decision. EUDR cut-off: 31 December 2020.</p>
 <div class="cards">{cards}</div>
 <table>
 <thead><tr><th>Plot</th><th>What to do</th><th>Site</th><th class="num">Size</th>
@@ -690,7 +708,7 @@ def main(argv: list[str] | None = None) -> int:
     study = {name: SITES[name] for name in SITE_INFO}
     plots = read_plots(args.plots)
     rows = screen(plots, study)
-    sources = {**SOURCES, "cloud": SOURCE}
+    sources = {**SOURCES, "plot_loss": LOSS_SOURCE, "cloud": SOURCE}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "plots.json").write_text(
         json.dumps({"plots": rows, "sources": sources}, indent=2) + "\n", encoding="utf-8"

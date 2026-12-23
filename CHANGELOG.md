@@ -7,6 +7,53 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The plot screener finds far more of the 2020 clearing.** It used a radar
+  check that may flag only 1 % of all forest, so it ran out of flags where more was
+  cleared. It now sets its cut-off on forest known to have stood through 2020
+  (`plot_watch`): 28 % → 92 % of 2020 clearing found in Pará, 9 % → 19 % in Petén.
+  Wrong flags go up to 1 % of standing cells. The EUDR pilot table was rebuilt.
+- **The plot screener reads loss through 2025.** It used the loss map's 2023
+  release, so a plot cleared in 2024 or 2025 came back as "no change". The loss
+  band "2022-2023" is now "2022-2025" in every output and in the viewer.
+- **Gate 4 uses the right number of radar samples.** C-band forest fails it at 7
+  of 12 sites, not 10 (whitepaper section 4.35). The fitted decay times in
+  `priors/c-band-gssic-2020/` were rebuilt.
+- **Three result files that had missed a rerun were rebuilt**, and sentences that
+  did not match their own tables were corrected. All listed in
+  `docs/VALIDATION.md`.
+- **The map viewer no longer refuses the right label file.** A benchmark
+  run scores only the labels inside its area and dates, but the viewer
+  counted every label in the file. A label file covering a wider area or
+  period than one run was refused as "not the label collection" even when
+  it was the exact file the run used. The viewer now compares the file's
+  fingerprint (SHA-256) with the one the run recorded, and, when it cannot,
+  compares counts only for the labels the run used.
+- **Fixes from a second review of the viewer and the cut-off guard.** The map
+  opens on the detections, not on every label in a file that may span
+  continents. A download that breaks off names its file. When the browser
+  cannot compute a fingerprint, the label count is still checked against the
+  whole file, so an extra label is caught. On the plot page, a search or
+  filter that changes the selected plot now updates the address, and an
+  address naming a plot the file does not have no longer keeps that name. The
+  cut-off guard reads the code's structure instead of matching text, so it
+  catches the old bug however it is spelled. No result changes.
+- **The plot screen page keeps the all-plots view in its address.** Opening
+  the page used to write the first listed plot into the address, so a
+  reload or a shared link zoomed in on that plot. The address now names a
+  plot only once someone picks one.
+- **Real NISAR files can now get through the pipeline (method 0.1.13).** An
+  independent review found four faults that only real files would have shown.
+  The test files were laid out differently from the ones the NISAR processor
+  (ISCE3) writes, so the tests passed.
+  - Every real pair would have been rejected. The code took the name of the
+    map-resampling method, "biquintic", for a second elevation model.
+  - A stack whose build stopped partway opened as if it were whole.
+  - Of two copies of one pair, the partial or older one could be kept.
+  - The number of looks was never found, so `understory-detect`'s physics
+    detector had nothing to check its measured value against.
+  - A fifth fault is in the detector: rain passes stayed in the baseline and
+    hid clearings. They are now treated as passes the satellite missed.
+
 - **Alert maps flag the stated share of forest.** Maps used to skip
   cells sitting exactly at the cut-off score, so they flagged slightly less
   forest than stated. A fixed random share of those cells is now flagged

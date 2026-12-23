@@ -36,7 +36,7 @@ from understory_core.plot_screener import (
 from understory_core.public_coherence import SITES
 
 PARA = SITES["amazon-para"]  # tile -8..-7 N, -56..-55 E
-NO_LOSS = {"2001-2019": 0.0, "2020": 0.0, "2021": 0.0, "2022-2023": 0.0}
+NO_LOSS = {"2001-2019": 0.0, "2020": 0.0, "2021": 0.0, "2022-2025": 0.0}
 
 
 def _write(tmp_path, features):
@@ -88,7 +88,7 @@ def test_loss_hectares_by_band():
     years = np.array([[0, 5, 20], [21, 22, 23]])
     inside = np.array([[True, True, True], [True, True, False]])
     out = loss_hectares(years, inside, 0.1)
-    assert out == {"2001-2019": 0.1, "2020": 0.1, "2021": 0.1, "2022-2023": 0.1}
+    assert out == {"2001-2019": 0.1, "2020": 0.1, "2021": 0.1, "2022-2025": 0.1}
 
 
 def test_classify_follows_the_pilot_statuses():
@@ -97,7 +97,7 @@ def test_classify_follows_the_pilot_statuses():
     assert classify(-1, False, loss21) == LOSS_NO_RADAR
     assert classify(-1, False, {**NO_LOSS, "2020": 0.3}) == LOSS_NO_RADAR
     assert classify(-1, False, {**NO_LOSS, "2001-2019": 2.0}) == NO_CHANGE
-    assert classify(0, True, {**NO_LOSS, "2022-2023": 1.2}) == CHECK
+    assert classify(0, True, {**NO_LOSS, "2022-2025": 1.2}) == CHECK
     assert classify(2, True, loss21) == CHECK
     assert classify(0, False, NO_LOSS) == RADAR_ONLY
     assert classify(1, True, NO_LOSS) == CHANGE
@@ -200,7 +200,7 @@ def test_covering_window_includes_the_last_row_and_column():
 
 
 def test_loss_is_capped_at_the_plot_area():
-    loss = {"2001-2019": 0.0, "2020": 0.0, "2021": 0.16, "2022-2023": 0.0}
+    loss = {"2001-2019": 0.0, "2020": 0.0, "2021": 0.16, "2022-2025": 0.0}
     assert cap_to_area(loss, 0.02)["2021"] == 0.02
     assert cap_to_area(loss, None) == loss
     assert cap_to_area(loss, 1.0) == loss
@@ -381,13 +381,15 @@ def test_one_tile_failing_to_load_keeps_the_other_plots(monkeypatch):
     import understory_core.two_signal_sequential as two_signal
     from understory_core.plot_screener import UNREADABLE, screen
 
-    forest = np.zeros((1200, 1200), bool)
+    forest = np.ones((1200, 1200), bool)
     monkeypatch.setattr(
-        two_signal, "site_signals", lambda site: {"forest": forest, "signals": None}
+        two_signal,
+        "site_signals",
+        lambda site: {"forest": forest, "stable": forest, "signals": None},
     )
     monkeypatch.setattr(
-        "understory_core.confirm_watch.first_flag_season",
-        lambda signals, forest: np.full(forest.shape, -1),
+        "understory_core.plot_watch.first_flags",
+        lambda signals, forest, stable: np.full(forest.shape, -1),
     )
 
     def no_cloud(site):
@@ -401,6 +403,30 @@ def test_one_tile_failing_to_load_keeps_the_other_plots(monkeypatch):
     assert by_id["a"]["status"] == UNREADABLE and "cloud record" in by_id["a"]["reason"]
     assert by_id["far"]["status"] == OUTSIDE
     assert screener.UNREADABLE == UNREADABLE
+
+
+def test_a_tile_with_no_standing_forest_cannot_set_a_cutoff(monkeypatch):
+    import understory_core.two_signal_sequential as two_signal
+    from understory_core.plot_screener import UNREADABLE, screen
+
+    nothing = np.zeros((1200, 1200), bool)
+    monkeypatch.setattr(
+        two_signal,
+        "site_signals",
+        lambda site: {"forest": nothing, "stable": nothing, "signals": None},
+    )
+    rows = screen([Plot("a", Point(-55.5, -7.5))], {PARA.name: PARA})
+    assert rows[0]["status"] == UNREADABLE and "no standing forest" in rows[0]["reason"]
+
+
+def test_loss_years_come_from_the_newest_release():
+    from understory_core.plot_screener import LOSS_BANDS, hansen_url
+
+    assert hansen_url(PARA).endswith("GFC-2025-v1.13/Hansen_GFC-2025-v1.13_lossyear_00N_060W.tif")
+    assert loss_hectares(np.array([[24, 25]]), np.ones((1, 2), bool), 0.1)["2022-2025"] == 0.2
+    # Every loss year in the release falls in exactly one band.
+    years = [y for lo, hi in LOSS_BANDS.values() for y in range(lo, hi + 1)]
+    assert years == list(range(1, 26))
 
 
 def test_a_tile_whose_signals_fail_to_load_marks_only_its_plots(monkeypatch):

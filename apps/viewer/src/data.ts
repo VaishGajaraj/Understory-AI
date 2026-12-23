@@ -24,6 +24,7 @@ import type {
   KillCriteriaVerdict,
   KillCriterion,
   KillCriterionStatus,
+  LabelScope,
   LocationPrecision,
   MatchingTolerances,
   RecallByAreaBin,
@@ -127,9 +128,10 @@ export async function loadBenchmark(
   )
   assertSameRun(report, alerts, sources.report, alertsUrl)
 
-  const labelsJson = (await fetchJson(sources.labels, fetcher)).json
-  const labels = parseLabels(labelsJson, sources.labels)
-  const labelCheck = crossCheckLabels(report, labels, sources.report, sources.labels)
+  const labelsFile = await fetchJson(sources.labels, fetcher)
+  const labels = parseLabels(labelsFile.json, sources.labels)
+  const labelsSha256 = report.labelsSha256 === null ? null : await sha256Hex(labelsFile.bytes)
+  const labelCheck = crossCheckLabels(report, labels, sources.report, sources.labels, labelsSha256)
 
   let aoi: Geometry | null = null
   if (sources.aoi) {
@@ -155,6 +157,8 @@ export async function loadBenchmark(
 
 interface FetchedJson {
   json: unknown
+  /** The file exactly as served, for checking it against a recorded hash. */
+  bytes: Uint8Array<ArrayBuffer>
   lastModified: string | null
 }
 
@@ -173,11 +177,32 @@ async function fetchJson(url: string, fetcher: Fetcher): Promise<FetchedJson> {
       ].join(' '),
     )
   }
+  let bytes: Uint8Array<ArrayBuffer>
   try {
-    return { json: await response.json(), lastModified: response.headers.get('last-modified') }
+    bytes = new Uint8Array(await response.arrayBuffer())
+  } catch (cause) {
+    throw new DataError(`${url}: the download broke off (${String(cause)})`)
+  }
+  try {
+    return {
+      json: JSON.parse(new TextDecoder().decode(bytes)),
+      bytes,
+      lastModified: response.headers.get('last-modified'),
+    }
   } catch (cause) {
     throw new DataError(`${url}: not valid JSON (${String(cause)})`)
   }
+}
+
+/**
+ * The SHA-256 of `bytes` as lower-case hex, or null where the browser offers no
+ * digest (Web Crypto is only exposed on https pages and localhost).
+ */
+export async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string | null> {
+  const subtle = globalThis.crypto?.subtle
+  if (!subtle) return null
+  const digest = new Uint8Array(await subtle.digest('SHA-256', bytes))
+  return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
 export function siblingPath(path: string, filename: string): string {
@@ -207,6 +232,8 @@ export function parseReport(json: unknown, source: string): BenchmarkReport {
   return {
     generatedAt: run.generatedAt,
     reportSchemaVersion: run.schemaVersion,
+    labelsSha256: run.labelsSha256,
+    labelsInScope: run.labelsInScope,
     benchmark: str(root, 'benchmark', source),
     detector: str(root, 'detector', source),
     detectorVersion: str(root, 'detector_version', source),
@@ -237,11 +264,10 @@ export function parseReport(json: unknown, source: string): BenchmarkReport {
  * existed have neither field; that is shown as "not recorded", never guessed.
  * A block that is present must carry a schema version this viewer reads.
  */
-function parseRun(
-  json: unknown,
-  source: string,
-): { generatedAt: string | null; schemaVersion: string | null } {
-  if (json === undefined || json === null) return { generatedAt: null, schemaVersion: null }
+function parseRun(json: unknown, source: string): RunBlock {
+  if (json === undefined || json === null) {
+    return { generatedAt: null, schemaVersion: null, labelsSha256: null, labelsInScope: null }
+  }
   const run = asObject(json, source, 'run')
   const schemaVersion = str(run, 'report_schema_version', source, 'run')
   if (!SUPPORTED_REPORT_SCHEMA_VERSIONS.includes(schemaVersion)) {
@@ -259,7 +285,44 @@ function parseRun(
       `${source}: run.generated_at is "${generatedAt}", not an ISO timestamp with a time zone`,
     )
   }
-  return { generatedAt, schemaVersion }
+  const hashes: Json =
+    run.input_sha256 === undefined || run.input_sha256 === null
+      ? {}
+      : asObject(run.input_sha256, source, 'run.input_sha256')
+  const labelsSha256 = optionalStr(hashes.labels, source, 'run.input_sha256.labels') ?? null
+  if (labelsSha256 !== null && !/^[0-9a-f]{64}$/.test(labelsSha256)) {
+    throw new DataError(`${source}: run.input_sha256.labels is not a SHA-256 hex digest`)
+  }
+  return {
+    generatedAt,
+    schemaVersion,
+    labelsSha256,
+    labelsInScope: parseLabelScope(run.labels_in_scope, source),
+  }
+}
+
+interface RunBlock {
+  generatedAt: string | null
+  schemaVersion: string | null
+  labelsSha256: string | null
+  labelsInScope: LabelScope | null
+}
+
+function parseLabelScope(json: unknown, source: string): LabelScope | null {
+  if (json === undefined || json === null) return null
+  const at = 'run.labels_in_scope'
+  const scope = asObject(json, source, at)
+  const out = {
+    inFile: num(scope, 'in_file', source, at),
+    outsideArea: num(scope, 'outside_area', source, at),
+    outsideDates: num(scope, 'outside_dates', source, at),
+    inScope: num(scope, 'in_scope', source, at),
+    confirmedInScope: num(scope, 'confirmed_in_scope', source, at),
+  }
+  if (out.inFile !== out.inScope + out.outsideArea + out.outsideDates) {
+    throw new DataError(`${source}: ${at} does not add up (in_file must equal the other three)`)
+  }
+  return out
 }
 
 function parseTolerances(json: unknown, source: string): MatchingTolerances {
@@ -513,25 +576,67 @@ export interface LabelCrossCheck {
 /**
  * Cross-check the label collection against the report.
  *
- * The report carries no identifier for the collection it scored:
- * `labels_version` is `understory_labels.__version__` — the version of the
- * package that ran (cli.run_benchmark) — not a fingerprint of the events, and
- * the collection file carries no counterpart to compare it with. So the check
- * is over the three facts the harness derived from the collection and wrote
- * down: `n_events` (scoring.score counts confirmed labels),
- * `n_events_with_optical_record` (of those, the ones with an optical date) and
- * which `recall_by_area_ha` bins exist (the harness omits empty bins). A
- * collection disagreeing on any of them cannot be the one that was scored.
+ * The strongest check is the file itself: newer reports record the SHA-256 of
+ * the label file the run read (`run.input_sha256.labels`). When the browser
+ * can hash the loaded file, the two must match, and that settles it.
  *
- * The converse does not hold, which is what `limits` says out loud: a
- * different collection with the same counts passes this check.
+ * Without a hash the check falls back to counts the harness wrote down:
+ * `n_events` (confirmed labels scored), `n_events_with_optical_record` (of
+ * those, the ones with an optical date) and which `recall_by_area_ha` bins
+ * exist (the harness omits empty bins). A collection disagreeing on any of them
+ * cannot be the one that was scored. The converse does not hold, which is what
+ * `limits` says out loud: a different collection with the same counts passes.
+ *
+ * The run scores only labels its area and dates could match
+ * (cli.labels_in_scope) and records how many it dropped. A file with dropped
+ * labels holds more labels than the report counts, so the counts are only
+ * compared exactly when the run dropped none. Otherwise the file must hold at
+ * least what the report counts, and exactly the total the run read.
  */
 export function crossCheckLabels(
   report: BenchmarkReport,
   labels: DisturbanceEvent[],
   reportSource: string,
   labelsSource: string,
+  labelsSha256: string | null = null,
 ): LabelCrossCheck {
+  const scope = report.labelsInScope
+  const dropped = scope === null ? 0 : scope.inFile - scope.inScope
+  const droppedNote =
+    dropped === 0
+      ? []
+      : [
+          `the run left out ${dropped} label(s) outside its area or dates (${scope?.outsideArea} by area, ${scope?.outsideDates} by date)`,
+        ]
+  const refuse = (disagreements: string[], fix: string) =>
+    new DataError(
+      [
+        `${labelsSource} is not the label collection ${reportSource} was scored against:`,
+        `${disagreements.join('; ')}.`,
+        'Every metric in the report was computed against a different label set, so the two tabs',
+        `would contradict each other. ${fix}`,
+      ].join(' '),
+    )
+  const fix = 'Pass ?labels= the collection the run used, or re-run the benchmark against this one.'
+
+  if (report.labelsSha256 !== null && labelsSha256 !== null) {
+    if (labelsSha256 !== report.labelsSha256) {
+      // Different bytes, not necessarily different labels: a re-saved file or a
+      // fixed typo changes the hash too, so do not claim every metric is off.
+      throw new DataError(
+        [
+          `${labelsSource} has changed since ${reportSource} was written, or is another file:`,
+          'its SHA-256 differs from the one the run recorded for its label file.',
+          `The report may not describe these labels. ${fix}`,
+        ].join(' '),
+      )
+    }
+    return {
+      agreed: ['the exact file the run read (its SHA-256 matches)', ...droppedNote],
+      limits: '',
+    }
+  }
+
   const confirmed = labels.filter((label) => label.status === 'confirmed')
   const withOptical = confirmed.filter((label) => label.opticalAlertDate !== undefined)
   const bins = AREA_BIN_EDGES.filter(([, lo, hi]) =>
@@ -541,30 +646,53 @@ export function crossCheckLabels(
   ).map(([name]) => name)
   const reportedBins = report.recallByAreaHa.map((entry) => entry.bin)
 
-  const disagreements = [
-    report.nEvents === confirmed.length
+  const total =
+    scope === null || scope.inFile === labels.length
       ? null
-      : `the report scored ${report.nEvents} confirmed event(s), this collection has ${confirmed.length}`,
-    report.nEventsWithOpticalRecord === withOptical.length
-      ? null
-      : `the report scored ${report.nEventsWithOpticalRecord} confirmed event(s) with an optical alert date, this collection has ${withOptical.length}`,
-    sameSet(reportedBins, bins)
-      ? null
-      : `the report has recall for area bin(s) [${reportedBins.join(', ')}], this collection populates [${bins.join(', ')}]`,
-  ].filter((line): line is string => line !== null)
+      : `the run read ${scope.inFile} label(s) from its file, this collection has ${labels.length}`
+  const missingBins = reportedBins.filter((bin) => !bins.includes(bin))
+  const disagreements =
+    dropped === 0
+      ? [
+          total,
+          report.nEvents === confirmed.length
+            ? null
+            : `the report scored ${report.nEvents} confirmed event(s), this collection has ${confirmed.length}`,
+          report.nEventsWithOpticalRecord === withOptical.length
+            ? null
+            : `the report scored ${report.nEventsWithOpticalRecord} confirmed event(s) with an optical alert date, this collection has ${withOptical.length}`,
+          sameSet(reportedBins, bins)
+            ? null
+            : `the report has recall for area bin(s) [${reportedBins.join(', ')}], this collection populates [${bins.join(', ')}]`,
+        ]
+      : [
+          total,
+          confirmed.length >= report.nEvents
+            ? null
+            : `the report scored ${report.nEvents} confirmed event(s), this collection has only ${confirmed.length}`,
+          withOptical.length >= report.nEventsWithOpticalRecord
+            ? null
+            : `the report scored ${report.nEventsWithOpticalRecord} confirmed event(s) with an optical alert date, this collection has only ${withOptical.length}`,
+          missingBins.length === 0
+            ? null
+            : `the report has recall for area bin(s) [${missingBins.join(', ')}], which this collection does not populate`,
+        ]
+  const found = disagreements.filter((line): line is string => line !== null)
+  if (found.length > 0) throw refuse(found, fix)
 
-  if (disagreements.length > 0) {
-    throw new DataError(
-      [
-        `${labelsSource} is not the label collection ${reportSource} was scored against:`,
-        `${disagreements.join('; ')}.`,
-        'Every metric in the report was computed against a different label set, so the two tabs',
-        'would contradict each other. Pass ?labels= the collection the run used, or re-run the',
-        'benchmark against this one.',
+  const hashNote =
+    report.labelsSha256 === null
+      ? 'the report records no fingerprint of the label file it scored'
+      : 'this browser could not hash the file to compare with the fingerprint the run recorded'
+  if (dropped > 0) {
+    return {
+      agreed: [`${labels.length} label(s) in the file`, ...droppedNote],
+      limits: [
+        `Counts only: ${hashNote}, and the run's dropped labels mean the per-event counts`,
+        'cannot be compared, so a different file with the same total would pass.',
       ].join(' '),
-    )
+    }
   }
-
   return {
     agreed: [
       `${confirmed.length} confirmed event(s)`,
@@ -572,7 +700,7 @@ export function crossCheckLabels(
       bins.length ? `area bins ${bins.join(', ')}` : 'no event carries an area',
     ],
     limits: [
-      'Counts only: the report records no identifier for the label collection it scored',
+      `Counts only: ${hashNote}`,
       `(labels_version ${report.labelsVersion} is the understory-labels package version, not a`,
       'fingerprint of these events), so a different collection with the same counts would pass.',
     ].join(' '),

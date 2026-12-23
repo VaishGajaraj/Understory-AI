@@ -12,7 +12,7 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { DataError } from './data'
 import { type Raw, html } from './dom'
 
-export const LOSS_BANDS = ['2001-2019', '2020', '2021', '2022-2023'] as const
+export const LOSS_BANDS = ['2001-2019', '2020', '2021', '2022-2025'] as const
 export type LossBand = (typeof LOSS_BANDS)[number]
 
 /** The screener's statuses in the viewer's own urgency order (not the screener's), most urgent first. */
@@ -295,9 +295,9 @@ export function nextStep(status: ScreenStatus): string {
     case 'change':
       return 'Radar saw change in 2020 and a clear image exists. Check the 2020 image before deciding.'
     case 'clear':
-      return 'No change seen in 2020 and no Hansen loss in 2020 or later.'
+      return 'The radar saw no change in 2020 and the loss map shows no loss from 2020 to 2025. Both miss some clearing, so this lowers the risk but does not prove the plot is clean.'
     case 'mapOnly':
-      return 'The radar does not watch this ground (under 70 % canopy in 2000, cleared before 2020, or no radar data here). The loss map shows no loss in 2020 or later; rely on it and your usual checks.'
+      return 'The radar does not watch this ground (under 70 % canopy in 2000, cleared before 2020, or no radar data here). The loss map shows no loss from 2020 to 2025; rely on it and your usual checks.'
     default:
       return 'This plot was not screened. Use your usual checks.'
   }
@@ -320,7 +320,7 @@ export function stepFor(plot: ScreenedPlot): string {
  * the screener's own report marks it).
  */
 export function flagsBand(plot: ScreenedPlot, band: LossBand): boolean {
-  if (band === '2021' || band === '2022-2023') return true
+  if (band === '2021' || band === '2022-2025') return true
   return band === '2020' && plot.status === 'Hansen loss in 2020 or later, no radar change: check'
 }
 

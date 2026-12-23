@@ -20,19 +20,19 @@
     {
       "site": "amazon-para",
       "west": {
-        "coherence": 0.8861,
+        "coherence": 0.8871,
         "vh-drop": 0.8851,
         "tau": 0.8931,
         "coherence+vh-drop": 0.9315,
-        "coherence+tau": 0.9036,
+        "coherence+tau": 0.9045,
         "vh-drop+tau": 0.9433,
         "coherence+vh-drop+tau": 0.9453
       },
       "east": {
-        "coherence": 0.7531,
+        "coherence": 0.7532,
         "vh-drop": 0.8805,
-        "tau": 0.8799,
-        "coherence+vh-drop": 0.8755,
+        "tau": 0.88,
+        "coherence+vh-drop": 0.8764,
         "coherence+tau": 0.8678,
         "vh-drop+tau": 0.9194,
         "coherence+vh-drop+tau": 0.9156
@@ -40,11 +40,11 @@
       "chosen on west, scored on east": {
         "chosen": "coherence+vh-drop+tau",
         "best here": "vh-drop+tau",
-        "recall, two-signal watch": 0.8755,
+        "recall, two-signal watch": 0.8764,
         "recall, all three": 0.9156,
         "recall, chosen": 0.9156,
         "recall, best here": 0.9194,
-        "chosen minus two-signal": 0.0401,
+        "chosen minus two-signal": 0.0392,
         "chosen minus all three": 0.0
       },
       "chosen on east, scored on west": {
@@ -61,59 +61,59 @@
     {
       "site": "oregon-coast-range",
       "west": {
-        "coherence": 0.7047,
+        "coherence": 0.731,
         "vh-drop": 0.3347,
-        "tau": 0.6926,
+        "tau": 0.6928,
         "coherence+vh-drop": 0.6547,
         "coherence+tau": 0.694,
         "vh-drop+tau": 0.6758,
-        "coherence+vh-drop+tau": 0.6691
+        "coherence+vh-drop+tau": 0.6692
       },
       "east": {
-        "coherence": 0.6214,
+        "coherence": 0.6227,
         "vh-drop": 0.3951,
         "tau": 0.6634,
-        "coherence+vh-drop": 0.5791,
-        "coherence+tau": 0.6449,
+        "coherence+vh-drop": 0.588,
+        "coherence+tau": 0.6452,
         "vh-drop+tau": 0.6792,
         "coherence+vh-drop+tau": 0.6654
       },
       "chosen on west, scored on east": {
         "chosen": "coherence",
         "best here": "vh-drop+tau",
-        "recall, two-signal watch": 0.5791,
+        "recall, two-signal watch": 0.588,
         "recall, all three": 0.6654,
-        "recall, chosen": 0.6214,
+        "recall, chosen": 0.6227,
         "recall, best here": 0.6792,
-        "chosen minus two-signal": 0.0423,
-        "chosen minus all three": -0.044
+        "chosen minus two-signal": 0.0347,
+        "chosen minus all three": -0.0427
       },
       "chosen on east, scored on west": {
         "chosen": "vh-drop+tau",
         "best here": "coherence",
         "recall, two-signal watch": 0.6547,
-        "recall, all three": 0.6691,
+        "recall, all three": 0.6692,
         "recall, chosen": 0.6758,
-        "recall, best here": 0.7047,
+        "recall, best here": 0.731,
         "chosen minus two-signal": 0.0211,
-        "chosen minus all three": 0.0067
+        "chosen minus all three": 0.0066
       }
     },
     {
       "site": "eastern-woodland",
       "west": {
-        "coherence": 0.6439,
+        "coherence": 0.6453,
         "vh-drop": 0.5741,
-        "tau": 0.6521,
-        "coherence+vh-drop": 0.692,
+        "tau": 0.6523,
+        "coherence+vh-drop": 0.6968,
         "coherence+tau": 0.648,
         "vh-drop+tau": 0.7377,
         "coherence+vh-drop+tau": 0.7325
       },
       "east": {
-        "coherence": 0.7293,
+        "coherence": 0.7317,
         "vh-drop": 0.5737,
-        "tau": 0.7189,
+        "tau": 0.7191,
         "coherence+vh-drop": 0.6989,
         "coherence+tau": 0.721,
         "vh-drop+tau": 0.7672,
@@ -132,31 +132,31 @@
       "chosen on east, scored on west": {
         "chosen": "vh-drop+tau",
         "best here": "vh-drop+tau",
-        "recall, two-signal watch": 0.692,
+        "recall, two-signal watch": 0.6968,
         "recall, all three": 0.7325,
         "recall, chosen": 0.7377,
         "recall, best here": 0.7377,
-        "chosen minus two-signal": 0.0457,
+        "chosen minus two-signal": 0.0409,
         "chosen minus all three": 0.0052
       }
     },
     {
       "site": "sumatra-riau",
       "west": {
-        "coherence": 0.5111,
+        "coherence": 0.5124,
         "vh-drop": 0.3111,
         "tau": 0.6914,
         "coherence+vh-drop": 0.3552,
         "coherence+tau": 0.6747,
-        "vh-drop+tau": 0.6327,
+        "vh-drop+tau": 0.6328,
         "coherence+vh-drop+tau": 0.6252
       },
       "east": {
-        "coherence": 0.6912,
+        "coherence": 0.6927,
         "vh-drop": 0.4815,
         "tau": 0.7461,
         "coherence+vh-drop": 0.5966,
-        "coherence+tau": 0.7351,
+        "coherence+tau": 0.7353,
         "vh-drop+tau": 0.753,
         "coherence+vh-drop+tau": 0.749
       },
@@ -175,40 +175,40 @@
         "best here": "tau",
         "recall, two-signal watch": 0.3552,
         "recall, all three": 0.6252,
-        "recall, chosen": 0.6327,
+        "recall, chosen": 0.6328,
         "recall, best here": 0.6914,
-        "chosen minus two-signal": 0.2775,
-        "chosen minus all three": 0.0075
+        "chosen minus two-signal": 0.2776,
+        "chosen minus all three": 0.0076
       }
     },
     {
       "site": "central-kalimantan",
       "west": {
-        "coherence": 0.3088,
+        "coherence": 0.3221,
         "vh-drop": 0.4002,
-        "tau": 0.3025,
+        "tau": 0.3026,
         "coherence+vh-drop": 0.425,
         "coherence+tau": 0.3002,
         "vh-drop+tau": 0.437,
         "coherence+vh-drop+tau": 0.437
       },
       "east": {
-        "coherence": 0.6562,
+        "coherence": 0.6637,
         "vh-drop": 0.4992,
         "tau": 0.6344,
-        "coherence+vh-drop": 0.6439,
-        "coherence+tau": 0.6493,
+        "coherence+vh-drop": 0.6445,
+        "coherence+tau": 0.6503,
         "vh-drop+tau": 0.6427,
         "coherence+vh-drop+tau": 0.6478
       },
       "chosen on west, scored on east": {
         "chosen": "vh-drop+tau",
         "best here": "coherence",
-        "recall, two-signal watch": 0.6439,
+        "recall, two-signal watch": 0.6445,
         "recall, all three": 0.6478,
         "recall, chosen": 0.6427,
-        "recall, best here": 0.6562,
-        "chosen minus two-signal": -0.0012,
+        "recall, best here": 0.6637,
+        "chosen minus two-signal": -0.0018,
         "chosen minus all three": -0.0051
       },
       "chosen on east, scored on west": {
@@ -216,25 +216,25 @@
         "best here": "vh-drop+tau",
         "recall, two-signal watch": 0.425,
         "recall, all three": 0.437,
-        "recall, chosen": 0.3088,
+        "recall, chosen": 0.3221,
         "recall, best here": 0.437,
-        "chosen minus two-signal": -0.1162,
-        "chosen minus all three": -0.1282
+        "chosen minus two-signal": -0.1029,
+        "chosen minus all three": -0.1149
       }
     },
     {
       "site": "congo-basin",
       "west": {
-        "coherence": 0.1814,
+        "coherence": 0.1932,
         "vh-drop": 0.6519,
         "tau": 0.1456,
-        "coherence+vh-drop": 0.6435,
+        "coherence+vh-drop": 0.6553,
         "coherence+tau": 0.1857,
         "vh-drop+tau": 0.6266,
         "coherence+vh-drop+tau": 0.6435
       },
       "east": {
-        "coherence": 0.2388,
+        "coherence": 0.243,
         "vh-drop": 0.561,
         "tau": 0.1981,
         "coherence+vh-drop": 0.5985,
@@ -243,54 +243,54 @@
         "coherence+vh-drop+tau": 0.5776
       },
       "chosen on west, scored on east": {
-        "chosen": "vh-drop",
+        "chosen": "coherence+vh-drop",
         "best here": "coherence+vh-drop",
         "recall, two-signal watch": 0.5985,
         "recall, all three": 0.5776,
-        "recall, chosen": 0.561,
+        "recall, chosen": 0.5985,
         "recall, best here": 0.5985,
-        "chosen minus two-signal": -0.0375,
-        "chosen minus all three": -0.0166
+        "chosen minus two-signal": 0.0,
+        "chosen minus all three": 0.0209
       },
       "chosen on east, scored on west": {
         "chosen": "coherence+vh-drop",
-        "best here": "vh-drop",
-        "recall, two-signal watch": 0.6435,
+        "best here": "coherence+vh-drop",
+        "recall, two-signal watch": 0.6553,
         "recall, all three": 0.6435,
-        "recall, chosen": 0.6435,
-        "recall, best here": 0.6519,
+        "recall, chosen": 0.6553,
+        "recall, best here": 0.6553,
         "chosen minus two-signal": 0.0,
-        "chosen minus all three": 0.0
+        "chosen minus all three": 0.0118
       }
     },
     {
       "site": "bolivia-chiquitania",
       "west": {
-        "coherence": 0.1562,
+        "coherence": 0.1632,
         "vh-drop": 0.8173,
         "tau": 0.1077,
         "coherence+vh-drop": 0.7847,
-        "coherence+tau": 0.152,
+        "coherence+tau": 0.1522,
         "vh-drop+tau": 0.7796,
         "coherence+vh-drop+tau": 0.775
       },
       "east": {
-        "coherence": 0.667,
+        "coherence": 0.6703,
         "vh-drop": 0.8383,
         "tau": 0.5309,
-        "coherence+vh-drop": 0.8554,
-        "coherence+tau": 0.6582,
+        "coherence+vh-drop": 0.8557,
+        "coherence+tau": 0.6585,
         "vh-drop+tau": 0.848,
         "coherence+vh-drop+tau": 0.8322
       },
       "chosen on west, scored on east": {
         "chosen": "vh-drop",
         "best here": "coherence+vh-drop",
-        "recall, two-signal watch": 0.8554,
+        "recall, two-signal watch": 0.8557,
         "recall, all three": 0.8322,
         "recall, chosen": 0.8383,
-        "recall, best here": 0.8554,
-        "chosen minus two-signal": -0.0171,
+        "recall, best here": 0.8557,
+        "chosen minus two-signal": -0.0174,
         "chosen minus all three": 0.0061
       },
       "chosen on east, scored on west": {
@@ -307,32 +307,32 @@
     {
       "site": "alberta-boreal",
       "west": {
-        "coherence": 0.7641,
+        "coherence": 0.7811,
         "vh-drop": 0.4811,
         "tau": 0.5002,
         "coherence+vh-drop": 0.8163,
-        "coherence+tau": 0.7214,
-        "vh-drop+tau": 0.6551,
+        "coherence+tau": 0.7232,
+        "vh-drop+tau": 0.6552,
         "coherence+vh-drop+tau": 0.7937
       },
       "east": {
-        "coherence": 0.6604,
+        "coherence": 0.6748,
         "vh-drop": 0.4867,
         "tau": 0.4901,
-        "coherence+vh-drop": 0.7353,
+        "coherence+vh-drop": 0.7357,
         "coherence+tau": 0.6283,
-        "vh-drop+tau": 0.634,
+        "vh-drop+tau": 0.6341,
         "coherence+vh-drop+tau": 0.7168
       },
       "chosen on west, scored on east": {
         "chosen": "coherence+vh-drop",
         "best here": "coherence+vh-drop",
-        "recall, two-signal watch": 0.7353,
+        "recall, two-signal watch": 0.7357,
         "recall, all three": 0.7168,
-        "recall, chosen": 0.7353,
-        "recall, best here": 0.7353,
+        "recall, chosen": 0.7357,
+        "recall, best here": 0.7357,
         "chosen minus two-signal": 0.0,
-        "chosen minus all three": 0.0185
+        "chosen minus all three": 0.0189
       },
       "chosen on east, scored on west": {
         "chosen": "coherence+vh-drop",
@@ -348,12 +348,12 @@
     {
       "site": "sweden-boreal",
       "west": {
-        "coherence": 0.425,
+        "coherence": 0.4549,
         "vh-drop": 0.3007,
         "tau": 0.4401,
         "coherence+vh-drop": 0.4281,
-        "coherence+tau": 0.4391,
-        "vh-drop+tau": 0.4548,
+        "coherence+tau": 0.4392,
+        "vh-drop+tau": 0.4549,
         "coherence+vh-drop+tau": 0.4609
       },
       "east": {
@@ -361,18 +361,18 @@
         "vh-drop": 0.2893,
         "tau": 0.3761,
         "coherence+vh-drop": 0.3965,
-        "coherence+tau": 0.3832,
-        "vh-drop+tau": 0.398,
-        "coherence+vh-drop+tau": 0.3971
+        "coherence+tau": 0.3884,
+        "vh-drop+tau": 0.3982,
+        "coherence+vh-drop+tau": 0.3979
       },
       "chosen on west, scored on east": {
         "chosen": "coherence+vh-drop+tau",
         "best here": "coherence",
         "recall, two-signal watch": 0.3965,
-        "recall, all three": 0.3971,
-        "recall, chosen": 0.3971,
+        "recall, all three": 0.3979,
+        "recall, chosen": 0.3979,
         "recall, best here": 0.4332,
-        "chosen minus two-signal": 0.0006,
+        "chosen minus two-signal": 0.0014,
         "chosen minus all three": 0.0
       },
       "chosen on east, scored on west": {
@@ -380,25 +380,25 @@
         "best here": "coherence+vh-drop+tau",
         "recall, two-signal watch": 0.4281,
         "recall, all three": 0.4609,
-        "recall, chosen": 0.425,
+        "recall, chosen": 0.4549,
         "recall, best here": 0.4609,
-        "chosen minus two-signal": -0.0031,
-        "chosen minus all three": -0.0359
+        "chosen minus two-signal": 0.0268,
+        "chosen minus all three": -0.006
       }
     },
     {
       "site": "georgia-pine",
       "west": {
-        "coherence": 0.3367,
+        "coherence": 0.3493,
         "vh-drop": 0.2252,
         "tau": 0.353,
-        "coherence+vh-drop": 0.37,
-        "coherence+tau": 0.3554,
+        "coherence+vh-drop": 0.3838,
+        "coherence+tau": 0.3569,
         "vh-drop+tau": 0.4096,
         "coherence+vh-drop+tau": 0.416
       },
       "east": {
-        "coherence": 0.4583,
+        "coherence": 0.4713,
         "vh-drop": 0.1552,
         "tau": 0.4511,
         "coherence+vh-drop": 0.4166,
@@ -408,38 +408,38 @@
       },
       "chosen on west, scored on east": {
         "chosen": "coherence+vh-drop+tau",
-        "best here": "coherence+tau",
+        "best here": "coherence",
         "recall, two-signal watch": 0.4166,
         "recall, all three": 0.4496,
         "recall, chosen": 0.4496,
-        "recall, best here": 0.4589,
+        "recall, best here": 0.4713,
         "chosen minus two-signal": 0.033,
         "chosen minus all three": 0.0
       },
       "chosen on east, scored on west": {
-        "chosen": "coherence+tau",
+        "chosen": "coherence",
         "best here": "coherence+vh-drop+tau",
-        "recall, two-signal watch": 0.37,
+        "recall, two-signal watch": 0.3838,
         "recall, all three": 0.416,
-        "recall, chosen": 0.3554,
+        "recall, chosen": 0.3493,
         "recall, best here": 0.416,
-        "chosen minus two-signal": -0.0146,
-        "chosen minus all three": -0.0606
+        "chosen minus two-signal": -0.0345,
+        "chosen minus all three": -0.0667
       }
     },
     {
       "site": "honduras-moskitia",
       "west": {
-        "coherence": 0.1244,
+        "coherence": 0.1328,
         "vh-drop": 0.2531,
         "tau": 0.1218,
-        "coherence+vh-drop": 0.225,
+        "coherence+vh-drop": 0.228,
         "coherence+tau": 0.1276,
         "vh-drop+tau": 0.2276,
-        "coherence+vh-drop+tau": 0.2179
+        "coherence+vh-drop+tau": 0.2196
       },
       "east": {
-        "coherence": 0.4574,
+        "coherence": 0.4577,
         "vh-drop": 0.5198,
         "tau": 0.4349,
         "coherence+vh-drop": 0.6135,
@@ -460,31 +460,31 @@
       "chosen on east, scored on west": {
         "chosen": "coherence+vh-drop",
         "best here": "vh-drop",
-        "recall, two-signal watch": 0.225,
-        "recall, all three": 0.2179,
-        "recall, chosen": 0.225,
+        "recall, two-signal watch": 0.228,
+        "recall, all three": 0.2196,
+        "recall, chosen": 0.228,
         "recall, best here": 0.2531,
         "chosen minus two-signal": 0.0,
-        "chosen minus all three": 0.0071
+        "chosen minus all three": 0.0084
       }
     },
     {
       "site": "guatemala-peten",
       "west": {
-        "coherence": 0.0568,
+        "coherence": 0.0591,
         "vh-drop": 0.2026,
         "tau": 0.0522,
-        "coherence+vh-drop": 0.1532,
+        "coherence+vh-drop": 0.1534,
         "coherence+tau": 0.0586,
         "vh-drop+tau": 0.147,
-        "coherence+vh-drop+tau": 0.1341
+        "coherence+vh-drop+tau": 0.1342
       },
       "east": {
-        "coherence": 0.1205,
+        "coherence": 0.1225,
         "vh-drop": 0.2867,
         "tau": 0.0783,
         "coherence+vh-drop": 0.2541,
-        "coherence+tau": 0.1058,
+        "coherence+tau": 0.107,
         "vh-drop+tau": 0.2168,
         "coherence+vh-drop+tau": 0.2064
       },
@@ -501,12 +501,12 @@
       "chosen on east, scored on west": {
         "chosen": "vh-drop",
         "best here": "vh-drop",
-        "recall, two-signal watch": 0.1532,
-        "recall, all three": 0.1341,
+        "recall, two-signal watch": 0.1534,
+        "recall, all three": 0.1342,
         "recall, chosen": 0.2026,
         "recall, best here": 0.2026,
-        "chosen minus two-signal": 0.0494,
-        "chosen minus all three": 0.0685
+        "chosen minus two-signal": 0.0492,
+        "chosen minus all three": 0.0684
       }
     }
   ],

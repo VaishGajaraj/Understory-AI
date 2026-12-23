@@ -10,7 +10,7 @@ than the forest it keeps does.
 
 For each site it drops the same 3 % as section 4.53, runs the section
 4.19 watch on all forest, and gives the share of dropped and of kept
-forest cells within two cells (about 80 m) of a flag, and their ratio.
+forest cells within two cells (about 180 m) of a flag, and their ratio.
 The labelled answer it should predict, how much richer in 2020
 clearings the dropped cells are than the forest as a whole, is given
 beside it for comparison and is not used to compute the warning.

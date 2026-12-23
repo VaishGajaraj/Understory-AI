@@ -281,6 +281,29 @@ def test_a_late_geometry_defect_poisons_the_store(tmp_path, aoi, monkeypatch):
         CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
 
 
+def test_an_unfinished_store_cannot_be_opened(tmp_path, aoi, monkeypatch):
+    """A build killed partway holds fewer pairs than its attributes claim."""
+    import understory_core.stack as stack_module
+
+    cache, pairs = seed_series(tmp_path, aoi, granule_specs=[{}, {}, {}])
+    real_extract = stack_module.extract_coherence
+    calls = []
+
+    def killed_on_the_third(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 3:
+            raise KeyboardInterrupt
+        return real_extract(*args, **kwargs)
+
+    monkeypatch.setattr(stack_module, "extract_coherence", killed_on_the_third)
+    store = tmp_path / "stack.zarr"
+    with pytest.raises(KeyboardInterrupt):
+        CoherenceStack.build(aoi, pairs, store, cache_dir=cache)
+    with pytest.raises(ValueError, match="never finished"):
+        CoherenceStack.open(store, aoi)
+    assert CoherenceStack.build(aoi, pairs, store, cache_dir=cache).coherence.sizes["time"] == 3
+
+
 def test_a_build_stopped_before_provenance_is_finished_on_rerun(tmp_path, aoi):
     from understory_core.stack import _marker_path
 

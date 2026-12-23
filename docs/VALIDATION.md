@@ -5,6 +5,65 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 23, 2026, second full review
+
+Scope: the whole repo, read again from scratch: open pull requests, core code,
+studies, write-up, map pages. 29 studies were rerun from the public files, and
+the headline numbers for all twelve sites (cells counted, how well coherence
+separates clearing from forest, and the share of clearing found at 1 % false
+alarms) were worked out again in new code that shares nothing with this repo.
+
+- **The new code gave the same headline numbers** at all twelve sites, to four
+  decimals.
+- **26 of the 29 reruns gave the same file, byte for byte.** Three did not:
+  `decay-signal`, `signal-choice` and `operating-points` had missed a rerun when
+  the cut-off rule changed on December 19. They are now rerun. Most numbers move by
+  under a point; the largest is 3.75. In section 4.34 the two halves now agree at
+  four sites, not three, and the chosen set finds 60 %, not 59 %. No conclusion
+  changes.
+- **Gate 4 (section 4.35) changed.** It used too few radar samples ("looks"), 324
+  instead of about 550, which put the lowest measurable coherence too high.
+  Published: C-band forest fails at 10 of 12 sites. Corrected: it fails at 7 of
+  12. Virginia, the Chiquitania and Georgia become marginal, and Sweden passes.
+  Every wet tropical site still fails.
+- **The EUDR pilot table and the plot screener changed.** They used a check made
+  for a year with no loss map yet, which may flag only 1 % of all forest and so
+  runs out of flags where more was cleared. They now set the cut-off on forest known
+  to have stood. Clearing found goes from 28 % to 92 % in Pará, 12 % to 43 % in
+  Riau, 48 % to 59 % in Central Kalimantan, 57 % to 60 % in the Congo basin, 52 % to
+  79 % in the Chiquitania, 25 % to 40 % in the Mosquitia and 9 % to 19 % in Petén.
+  Standing forest flagged goes from 0.2–0.9 % to 1 %. New result file:
+  `plot-watch.json`.
+- **The plot screener could not see loss after 2023.** It read the 2023 release of
+  the loss map. It now reads the 2025 release.
+- **Sentences that did not match their own tables were fixed:**
+  - Section 4.27: partly cleared cells hold 28–51 % of the missed area at eleven
+    sites, not "most" of it.
+  - Section 4.17: the two-signal watch costs most in Riau (57 % to 43 %), not only
+    in managed conifer.
+  - Section 4.58: unconfirmed alerts are "still likely real" only in Riau, Petén
+    and the Mosquitia. In the Congo basin 7 % are.
+  - Section 4.57: it is standing forest on slopes that is flagged by mistake two to
+    six times as often, which is not the same as an alert being that much more
+    likely to be false.
+  - Section 4.65: a clear image in every month for 10–23 % of cells does not mean
+    that a month's wait finds an image only that often.
+  - Section 4.62: the forecast is right at 19 of 23 tiles, and always guessing
+    "mostly real" is right at 15.
+  - Section 4.8: the Congo basin's fully cleared cells are found 25–27 % of the
+    time from March to August, not 8 % in every season.
+  - Section 4.3: subtracting each cell's winter value helps at none of the three
+    sites, not "only in Pará" (AUC 0.94 against 0.97 without it).
+  - Section 4.15: one of the three fixes does use known stable forest.
+  - Finding 52: 38–87 % of strict false alarms, not always "most".
+- **Sources that had moved on:** the fire-loss map now runs to 2025, so the Petén
+  question in section 4.20 can be tested; the coherence windows are at most 7 × 7
+  pixels of 40 m, about 3 × 3 of our cells; small timber firms follow the EUDR from
+  30 December 2026; the EUDR is about forest turned into farmland, and its forest
+  starts at 10 % canopy.
+- **Only read, not rerun:** the other studies, and anything that needs NASA
+  sign-in.
+
 ## December 19, 2026, alert maps
 
 Scope: the twelve studies that draw alert maps. A map has to say yes or no

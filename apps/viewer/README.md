@@ -66,8 +66,9 @@ where trees were lost. A missing field in the file is an error naming the plot
 and the field.
 
 For a long list, type part of a plot id in the search box, and use the up and
-down arrow keys (or `j` and `k`) to move between plots. The address bar keeps
-`&plot=<id>`, so a link opens on the same plot. If the server has them, the
+down arrow keys (or `j` and `k`) to move between plots. Once you pick a plot, the
+address bar keeps `&plot=<id>`, so a link opens on the same plot. Until then the
+address has no plot, so a reload or a shared link still opens on all plots. If the server has them, the
 header links to the screener's printable report (`plots.html`) and CSV
 (`plots.csv`) next to the file. The dev server serves those two names and no
 other CSV or HTML, and sends the report with a sandbox rule so no script in it
@@ -96,13 +97,19 @@ outlines, so keep it out of the repository.
   worked out from the matched label with the same maths as the Python code (`_distance_m`,
   differences in whole dates).
 - **Cross-checks** that the three files describe one run. The report and alerts must have the same
-  detection ids. The label collection is checked against the counts the harness took from it
-  (`n_events`, `n_events_with_optical_record`, and which `recall_by_area_ha` bins exist). This
-  matters because `?labels=` accepts anything, and the wrong collection makes the Alerts tab say
-  "no matching label" while the Report tab shows a true positive. A collection that disagrees is
-  refused by name. The report records no id for the collection it scored (`labels_version` is the
-  understory-labels *package* version), so a different collection with the same counts still
-  passes. The strip under the header says so, rather than claiming more than was proved.
+  detection ids. This matters because `?labels=` accepts anything, and the wrong label file makes
+  the Alerts tab say "no matching label" while the Report tab shows a true positive.
+  - Newer reports record a fingerprint (SHA-256) of the label file the run read
+    (`run.input_sha256.labels`). The viewer takes the same fingerprint of the file it loaded. If
+    they match, it is the same file, byte for byte. If not, the file is refused by name.
+  - A run only scores labels its area and dates could match, and records how many it left out
+    (`run.labels_in_scope`). So a label file can hold more labels than the report counts, and
+    that is not an error.
+  - With no fingerprint to compare (an older report, or a browser page that is not https or
+    localhost, where hashing is not offered), the viewer falls back to counts: `n_events`,
+    `n_events_with_optical_record`, and which `recall_by_area_ha` bins exist. When the run left
+    labels out, only the file's total label count can be compared. A different file with the
+    same counts still passes, and the strip under the header says so.
 - **Export** writes `<benchmark>-alerts.geojson` in the pipeline's own format
   (`cli.detections_to_geojson`): snake_case properties, highest score first, the same
   `properties` block for the whole collection, plus two fields the viewer adds: `triage_status` and

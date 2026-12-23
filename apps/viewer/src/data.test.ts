@@ -10,6 +10,7 @@ import {
   parseLabels,
   parseReport,
   sameOriginPath,
+  sha256Hex,
   siblingPath,
   sourcesFromQuery,
 } from './data'
@@ -339,6 +340,147 @@ describe('crossCheckLabels', () => {
       { ...labels[0], id: 'toy-rain-001', status: 'rejected' as const, areaHa: undefined },
     ].filter((label): label is (typeof labels)[number] => label !== undefined)
     expect(() => crossCheckLabels(report, withRejected, 'toy.json', 'labels.geojson')).not.toThrow()
+  })
+})
+
+describe('crossCheckLabels with the run record', () => {
+  const sha = async (json: unknown) => sha256Hex(new TextEncoder().encode(JSON.stringify(json)))
+  const withRun = (run: Record<string, unknown>) =>
+    parseReport({ ...toyReport(), run: { report_schema_version: '2', ...run } }, 'toy.json')
+  const lateLabel = {
+    type: 'Feature',
+    geometry: TOY_GEOMETRY,
+    properties: {
+      id: 'toy-road-1999',
+      schema_version: '0.1.0',
+      date_window: { start: '2019-01-01', end: '2019-02-01' },
+      event_class: 'clearing',
+      status: 'confirmed',
+      biome: 'toy',
+      evidence_source: 'test case: a label from before the run',
+      area_ha: 3.0,
+    },
+  }
+  const widerLabels = () => ({
+    ...toyLabels(),
+    features: [...(toyLabels().features as unknown[]), lateLabel],
+  })
+  const scope = {
+    in_file: 2,
+    outside_area: 0,
+    outside_dates: 1,
+    in_scope: 1,
+    confirmed_in_scope: 1,
+  }
+
+  test('a file whose SHA-256 matches the run record passes on that alone', async () => {
+    const files = {
+      '/reports/toy.json': {
+        ...toyReport(),
+        run: {
+          report_schema_version: '2',
+          input_sha256: { labels: await sha(widerLabels()) },
+          labels_in_scope: scope,
+        },
+      },
+      '/reports/toy-alerts.geojson': toyAlerts(),
+      '/labels.geojson': widerLabels(),
+    }
+    const loaded = await loadBenchmark(
+      { report: '/reports/toy.json', labels: '/labels.geojson' },
+      fetcherFor(files),
+    )
+    expect(loaded.labelCheck.agreed).toEqual([
+      'the exact file the run read (its SHA-256 matches)',
+      'the run left out 1 label(s) outside its area or dates (0 by area, 1 by date)',
+    ])
+    expect(loaded.labelCheck.limits).toBe('')
+  })
+
+  test('a file whose SHA-256 differs from the run record is refused', async () => {
+    const files = {
+      '/reports/toy.json': {
+        ...toyReport(),
+        run: { report_schema_version: '2', input_sha256: { labels: await sha(toyLabels()) } },
+      },
+      '/reports/toy-alerts.geojson': toyAlerts(),
+      '/labels.geojson': widerLabels(),
+    }
+    await expect(
+      loadBenchmark({ report: '/reports/toy.json', labels: '/labels.geojson' }, fetcherFor(files)),
+    ).rejects.toThrow(/its SHA-256 differs from the one the run recorded/)
+  })
+
+  test('without a hash, labels the run left out do not count against the file', () => {
+    const report = withRun({ labels_in_scope: scope })
+    const labels = parseLabels(widerLabels(), 'labels.geojson')
+    const check = crossCheckLabels(report, labels, 'toy.json', 'labels.geojson')
+    expect(check.agreed[0]).toBe('2 label(s) in the file')
+    expect(check.limits).toContain('report records no fingerprint')
+  })
+
+  test('without a hash, a file with a different total than the run read is refused', () => {
+    const report = withRun({ labels_in_scope: { ...scope, in_file: 3, outside_dates: 2 } })
+    const labels = parseLabels(widerLabels(), 'labels.geojson')
+    expect(() => crossCheckLabels(report, labels, 'toy.json', 'labels.geojson')).toThrow(
+      /the run read 3 label\(s\) from its file, this collection has 2/,
+    )
+  })
+
+  test('without a hash, a file that cannot hold what the run scored is refused', () => {
+    // Same total and enough confirmed labels, but not the dated 5-20 ha one the run scored.
+    const report = withRun({ labels_in_scope: scope })
+    const swapped = widerLabels() as { features: { properties: Record<string, unknown> }[] }
+    const first = swapped.features[0]
+    if (first) {
+      first.properties = { ...first.properties, area_ha: 3.0 }
+      // biome-ignore lint/performance/noDelete: the field has to be absent, not undefined
+      delete first.properties.optical_alert_date
+    }
+    const labels = parseLabels(swapped, 'other.geojson')
+    expect(() => crossCheckLabels(report, labels, 'toy.json', 'other.geojson')).toThrow(
+      /optical alert date, this collection has only 0; the report has recall for area bin/,
+    )
+  })
+
+  test('without a hash, an extra unscored label is refused when the run left none out', () => {
+    const report = withRun({
+      labels_in_scope: { ...scope, in_file: 1, outside_dates: 0 },
+    })
+    const extra = widerLabels() as { features: { properties: Record<string, unknown> }[] }
+    const last = extra.features[1]
+    if (last) last.properties = { ...last.properties, status: 'rejected' }
+    const labels = parseLabels(extra, 'other.geojson')
+    expect(() => crossCheckLabels(report, labels, 'toy.json', 'other.geojson')).toThrow(
+      /the run read 1 label\(s\) from its file, this collection has 2/,
+    )
+  })
+
+  test('a download that breaks off names the file', async () => {
+    const broken = async (url: string) =>
+      new Response(
+        new ReadableStream({
+          start: (controller) => controller.error(new TypeError('network error')),
+        }),
+        { headers: { 'x-url': url } },
+      )
+    await expect(
+      loadBenchmark({ report: '/reports/toy.json', labels: '/labels.geojson' }, broken),
+    ).rejects.toThrow(/\/reports\/toy\.json: the download broke off/)
+  })
+
+  test('with a hash the browser could not compute, the count check still runs', () => {
+    const report = withRun({ input_sha256: { labels: '0'.repeat(64) } })
+    const labels = parseLabels(toyLabels(), 'labels.geojson')
+    const check = crossCheckLabels(report, labels, 'toy.json', 'labels.geojson', null)
+    expect(check.agreed).toContain('1 confirmed event(s)')
+    expect(check.limits).toContain('could not hash the file')
+  })
+
+  test('a scope tally that does not add up is refused', () => {
+    expect(() => withRun({ labels_in_scope: { ...scope, in_file: 5 } })).toThrow(
+      /run\.labels_in_scope does not add up/,
+    )
   })
 })
 

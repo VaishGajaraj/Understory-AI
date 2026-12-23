@@ -18,7 +18,7 @@ import {
   toneCounts,
   toneOf,
 } from './plot-screen'
-import { initialPlot, screenSummary, siblingOutputs } from './screen-app'
+import { initialPlot, plotSearch, screenSummary, siblingOutputs } from './screen-app'
 import { plotFeatures, screenBounds } from './screen-map'
 
 // Shape-only test objects in the screener's output format (no real plots).
@@ -42,7 +42,7 @@ function feature(id: string, status: string, extra: Record<string, unknown> = {}
       'Hansen loss 2001-2019 ha': 0,
       'Hansen loss 2020 ha': 0,
       'Hansen loss 2021 ha': 0,
-      'Hansen loss 2022-2023 ha': 0,
+      'Hansen loss 2022-2025 ha': 0,
       ...extra,
     },
   }
@@ -62,7 +62,7 @@ function outside(id: string) {
       'Hansen loss 2001-2019 ha': null,
       'Hansen loss 2020 ha': null,
       'Hansen loss 2021 ha': null,
-      'Hansen loss 2022-2023 ha': null,
+      'Hansen loss 2022-2025 ha': null,
     },
   }
 }
@@ -326,5 +326,35 @@ describe('review fixes', () => {
     expect(flagsBand(radarCheck, '2020')).toBe(false)
     expect(flagsBand(radarCheck, '2021')).toBe(true)
     expect(flagsBand(noRadar, '2001-2019')).toBe(false)
+  })
+})
+
+describe('plotSearch', () => {
+  const opened = '?screen=/data/scratch/screen/plots.geojson'
+
+  test('opening the page without a plot leaves the address on all plots', () => {
+    expect(plotSearch(opened, 'P-001', false)).toBe(opened)
+  })
+
+  test('a chosen plot is written into the address, keeping the other parameters', () => {
+    const search = plotSearch(opened, 'P-002', true)
+    const params = new URLSearchParams(search)
+    expect(params.get('plot')).toBe('P-002')
+    expect(params.get('screen')).toBe('/data/scratch/screen/plots.geojson')
+  })
+
+  test('a plot the file does not have is dropped from the address', () => {
+    const search = plotSearch(`${opened}&plot=OLD-ID`, 'P-001', false)
+    expect(new URLSearchParams(search).has('plot')).toBe(false)
+    expect(new URLSearchParams(search).get('screen')).toBe('/data/scratch/screen/plots.geojson')
+  })
+
+  test('a later choice replaces the plot, and no selection removes it', () => {
+    expect(new URLSearchParams(plotSearch(`${opened}&plot=P-001`, 'P-003', true)).get('plot')).toBe(
+      'P-003',
+    )
+    expect(new URLSearchParams(plotSearch(`${opened}&plot=P-001`, null, true)).has('plot')).toBe(
+      false,
+    )
   })
 })

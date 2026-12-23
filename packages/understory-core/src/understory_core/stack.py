@@ -288,13 +288,20 @@ class CoherenceStack:
         """Open an existing stack without recomputing.
 
         A store whose build found a geometry defect after stacking is refused:
-        it holds a pair the metadata disqualifies.
+        it holds a pair the metadata disqualifies. So is one whose build never
+        finished: it holds fewer pairs than its attributes claim, or pairs that
+        were never screened. A store with no marker was not made by ``build``.
         """
         marker = _read_marker(Path(store))
         if marker is not None and marker.get("poisoned"):
             raise GeometryDefectError(
                 f"stack store {store} holds a pair disqualified on its geometry; "
                 "delete it and rebuild"
+            )
+        if marker is not None and marker.get("complete") is not True:
+            raise ValueError(
+                f"stack store {store} was never finished ({marker.get('committed', 0)} pair(s) "
+                "written); run the same build again to finish it"
             )
         return cls(xr.open_zarr(store), aoi)
 
