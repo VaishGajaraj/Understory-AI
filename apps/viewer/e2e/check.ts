@@ -84,11 +84,9 @@ async function step(
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
-    // The satellite pictures and fonts come from other servers, which may be down.
-    const elsewhere = !message.location().url.startsWith(BASE) || /AJAXError/.test(message.text())
-    if (message.type() === 'error' && !(elsewhere && NETWORK.test(message.text()))) {
-      errors.push(message.text())
-    }
+    // A file that did not arrive is not a script error: some steps ask for a missing
+    // one, and the satellite pictures and fonts come from other people's servers.
+    if (message.type() === 'error' && !NETWORK.test(message.text())) errors.push(message.text())
   })
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   let failure: string | null = null
