@@ -10,7 +10,8 @@ nobody declared them and nothing here says who uses the land.
         --out apps/viewer/e2e/plots
 
 The outlines and the screener's answers are committed in ``apps/viewer/e2e/plots``
-so the browser check does not re-read satellite data on every run.
+so the browser check does not re-read satellite data on every run. The first
+screener run on a machine reads 434 cloud maps and can take over an hour.
 """
 
 from __future__ import annotations
