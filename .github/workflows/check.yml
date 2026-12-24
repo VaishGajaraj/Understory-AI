@@ -48,6 +48,29 @@ jobs:
       - run: bun run typecheck
       - run: bun test
 
+  # Opens the map and plot pages in the runner's own Chrome and uses them, then
+  # breaks them on purpose to show the check still notices.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: oven-sh/setup-bun@v2
+      - run: uv sync
+      - run: bun install --frozen-lockfile
+      - run: make toy-bench reference-bench
+      - run: bun run check:browser
+        working-directory: apps/viewer
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewer-pictures
+          path: data/scratch/viewer-check/evidence
+      - run: bun run e2e/prove.ts
+        working-directory: apps/viewer
+
   docker:
     runs-on: ubuntu-latest
     steps:

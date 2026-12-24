@@ -1,0 +1,1743 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "statuses": [
+      "no change seen in 2020",
+      "change seen in 2020",
+      "loss after 2020, change seen in 2020: check",
+      "change seen in 2020, no clear 2020 image: radar only",
+      "Hansen loss in 2020 or later, no radar change: check",
+      "no watched forest in the plot",
+      "study tile could not be read",
+      "outside the screened tiles"
+    ],
+    "sources": {
+      "coherence": {
+        "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+        "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+        "license": "CC BY 4.0",
+        "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+      },
+      "land_cover": {
+        "name": "ESA WorldCover 2020 v100",
+        "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+        "license": "CC BY 4.0",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+      },
+      "forest_loss": {
+        "name": "Global Forest Change 2000-2023 v1.11",
+        "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+        "license": "CC BY 4.0",
+        "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+      },
+      "plot_loss": {
+        "name": "Global Forest Change 2000-2025 v1.13, loss year (read inside each plot)",
+        "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+        "license": "CC BY 4.0",
+        "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13"
+      },
+      "cloud": {
+        "name": "Sentinel-2 Level-2A scene classification (SCL, 60 m), 2020",
+        "citation": "ESA Copernicus Sentinel-2 data 2020, processed by ESA with Sen2Cor; Google Cloud public data set gcp-public-data-sentinel-2",
+        "license": "Copernicus Sentinel data legal notice (free and open)",
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles"
+      }
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "loss-2015-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.88275,
+              -7.06625
+            ],
+            [
+              -55.8835,
+              -7.0675
+            ],
+            [
+              -55.88325,
+              -7.06875
+            ],
+            [
+              -55.88025,
+              -7.0695
+            ],
+            [
+              -55.88,
+              -7.068
+            ],
+            [
+              -55.8805,
+              -7.06775
+            ],
+            [
+              -55.88,
+              -7.06725
+            ],
+            [
+              -55.881,
+              -7.067
+            ],
+            [
+              -55.88175,
+              -7.06625
+            ],
+            [
+              -55.88275,
+              -7.06625
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2015-1",
+        "geometry": "Polygon",
+        "area ha": 9.66,
+        "site": "amazon-para",
+        "radar cells": 19,
+        "watched forest cells": 1,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": false,
+        "status": "no change seen in 2020",
+        "Hansen loss 2001-2019 ha": 9.66,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2015-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.65,
+              -7.0875
+            ],
+            [
+              -55.65125,
+              -7.08825
+            ],
+            [
+              -55.65125,
+              -7.08875
+            ],
+            [
+              -55.65075,
+              -7.089
+            ],
+            [
+              -55.651,
+              -7.09
+            ],
+            [
+              -55.6505,
+              -7.09125
+            ],
+            [
+              -55.6505,
+              -7.09225
+            ],
+            [
+              -55.651,
+              -7.09225
+            ],
+            [
+              -55.65075,
+              -7.09275
+            ],
+            [
+              -55.651,
+              -7.09375
+            ],
+            [
+              -55.649,
+              -7.09375
+            ],
+            [
+              -55.64825,
+              -7.09325
+            ],
+            [
+              -55.64825,
+              -7.092
+            ],
+            [
+              -55.64775,
+              -7.0915
+            ],
+            [
+              -55.648,
+              -7.09025
+            ],
+            [
+              -55.6475,
+              -7.09025
+            ],
+            [
+              -55.64775,
+              -7.0895
+            ],
+            [
+              -55.6475,
+              -7.08825
+            ],
+            [
+              -55.648,
+              -7.08825
+            ],
+            [
+              -55.64825,
+              -7.089
+            ],
+            [
+              -55.64925,
+              -7.089
+            ],
+            [
+              -55.64925,
+              -7.08825
+            ],
+            [
+              -55.65,
+              -7.0875
+            ]
+          ],
+          [
+            [
+              -55.65,
+              -7.08825
+            ],
+            [
+              -55.64975,
+              -7.088
+            ],
+            [
+              -55.64975,
+              -7.08825
+            ],
+            [
+              -55.65,
+              -7.08825
+            ]
+          ],
+          [
+            [
+              -55.6495,
+              -7.08925
+            ],
+            [
+              -55.64925,
+              -7.089
+            ],
+            [
+              -55.64925,
+              -7.08925
+            ],
+            [
+              -55.6495,
+              -7.08925
+            ]
+          ],
+          [
+            [
+              -55.649,
+              -7.09
+            ],
+            [
+              -55.64875,
+              -7.08975
+            ],
+            [
+              -55.64875,
+              -7.09
+            ],
+            [
+              -55.649,
+              -7.09
+            ]
+          ],
+          [
+            [
+              -55.64875,
+              -7.09025
+            ],
+            [
+              -55.64825,
+              -7.09
+            ],
+            [
+              -55.64825,
+              -7.09025
+            ],
+            [
+              -55.64875,
+              -7.09025
+            ]
+          ],
+          [
+            [
+              -55.64925,
+              -7.09075
+            ],
+            [
+              -55.649,
+              -7.0905
+            ],
+            [
+              -55.649,
+              -7.09075
+            ],
+            [
+              -55.64925,
+              -7.09075
+            ]
+          ],
+          [
+            [
+              -55.6495,
+              -7.09125
+            ],
+            [
+              -55.64875,
+              -7.0915
+            ],
+            [
+              -55.64875,
+              -7.09225
+            ],
+            [
+              -55.6495,
+              -7.09225
+            ],
+            [
+              -55.64975,
+              -7.093
+            ],
+            [
+              -55.65025,
+              -7.093
+            ],
+            [
+              -55.65,
+              -7.092
+            ],
+            [
+              -55.6495,
+              -7.092
+            ],
+            [
+              -55.6495,
+              -7.09125
+            ]
+          ],
+          [
+            [
+              -55.65025,
+              -7.09175
+            ],
+            [
+              -55.65,
+              -7.0915
+            ],
+            [
+              -55.65,
+              -7.09175
+            ],
+            [
+              -55.65025,
+              -7.09175
+            ]
+          ],
+          [
+            [
+              -55.6495,
+              -7.093
+            ],
+            [
+              -55.64925,
+              -7.0925
+            ],
+            [
+              -55.64925,
+              -7.093
+            ],
+            [
+              -55.6495,
+              -7.093
+            ]
+          ],
+          [
+            [
+              -55.64975,
+              -7.0935
+            ],
+            [
+              -55.6495,
+              -7.09325
+            ],
+            [
+              -55.6495,
+              -7.0935
+            ],
+            [
+              -55.64975,
+              -7.0935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2015-2",
+        "geometry": "Polygon",
+        "area ha": 17.33,
+        "site": "amazon-para",
+        "radar cells": 37,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": true,
+        "status": "Hansen loss in 2020 or later, no radar change: check",
+        "Hansen loss 2001-2019 ha": 16.56,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.31
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2020-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.7895,
+              -7.0
+            ],
+            [
+              -55.78925,
+              -7.001
+            ],
+            [
+              -55.78625,
+              -7.00125
+            ],
+            [
+              -55.78375,
+              -7.00075
+            ],
+            [
+              -55.77825,
+              -7.00125
+            ],
+            [
+              -55.777,
+              -7.00075
+            ],
+            [
+              -55.778,
+              -7.0
+            ],
+            [
+              -55.7895,
+              -7.0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2020-1",
+        "geometry": "Polygon",
+        "area ha": 15.12,
+        "site": "amazon-para",
+        "radar cells": 31,
+        "watched forest cells": 28,
+        "flagged cells": 20,
+        "first 2020 alert": "spring",
+        "clear Sentinel-2 look by 31 December 2020": true,
+        "Hansen loss after 2020": true,
+        "status": "loss after 2020, change seen in 2020: check",
+        "Hansen loss 2001-2019 ha": 0.08,
+        "Hansen loss 2020 ha": 14.27,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.61
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2020-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.791,
+              -7.002
+            ],
+            [
+              -55.79125,
+              -7.00225
+            ],
+            [
+              -55.791,
+              -7.00425
+            ],
+            [
+              -55.78975,
+              -7.0045
+            ],
+            [
+              -55.788,
+              -7.00375
+            ],
+            [
+              -55.787,
+              -7.00375
+            ],
+            [
+              -55.787,
+              -7.00275
+            ],
+            [
+              -55.7885,
+              -7.002
+            ],
+            [
+              -55.789,
+              -7.00225
+            ],
+            [
+              -55.791,
+              -7.002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2020-2",
+        "geometry": "Polygon",
+        "area ha": 9.58,
+        "site": "amazon-para",
+        "radar cells": 22,
+        "watched forest cells": 22,
+        "flagged cells": 11,
+        "first 2020 alert": "spring",
+        "clear Sentinel-2 look by 31 December 2020": true,
+        "Hansen loss after 2020": true,
+        "status": "loss after 2020, change seen in 2020: check",
+        "Hansen loss 2001-2019 ha": 0.0,
+        "Hansen loss 2020 ha": 8.93,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.08
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2020-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.7775,
+              -7.005
+            ],
+            [
+              -55.782,
+              -7.00525
+            ],
+            [
+              -55.7835,
+              -7.00575
+            ],
+            [
+              -55.7895,
+              -7.00525
+            ],
+            [
+              -55.79,
+              -7.0055
+            ],
+            [
+              -55.79,
+              -7.00675
+            ],
+            [
+              -55.78875,
+              -7.00725
+            ],
+            [
+              -55.787,
+              -7.00725
+            ],
+            [
+              -55.78675,
+              -7.0065
+            ],
+            [
+              -55.78575,
+              -7.0065
+            ],
+            [
+              -55.786,
+              -7.00725
+            ],
+            [
+              -55.785,
+              -7.0075
+            ],
+            [
+              -55.782,
+              -7.00725
+            ],
+            [
+              -55.781,
+              -7.00775
+            ],
+            [
+              -55.78,
+              -7.007
+            ],
+            [
+              -55.77925,
+              -7.007
+            ],
+            [
+              -55.7795,
+              -7.0075
+            ],
+            [
+              -55.77875,
+              -7.00725
+            ],
+            [
+              -55.776,
+              -7.0075
+            ],
+            [
+              -55.776,
+              -7.007
+            ],
+            [
+              -55.77475,
+              -7.00725
+            ],
+            [
+              -55.77475,
+              -7.0065
+            ],
+            [
+              -55.77425,
+              -7.0065
+            ],
+            [
+              -55.7745,
+              -7.0055
+            ],
+            [
+              -55.77525,
+              -7.00575
+            ],
+            [
+              -55.77525,
+              -7.00525
+            ],
+            [
+              -55.77575,
+              -7.005
+            ],
+            [
+              -55.776,
+              -7.00525
+            ],
+            [
+              -55.7775,
+              -7.005
+            ]
+          ],
+          [
+            [
+              -55.78775,
+              -7.0065
+            ],
+            [
+              -55.78725,
+              -7.00625
+            ],
+            [
+              -55.78725,
+              -7.0065
+            ],
+            [
+              -55.78775,
+              -7.0065
+            ]
+          ],
+          [
+            [
+              -55.7855,
+              -7.00675
+            ],
+            [
+              -55.785,
+              -7.0065
+            ],
+            [
+              -55.785,
+              -7.007
+            ],
+            [
+              -55.7855,
+              -7.00675
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2020-3",
+        "geometry": "Polygon",
+        "area ha": 35.78,
+        "site": "amazon-para",
+        "radar cells": 61,
+        "watched forest cells": 46,
+        "flagged cells": 34,
+        "first 2020 alert": "spring",
+        "clear Sentinel-2 look by 31 December 2020": true,
+        "Hansen loss after 2020": true,
+        "status": "loss after 2020, change seen in 2020: check",
+        "Hansen loss 2001-2019 ha": 0.23,
+        "Hansen loss 2020 ha": 33.28,
+        "Hansen loss 2021 ha": 0.23,
+        "Hansen loss 2022-2025 ha": 1.37
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2021-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.801,
+              -7.0
+            ],
+            [
+              -55.80075,
+              -7.003
+            ],
+            [
+              -55.79875,
+              -7.00425
+            ],
+            [
+              -55.79875,
+              -7.005
+            ],
+            [
+              -55.7995,
+              -7.005
+            ],
+            [
+              -55.79925,
+              -7.007
+            ],
+            [
+              -55.7985,
+              -7.00725
+            ],
+            [
+              -55.79825,
+              -7.00675
+            ],
+            [
+              -55.7975,
+              -7.0065
+            ],
+            [
+              -55.79575,
+              -7.0065
+            ],
+            [
+              -55.7955,
+              -7.00625
+            ],
+            [
+              -55.79575,
+              -7.0035
+            ],
+            [
+              -55.79625,
+              -7.00325
+            ],
+            [
+              -55.79625,
+              -7.00275
+            ],
+            [
+              -55.797,
+              -7.003
+            ],
+            [
+              -55.7965,
+              -7.0025
+            ],
+            [
+              -55.7965,
+              -7.00175
+            ],
+            [
+              -55.79725,
+              -7.00175
+            ],
+            [
+              -55.79725,
+              -7.00125
+            ],
+            [
+              -55.79625,
+              -7.001
+            ],
+            [
+              -55.7965,
+              -7.0
+            ],
+            [
+              -55.801,
+              -7.0
+            ]
+          ],
+          [
+            [
+              -55.79725,
+              -7.001
+            ],
+            [
+              -55.797,
+              -7.00075
+            ],
+            [
+              -55.797,
+              -7.001
+            ],
+            [
+              -55.79725,
+              -7.001
+            ]
+          ],
+          [
+            [
+              -55.79875,
+              -7.0055
+            ],
+            [
+              -55.7985,
+              -7.005
+            ],
+            [
+              -55.7985,
+              -7.0055
+            ],
+            [
+              -55.79875,
+              -7.0055
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2021-1",
+        "geometry": "Polygon",
+        "area ha": 32.15,
+        "site": "amazon-para",
+        "radar cells": 54,
+        "watched forest cells": 53,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": true,
+        "status": "Hansen loss in 2020 or later, no radar change: check",
+        "Hansen loss 2001-2019 ha": 0.08,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 31.3,
+        "Hansen loss 2022-2025 ha": 0.53
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2021-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.4745,
+              -7.027
+            ],
+            [
+              -55.478,
+              -7.02825
+            ],
+            [
+              -55.47825,
+              -7.02925
+            ],
+            [
+              -55.47775,
+              -7.02925
+            ],
+            [
+              -55.47775,
+              -7.03025
+            ],
+            [
+              -55.475,
+              -7.0305
+            ],
+            [
+              -55.47525,
+              -7.02875
+            ],
+            [
+              -55.4745,
+              -7.028
+            ],
+            [
+              -55.4745,
+              -7.027
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2021-2",
+        "geometry": "Polygon",
+        "area ha": 9.97,
+        "site": "amazon-para",
+        "radar cells": 21,
+        "watched forest cells": 11,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": true,
+        "status": "Hansen loss in 2020 or later, no radar change: check",
+        "Hansen loss 2001-2019 ha": 0.15,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 9.74,
+        "Hansen loss 2022-2025 ha": 0.08
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2024-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.83075,
+              -7.0
+            ],
+            [
+              -55.8305,
+              -7.00075
+            ],
+            [
+              -55.82975,
+              -7.0005
+            ],
+            [
+              -55.82975,
+              -7.00125
+            ],
+            [
+              -55.83075,
+              -7.001
+            ],
+            [
+              -55.8305,
+              -7.0015
+            ],
+            [
+              -55.83075,
+              -7.00275
+            ],
+            [
+              -55.83025,
+              -7.00275
+            ],
+            [
+              -55.8305,
+              -7.004
+            ],
+            [
+              -55.83,
+              -7.004
+            ],
+            [
+              -55.83025,
+              -7.00475
+            ],
+            [
+              -55.8295,
+              -7.00475
+            ],
+            [
+              -55.82975,
+              -7.00325
+            ],
+            [
+              -55.8285,
+              -7.00325
+            ],
+            [
+              -55.82875,
+              -7.004
+            ],
+            [
+              -55.828,
+              -7.00425
+            ],
+            [
+              -55.828,
+              -7.00375
+            ],
+            [
+              -55.8275,
+              -7.00375
+            ],
+            [
+              -55.8275,
+              -7.00325
+            ],
+            [
+              -55.8285,
+              -7.003
+            ],
+            [
+              -55.8285,
+              -7.0025
+            ],
+            [
+              -55.8275,
+              -7.002
+            ],
+            [
+              -55.8285,
+              -7.00175
+            ],
+            [
+              -55.828,
+              -7.0015
+            ],
+            [
+              -55.828,
+              -7.00075
+            ],
+            [
+              -55.829,
+              -7.0005
+            ],
+            [
+              -55.829,
+              -7.0
+            ],
+            [
+              -55.83075,
+              -7.0
+            ]
+          ],
+          [
+            [
+              -55.82875,
+              -7.0015
+            ],
+            [
+              -55.8285,
+              -7.00125
+            ],
+            [
+              -55.8285,
+              -7.0015
+            ],
+            [
+              -55.82875,
+              -7.0015
+            ]
+          ],
+          [
+            [
+              -55.83,
+              -7.00225
+            ],
+            [
+              -55.82975,
+              -7.0015
+            ],
+            [
+              -55.82975,
+              -7.00225
+            ],
+            [
+              -55.83,
+              -7.00225
+            ]
+          ],
+          [
+            [
+              -55.82925,
+              -7.003
+            ],
+            [
+              -55.829,
+              -7.00275
+            ],
+            [
+              -55.829,
+              -7.003
+            ],
+            [
+              -55.82925,
+              -7.003
+            ]
+          ],
+          [
+            [
+              -55.83,
+              -7.0045
+            ],
+            [
+              -55.82975,
+              -7.00425
+            ],
+            [
+              -55.82975,
+              -7.0045
+            ],
+            [
+              -55.83,
+              -7.0045
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2024-1",
+        "geometry": "Polygon",
+        "area ha": 10.5,
+        "site": "amazon-para",
+        "radar cells": 23,
+        "watched forest cells": 21,
+        "flagged cells": 4,
+        "first 2020 alert": "spring",
+        "clear Sentinel-2 look by 31 December 2020": true,
+        "Hansen loss after 2020": true,
+        "status": "loss after 2020, change seen in 2020: check",
+        "Hansen loss 2001-2019 ha": 0.0,
+        "Hansen loss 2020 ha": 0.23,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 9.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "loss-2024-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -55.63075,
+              -7.0
+            ],
+            [
+              -55.6315,
+              -7.00075
+            ],
+            [
+              -55.63125,
+              -7.00175
+            ],
+            [
+              -55.6305,
+              -7.003
+            ],
+            [
+              -55.62975,
+              -7.0025
+            ],
+            [
+              -55.62925,
+              -7.0035
+            ],
+            [
+              -55.631,
+              -7.00325
+            ],
+            [
+              -55.6315,
+              -7.0025
+            ],
+            [
+              -55.6315,
+              -7.0015
+            ],
+            [
+              -55.632,
+              -7.0015
+            ],
+            [
+              -55.6325,
+              -7.00225
+            ],
+            [
+              -55.6335,
+              -7.00225
+            ],
+            [
+              -55.63425,
+              -7.0055
+            ],
+            [
+              -55.633,
+              -7.005
+            ],
+            [
+              -55.63275,
+              -7.0055
+            ],
+            [
+              -55.632,
+              -7.0055
+            ],
+            [
+              -55.632,
+              -7.006
+            ],
+            [
+              -55.63125,
+              -7.00575
+            ],
+            [
+              -55.631,
+              -7.00675
+            ],
+            [
+              -55.63075,
+              -7.0065
+            ],
+            [
+              -55.6295,
+              -7.00675
+            ],
+            [
+              -55.62925,
+              -7.00625
+            ],
+            [
+              -55.62825,
+              -7.006
+            ],
+            [
+              -55.62775,
+              -7.00625
+            ],
+            [
+              -55.62775,
+              -7.005
+            ],
+            [
+              -55.62725,
+              -7.00475
+            ],
+            [
+              -55.627,
+              -7.00375
+            ],
+            [
+              -55.6275,
+              -7.00325
+            ],
+            [
+              -55.6275,
+              -7.0025
+            ],
+            [
+              -55.62825,
+              -7.00225
+            ],
+            [
+              -55.62825,
+              -7.00175
+            ],
+            [
+              -55.62775,
+              -7.00125
+            ],
+            [
+              -55.628,
+              -7.00075
+            ],
+            [
+              -55.6275,
+              -7.0005
+            ],
+            [
+              -55.6275,
+              -7.0
+            ],
+            [
+              -55.63075,
+              -7.0
+            ]
+          ],
+          [
+            [
+              -55.63025,
+              -7.00125
+            ],
+            [
+              -55.63,
+              -7.001
+            ],
+            [
+              -55.63,
+              -7.00125
+            ],
+            [
+              -55.63025,
+              -7.00125
+            ]
+          ],
+          [
+            [
+              -55.6285,
+              -7.00125
+            ],
+            [
+              -55.62825,
+              -7.001
+            ],
+            [
+              -55.62825,
+              -7.00125
+            ],
+            [
+              -55.6285,
+              -7.00125
+            ]
+          ],
+          [
+            [
+              -55.6305,
+              -7.00125
+            ],
+            [
+              -55.6295,
+              -7.0015
+            ],
+            [
+              -55.6295,
+              -7.00175
+            ],
+            [
+              -55.6305,
+              -7.00175
+            ],
+            [
+              -55.6305,
+              -7.00125
+            ]
+          ],
+          [
+            [
+              -55.629,
+              -7.0015
+            ],
+            [
+              -55.62875,
+              -7.00125
+            ],
+            [
+              -55.62875,
+              -7.0015
+            ],
+            [
+              -55.629,
+              -7.0015
+            ]
+          ],
+          [
+            [
+              -55.62925,
+              -7.00175
+            ],
+            [
+              -55.629,
+              -7.0015
+            ],
+            [
+              -55.629,
+              -7.00175
+            ],
+            [
+              -55.62925,
+              -7.00175
+            ]
+          ],
+          [
+            [
+              -55.63025,
+              -7.00225
+            ],
+            [
+              -55.63,
+              -7.002
+            ],
+            [
+              -55.63,
+              -7.00225
+            ],
+            [
+              -55.63025,
+              -7.00225
+            ]
+          ],
+          [
+            [
+              -55.62875,
+              -7.00225
+            ],
+            [
+              -55.6285,
+              -7.002
+            ],
+            [
+              -55.6285,
+              -7.00225
+            ],
+            [
+              -55.62875,
+              -7.00225
+            ]
+          ],
+          [
+            [
+              -55.62825,
+              -7.003
+            ],
+            [
+              -55.628,
+              -7.00275
+            ],
+            [
+              -55.628,
+              -7.003
+            ],
+            [
+              -55.62825,
+              -7.003
+            ]
+          ],
+          [
+            [
+              -55.63125,
+              -7.0035
+            ],
+            [
+              -55.631,
+              -7.00325
+            ],
+            [
+              -55.631,
+              -7.0035
+            ],
+            [
+              -55.63125,
+              -7.0035
+            ]
+          ],
+          [
+            [
+              -55.63225,
+              -7.00375
+            ],
+            [
+              -55.632,
+              -7.0035
+            ],
+            [
+              -55.632,
+              -7.00375
+            ],
+            [
+              -55.63225,
+              -7.00375
+            ]
+          ],
+          [
+            [
+              -55.63275,
+              -7.0045
+            ],
+            [
+              -55.63175,
+              -7.00375
+            ],
+            [
+              -55.632,
+              -7.0045
+            ],
+            [
+              -55.63275,
+              -7.0045
+            ]
+          ],
+          [
+            [
+              -55.6335,
+              -7.00425
+            ],
+            [
+              -55.63325,
+              -7.004
+            ],
+            [
+              -55.63325,
+              -7.00425
+            ],
+            [
+              -55.6335,
+              -7.00425
+            ]
+          ],
+          [
+            [
+              -55.63125,
+              -7.005
+            ],
+            [
+              -55.631,
+              -7.0045
+            ],
+            [
+              -55.631,
+              -7.005
+            ],
+            [
+              -55.63125,
+              -7.005
+            ]
+          ],
+          [
+            [
+              -55.63275,
+              -7.00525
+            ],
+            [
+              -55.6325,
+              -7.005
+            ],
+            [
+              -55.6325,
+              -7.00525
+            ],
+            [
+              -55.63275,
+              -7.00525
+            ]
+          ],
+          [
+            [
+              -55.62925,
+              -7.0055
+            ],
+            [
+              -55.62875,
+              -7.00525
+            ],
+            [
+              -55.62875,
+              -7.0055
+            ],
+            [
+              -55.62925,
+              -7.0055
+            ]
+          ],
+          [
+            [
+              -55.63075,
+              -7.006
+            ],
+            [
+              -55.6305,
+              -7.00575
+            ],
+            [
+              -55.6305,
+              -7.006
+            ],
+            [
+              -55.63075,
+              -7.006
+            ]
+          ],
+          [
+            [
+              -55.63025,
+              -7.006
+            ],
+            [
+              -55.63,
+              -7.00575
+            ],
+            [
+              -55.63,
+              -7.006
+            ],
+            [
+              -55.63025,
+              -7.006
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "plot": "loss-2024-2",
+        "geometry": "Polygon",
+        "area ha": 36.05,
+        "site": "amazon-para",
+        "radar cells": 63,
+        "watched forest cells": 60,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": true,
+        "status": "Hansen loss in 2020 or later, no radar change: check",
+        "Hansen loss 2001-2019 ha": 0.0,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 35.04
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "point-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.25,
+          -7.25
+        ]
+      },
+      "properties": {
+        "plot": "point-1",
+        "geometry": "Point",
+        "area ha": null,
+        "site": "amazon-para",
+        "radar cells": 1,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": false,
+        "status": "no watched forest in the plot",
+        "Hansen loss 2001-2019 ha": 0.15,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "point-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.75,
+          -7.25
+        ]
+      },
+      "properties": {
+        "plot": "point-2",
+        "geometry": "Point",
+        "area ha": null,
+        "site": "amazon-para",
+        "radar cells": 1,
+        "watched forest cells": 1,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": true,
+        "status": "Hansen loss in 2020 or later, no radar change: check",
+        "Hansen loss 2001-2019 ha": 0.0,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.23
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "point-3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.5,
+          -7.75
+        ]
+      },
+      "properties": {
+        "plot": "point-3",
+        "geometry": "Point",
+        "area ha": null,
+        "site": "amazon-para",
+        "radar cells": 1,
+        "watched forest cells": 0,
+        "flagged cells": 0,
+        "first 2020 alert": null,
+        "clear Sentinel-2 look by 31 December 2020": null,
+        "Hansen loss after 2020": false,
+        "status": "no watched forest in the plot",
+        "Hansen loss 2001-2019 ha": 0.69,
+        "Hansen loss 2020 ha": 0.0,
+        "Hansen loss 2021 ha": 0.0,
+        "Hansen loss 2022-2025 ha": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "outside-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.5,
+          -7.5
+        ]
+      },
+      "properties": {
+        "plot": "outside-1",
+        "geometry": "Point",
+        "area ha": null,
+        "site": null,
+        "status": "outside the screened tiles",
+        "Hansen loss 2001-2019 ha": null,
+        "Hansen loss 2020 ha": null,
+        "Hansen loss 2021 ha": null,
+        "Hansen loss 2022-2025 ha": null
+      }
+    }
+  ]
+}
