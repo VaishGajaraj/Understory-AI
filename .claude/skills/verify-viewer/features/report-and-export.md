@@ -12,7 +12,7 @@ Report tab, back to the map, export, the error shown when a file is missing.
 
 ## Driving it with the browser check
 
-`bun run check:browser --page map`. Proof: the downloaded file holds the same ids,
+`bun run check:browser --only 'map page'`. Proof: the downloaded file holds the same ids,
 scores and shapes as the pipeline's file; made-up runs say "NONE (SYNTHETIC DATA)";
 a missing report shows an error with the file's name.
 

@@ -12,7 +12,7 @@ Open an alert, then press Confirm or Reject on the right.
 
 ## Driving it with the browser check
 
-`bun run check:browser --page map`. Proof: the status word in `.inspector-title`
+`bun run check:browser --only 'map page'`. Proof: the status word in `.inspector-title`
 is the same after a reload, and goes back to the label's own status after clear.
 
 ## Gotchas

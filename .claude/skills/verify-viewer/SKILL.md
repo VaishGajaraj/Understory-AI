@@ -44,7 +44,7 @@ To look at one page by hand, run `bun run dev` in `apps/viewer`.
 ```sh
 cd apps/viewer
 bun run check:browser                 # both pages
-bun run check:browser --page plots    # or --page map
+bun run check:browser --only 'plot page'      # or 'map page', or any step's name
 ```
 
 One line per step, `PASS` or `FAIL` with the reason; exit status 1 if any failed.

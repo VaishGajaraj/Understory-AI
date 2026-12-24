@@ -13,7 +13,7 @@ Open `/?screen=<path to plots.geojson>`. Add `&plot=<id>` to open on one plot.
 
 ## Driving it with the browser check
 
-`bun run check:browser --page plots`. Proof: the sheet's title, status and loss
+`bun run check:browser --only 'plot page'`. Proof: the sheet's title, status and loss
 figures match the file; the address follows the open plot; clicking a shape on the
 map opens it, even when a search is hiding it from the list.
 

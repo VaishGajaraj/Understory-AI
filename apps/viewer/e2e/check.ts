@@ -3,7 +3,7 @@
  * person would: click, type, press keys, reload, download. Prints one line per
  * step and exits 1 if any failed. See .claude/skills/verify-viewer/SKILL.md.
  *
- *   bun run e2e/check.ts [--page map|plots]
+ *   bun run e2e/check.ts [--only <words from a step's name>]
  *
  * Expected values are read from the data files, never typed in here, so the
  * check follows the data and cannot drift from it.
@@ -41,6 +41,7 @@ const readJson = (path: string) => JSON.parse(readFileSync(join(REPO, path), 'ut
 
 // --- harness ---------------------------------------------------------------
 
+const only = process.argv.includes('--only') ? (process.argv.at(-1) as string) : ''
 const results: { name: string; error: string | null }[] = []
 
 function expect(ok: boolean, message: string): asserts ok {
@@ -75,6 +76,7 @@ async function step(
   url: string,
   run: (page: Page) => Promise<void>,
 ): Promise<void> {
+  if (!name.includes(only)) return
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     acceptDownloads: true,
@@ -439,12 +441,6 @@ for (const file of [REPORT, ALERTS, LABELS, TOY, PLOTS]) {
     process.exit(2)
   }
 }
-const only = process.argv.includes('--page') ? process.argv.at(-1) : null
-if (only !== null && only !== 'map' && only !== 'plots') {
-  console.error('usage: bun run e2e/check.ts [--page map|plots]')
-  process.exit(2)
-}
-
 rmSync(EVIDENCE, { recursive: true, force: true })
 mkdirSync(EVIDENCE, { recursive: true })
 
@@ -466,13 +462,17 @@ try {
     // The map draws with WebGL; a machine with no graphics card needs this.
     args: ['--enable-unsafe-swiftshader'],
   })
-  if (only !== 'plots') await checkMapPage(browser)
-  if (only !== 'map') await checkPlotPage(browser)
+  await checkMapPage(browser)
+  await checkPlotPage(browser)
 } finally {
   await browser?.close()
   server.kill()
 }
 
+if (results.length === 0) {
+  console.error(`no step has "${only}" in its name`)
+  process.exit(2)
+}
 const failed = results.filter((r) => r.error !== null)
 console.log(`\n${results.length - failed.length} of ${results.length} steps passed`)
 console.log(`pictures of every step: ${EVIDENCE}`)

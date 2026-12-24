@@ -17,7 +17,6 @@ const BREAKS = [
     file: 'screen-map.ts',
     from: "if (typeof id === 'string') onSelect(id)",
     to: "if (typeof id === 'number') onSelect(id)",
-    page: 'plots',
     step: 'plot page: clicking a point on the map opens it and moves there',
   },
   {
@@ -25,7 +24,6 @@ const BREAKS = [
     file: 'screen-map.ts',
     from: "['literal', ['Point', 'MultiPoint']]",
     to: "['literal', ['MultiPoint']]",
-    page: 'plots',
     step: 'plot page: clicking a point on the map opens it and moves there',
   },
   {
@@ -33,7 +31,6 @@ const BREAKS = [
     file: 'app.ts',
     from: 'overrides: loadMarks(storage, marks, ids) ?? {}',
     to: 'overrides: {}',
-    page: 'map',
     step: 'map page: a mark survives a reload, and clear removes it',
   },
   {
@@ -41,7 +38,6 @@ const BREAKS = [
     file: 'map.ts',
     from: 'return [west - pad, south - pad, east + pad, north + pad]',
     to: 'return [west + 1, south + 1, east + 1.1, north + 1.1]',
-    page: 'map',
     step: 'map page: clicking an alert on the map opens it',
   },
 ]
@@ -53,7 +49,7 @@ if (dirty) {
 }
 
 let missed = 0
-for (const { what, file, from, to, page, step } of BREAKS) {
+for (const { what, file, from, to, step } of BREAKS) {
   const path = join(SRC, file)
   const original = readFileSync(path, 'utf8')
   if (original.split(from).length !== 2) {
@@ -64,7 +60,7 @@ for (const { what, file, from, to, page, step } of BREAKS) {
   let exitCode: number
   try {
     writeFileSync(path, original.replace(from, to))
-    const run = Bun.spawnSync(['bun', 'run', 'e2e/check.ts', '--page', page], {
+    const run = Bun.spawnSync(['bun', 'run', 'e2e/check.ts', '--only', step], {
       cwd: join(import.meta.dir, '..'),
       stderr: 'inherit',
     })

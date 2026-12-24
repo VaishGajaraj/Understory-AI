@@ -13,7 +13,7 @@ Open `/`. For another run, add `?report=<path>&labels=<path>`.
 
 ## Driving it with the browser check
 
-`bun run check:browser --page map`. Proof: the alert's id appears in
+`bun run check:browser --only 'map page'`. Proof: the alert's id appears in
 `.inspector-id` on the right, whichever way it was opened.
 
 ## Gotchas
