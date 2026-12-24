@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Every study rerun from the public data.** 88 of 90 result files came out
+  the same, byte for byte. Two (`precision-forecast`, `self-set-rates`) had
+  missed the December 19 rerun; counts move by 1 or 2 and no printed number
+  changes. Both are rebuilt and logged in `docs/VALIDATION.md`.
 - **The plot screener finds far more of the 2020 clearing.** It used a radar
   check that may flag only 1 % of all forest, so it ran out of flags where more was
   cleared. It now sets its cut-off on forest known to have stood through 2020
