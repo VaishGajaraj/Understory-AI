@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { type Browser, type Locator, type Page, chromium } from 'playwright-core'
 
-import { type ScreenedPlot, parseScreen } from '../src/plot-screen'
+import { LOSS_BANDS, type ScreenedPlot, parseScreen } from '../src/plot-screen'
 import { screenBounds } from '../src/screen-map'
 import { bboxOf } from '../src/triage'
 
@@ -34,6 +34,8 @@ const PLOTS = '/apps/viewer/e2e/plots/plots.geojson'
 
 const MAP_URL = `${BASE}/?report=${REPORT}&labels=${LABELS}`
 const PLOTS_URL = `${BASE}/?screen=${PLOTS}`
+
+const NETWORK = /AJAXError|Failed to load resource|Failed to fetch|ERR_/
 
 const readJson = (path: string) => JSON.parse(readFileSync(join(REPO, path), 'utf8'))
 
@@ -81,6 +83,13 @@ async function step(
   page.setDefaultTimeout(10_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    // The satellite pictures and fonts come from other servers, which may be down.
+    const elsewhere = !message.location().url.startsWith(BASE) || /AJAXError/.test(message.text())
+    if (message.type() === 'error' && !(elsewhere && NETWORK.test(message.text()))) {
+      errors.push(message.text())
+    }
+  })
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   let failure: string | null = null
   try {
@@ -156,22 +165,27 @@ const middle = (geometry: Geometry): [number, number] => {
   return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]
 }
 
-const texts = (rows: Locator) => rows.allInnerTexts().then((all) => all.map((t) => t.trim()))
+// The words in the page's source: the stylesheet draws some of them in capitals.
+const texts = (rows: Locator) => rows.allTextContents().then((all) => all.map((t) => t.trim()))
+const textOf = async (one: Locator) => ((await one.textContent()) ?? '').trim()
 
 // --- map page --------------------------------------------------------------
 
 async function checkMapPage(browser: Browser): Promise<void> {
-  const report = readJson(REPORT)
+  type Alert = { id: string; score: number; first_seen: string; geometry: Geometry }
+  const alertsInRun = readJson(REPORT).detections as Alert[]
   const alerts = readJson(ALERTS) as FeatureCollection
-  // Sorts are stable, so equal scores and dates keep the file's order.
-  const ids = (by: (d: Record<string, never>) => string | number, down = 1) =>
-    [...report.detections]
-      .sort((a, b) => (by(a) < by(b) ? 1 : by(a) > by(b) ? -1 : 0) * down)
-      .map((d) => d.id as string)
-  const byScore = ids((d) => d.score as number)
+  const newer = (a: Alert, b: Alert) => b.first_seen.localeCompare(a.first_seen)
+  const higher = (a: Alert, b: Alert) => b.score - a.score
+  const listed = (...by: ((a: Alert, b: Alert) => number)[]) =>
+    [...alertsInRun]
+      .sort((a, b) => by.reduce((order, next) => order || next(a, b), 0))
+      .map((alert) => alert.id)
+  const byScore = listed(higher, newer)
+  const byDate = listed(newer, higher)
   const row = '.queue-row'
   const rowIds = (page: Page) => texts(page.locator(`${row} .row-id`))
-  const openId = (page: Page) => page.locator('.inspector-id').innerText()
+  const openId = (page: Page) => textOf(page.locator('.inspector-id'))
   const open = (name: string, run: (page: Page) => Promise<void>, url = MAP_URL) =>
     step(browser, name, url, run)
 
@@ -179,6 +193,7 @@ async function checkMapPage(browser: Browser): Promise<void> {
     'map page: the default address loads the toy benchmark',
     async (page) => {
       const toy = readJson(TOY)
+      await page.locator(row).first().waitFor()
       same(
         await rowIds(page),
         toy.detections.map((d: { id: string }) => d.id),
@@ -195,6 +210,14 @@ async function checkMapPage(browser: Browser): Promise<void> {
     same(await openId(page), byScore[0], 'alert opened')
   })
 
+  await open('map page: the sort button lists the newest first', async (page) => {
+    expect(byDate.join() !== byScore.join(), 'both orders are the same, so this proves nothing')
+    await page.locator('[data-cycle-sort]').click()
+    same(await rowIds(page), byDate, 'alerts by date')
+    await page.locator('[data-cycle-sort]').click()
+    same(await rowIds(page), byScore, 'alerts by score')
+  })
+
   await open('map page: arrow keys move through the list', async (page) => {
     await page.locator(row).first().waitFor()
     await page.keyboard.press('ArrowDown')
@@ -204,11 +227,10 @@ async function checkMapPage(browser: Browser): Promise<void> {
   })
 
   await open('map page: clicking an alert on the map opens it', async (page) => {
-    const detections = report.detections as { id: string; geometry: Geometry }[]
-    const box = bboxOf(detections.map((d) => d.geometry)) as Box
+    const box = bboxOf(alertsInRun.map((d) => d.geometry)) as Box
     const pad = 0.004
     const view: Box = [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad]
-    const target = detections.find((d) => d.id === byScore[2])
+    const target = alertsInRun.find((d) => d.id === byScore[2])
     expect(target !== undefined, 'the third alert has no shape')
     await clickShape(page, await spotOf(page, middle(target.geometry), view, 36))
     await until(async () => same(await openId(page), target.id, 'alert opened'))
@@ -216,17 +238,26 @@ async function checkMapPage(browser: Browser): Promise<void> {
 
   await open('map page: a mark survives a reload, and clear removes it', async (page) => {
     const status = page.locator('.inspector-title .pill')
-    const before = await status.innerText()
+    const before = await textOf(status)
     const press = before === 'rejected' ? 'confirmed' : 'rejected'
     await page.locator(`[data-triage="${press}"]`).click()
-    same(await status.innerText(), press, 'status after the click')
+    same(await textOf(status), press, 'status after the click')
     await page.reload()
-    same(await status.innerText(), press, 'status after a reload')
+    same(await textOf(status), press, 'status after a reload')
     page.once('dialog', (dialog) => dialog.accept())
     await page.locator('[data-clear-marks]').click()
-    same(await status.innerText(), before, 'status after clear')
+    same(await textOf(status), before, 'status after clear')
     await page.reload()
-    same(await status.innerText(), before, 'status after clear and a reload')
+    same(await textOf(status), before, 'status after clear and a reload')
+  })
+
+  await open('map page: the c and x keys mark the open alert', async (page) => {
+    const status = page.locator('.inspector-title .pill')
+    await status.waitFor()
+    await page.keyboard.press('x')
+    same(await textOf(status), 'rejected', 'status after x')
+    await page.keyboard.press('c')
+    same(await textOf(status), 'confirmed', 'status after c')
   })
 
   await open('map page: each filter lists what its count says', async (page) => {
@@ -282,7 +313,7 @@ async function checkPlotPage(browser: Browser): Promise<void> {
   const byId = (id: string) => plots.find((p) => p.id === id) as ScreenedPlot
   const row = '.queue-row'
   const rowIds = (page: Page) => texts(page.locator(`${row} .row-id`))
-  const title = (page: Page) => page.locator('.inspector-title').innerText()
+  const title = (page: Page) => textOf(page.locator('.inspector-title'))
   const inAddress = (page: Page) => new URL(page.url()).searchParams.get('plot')
   const search = (page: Page) => page.locator('[data-plot-search]')
   const open = (name: string, run: (page: Page) => Promise<void>, url = PLOTS_URL) =>
@@ -299,9 +330,9 @@ async function checkPlotPage(browser: Browser): Promise<void> {
     for (const plot of plots) {
       await page.locator(`[data-plot="${plot.id}"]`).click()
       same(await title(page), `Plot ${plot.id}`, 'sheet')
-      same(await page.locator('.status-pill').innerText(), plot.status, `${plot.id} status`)
+      same(await textOf(page.locator('.status-pill')), plot.status, `${plot.id} status`)
       const shown = await texts(page.locator('.loss-value'))
-      const wanted = Object.values(plot.loss ?? {}).map((v) => `${v.toFixed(2)} ha`)
+      const wanted = LOSS_BANDS.flatMap((b) => (plot.loss ? `${plot.loss[b].toFixed(2)} ha` : []))
       same(shown, wanted, `${plot.id} loss`)
     }
   })

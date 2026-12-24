@@ -21,4 +21,4 @@ Open `/`. For another run, add `?report=<path>&labels=<path>`.
 - The toy run has one alert, too few to test a list. The check uses the
   `synthetic-reference` run, which has three.
 - The arrow keys move the map, not the list, while the map has focus.
-- The sort button and the label layer switch have no step yet.
+- The label layer switch has no step yet.

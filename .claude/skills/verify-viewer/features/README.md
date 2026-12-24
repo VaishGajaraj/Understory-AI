@@ -2,8 +2,8 @@
 
 | feature | page | steps in `e2e/check.ts` that prove it |
 | --- | --- | --- |
-| [Alert list and map](alerts.md) | map | default address, list order, arrow keys, map click, filters |
-| [Marks](marks.md) | map | a mark survives a reload, and clear removes it |
+| [Alert list and map](alerts.md) | map | default address, list order, sort, arrow keys, map click, filters |
+| [Marks](marks.md) | map | a mark survives a reload, clear removes it, `c` and `x` keys |
 | [Report and export](report-and-export.md) | map | report tab, export, missing report |
 | [Plot list and map](plots.md) | plot | list, sheets, map clicks, search, arrow keys, filters, links |
 

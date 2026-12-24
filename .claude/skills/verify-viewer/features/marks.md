@@ -20,4 +20,3 @@ is the same after a reload, and goes back to the label's own status after clear.
 - Pressing the same button twice takes the mark off.
 - Marks belong to one run. Rerunning the benchmark gives a new run time, so old
   marks are dropped on purpose.
-- The `c` and `x` keys have no step yet.
