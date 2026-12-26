@@ -278,7 +278,7 @@
           "false alarms on stable forest": 0.0002,
           "recall": 0.038,
           "ceiling": 0.0456,
-          "labelled watch recall": 0.5312
+          "labelled watch recall": 0.5308
         },
         {
           "yearly budget": 0.0003,

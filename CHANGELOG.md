@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Every study rerun from the public data.** 88 of 90 result files came out
+  the same, byte for byte. Two (`precision-forecast`, `self-set-rates`) had
+  missed the December 19 rerun; counts move by 1 or 2 and no printed number
+  changes. Both are rebuilt and logged in `docs/VALIDATION.md`.
 - **The pass/fail rules need enough evidence (method 0.1.14).** One lucky
   matched alert used to pass the 70 % precision rule, and one lucky lead the
   21-day rule. Each now reads PASS or FAIL only when its 95 % range is wholly
