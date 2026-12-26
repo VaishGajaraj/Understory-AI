@@ -20,8 +20,9 @@ saved copy, byte for byte.
     moves, by 0.01 of a percentage point. The largest change in a share is
     Georgia's real alerts, 67.50 % to 67.57 %. Every number the write-up prints
     from this file stays the same at the precision it prints.
-  - `self-set-rates.json`: one cell, Sweden's labelled-watch catch rate at the
-    strictest budget, moves from 53.12 % to 53.08 %. Not printed in the write-up.
+  - `self-set-rates.json`: one cell, Alberta's labelled-watch catch rate at the
+    0.1 % budget, moves from 53.12 % to 53.08 %. Section 4.39 prints it as 53 %, which
+    stays right.
 - **No sentence, table or conclusion changes.** Both files are rebuilt.
 - One download from the loss-map server broke partway; that study was run
   again and finished normally.
