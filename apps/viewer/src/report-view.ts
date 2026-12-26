@@ -288,8 +288,8 @@ function renderRecallByArea(report: BenchmarkReport): Raw {
       </div>
       <div class="card-note">
         The minimum-detectable-size curve. The harness omits bins with no labeled events rather
-        than reporting them as zero, and emits no per-bin event count — so the bars show recall
-        only.
+        than reporting them as zero. The bars show recall only, not how many events are behind it;
+        the report file lists those counts.
       </div>
     </div>
   `

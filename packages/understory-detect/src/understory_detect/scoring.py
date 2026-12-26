@@ -65,12 +65,17 @@ class BenchmarkReport(BaseModel):
     n_events_with_optical_record: int = 0
     # Matched events with an optical date: the sample the lead median is over.
     n_lead_samples: int = 0
+    # The leads themselves, sorted, so the kill criterion can say how sure the
+    # median is (kill_criteria, intervals.median_range).
+    lead_samples_days: list[int] = Field(default_factory=list)
     # Mean spatial IoU over matched pairs — reported for honesty; not a match
     # requirement in v0; IoU is reported via mean_match_iou, not gated on.
     mean_match_iou: float | None = None
     # Minimum-detectable-size curve: recall per event-area bin, over confirmed
     # labels that carry area_ha. Keys like "0-1", "1-2", "2-5", "5-20", "20+".
     recall_by_area_ha: dict[str, float] = Field(default_factory=dict)
+    # How many confirmed events with an area fall in each of those bins.
+    events_by_area_ha: dict[str, int] = Field(default_factory=dict)
     calibration: CalibrationReport = Field(default_factory=CalibrationReport)
 
 
@@ -157,8 +162,10 @@ def score(
         median_lead_over_optical_days=median_lead,
         n_events_with_optical_record=len(with_optical),
         n_lead_samples=len(leads),
+        lead_samples_days=leads,
         mean_match_iou=mean_iou,
         recall_by_area_ha=_recall_by_area(confirmed, {id(ev) for _, ev in matches}),
+        events_by_area_ha=_events_by_area(confirmed),
         calibration=_calibration(detections, {id(det) for det, _ in matches}),
     )
 
@@ -184,6 +191,16 @@ def _recall_by_area(confirmed: list[DisturbanceEvent], matched_ids: set[int]) ->
             hits = sum(1 for e in in_bin if id(e) in matched_ids)
             curve[name] = hits / len(in_bin)
     return curve
+
+
+def _events_by_area(confirmed: list[DisturbanceEvent]) -> dict[str, int]:
+    """Confirmed events with an area, counted per bin (empty bins omitted)."""
+    counts: dict[str, int] = {}
+    for name, lo, hi in AREA_BINS_HA:
+        n = sum(1 for e in confirmed if e.area_ha is not None and lo <= e.area_ha < hi)
+        if n:
+            counts[name] = n
+    return counts
 
 
 SCORE_BINS: list[tuple[str, float, float]] = [

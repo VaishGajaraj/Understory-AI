@@ -915,7 +915,9 @@ The repository (a monorepo) holds four Python packages and a TypeScript viewer.
 labelled ones and reports event precision, recall, delay and the smallest
 event it can detect. Three kill criteria were written down before any real
 result: precision, smallest detectable event size, and how much earlier than
-optical alerts it warns. A run on made-up (synthetic) data reports
+optical alerts it warns. A criterion reads PASS or FAIL only when its 95 %
+range is wholly on one side of the line, so a few lucky matches cannot pass
+it (METHODOLOGY.md, section 5). A run on made-up (synthetic) data reports
 `SYNTHETIC` for each. The pass or fail it *would* have given is kept only
 for debugging, so a synthetic benchmark can never count as evidence.
 
