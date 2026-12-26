@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The pass/fail rules need enough evidence (method 0.1.14).** One lucky
+  matched alert used to pass the 70 % precision rule, and one lucky lead the
+  21-day rule. Each now reads PASS or FAIL only when its 95 % range is wholly
+  on one side of the line, and "not enough data" otherwise. The thresholds are
+  unchanged; the size rule still passes on one find because it states no
+  number. Reports now list each lead and the event count per size bin.
 - **The plot screener finds far more of the 2020 clearing.** It used a radar
   check that may flag only 1 % of all forest, so it ran out of flags where more was
   cleared. It now sets its cut-off on forest known to have stood through 2020

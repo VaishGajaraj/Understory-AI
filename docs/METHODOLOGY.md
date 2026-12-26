@@ -1,6 +1,6 @@
 # Understory Benchmark Methodology
 
-**Version 0.1.13 (draft)**. How Understory tests its forest-clearing detectors. A benchmark is a fixed, repeatable test, and its method is what others cite, so this file is versioned with the code. Reviewers can point at a frozen version, and every results report records the version that produced it.
+**Version 0.1.14 (draft)**. How Understory tests its forest-clearing detectors. A benchmark is a fixed, repeatable test, and its method is what others cite, so this file is versioned with the code. Reviewers can point at a frozen version, and every results report records the version that produced it.
 
 A radar satellite sends microwaves down and records what bounces back, so it sees through cloud. NISAR is a NASA and Indian (ISRO) radar satellite that uses long L-band waves (about 24 cm), which reach further through tree leaves. It passes over the same spot every 12 days. "Coherence" is how alike two radar images of the same spot, taken days apart, are (0 = nothing alike, 1 = identical). A pixel is one square of the map.
 
@@ -278,6 +278,18 @@ Kill criteria: missing them means the approach does not work.
 - Events ≤ 2 ha can be detected.
 - Median detection lead over optical alerts in the cloudy season in the tropics ≥ 21 days, measured against the earliest available operational alert (see §4), not any single system. Lead over optical is hard to show in open canopy, where optical alerts are fast. The paper's main AOI (dry pine-oak, `benchmarks/sierra-madre-t99`) is fairly open, so this criterion may not be testable there.
 
+**How sure a verdict must be (from 0.1.14).** A test with a few labels can hit any number by luck: one matched alert is 100 % precision, and one early alert is a median lead of whatever that alert's lead was. So the precision and lead criteria now ask for a 95 % range, not just the number:
+
+- **PASS** only when the whole 95 % range is on the passing side of the line (at or above 70 %, at or above 21 days).
+- **FAIL** only when the whole range is on the failing side.
+- **INSUFFICIENT_DATA** when the range crosses the line, because more labels could still go either way.
+
+Precision uses the Wilson range for a share (Wilson 1927), which Brown, Cai and DasGupta (2001) recommend for small samples. The lead uses the range between two ranked values that brackets a median without assuming any shape for the lead times (Conover 1999, section 3.2); it needs at least 6 matched leads. Olofsson et al. (2014) ask land-change accuracy reports to give such ranges rather than bare percentages. As a rough guide, at 80 % precision about 85 alerts are needed before precision can pass.
+
+Sources: Wilson, E. B. (1927), *J. Am. Stat. Assoc.* 22(158):209-212. Brown, L. D., Cai, T. T. & DasGupta, A. (2001), *Statistical Science* 16(2):101-133. Conover, W. J. (1999), *Practical Nonparametric Statistics*, 3rd ed., Wiley. Olofsson, P. et al. (2014), *Remote Sensing of Environment* 148:42-57.
+
+The thresholds themselves (70 %, 2 ha, 21 days) are unchanged. The size criterion states no number, only "can be detected", so it cannot be held against a range: one find still passes it. A recall floor for events of 2 ha or less should be set before real data arrives. Two limits remain: alerts and clearings come in clusters, so they are not fully independent and the ranges are somewhat too narrow; and a run with no alerts at all against confirmed events still reads FAIL on precision, as before.
+
 These thresholds live in code (`understory_detect.kill_criteria`), are checked on every benchmark run, and the go/no-go verdict is written into every report: PASS, FAIL, or INSUFFICIENT_DATA per criterion on real data. A synthetic benchmark gives no verdict: each criterion reports SYNTHETIC, with the status the same numbers would have given kept beside it as `scaffold_status`. If the numbers fall short on real data, the analysis of the failure is published anyway.
 
 ## 5b. Confidence calibration
@@ -296,6 +308,12 @@ Known v0 synthetic limits (`scripts/size_sweep.py`, now swept by width and parti
 
 ## Changelog
 
+- **0.1.14** (2026-12): precision and lead now need a 95 % range on one side
+  of their line to read PASS or FAIL; otherwise INSUFFICIENT_DATA (section 5).
+  Before, one lucky matched alert passed the 70 % precision test and one lucky
+  lead passed the 21-day test. Reports now also list each lead and how many
+  events fall in each size bin. The thresholds are unchanged. No result on
+  real data exists yet, so no verdict changes.
 - **0.1.13** (2026-12): a pass the scene guard throws out no longer stays in
   the rolling baseline or restarts the persistence count (stage 5). Before,
   rain on two passes ahead of a clearing hid most of it, and rain on
