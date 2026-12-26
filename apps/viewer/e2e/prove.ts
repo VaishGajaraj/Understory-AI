@@ -54,6 +54,20 @@ const BREAKS = [
     to: 'return [west + 1, south + 1, east + 1.1, north + 1.1]',
     step: 'map page: clicking an alert on the map opens it',
   },
+  {
+    what: 'the phone layout never switches on',
+    file: 'app.css',
+    from: '@media (max-width: 860px)',
+    to: '@media (max-width: 86px)',
+    step: 'map page: on a phone the map comes first and still works',
+  },
+  {
+    what: 'the report keeps its wide rows on a phone',
+    file: 'app.css',
+    from: '  .criterion,\n  .two-col {',
+    to: '  .two-col {',
+    step: 'map page: on a phone every verdict in the report can be read',
+  },
 ]
 
 const VIEWER = join(import.meta.dir, '..')

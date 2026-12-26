@@ -1391,7 +1391,54 @@ button.legend-item {
     max-height: 50vh;
   }
 
-  .report {
+  /* The report's rows are laid out for a wide page. Their box hides what sticks
+   * out of it, so on a phone the PASS or FAIL at the end of a row was cut off. */
+  .report-inner {
+    padding: 20px 12px 40px;
+  }
+
+  .verdict {
+    flex-wrap: wrap;
+  }
+
+  .verdict > .spacer {
+    display: none;
+  }
+
+  .verdict > :nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .verdict-run {
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .criterion,
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .criterion-status {
+    justify-self: start;
+    padding: 4px 8px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Six columns do not stack into anything readable, so this table scrolls. */
+  .runs {
     overflow-x: auto;
+  }
+
+  .run-row {
+    min-width: 760px;
+  }
+
+  .note {
+    overflow-wrap: anywhere;
   }
 }
