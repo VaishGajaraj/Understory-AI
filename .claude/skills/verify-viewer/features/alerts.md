@@ -20,5 +20,7 @@ Open `/`. For another run, add `?report=<path>&labels=<path>`.
 
 - The toy run has one alert, too few to test a list. The check uses the
   `synthetic-reference` run, which has three.
+- No alert in that run is a `candidate`, so that filter is only checked on an empty
+  list.
 - The arrow keys move the map, not the list, while the map has focus.
 - The label layer switch has no step yet.

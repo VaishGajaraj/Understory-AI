@@ -19,4 +19,5 @@ a missing report shows an error with the file's name.
 ## Gotchas
 
 - The map is hidden while the report shows, and has to be told its size again when
-  it comes back. The check looks at the map's width for this.
+  it comes back. The check compares the map's size with the space it
+  should fill.

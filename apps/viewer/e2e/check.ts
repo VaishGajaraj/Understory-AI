@@ -14,8 +14,6 @@ import { join, resolve } from 'node:path'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { type Browser, type Locator, type Page, chromium } from 'playwright-core'
 
-import { LOSS_BANDS, type ScreenedPlot, parseScreen } from '../src/plot-screen'
-import { screenBounds } from '../src/screen-map'
 import { bboxOf } from '../src/triage'
 
 const REPO = resolve(import.meta.dir, '../../..')
@@ -81,13 +79,19 @@ async function step(
     viewport: { width: 1440, height: 900 },
     acceptDownloads: true,
   })
+  // Fonts and satellite pictures come from other servers. The map draws nothing until
+  // each picture has arrived or failed, so a slow server would fail a working page.
+  await context.route(
+    (requested) => requested.origin !== BASE,
+    (route) => route.abort(),
+  )
   const page = await context.newPage()
   page.setDefaultTimeout(10_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
     // A file that did not arrive is not a script error: some steps ask for a missing
-    // one, and the satellite pictures and fonts come from other people's servers.
+    // one, and requests to other servers are refused above.
     if (message.type() === 'error' && !NETWORK.test(message.text())) errors.push(message.text())
   })
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -136,7 +140,10 @@ async function spotOf(
     y: pane.y + pane.height / 2 + (mercatorY(lat) - (y0 + y1) / 2) * scale,
   }
   expect(
-    spot.x > pane.x && spot.x < pane.x + pane.width && spot.y > pane.y,
+    spot.x > pane.x &&
+      spot.x < pane.x + pane.width &&
+      spot.y > pane.y &&
+      spot.y < pane.y + pane.height,
     `${lon}, ${lat} is off the map pane`,
   )
   return spot
@@ -157,6 +164,14 @@ async function hoverShape(page: Page, spot: Spot): Promise<void> {
 async function clickShape(page: Page, spot: Spot): Promise<void> {
   await hoverShape(page, spot)
   await page.mouse.click(spot.x, spot.y)
+}
+
+/** The view a page should open on: every shape, plus the margin the page adds. */
+function viewOf(geometries: Geometry[], marginOf: (box: Box) => number): Box {
+  const box = bboxOf(geometries)
+  if (!box) throw new Error('the data file has no shapes')
+  const margin = marginOf(box)
+  return [box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin]
 }
 
 const middle = (geometry: Geometry): [number, number] => {
@@ -227,9 +242,10 @@ async function checkMapPage(browser: Browser): Promise<void> {
   })
 
   await open('map page: clicking an alert on the map opens it', async (page) => {
-    const box = bboxOf(alertsInRun.map((d) => d.geometry)) as Box
-    const pad = 0.004
-    const view: Box = [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad]
+    const view = viewOf(
+      alertsInRun.map((d) => d.geometry),
+      () => 0.004,
+    )
     const target = alertsInRun.find((d) => d.id === byScore[2])
     expect(target !== undefined, 'the third alert has no shape')
     await clickShape(page, await spotOf(page, middle(target.geometry), view, 36))
@@ -253,11 +269,16 @@ async function checkMapPage(browser: Browser): Promise<void> {
 
   await open('map page: the c and x keys mark the open alert', async (page) => {
     const status = page.locator('.inspector-title .pill')
-    await status.waitFor()
-    await page.keyboard.press('x')
-    same(await textOf(status), 'rejected', 'status after x')
-    await page.keyboard.press('c')
-    same(await textOf(status), 'confirmed', 'status after c')
+    // Start with the key that changes the status, or a dead key could pass.
+    const keys: [string, string][] = [
+      ['c', 'confirmed'],
+      ['x', 'rejected'],
+    ]
+    if ((await textOf(status)) === 'confirmed') keys.reverse()
+    for (const [key, wanted] of keys) {
+      await page.keyboard.press(key)
+      same(await textOf(status), wanted, `status after ${key}`)
+    }
   })
 
   await open('map page: each filter lists what its count says', async (page) => {
@@ -280,8 +301,10 @@ async function checkMapPage(browser: Browser): Promise<void> {
     await page.locator('[data-view="alerts"]').click()
     await page.locator(row).first().waitFor()
     expect(!(await shown.isVisible()), 'the report still covers the map')
-    const canvas = await page.locator('[data-map] canvas').boundingBox()
-    expect((canvas?.width ?? 0) > 300, 'the map did not get its size back')
+    await until(async () => {
+      const canvas = await page.locator('[data-map] canvas').boundingBox()
+      same(canvas, await page.locator('[data-map]').boundingBox(), 'the map fills its pane')
+    })
   })
 
   await open('map page: export downloads the alerts in the file', async (page) => {
@@ -307,10 +330,26 @@ async function checkMapPage(browser: Browser): Promise<void> {
 // --- plot page -------------------------------------------------------------
 
 async function checkPlotPage(browser: Browser): Promise<void> {
-  const { plots } = parseScreen(readJson(PLOTS), PLOTS)
+  type Plot = { id: string; status: string; geometry: Geometry; loss: string[] }
+  const plots = (readJson(PLOTS) as FeatureCollection).features.map((feature): Plot => {
+    const facts = feature.properties as Record<string, unknown>
+    const loss = ['2001-2019', '2020', '2021', '2022-2025'].flatMap((years) => {
+      const ha = facts[`Hansen loss ${years} ha`]
+      return typeof ha === 'number' ? `${ha.toFixed(2)} ha` : []
+    })
+    return {
+      id: String(facts.plot),
+      status: String(facts.status),
+      geometry: feature.geometry,
+      loss,
+    }
+  })
   const ids = plots.map((p) => p.id).sort()
-  const all = screenBounds(plots)
-  const byId = (id: string) => plots.find((p) => p.id === id) as ScreenedPlot
+  const viewOn = (shown: Plot[]) =>
+    viewOf(
+      shown.map((p) => p.geometry),
+      ([west, south, east, north]) => Math.max(0.002, (east - west) * 0.05, (north - south) * 0.05),
+    )
   const row = '.queue-row'
   const rowIds = (page: Page) => texts(page.locator(`${row} .row-id`))
   const title = (page: Page) => textOf(page.locator('.inspector-title'))
@@ -332,22 +371,21 @@ async function checkPlotPage(browser: Browser): Promise<void> {
       same(await title(page), `Plot ${plot.id}`, 'sheet')
       same(await textOf(page.locator('.status-pill')), plot.status, `${plot.id} status`)
       const shown = await texts(page.locator('.loss-value'))
-      const wanted = LOSS_BANDS.flatMap((b) => (plot.loss ? `${plot.loss[b].toFixed(2)} ha` : []))
-      same(shown, wanted, `${plot.id} loss`)
+      same(shown, plot.loss, `${plot.id} loss`)
     }
   })
 
   await open('plot page: clicking a point on the map opens it and moves there', async (page) => {
-    const point = plots.find((p) => p.geometry.type === 'Point') as ScreenedPlot
-    await clickShape(page, await spotOf(page, middle(point.geometry), all, 36, 15))
+    const point = plots.find((p) => p.geometry.type === 'Point') as Plot
+    await clickShape(page, await spotOf(page, middle(point.geometry), viewOn(plots), 36, 15))
     await until(async () => same(await title(page), `Plot ${point.id}`, 'sheet'))
     await until(async () => same(inAddress(page), point.id, 'plot in the address'))
-    const near = screenBounds([point])
+    const near = viewOn([point])
     await Bun.sleep(2500)
     await hoverShape(page, await spotOf(page, middle(point.geometry), near, 80, 15))
   })
 
-  const outline = plots.find((p) => p.geometry.type !== 'Point') as ScreenedPlot
+  const outline = plots.find((p) => p.geometry.type !== 'Point') as Plot
   await open(
     'plot page: a link opens on its plot, and its outline can be clicked',
     async (page) => {
@@ -355,7 +393,7 @@ async function checkPlotPage(browser: Browser): Promise<void> {
       // A search that hides the plot: clicking it on the map must bring the list back.
       await search(page).fill('no such plot')
       same(await page.locator(row).count(), 0, 'rows for a search that matches nothing')
-      const view = screenBounds([outline])
+      const view = viewOn([outline])
       await clickShape(page, await spotOf(page, middle(outline.geometry), view, 80, 15))
       await until(async () => same(await page.locator(row).count(), plots.length, 'rows'))
       same(await title(page), `Plot ${outline.id}`, 'sheet')
@@ -364,23 +402,30 @@ async function checkPlotPage(browser: Browser): Promise<void> {
   )
 
   await open('plot page: search narrows the list and the address follows', async (page) => {
-    const only = byId(ids[ids.length - 1] as string)
-    await search(page).pressSequentially(only.id.toUpperCase())
-    same(await rowIds(page), [only.id], 'plots listed')
-    await until(async () => same(inAddress(page), only.id, 'plot in the address'))
+    const last = ids[ids.length - 1] as string
+    await search(page).pressSequentially(last.toUpperCase())
+    same(await rowIds(page), [last], 'plots listed')
+    await until(async () => same(inAddress(page), last, 'plot in the address'))
     await page.reload()
-    same(await title(page), `Plot ${only.id}`, 'sheet after a reload')
+    same(await title(page), `Plot ${last}`, 'sheet after a reload')
   })
 
   await open('plot page: arrow keys move through the list', async (page) => {
+    // Too short for the whole list, so the page has to scroll to the selected row.
+    await page.setViewportSize({ width: 1440, height: 520 })
     await page.locator(row).first().waitFor()
     const listed = await rowIds(page)
     for (const id of listed.slice(1)) {
       await page.keyboard.press('ArrowDown')
       same(await title(page), `Plot ${id}`, 'after down')
     }
-    const last = page.locator(`${row}.is-selected`)
-    expect(await last.isVisible(), 'the selected row is not visible')
+    const list = await page.locator('.queue-list').boundingBox()
+    const selected = await page.locator(`${row}.is-selected`).boundingBox()
+    expect(list !== null && selected !== null, 'the list or its selected row has no size')
+    expect(
+      selected.y >= list.y - 1 && selected.y + selected.height <= list.y + list.height + 1,
+      'the selected row is scrolled out of sight',
+    )
     await page.keyboard.press('ArrowUp')
     same(await title(page), `Plot ${listed.at(-2)}`, 'after up')
   })
@@ -441,6 +486,10 @@ for (const file of [REPORT, ALERTS, LABELS, TOY, PLOTS]) {
     process.exit(2)
   }
 }
+if (await fetch(BASE).catch(() => null)) {
+  console.error(`port ${PORT} is in use, so this would check someone else's copy; set another PORT`)
+  process.exit(2)
+}
 rmSync(EVIDENCE, { recursive: true, force: true })
 mkdirSync(EVIDENCE, { recursive: true })
 
@@ -454,7 +503,7 @@ let browser: Browser | null = null
 try {
   // The first request builds the page, so "ready" means the page itself answers.
   await until(async () => {
-    expect(server.exitCode === null, `the dev server stopped; is port ${PORT} taken?`)
+    expect(server.exitCode === null, 'the dev server stopped')
     expect((await fetch(BASE)).ok, 'the dev server is not answering')
   }, 30_000)
   browser = await chromium.launch({
@@ -467,6 +516,8 @@ try {
 } finally {
   await browser?.close()
   server.kill()
+  // Wait, so the next run does not find this one's port still taken.
+  await server.exited
 }
 
 if (results.length === 0) {

@@ -32,8 +32,9 @@ where Chrome is already installed, and keeps the pictures as `viewer-pictures`.
 If the check stops before its first step:
 
 - `missing /benchmarks/...`: run the `make` line above.
-- `the dev server stopped; is port 5199 taken?`: read
-  `data/scratch/viewer-check/evidence/server.log`, or set another `PORT`.
+- `port 5199 is in use`: another copy is running, maybe from a run that was killed.
+  Stop it, or set another `PORT`.
+- `the dev server stopped`: the reason is printed just above it.
 - `Chromium distribution 'chrome' is not found`: this machine has no Chrome; see
   Launch.
 
@@ -63,14 +64,17 @@ should be and requires the mouse to turn into a hand there before it clicks.
 ended, and the server's log. Each run replaces it. A pass means the real page was
 used in the real way: no step calls the app's own functions to change the page.
 
+The maps in the pictures have no satellite images behind them. The check refuses
+every request to another server, because a slow one would fail a working page.
+
 ## Prove the check still works
 
 ```sh
 cd apps/viewer && bun run e2e/prove.ts
 ```
 
-It breaks the viewer on purpose, one way at a time, and requires the matching step
-to fail. It refuses to run if `apps/viewer/src` has uncommitted changes, and puts
+It checks that the steps pass, then breaks the viewer on purpose, one way at a time,
+and requires the matching step to fail. It refuses to run if `apps/viewer/src` has uncommitted changes, and puts
 the file back after each break. If it is killed halfway, run
 `git checkout apps/viewer/src`.
 
@@ -78,7 +82,8 @@ the file back after each break. If it is killed halfway, run
 
 - **Plot page: real.** `apps/viewer/e2e/plots/` holds outlines traced from real
   patches of tree loss in Pará, Brazil, and the screener's real answers for them.
-  They are places, not farms. `scripts/make_viewer_check_plots.py` says how to
+  Four more are points picked by hand, one of them outside the area the screener covers.
+  All are places, not farms. `scripts/make_viewer_check_plots.py` says how to
   rebuild them; do that if the screener's output format changes.
 - **Map page: made up.** No real NISAR run exists yet, so it uses the test
   benchmarks' invented scenes. They exercise the page. Never quote them as results.

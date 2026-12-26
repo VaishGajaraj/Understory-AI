@@ -34,6 +34,20 @@ const BREAKS = [
     step: 'map page: a mark survives a reload, and clear removes it',
   },
   {
+    what: 'the x key does nothing',
+    file: 'app.ts',
+    from: "if (key === 'c' || key === 'x') {",
+    to: "if (key === 'c') {",
+    step: 'map page: the c and x keys mark the open alert',
+  },
+  {
+    what: 'the plot list does not follow the selected plot',
+    file: 'screen-app.ts',
+    from: "row?.scrollIntoView({ block: 'nearest' })",
+    to: '',
+    step: 'plot page: arrow keys move through the list',
+  },
+  {
     what: 'the alerts map opens far from the alerts',
     file: 'map.ts',
     from: 'return [west - pad, south - pad, east + pad, north + pad]',
@@ -42,10 +56,30 @@ const BREAKS = [
   },
 ]
 
-const dirty = Bun.spawnSync(['git', 'status', '--porcelain', '--', SRC]).stdout.toString()
-if (dirty) {
-  console.error(`commit or stash these first, since this edits them:\n${dirty}`)
+const VIEWER = join(import.meta.dir, '..')
+
+const status = Bun.spawnSync(['git', 'status', '--porcelain', '--', 'src'], { cwd: VIEWER })
+const dirty = status.stdout.toString()
+if (status.exitCode !== 0 || dirty) {
+  console.error(`commit or stash these first, since this edits them:\n${dirty || status.stderr}`)
   process.exit(2)
+}
+
+function check(step: string): { exitCode: number; output: string } {
+  const run = Bun.spawnSync(['bun', 'run', 'e2e/check.ts', '--only', step], {
+    cwd: VIEWER,
+    stderr: 'inherit',
+  })
+  return { exitCode: run.exitCode, output: run.stdout.toString() }
+}
+
+// A step that already fails would look like a break that was caught.
+for (const step of new Set(BREAKS.map((b) => b.step))) {
+  const { exitCode, output } = check(step)
+  if (exitCode !== 0) {
+    console.error(`this step fails before anything is broken:\n${output}`)
+    process.exit(2)
+  }
 }
 
 let missed = 0
@@ -56,19 +90,14 @@ for (const { what, file, from, to, step } of BREAKS) {
     console.error(`${file} no longer has exactly one "${from}"; update e2e/prove.ts`)
     process.exit(2)
   }
-  let output: string
-  let exitCode: number
+  let result: ReturnType<typeof check>
   try {
     writeFileSync(path, original.replace(from, to))
-    const run = Bun.spawnSync(['bun', 'run', 'e2e/check.ts', '--only', step], {
-      cwd: join(import.meta.dir, '..'),
-      stderr: 'inherit',
-    })
-    output = run.stdout.toString()
-    exitCode = run.exitCode
+    result = check(step)
   } finally {
     writeFileSync(path, original)
   }
+  const { exitCode, output } = result
   const caught = exitCode === 1 && output.includes(`FAIL  ${step}`)
   if (!caught) missed += 1
   console.log(`${caught ? 'CAUGHT' : 'MISSED'}  ${what}`)

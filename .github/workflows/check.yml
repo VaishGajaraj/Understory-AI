@@ -52,6 +52,7 @@ jobs:
   # breaks them on purpose to show the check still notices.
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
