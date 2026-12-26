@@ -15,8 +15,9 @@ saved copy, byte for byte.
 - **88 of 90 files came out the same, byte for byte.**
 - **Two did not, and both had missed the December 19 rerun that counts cells
   sitting exactly at the cut-off** (they were last rebuilt before that change):
-  - `precision-forecast.json` (section 4.62): at 17 of 24 sites a count of
-    alerts or false alarms moves by 1 or 2. The largest change in a share is
+  - `precision-forecast.json` (section 4.62): at 15 of 24 sites a count of
+    alerts or false alarms moves by 1 or 2, and at two more only a forecast
+    moves, by 0.01 of a percentage point. The largest change in a share is
     Georgia's real alerts, 67.50 % to 67.57 %. Every number the write-up prints
     from this file stays the same at the precision it prints.
   - `self-set-rates.json`: one cell, Sweden's labelled-watch catch rate at the
