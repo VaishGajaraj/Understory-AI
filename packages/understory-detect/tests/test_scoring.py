@@ -95,6 +95,8 @@ def test_lead_over_optical_and_size_curve():
     assert report.n_events_with_optical_record == 1
     # size curve: the 1.5 ha event was found, the 30 ha event was missed
     assert report.recall_by_area_ha == {"1-2": 1.0, "20+": 0.0}
+    # how many events each share is of, for the kill criteria to weigh
+    assert report.events_by_area_ha == {"1-2": 1, "20+": 1}
 
 
 def test_calibration_measures_overconfidence():
@@ -135,6 +137,7 @@ def test_medians_average_the_two_middle_values():
     report = make_report(detections, events)
     assert report.median_lead_over_optical_days == 18.0  # not 30, the upper middle
     assert report.n_lead_samples == 2
+    assert report.lead_samples_days == [6, 30]
 
 
 def test_labels_outside_the_area_or_dates_are_not_scored():

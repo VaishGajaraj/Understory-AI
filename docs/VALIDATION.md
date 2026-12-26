@@ -5,6 +5,28 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 24, 2026, every study rerun
+
+Scope: every step of `make public-coherence` (78 commands), which rewrites all
+90 result files from the public data. The second review on December 23 reran
+29 of them; this pass reran the rest as well and compared each file with the
+saved copy, byte for byte.
+
+- **88 of 90 files came out the same, byte for byte.**
+- **Two did not, and both had missed the December 19 rerun that counts cells
+  sitting exactly at the cut-off** (they were last rebuilt before that change):
+  - `precision-forecast.json` (section 4.62): at 15 of 24 sites a count of
+    alerts or false alarms moves by 1 or 2, and at two more only a forecast
+    moves, by 0.01 of a percentage point. The largest change in a share is
+    Georgia's real alerts, 67.50 % to 67.57 %. Every number the write-up prints
+    from this file stays the same at the precision it prints.
+  - `self-set-rates.json`: one cell, Alberta's labelled-watch catch rate at the
+    0.1 % budget, moves from 53.12 % to 53.08 %. Section 4.39 prints it as 53 %, which
+    stays right.
+- **No sentence, table or conclusion changes.** Both files are rebuilt.
+- One download from the loss-map server broke partway; that study was run
+  again and finished normally.
+
 ## December 23, 2026, second full review
 
 Scope: the whole repo, read again from scratch: open pull requests, core code,

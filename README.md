@@ -179,7 +179,9 @@ results and the paper's L-band prediction. It reads your login from
 Set before building: the idea is worth pursuing if, against an outside answer
 key, at least 70% of its alerts are real at a useful catch rate, clearings of
 2 ha or less can be seen, and in cloudy tropical seasons it beats camera-based
-alerts by a median of at least 21 days. If it falls short,
+alerts by a median of at least 21 days. A rule passes or fails only when the
+result is clear of its line even allowing for chance, so a few lucky matches
+cannot pass it. If it falls short,
 the failure analysis is published anyway.
 
 Every benchmark run also writes a `*-alerts.geojson` file next to its report, a map
