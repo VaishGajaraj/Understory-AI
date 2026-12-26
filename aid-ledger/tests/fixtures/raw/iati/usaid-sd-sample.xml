@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic IATI activity file for tests. Not real data. -->
+<iati-activities version="2.03">
+  <iati-activity default-currency="USD">
+    <iati-identifier>US-GOV-1-72099919IO00001</iati-identifier>
+    <reporting-org ref="US-GOV-1" type="10"><narrative>U.S. Agency for International Development</narrative></reporting-org>
+    <title><narrative>Synthetic: emergency nutrition</narrative></title>
+    <participating-org role="1" ref="US-GOV-1"><narrative>U.S. Agency for International Development</narrative></participating-org>
+    <participating-org role="4"><narrative>UNICEF</narrative></participating-org>
+    <recipient-country code="SD"/>
+    <activity-date type="2" iso-date="2019-03-01"/>
+    <activity-date type="3" iso-date="2021-02-28"/>
+    <transaction>
+      <transaction-type code="2"/>
+      <transaction-date iso-date="2019-03-15"/>
+      <value currency="USD" value-date="2019-03-15">10000000</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3"/>
+      <transaction-date iso-date="2020-06-30"/>
+      <value value-date="2020-06-30">9500000</value>
+    </transaction>
+    <transaction>
+      <transaction-type code="3"/>
+      <transaction-date iso-date="2020-07-30"/>
+      <value currency="EUR" value-date="2020-07-30">100</value>
+    </transaction>
+  </iati-activity>
+  <iati-activity default-currency="USD">
+    <iati-identifier>US-GOV-1-72066322CA00007</iati-identifier>
+    <title><narrative>Synthetic: other country</narrative></title>
+    <participating-org role="4"><narrative>Sahel Water Partners</narrative></participating-org>
+    <recipient-country code="ET"/>
+    <transaction>
+      <transaction-type code="2"/>
+      <transaction-date iso-date="2022-06-01"/>
+      <value>400000</value>
+    </transaction>
+  </iati-activity>
+</iati-activities>

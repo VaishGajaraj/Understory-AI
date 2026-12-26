@@ -1,0 +1,10 @@
+Country Code,Country Name,Managing Agency Name,Activity ID,Activity Name,Activity Project Number,Activity Start Date,Activity End Date,Implementing Partner Name,Transaction Type Name,Fiscal Year,Current Dollar Amount
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-1,Synthetic: emergency nutrition,72099919IO00001,2019-03-01,2021-02-28,United Nations Children's Fund,Obligations,2019,6000000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-1,Synthetic: emergency nutrition,72099919IO00001,2019-03-01,2021-02-28,United Nations Children's Fund,Obligations,2020,4000000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-1,Synthetic: emergency nutrition,72099919IO00001,2019-03-01,2021-02-28,United Nations Children's Fund,Disbursements,2020,9500000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-2,Synthetic: agriculture markets,720-999-20-C-00002,2020-02-01,2023-01-31,Example Development Associates,Obligations,2020,3000000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-3,Synthetic: water points,,2021-04-15,2023-03-31,Sahel Water Partners Inc.,Obligations,2021,2050000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-9,Synthetic: older nutrition award,72099917IO00009,2017-01-01,2018-12-31,UNICEF,Obligations,2017,7000000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-6,Synthetic: withheld award,,2022-05-01,2024-04-30,Redacted,Obligations,2022,750000
+SDN,Sudan,U.S. Agency for International Development,SYN-ACT-1,Synthetic: emergency nutrition,72099919IO00001,2019-03-01,2021-02-28,United Nations Children's Fund,Appropriated and Planned,2019,12000000
+ETH,Ethiopia,U.S. Agency for International Development,SYN-ACT-7,Synthetic: other country,72066322CA00007,2022-06-01,2023-05-31,Sahel Water Partners,Obligations,2022,400000
