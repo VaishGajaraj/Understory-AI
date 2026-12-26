@@ -162,4 +162,8 @@ in a browser, it shows plain unstyled markup. Read it as a spec, or view it in t
 bun run fmt && bun run lint && bun run typecheck && bun test
 ```
 
+`bun run check:browser`, in this folder, opens both pages in Google Chrome and uses them as a
+person would: clicks on the map, arrow keys, search, reloads and downloads. CI runs it on every pull
+request. How to run it and add to it: [`.claude/skills/verify-viewer/SKILL.md`](../../.claude/skills/verify-viewer/SKILL.md).
+
 [maplibre-gl]: https://maplibre.org/maplibre-gl-js/docs/
