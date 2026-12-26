@@ -74,8 +74,8 @@ cd apps/viewer && bun run e2e/prove.ts
 ```
 
 It checks that the steps pass, then breaks the viewer on purpose, one way at a time,
-and requires the matching step to fail. It refuses to run if `apps/viewer/src` has uncommitted changes, and puts
-the file back after each break. If it is killed halfway, run
+and requires the matching step to fail. It refuses to run if `apps/viewer/src` has
+uncommitted changes, and puts the file back after each break. If it is killed halfway, run
 `git checkout apps/viewer/src`.
 
 ## Data

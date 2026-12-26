@@ -8,5 +8,5 @@
 | [Plot list and map](plots.md) | plot | list, sheets, map clicks, search, arrow keys, filters, links |
 
 Not checked: how the pages look on a phone, the satellite pictures behind the maps
-(they come from Esri's server, which the check never calls), two tabs open at once, and browsers other than
-Chrome.
+(they come from Esri's server, which the check never calls), two tabs open at once,
+and browsers other than Chrome.

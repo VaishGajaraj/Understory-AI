@@ -303,7 +303,13 @@ async function checkMapPage(browser: Browser): Promise<void> {
     expect(!(await shown.isVisible()), 'the report still covers the map')
     await until(async () => {
       const canvas = await page.locator('[data-map] canvas').boundingBox()
-      same(canvas, await page.locator('[data-map]').boundingBox(), 'the map fills its pane')
+      const pane = await page.locator('[data-map]').boundingBox()
+      expect(canvas !== null && pane !== null, 'the map has no size on the page')
+      // The map is drawn in whole pixels, so it can be a fraction smaller.
+      expect(
+        Math.abs(canvas.width - pane.width) < 1 && Math.abs(canvas.height - pane.height) < 1,
+        `the map is ${canvas.width} by ${canvas.height} in a ${pane.width} by ${pane.height} space`,
+      )
     })
   })
 
