@@ -6,7 +6,8 @@
 | [Marks](marks.md) | map | a mark survives a reload, clear removes it, `c` and `x` keys |
 | [Report and export](report-and-export.md) | map | report tab, export, missing report |
 | [Plot list and map](plots.md) | plot | list, sheets, map clicks, search, arrow keys, filters, links |
+| Phone size | both | the map comes first and still works, every verdict in the report can be read |
 
-Not checked: how the pages look on a phone, the satellite pictures behind the maps
-(they come from Esri's server, which the check never calls), two tabs open at once,
-and browsers other than Chrome.
+Not checked: touch on a real phone (the check uses a phone-sized window and a mouse),
+the satellite pictures behind the maps (they come from Esri's server, which the check
+never calls), two tabs open at once, and browsers other than Chrome.

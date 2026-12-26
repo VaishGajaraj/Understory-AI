@@ -7,6 +7,14 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The map and plot pages fit on a phone.** On a narrow screen the list and
+  the detail panel used to sit beside the map at their desktop widths (648 px
+  together), leaving no room for the map. Below 860 px wide the map now sits
+  on top, with the list and the detail panel below it, and the page scrolls.
+  The report page stacks its rows, so each PASS or FAIL can be read. The
+  browser check opens both pages at phone size.
+  The page also names its own tab icon, so the browser no longer asks the
+  server for one and gets an error.
 - **Every study rerun from the public data.** 88 of 90 result files came out
   the same, byte for byte. Two (`precision-forecast`, `self-set-rates`) had
   missed the December 19 rerun; counts move by 1 or 2 and no printed number

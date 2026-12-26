@@ -184,6 +184,35 @@ const middle = (geometry: Geometry): [number, number] => {
 const texts = (rows: Locator) => rows.allTextContents().then((all) => all.map((t) => t.trim()))
 const textOf = async (one: Locator) => ((await one.textContent()) ?? '').trim()
 
+// --- phone size ------------------------------------------------------------
+
+const PHONE = { width: 390, height: 844 }
+
+/** Open the same address again at a phone's size, as a phone would. */
+async function onPhone(page: Page): Promise<void> {
+  await page.setViewportSize(PHONE)
+  await page.reload()
+}
+
+/** Nothing sticks out sideways, so the page never has to be dragged left or right. */
+async function fitsAcross(page: Page): Promise<void> {
+  const width = await page.evaluate(() => document.documentElement.scrollWidth)
+  expect(width <= PHONE.width, `the page is ${width} px wide on a ${PHONE.width} px screen`)
+}
+
+/** The map has the full width and most of the height, with the list and details below it. */
+async function mapOnTop(page: Page): Promise<void> {
+  const boxes = await Promise.all(
+    ['.map-pane', '.queue', '.inspector'].map((part) => page.locator(part).boundingBox()),
+  )
+  const [map, list, details] = boxes
+  expect(!!map && !!list && !!details, 'the map, the list or the details have no size')
+  same(map.width, PHONE.width, 'width of the map')
+  expect(map.height >= PHONE.height / 2, `the map is only ${map.height} px high`)
+  expect(list.y >= map.y + map.height - 1, 'the list is not below the map')
+  expect(details.y >= list.y + list.height - 1, 'the details are not below the list')
+}
+
 // --- map page --------------------------------------------------------------
 
 async function checkMapPage(browser: Browser): Promise<void> {
@@ -311,6 +340,45 @@ async function checkMapPage(browser: Browser): Promise<void> {
         `the map is ${canvas.width} by ${canvas.height} in a ${pane.width} by ${pane.height} space`,
       )
     })
+  })
+
+  await open('map page: on a phone the map comes first and still works', async (page) => {
+    await onPhone(page)
+    await page.locator(row).first().waitFor()
+    await fitsAcross(page)
+    await mapOnTop(page)
+    const view = viewOf(
+      alertsInRun.map((d) => d.geometry),
+      () => 0.004,
+    )
+    const target = alertsInRun.find((d) => d.id === byScore[2])
+    expect(target !== undefined, 'the third alert has no shape')
+    await clickShape(page, await spotOf(page, middle(target.geometry), view, 36))
+    await until(async () => same(await openId(page), target.id, 'alert opened'))
+  })
+
+  await open('map page: on a phone every verdict in the report can be read', async (page) => {
+    await onPhone(page)
+    await page.locator('[data-view="report"]').click()
+    const verdicts = page.locator('.criterion-status')
+    await verdicts.first().waitFor()
+    await fitsAcross(page)
+    // Rows cut off by the box around them are still "visible" to the browser, so measure.
+    for (const part of await page.locator('.criterion-status, .metric-value').all()) {
+      const box = await part.boundingBox()
+      expect(box !== null, 'part of the report has no size')
+      expect(
+        box.x >= 0 && box.x + box.width <= PHONE.width,
+        `"${await textOf(part)}" runs from ${box.x} to ${box.x + box.width} px`,
+      )
+    }
+    const last = page.locator('.run-verdict')
+    await last.scrollIntoViewIfNeeded()
+    const box = await last.boundingBox()
+    expect(
+      box !== null && box.x >= 0 && box.x + box.width <= PHONE.width,
+      'the last column of the run table cannot be scrolled into view',
+    )
   })
 
   await open('map page: export downloads the alerts in the file', async (page) => {
@@ -448,6 +516,16 @@ async function checkPlotPage(browser: Browser): Promise<void> {
       listed += count
     }
     same(listed, plots.length, 'plots across the filters')
+  })
+
+  await open('plot page: on a phone the map comes first and still works', async (page) => {
+    await onPhone(page)
+    await page.locator(row).first().waitFor()
+    await fitsAcross(page)
+    await mapOnTop(page)
+    const point = plots.find((p) => p.geometry.type === 'Point') as Plot
+    await clickShape(page, await spotOf(page, middle(point.geometry), viewOn(plots), 36, 15))
+    await until(async () => same(await title(page), `Plot ${point.id}`, 'sheet'))
   })
 
   await open('plot page: the report and CSV links work', async (page) => {
