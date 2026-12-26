@@ -7,6 +7,12 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **The map and plot pages fit on a phone.** On a narrow screen the list and
+  the detail panel used to sit beside the map at their desktop widths (648 px
+  together), leaving no room for the map. Below 860 px wide the map now sits
+  on top, with the list and the detail panel below it, and the page scrolls.
+  The page also names its own tab icon, so the browser no longer asks the
+  server for one and gets an error.
 - **The plot screener finds far more of the 2020 clearing.** It used a radar
   check that may flag only 1 % of all forest, so it ran out of flags where more was
   cleared. It now sets its cut-off on forest known to have stood through 2020

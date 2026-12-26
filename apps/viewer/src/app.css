@@ -1348,3 +1348,50 @@ button.legend-item {
 .marks-lost {
   color: var(--amber);
 }
+
+/* --- narrow screens (phones, small tablets) --------------------------------
+ * The desktop layout puts the list (308 px) and the sheet (340 px) beside the
+ * map, which leaves a phone no room for the map at all. Below 860 px the three
+ * stack instead: map on top, then the list, then the sheet, and the page
+ * scrolls. */
+@media (max-width: 860px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .header,
+  .footer {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    row-gap: 6px;
+  }
+
+  .alerts {
+    flex-direction: column;
+  }
+
+  .map-pane {
+    order: -1;
+    flex: none;
+    height: 60vh;
+  }
+
+  .queue,
+  .inspector {
+    width: auto;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .queue {
+    max-height: 50vh;
+  }
+
+  .report {
+    overflow-x: auto;
+  }
+}
