@@ -1,7 +1,7 @@
 {
   "interval_days": 12,
   "target_false_alarm_rate_per_year": 0.01,
-  "reference": "forest at the end of 2019: canopy >= 70 % in 2000, no loss 2001-2019",
+  "reference": "forest at the end of 2019: canopy >= 70 % in 2000, at most 5 % lost 2001-2019",
   "seasons": [
     "spring",
     "summer",

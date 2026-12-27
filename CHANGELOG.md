@@ -7,6 +7,10 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Small wording and typo fixes from a second code review.** Section 4.75's
+  table had one median off by 0.1 (now tested against its result file), and
+  three result files described their forest and "old clearing" rules more
+  strictly than the code applies them. No number changes.
 - **The map and plot pages fit on a phone.** On a narrow screen the list and
   the detail panel used to sit beside the map at their desktop widths (648 px
   together), leaving no room for the map. Below 860 px wide the map now sits

@@ -3248,14 +3248,15 @@ monitor cannot reach at the time [PREDICTION, untested at L-band]. The result is
 
 Labels from last year's forest map still include this year's clearing
 (section 4.42). New clearing tends to sit next to old: at these sites
-34–93 % of the 2020 clearing lies within two cells (about 180 m) of
-loss recorded in 2001–2019. A user could take labels only from forest
+34–93 % of the 2020 clearing lies within two cells (about 180 m) of a
+cell more than 5 % lost in 2001–2019, counting a clearing that itself
+lost a little before 2020 as distance 0. A user could take labels only from forest
 away from old clearing, which needs nothing from the current year. The catch (section 4.11): stable forest next to old
 clearing scores higher than forest deep inside a block, so far labels
 are cleaner but quieter than the forest the threshold is applied to. We
 drew 16,000 cells, 30 times, from forest standing at the end of 2019 at
-least 3 cells (about 270 m) or 10 cells (about 900 m) from 2001–2019
-loss, and set the two-signal watch's threshold on them [REAL]:
+least 3 cells (about 270 m) or 10 cells (about 900 m) from any cell
+more than 5 % lost in 2001–2019, and set the two-signal watch's threshold on them [REAL]:
 
 | Site | 2020 clearing within 2 cells of old clearing | Labels cleared in 2020: all → 3+ → 10+ cells away | Recall at 0.1 %, clean labels | Standing last year | 3+ cells away (false alarms × target) | 10+ cells away (false alarms × target) |
 |---|---|---|---|---|---|---|
@@ -5274,7 +5275,7 @@ precision.
 | 2 % | majority | 5 | 8.3 · 48.0 · 58.3 |
 | 2 % | strict | 3 | 50.5 · 56.9 · 73.6 |
 | 5 % (section 4.73) | majority | 11 | 14.9 · 44.7 · 82.3 |
-| 5 % | strict | 7 | 46.8 · 55.6 · 74.0 |
+| 5 % | strict | 7 | 46.8 · 55.7 · 74.0 |
 | 10 % | majority | 11 | 14.9 · 37.9 · 82.3 |
 | 10 % | strict | 9 | 35.4 · 50.6 · 77.7 |
 | every month | majority | 11 | −14.7 · 35.5 · 76.5 |

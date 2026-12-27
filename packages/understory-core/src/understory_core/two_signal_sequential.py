@@ -174,7 +174,8 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "interval_days": DETECTION_INTERVAL_DAYS,
                 "target_false_alarm_rate_per_year": YEAR_RATE,
-                "reference": "forest at the end of 2019: canopy >= 70 % in 2000, no loss 2001-2019",
+                "reference": "forest at the end of 2019: canopy >= 70 % in 2000, "
+                "at most 5 % lost 2001-2019",
                 "signal_sets": {k: list(v) for k, v in SIGNAL_SETS.items()},
                 "seasons": list(GROWING),
                 "negative": STABLE,
