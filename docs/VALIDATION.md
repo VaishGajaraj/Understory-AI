@@ -5,6 +5,30 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 27, 2026, second batch of the least-tested study modules
+
+Scope: a code review of 12 more study modules (combined_grade,
+disputed_clearing, standing_labels, season_window, decay_signal,
+optical_label_sensitivity, next_year_look, distant_labels, woodland_watch,
+alert_sorting, confirm_watch, two_signal_sequential), checked against their
+result files and sections 4.19, 4.25, 4.33, 4.42, 4.43, 4.56, 4.58, 4.69,
+4.72, 4.74 and 4.75. No fault that moves a result. Four small slips:
+
+- **Section 4.75 printed one median as 55.6; the result file gives 55.7.**
+  Corrected, and a new test now checks the whole table against the file.
+- **Two result files said the watched forest had "no loss 2001-2019".** The
+  code keeps forest with at most 5 % lost, as section 4.56 already says. The
+  label in `two-signal-sequential.json`, `sequential-calibration.json` and
+  the code that writes them now says so. No number changes.
+- **Section 4.43 said "old clearing" meant any 2001-2019 loss.** The code
+  counts a cell as old clearing only when more than 5 % of it was lost, so
+  a 2020 clearing with a little earlier loss sits at distance 0. The section,
+  `distant-labels.json` and the code now say so. No number changes.
+- Left open: sections 4.42 and 4.43 print the share of last year's forest
+  cleared in 2020 from two different random draws, so the last digit can
+  differ (Congo basin 0.2 % and 0.1 %, Pará 2.6 % and 2.5 %). Fixing it means
+  rerunning both label studies, about an hour each.
+
 ## December 24, 2026, every study rerun
 
 Scope: every step of `make public-coherence` (78 commands), which rewrites all

@@ -1,6 +1,6 @@
 {
   "score": "two-signal watch (section 4.17), ranked against the labelled sample",
-  "labels": "forest standing at the end of 2019, at least the given distance from the nearest cell with Hansen loss in 2001-2019; clean labels are stable through 2023 (section 4.41)",
+  "labels": "forest standing at the end of 2019, at least the given distance from the nearest cell more than 5 % lost in 2001-2019 (Hansen); clean labels are stable through 2023 (section 4.41)",
   "labelled cells": 16000,
   "draws": 30,
   "near edges": "stable forest within 2 cells of loss in 2001-2019",

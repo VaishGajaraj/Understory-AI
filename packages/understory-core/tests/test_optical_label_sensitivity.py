@@ -27,3 +27,32 @@ def test_no_labels_without_months_in_both_halves():
     veg = np.ones((12, 1), np.uint8)
     clearing, stable = labels(bare, veg, [0, 1], np.ones(1, bool), "majority")
     assert not clearing.any() and not stable.any()
+
+
+def test_whitepaper_table_matches_the_result_file() -> None:
+    """Section 4.75's lowest, median and highest gap per setting, read from the result."""
+    import json
+    import re
+    import statistics
+    from collections import defaultdict
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    result = json.loads(
+        (root / "results/public-coherence/optical-label-sensitivity.json").read_text()
+    )
+    gaps: dict[tuple[float, str], list[float]] = defaultdict(list)
+    for site in result["sites"]:
+        for row in site.get("settings", []):
+            if row["gap, points"] is not None:
+                gaps[(row["threshold"], row["rule"])].append(row["gap, points"])
+    names = {"2 %": 0.02, "5 %": 0.05, "5 % (section 4.73)": 0.05, "10 %": 0.1, "every month": 1.0}
+    doc = (root / "docs/WHITEPAPER.md").read_text()
+    pattern = r"^\| (.+?) \| (majority|strict) \| (\d+) \| (−?[\d.]+) · (−?[\d.]+) · (−?[\d.]+) \|$"
+    rows = re.findall(pattern, doc, flags=re.M)
+    assert len(rows) == 8
+    for name, rule, n, low, mid, high in rows:
+        values = gaps[(names[name], rule)]
+        printed = [float(v.replace("−", "-")) for v in (low, mid, high)]
+        assert int(n) == len(values)
+        assert printed == [min(values), round(statistics.median(values), 1), max(values)]

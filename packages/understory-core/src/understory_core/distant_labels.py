@@ -86,7 +86,11 @@ def summarize(results: list[dict[str, tuple[float, float, float]]], name: str) -
 
 
 def distance_to_old_clearing(prior: np.ndarray) -> np.ndarray:
-    """Distance, in cells, from each cell to the nearest cell with loss in 2001-2019."""
+    """Distance, in cells, to the nearest cell more than 5 % lost in 2001-2019.
+
+    A 2020 clearing that itself lost 5-10 % before 2020 still counts as a
+    clearing, and sits at distance 0.
+    """
     from scipy import ndimage
 
     lossy = np.nan_to_num(prior, nan=0.0) > PRIOR_LOSS_SHARE
@@ -208,7 +212,8 @@ def main(argv: list[str] | None = None) -> int:
                 "score": "two-signal watch (section 4.17), ranked against the labelled sample",
                 "labels": (
                     "forest standing at the end of 2019, at least the given distance from "
-                    "the nearest cell with Hansen loss in 2001-2019; clean labels are stable "
+                    "the nearest cell more than 5 % lost in 2001-2019 (Hansen); clean labels are "
+                    "stable "
                     "through 2023 (section 4.41)"
                 ),
                 "labelled cells": SAMPLE_SIZE,
