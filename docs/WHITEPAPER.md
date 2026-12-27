@@ -4333,7 +4333,10 @@ What this shows:
   the watch gave 3–10 %. Wherever a percent or more was cleared, it
   forecast 50–83 % and the watch gave 29–92 %.
 - **In between, it misses by about 14 points.** The average miss is 14
-  points using 2019 loss and 13 using the true 2020 loss. So the error
+  points using 2019 loss and 13 using the true 2020 loss, whether 2020's
+  clearing is counted as the user would count it or exactly as the
+  watch's labels do (which also leave out cells cut again in 2021-2023).
+  So the error
   comes from recall and false alarms differing between forests, not
   from yearly change in clearing. New Brunswick (forecast 63 %, actual
   29 %) and Liberia (59 %, actual 92 %) miss most.

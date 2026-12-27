@@ -7,6 +7,9 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Section 4.62's 2020 check also counts clearing the way the watch's
+  labels do.** The average miss of the real-share forecast stays 13 points;
+  no conclusion changes.
 - **The map and plot pages fit on a phone.** On a narrow screen the list and
   the detail panel used to sit beside the map at their desktop widths (648 px
   together), leaving no room for the map. Below 860 px wide the map now sits
