@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Section 4.40 compares the clearing forecast with 2020 counted the same
+  way.** 2020's share used a stricter rule than 2019's (it left out cells
+  that lost more in a later year). Now both use the same rule; 2020's share
+  rises 0.1-0.6 points per site and the best-case budget finds 61 % of
+  clearings, not 59 %. No conclusion changes.
 - **The map and plot pages fit on a phone.** On a narrow screen the list and
   the detail panel used to sit beside the map at their desktop widths (648 px
   together), leaving no room for the map. Below 860 px wide the map now sits

@@ -39,6 +39,7 @@ from understory_core.two_signal_sequential import sequential_flags, site_signals
 TARGETS = (0.01, 0.001)
 PRIOR_LOSS_SHARE = 0.05
 FORECAST_YEAR = 19  # Hansen lossyear code for 2019
+WATCHED_YEAR = 20  # Hansen lossyear code for 2020
 
 
 def clearing_share(
@@ -100,8 +101,13 @@ def site_forecast_budget(site: Site, targets: tuple[float, ...] = TARGETS) -> di
     if "status" in inputs:
         return inputs
     forest, stable, cleared = inputs["forest"], inputs["stable"], inputs["cleared"]
-    actual = float(cleared[forest].mean())
-    forecast = read_forecast_share(site)
+    # Both shares use one rule, so the forecast and the most it can give are
+    # compared like for like. ``cleared`` (the recall labels) also drops cells
+    # that lost more than a sliver in another year, 2021-2023 included; a user
+    # forecasting in 2020 cannot know later loss, and a watch spends its budget
+    # on those cells too.
+    forecast = read_forecast_share(site, FORECAST_YEAR)
+    actual = read_forecast_share(site, WATCHED_YEAR)
     rows = []
     for target in targets:
         for name, budget in budgets(target, forecast, actual).items():
