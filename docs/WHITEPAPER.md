@@ -3075,26 +3075,26 @@ year's clearing. So we took from the Hansen map the share of
 watchable forest at least half cleared in 2019, and ran section 4.19's
 self-set watch with three yearly budgets: the target alone; the target
 plus 2019's share; and the target plus 2020's own share, which nobody
-knows in advance [REAL]:
+knows in advance, counted the same way as 2019's [REAL]:
 
 | Site | Cleared in 2019 | Cleared in 2020 | Recall at 1 %: target alone → plus 2019's share | False alarms on stable forest, plus 2019's share | Labelled watch at 1 % | Recall at 0.1 % plus 2019's share | False alarms on stable forest | Labelled watch at 0.1 % |
 |---|---|---|---|---|---|---|---|---|
-| Pará, Brazil | 1.6 % | 2.6 % | 28 % → 66 % | 0.70 % | 92 % | 45 % | 0.42 % | 80 % |
-| Oregon Coast Range | 1.7 % | 1.6 % | 38 % → 67 % | 1.59 % | 62 % | 55 % | 0.93 % | 15 % |
-| Virginia | 1.7 % | 1.5 % | 49 % → 75 % | 1.45 % | 67 % | 66 % | 0.69 % | 44 % |
-| Riau, Sumatra | 4.9 % | 6.2 % | 12 % → 53 % | 2.00 % | 43 % | 50 % | 1.39 % | 25 % |
-| Central Kalimantan | 1.1 % | 1.2 % | 48 % → 60 % | 0.95 % | 58 % | 52 % | 0.33 % | 40 % |
+| Pará, Brazil | 1.6 % | 2.9 % | 28 % → 66 % | 0.70 % | 92 % | 45 % | 0.42 % | 80 % |
+| Oregon Coast Range | 1.7 % | 1.8 % | 38 % → 67 % | 1.59 % | 62 % | 55 % | 0.93 % | 15 % |
+| Virginia | 1.7 % | 1.6 % | 49 % → 75 % | 1.45 % | 67 % | 66 % | 0.69 % | 44 % |
+| Riau, Sumatra | 4.9 % | 6.8 % | 12 % → 53 % | 2.00 % | 43 % | 50 % | 1.39 % | 25 % |
+| Central Kalimantan | 1.1 % | 1.4 % | 48 % → 60 % | 0.95 % | 58 % | 52 % | 0.33 % | 40 % |
 | Congo basin, DR Congo | 0.2 % | 0.2 % | 57 % → 58 % | 1.06 % | 61 % | 45 % | 0.22 % | 46 % |
-| Chiquitania, Bolivia | 1.2 % | 1.0 % | 52 % → 73 % | 1.27 % | 80 % | 59 % | 0.62 % | 63 % |
-| Alberta, boreal | 1.6 % | 2.2 % | 37 % → 71 % | 0.89 % | 75 % | 55 % | 0.41 % | 53 % |
-| Sweden, boreal | 2.2 % | 2.2 % | 20 % → 45 % | 2.05 % | 42 % | 37 % | 1.39 % | 10 % |
-| Georgia, pine | 4.0 % | 2.9 % | 22 % → 54 % | 3.64 % | 39 % | 50 % | 2.85 % | 15 % |
-| Mosquitia, Honduras | 1.8 % | 1.8 % | 25 % → 45 % | 1.77 % | 40 % | 38 % | 1.09 % | 12 % |
-| Petén, Guatemala | 1.8 % | 3.6 % | 9 % → 20 % | 1.63 % | 20 % | 16 % | 1.07 % | 3 % |
+| Chiquitania, Bolivia | 1.2 % | 1.2 % | 52 % → 73 % | 1.27 % | 80 % | 59 % | 0.62 % | 63 % |
+| Alberta, boreal | 1.6 % | 2.3 % | 37 % → 71 % | 0.89 % | 75 % | 55 % | 0.41 % | 53 % |
+| Sweden, boreal | 2.2 % | 2.3 % | 20 % → 45 % | 2.05 % | 42 % | 37 % | 1.39 % | 10 % |
+| Georgia, pine | 4.0 % | 3.2 % | 22 % → 54 % | 3.64 % | 39 % | 50 % | 2.85 % | 15 % |
+| Mosquitia, Honduras | 1.8 % | 1.9 % | 25 % → 45 % | 1.77 % | 40 % | 38 % | 1.09 % | 12 % |
+| Petén, Guatemala | 1.8 % | 4.0 % | 9 % → 20 % | 1.63 % | 20 % | 16 % | 1.07 % | 3 % |
 
 - **Last year's clearing is a good forecast.** It is within half a point
   of 2020's share at seven sites. With 2019's share the watch finds on
-  average 57 % of 2020's clearings; with 2020's own, 59 %. Riau,
+  average 57 % of 2020's clearings; with 2020's own, 61 %. Riau,
   Alberta, Pará and Petén cleared more in 2020 than in 2019; Georgia
   cleared less.
 - **At a 1 % target it finds as much as the labelled watch, but breaks

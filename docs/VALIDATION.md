@@ -5,6 +5,35 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 27, 2026, the clearing forecast's yardstick
+
+Scope: a code review of the 12 study modules with the fewest unit tests
+(listed in the pull request). Eleven held up; every number checked against its
+result file matched. One had a real fault.
+
+- **Section 4.40 measured 2020's clearing with a stricter rule than 2019's.**
+  The forecast (2019) counted every forest cell at least half cleared that
+  year. The yardstick it was compared with (2020) also left out any cell
+  that lost more than a sliver in a later year, 2021-2023 included, because
+  it reused the recall labels. Nobody forecasting in 2020 can know later
+  loss, and the watch spends its budget on those cells too. Now both years
+  use the 2019 rule. The recall labels are unchanged.
+- **What moved:** the "Cleared in 2020" column rises 0.1-0.6 points at 11 of
+  12 sites (Congo basin stays 0.2 %), and the best-case watch that knows 2020's
+  own share finds 61 % of clearings on average at 1 %, not 59 %. Every
+  number for the forecast itself (2019's share, recall and false alarms with
+  it) is the same, because that rule did not change.
+- **No conclusion changes.** Last year's share is still within half a point
+  of 2020's at seven sites; Riau, Alberta, Pará and Petén still cleared more
+  in 2020 and Georgia less.
+- Not checked: two points the reviewer raised that need more data to settle.
+  Section 4.57's slope classes start at 30° and 45°, close to the edges of
+  Sentinel-1's normal viewing angles (about 29-46°), so at the one-pass
+  sites (Central Kalimantan, Congo basin) some "tilted" cells may be flat
+  forest at the edge of the picture. Section 4.62's "2020 loss" check uses a
+  slightly looser forest rule than the share it is scored on. Neither was
+  rerun.
+
 ## December 24, 2026, every study rerun
 
 Scope: every step of `make public-coherence` (78 commands), which rewrites all
