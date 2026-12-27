@@ -15,6 +15,21 @@
       91.0
     ]
   },
+  "tilt offset": "each pass's local incidence minus a plane fitted to that pass over the tile (the change of viewing angle across the strip), averaged over the passes covering each cell",
+  "tilt classes": {
+    "facing the radar": [
+      -90.0,
+      -7.5
+    ],
+    "level": [
+      -7.5,
+      7.5
+    ],
+    "facing away": [
+      7.5,
+      90.0
+    ]
+  },
   "min cleared cells for recall": 50,
   "min forest share for its own threshold": 0.02,
   "sites": [
@@ -29,6 +44,11 @@
         28.0,
         37.0,
         47.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -7.3,
+        -0.2,
+        8.9
       ],
       "classes with their own threshold": [
         "facing the radar",
@@ -82,6 +102,61 @@
             "2020 clearings found": 0.1867
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "facing the radar",
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.2781,
+          "false alarms on stable forest": 0.0024,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0478,
+              "cleared cells": 586,
+              "false alarms on stable forest": 0.0098,
+              "2020 clearings found": 0.3805
+            },
+            "level": {
+              "share of forest": 0.8864,
+              "cleared cells": 21357,
+              "false alarms on stable forest": 0.002,
+              "2020 clearings found": 0.2797
+            },
+            "facing away": {
+              "share of forest": 0.0659,
+              "cleared cells": 682,
+              "false alarms on stable forest": 0.0036,
+              "2020 clearings found": 0.1378
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.2862,
+          "false alarms on stable forest": 0.0022,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0478,
+              "cleared cells": 586,
+              "false alarms on stable forest": 0.0045,
+              "2020 clearings found": 0.3379
+            },
+            "level": {
+              "share of forest": 0.8864,
+              "cleared cells": 21357,
+              "false alarms on stable forest": 0.0019,
+              "2020 clearings found": 0.2817
+            },
+            "facing away": {
+              "share of forest": 0.0659,
+              "cleared cells": 682,
+              "false alarms on stable forest": 0.0045,
+              "2020 clearings found": 0.3812
+            }
+          }
+        }
       }
     },
     {
@@ -95,6 +170,11 @@
         18.0,
         38.5,
         61.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -20.4,
+        -0.2,
+        22.6
       ],
       "classes with their own threshold": [
         "facing the radar",
@@ -148,6 +228,61 @@
             "2020 clearings found": 0.4109
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "facing the radar",
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.3849,
+          "false alarms on stable forest": 0.0037,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.2668,
+              "cleared cells": 2440,
+              "false alarms on stable forest": 0.0037,
+              "2020 clearings found": 0.3152
+            },
+            "level": {
+              "share of forest": 0.4698,
+              "cleared cells": 4536,
+              "false alarms on stable forest": 0.0039,
+              "2020 clearings found": 0.4372
+            },
+            "facing away": {
+              "share of forest": 0.2634,
+              "cleared cells": 2275,
+              "false alarms on stable forest": 0.0035,
+              "2020 clearings found": 0.3556
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.3886,
+          "false alarms on stable forest": 0.0037,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.2668,
+              "cleared cells": 2440,
+              "false alarms on stable forest": 0.0045,
+              "2020 clearings found": 0.3488
+            },
+            "level": {
+              "share of forest": 0.4698,
+              "cleared cells": 4536,
+              "false alarms on stable forest": 0.0033,
+              "2020 clearings found": 0.3935
+            },
+            "facing away": {
+              "share of forest": 0.2634,
+              "cleared cells": 2275,
+              "false alarms on stable forest": 0.0034,
+              "2020 clearings found": 0.4215
+            }
+          }
+        }
       }
     },
     {
@@ -161,6 +296,11 @@
         30.5,
         39.0,
         50.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -8.6,
+        0.1,
+        10.2
       ],
       "classes with their own threshold": [
         "facing the radar",
@@ -214,6 +354,61 @@
             "2020 clearings found": 0.6293
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "facing the radar",
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.4915,
+          "false alarms on stable forest": 0.0023,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0635,
+              "cleared cells": 173,
+              "false alarms on stable forest": 0.0065,
+              "2020 clearings found": 0.5029
+            },
+            "level": {
+              "share of forest": 0.8536,
+              "cleared cells": 7121,
+              "false alarms on stable forest": 0.0019,
+              "2020 clearings found": 0.4938
+            },
+            "facing away": {
+              "share of forest": 0.0828,
+              "cleared cells": 161,
+              "false alarms on stable forest": 0.0027,
+              "2020 clearings found": 0.3789
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.4747,
+          "false alarms on stable forest": 0.0026,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0635,
+              "cleared cells": 173,
+              "false alarms on stable forest": 0.0059,
+              "2020 clearings found": 0.5896
+            },
+            "level": {
+              "share of forest": 0.8536,
+              "cleared cells": 7121,
+              "false alarms on stable forest": 0.0018,
+              "2020 clearings found": 0.4709
+            },
+            "facing away": {
+              "share of forest": 0.0828,
+              "cleared cells": 161,
+              "false alarms on stable forest": 0.0073,
+              "2020 clearings found": 0.5217
+            }
+          }
+        }
       }
     },
     {
@@ -227,6 +422,11 @@
         38.0,
         40.0,
         41.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -0.9,
+        -0.1,
+        1.2
       ],
       "classes with their own threshold": [
         "level"
@@ -274,6 +474,55 @@
             "false alarms on stable forest": 0.0016
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "level"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.1208,
+          "false alarms on stable forest": 0.0016,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0003,
+              "cleared cells": 0,
+              "false alarms on stable forest": 0.0
+            },
+            "level": {
+              "share of forest": 0.9954,
+              "cleared cells": 12718,
+              "false alarms on stable forest": 0.0016,
+              "2020 clearings found": 0.1211
+            },
+            "facing away": {
+              "share of forest": 0.0043,
+              "cleared cells": 28,
+              "false alarms on stable forest": 0.0
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.1204,
+          "false alarms on stable forest": 0.0016,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0003,
+              "cleared cells": 0,
+              "false alarms on stable forest": 0.025
+            },
+            "level": {
+              "share of forest": 0.9954,
+              "cleared cells": 12718,
+              "false alarms on stable forest": 0.0016,
+              "2020 clearings found": 0.1204
+            },
+            "facing away": {
+              "share of forest": 0.0043,
+              "cleared cells": 28,
+              "false alarms on stable forest": 0.0031
+            }
+          }
+        }
       }
     },
     {
@@ -286,6 +535,11 @@
         34.0,
         39.0,
         46.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -4.7,
+        0.0,
+        5.4
       ],
       "classes with their own threshold": [
         "level",
@@ -336,6 +590,60 @@
             "2020 clearings found": 0.4508
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.4842,
+          "false alarms on stable forest": 0.0024,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0191,
+              "cleared cells": 51,
+              "false alarms on stable forest": 0.0016,
+              "2020 clearings found": 0.1373
+            },
+            "level": {
+              "share of forest": 0.9552,
+              "cleared cells": 7606,
+              "false alarms on stable forest": 0.0024,
+              "2020 clearings found": 0.4903
+            },
+            "facing away": {
+              "share of forest": 0.0257,
+              "cleared cells": 92,
+              "false alarms on stable forest": 0.0024,
+              "2020 clearings found": 0.1739
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.4803,
+          "false alarms on stable forest": 0.0025,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0191,
+              "cleared cells": 51,
+              "false alarms on stable forest": 0.0051,
+              "2020 clearings found": 0.3725
+            },
+            "level": {
+              "share of forest": 0.9552,
+              "cleared cells": 7606,
+              "false alarms on stable forest": 0.0023,
+              "2020 clearings found": 0.4821
+            },
+            "facing away": {
+              "share of forest": 0.0257,
+              "cleared cells": 92,
+              "false alarms on stable forest": 0.0054,
+              "2020 clearings found": 0.3913
+            }
+          }
+        }
       }
     },
     {
@@ -348,6 +656,11 @@
         33.0,
         39.0,
         45.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -5.3,
+        -0.1,
+        5.5
       ],
       "classes with their own threshold": [
         "level",
@@ -396,6 +709,56 @@
             "false alarms on stable forest": 0.0096
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.5688,
+          "false alarms on stable forest": 0.0085,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0192,
+              "cleared cells": 16,
+              "false alarms on stable forest": 0.0143
+            },
+            "level": {
+              "share of forest": 0.9581,
+              "cleared cells": 1897,
+              "false alarms on stable forest": 0.0083,
+              "2020 clearings found": 0.5704
+            },
+            "facing away": {
+              "share of forest": 0.0227,
+              "cleared cells": 14,
+              "false alarms on stable forest": 0.01
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.5708,
+          "false alarms on stable forest": 0.0084,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0192,
+              "cleared cells": 16,
+              "false alarms on stable forest": 0.0095
+            },
+            "level": {
+              "share of forest": 0.9581,
+              "cleared cells": 1897,
+              "false alarms on stable forest": 0.0084,
+              "2020 clearings found": 0.572
+            },
+            "facing away": {
+              "share of forest": 0.0227,
+              "cleared cells": 14,
+              "false alarms on stable forest": 0.0093
+            }
+          }
+        }
       }
     },
     {
@@ -409,6 +772,11 @@
         32.0,
         39.0,
         45.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -4.4,
+        0.0,
+        4.3
       ],
       "classes with their own threshold": [
         "level",
@@ -459,6 +827,55 @@
             "2020 clearings found": 0.5421
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "level"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.5231,
+          "false alarms on stable forest": 0.0041,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0033,
+              "cleared cells": 8,
+              "false alarms on stable forest": 0.0276
+            },
+            "level": {
+              "share of forest": 0.9928,
+              "cleared cells": 9461,
+              "false alarms on stable forest": 0.004,
+              "2020 clearings found": 0.524
+            },
+            "facing away": {
+              "share of forest": 0.004,
+              "cleared cells": 11,
+              "false alarms on stable forest": 0.03
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.5277,
+          "false alarms on stable forest": 0.0041,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0033,
+              "cleared cells": 8,
+              "false alarms on stable forest": 0.0136
+            },
+            "level": {
+              "share of forest": 0.9928,
+              "cleared cells": 9461,
+              "false alarms on stable forest": 0.0041,
+              "2020 clearings found": 0.5283
+            },
+            "facing away": {
+              "share of forest": 0.004,
+              "cleared cells": 11,
+              "false alarms on stable forest": 0.004
+            }
+          }
+        }
       }
     },
     {
@@ -472,6 +889,11 @@
         31.0,
         38.0,
         44.5
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -6.3,
+        0.1,
+        6.3
       ],
       "classes with their own threshold": [
         "facing the radar",
@@ -525,6 +947,61 @@
             "2020 clearings found": 0.2853
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "facing the radar",
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.3691,
+          "false alarms on stable forest": 0.0018,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0328,
+              "cleared cells": 328,
+              "false alarms on stable forest": 0.0005,
+              "2020 clearings found": 0.3018
+            },
+            "level": {
+              "share of forest": 0.9348,
+              "cleared cells": 10994,
+              "false alarms on stable forest": 0.0017,
+              "2020 clearings found": 0.3747
+            },
+            "facing away": {
+              "share of forest": 0.0324,
+              "cleared cells": 444,
+              "false alarms on stable forest": 0.0049,
+              "2020 clearings found": 0.2815
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.3691,
+          "false alarms on stable forest": 0.0018,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0328,
+              "cleared cells": 328,
+              "false alarms on stable forest": 0.0022,
+              "2020 clearings found": 0.4024
+            },
+            "level": {
+              "share of forest": 0.9348,
+              "cleared cells": 10994,
+              "false alarms on stable forest": 0.0018,
+              "2020 clearings found": 0.3705
+            },
+            "facing away": {
+              "share of forest": 0.0324,
+              "cleared cells": 444,
+              "false alarms on stable forest": 0.0021,
+              "2020 clearings found": 0.3108
+            }
+          }
+        }
       }
     },
     {
@@ -539,6 +1016,11 @@
         31.0,
         38.5,
         46.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -7.2,
+        0.2,
+        7.5
       ],
       "classes with their own threshold": [
         "facing the radar",
@@ -592,6 +1074,61 @@
             "2020 clearings found": 0.1825
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "facing the radar",
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.2045,
+          "false alarms on stable forest": 0.0052,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0448,
+              "cleared cells": 497,
+              "false alarms on stable forest": 0.0041,
+              "2020 clearings found": 0.1851
+            },
+            "level": {
+              "share of forest": 0.9058,
+              "cleared cells": 9386,
+              "false alarms on stable forest": 0.0053,
+              "2020 clearings found": 0.2059
+            },
+            "facing away": {
+              "share of forest": 0.0494,
+              "cleared cells": 619,
+              "false alarms on stable forest": 0.0054,
+              "2020 clearings found": 0.1987
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.2056,
+          "false alarms on stable forest": 0.0052,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0448,
+              "cleared cells": 497,
+              "false alarms on stable forest": 0.0044,
+              "2020 clearings found": 0.1952
+            },
+            "level": {
+              "share of forest": 0.9058,
+              "cleared cells": 9386,
+              "false alarms on stable forest": 0.0052,
+              "2020 clearings found": 0.2073
+            },
+            "facing away": {
+              "share of forest": 0.0494,
+              "cleared cells": 619,
+              "false alarms on stable forest": 0.0048,
+              "2020 clearings found": 0.1874
+            }
+          }
+        }
       }
     },
     {
@@ -605,6 +1142,11 @@
         33.5,
         38.0,
         41.5
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -3.1,
+        0.1,
+        3.6
       ],
       "classes with their own threshold": [
         "level"
@@ -652,6 +1194,55 @@
             "false alarms on stable forest": 0.0037
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "level"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.2203,
+          "false alarms on stable forest": 0.004,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0015,
+              "cleared cells": 8,
+              "false alarms on stable forest": 0.008
+            },
+            "level": {
+              "share of forest": 0.9957,
+              "cleared cells": 5885,
+              "false alarms on stable forest": 0.0039,
+              "2020 clearings found": 0.2206
+            },
+            "facing away": {
+              "share of forest": 0.0028,
+              "cleared cells": 18,
+              "false alarms on stable forest": 0.0606
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.2213,
+          "false alarms on stable forest": 0.004,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0015,
+              "cleared cells": 8,
+              "false alarms on stable forest": 0.008
+            },
+            "level": {
+              "share of forest": 0.9957,
+              "cleared cells": 5885,
+              "false alarms on stable forest": 0.004,
+              "2020 clearings found": 0.2218
+            },
+            "facing away": {
+              "share of forest": 0.0028,
+              "cleared cells": 18,
+              "false alarms on stable forest": 0.0093
+            }
+          }
+        }
       }
     },
     {
@@ -665,6 +1256,11 @@
         16.0,
         38.0,
         60.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -22.1,
+        -0.6,
+        21.6
       ],
       "classes with their own threshold": [
         "facing the radar",
@@ -718,6 +1314,61 @@
             "2020 clearings found": 0.28
           }
         }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "facing the radar",
+          "level",
+          "facing away"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.2484,
+          "false alarms on stable forest": 0.0048,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.2828,
+              "cleared cells": 2674,
+              "false alarms on stable forest": 0.0092,
+              "2020 clearings found": 0.2737
+            },
+            "level": {
+              "share of forest": 0.4359,
+              "cleared cells": 4103,
+              "false alarms on stable forest": 0.0047,
+              "2020 clearings found": 0.2452
+            },
+            "facing away": {
+              "share of forest": 0.2814,
+              "cleared cells": 3037,
+              "false alarms on stable forest": 0.0006,
+              "2020 clearings found": 0.2305
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.2595,
+          "false alarms on stable forest": 0.0045,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.2828,
+              "cleared cells": 2674,
+              "false alarms on stable forest": 0.0047,
+              "2020 clearings found": 0.2625
+            },
+            "level": {
+              "share of forest": 0.4359,
+              "cleared cells": 4103,
+              "false alarms on stable forest": 0.0053,
+              "2020 clearings found": 0.2369
+            },
+            "facing away": {
+              "share of forest": 0.2814,
+              "cleared cells": 3037,
+              "false alarms on stable forest": 0.003,
+              "2020 clearings found": 0.2875
+            }
+          }
+        }
       }
     },
     {
@@ -731,6 +1382,11 @@
         32.0,
         37.5,
         43.0
+      ],
+      "tilt offset, degrees (5th, 50th, 95th percentile)": [
+        -3.0,
+        -0.0,
+        2.9
       ],
       "classes with their own threshold": [
         "level",
@@ -781,6 +1437,59 @@
             "cleared cells": 630,
             "false alarms on stable forest": 0.0063,
             "2020 clearings found": 0.0921
+          }
+        }
+      },
+      "with the strip's angle removed": {
+        "classes with their own threshold": [
+          "level"
+        ],
+        "one threshold": {
+          "2020 clearings found": 0.0942,
+          "false alarms on stable forest": 0.0053,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0103,
+              "cleared cells": 138,
+              "false alarms on stable forest": 0.0617,
+              "2020 clearings found": 0.3551
+            },
+            "level": {
+              "share of forest": 0.9807,
+              "cleared cells": 21199,
+              "false alarms on stable forest": 0.0047,
+              "2020 clearings found": 0.0921
+            },
+            "facing away": {
+              "share of forest": 0.0089,
+              "cleared cells": 214,
+              "false alarms on stable forest": 0.0117,
+              "2020 clearings found": 0.1355
+            }
+          }
+        },
+        "a threshold per class": {
+          "2020 clearings found": 0.0948,
+          "false alarms on stable forest": 0.0053,
+          "by class": {
+            "facing the radar": {
+              "share of forest": 0.0103,
+              "cleared cells": 138,
+              "false alarms on stable forest": 0.0104,
+              "2020 clearings found": 0.0942
+            },
+            "level": {
+              "share of forest": 0.9807,
+              "cleared cells": 21199,
+              "false alarms on stable forest": 0.0053,
+              "2020 clearings found": 0.0947
+            },
+            "facing away": {
+              "share of forest": 0.0089,
+              "cleared cells": 214,
+              "false alarms on stable forest": 0.0027,
+              "2020 clearings found": 0.1028
+            }
           }
         }
       }

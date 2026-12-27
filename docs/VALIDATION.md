@@ -5,6 +5,36 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 27, 2026, slopes versus the edge of the radar's strip
+
+Scope: section 4.57, the second doubt left open by the review earlier today
+(the first, section 4.62's looser forest rule, is still open).
+
+- **The doubt was real.** Section 4.57 sorted forest into slope classes by
+  the local viewing angle alone (under 30°, 30-45°, 45° and over). Flat
+  ground already spans about 29-46° across Sentinel-1's strip, so flat
+  forest at the strip's edges landed in the tilted classes. At Central
+  Kalimantan, seen by one pass, 7 % of the forest read as tilted away; with
+  the strip's own change of angle removed (a plane fitted to each pass's
+  angle layer over its tile), 3 % does.
+- **The study now reports both splits.** The original split reruns
+  unchanged, byte for byte in every number. A second split, by the tilt left
+  after the plane is removed, is added to `terrain-watch.json` and to
+  section 4.57 as a new table.
+- **What moved:** the Chiquitania's slope classes fall under 1 % of its
+  forest, so its "2.7 times toward the radar" was the strip's near edge. The
+  Congo basin gains a 2 % class facing the radar at 1.7 times. The range of
+  the slope effect at six sites becomes 1.7-4.9 times (13 times on Petén's
+  1 % facing the radar), from 1.8-5.8. Summary items 58 and 33 and the
+  practice table are updated.
+- **The conclusion holds:** slopes, above all those facing the radar, get
+  more false alarms at half the sites, and a threshold per class finds no
+  more.
+- Not checked: the plane is a straight-line stand-in for the strip's
+  slightly curved change of angle. How much error that adds was not
+  measured; at the flattest site, Riau, the tilt left still spans about
+  ±1° for the middle 90 % of forest.
+
 ## December 24, 2026, every study rerun
 
 Scope: every step of `make public-coherence` (78 commands), which rewrites all

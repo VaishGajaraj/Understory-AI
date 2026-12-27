@@ -414,9 +414,11 @@ Oregon Coast Range; and broadleaf forest in Virginia. We find **[REAL]**:
     false alarms reach 18 % and forest recall falls at every site (section
     4.56).
 58. Terrain moves the false alarms, not the recall. Level ground holds 82–99
-    % of the forest at ten sites. Forest on slopes has 1.8–5.8 times the
-    false-alarm rate of level ground at six sites, and a separate threshold
-    per slope class changes recall by at most 1.2 points (section 4.57).
+    % of the forest at ten sites. Forest on slopes has 1.7–4.9 times the
+    false-alarm rate of level ground at six sites (13 times on Petén's 1 %
+    facing the radar), with the change of viewing angle across the radar's
+    strip taken out, and a separate threshold per slope class changes recall
+    by at most 1.7 points (section 4.57).
 59. Most false alarms last as long as clearings. A later 2020 season
     confirms 73–100 % of spring and summer false alarms at eleven sites, so
     waiting for confirmation removes few. At a strict level it cuts them by
@@ -783,7 +785,7 @@ Most of what the real data shows is not obvious:
 33. **Tag alerts with the slope the radar saw.** The coherence data give
     each pass's local incidence angle (the angle at which the radar hits the
     ground). At half the sites, standing forest on slopes, above all those
-    tilted toward the radar, is flagged by mistake two to six times as often
+    tilted toward the radar, is flagged by mistake two to five times as often
     as level ground; a separate threshold for slopes finds no more (section
     4.57).
 34. **Grade alerts, but don't wait for confirmation.** A later season
@@ -4059,10 +4061,48 @@ What this shows:
   Kalimantan, where ground tilted away goes from 1.1 to 2.6 and 2.1
   times.
 
+**A check on the classes.** The local angle mixes two things: the slope
+of the ground and where the cell sits across the radar's strip. On flat
+ground Sentinel-1 already sees from about 29° at the near edge of its
+strip to 46° at the far edge, so cut-offs at 30° and 45° put some flat
+forest into the tilted classes, above all at sites seen by one pass. To
+separate the two, we fitted a plane to each pass's angle layer over its
+tile (the smooth change across the strip), kept what was left (the
+ground's own tilt), averaged it over the passes and split the forest at
+−7.5° and +7.5°, the same 15° band [REAL]:
+
+| Site | Tilt left, 5th–95th percentile | Level share | Tilted toward: share | False alarms vs level | Tilted away: share | False alarms vs level |
+|---|---|---|---|---|---|---|
+| Mosquitia, Honduras | −22 to +22° | 44 % | 28 % | 2.0× | 28 % | 0.1× |
+| Oregon Coast Range | −20 to +23° | 47 % | 27 % | 0.9× | 26 % | 0.9× |
+| Virginia | −9 to +10° | 85 % | 6 % | 3.4× | 8 % | 1.4× |
+| Pará, Brazil | −7 to +9° | 89 % | 5 % | 4.9× | 7 % | 1.8× |
+| Sweden, boreal | −7 to +8° | 91 % | 4 % | 0.8× | 5 % | 1.0× |
+| Central Kalimantan | −5 to +5° | 96 % | 2 % | 0.7× | 3 % | 1.0× |
+| Alberta, boreal | −6 to +6° | 93 % | 3 % | 0.3× | 3 % | 2.9× |
+| Congo basin, DR Congo | −5 to +6° | 96 % | 2 % | 1.7× | 2 % | 1.2× |
+| Chiquitania, Bolivia | −4 to +4° | 99 % | under 1 % | — | under 1 % | — |
+| Petén, Guatemala | −3 to +3° | 98 % | 1 % | 13.1× | under 1 % | — |
+| Riau, Sumatra | −1 to +1° | 100 % | under 1 % | — | under 1 % | — |
+| Georgia, pine | −3 to +4° | 100 % | under 1 % | — | under 1 % | — |
+
+- **Part of the "tilted" forest was flat forest at the strip's edges.**
+  Level ground's share rises at ten sites. At Central Kalimantan, seen
+  by one pass, ground tilted away falls from 7 % to 3 %, and at the
+  Congo basin from 6 % to 2 %. The Chiquitania's slopes disappear: its
+  2.7 times toward the radar was the strip's near edge, not hills.
+- **The main finding holds.** A slope class holding at least 1 % of the
+  forest still has 1.7–4.9 times level ground's false-alarm rate at six
+  sites: Pará 4.9 toward the radar, Virginia 3.4, Alberta 2.9 away, the
+  Mosquitia 2.0, Congo basin 1.7, and Petén 13 times on the 1 % of its
+  forest that faces the radar. Oregon and Sweden still show no pattern,
+  and a threshold per class still changes recall by −1.7 to +1.1 points.
+
 **What it means.** At ~90 m, terrain does not limit how much a C-band
 watch finds here; it changes where false alarms fall. At half the
 sites, standing forest on a slope, above all one tilted toward the radar, is two
-to six times as likely to be flagged by mistake. A field team should give
+to five times as likely to be flagged by mistake, with the strip's own change
+of angle taken out. A field team should give
 alerts there a second look. A threshold per slope class is not
 worth the extra complexity. The local incidence layers come
 with the coherence data and cost nothing to add to an alert. How
@@ -5436,7 +5476,7 @@ forest. "Points" means percentage points.
 | Forest the maps disagree on | Set the threshold only where Hansen and WorldCover both map forest; mask the watch only with maps made before the watched year | Petén 20 % to 33 % and the Mosquitia 40 % to 49 % at 1 %; Kalimantan 40 % to 46 % at 0.1 % | A same-year map hides 29–61 % of the year's clearings at four sites and cuts the no-label watch's recall by up to 35 points | 4.51–4.52 |
 | Masking the watch without labels | Drop the 3 % of forest that looked most open in the season before the clearing season, by winter VH and coherence | Petén, the Mosquitia, the Chiquitania and Pará: 15–24 % fewer false alarms and 1–4 points more recall | Alberta loses 6 points and Sweden and the Congo basin about 3 where the mask season is the cutting season, and the radar alone cannot say which case applies; about 200 labelled clearings can, and without labels keep it off | 4.53–4.55 |
 | Open woodland | Watch 30–70 % canopy as its own class, with its own threshold and budget; never pool it with forest | Reaches the 6–27 % of clearing in woodland at nine sites, at 0.6–1.1 % false alarms | Half the forest recall (16 % against 31 %); pooled, woodland false alarms reach 18 % and forest recall falls up to 11 points | 4.56 |
-| Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.8–5.8 times level ground's rate at six sites | A threshold per slope class moves recall by −1.2 to +0.5 points and evens out false alarms only at some sites | 4.57 |
+| Hilly forest | Keep one threshold; tag each alert with its local incidence angle from the coherence data | Shows which alerts are likelier false: on slopes, 1.7–4.9 times level ground's rate at six sites, with the strip's own change of angle taken out | A threshold per slope class moves recall by −1.7 to +1.1 points and evens out false alarms only at some sites | 4.57 |
 | Sorting alerts by confidence | Mark an alert confirmed when a later season still ranks it in the top 1 %, but keep the unconfirmed | False alarms down by a third to three-quarters in Pará, Alberta, Georgia and Kalimantan for 2 points of recall or less | Most false alarms persist, so 0–29 % fewer elsewhere; in the Congo basin dropping unconfirmed alerts costs 20 points | 4.58 |
 | Ordering alerts for review | Rank each alert by τ fitted in the season it was raised; check the top half first | At eight sites the top half is 71–98 % clearing and holds 53–71 % of found clearings | Useless or reversed in smallholder and fire frontiers (seven tiles) and unreliable in ranching and soy (Mato Grosso, Rondônia); held at all five new timber, plantation, boreal and oil-palm tiles | 4.59–4.61 |
 | Before starting a region | Forecast the share of real alerts as r q / (r q + f (1 − q)), with r and f from published tests and q from last year's loss map | Calls whether alerts will be mostly real at 19 of 23 tiles; right at all four tiles with under half a percent cut | Misses the share by 14 points on average, up to 34 in New Brunswick | 4.62 |

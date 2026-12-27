@@ -7,6 +7,11 @@ releases are tagged `labels-vX.Y.Z` with their changelog in
 
 ## Unreleased
 
+- **Section 4.57 separates real slopes from the edge of the radar's strip.**
+  The slope classes used the viewing angle alone, which also changes across
+  the strip on flat ground. A second split now removes that change first.
+  The slope finding holds (1.7-4.9 times the false alarms at six sites); the
+  Chiquitania's slopes turn out to be the strip's edge.
 - **The map and plot pages fit on a phone.** On a narrow screen the list and
   the detail panel used to sit beside the map at their desktop widths (648 px
   together), leaving no room for the map. Below 860 px wide the map now sits

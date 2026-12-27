@@ -19,6 +19,16 @@ slopes facing away (45 and over), and asks:
 2. does giving each class its own threshold and budget change that?
 
 Labels are used only to score the result.
+
+The local incidence angle mixes two things: the slope of the ground and
+where the cell sits across the radar's strip. On flat ground Sentinel-1's
+wide-swath mode already sees from about 29 degrees at the near edge to 46
+at the far edge, so fixed cut-offs at 30 and 45 put flat forest at the
+strip's edges into the tilted classes. To separate the two, each pass's
+angle layer is fitted with a plane over its tile (the smooth change across
+the strip) and the classes are also formed from what is left, the part
+due to the ground's own tilt: under -7.5 degrees, -7.5 to 7.5, and 7.5 or
+more, the same 15-degree band as 30-45 around its middle.
 """
 
 from __future__ import annotations
@@ -31,16 +41,26 @@ import numpy as np
 from understory_core.public_coherence import Site
 
 CLASSES = {"facing the radar": (0.0, 30.0), "level": (30.0, 45.0), "facing away": (45.0, 91.0)}
+# The same classes on the angle left after each pass's flat-ground trend is removed.
+OFFSET_CLASSES = {
+    "facing the radar": (-90.0, -7.5),
+    "level": (-7.5, 7.5),
+    "facing away": (7.5, 90.0),
+}
 WATCH = "both cleaned-watch"
 MIN_CELLS = 50  # cleared cells needed to report a class's recall
 MIN_SHARE = 0.02  # forest share a class needs to get its own threshold
 
 
-def incidence_classes(incidence: np.ndarray, watched: np.ndarray) -> dict[str, np.ndarray]:
+def incidence_classes(
+    incidence: np.ndarray,
+    watched: np.ndarray,
+    classes: dict[str, tuple[float, float]] = CLASSES,
+) -> dict[str, np.ndarray]:
     """Watched cells in each local-incidence class; cells with no pass are left out."""
     out = {}
     with np.errstate(invalid="ignore"):
-        for name, (lo, hi) in CLASSES.items():
+        for name, (lo, hi) in classes.items():
             out[name] = watched & (incidence >= lo) & (incidence < hi)
     return out
 
@@ -81,6 +101,51 @@ def pass_names(site: Site) -> list[str]:
     return sorted(set(re.findall(rf"{tile}_(\w+?)_inc\.tif", reply.text)))
 
 
+def tilt_offset(angle: np.ndarray) -> np.ndarray:
+    """One pass's local incidence minus a plane fitted to it, in degrees.
+
+    The plane is the smooth change of viewing angle across the radar's strip
+    (and the slight slant of the satellite's track); what is left is the
+    part due to the ground's own tilt. Cells the pass does not cover
+    (angle 0 or less, or not a number) are NaN.
+    """
+    covered = np.isfinite(angle) & (angle > 0)
+    out = np.full(angle.shape, np.nan)
+    if covered.sum() < 3:
+        return out
+    rows, cols = np.nonzero(covered)
+    design = np.column_stack([np.ones(rows.size), cols, rows]).astype(np.float64)
+    coef, *_ = np.linalg.lstsq(design, angle[covered].astype(np.float64), rcond=None)
+    out[covered] = angle[covered] - design @ coef
+    return out
+
+
+def read_incidence_layers(site: Site) -> tuple[np.ndarray, np.ndarray]:
+    """Mean local incidence and mean tilt offset over the passes covering each cell."""
+    import rasterio
+
+    from understory_core.public_coherence import GSSIC_BASE, TILE_PX, gssic_tile
+
+    tile = gssic_tile(site.lat_top, site.lon_left)
+    angle_sum = np.zeros((TILE_PX, TILE_PX))
+    offset_sum = np.zeros((TILE_PX, TILE_PX))
+    count = np.zeros((TILE_PX, TILE_PX))
+    for name in pass_names(site):
+        with rasterio.open(f"/vsicurl/{GSSIC_BASE}/{tile}/{tile}_{name}_inc.tif") as src:
+            angle = src.read(1).astype(np.float64)
+        if angle.shape != (TILE_PX, TILE_PX):
+            raise ValueError(f"unexpected incidence shape {angle.shape} for {site.name}")
+        covered = angle > 0
+        angle_sum[covered] += angle[covered]
+        offset_sum[covered] += tilt_offset(angle)[covered]
+        count[covered] += 1
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return (
+            np.where(count > 0, angle_sum / count, np.nan),
+            np.where(count > 0, offset_sum / count, np.nan),
+        )
+
+
 def read_local_incidence(site: Site) -> np.ndarray:
     """Each cell's mean local incidence angle, in degrees, over the passes that cover it."""
     import rasterio
@@ -104,14 +169,37 @@ def read_local_incidence(site: Site) -> np.ndarray:
 
 def site_terrain_watch(site: Site) -> dict[str, Any]:
     """The no-label watch scored by local incidence class, with one or per-class thresholds."""
-    from understory_core.two_signal_sequential import sequential_flags, site_signals
+    from understory_core.two_signal_sequential import site_signals
 
     inputs = site_signals(site)
     if "status" in inputs:
         return inputs
+    forest = inputs["forest"]
+    incidence, offset = read_incidence_layers(site)
+    by_angle = score_classes(inputs, incidence_classes(incidence, forest))
+    watched = by_angle.pop("watched")
+    by_tilt = score_classes(inputs, incidence_classes(offset, forest, OFFSET_CLASSES))
+    by_tilt.pop("watched")
+    return {
+        "site": site.name,
+        "passes": pass_names(site),
+        "forest cells with incidence": int(watched.sum()),
+        "local incidence, degrees (5th, 50th, 95th percentile)": [
+            round(float(v), 1) for v in np.nanpercentile(incidence[watched], [5, 50, 95])
+        ],
+        "tilt offset, degrees (5th, 50th, 95th percentile)": [
+            round(float(v), 1) for v in np.nanpercentile(offset[watched], [5, 50, 95])
+        ],
+        **by_angle,
+        "with the strip's angle removed": by_tilt,
+    }
+
+
+def score_classes(inputs: dict[str, Any], classes: dict[str, np.ndarray]) -> dict[str, Any]:
+    """The watch with one threshold and with a threshold per class, scored by class."""
+    from understory_core.two_signal_sequential import sequential_flags
+
     forest, stable, cleared = inputs["forest"], inputs["stable"], inputs["cleared"]
-    incidence = read_local_incidence(site)
-    classes = incidence_classes(incidence, forest)
     watched = np.zeros_like(forest)
     for cells in classes.values():
         watched |= cells
@@ -129,12 +217,7 @@ def site_terrain_watch(site: Site) -> dict[str, Any]:
     if rest.any():  # small classes keep a shared threshold among themselves
         own |= sequential_flags(inputs["signals"], rest)[WATCH]
     return {
-        "site": site.name,
-        "passes": pass_names(site),
-        "forest cells with incidence": int(watched.sum()),
-        "local incidence, degrees (5th, 50th, 95th percentile)": [
-            round(float(v), 1) for v in np.nanpercentile(incidence[watched], [5, 50, 95])
-        ],
+        "watched": watched,
         "classes with their own threshold": list(split),
         "one threshold": {
             "2020 clearings found": round(float(one[watched & cleared].mean()), 4),
@@ -184,6 +267,10 @@ def main(argv: list[str] | None = None) -> int:
                 "local incidence": "mean over the Sentinel-1 passes covering each cell, "
                 "from the coherence data set's per-pass incidence layers",
                 "classes": {k: list(v) for k, v in CLASSES.items()},
+                "tilt offset": "each pass's local incidence minus a plane fitted to that "
+                "pass over the tile (the change of viewing angle across the strip), "
+                "averaged over the passes covering each cell",
+                "tilt classes": {k: list(v) for k, v in OFFSET_CLASSES.items()},
                 "min cleared cells for recall": MIN_CELLS,
                 "min forest share for its own threshold": MIN_SHARE,
                 "sites": rows,
