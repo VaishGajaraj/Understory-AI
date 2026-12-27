@@ -5,6 +5,25 @@ sources: what was rerun, what was checked, and what was changed. A claim
 that fails a check is corrected or taken out, and the change is listed
 here.
 
+## December 27, 2026, the real-share forecast's 2020 check
+
+Scope: section 4.62, the last doubt left open by the code review earlier
+today.
+
+- **The doubt:** the section's check uses the true 2020 cleared share, but
+  counted with the user's rule (no loss before the year), not with the
+  watch's labels, which also leave out cells that lost more in 2021-2023
+  from both the clearings and the stable forest. The real share it is
+  compared with comes from those labels.
+- **The check:** `precision-forecast.json` now also gives 2020's share
+  counted exactly as the labels count it, and the forecast from it, at all
+  23 scored tiles. Rerun on public data (Hansen v1.11); every existing number
+  in the file is unchanged.
+- **Result: no change.** The shares differ by at most 1.1 points (Riau,
+  7.4 % against 8.5 %), and the average miss is 13 points either way (12.6
+  and 12.9). The majority call is right at 20 of 23 tiles with the labels'
+  share. One sentence in section 4.62 now says so.
+
 ## December 24, 2026, every study rerun
 
 Scope: every step of `make public-coherence` (78 commands), which rewrites all

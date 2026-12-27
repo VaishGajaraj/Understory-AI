@@ -70,6 +70,26 @@ def cleared_share(
     return float(cleared.sum() / n) if n else None
 
 
+def labelled_share(
+    treecover: np.ndarray, before: np.ndarray, during: np.ndarray, *, later: np.ndarray
+) -> float | None:
+    """The year's cleared share as the watch's own labels count it.
+
+    The watch scores alerts against cells cleared in the year with at most a
+    tenth lost in any other year, later years included, and against stable
+    forest with no loss in any year (``public_coherence.loss_history_masks``).
+    The real share it reports is hits over hits plus false alarms on those
+    two groups, so this is the ``q`` that matches it. Only hindsight gives it:
+    ``later`` is each cell's share lost after the year.
+    """
+    with np.errstate(invalid="ignore"):
+        standing = (treecover >= MIN_TREECOVER_FOREST) & (before <= PRIOR_SHARE)
+        cleared = standing & (during >= MIN_LOSS_FRACTION) & (before + later <= OTHER_SHARE)
+        stable = standing & (before == 0) & (during == 0) & (later == 0)
+    n = int((cleared | stable).sum())
+    return float(cleared.sum() / n) if n else None
+
+
 def site_cleared_shares(site: Site) -> dict[str, float | None]:
     """Hansen's cleared share of standing closed forest in 2019 and 2020, for one tile."""
     from rasterio.enums import Resampling
@@ -89,9 +109,11 @@ def site_cleared_shares(site: Site) -> dict[str, float | None]:
         )
 
     to_2018, in_2019, in_2020 = share(1, 18), share(19, 19), share(20, 20)
+    after_2020 = share(21, 99)
     return {
         "2019": cleared_share(treecover, to_2018, in_2019, others=to_2018),
         "2020": cleared_share(treecover, to_2018 + in_2019, in_2020, others=to_2018 + in_2019),
+        "2020 labels": labelled_share(treecover, to_2018 + in_2019, in_2020, later=after_2020),
     }
 
 
@@ -162,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
             "group": seen.get("group"),
             "cleared share 2019": None if q["2019"] is None else round(q["2019"], 5),
             "cleared share 2020": None if q["2020"] is None else round(q["2020"], 5),
+            "cleared share 2020, as the watch's labels count it": None
+            if q["2020 labels"] is None
+            else round(q["2020 labels"], 5),
             "alerts on 2020 clearing": hits,
             "false alarms": false,
         }
@@ -174,6 +199,10 @@ def main(argv: list[str] | None = None) -> int:
             row["forecast from 2020 loss"] = round(
                 forecast_real_share(recall, false_alarm, q["2020"]), 4
             )
+            if q["2020 labels"] is not None:
+                row["forecast from 2020 labels"] = round(
+                    forecast_real_share(recall, false_alarm, q["2020 labels"]), 4
+                )
             row["majority call right"] = (row["forecast from 2019 loss"] >= REAL_MAJORITY) == (
                 real >= REAL_MAJORITY
             )
