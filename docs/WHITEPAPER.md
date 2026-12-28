@@ -559,9 +559,21 @@ treetops, and only on clear days. Radar works through cloud and at night.
 NISAR is the first free L-band radar mission that will see almost every
 forest every 12 days in any weather, and its long waves reach into the
 canopy.
-Whether this becomes a working forest-damage alert depends on details nobody
-has yet measured in public. Understory measures them openly, with code
-anyone can rerun, before people rely on the product.
+
+**What was already known.** The basic method is not new. Ceccherini et al.
+(2026) scored 12-day Sentinel-1 coherence, the same C-band signal used here,
+against known tree loss in Estonia. When it flagged a pixel, it was right
+about 77 % of the time, but it found only about 41 % of the loss. They
+conclude that coherence alone can support alerts but is not enough for a
+national map. Our C-band results use other sites and another way of scoring,
+so the numbers can't be set side by side, but they point the same way:
+coherence alone finds about half the clearing, at a 1 % false-alarm rate
+(section 4.17). Their study has no tropical forest and no L-band.
+
+What we have not found published is the same test on NISAR's L-band in
+tropical forest. A full search of earlier work is still to be done.
+Understory measures these details openly, with code anyone can rerun, before
+people rely on the product.
 
 The people who need the answer are:
 
@@ -5867,6 +5879,9 @@ make paper              # figures and Croissant metadata from the reports
 
 ## References
 
+- Ceccherini, G., Lemoine, G., Marinelli, D., et al. (2026). Sentinel-1 SAR
+  coherence as a conservative alert layer for tree cover loss in Estonia.
+  *Remote Sensing* 18(19), 3338. doi:10.3390/rs18193338
 - CONAP (2021). Monitoreo de incendios Reserva de Biosfera Maya,
   temporada 2020. Consejo Nacional de Áreas Protegidas, Guatemala.
   https://conap.gob.gt/wp-content/uploads/2021/09/12.-Monitoreo-de-incendios-Reserva-de-Biosfera-Maya-temporada-2020.pdf
