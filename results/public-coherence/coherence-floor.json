@@ -1,0 +1,969 @@
+{
+  "question": "how much of coherence's weak showing is the measurement floor",
+  "coherence": "Sentinel-1 VV 12-day seasonal median, Dec 2019 to Nov 2020 (GSSIC)",
+  "open water": "Hansen datamask water, whole cells, 2 cells from shore",
+  "inside the floor": "no higher than the 95th percentile of open water pooled across the sites and seasons that have it",
+  "pooled floor": {
+    "open-water cells": 753292,
+    "median": 0.0312,
+    "95th percentile": 0.0508,
+    "looks implied, values rounded": 712.0,
+    "looks implied, values truncated": 529.0,
+    "site seasons pooled": 14
+  },
+  "looks": "inverting the median of |gamma| at zero coherence, 1 - 2^(-1/(L-1)) for |gamma|^2",
+  "sites": [
+    {
+      "site": "amazon-para",
+      "open-water cells": 0,
+      "own floor": {
+        "winter": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 746400,
+            "median": 0.0395,
+            "share inside the floor": 0.8968
+          },
+          "2020 clearing": {
+            "cells": 23318,
+            "median": 0.0429,
+            "share inside the floor": 0.808
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 746400,
+            "median": 0.042,
+            "share inside the floor": 0.9026
+          },
+          "2020 clearing": {
+            "cells": 23318,
+            "median": 0.0493,
+            "share inside the floor": 0.6437
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 746400,
+            "median": 0.0446,
+            "share inside the floor": 0.8377
+          },
+          "2020 clearing": {
+            "cells": 23318,
+            "median": 0.074,
+            "share inside the floor": 0.2573
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 746400,
+            "median": 0.0399,
+            "share inside the floor": 0.9391
+          },
+          "2020 clearing": {
+            "cells": 23318,
+            "median": 0.1223,
+            "share inside the floor": 0.0734
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.042,
+      "stable forest above the floor in some growing season": 0.265
+    },
+    {
+      "site": "oregon-coast-range",
+      "open-water cells": 45343,
+      "own floor": {
+        "winter": {
+          "open-water cells": 212,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 45343,
+          "median": 0.0329,
+          "95th percentile": 0.0552,
+          "looks implied, values rounded": 641.0,
+          "looks implied, values truncated": 483.0
+        },
+        "summer": {
+          "open-water cells": 45343,
+          "median": 0.0305,
+          "95th percentile": 0.049,
+          "looks implied, values rounded": 746.0,
+          "looks implied, values truncated": 551.0
+        },
+        "fall": {
+          "open-water cells": 45343,
+          "median": 0.0323,
+          "95th percentile": 0.0526,
+          "looks implied, values rounded": 664.0,
+          "looks implied, values truncated": 498.0
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 395571,
+            "median": 0.0591,
+            "share inside the floor": 0.4355
+          },
+          "2020 clearing": {
+            "cells": 8379,
+            "median": 0.0845,
+            "share inside the floor": 0.2426
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 521420,
+            "median": 0.0605,
+            "share inside the floor": 0.391
+          },
+          "2020 clearing": {
+            "cells": 9702,
+            "median": 0.1199,
+            "share inside the floor": 0.1247
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 521420,
+            "median": 0.0548,
+            "share inside the floor": 0.5059
+          },
+          "2020 clearing": {
+            "cells": 9702,
+            "median": 0.1283,
+            "share inside the floor": 0.1002
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 521420,
+            "median": 0.053,
+            "share inside the floor": 0.5508
+          },
+          "2020 clearing": {
+            "cells": 9702,
+            "median": 0.1748,
+            "share inside the floor": 0.013
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0026,
+      "stable forest above the floor in some growing season": 0.8119
+    },
+    {
+      "site": "eastern-woodland",
+      "open-water cells": 38,
+      "own floor": {
+        "winter": {
+          "open-water cells": 38,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 38,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 38,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 38,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 443776,
+            "median": 0.2191,
+            "share inside the floor": 0.0003
+          },
+          "2020 clearing": {
+            "cells": 7960,
+            "median": 0.2055,
+            "share inside the floor": 0.0004
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 443776,
+            "median": 0.0648,
+            "share inside the floor": 0.3027
+          },
+          "2020 clearing": {
+            "cells": 7960,
+            "median": 0.1105,
+            "share inside the floor": 0.1758
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 443776,
+            "median": 0.0489,
+            "share inside the floor": 0.6477
+          },
+          "2020 clearing": {
+            "cells": 7960,
+            "median": 0.1275,
+            "share inside the floor": 0.157
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 443776,
+            "median": 0.0976,
+            "share inside the floor": 0.0753
+          },
+          "2020 clearing": {
+            "cells": 7960,
+            "median": 0.257,
+            "share inside the floor": 0.0014
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0005,
+      "stable forest above the floor in some growing season": 0.9702
+    },
+    {
+      "site": "sumatra-riau",
+      "open-water cells": 60,
+      "own floor": {
+        "winter": {
+          "open-water cells": 60,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 60,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 60,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 60,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 138295,
+            "median": 0.0411,
+            "share inside the floor": 0.8531
+          },
+          "2020 clearing": {
+            "cells": 13402,
+            "median": 0.0539,
+            "share inside the floor": 0.5151
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 138295,
+            "median": 0.0398,
+            "share inside the floor": 0.9019
+          },
+          "2020 clearing": {
+            "cells": 13402,
+            "median": 0.0745,
+            "share inside the floor": 0.3643
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 138295,
+            "median": 0.0405,
+            "share inside the floor": 0.875
+          },
+          "2020 clearing": {
+            "cells": 13402,
+            "median": 0.0644,
+            "share inside the floor": 0.3967
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 138295,
+            "median": 0.0404,
+            "share inside the floor": 0.8787
+          },
+          "2020 clearing": {
+            "cells": 13402,
+            "median": 0.0623,
+            "share inside the floor": 0.4344
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0695,
+      "stable forest above the floor in some growing season": 0.2272
+    },
+    {
+      "site": "central-kalimantan",
+      "open-water cells": 0,
+      "own floor": {
+        "winter": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 557214,
+            "median": 0.0498,
+            "share inside the floor": 0.6002
+          },
+          "2020 clearing": {
+            "cells": 8277,
+            "median": 0.0533,
+            "share inside the floor": 0.5257
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 557214,
+            "median": 0.0442,
+            "share inside the floor": 0.7259
+          },
+          "2020 clearing": {
+            "cells": 8277,
+            "median": 0.0583,
+            "share inside the floor": 0.4636
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 557214,
+            "median": 0.0436,
+            "share inside the floor": 0.7064
+          },
+          "2020 clearing": {
+            "cells": 8277,
+            "median": 0.1091,
+            "share inside the floor": 0.2473
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 557214,
+            "median": 0.0468,
+            "share inside the floor": 0.6876
+          },
+          "2020 clearing": {
+            "cells": 8277,
+            "median": 0.1736,
+            "share inside the floor": 0.094
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0367,
+      "stable forest above the floor in some growing season": 0.6083
+    },
+    {
+      "site": "congo-basin",
+      "open-water cells": 0,
+      "own floor": {
+        "winter": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 1167177,
+            "median": 0.0439,
+            "share inside the floor": 0.783
+          },
+          "2020 clearing": {
+            "cells": 2342,
+            "median": 0.0449,
+            "share inside the floor": 0.7566
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 1167177,
+            "median": 0.0391,
+            "share inside the floor": 0.9086
+          },
+          "2020 clearing": {
+            "cells": 2342,
+            "median": 0.0515,
+            "share inside the floor": 0.579
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 1167177,
+            "median": 0.041,
+            "share inside the floor": 0.8555
+          },
+          "2020 clearing": {
+            "cells": 2342,
+            "median": 0.0546,
+            "share inside the floor": 0.5077
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 1167177,
+            "median": 0.0403,
+            "share inside the floor": 0.8695
+          },
+          "2020 clearing": {
+            "cells": 2342,
+            "median": 0.0464,
+            "share inside the floor": 0.7101
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.2647,
+      "stable forest above the floor in some growing season": 0.3205
+    },
+    {
+      "site": "bolivia-chiquitania",
+      "open-water cells": 0,
+      "own floor": {
+        "winter": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 0,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 808317,
+            "median": 0.048,
+            "share inside the floor": 0.7028
+          },
+          "2020 clearing": {
+            "cells": 9982,
+            "median": 0.0499,
+            "share inside the floor": 0.6508
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 808317,
+            "median": 0.0513,
+            "share inside the floor": 0.6064
+          },
+          "2020 clearing": {
+            "cells": 9982,
+            "median": 0.0598,
+            "share inside the floor": 0.398
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 808317,
+            "median": 0.0701,
+            "share inside the floor": 0.1903
+          },
+          "2020 clearing": {
+            "cells": 9982,
+            "median": 0.101,
+            "share inside the floor": 0.0588
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 808317,
+            "median": 0.0614,
+            "share inside the floor": 0.3686
+          },
+          "2020 clearing": {
+            "cells": 9982,
+            "median": 0.1453,
+            "share inside the floor": 0.0177
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.002,
+      "stable forest above the floor in some growing season": 0.9333
+    },
+    {
+      "site": "alberta-boreal",
+      "open-water cells": 1473,
+      "own floor": {
+        "winter": {
+          "open-water cells": 1473,
+          "median": 0.0751,
+          "95th percentile": 0.2086,
+          "status": "water not decorrelated (ice or shore mixing)"
+        },
+        "spring": {
+          "open-water cells": 1473,
+          "median": 0.0414,
+          "95th percentile": 0.0547,
+          "looks implied, values rounded": 406.0,
+          "looks implied, values truncated": 323.0
+        },
+        "summer": {
+          "open-water cells": 1473,
+          "median": 0.0297,
+          "95th percentile": 0.0442,
+          "looks implied, values rounded": 785.0,
+          "looks implied, values truncated": 576.0
+        },
+        "fall": {
+          "open-water cells": 1473,
+          "median": 0.0327,
+          "95th percentile": 0.0493,
+          "looks implied, values rounded": 647.0,
+          "looks implied, values truncated": 487.0
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 437781,
+            "median": 0.0884,
+            "share inside the floor": 0.0756
+          },
+          "2020 clearing": {
+            "cells": 12194,
+            "median": 0.1032,
+            "share inside the floor": 0.0703
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 437781,
+            "median": 0.0842,
+            "share inside the floor": 0.0464
+          },
+          "2020 clearing": {
+            "cells": 12194,
+            "median": 0.1075,
+            "share inside the floor": 0.0244
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 437781,
+            "median": 0.0655,
+            "share inside the floor": 0.2704
+          },
+          "2020 clearing": {
+            "cells": 12194,
+            "median": 0.2135,
+            "share inside the floor": 0.0209
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 437781,
+            "median": 0.0966,
+            "share inside the floor": 0.0275
+          },
+          "2020 clearing": {
+            "cells": 12194,
+            "median": 0.2851,
+            "share inside the floor": 0.0
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0,
+      "stable forest above the floor in some growing season": 0.9953
+    },
+    {
+      "site": "sweden-boreal",
+      "open-water cells": 49318,
+      "own floor": {
+        "winter": {
+          "open-water cells": 49318,
+          "median": 0.0312,
+          "95th percentile": 0.0512,
+          "looks implied, values rounded": 711.0,
+          "looks implied, values truncated": 529.0
+        },
+        "spring": {
+          "open-water cells": 49318,
+          "median": 0.0312,
+          "95th percentile": 0.0514,
+          "looks implied, values rounded": 713.0,
+          "looks implied, values truncated": 530.0
+        },
+        "summer": {
+          "open-water cells": 49318,
+          "median": 0.0309,
+          "95th percentile": 0.0513,
+          "looks implied, values rounded": 728.0,
+          "looks implied, values truncated": 540.0
+        },
+        "fall": {
+          "open-water cells": 49318,
+          "median": 0.0315,
+          "95th percentile": 0.0514,
+          "looks implied, values rounded": 698.0,
+          "looks implied, values truncated": 520.0
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 382274,
+            "median": 0.0797,
+            "share inside the floor": 0.1613
+          },
+          "2020 clearing": {
+            "cells": 10966,
+            "median": 0.1007,
+            "share inside the floor": 0.1111
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 382274,
+            "median": 0.0797,
+            "share inside the floor": 0.1059
+          },
+          "2020 clearing": {
+            "cells": 10966,
+            "median": 0.1206,
+            "share inside the floor": 0.0274
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 382274,
+            "median": 0.1002,
+            "share inside the floor": 0.0181
+          },
+          "2020 clearing": {
+            "cells": 10966,
+            "median": 0.1523,
+            "share inside the floor": 0.0015
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 382274,
+            "median": 0.1068,
+            "share inside the floor": 0.0225
+          },
+          "2020 clearing": {
+            "cells": 10966,
+            "median": 0.2419,
+            "share inside the floor": 0.0001
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0,
+      "stable forest above the floor in some growing season": 0.9988
+    },
+    {
+      "site": "georgia-pine",
+      "open-water cells": 30,
+      "own floor": {
+        "winter": {
+          "open-water cells": 30,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 30,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 30,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 30,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 155141,
+            "median": 0.1246,
+            "share inside the floor": 0.0316
+          },
+          "2020 clearing": {
+            "cells": 6635,
+            "median": 0.1454,
+            "share inside the floor": 0.008
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 155141,
+            "median": 0.0624,
+            "share inside the floor": 0.3978
+          },
+          "2020 clearing": {
+            "cells": 6635,
+            "median": 0.1022,
+            "share inside the floor": 0.1299
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 155141,
+            "median": 0.0641,
+            "share inside the floor": 0.3521
+          },
+          "2020 clearing": {
+            "cells": 6635,
+            "median": 0.1245,
+            "share inside the floor": 0.0843
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 155141,
+            "median": 0.1102,
+            "share inside the floor": 0.0806
+          },
+          "2020 clearing": {
+            "cells": 6635,
+            "median": 0.282,
+            "share inside the floor": 0.0137
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0033,
+      "stable forest above the floor in some growing season": 0.9556
+    },
+    {
+      "site": "honduras-moskitia",
+      "open-water cells": 103893,
+      "own floor": {
+        "winter": {
+          "open-water cells": 103893,
+          "median": 0.0313,
+          "95th percentile": 0.0504,
+          "looks implied, values rounded": 707.0,
+          "looks implied, values truncated": 526.0
+        },
+        "spring": {
+          "open-water cells": 103893,
+          "median": 0.0303,
+          "95th percentile": 0.0463,
+          "looks implied, values rounded": 757.0,
+          "looks implied, values truncated": 558.0
+        },
+        "summer": {
+          "open-water cells": 103893,
+          "median": 0.0316,
+          "95th percentile": 0.0511,
+          "looks implied, values rounded": 697.0,
+          "looks implied, values truncated": 519.0
+        },
+        "fall": {
+          "open-water cells": 103893,
+          "median": 0.0309,
+          "95th percentile": 0.05,
+          "looks implied, values rounded": 724.0,
+          "looks implied, values truncated": 537.0
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 450356,
+            "median": 0.0532,
+            "share inside the floor": 0.5365
+          },
+          "2020 clearing": {
+            "cells": 10770,
+            "median": 0.0552,
+            "share inside the floor": 0.4966
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 450356,
+            "median": 0.0519,
+            "share inside the floor": 0.563
+          },
+          "2020 clearing": {
+            "cells": 10770,
+            "median": 0.088,
+            "share inside the floor": 0.2031
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 450356,
+            "median": 0.0502,
+            "share inside the floor": 0.6003
+          },
+          "2020 clearing": {
+            "cells": 10770,
+            "median": 0.1422,
+            "share inside the floor": 0.1071
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 450356,
+            "median": 0.0506,
+            "share inside the floor": 0.5964
+          },
+          "2020 clearing": {
+            "cells": 10770,
+            "median": 0.0802,
+            "share inside the floor": 0.2425
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.0447,
+      "stable forest above the floor in some growing season": 0.6687
+    },
+    {
+      "site": "guatemala-peten",
+      "open-water cells": 765,
+      "own floor": {
+        "winter": {
+          "open-water cells": 765,
+          "status": "too little open water"
+        },
+        "spring": {
+          "open-water cells": 765,
+          "status": "too little open water"
+        },
+        "summer": {
+          "open-water cells": 765,
+          "status": "too little open water"
+        },
+        "fall": {
+          "open-water cells": 765,
+          "status": "too little open water"
+        }
+      },
+      "seasons": {
+        "winter": {
+          "stable forest": {
+            "cells": 502943,
+            "median": 0.0503,
+            "share inside the floor": 0.6277
+          },
+          "2020 clearing": {
+            "cells": 23346,
+            "median": 0.0457,
+            "share inside the floor": 0.7671
+          }
+        },
+        "spring": {
+          "stable forest": {
+            "cells": 502943,
+            "median": 0.0418,
+            "share inside the floor": 0.7994
+          },
+          "2020 clearing": {
+            "cells": 23346,
+            "median": 0.0596,
+            "share inside the floor": 0.4345
+          }
+        },
+        "summer": {
+          "stable forest": {
+            "cells": 502943,
+            "median": 0.0386,
+            "share inside the floor": 0.9183
+          },
+          "2020 clearing": {
+            "cells": 23346,
+            "median": 0.0534,
+            "share inside the floor": 0.5429
+          }
+        },
+        "fall": {
+          "stable forest": {
+            "cells": 502943,
+            "median": 0.0411,
+            "share inside the floor": 0.8697
+          },
+          "2020 clearing": {
+            "cells": 23346,
+            "median": 0.0459,
+            "share inside the floor": 0.7345
+          }
+        }
+      },
+      "2020 clearings never above the floor": 0.2628,
+      "stable forest above the floor in some growing season": 0.3092
+    }
+  ],
+  "sources": {
+    "coherence": {
+      "name": "Global Seasonal Sentinel-1 Interferometric Coherence and Backscatter",
+      "citation": "Kellndorfer et al. 2022, Scientific Data 9:73, doi:10.1038/s41597-022-01189-6",
+      "license": "CC BY 4.0",
+      "url": "https://sentinel-1-global-coherence-earthbigdata.s3.us-west-2.amazonaws.com/data/tiles"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 2020 v100",
+      "citation": "Zanaga et al. 2021, doi:10.5281/zenodo.5571936",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map"
+    },
+    "forest_loss": {
+      "name": "Global Forest Change 2000-2023 v1.11",
+      "citation": "Hansen et al. 2013, Science 342:850, doi:10.1126/science.1244693",
+      "license": "CC BY 4.0",
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    }
+  }
+}
