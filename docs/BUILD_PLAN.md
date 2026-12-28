@@ -54,7 +54,7 @@ Findings that changed the plan, with sources:
 
 3. **The closest earlier work uses C-band coherence, and it is honest about
    recall** (the share of real clearings found). Ceccherini et al.
-   (*Remote Sensing* 18(19):3338, Sep 2026; citation to verify) ran 12-day
+   (*Remote Sensing* 18(19):3338, Sep 2026) ran 12-day
    Sentinel-1 VV coherence through CCDC (a time-series change-detection
    method) over Estonia and checked it against forest-loss maps from airborne
    lidar: precision (share of flags that were real) about 77%, recall about
