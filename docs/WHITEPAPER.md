@@ -704,7 +704,7 @@ Most of what the real data shows is not obvious:
     4.33).
 20. **Signals, unlike clean-up steps, should not be chosen per region on a
     little labelled ground.** Chosen on half a tile, the best signal set
-    swung between halves and did no better than all three, losing up to 13
+    swung between halves and did no better than all three, losing up to 12
     points when the choice went wrong. With a few close options and wide
     ranges, the choice is mostly noise (section 4.34).
 21. **A pass/fail rule written before seeing the data is worth having.**
@@ -5402,7 +5402,7 @@ forest. "Points" means percentage points.
 | Which forest to set the threshold on | About 1,000 stable cells scattered across the watched area, edges included | False alarms within a factor of two of the target in 96–100 % of draws | A block of intact forest gives 3–11 times the target | 4.11 |
 | Where to set the threshold | Inside the area being watched | Keeps false alarms at the promised rate | A threshold set 50 km away gives 2.5–8 times the target at half the sites | 4.14 |
 | With no labels for the watched area | Set each season's threshold on the watched forest itself, with both signals, leaving out flagged cells | At or under 1 % false alarms at all twelve sites; 33 % mean recall, against 20 % for a plain self-set coherence watch | 56 % with labelled stable forest | 4.15, 4.16, 4.18, 4.19 |
-| Which signal | Use the two-signal watch (VV coherence and VH drop) every season | Mean recall 48 % to 56 %; the Congo basin 23 % to 61 %; held out, 52 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
+| Which signal | Use the two-signal watch (VV coherence and VH drop) every season | Mean recall 48 % to 56 %; the Congo basin 23 % to 61 %; held out, 51 % to 60 % borrowed and 28 % to 34 % self-set | 10–11 points in managed conifer; a borrowed threshold overshoots as before | 4.17, 4.18 |
 | Edges of old clearing | Keep one threshold; do not make it stricter there | Keeps the clearings, a third to nine-tenths of which sit there | More false alarms there, by design | 4.12 |
 | Where to look first | Next to old plots where farming rotates | 90 % of clearing in 12 % of the forest at the Congo basin site | No saving in managed forest | 4.13 |
 | Before scoring | Count how much labelled loss already looks open in the baseline season | Separates detector misses from label timing: Riau's 43 % is about 61 % on loss that opened during the year | Nothing extra; uses the same winter data | 4.20 |
@@ -5420,8 +5420,8 @@ forest. "Points" means percentage points.
 | Clean-up with no labels | Use the patch filter, unless a third or more of the top 1 % of alerts are lone cells; then use the ring | Avoids the patch filter's loss in Congo-like smallholder forest | A rule tuned on other forests gains half a point over the patch filter alone and can lose 11; labels do better | 4.30 |
 | How long a pair | Use 12-day pairs; score a pair that spans a missed pass against a threshold set on pairs of the same length | 12 days is best or within 2 points at ten of twelve sites | A 24-day pair finds 4–36 points less at eight sites | 4.31 |
 | Which signals, with longer pairs | Add the fitted decay time τ from each season's 12–48-day pairs as a third signal, everywhere unless the region has a known reason to differ, such as burned forest | 1–25 points more at six sites; Riau 43 % to 68 % | 1–3 points fewer at five sites where τ adds little (Congo basin, Chiquitania, Alberta, Mosquitia, Petén) | 4.33 |
-| Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–13 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
-| Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, seven of twelve sites fail; only Alberta passes for the whole year | 4.35 |
+| Choosing signals per region | Don't, on half a tile of labels; use all three | Avoids losses of 9–12 points when a half chooses badly | 2 points on average below the best set for each region; Petén does better with the VH drop alone | 4.34 |
+| Before trusting the decay model | Run gate 4 on the stack and use a fitted forest prior only where it passes | The fit keeps the prior where a class is at the floor, so no 5,000-day forest decay | At C-band, seven of twelve sites fail; only Alberta and Sweden pass for the whole year | 4.35 |
 | Which signals to keep | Keep coherence beside backscatter, and both every season | Coherence adds 2–28 points to a VH-drop watch at nine sites, ranges clear of zero | 4–9 points in Petén; 2 points on average below the better signal chosen after the fact | 4.36 |
 | Which false-alarm rate | Choose it per region from the recall curve, by what an alert costs to act on | At 0.1 %, 59–87 % of the 1 % recall kept at seven sites, and 86 % of alerts on clearing (median) | Oregon, Sweden, Mosquitia and Petén keep 17–32 %; at 1 % about half of alerts are false | 4.37 |
 | Forest mask first, then false-alarm rate | Apply the forest mask first, then choose the false-alarm rate | Inside the mask, 72–96 % of alerts on 2020 loss at 0.1 % (Congo basin 55 %) | With no mask a stricter rate leaves 2–16 % of alerts on 2020 loss at nine sites | 4.38 |
@@ -5785,8 +5785,7 @@ and where it breaks, before anyone buys hardware.
   plantation harvest are all mixed in the 2020 class, so the explanations
   in sections 4.8 and 4.20 are likely, not measured. GLAD's map of forest
   loss due to fire (Tyukavina et al. 2022) would separate fire from
-  clearing once updated past 2019, but its server could not be reached
-  from here.
+  clearing. It now runs to 2025, but we have not run that test yet.
 - **Labels known after the fact.** Most recalls in section 4 set the
   threshold on forest that Hansen records as standing through 2023, which
   a monitor watching 2020 could not know. With last year's forest map
