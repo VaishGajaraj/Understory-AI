@@ -127,9 +127,9 @@ points at 1 %.
    0.85–0.87 and recall at 1 % false alarms to 45–54 %. Part of the reason
    is likely that many cells marked as cleared in 2020 had not been
    cleared yet.
-8. **Comparing a cell with its own winter value helps only in Pará.**
-   There the `change` score is close to `level` (AUC 0.94). In Oregon
-   (0.77) and Virginia (0.85) it is worse: winter coherence varies from
+8. **Comparing a cell with its own winter value does not help.** In Pará
+   the `change` score costs a little (AUC 0.94 against 0.97 for `level`).
+   In Oregon (0.77) and Virginia (0.85) it costs a lot: winter coherence varies from
    cell to cell (and Virginia's leafless winter is itself high), so
    subtracting it adds noise. A better baseline would be the same season a
    year earlier, which this one-year data set does not have.
@@ -390,12 +390,12 @@ cells flagged in earlier seasons.
 30. **Coherence and backscatter watched together find what each misses.**
     Ranking each season's VV coherence and VH backscatter drop against
     stable forest, and keeping each cell's highest rank, raises mean
-    recall at 1 % false alarms from 48 % (coherence watch) to 57 %. The
+    recall at 1 % false alarms from 48 % (coherence watch) to 56 %. The
     Congo basin site goes from 23 % to 61 %, while forest cleared there
     only in later years is flagged 1.3 % of the time. Managed conifer
     forest loses 10–11 points (`two-signal-watch.json`).
 31. **The second signal's gain holds on forest it never saw.** On
-    held-out halves, the two-signal watch raises mean recall from 52 % to
+    held-out halves, the two-signal watch raises mean recall from 51 % to
     60 % with a borrowed threshold and from 28 % to 34 % with a self-set
     one. The self-set watch keeps false alarms at 0.2–1.1 % at all twelve
     sites, and the Congo basin is found 61 % of the time with no labels.
@@ -523,21 +523,21 @@ cells flagged in earlier seasons.
 48. **The fitted decay time helps where clearing is total.** Adding each
     growing season's τ to the two-signal watch, with the threshold reset
     to hold 1 % false alarms, gains 1–25 points at six sites (Riau 43 % to
-    68 %, its 9 km range clear of zero) and loses 1–3 at four
-    (Chiquitania, Alberta, Mosquitia, Petén); mean recall goes from 56 %
+    68 %, its 9 km range clear of zero) and loses 1–3 at five
+    (the Congo basin, Chiquitania, Alberta, Mosquitia, Petén); mean recall goes from 56 %
     to 59 % (`decay-signal.json`).
 49. **Labels on half a tile cannot choose the signals.** Choosing among
     the seven sets of coherence, VH drop and τ on one half of each tile
-    and scoring on the other finds 59 % on average over 24 trials,
-    against 60 % for all three. The halves agree at three sites, and a
-    bad choice costs up to 13 points (`signal-choice.json`).
-50. **Gate 4 fails at ten of twelve sites at C-band.** The project's own
+    and scoring on the other does no better than using all three: both
+    find 60 % on average over 24 trials. The halves agree at four sites,
+    and a bad choice can cost 9–12 points (`signal-choice.json`).
+50. **Gate 4 fails at seven of twelve sites at C-band.** The project's own
     prior fit and gate, run on each season's 6–48-day medians with
-    WorldCover classes, find 90–100 % of tropical moist stable forest at
-    the floor on the shortest pair. Only Alberta passes for the whole year
-    (Sweden is borderline). Forest decay times that can be measured are
-    6–14 days (Alberta, Chiquitania) or 38–48 (Sweden, leafless temperate
-    forest). Prior sets per site are in `priors/c-band-gssic-2020/`
+    WorldCover classes, find 83–99 % of tropical moist stable forest at
+    the floor on the shortest pair. Only Alberta and Sweden pass for the
+    whole year. Forest decay times that can be measured are 19–29 days
+    (Alberta, and the Chiquitania's dry season) or 46–56 (Sweden's summer
+    and autumn, leafless temperate forest). Prior sets per site are in `priors/c-band-gssic-2020/`
     (`cband-priors.json`).
 51. **Coherence adds to a backscatter watch at nine of twelve sites.**
     With 9 km block-bootstrap ranges on the paired gain, adding 12-day
@@ -547,10 +547,10 @@ cells flagged in earlier seasons.
     Oregon and Sweden (`finding-ranges.json`).
 52. **At 1 % false alarms, about half the alerts are false.** Reading the
     two-signal watch at 0.3 %, 0.1 % and 0.03 % false alarms, with 9 km
-    ranges: at 0.1 %, mean recall falls from 57 % to 34 % and the median
+    ranges: at 0.1 %, mean recall falls from 56 % to 34 % and the median
     share of alerts on 2020 clearing rises from 54 % to 86 %. Seven sites
     keep 59–87 % of their recall; Oregon, Sweden, Mosquitia and Petén keep
-    17–32 % (`operating-points.json`).
+    17–32 %, and Georgia 40 % (`operating-points.json`).
 53. **A stricter rate does not replace a forest mask.** Flagging every
     cell of each tile at the same four rates: with no mask, the share of
     alerts on 2020 loss stays at 2–16 % at nine sites at 0.1 % (Pará 10 %
@@ -586,12 +586,12 @@ cells flagged in earlier seasons.
     0.3–55 times the target (`distant-labels.json`).
 59. **Checking the top of the labels is enough.** Ranking 16,000 labels
     from last year's forest and dropping cells visibly cleared among the
-    top 1,024 brings mean recall at 0.1 % from 6 % to 32 % (35 % with
-    clean labels), with false alarms 0.7–1.3 times the target. At 1 %,
-    the top 640 give 54 % against 57 % (`label-audit.json`).
+    top 1,024 brings mean recall at 0.1 % from 6 % to 31 % (35 % with
+    clean labels), with false alarms 0.7–1.2 times the target. At 1 %,
+    the top 640 give 54 % against 56 % (`label-audit.json`).
 60. **A rough eye is enough for the label check.** At 0.1 %, a checker
     who can only spot cells three-quarters cleared keeps a mean recall of
-    26 %, against 32 % for one who can spot a quarter cleared, 34 % with
+    26 %, against 31 % for one who can spot a quarter cleared, 34 % with
     clean labels and 6 % unchecked (`audit-sensitivity.json`).
 61. Removed on December 16, 2026: it relied on simulated cloud.
     Finding 80 measures real cloud.
@@ -651,7 +651,7 @@ cells flagged in earlier seasons.
 71. **Open woodland needs its own watch.** Woodland with 30–70 % tree
     cover holds 6–27 % of the 2020 clearing at nine sites. Watched with
     its own 1 % budget, its false alarms are 0.6–1.1 % and its mean recall
-    17 %, against 31 % for forest. Pooled with forest, woodland false
+    16 %, against 31 % for forest. Pooled with forest, woodland false
     alarms reach 1.1–18 % and forest recall falls by up to 11 points
     (`woodland-watch.json`).
 72. **Terrain moves the false alarms, not the recall.** With one
