@@ -148,6 +148,7 @@ public-coherence:
 	uv run understory-mask-label-check --dir results/public-coherence
 	uv run understory-woodland-watch --dir results/public-coherence
 	uv run understory-terrain-watch --dir results/public-coherence
+	uv run understory-coherence-floor --dir results/public-coherence
 	uv run understory-confirm-watch --dir results/public-coherence
 	uv run understory-decay-grade --dir results/public-coherence
 	uv run understory-decay-grade-new-sites --dir results/public-coherence

@@ -21,6 +21,10 @@ The order of work for the **open** NISAR forest-damage benchmark (a public test 
 
 Staged build plan with industry research and sources: [`BUILD_PLAN.md`](BUILD_PLAN.md).
 
+## Narrowed question (Dec 2026)
+
+A September 2026 paper already measured C-band coherence for forest loss (Estonia: about 41 % of real clearing found). Understory now asks one narrower question: over tropical forest, does NISAR L-band coherence catch clearing that C-band misses, and does it beat NASA's own brightness method? The plan, the open-water noise-floor result and what is still unknown are in [`NISAR_QUESTION.md`](NISAR_QUESTION.md). The steps below still hold where they serve that question.
+
 ## Now — THE short-term goal: the JSTARS paper ([RESEARCH.md](RESEARCH.md))
 
 Main study area (AOI): `benchmarks/sierra-madre-t99` (Golden Triangle pine-oak forest in Mexico; track 99 checked live in August; gate 2 still pending, see RESEARCH.md). The Amazon is future work; `amazonas-first-light` stays as a software test run.
